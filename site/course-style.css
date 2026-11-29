@@ -264,6 +264,8 @@ dialog .primary {
     justify-content: flex-start;
     gap: 8px 18px;
   }
+}
+@media (max-width: 650px) {
   .home-hero {
     grid-template-columns: 1fr;
   }

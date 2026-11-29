@@ -66,7 +66,7 @@ if (
     choices = document.getElementById("course-contents"),
     hero = document.querySelector(".home-hero");
   if (art && choices && hero) {
-    const query = matchMedia("(max-width:1000px)"),
+    const query = matchMedia("(max-width:650px)"),
       arrange = () => {
         if (query.matches) {
           choices.after(art);
