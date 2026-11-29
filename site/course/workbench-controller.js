@@ -17,6 +17,7 @@ import { createSourceEditor } from "./editor.js";
 import { setupWorkbench } from "./workspace.js";
 import { debuggerMarkup } from "./debugger.js";
 import { completion, setComplete, renderCompletion } from "./home.js";
+import { addLine } from "./add-reference.js";
 import { callLines, programRegions } from "./program-structure.js";
 import toolCopy from "./tool-context-copy.js";
 const feedback = toolCopy.lessonFeedback;
@@ -81,7 +82,7 @@ export function createWorkbench(
       onBreakpoints(selection) {
         session?.setBreakpoints(selection);
         lineNumbers();
-        if (lesson.id === "program-structure") publishView();
+        if (["program-structure", "add-inside-processor"].includes(lesson.id)) publishView();
       },
       onWatches(watches) {
         session?.setWatches(watches);
@@ -946,7 +947,7 @@ export function createWorkbench(
   }
   $("run").addEventListener("click", () => startRun());
   $("debug").addEventListener("click", () => {
-    if (lesson.id !== "program-structure") workbench.inspect("debugger");
+    if (!["program-structure", "add-inside-processor"].includes(lesson.id)) workbench.inspect("debugger");
     startRun(true, true);
   });
   $("step").addEventListener("click", () => {
@@ -974,8 +975,9 @@ export function createWorkbench(
     controls();
   });
   function selectProgramBreakpoints() {
-    if (lesson.id !== "program-structure") return;
-    for (const line of callLines(source.value))
+    const lines = lesson.id === "program-structure" ? callLines(source.value) :
+      lesson.id === "add-inside-processor" ? [addLine(source.value)].filter(Boolean) : [];
+    for (const line of lines)
       if (!debuggerPanel.getBreakpoints().lines.includes(line)) debuggerPanel.toggleLine(line);
   }
   for (const [index, name] of ["write", "exit"].entries()) {
@@ -986,6 +988,12 @@ export function createWorkbench(
       publishView();
     });
   }
+  $("add-break-before")?.addEventListener("change", () => {
+    if (lesson.id !== "add-inside-processor") return;
+    const line = addLine(source.value);
+    if (line) debuggerPanel.toggleLine(line);
+    publishView();
+  });
   function onSourceChange() {
     if (busy || paused) {
       session.stop();
@@ -1327,7 +1335,7 @@ export function createWorkbench(
   source.value = restoreDraft(lesson.starter);
   selectProgramBreakpoints();
   if (curriculum) restoreUndo();
-  if (lesson.id === "system-calls" || (lesson.kind === "program" && !["meet-the-machine", "source-to-machine", "program-structure"].includes(lesson.id)))
+  if (lesson.id === "system-calls" || (lesson.kind === "program" && !["meet-the-machine", "source-to-machine", "program-structure", "add-inside-processor"].includes(lesson.id)))
     workbench.inspect("output");
   startingState();
   completeSource();

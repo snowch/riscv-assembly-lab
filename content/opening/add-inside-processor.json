@@ -1,0 +1,30 @@
+{
+  "id": "add-inside-processor",
+  "module": "fundamentals",
+  "title": "Add two numbers inside the processor",
+  "summary": "Connect an actual ADD instruction to its registers, machine encoding and a conceptual processor datapath.",
+  "kind": "program",
+  "language": "asm",
+  "observe": ["t0", "t1", "t2"],
+  "result": "t2",
+  "references": ["integer", "rv64", "assembler", "xv6"],
+  "before": [
+    "The complete program puts 7 into t0 and 5 into t1. The ADD instruction reads two source registers, adds their values and writes the result into a destination register. ADD is the operation; t2, t0 and t1 are its operands. In this instruction, the destination comes first.",
+    "The register aliases t0, t1 and t2 name x5, x6 and x7 respectively. The machine instruction encodes the register numbers: rs1 and rs2 identify the source registers, and rd identifies the destination. We will examine the full instruction encoding later."
+  ],
+  "firstRun": "Choose Start debugging. The Before ADD breakpoint is selected automatically for the starting source. Stop immediately before ADD. Which two registers supply values? Which register will receive the sum? Predict t2. Step instruction once and compare the observed value. Use the illustration's Next, Previous and Reset controls to explore how ADD works; those controls do not execute or reverse the program.",
+  "experiment": {
+    "task": "Change only 7 to 19 in the visible source. Start debugging again, inspect the before-ADD registers, predict the result and step ADD. Compare the actual result with 24.",
+    "hint": "The ADD instruction reads t0 and t1. Changing the first addi changes the value in t0 before ADD."
+  },
+  "independentTask": [
+    "Change the two input constants to 9 and 6. Predict and verify 15 using the actual breakpoint and step.",
+    "Try 0 and 9, 12 and 0, then 13 and 13. Predict each sum and compare the actual after-ADD register values with 9, 12 and 26.",
+    "Choose Continue to finish each program. The observed t2 value is from a debugger pause, not printed output or an exit-state report."
+  ],
+  "explanation": [
+    "The PC at the first pause identifies the linked ADD instruction. With the starting code, its four bytes in memory address order are b3 83 62 00. After one real machine instruction, the PC advances by four bytes. The source registers keep their values; t2 receives their sum.",
+    "The conceptual datapath illustrates decoding the instruction, reading the source registers, computing a result in the arithmetic and logic unit (ALU), and writing the destination register. These stages explain the operation, not hardware timing. The model computes its result from the observed inputs. Only the actual Step instruction control obtains an observed after-ADD register state.",
+    "In the next lesson we will focus on particular regions of the same complete program without changing what is assembled or executed."
+  ]
+}

@@ -7,6 +7,7 @@ import { mountProjects } from "../playground/app.js";
 import projectConfig from "./project-tools-config.js";
 import { resourceSummary } from "./html.js";
 import { renderSourceInstructions } from "./source-instructions.js";
+import { mountAddReference } from "./add-reference.js";
 import { renderProgramStructure } from "./program-structure.js";
 import { renderMachineState } from "./machine-state.js";
 import { mountCounterWrap } from "./counter-wrap.js";
@@ -43,6 +44,7 @@ let manager;
 const machineLesson = lesson.id === "meet-the-machine";
 const instructionLesson = lesson.id === "source-to-machine";
 const programStructure = lesson.id === "program-structure";
+const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
 const controller = createWorkbench(lesson, {
   messages: machineLesson || instructionLesson ? {
     ready: "Choose Start stepping to pause at the first instruction.",
@@ -52,6 +54,7 @@ const controller = createWorkbench(lesson, {
     if (machineLesson) renderMachineState(view);
     if (instructionLesson) renderSourceInstructions(view);
     if (programStructure) renderProgramStructure(view);
+    renderAdd?.(view);
   },
   onDraft: (...args) => manager?.onDraft(...args),
   onPinsChange: (pins) => manager?.onPins(pins),

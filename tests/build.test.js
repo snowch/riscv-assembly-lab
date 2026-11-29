@@ -67,6 +67,11 @@ test('opening lesson sources and generated pages have no Mermaid content', async
     'site/course/program-structure.js',
     'site/course/program-structure.css',
     'site/lessons/program-structure/index.html',
+    'content/opening/add-inside-processor.json',
+    'site/course/add-reference.js',
+    'site/course/add-reference.css',
+    'tools/add-reference-markup.js',
+    'site/lessons/add-inside-processor/index.html',
   ]) {
     const text = await readFile(new URL('../' + file, import.meta.url), 'utf8');
     assert.doesNotMatch(text, /(?:mermaid|\.mmd\b)/i, file);
