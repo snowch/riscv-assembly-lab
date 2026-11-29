@@ -220,7 +220,7 @@ export function createWorkbench(
   function completeSource() {
     const program = makeProgram(source.value, lesson, fixture());
     const bareMetal = lesson.target === "bare-metal";
-    $("download-elf").hidden = !bareMetal;
+    $("download-elf").hidden = !bareMetal && lesson.id !== "source-to-machine";
     const outputLabel = bareMetal ? "UART output" : "Program output";
     $("program-output-label").textContent = outputLabel;
     $("console").setAttribute("aria-label", outputLabel);
@@ -1001,7 +1001,7 @@ export function createWorkbench(
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
       event.preventDefault();
-      $(lesson.id === "meet-the-machine" ? "step" : "run").click();
+      $(["meet-the-machine", "source-to-machine"].includes(lesson.id) ? "step" : "run").click();
     }
   });
   if (curriculum && lesson.challenge) {
@@ -1249,7 +1249,7 @@ export function createWorkbench(
     if (builtInfo?.elf && fingerprint() === builtFingerprint)
       download(
         new Blob([builtInfo.elf], { type: "application/octet-stream" }),
-        "trip.elf",
+        lesson.target === "bare-metal" ? "trip.elf" : lesson.id + ".elf",
       );
   });
   $("download-complete").addEventListener("click", async () => {
@@ -1302,7 +1302,7 @@ export function createWorkbench(
   }
   source.value = restoreDraft(lesson.starter);
   if (curriculum) restoreUndo();
-  if (lesson.id === "system-calls" || (lesson.kind === "program" && lesson.id !== "meet-the-machine"))
+  if (lesson.id === "system-calls" || (lesson.kind === "program" && !["meet-the-machine", "source-to-machine"].includes(lesson.id)))
     workbench.inspect("output");
   startingState();
   completeSource();

@@ -427,7 +427,9 @@ onmessage = async ({ data }) => {
     );
     send("built", {
       bytes: built.elf.length,
-      ...(bareMetal ? { elf: built.elf } : {}),
+      ...(bareMetal || lesson.id === "source-to-machine" ? { elf: built.elf } : {}),
+      objectBytes: built.objectBytes,
+      elfMetadata: built.elfMetadata,
       diagnostics: built.diagnostics,
       program: built.program,
       disassembly: built.disassembly,
