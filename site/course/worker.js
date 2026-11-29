@@ -145,6 +145,9 @@ function step() {
     const before = vm.read_pc();
     vm.disassemble_next_instruction();
     const instruction = drain().trim();
+    // Capture the service number before executing a real ecall. The return
+    // observation must not infer the requested service from post-call registers.
+    const syscall = /\becall\b/i.test(instruction) ? text(vm.read_register(17)) : null;
     vm.run_cycles(1);
     // A user ecall enters xv6. Returning to user text or completing exit can
     // take several chunks; neither is an execution fault or a new user step.
@@ -153,7 +156,7 @@ function step() {
       !insideText(vm.read_pc()) &&
       /\becall\b/i.test(instruction)
     ) {
-      pendingStep = { before, instruction };
+      pendingStep = { before, instruction, syscall };
       mode = "step-system-call";
       activeStarted = performance.now();
       send("phase", { phase: "running", message: "Executing system call…" });
@@ -165,12 +168,12 @@ function step() {
     consume();
     if (stopped) return;
     if (built.park !== undefined && vm.read_pc() === BigInt(built.park)) finish();
-    else observeStep(before, instruction);
+    else observeStep(before, instruction, syscall);
   } catch (error) {
     finish(error);
   }
 }
-function observeStep(before, instruction) {
+function observeStep(before, instruction, syscall = null) {
   const after = vm.read_pc();
   if (!insideText(after))
     throw new Error(
@@ -178,7 +181,7 @@ function observeStep(before, instruction) {
         ? "Execution left the user program before reaching another instruction. Inspect the serial log."
         : "Execution left the program’s code. Check the startup, addresses and jumps.",
     );
-  const trace = { from: text(before), to: text(after), instruction };
+  const trace = { from: text(before), to: text(after), instruction, ...(syscall !== null ? { syscall } : {}) };
   if (lesson.kind !== "program" && after === BigInt(built.end)) {
     snapshot("After the last lesson instruction", trace);
     mode = "fast";
@@ -210,9 +213,9 @@ function tick() {
       consume();
       if (stopped) return;
       if (found) {
-        const { before, instruction } = pendingStep;
+        const { before, instruction, syscall } = pendingStep;
         pendingStep = null;
-        observeStep(before, instruction);
+        observeStep(before, instruction, syscall);
         if (mode === "paused") return;
       }
     } else if (mode === "seek") {

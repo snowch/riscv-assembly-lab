@@ -208,19 +208,16 @@ for (const lesson of [...lessons, machineLesson, sourceLesson, programLesson, ad
     next = machine ? sourceLesson : instructionLesson ? programLesson : programStructure ? addLesson : addReference ? lessons[0] : lessons[index + 1];
   const body = `<div class="course-layout"><main id="main"${opening ? ' class="machine-lesson"' : ""}>${opening ? "" : navigation(lesson)}<div class="intro"><h1>${escape(lesson.title)}</h1><p>${inline(lesson.summary)}</p>${lesson.id === "addition" ? '<p class="optional-guide">Optional guide: <a href="../../using-the-workbench/">Using the workbench</a></p>' : ""}</div>
  ${lesson.id === "riscv-and-arm" ? transferGuideMarkup(transferGuide) : ""}
- <section class="lesson-guide" aria-label="Before you run">${paragraphs(lesson.before.slice(0, 2))}${operandDiagram(lesson)}${paragraphs(lesson.before.slice(2))}</section>
+ <section class="lesson-guide" aria-label="Before you run">${programStructure ? paragraphs(lesson.before.slice(0, 1)) : paragraphs(lesson.before.slice(0, 2)) + operandDiagram(lesson) + paragraphs(lesson.before.slice(2))}</section>
  ${lesson.prediction ? `<section id="prediction-block" class="prediction-block" aria-labelledby="prediction-heading"><h2 id="prediction-heading">Predict the result</h2><p>For your first comparison, run the starting code unchanged. If the editor holds a draft, choose Restore starter. Undo restore brings back your draft.</p><p>${inline(lesson.prediction.prompt)}</p><div class="prediction-entry"><label for="prediction">Your prediction <span>(optional, ${escape(lesson.ui.signed || lesson.prediction.reading === "hex" ? (lesson.prediction.reading ?? "signed") : "decimal")} reading)</span></label><input id="prediction" inputmode="text" autocomplete="off"><button id="prediction-hint-button" type="button" aria-expanded="false" aria-controls="prediction-hint">Hint</button></div><p id="prediction-hint" hidden>${inline(lesson.prediction.hint)}</p><p id="prediction-feedback" role="status">Choose Build &amp; Run to see the CPU’s result and check your prediction.</p></section>` : ""}
  <noscript><p>Building and stepping require JavaScript and WebAssembly. <a href="./${lesson.language === "c" ? "lesson.c" : "lesson.s"}">Read the starting code</a>.</p></noscript>
 ${opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-heading">
   <h2 id="machine-actions-heading">Try it</h2>
-  <ol>
-    <li><p>${inline(lesson.firstRun)}</p></li>
-    <li><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details></li>
-    <li><strong>Practical check</strong>${paragraphs(lesson.independentTask)}</li>
-  </ol>
+  <p>${inline(lesson.firstRun)}</p>
  </section>\n` : ""} ${workbenchMarkup(lesson, {
    identity: toolCopy.identity,
    feedback: toolCopy.lessonFeedback,
+   sourceNotes: programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
    overview: machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
     <h2 id="machine-state-heading">Processor and memory</h2>
     <p>This is a simplified machine model. The PC and register values come from the paused processor. Memory shows instruction addresses from the executable.</p>
@@ -239,17 +236,16 @@ ${opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-
     <p id="instruction-output" hidden><strong>Console output</strong> <span></span></p>
    </section>` : programStructure ? `<section id="program-state" aria-labelledby="program-state-heading">
   <h2 id="program-state-heading">Program structure and observed state</h2>
-  <p>Source region captions match the highlights in the editable source. They are not instructions.</p>
-  <ul id="program-regions"></ul>
   <fieldset class="program-breakpoints"><legend>Pause before a system call</legend>
-    <label><input id="program-break-write" type="checkbox"> Before write <code id="program-address-write">Not resolved</code></label>
-    <label><input id="program-break-exit" type="checkbox"> Before exit <code id="program-address-exit">Not resolved</code></label>
+    <label><input id="program-break-write" type="checkbox"> First ecall (intended write) <code id="program-address-write">Not resolved</code></label>
+    <label><input id="program-break-exit" type="checkbox"> Second ecall (intended exit) <code id="program-address-exit">Not resolved</code></label>
   </fieldset>
-  <p>Choose Start debugging to build and pause at a selected breakpoint. Addresses are resolved from the linked instructions; changing source reselects the two call lines.</p>
+  <p>Addresses come from the linked instructions. Editing source reselects the two call lines; actual service roles depend on observed a7.</p>
   <p id="program-observation" role="status">Choose Start debugging to observe the current program.</p>
   <div class="program-details">
-  <div><h3>Entry and stack</h3><dl><dt>ELF entry</dt><dd><code id="program-elf-entry">—</code></dd><dt>Initial PC</dt><dd><code id="program-initial-pc">—</code></dd><dt>Initial sp</dt><dd><code id="program-initial-sp">—</code></dd><dt>PC</dt><dd><code id="program-pc">—</code></dd><dt>sp</dt><dd><code id="program-sp">—</code></dd></dl></div>
+  <div><h3>Entry and stack</h3><dl><dt>ELF entry</dt><dd><code id="program-elf-entry">—</code></dd><dt>Initial PC</dt><dd><code id="program-initial-pc">—</code></dd><dt>Initial sp</dt><dd><code id="program-initial-sp">—</code></dd><dt>PC at observed pause</dt><dd><code id="program-pc">—</code></dd><dt>sp</dt><dd><code id="program-sp">—</code></dd></dl></div>
   <div><h3>Registers at the observed pause</h3>
+  <p>The starter sets these registers before write. For write, a1 holds the address, not the message; a2 is the byte count. a7 selects the xv6 service (16 for write, 2 for exit).</p>
   <table class="program-parameters"><thead><tr><th scope="col">Register</th><th scope="col">Value</th><th scope="col">Role</th></tr></thead><tbody>
   <tr><th scope="row">a0</th><td><code id="program-a0">—</code></td><td id="program-a0-role">Value</td></tr>
   <tr><th scope="row">a1</th><td><code id="program-a1">—</code></td><td id="program-a1-role">Address</td></tr>
@@ -257,22 +253,24 @@ ${opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-
   <tr class="program-selector"><th scope="row">a7</th><td><code id="program-a7">—</code></td><td id="program-a7-role">Value</td></tr>
   </tbody></table></div>
   </div>
+  <h3>Program output</h3><pre id="program-observed-output" aria-label="Actual program output"></pre><p id="program-output-detail"></p>
   <h3>Message data</h3>
   <dl><dt>Linked message address</dt><dd><code id="program-message-address">—</code></dd><dt>Observed bytes (hex, address order)</dt><dd><code id="program-bytes">Not observed</code></dd><dt>ASCII (LF marks newline)</dt><dd><code id="program-ascii">Not observed</code></dd></dl><p id="program-byte-count"></p>
-  <h3>Program output</h3><pre id="program-observed-output" aria-label="Actual program output"></pre><p id="program-output-detail"></p>
-  <figure class="program-boundary" aria-labelledby="program-boundary-caption">
-    <figcaption id="program-boundary-caption">Conceptual explanation: user program and xv6 inside the emulated machine</figcaption>
-    <div class="program-boundary-grid"><strong>User program</strong><strong>xv6 operating system</strong>
-      <span class="program-write-path">write request</span><span class="program-write-path">Perform write</span>
-      <span class="program-return-path">Return to user instruction</span><span class="program-return-path">Return byte count</span>
-      <span class="program-exit-path">exit request</span><span class="program-exit-path">Finish process; no user return</span>
-    </div>
-    <p>Arrows explain the direction of requests and return; kernel internals are not observed here. Highlighting indicates an observed user pause, not an observed kernel state.</p>
-  </figure>
+
 </section>
 ` : addReference ? addReferenceMarkup() : "",
  })}
-${instructionLesson ? ` <figure class="instruction-build-path">
+${programStructure ? `  <figure id="program-boundary" class="program-boundary" aria-labelledby="program-boundary-caption">
+    <figcaption id="program-boundary-caption">Conceptual explanation: user program and xv6 inside the emulated machine</figcaption>
+    <div class="program-boundary-grid"><strong>User program</strong><span class="program-flow-spacer" aria-hidden="true"></span><strong>xv6 operating system</strong>
+      <span class="program-user-write">write request</span><svg class="program-flow-arrow" viewBox="0 0 28 16" aria-hidden="true" focusable="false"><path d="M2 8h23m-7-6 7 6-7 6"/></svg><span>Perform write</span>
+      <span class="program-user-return">Return to user instruction</span><svg class="program-flow-arrow" viewBox="0 0 28 16" aria-hidden="true" focusable="false"><path d="M26 8H3m7-6-7 6 7 6"/></svg><span>Return value</span>
+      <span class="program-user-exit">exit request</span><svg class="program-flow-arrow" viewBox="0 0 28 16" aria-hidden="true" focusable="false"><path d="M2 8h23m-7-6 7 6-7 6"/></svg><span>Finish process; no user return</span>
+    </div>
+    <p>Arrows explain the direction of requests and return; kernel internals are not observed here. Highlighting indicates an observed user pause, not an observed kernel state.</p>
+  </figure>
+<section class="lesson-explanation" aria-labelledby="program-reading-heading"><h2 id="program-reading-heading">Read the complete program</h2>${paragraphs(lesson.before.slice(1))}</section>
+` : ""}${instructionLesson ? ` <figure class="instruction-build-path">
   <figcaption>From assembly source to a loaded program</figcaption>
   <ol>
     <li><strong>Source text</strong><p>The assembly text you edit.</p><svg class="instruction-path-arrow" aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
@@ -281,8 +279,8 @@ ${instructionLesson ? ` <figure class="instruction-build-path">
     <li><strong>Loaded process</strong><p>The xv6 loader loads the executable and starts it at its entry address.</p><code id="instruction-entry">—</code></li>
   </ol>
  </figure>\n` : ""} <section class="lesson-explanation" aria-labelledby="explanation-heading"><h2 id="explanation-heading">What the instructions do</h2>${paragraphs(lesson.explanation)}${lesson.id === "addition-wraps" ? counterWrapMarkup(counterWrapCopy) : ""}</section>
- ${opening ? "" : `<section id="experiment" class="next-step"><div><h2>Change it and run again</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details></div></section>`}
- ${lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : opening ? "" : `<section id="independent-task" class="next-step"><div><h2>Write your own program</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol></div></section>`}
+ ${`<section id="experiment" class="next-step"><div><h2>Change it and run again</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}
+ ${lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}
  ${lesson.bootTransfer ? `<section id="boot-transfer" class="lesson-explanation">
  <h2>Boot in QEMU</h2>
  <p>${inline(lesson.bootTransfer.qemuIntro)}</p>

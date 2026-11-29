@@ -70,3 +70,29 @@ test("real ELF, compressed source mapping, memory bytes, write return and exit f
     } finally {vm.free();}
   }
 });
+
+test("actual xv6 write with invalid descriptor returns an error; getpid is not a write",async()=>{
+  for (const [edited,service,expected] of [
+    [source.replace("li a0, 1","li a0, -1"),16n,"error"],
+    [source.replace("li a7, 16","li a7, 11"),11n,"pid"],
+  ]) {
+    const b=await build(edited,lesson);
+    const [first]=resolveBreakpoints(b,{lines:callLines(edited)});
+    const {vm}=execute(b.elf,{debugEntry:b.entry});
+    try {
+      pause(vm,[first]);
+      assert.equal(vm.read_register(17),service);
+      assert.equal(vm.read_register(12),15n);
+      assert.equal(vm.read_register(11),BigInt(b.messageAddress));
+      if(expected==="error") assert.equal(BigInt.asIntN(64,vm.read_register(10)),-1n);
+      drain(vm);
+      vm.run_cycles(1);
+      pause(vm,b.allInstructions.map(i=>BigInt(i.address)));
+      assert.equal(vm.read_pc(),first+4n);
+      const result=BigInt.asIntN(64,vm.read_register(10));
+      if(expected==="error") assert.equal(result,-1n);
+      else assert.ok(result>0n);
+      assert.equal(drain(vm),"");
+    } finally {vm.free();}
+  }
+});

@@ -19,13 +19,12 @@
 .program-selector { border-top: 2px solid var(--border); }
 #program-observed-output { min-height: 2.4rem; white-space: pre-wrap; overflow-wrap: anywhere; padding: .6rem; border: 1px solid var(--border); border-radius: .5rem; }
 .program-boundary { margin: 1rem 0 0; padding: .6rem; border: 1px solid var(--border); border-radius: .5rem; }
-.program-boundary-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .4rem; margin-top: .6rem; }
-.program-boundary-grid > * { min-width: 0; padding: .5rem; border: 1px solid var(--border); border-radius: .3rem; overflow-wrap: anywhere; }
-.program-write-path:nth-child(3)::after, .program-exit-path:nth-child(7)::after { content: " →"; }
-.program-return-path:nth-child(6)::before { content: "← "; }
-#program-state[data-phase=write] .program-write-path:nth-child(3),
-#program-state[data-phase=return] .program-return-path:nth-child(5),
-#program-state[data-phase=exit] .program-exit-path:nth-child(7) { background: var(--notice); border-color: var(--accent); }
+.program-boundary-grid { display: grid; grid-template-columns: minmax(0,1fr) 1.6rem minmax(0,1fr); gap: .3rem; align-items: center; margin-top: .6rem; }
+.program-boundary-grid > :not(svg):not(.program-flow-spacer) { min-width: 0; align-self: stretch; padding: .5rem; border: 1px solid var(--border); border-radius: .3rem; overflow-wrap: anywhere; }
+.program-flow-arrow { width: 100%; height: 1rem; fill: none; stroke: var(--accent); stroke-width: 1.6; }
+#program-boundary[data-phase=write] .program-user-write,
+#program-boundary[data-phase=return] .program-user-return,
+#program-boundary[data-phase=exit] .program-user-exit { background: var(--notice); border-color: var(--accent); }
 /* The familiar 20-line complete program fits without a collapsed source view. */
 .unified-workbench:has(#program-state:not([hidden])) .workspace .editor:not(.expanded) {
   height: var(--editor-fixed-height, clamp(160px, var(--editor-content-height, 550px), 640px));
@@ -36,3 +35,12 @@
 /* Keep the short register labels and canonical addresses readable on phones. */
 .program-parameters th:first-child { white-space: nowrap; overflow-wrap: normal; }
 .program-parameters th:nth-child(2), .program-parameters td:nth-child(2) { min-width: 5.5rem; }
+
+#program-source-regions { padding: .5rem .75rem; border-top: 1px solid var(--border); }
+#program-source-regions p { margin: 0 0 .3rem; font-size: .9rem; }
+#program-regions { display: flex; flex-wrap: wrap; gap: .3rem; margin: .3rem 0; }
+#program-regions li { font-size: .85rem; padding: .2rem .4rem; }
+.program-boundary { max-width: 78ch; margin: 1rem 0; }
+.program-breakpoints label { padding: .2rem .3rem; font-size: .9rem; }
+.program-breakpoints code { overflow-wrap: anywhere; }
+#program-state .program-details h3 { margin-top: .5rem; }
