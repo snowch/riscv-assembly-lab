@@ -152,19 +152,27 @@ test("asset failure preserves the earlier genuine result and edited source, then
       "Recovered edit!",
     ) + "\n# retain this edited source through loader failure\n";
   await fillSource(page, edited);
-  let faulted = false;
+  const requested = Promise.withResolvers();
+  const release = Promise.withResolvers();
   // The complete-program linker script is loaded in the execution worker.
   // SharedWorker tool downloads are tested with a real failing host elsewhere.
-  await page.route("**/user.ld", (route) => {
-    faulted = true;
+  await page.route("**/user.ld", async (route) => {
+    requested.resolve();
+    await release.promise;
     return route.fulfill({ status: 503, body: "Unavailable" });
   });
   await page.locator("#run").click();
+  await requested.promise;
+  const newer = edited.replace("Recovered edit!", "Newer draft!");
+  try {
+    await fillSource(page, newer);
+  } finally {
+    release.resolve();
+  }
   await expect(page.locator("#runtime-recovery-dialog")).toBeVisible({
     timeout: 45000,
   });
-  expect(faulted).toBe(true);
-  await expect(page.locator("#source")).toHaveValue(edited);
+  await expect(page.locator("#source")).toHaveValue(newer);
   await expect(page.locator("#console")).toHaveText("Hello, RISC-V!\n");
   await expect(page.locator("#state-badge")).toHaveText("Finished");
   await expect(page.locator("#run-status")).toContainText(
@@ -179,6 +187,7 @@ test("asset failure preserves the earlier genuine result and edited source, then
   await expect(page.locator("#state-badge")).toHaveText("Finished", {
     timeout: 45000,
   });
-  await expect(page.locator("#console")).toHaveText("Recovered edit!\n");
-  await expect(page.locator("#source")).toHaveValue(edited);
+  await expect(page.locator("#console")).toHaveText("Newer draft!\n");
+  await page.reload();
+  await expect(page.locator("#source")).toHaveValue(newer);
 });

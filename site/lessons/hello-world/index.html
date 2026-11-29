@@ -29,11 +29,17 @@
       <p>Choose <strong>Build &amp; Run</strong> without changing the code. The course assembles and links your source automatically, then runs the resulting executable on an emulated RISC-V processor. Look in <strong>Output</strong> for <code>Hello, RISC-V!</code></p>
     </div>
     <noscript><p class="notice">JavaScript and WebAssembly are required to build and run. You can still <a href="../../hello.s">read the starter assembly</a> and <a href="https://github.com/snowch/riscv-assembly-lab">view the source</a>.</p></noscript>
+    <section class="opening-actions" aria-labelledby="try-heading">
+      <h2 id="try-heading">Try it</h2>
+      <ol>
+        <li><p>In the editor, change only <code>Hello, RISC-V!</code> to <code>Hello, assembly!</code> on the <code>.ascii</code> line. Keep the quotation marks and <code>\n</code>. Before running, predict the new output. Choose <strong>Build &amp; Run</strong> again and compare <strong>Output</strong> with your prediction.</p></li>
+        <li><p>Change the message to <code>Assembly works!</code> and run it. Check that <strong>Output</strong> contains the new message and that the program finishes.</p><p>Keep the quotation marks around the message and leave <code>\n</code> before the closing quotation mark.</p></li>
+      </ol>
+    </section>
     <div class="build-toolbar">
       <div class="run-actions"><button id="run" class="primary" disabled>Build & Run</button><button id="stop" disabled>Stop</button><span class="shortcut">Ctrl / ⌘ + Enter</span></div>
       <p id="run-status" role="status">Loading starter…</p>
     </div>
-    <p id="snapshot-note" class="notice" hidden>These results belong to the source captured when you chose Build & Run. Run again to use your edits.</p>
     <div class="workspace">
       <section class="panel editor-panel" aria-labelledby="source-heading">
         <div class="panel-heading"><h2 id="source-heading">hello.s</h2></div>
@@ -42,7 +48,9 @@
       </section>
       <section class="panel run-panel" aria-labelledby="console-heading">
         <div class="panel-heading"><h2 id="console-heading">Output</h2><span id="state-badge" class="tag">Ready</span></div>
+        <p id="snapshot-note" class="notice" hidden>These results belong to the source captured when you chose Build & Run. Run again to use your edits.</p>
         <div class="console-wrap"><pre id="console" tabindex="0" aria-label="Program output"><span class="placeholder">Your program’s output will appear here.</span></pre></div>
+        <p id="opening-check-status" role="status"></p>
         <details id="diagnostics"><summary>Build diagnostics <span id="diagnostics-summary">Not built yet</span></summary><div id="diagnostic-lines"><p>Assembler and linker messages appear here.</p></div></details>
         <details><summary>xv6 serial log <span>Boot and shell output</span></summary><pre id="serial" tabindex="0" aria-label="Full xv6 serial output">Not started yet.</pre></details>
       </section>
@@ -58,12 +66,6 @@
       </dl>
       <p>The message is data. The instructions under <code>_start</code> request the output and then exit. The assembler calculates <code>message_length</code>, so it updates when the message changes. In this lesson, keep the rest of the program unchanged. Later lessons explain every part.</p>
     </section>
-    <section class="next-step" aria-labelledby="try-heading">
-      <div>
-        <h2 id="try-heading">Change the message</h2>
-        <p>In the editor, change only <code>Hello, RISC-V!</code> to <code>Hello, assembly!</code> on the <code>.ascii</code> line. Keep the quotation marks and <code>\n</code>. Before running, predict the new output. Choose <strong>Build &amp; Run</strong> again and compare <strong>Output</strong> with your prediction.</p>
-      </div>
-    </section>
     <figure class="execution-path">
       <figcaption>A conceptual path from source to output. The arrows show the order of the steps.</figcaption>
       <ol role="list">
@@ -78,16 +80,8 @@
         <li><span>Output</span></li>
       </ol>
     </figure>
-    <section class="next-step" aria-labelledby="check-heading">
-      <div>
-        <h2 id="check-heading">Practical check</h2>
-        <p>Change the message to <code>Assembly works!</code> and run it. Check that <strong>Output</strong> contains the new message and that the program finishes.</p>
-        <p>Keep the quotation marks around the message and leave <code>\n</code> before the closing quotation mark.</p>
-        <p id="opening-check-status" role="status"></p>
-        <p>You changed data in a complete program. The next lesson follows instructions inside the processor.</p>
-        <p><a href="../addition/">Continue to addition →</a></p>
-      </div>
-    </section>
+    <p>You changed data in a complete program. The next lesson follows instructions inside the processor.</p>
+    <p><a href="../addition/">Continue to addition →</a></p>
     <details class="explanation"><summary>How the browser builds and runs it</summary><div class="explanation-body"><p><a href="../../using-the-workbench/" target="_blank" rel="noopener" aria-label="Using the workbench (opens in a new tab)">Using the workbench ↗</a> (new tab)</p><p>GNU <code>as</code> assembles your source and GNU <code>ld</code> links a real ELF64 executable. It is installed as <code>workbench</code> in a fresh xv6 filesystem. The WebAssembly RISC-V CPU boots xv6 and runs that executable.</p><p>This page runs one assembly file with an entry named <code>_start</code>. It offers Build &amp; Run and Stop. To step through the starter, open <a href="../../playground/">Playground</a>. Under Tools → Projects → Examples, choose Hello World and select Open example. To step through your edits, choose Download .s above. In Playground, use Tools → Projects → Import file and choose Complete assembly program. Source is limited to 64 KiB, executables to 256 KiB and execution to 30 seconds. Console input is unavailable.</p><p>No compilation server or account is needed. Your draft saves in this browser when storage is available. Each run starts a disposable machine; guest filesystem changes are discarded.</p></div></details>
     <details class="explanation"><summary>References, source and licences</summary><div class="explanation-body"><ul><li><a href="https://github.com/riscv-non-isa/riscv-asm-manual">RISC-V Assembly Programmer’s Manual</a></li><li><a href="https://github.com/mit-pdos/xv6-riscv/blob/d7c0a1b7a703f7366942092f9cf421b6cd111a36/kernel/syscall.h">xv6 system call numbers</a> and <a href="https://pdos.csail.mit.edu/6.1810/2025/xv6/book-riscv-rev5.pdf">xv6 book</a></li><li><a href="../../NOTICE.md">Runtime and toolchain provenance, licences and corresponding source</a></li></ul><p>Builds use Lucas Teske’s <a href="https://github.com/racerxdl/riscv-online-asm">WebAssembly port of GNU binutils</a>. Guest execution reuses the pinned CPU and xv6 images from <a href="https://snowch.github.io/xv6-lab/">xv6 Lab</a>.</p></div></details>
   </main>

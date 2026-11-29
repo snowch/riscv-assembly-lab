@@ -17,7 +17,26 @@
   margin: 0;
 }
 
+.opening-actions {
+  max-width: 78ch;
+  margin-bottom: .75rem;
+}
+
+.opening-actions ol {
+  margin: .45rem 0 0;
+  padding-inline-start: 1.5rem;
+}
+
+.opening-actions p {
+  margin: 0 0 .4rem;
+}
+
+.opening-actions li + li {
+  margin-top: .55rem;
+}
+
 #opening-check-status {
+  margin: 0 1.3rem 1rem;
   font-weight: 650;
 }
 

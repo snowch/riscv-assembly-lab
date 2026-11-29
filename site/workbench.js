@@ -216,7 +216,9 @@ export async function mountWorkbench(options = {}) {
       } else if (data.type === "error") {
         terminate();
         if (data.runtimeLoad) {
-          window.riscvWorkbench?.restoreReading(previousReading);
+          window.riscvWorkbench?.restoreReading(previousReading, {
+            restoreSource: false,
+          });
           runtimeRecovery.open();
           return;
         }
@@ -228,7 +230,9 @@ export async function mountWorkbench(options = {}) {
     worker.onerror = (event) => {
       event.preventDefault();
       terminate();
-      window.riscvWorkbench?.restoreReading(previousReading);
+      window.riscvWorkbench?.restoreReading(previousReading, {
+        restoreSource: false,
+      });
       runtimeRecovery.open();
       options.onRunError?.(event.message);
       diagnostics(event.message, true);
@@ -346,10 +350,12 @@ export async function mountWorkbench(options = {}) {
       state: $("state-badge").textContent,
       diagnostics: $("diagnostic-lines").textContent,
     }),
-    restoreReading(record) {
+    restoreReading(record, { restoreSource = true } = {}) {
       if (!record) return;
-      source.value = record.source;
-      undoRestore = record.undoRestore;
+      if (restoreSource) {
+        source.value = record.source;
+        undoRestore = record.undoRestore;
+      }
       builtSource = record.builtSource;
       output = record.output;
       serial = record.serial;
