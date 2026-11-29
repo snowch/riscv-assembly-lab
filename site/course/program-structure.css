@@ -1,0 +1,38 @@
+.machine-workbench:has(#program-state:not([hidden])) #run,
+.machine-workbench:has(#program-state:not([hidden])) #debug {
+  display: inline-flex;
+}
+#program-state { min-width: 0; border: 1px solid var(--border); border-radius: .75rem; padding: 1rem; }
+#program-state dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .35rem .6rem; }
+#program-state dd { margin: 0; overflow-wrap: anywhere; }
+#program-regions { list-style: none; padding: 0; }
+#program-regions li { padding: .3rem .5rem; border-inline-start: .25rem solid var(--accent); }
+#program-regions .program-region-data, .cm-program-data { border-inline-start: .25rem solid #4385b3; }
+#program-regions .program-region-entry, .cm-program-entry { border-inline-start: .25rem solid var(--accent); }
+#program-regions .program-region-exit, .cm-program-exit { border-inline-start: .25rem solid #bb8242; }
+.program-breakpoints { min-width: 0; border: 1px solid var(--border); border-radius: .5rem; padding: .5rem; }
+.program-breakpoints label { display: flex; flex-wrap: wrap; gap: .4rem; padding: .35rem; align-items: center; }
+.program-active { background: var(--notice); font-weight: 650; }
+.program-details { display: grid; gap: .5rem; }
+.program-parameters { width: 100%; table-layout: auto; border-collapse: collapse; }
+.program-parameters th, .program-parameters td { padding: .3rem; text-align: start; overflow-wrap: anywhere; border-bottom: 1px solid var(--border); }
+.program-selector { border-top: 2px solid var(--border); }
+#program-observed-output { min-height: 2.4rem; white-space: pre-wrap; overflow-wrap: anywhere; padding: .6rem; border: 1px solid var(--border); border-radius: .5rem; }
+.program-boundary { margin: 1rem 0 0; padding: .6rem; border: 1px solid var(--border); border-radius: .5rem; }
+.program-boundary-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .4rem; margin-top: .6rem; }
+.program-boundary-grid > * { min-width: 0; padding: .5rem; border: 1px solid var(--border); border-radius: .3rem; overflow-wrap: anywhere; }
+.program-write-path:nth-child(3)::after, .program-exit-path:nth-child(7)::after { content: " →"; }
+.program-return-path:nth-child(6)::before { content: "← "; }
+#program-state[data-phase=write] .program-write-path:nth-child(3),
+#program-state[data-phase=return] .program-return-path:nth-child(5),
+#program-state[data-phase=exit] .program-exit-path:nth-child(7) { background: var(--notice); border-color: var(--accent); }
+/* The familiar 20-line complete program fits without a collapsed source view. */
+.unified-workbench:has(#program-state:not([hidden])) .workspace .editor:not(.expanded) {
+  height: var(--editor-fixed-height, clamp(160px, var(--editor-content-height, 550px), 640px));
+}
+#program-state h3 { margin-block: .75rem .35rem; }
+#program-state dl { margin-block: .35rem; }
+#program-state p { margin-block: .4rem; }
+/* Keep the short register labels and canonical addresses readable on phones. */
+.program-parameters th:first-child { white-space: nowrap; overflow-wrap: normal; }
+.program-parameters th:nth-child(2), .program-parameters td:nth-child(2) { min-width: 5.5rem; }

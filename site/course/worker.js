@@ -19,6 +19,7 @@ let vm,
   stopped = false,
   stepCount = 0,
   initialSp = null,
+  initialPc = null,
   inspection,
   breakpointSelection = {},
   selectedBreakpoints = [],
@@ -117,7 +118,8 @@ function snapshot(when, trace = null) {
     state: {
       registers,
       memory: { address: text(address), bytes },
-      initial: { sp: initialSp },
+      initial: { sp: initialSp, pc: initialPc },
+      ...(lesson.id === "program-structure" && Number.isSafeInteger(built.messageAddress) && Number.isSafeInteger(built.messageLength) && built.messageLength >= 0 ? { message: { address: text(built.messageAddress), length: built.messageLength, bytes: inspection.observedBytes(vm, BigInt(built.messageAddress), Math.min(built.messageLength, 64)) } } : {}),
       ...detail,
     },
     pc: text(vm.read_pc()),
@@ -226,6 +228,7 @@ function tick() {
           mode = "fast";
         } else {
           initialSp = text(vm.read_register(2));
+          initialPc = text(vm.read_pc());
           if (
             startAtBreakpoint &&
             selectedBreakpoints.length &&
@@ -436,6 +439,8 @@ onmessage = async ({ data }) => {
       segments: built.segments,
       entry: built.entry,
       lineOffset: built.lineOffset,
+      messageAddress: built.messageAddress,
+      messageLength: built.messageLength,
       allInstructions: built.allInstructions,
       symbols: built.symbols,
       end: built.end,

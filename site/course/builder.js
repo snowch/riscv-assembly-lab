@@ -64,6 +64,8 @@ export async function buildLesson(
       text[0]?.start ??
       0,
     hasDataSymbol: symbol("lesson_data") !== undefined,
+    messageAddress: symbol("message"),
+    messageLength: symbol("message_length"),
     symbols: [...elf.symbols.values()]
       .filter(
         (s) =>

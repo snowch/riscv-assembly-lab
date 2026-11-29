@@ -1,0 +1,31 @@
+{
+  "id": "program-structure",
+  "module": "fundamentals",
+  "title": "How a complete program starts and finishes",
+  "summary": "Follow how the familiar program's data, entry point and instructions fit together.",
+  "kind": "program",
+  "language": "asm",
+  "observe": ["sp", "a0", "a1", "a2", "a7"],
+  "result": "a0",
+  "references": ["integer", "rv64", "assembler", "xv6"],
+  "before": [
+    "You ran this program in the first lesson. Now follow how its data, entry point and instructions fit together.",
+    "Lines beginning with a dot give instructions to the assembler. Labels name locations; they do not themselves execute. `.section .rodata` selects a section intended for read-only data; `.ascii` places the message bytes there, including the newline. Unlike `.asciz`, it does not add a terminating zero. `.equ` defines message_length as the distance in bytes from message to the current assembly location. The assembler calculates this value when you build. The section's intended role does not guarantee read-only memory permissions. The `.data` section is for initialized writable data; `.text` is for code.",
+    "`.global` makes the _start symbol visible to the linker. The linker selects the entry address according to its configuration; in this executable it is the address of _start. xv6 loads the executable and prepares a user stack before transferring control to its entry. You do not need to initialise sp in this user program."
+  ],
+  "firstRun": "Choose Start debugging and stop immediately before the first ecall. The Before write and Before exit breakpoints are selected automatically for the starting source. The previous instructions put the values needed for write into registers. Inspect a0, a1, a2 and a7. Step the ecall using Step instruction. Control enters xv6, which performs the request and returns to the program. Inspect the output and a0 after the call returns. Continue to the second ecall. Inspect a0 and a7, then choose Continue to finish the process.",
+  "experiment": {
+    "task": "Change only the message text to Assembly works! (keep the newline) and start debugging again. What value should a2 contain immediately before write? Inspect the registers, step the ecall, check the output, then continue through exit.",
+    "hint": "The assembler calculates message_length again. Count the message bytes, including the newline."
+  },
+  "independentTask": [
+    "Change the message to Hi! followed by the same newline escape, and replace message_length only on the li a2 line with 4. Predict the output. Start debugging, step the write, and check the four bytes.",
+    "Change the message to Bye! followed by the newline escape, keeping the explicit length 4. Repeat the experiment. Observe exactly Bye! with no newline.",
+    "Restore message_length on the li a2 line. Repeat the experiment and check the complete five-byte output, including LF."
+  ],
+  "explanation": [
+    "The register a1 holds an address, not the message itself. a2 tells xv6 how many bytes to write. a7 selects the requested service. These conventions belong to this operating system, not to the ADD instruction or a universal RISC-V syscall table. Here write is 16 and exit is 2; other environments may use different conventions.",
+    "With the unchanged source, the write requests 15 bytes, and a0 is 15 after a successful full write. Before the second ecall, the program has put 0 in a0 and 2 in a7. This asks xv6 to finish the process with status 0. It does not print the registers. The exit request does not return to the user program.",
+    "The operating system prepares the environment and handles output and exit. Your instructions perform the program's work. In the next lesson, we will focus on what happens inside the processor during an addition, while keeping the complete program visible."
+  ]
+}

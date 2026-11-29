@@ -213,6 +213,7 @@ export function createSourceEditor(
           ...debug,
           activeLine: null,
           breakpoints: [],
+          regions: [],
         });
       for (const effect of transaction.effects)
         if (effect.is(setDebug))
@@ -224,17 +225,13 @@ export function createSourceEditor(
   });
   function debugValue(state, config) {
     const line = config.activeLine;
-    return {
-      ...config,
-      decorations:
-        line > 0 && line <= state.doc.lines
-          ? Decoration.set([
-              Decoration.line({ class: "cm-execution-line" }).range(
-                state.doc.line(line).from,
-              ),
-            ])
-          : Decoration.none,
-    };
+    const decorations = [];
+    if (line > 0 && line <= state.doc.lines)
+      decorations.push(Decoration.line({ class: "cm-execution-line" }).range(state.doc.line(line).from));
+    for (const region of config.regions ?? [])
+      for (let n = region.start; n <= Math.min(region.end, state.doc.lines); n++)
+        decorations.push(Decoration.line({ class: "cm-program-" + region.name }).range(state.doc.line(n).from));
+    return { ...config, decorations: Decoration.set(decorations, true) };
   }
   class BreakpointMarker extends GutterMarker {
     constructor(line, selected, disabled) {
@@ -429,8 +426,9 @@ export function createSourceEditor(
       activeLine = null,
       breakpoints = [],
       disabled = false,
+      regions = [],
     } = {}) {
-      debug = { activeLine, breakpoints: [...breakpoints], disabled };
+      debug = { activeLine, breakpoints: [...breakpoints], disabled, regions };
       const focused = view.dom.querySelector(".cm-breakpoint-button:focus");
       const line = focused?.dataset.breakpointLine;
       view.dispatch({ effects: setDebug.of(debug) });

@@ -17,6 +17,7 @@ import { createSourceEditor } from "./editor.js";
 import { setupWorkbench } from "./workspace.js";
 import { debuggerMarkup } from "./debugger.js";
 import { completion, setComplete, renderCompletion } from "./home.js";
+import { callLines, programRegions } from "./program-structure.js";
 import toolCopy from "./tool-context-copy.js";
 const feedback = toolCopy.lessonFeedback;
 export function createWorkbench(
@@ -56,7 +57,8 @@ export function createWorkbench(
     predictionAtRun = "",
     debugFinalState = null,
     currentPc = null,
-    observationWhen = "";
+    observationWhen = "",
+    lastStep = null;
   let session = null;
   const tabDrafts = new Map();
   const caseRecords = new Map();
@@ -79,6 +81,7 @@ export function createWorkbench(
       onBreakpoints(selection) {
         session?.setBreakpoints(selection);
         lineNumbers();
+        if (lesson.id === "program-structure") publishView();
       },
       onWatches(watches) {
         session?.setWatches(watches);
@@ -178,6 +181,7 @@ export function createWorkbench(
       activeLine,
       breakpoints: debuggerPanel.getBreakpoints().lines,
       disabled: busy || batch,
+      regions: lesson.id === "program-structure" ? programRegions(source.value) : [],
     });
   }
   function sizeEditor() {
@@ -210,6 +214,8 @@ export function createWorkbench(
       stale: builtFingerprint !== null && fingerprint() !== builtFingerprint,
       pins: [...debuggerPanel.pins],
       state,
+      lastStep,
+      breakpoints: debuggerPanel.getBreakpoints(),
       observationWhen,
       paused,
       busy,
@@ -686,6 +692,7 @@ export function createWorkbench(
         lesson.kind === "program" ? output : learnerOutput(output, true);
     } else if (event.type === "snapshot") {
       currentPc = event.pc;
+      lastStep = event.trace ?? null;
       if (event.complete) debugFinalState = event.state;
       showState(event.state, event.when);
       $("step-observations").hidden = false;
@@ -813,6 +820,7 @@ export function createWorkbench(
       clearState("No completed register snapshot. Check the diagnostics.");
       diagnostics(event.message, true);
       status(feedback.errorStatus, "Error", true);
+      publishView();
     } else if (event.type === "stopped") {
       busy = false;
       paused = false;
@@ -842,6 +850,7 @@ export function createWorkbench(
     builtInfo = null;
     debugFinalState = null;
     trace = [];
+    lastStep = null;
     activeLine = null;
     paused = false;
     busy = true;
@@ -937,7 +946,7 @@ export function createWorkbench(
   }
   $("run").addEventListener("click", () => startRun());
   $("debug").addEventListener("click", () => {
-    workbench.inspect("debugger");
+    if (lesson.id !== "program-structure") workbench.inspect("debugger");
     startRun(true, true);
   });
   $("step").addEventListener("click", () => {
@@ -964,12 +973,26 @@ export function createWorkbench(
     session.stop();
     controls();
   });
+  function selectProgramBreakpoints() {
+    if (lesson.id !== "program-structure") return;
+    for (const line of callLines(source.value))
+      if (!debuggerPanel.getBreakpoints().lines.includes(line)) debuggerPanel.toggleLine(line);
+  }
+  for (const [index, name] of ["write", "exit"].entries()) {
+    $("program-break-" + name)?.addEventListener("change", () => {
+      if (lesson.id !== "program-structure") return;
+      const line = callLines(source.value)[index];
+      if (line) debuggerPanel.toggleLine(line);
+      publishView();
+    });
+  }
   function onSourceChange() {
     if (busy || paused) {
       session.stop();
       activeLine = null;
     }
     debuggerPanel.sourceChanged();
+    selectProgramBreakpoints();
     if (!curriculum) undoSource = null;
     updateRestoreLabel();
     saveDraft();
@@ -1163,6 +1186,7 @@ export function createWorkbench(
       undoSource = source.value;
       source.value = fallback;
     }
+    selectProgramBreakpoints();
     updateRestoreLabel();
     saveDraft();
     completeSource();
@@ -1301,8 +1325,9 @@ export function createWorkbench(
     });
   }
   source.value = restoreDraft(lesson.starter);
+  selectProgramBreakpoints();
   if (curriculum) restoreUndo();
-  if (lesson.id === "system-calls" || (lesson.kind === "program" && !["meet-the-machine", "source-to-machine"].includes(lesson.id)))
+  if (lesson.id === "system-calls" || (lesson.kind === "program" && !["meet-the-machine", "source-to-machine", "program-structure"].includes(lesson.id)))
     workbench.inspect("output");
   startingState();
   completeSource();
@@ -1420,6 +1445,7 @@ export function createWorkbench(
       output,
       serial,
       trace,
+      lastStep,
       predictionAtRun,
       debugFinalState,
       currentPc,
@@ -1451,6 +1477,7 @@ export function createWorkbench(
       output,
       serial,
       trace,
+      lastStep,
       predictionAtRun,
       debugFinalState,
       currentPc,
@@ -1465,6 +1492,7 @@ export function createWorkbench(
     busy = false;
     paused = false;
     batch = false;
+    selectProgramBreakpoints();
     activeLine = null;
     $("editor-context").textContent =
       activity === "challenge" ? "Exercise" : "Example";

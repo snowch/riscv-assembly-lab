@@ -42,6 +42,8 @@ const sourceLesson = JSON.parse(
 sourceLesson.starter = await readFile(
   new URL("../content/opening/source-to-machine.s", import.meta.url), "utf8",
 );
+const programLesson = JSON.parse(await readFile(new URL("../content/opening/program-structure.json", import.meta.url), "utf8"));
+programLesson.starter = await readFile(new URL("../site/hello.s", import.meta.url), "utf8");
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -187,18 +189,19 @@ function validate() {
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, machineLesson, sourceLesson]) {
+for (const lesson of [...lessons, machineLesson, sourceLesson, programLesson]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;
-  const opening = machine || instructionLesson;
+  const programStructure = lesson === programLesson;
+  const opening = machine || instructionLesson || programStructure;
   lesson.ui = {
     stack: index >= lessons.findIndex((l) => l.id === "calls-and-returns"),
     signed: index >= lessons.findIndex((l) => l.id === "signed-readings"),
     hex: index >= lessons.findIndex((l) => l.id === "hexadecimal"),
   };
-  const previous = machine ? { id: "hello-world", title: "Run your first RISC-V program" } : instructionLesson ? machineLesson : lessons[index - 1],
-    next = machine ? sourceLesson : instructionLesson ? lessons[0] : lessons[index + 1];
+  const previous = machine ? { id: "hello-world", title: "Run your first RISC-V program" } : instructionLesson ? machineLesson : programStructure ? sourceLesson : index === 0 ? programLesson : lessons[index - 1],
+    next = machine ? sourceLesson : instructionLesson ? programLesson : programStructure ? lessons[0] : lessons[index + 1];
   const body = `<div class="course-layout"><main id="main"${opening ? ' class="machine-lesson"' : ""}>${opening ? "" : navigation(lesson)}<div class="intro"><h1>${escape(lesson.title)}</h1><p>${inline(lesson.summary)}</p>${lesson.id === "addition" ? '<p class="optional-guide">Optional guide: <a href="../../using-the-workbench/">Using the workbench</a></p>' : ""}</div>
  ${lesson.id === "riscv-and-arm" ? transferGuideMarkup(transferGuide) : ""}
  <section class="lesson-guide" aria-label="Before you run">${paragraphs(lesson.before.slice(0, 2))}${operandDiagram(lesson)}${paragraphs(lesson.before.slice(2))}</section>
@@ -230,7 +233,40 @@ ${opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-
     <p id="instruction-observation" role="status">Start stepping to build and observe the current program.</p>
     <div id="instruction-listing" role="region" aria-label="Mapped machine instructions" tabindex="0"></div>
     <p id="instruction-output" hidden><strong>Console output</strong> <span></span></p>
-   </section>` : "",
+   </section>` : programStructure ? `<section id="program-state" aria-labelledby="program-state-heading">
+  <h2 id="program-state-heading">Program structure and observed state</h2>
+  <p>Source region captions match the highlights in the editable source. They are not instructions.</p>
+  <ul id="program-regions"></ul>
+  <fieldset class="program-breakpoints"><legend>Pause before a system call</legend>
+    <label><input id="program-break-write" type="checkbox"> Before write <code id="program-address-write">Not resolved</code></label>
+    <label><input id="program-break-exit" type="checkbox"> Before exit <code id="program-address-exit">Not resolved</code></label>
+  </fieldset>
+  <p>Choose Start debugging to build and pause at a selected breakpoint. Addresses are resolved from the linked instructions; changing source reselects the two call lines.</p>
+  <p id="program-observation" role="status">Choose Start debugging to observe the current program.</p>
+  <div class="program-details">
+  <div><h3>Entry and stack</h3><dl><dt>ELF entry</dt><dd><code id="program-elf-entry">—</code></dd><dt>Initial PC</dt><dd><code id="program-initial-pc">—</code></dd><dt>Initial sp</dt><dd><code id="program-initial-sp">—</code></dd><dt>PC</dt><dd><code id="program-pc">—</code></dd><dt>sp</dt><dd><code id="program-sp">—</code></dd></dl></div>
+  <div><h3>Registers at the observed pause</h3>
+  <table class="program-parameters"><thead><tr><th scope="col">Register</th><th scope="col">Value</th><th scope="col">Role</th></tr></thead><tbody>
+  <tr><th scope="row">a0</th><td><code id="program-a0">—</code></td><td id="program-a0-role">Value</td></tr>
+  <tr><th scope="row">a1</th><td><code id="program-a1">—</code></td><td id="program-a1-role">Address</td></tr>
+  <tr><th scope="row">a2</th><td><code id="program-a2">—</code></td><td id="program-a2-role">Value</td></tr>
+  <tr class="program-selector"><th scope="row">a7</th><td><code id="program-a7">—</code></td><td id="program-a7-role">Value</td></tr>
+  </tbody></table></div>
+  </div>
+  <h3>Message data</h3>
+  <dl><dt>Linked message address</dt><dd><code id="program-message-address">—</code></dd><dt>Observed bytes (hex, address order)</dt><dd><code id="program-bytes">Not observed</code></dd><dt>ASCII (LF marks newline)</dt><dd><code id="program-ascii">Not observed</code></dd></dl><p id="program-byte-count"></p>
+  <h3>Program output</h3><pre id="program-observed-output" aria-label="Actual program output"></pre><p id="program-output-detail"></p>
+  <figure class="program-boundary" aria-labelledby="program-boundary-caption">
+    <figcaption id="program-boundary-caption">Conceptual explanation: user program and xv6 inside the emulated machine</figcaption>
+    <div class="program-boundary-grid"><strong>User program</strong><strong>xv6 operating system</strong>
+      <span class="program-write-path">write request</span><span class="program-write-path">Perform write</span>
+      <span class="program-return-path">Return to user instruction</span><span class="program-return-path">Return byte count</span>
+      <span class="program-exit-path">exit request</span><span class="program-exit-path">Finish process; no user return</span>
+    </div>
+    <p>Arrows explain the direction of requests and return; kernel internals are not observed here. Highlighting indicates an observed user pause, not an observed kernel state.</p>
+  </figure>
+</section>
+` : "",
  })}
 ${instructionLesson ? ` <figure class="instruction-build-path">
   <figcaption>From assembly source to a loaded program</figcaption>
@@ -264,7 +300,7 @@ ${instructionLesson ? ` <figure class="instruction-build-path">
     new URL("index.html", dir),
     document(lesson.title, body, {
       styles:
-        instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css"] : machine ? ["../../course/machine-state.css"] : lesson.id === "addition-wraps"
+        programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css"] : machine ? ["../../course/machine-state.css"] : lesson.id === "addition-wraps"
           ? ["../../course/counter-wrap.css"]
           : lesson.id === "riscv-and-arm"
             ? ["../../course/transfer-guide.css"]
@@ -281,7 +317,7 @@ const openingLesson = {
   id: "hello-world",
   title: "Run your first RISC-V program",
 };
-const courseContents = `<p id="course-progress" role="status"></p><details id="course-contents" class="course-contents"><summary>Course contents <span>${lessons.length + 3} lessons</span></summary><div class="course-contents-body"><ol><li><a href="./lessons/${openingLesson.id}/"><strong>${escape(openingLesson.title)}</strong></a><span class="completion-mark" data-completion="${openingLesson.id}" hidden>✓ Complete</span></li><li><a href="./lessons/${machineLesson.id}/"><strong>${escape(machineLesson.title)}</strong></a><span class="completion-mark" data-completion="${machineLesson.id}" hidden>✓ Complete</span></li><li><a href="./lessons/${sourceLesson.id}/"><strong>${escape(sourceLesson.title)}</strong></a><span class="completion-mark" data-completion="${sourceLesson.id}" hidden>✓ Complete</span></li></ol>${MODULES.map(
+const courseContents = `<p id="course-progress" role="status"></p><details id="course-contents" class="course-contents"><summary>Course contents <span>${lessons.length + 4} lessons</span></summary><div class="course-contents-body"><ol><li><a href="./lessons/${openingLesson.id}/"><strong>${escape(openingLesson.title)}</strong></a><span class="completion-mark" data-completion="${openingLesson.id}" hidden>✓ Complete</span></li><li><a href="./lessons/${machineLesson.id}/"><strong>${escape(machineLesson.title)}</strong></a><span class="completion-mark" data-completion="${machineLesson.id}" hidden>✓ Complete</span></li><li><a href="./lessons/${sourceLesson.id}/"><strong>${escape(sourceLesson.title)}</strong></a><span class="completion-mark" data-completion="${sourceLesson.id}" hidden>✓ Complete</span></li><li><a href="./lessons/${programLesson.id}/"><strong>${escape(programLesson.title)}</strong></a><span class="completion-mark" data-completion="${programLesson.id}" hidden>✓ Complete</span></li></ol>${MODULES.map(
   (module) =>
     `<details class="course-module" id="${module.id}"><summary class="module-heading"><span class="module-number">${module.label}</span><span><strong>${escape(module.title)}</strong><span class="module-summary">${escape(module.summary)}</span></span></summary><ol>${lessons
       .filter((l) => l.module === module.id)
