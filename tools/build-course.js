@@ -93,7 +93,7 @@ function document(
 }
 function navigation(current) {
   const module = MODULES.find((m) => m.id === current.module);
-  return `<section class="course-navigation"><div class="course-row"><button id="course-toggle" type="button" aria-expanded="false" aria-controls="course-navigation">Course lessons <span class="course-chevron" aria-hidden="true">${icon("expand_more")}</span></button><span id="course-row-progress"></span><nav class="lesson-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../#${module.id}">${escape(module.title)}</a></li><li><span aria-current="page">${escape(current.title)}</span></li></ol></nav></div><nav id="course-navigation" class="course-menu" aria-label="Course lessons" hidden><a class="course-overview" href="../../">Course overview</a><div class="course-outline-grid">${MODULES.map(
+  return `<section class="course-navigation"><div class="course-row"><button id="course-toggle" type="button" aria-expanded="false" aria-controls="course-navigation">Course lessons <span class="course-chevron" aria-hidden="true">${icon("expand_more")}</span></button><nav class="lesson-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../#${module.id}">${escape(module.title)}</a></li><li><span aria-current="page">${escape(current.title)}</span></li></ol></nav></div><nav id="course-navigation" class="course-menu" aria-label="Course lessons" hidden><a class="course-overview" href="../../">Course overview</a><div class="course-outline-grid">${MODULES.map(
     (group) =>
       `<section><h2>${escape(group.title)}</h2><ol>${lessons
         .filter((l) => l.module === group.id)
