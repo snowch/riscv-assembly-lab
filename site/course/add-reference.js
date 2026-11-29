@@ -88,17 +88,20 @@ export function mountAddReference() {
     set("add-model-alu", stage >= 2 ? `${lhs} + ${rhs} = ${sum}` : "Waiting for operands");
     set("add-model-rd", stage >= 3 ? `${sum} (model)` : "Not written in model");
     set("add-model-registers", `rs1: x${instruction.rs1} (t0) · rs2: x${instruction.rs2} (t1) · rd: x${instruction.rd} (t2)`);
-    $("add-model-prev").disabled = stage === 0;
-    $("add-model-next").disabled = stage === 3;
-    $("add-model-reset").disabled = stage === 0;
-    for (const [index, element] of [...$("add-stage-list").children].entries()) {
-      if (index === stage) element.setAttribute("aria-current","step");
-      else element.removeAttribute("aria-current");
-    }
+    // Keep a focused control in the tab order at either end of the model.
+    // Native disabled would drop keyboard focus when Next reaches the last stage.
+    $("add-model-prev").setAttribute("aria-disabled", String(stage === 0));
+    $("add-model-next").setAttribute("aria-disabled", String(stage === 3));
+    $("add-model-reset").setAttribute("aria-disabled", String(stage === 0));
   }
-  $("add-model-prev").addEventListener("click", () => { stage = Math.max(0,stage-1); drawModel(); });
-  $("add-model-next").addEventListener("click", () => { stage = Math.min(3,stage+1); drawModel(); });
-  $("add-model-reset").addEventListener("click", () => { stage = 0; drawModel(); });
+  function moveStage(next) {
+    if (!current?.before || next < 0 || next > 3 || next === stage) return;
+    stage = next;
+    drawModel();
+  }
+  $("add-model-prev").addEventListener("click", () => moveStage(stage-1));
+  $("add-model-next").addEventListener("click", () => moveStage(stage+1));
+  $("add-model-reset").addEventListener("click", () => moveStage(0));
   return view => {
     panel.hidden = view.context.id !== "add-inside-processor";
     current = observation.update(view);
@@ -125,7 +128,7 @@ export function mountAddReference() {
       view.badge === "Error" ? "Build or execution failed. Check the diagnostics." :
       view.build && !instruction ? "Explanation unavailable: the linked source does not contain the supported ADD with t0, t1 and t2." :
       view.busy ? "Running the current program…" :
-      instruction && pc === instruction.address ? "Paused before ADD. Predict the destination, then step one machine instruction." :
+      instruction && pc === instruction.address ? "Paused before ADD. Predict the value t2 will contain after ADD. Step instruction once and compare it with the After ADD column." :
       after && pc === after.pc ? "Observed one machine instruction after ADD." :
       after ? "The table retains the recorded before/after ADD pauses, not exit register values." :
       before ? "Before-ADD observation recorded. Step ADD at its breakpoint to observe the result." :

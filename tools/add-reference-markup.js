@@ -12,9 +12,9 @@ export function addReferenceMarkup() {
   <table class="add-observed-table"><caption>Register file · actual debugger pauses</caption>
     <thead><tr><th scope="col">Register</th><th scope="col">Before ADD</th><th scope="col">After ADD</th></tr></thead>
     <tbody>${[["pc","PC"],["t0","t0 (x5)"],["t1","t1 (x6)"],["t2","t2 (x7)"]].map(([id,label]) =>
-      `<tr><th scope="row">${label}</th><td><code id="add-before-${id}">—</code></td><td><code id="add-after-${id}">—</code></td></tr>`).join("")}</tbody>
+      `<tr><th scope="row">${label}</th><td><code id="add-before-${id}">—</code>${id === "t2" ? '<small class="add-prior-label">Prior value</small>' : ""}</td><td><code id="add-after-${id}">—</code></td></tr>`).join("")}</tbody>
   </table>
-  <p>The program has not set t2 before ADD: observe its prior value rather than assuming zero. After ADD stays blank until a real before/after step has been observed. The last observed register values are not printed output.</p>
+  <p>The starting program does not initialise t2 before ADD. Its prior value is a real observation, not necessarily zero. ADD overwrites it regardless of that value. After ADD stays blank until a real step has been observed. The last observed register values are not printed output.</p>
   <div class="add-encoding">
     <h3>Linked instruction</h3><dl><dt>Encoded word</dt><dd><code id="add-machine-word">—</code></dd><dt>Bytes in address order</dt><dd><code id="add-machine-bytes">—</code></dd></dl>
     <p>Register operand fields (from the linked word):</p>
@@ -24,8 +24,11 @@ export function addReferenceMarkup() {
     <figcaption id="add-model-caption"><strong>Illustration of this instruction, not hardware timing.</strong> Model controls do not execute or reverse the program.</figcaption>
     <p id="add-model-unavailable">Pause at a supported ADD to obtain the model's actual inputs.</p>
     <div id="add-model" hidden>
-      <ol id="add-stage-list" aria-label="Conceptual stages"><li>Decode</li><li>Read</li><li>Add</li><li>Write-back</li></ol>
-      <p id="add-stage-label" role="status"></p>
+      <div class="add-stage-header">
+        <p id="add-stage-label" role="status"></p>
+        <div class="add-model-controls" role="group" aria-label="Conceptual model controls"><button type="button" id="add-model-prev">Previous</button><button type="button" id="add-model-next">Next</button><button type="button" id="add-model-reset">Reset</button></div>
+      </div>
+      <p id="add-model-description" aria-live="polite"></p>
       <div class="add-datapath" aria-label="Conceptual ADD datapath">
         <div class="add-decode add-model-node"><strong>Decoded ADD</strong><span id="add-model-registers"></span></div>
         ${downArrow}
@@ -41,8 +44,6 @@ export function addReferenceMarkup() {
         ${downArrow}
         <div class="add-model-node add-destination"><strong>Register file · t2 / x7</strong><span id="add-model-rd">Not written in model</span></div>
       </div>
-      <p id="add-model-description" aria-live="polite"></p>
-      <div class="add-model-controls" aria-label="Conceptual model controls"><button type="button" id="add-model-prev">Previous</button><button type="button" id="add-model-next">Next</button><button type="button" id="add-model-reset">Reset</button></div>
     </div>
   </figure>
   <p id="add-output" hidden></p>

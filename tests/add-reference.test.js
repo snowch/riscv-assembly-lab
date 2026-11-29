@@ -55,3 +55,20 @@ test("unsupported operand changes, unrelated operation and ambiguous source cann
   assert.equal(modelSum(0x7fffffffffffffffn,1n),"-9223372036854775808");
   await assert.rejects(build(starter.replace("add t2","invalid_instruction t2"),lesson));
 });
+
+test("real ADD overwrites a separately initialized destination and leaves both sources unchanged",async()=>{
+  for(const [setup,prior] of [["addi t2, x0, 99",99n],["li t2, -9223372036854775808",-9223372036854775808n]]){
+    const source=starter.replace("    add t2, t0, t1","    "+setup+"\n    add t2, t0, t1");
+    const b=await build(source,lesson);
+    const add=decodeReferenceAdd(b,source);
+    assert.equal(add.word,0x006283b3);
+    const {vm}=execute(b.elf,{debugEntry:b.entry});
+    try{
+      pause(vm,add.address);
+      assert.deepEqual([5,6,7].map(i=>BigInt.asIntN(64,vm.read_register(i))),[7n,5n,prior]);
+      vm.run_cycles(1);
+      assert.equal(vm.read_pc(),add.address+4n);
+      assert.deepEqual([5,6,7].map(i=>vm.read_register(i)),[7n,5n,12n]);
+    }finally{vm.free();}
+  }
+});

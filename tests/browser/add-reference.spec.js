@@ -33,6 +33,76 @@ async function after(page,a,b,sum){
   await expect(field(page,"after-t1")).toHaveText(String(b));
   await expect(field(page,"after-t2")).toHaveText(String(sum));
 }
+async function checkModelGeometry(page){
+  expect(await page.evaluate(()=>{
+    const group=document.querySelector(".add-model-controls").getBoundingClientRect();
+    const desc=document.querySelector("#add-model-description").getBoundingClientRect();
+    const diagram=document.querySelector(".add-datapath").getBoundingClientRect();
+    const stage=document.querySelector("#add-stage-label").getBoundingClientRect();
+    return group.bottom<=desc.top+1 && desc.bottom<=diagram.top+1 &&
+      stage.bottom<=diagram.top+1 && group.width>0 &&
+      document.querySelectorAll(".add-model-controls").length===1 &&
+      document.documentElement.scrollWidth<=innerWidth &&
+      [...document.querySelectorAll(".add-observed-table td code")].every(c=>c.getBoundingClientRect().width<=c.parentElement.getBoundingClientRect().width+1 && c.scrollWidth<=c.clientWidth+1);
+  })).toBe(true);
+  expect(await page.locator(".add-datapath").evaluate(el=>{
+    const children=[...el.children];
+    return children.slice(1).every((child,i)=>child.getBoundingClientRect().top>=children[i].getBoundingClientRect().bottom-.5);
+  })).toBe(true);
+  await expect(page.locator(".add-observed-table caption")).toContainText("actual debugger pauses");
+  await expect(page.locator("#add-model-caption")).toContainText("not hardware timing");
+  await expect(page.locator("#step")).toHaveText("Step instruction");
+}
+async function capture(page,moment){
+  for(const width of [360,768,1024,1440]){
+    await page.setViewportSize({width,height:1000});
+    for(const theme of ["light","dark"]){
+      await setTheme(page,theme);
+      await page.locator(".cm-execution-line").scrollIntoViewIfNeeded();
+      await page.locator(".cm-scroller").evaluate(el=>{el.scrollLeft=0;});
+      await expect.poll(()=>page.evaluate(()=>{
+        const line=document.querySelector(".cm-execution-line");
+        const number=document.querySelector("#step-location").textContent.match(/source line (\d+)/)?.[1];
+        const button=document.querySelector(`[data-breakpoint-line="${number}"]`);
+        if(!line||!button)return false;
+        const a=line.getBoundingClientRect(),b=button.getBoundingClientRect();
+        return Math.abs((a.top+a.bottom)-(b.top+b.bottom))<4;
+      }),{timeout:5000}).toBe(true);
+      await checkModelGeometry(page);
+      await expect(page.locator("#complete-program")).toBeHidden();
+      await expect(page.locator("#complete-program-guide")).toBeHidden();
+      await expect(page.locator("#experiment")).toBeVisible();
+      await expect(page.locator("#independent-task")).toBeVisible();
+      await page.screenshot({path:`.artifacts/add-reference-${moment}-${width}-${theme}.png`,fullPage:true});
+    }
+  }
+}
+async function advanceModelByKeyboard(page,width){
+  await page.setViewportSize({width,height:1000});
+  const next=field(page,"model-next");
+  await next.scrollIntoViewIfNeeded();
+  await next.focus();
+  const y=await page.evaluate(()=>scrollY);
+  for(const label of ["2 of 4 · Read operands","3 of 4 · ALU addition","4 of 4 · Write-back"]){
+    await next.press("Enter");
+    await expect(next).toBeFocused();
+    await expect(field(page,"stage-label")).toHaveText(label);
+    await expect(field(page,"model-description")).toBeInViewport();
+    expect(Math.abs(await page.evaluate(()=>scrollY)-y)).toBeLessThan(40);
+    await checkModelGeometry(page);
+  }
+  await expect(next).toHaveAttribute("aria-disabled","true");
+  await next.press("Enter");
+  await expect(next).toBeFocused();
+  await expect(field(page,"stage-label")).toHaveText("4 of 4 · Write-back");
+  await field(page,"model-prev").press("Enter");
+  await expect(field(page,"model-prev")).toBeFocused();
+  await expect(field(page,"model-rd")).toHaveText("Not written in model");
+  await field(page,"model-reset").press("Enter");
+  await expect(field(page,"model-reset")).toBeFocused();
+  await expect(field(page,"model-reset")).toHaveAttribute("aria-disabled","true");
+  await expect(field(page,"stage-label")).toHaveText("1 of 4 · Decode");
+}
 test("complete ADD, real state and separately controlled conceptual model",async({page},info)=>{
   test.setTimeout(180000);
   await page.goto("/lessons/add-inside-processor/");
@@ -42,6 +112,13 @@ test("complete ADD, real state and separately controlled conceptual model",async
   const actualPC=await field(page,"current-pc").textContent();
   const oldT2=await field(page,"before-t2").textContent();
   await expect(field(page,"stage-label")).toHaveText("1 of 4 · Decode");
+  await expect(page.getByRole("region",{name:"Try it"})).toContainText("Predict the value t2 will contain after ADD. Step instruction once and compare it with the After ADD column.");
+  await expect(page.getByRole("region",{name:"Try it"})).toContainText("Choose Continue to finish before changing the source.");
+  await expect(page.locator("#experiment")).toContainText("Compare the actual result with 24, then choose Continue to finish.");
+  if(info.project.name==="desktop"){
+    await capture(page,"before");
+    for(const width of [360,768]) await advanceModelByKeyboard(page,width);
+  }
   await field(page,"model-next").press("Enter");
   await expect(field(page,"model-rs1")).toHaveText("7");
   await expect(field(page,"model-rs2")).toHaveText("5");
@@ -59,30 +136,7 @@ test("complete ADD, real state and separately controlled conceptual model",async
   await after(page,7,5,12);
   for(let i=0;i<3;i++)await field(page,"model-next").click();
   await expect(field(page,"model-rd")).toHaveText("12 (model)");
-  if(info.project.name==="desktop"){
-    for(const width of [360,768,1024,1440]){
-      await page.setViewportSize({width,height:1000});
-      for(const theme of ["light","dark"]){
-        await setTheme(page,theme);
-        // CodeMirror measures visible rows. Bring the editor back into view
-        // after resizing while the separate illustration was in view.
-        await page.locator(".cm-line").filter({hasText:"addi a0, x0, 0"}).scrollIntoViewIfNeeded();
-        await expect.poll(() => page.evaluate(() => {
-          const line = [...document.querySelectorAll(".cm-line")].find(el => el.textContent.trim() === "addi a0, x0, 0");
-          const button = document.querySelector('[data-breakpoint-line="8"]');
-          if (!line || !button) return false;
-          const a = line.getBoundingClientRect(), b = button.getBoundingClientRect();
-          return Math.abs((a.top+a.bottom)-(b.top+b.bottom)) < 4;
-        }), {timeout:5000}).toBe(true);
-        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-        expect(await page.locator(".add-datapath").evaluate(el=>{
-          const children=[...el.children];
-          return children.slice(1).every((child,i)=>child.getBoundingClientRect().top>=children[i].getBoundingClientRect().bottom-.5);
-        })).toBe(true);
-        await page.screenshot({path:`.artifacts/add-reference-${width}-${theme}.png`,fullPage:true});
-      }
-    }
-  }
+  if(info.project.name==="desktop") await capture(page,"after");
   await page.locator("#continue").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
   await expect(field(page,"output")).toHaveText("No console output.");
@@ -134,4 +188,29 @@ test("unsupported instructions, stale edits, undo, draft and cancellation",async
   await page.reload();
   await expect(page.locator("#lesson-complete")).toBeChecked();
   await expect(page.locator("#source")).toHaveValue(starter);
+});
+
+test("explicit prior destination is observed and overwritten, including long signed value",async({page})=>{
+  test.setTimeout(90000);
+  await page.goto("/lessons/add-inside-processor/");
+  const edited=starter.replace("    add t2, t0, t1","    addi t2, x0, 99\n    add t2, t0, t1");
+  await editLine(page,7,"    addi t2, x0, 99\n    add t2, t0, t1");
+  await expect(page.locator("#source")).toHaveValue(edited);
+  await before(page,7,5);
+  await expect(field(page,"before-t2")).toHaveText("99");
+  await expect(field(page,"before-t2").locator("..")).toContainText("Prior value");
+  await after(page,7,5,12);
+  await page.locator("#continue").click();
+  await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+  await editLine(page,7,"    li t2, -9223372036854775808");
+  await expect(page.locator("#source")).toHaveValue(edited.replace("addi t2, x0, 99","li t2, -9223372036854775808"));
+  await before(page,7,5);
+  await expect(field(page,"before-t2")).toHaveText("-9223372036854775808");
+  await page.setViewportSize({width:360,height:1000});
+  await field(page,"before-t2").scrollIntoViewIfNeeded();
+  await checkModelGeometry(page);
+  await expect(field(page,"before-t2")).toBeVisible();
+  await after(page,7,5,12);
+  await page.locator("#continue").click();
+  await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
 });
