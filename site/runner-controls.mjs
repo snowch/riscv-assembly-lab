@@ -206,8 +206,8 @@ async function firstUse() {
     ),
   );
 }
-export async function acquireRunner() {
-  await firstUse();
+export async function acquireRunner({ showIntro = true } = {}) {
+  if (showIntro) await firstUse();
   try {
     return await request("acquire");
   } catch (error) {

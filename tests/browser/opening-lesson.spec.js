@@ -1,0 +1,113 @@
+// Copyright © 2026 Christopher Snow
+import { readFile } from "node:fs/promises";
+import { expect, test } from "@playwright/test";
+import { fillSource } from "./editor-helpers.js";
+import { setTheme } from "./theme-control.js";
+
+const starter = await readFile(new URL("../../site/hello.s", import.meta.url), "utf8");
+const messageSource = (message) => starter.replace("Hello, RISC-V!", message);
+
+test.use({ storageState: { cookies: [], origins: [] } });
+
+test("the course starts with a complete xv6 program and checks actual finished output", async ({ page }) => {
+  test.setTimeout(120000);
+  await page.goto("/");
+  await page.getByRole("link", { name: "Start the course" }).press("Enter");
+  await expect(page).toHaveURL(/\/lessons\/hello-world\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Run your first RISC-V program",
+  );
+  await expect(page.locator("#source")).toHaveValue(starter);
+  const editor = page.getByRole("textbox", { name: "Assembly source: hello.s" });
+  await expect(editor).toHaveAttribute("tabindex", "0");
+  await editor.focus();
+  await editor.press("Escape");
+  await editor.press("Tab");
+  await expect(page.getByRole("button", { name: "Restore starter" })).toBeFocused();
+
+  const run = page.getByRole("button", { name: "Build & Run", exact: true });
+  const output = page.getByLabel("Program output", { exact: true });
+  const status = page.locator("#opening-check-status");
+
+  async function runAndRead(message) {
+    await run.press("Enter");
+    await expect(page.locator("#runner-intro")).toBeHidden();
+    await expect(page.locator("#state-badge")).toHaveText("Finished", { timeout: 45000 });
+    await expect(output).toHaveJSProperty("textContent", message + "\n");
+  }
+
+  await runAndRead("Hello, RISC-V!");
+  await expect(status).toBeEmpty();
+  await fillSource(page, messageSource("Hello, assembly!"));
+  await expect(page.locator("#snapshot-note")).toBeVisible();
+  await runAndRead("Hello, assembly!");
+  await expect(status).toBeEmpty();
+
+  // Including the target text in source is insufficient for completion.
+  await fillSource(page, messageSource("Hi!") + "\n# Assembly works!\n");
+  await runAndRead("Hi!");
+  await expect(status).toBeEmpty();
+
+  const correct = messageSource("Assembly works!");
+  await fillSource(page, correct);
+  await fillSource(page, correct.replace('"Assembly works!\\n"', "Hello"));
+  await expect(page.locator("#snapshot-note")).toBeVisible();
+  await run.press("Enter");
+  await expect(page.locator("#state-badge")).toHaveText("Error", { timeout: 45000 });
+  await expect(page.locator("#diagnostic-lines")).toContainText("hello.s:4: Error");
+  await expect(output).toBeEmpty();
+  await expect(status).toBeEmpty();
+  await page.locator(".cm-content").press("Control+z");
+  await expect(page.locator("#source")).toHaveValue(correct);
+  await runAndRead("Assembly works!");
+  await expect(status).toHaveText("Practical check complete. Saved in this browser.");
+
+  await page.reload();
+  await expect(page.locator("#source")).toHaveValue(correct);
+  await expect(status).toContainText("Practical check complete");
+  await page.goto("/");
+  await page.locator("#course-contents > summary").click();
+  await expect(page.locator('[data-completion="hello-world"]')).toBeVisible();
+});
+
+test("opening diagram keeps arrows between labelled stages at review widths", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "This test sets all review viewport widths.");
+  await page.goto("/lessons/hello-world/");
+  await expect(page.locator("#run")).toBeEnabled();
+  for (const width of [360, 768, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    for (const theme of ["light", "dark"]) {
+      await setTheme(page, theme);
+      const geometry = await page.locator(".execution-path").evaluate((figure) => {
+        const items = [...figure.querySelectorAll("li")];
+        const compact = matchMedia("(max-width: 60rem)").matches;
+        return {
+          fitsPage: document.documentElement.scrollWidth <= innerWidth,
+          fitsArrows: items.slice(0, -1).every((item, index) => {
+            const arrow = item.querySelector("svg").getBoundingClientRect();
+            const before = item.getBoundingClientRect();
+            const after = items[index + 1].getBoundingClientRect();
+            return compact
+              ? arrow.top >= before.bottom - 1 && arrow.bottom <= after.top + 1
+              : arrow.left >= before.right - 1 && arrow.right <= after.left + 1;
+          }),
+          fitsLabels: items.every((item) => {
+            const box = item.getBoundingClientRect();
+            return [...item.querySelectorAll("span:not(.execution-write)")].every((label) => {
+              const content = document.createRange();
+              content.selectNodeContents(label);
+              const bounds = content.getBoundingClientRect();
+              return bounds.left >= box.left && bounds.right <= box.right &&
+                bounds.top >= box.top && bounds.bottom <= box.bottom;
+            });
+          }),
+        };
+      });
+      expect(geometry).toEqual({ fitsPage: true, fitsArrows: true, fitsLabels: true });
+      await page.screenshot({
+        path: `.artifacts/opening-${width}-${theme}.png`,
+        fullPage: true,
+      });
+    }
+  }
+});

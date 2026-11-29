@@ -1,8 +1,8 @@
 # RISC-V Assembly Lab
 
-[Open the course](https://snowch.github.io/riscv-assembly-lab/) · [Start with addition](https://snowch.github.io/riscv-assembly-lab/lessons/addition/) · [Hello World](https://snowch.github.io/riscv-assembly-lab/lessons/hello-world/) · [Playground](https://snowch.github.io/riscv-assembly-lab/playground/)
+[Open the course](https://snowch.github.io/riscv-assembly-lab/) · [Start with Hello World](https://snowch.github.io/riscv-assembly-lab/lessons/hello-world/) · [Playground](https://snowch.github.io/riscv-assembly-lab/playground/)
 
-A complete core course in reading, writing and running RISC-V assembly, adapted with the author's permission from [Assembly Lab](https://snowch.github.io/assembly-lab/). The 60 short lessons cover first instructions, register readings, range checks, masks, branches, loops, memory, arrays, multiplication, functions, debugging, C, real xv6 programs and bare-metal boot, followed by three further readings.
+A complete core course in reading, writing and running RISC-V assembly, adapted with the author's permission from [Assembly Lab](https://snowch.github.io/assembly-lab/). The course opens with a complete xv6 program. The other 60 lessons and further readings cover first instructions, register readings, range checks, masks, branches, loops, memory, arrays, multiplication, functions, debugging, C, xv6 and bare-metal boot.
 
 The learner edits the relevant code. Supplied entry, capture and exit code stays behind **View complete program**. Predictions are checked against executed results; each programming challenge runs the same submitted code on fresh cases. No source interpreter or scripted result substitutes for machine execution.
 
@@ -44,7 +44,7 @@ There is no compiler server, account, CDN dependency, SharedArrayBuffer or speci
 
 ## Course and authoring
 
-`content/*.json` holds the canonical prose, code, predictions, fixtures, hints and exercises. `tools/build-course.js` validates it and generates the static course overview and every lesson page. Module lists, routes and published counts are generated from actual data. The core complete-program lesson has learners write their own xv6 entry, message data, helper and exit. The original Hello World remains available as an optional preview.
+`content/*.json` holds the canonical prose, code, predictions, fixtures, hints and exercises. `tools/build-course.js` validates it and generates the static course overview and the structured lesson pages. Module lists, routes and published counts are generated from actual data. The core complete-program lesson has learners write their own xv6 entry, message data, helper and exit. The course opens with the complete, editable xv6 Hello World program. The canonical starter is in `site/hello.s`.
 
 The optional [Using the workbench](https://snowch.github.io/riscv-assembly-lab/using-the-workbench/) guide is generated from `content/guides/workbench.json` and displays addition's canonical starter. It is linked from the home page, first lesson and editor help, and stays outside lesson progression and completion.
 

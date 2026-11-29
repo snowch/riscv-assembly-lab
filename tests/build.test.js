@@ -31,11 +31,13 @@ function execute(elf) {
 const kernel = await readFile(new URL('../site/images/kernel', import.meta.url));
 const disk = await readFile(new URL('../site/images/fs.img', import.meta.url));
 test('GNU as + ld produce real RISC-V ELF; fresh xv6 guests execute edited text', async () => {
-  for (const message of ['Hello, RISC-V!', 'A different message!']) {
+  for (const message of ['Hello, RISC-V!', 'Hello, assembly!', 'Assembly works!', 'Hi!']) {
     const built = await buildProgram(source.replace('Hello, RISC-V!', message), inputs, factories);
     assert.equal(built.elf[0], 127);
     assert.equal(new DataView(built.elf.buffer).getUint16(18, true), 243);
-    assert.ok(execute(built.elf).includes('\n' + message + '\n__DONE__'));
+    const serial = execute(built.elf).replaceAll('\r', '');
+    const programOutput = serial.match(/\$ workbench; echo __DONE__\n([\s\S]*?)__DONE__/);
+    assert.equal(programOutput?.[1], message + '\n');
   }
   assert.deepEqual(disk, await readFile(new URL('../site/images/fs.img', import.meta.url)), 'base disk must remain unchanged');
 });
@@ -49,4 +51,16 @@ test('missing entry and undefined symbols fail linking', async () => {
 test('empty and excessive source fail before the assembler', async () => {
   await assert.rejects(buildProgram('', inputs, factories), /Enter an assembly/);
   await assert.rejects(buildProgram('#'.repeat(65537), inputs, factories), /64 KiB/);
+});
+test('opening lesson sources and generated pages have no Mermaid content', async () => {
+  for (const file of [
+    'tools/build-course.js',
+    'site/app.js',
+    'site/index.html',
+    'site/lessons/hello-world/index.html',
+    'site/lessons/hello-world/lesson.css',
+  ]) {
+    const text = await readFile(new URL('../' + file, import.meta.url), 'utf8');
+    assert.doesNotMatch(text, /(?:mermaid|\.mmd\b)/i, file);
+  }
 });

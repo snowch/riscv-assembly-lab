@@ -289,7 +289,9 @@ export function createSourceEditor(
       update.startState.field(debugField) !== update.state.field(debugField),
     initialSpacer: () => new SpacerMarker(),
   });
+  const originalTabIndex = textarea.getAttribute("tabindex");
   const attributes = {
+    ...(originalTabIndex === null ? {} : { tabindex: originalTabIndex }),
     "aria-label": textarea.getAttribute("aria-label") ?? "Lesson source",
     "aria-describedby": textarea.getAttribute("aria-describedby") ?? "",
     spellcheck: "false",
@@ -460,7 +462,8 @@ export function createSourceEditor(
       view.destroy();
       textarea.hidden = false;
       textarea.style.display = originalDisplay;
-      textarea.removeAttribute("tabindex");
+      if (originalTabIndex === null) textarea.removeAttribute("tabindex");
+      else textarea.setAttribute("tabindex", originalTabIndex);
     },
   };
 }
