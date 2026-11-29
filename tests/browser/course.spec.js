@@ -449,3 +449,32 @@ test("the Pico 2 guide builds a UF2 from edited assembly in the browser", async 
   await source.fill(starter);
   await expect(output).toBeHidden();
 });
+
+test("home artwork fills the tablet introduction column and moves below contents on phones", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "This test exercises the breakpoint by resizing.");
+  await page.goto("/");
+  const art = page.locator(".home-hero-art");
+  const hero = page.locator(".home-hero");
+  const copy = page.locator(".home-hero-copy");
+  const contents = page.locator("#course-contents");
+
+  for (const theme of ["light", "dark"]) {
+    await setTheme(page, theme);
+    for (const width of [1440, 1000, 768, 651, 650, 360, 768]) {
+      await page.setViewportSize({ width, height: 1000 });
+      if (width > 650) {
+        await expect(hero.locator(".home-hero-art")).toBeVisible();
+        const [artBox, copyBox] = await Promise.all([art.boundingBox(), copy.boundingBox()]);
+        expect(artBox.x).toBeGreaterThanOrEqual(copyBox.x + copyBox.width);
+      } else {
+        await expect(art).toHaveClass(/after-choices/);
+        const [artBox, contentsBox] = await Promise.all([art.boundingBox(), contents.boundingBox()]);
+        expect(artBox.y).toBeGreaterThanOrEqual(contentsBox.y + contentsBox.height);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      if ([360, 768, 1440].includes(width)) {
+        await page.screenshot({ path: `.artifacts/home-art-${width}-${theme}.png`, fullPage: true });
+      }
+    }
+  }
+});
