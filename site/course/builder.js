@@ -129,7 +129,7 @@ async function disassemble(
   m.FS.writeFile("program.elf", bytes);
   m.FS.writeFile("program.s", source);
   m.FS.writeFile("lesson.c", fragment);
-  const instructionLesson = ["source-to-machine", "add-inside-processor"].includes(lesson.id);
+  const instructionLesson = ["source-to-machine", "add-inside-processor", "focus-on-instructions"].includes(lesson.id);
   const status = m.callMain([
     "-d",
     ...(instructionLesson ? ["--show-raw-insn", "-M", "no-aliases"] : ["--no-show-raw-insn"]),

@@ -17,6 +17,7 @@ import { createSourceEditor } from "./editor.js";
 import { setupWorkbench } from "./workspace.js";
 import { debuggerMarkup } from "./debugger.js";
 import { completion, setComplete, renderCompletion } from "./home.js";
+import { focusLessonId, focusRegions, containsLine, regionLabel } from "./source-folding.js";
 import { addLine } from "./add-reference.js";
 import { callLines, programRegions } from "./program-structure.js";
 import toolCopy from "./tool-context-copy.js";
@@ -68,6 +69,11 @@ export function createWorkbench(
   const mountEditor = () =>
     createSourceEditor($("source"), {
       language: lesson.language,
+      foldRegions: lesson.id === focusLessonId ? focusRegions : undefined,
+      onFoldsChanged() {
+        renderFoldingControls();
+        sizeEditor();
+      },
       onChange: onSourceChange,
       onToggleBreakpoint(line) {
         if (busy || batch) return;
@@ -177,18 +183,49 @@ export function createWorkbench(
       return fallback;
     }
   }
-  function lineNumbers() {
+  function lineNumbers(revealLine = paused ? activeLine : null) {
+    if (lesson.id === focusLessonId && revealLine) {
+      const folds = source.folds;
+      const hidden = folds.find(region => region.folded && containsLine(region, revealLine));
+      if (hidden) {
+        source.setFolds(folds.filter(region => region.folded && region !== hidden).map(region => region.id));
+        $("source-fold-status").textContent = `${hidden.label} expanded to show the next instruction.`;
+      }
+    }
     source.renderState({
       activeLine,
       breakpoints: debuggerPanel.getBreakpoints().lines,
       disabled: busy || batch,
       regions: lesson.id === "program-structure" ? programRegions(source.value) : [],
     });
+    renderFoldingControls(revealLine);
+  }
+  function renderFoldingControls(revealLine = paused ? activeLine : null) {
+    const controls = $("source-folding");
+    if (!controls) return;
+    controls.hidden = lesson.id !== focusLessonId;
+    if (controls.hidden) return;
+    const regions = source.folds;
+    const toggle = $("focus-source");
+    const folded = regions.some(region => region.folded);
+    toggle.setAttribute("aria-pressed", String(folded));
+    toggle.disabled = !regions.length;
+    for (const id of ["entry","exit"]) {
+      const button = $("fold-" + id);
+      const region = regions.find(candidate => candidate.id === id);
+      button.hidden = !region;
+      if (!region) continue;
+      const current = containsLine(region, revealLine);
+      button.setAttribute("aria-expanded", String(!region.folded));
+      button.setAttribute("aria-disabled", String(current));
+      button.textContent = `${region.folded ? "Expand" : "Fold"} ${regionLabel(region)}${current ? " · next instruction" : ""}`;
+    }
+    $("source-fold-unavailable").hidden = Boolean(regions.length);
   }
   function sizeEditor() {
     const style = getComputedStyle(source.contentDOM);
     const height =
-      source.value.split("\n").length * parseFloat(style.lineHeight) +
+      source.visibleLineCount * parseFloat(style.lineHeight) +
       parseFloat(style.paddingTop) +
       parseFloat(style.paddingBottom) +
       2;
@@ -227,7 +264,7 @@ export function createWorkbench(
   function completeSource() {
     const program = makeProgram(source.value, lesson, fixture());
     const bareMetal = lesson.target === "bare-metal";
-    $("download-elf").hidden = !bareMetal && lesson.id !== "source-to-machine";
+    $("download-elf").hidden = !bareMetal && !["source-to-machine", focusLessonId].includes(lesson.id);
     const outputLabel = bareMetal ? "UART output" : "Program output";
     $("program-output-label").textContent = outputLabel;
     $("console").setAttribute("aria-label", outputLabel);
@@ -728,7 +765,7 @@ export function createWorkbench(
         $("run-status").textContent = event.complete
           ? "Your code finished. The supplied reporter runs next."
           : `Paused · PC ${event.pc} · ${instruction?.text ?? event.nextInstruction ?? ""}`;
-      lineNumbers();
+      lineNumbers(activeLine);
       if (activeLine > 0)
         source.scrollToLine(activeLine, { contained: !curriculum });
       $("trace-list").replaceChildren(
@@ -947,7 +984,7 @@ export function createWorkbench(
   }
   $("run").addEventListener("click", () => startRun());
   $("debug").addEventListener("click", () => {
-    if (!["program-structure", "add-inside-processor"].includes(lesson.id)) workbench.inspect("debugger");
+    if (!["program-structure", "add-inside-processor", focusLessonId].includes(lesson.id)) workbench.inspect("debugger");
     startRun(true, true);
   });
   $("step").addEventListener("click", () => {
@@ -994,7 +1031,32 @@ export function createWorkbench(
     if (line) debuggerPanel.toggleLine(line);
     publishView();
   });
+  $("focus-source")?.addEventListener("click", () => {
+    if (lesson.id !== focusLessonId) return;
+    const regions = source.folds;
+    const opening = regions.some(region => region.folded);
+    source.setFolds(opening ? [] : regions.filter(region =>
+      !paused || !containsLine(region, activeLine)).map(region => region.id));
+    $("source-fold-status").textContent = opening ? "Full source expanded." :
+      regions.some(region => paused && containsLine(region, activeLine))
+        ? "The region containing the next instruction stays expanded." : "Entry and exit folded.";
+    renderFoldingControls();
+  });
+  for (const id of ["entry","exit"])
+    $("fold-" + id)?.addEventListener("click", () => {
+      if (lesson.id !== focusLessonId) return;
+      const regions = source.folds;
+      const region = regions.find(candidate => candidate.id === id);
+      if (!region || (paused && containsLine(region, activeLine))) return;
+      source.setFolds(regions.filter(candidate => candidate.id === id ? !candidate.folded : candidate.folded).map(candidate => candidate.id));
+      $("source-fold-status").textContent = `${region.label} ${region.folded ? "expanded" : "folded"}.`;
+      renderFoldingControls();
+    });
   function onSourceChange() {
+    if (lesson.id === focusLessonId) {
+      source.setFolds([]);
+      $("source-fold-status").textContent = "";
+    }
     if (busy || paused) {
       session.stop();
       activeLine = null;
@@ -1032,7 +1094,7 @@ export function createWorkbench(
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
       event.preventDefault();
-      $(["meet-the-machine", "source-to-machine"].includes(lesson.id) ? "step" : "run").click();
+      $(["meet-the-machine", "source-to-machine", focusLessonId].includes(lesson.id) ? "step" : "run").click();
     }
   });
   if (curriculum && lesson.challenge) {
@@ -1335,7 +1397,7 @@ export function createWorkbench(
   source.value = restoreDraft(lesson.starter);
   selectProgramBreakpoints();
   if (curriculum) restoreUndo();
-  if (lesson.id === "system-calls" || (lesson.kind === "program" && !["meet-the-machine", "source-to-machine", "program-structure", "add-inside-processor"].includes(lesson.id)))
+  if (lesson.id === "system-calls" || (lesson.kind === "program" && !["meet-the-machine", "source-to-machine", "program-structure", "add-inside-processor", focusLessonId].includes(lesson.id)))
     workbench.inspect("output");
   startingState();
   completeSource();

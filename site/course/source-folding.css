@@ -1,0 +1,45 @@
+#source-folding {
+  border-block: 1px solid var(--border);
+  padding: .5rem .75rem;
+}
+#source-folding p {
+  margin: .35rem 0 0;
+  font-size: .9rem;
+}
+#source-fold-status:empty { display: none; }
+.source-fold-regions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-top: .35rem;
+}
+.source-fold-regions button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.source-fold-regions button[aria-disabled="true"] {
+  opacity: .65;
+  cursor: default;
+}
+#focus-source[aria-pressed="true"],
+.source-fold-regions button[aria-expanded="false"] {
+  background: var(--notice);
+  border-color: var(--accent);
+}
+.machine-workbench:has(#source-folding:not([hidden])) .cm-editor {
+  container-type: inline-size;
+}
+.source-fold-placeholder {
+  display: inline-block;
+  max-inline-size: max(1px, calc(100cqw - 4rem));
+  padding-inline: .35rem;
+  border: 1px solid var(--border);
+  border-radius: .3rem;
+  background: var(--notice);
+  color: var(--ink);
+  font-size: .875em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.machine-workbench:has(#source-folding:not([hidden])) #run,
+.machine-workbench:has(#source-folding:not([hidden])) #debug { display: inline-flex; }

@@ -42,7 +42,7 @@ for (const [id, symbol] of [
 const layout = createPlaygroundLayout(projectConfig.copy.workspace);
 let manager;
 const machineLesson = lesson.id === "meet-the-machine";
-const instructionLesson = lesson.id === "source-to-machine";
+const instructionLesson = ["source-to-machine", "focus-on-instructions"].includes(lesson.id);
 const programStructure = lesson.id === "program-structure";
 const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
 const controller = createWorkbench(lesson, {
@@ -52,7 +52,7 @@ const controller = createWorkbench(lesson, {
   onView(view) {
     layout.update(view);
     if (machineLesson) renderMachineState(view);
-    if (instructionLesson) renderSourceInstructions(view);
+    if (instructionLesson) renderSourceInstructions(view, lesson.id);
     if (programStructure) renderProgramStructure(view);
     renderAdd?.(view);
   },

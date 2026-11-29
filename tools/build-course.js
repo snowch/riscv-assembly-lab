@@ -47,6 +47,10 @@ const programLesson = JSON.parse(await readFile(new URL("../content/opening/prog
 programLesson.starter = await readFile(new URL("../site/hello.s", import.meta.url), "utf8");
 const addLesson = JSON.parse(await readFile(new URL("../content/opening/add-inside-processor.json", import.meta.url), "utf8"));
 addLesson.starter = await readFile(new URL("../content/opening/add-inside-processor.s", import.meta.url), "utf8");
+const focusLesson = JSON.parse(await readFile(new URL("../content/opening/focus-on-instructions.json", import.meta.url), "utf8"));
+focusLesson.starter = await readFile(new URL("../content/opening/focus-on-instructions.s", import.meta.url), "utf8");
+const openingLesson = { id: "hello-world", title: "Run your first RISC-V program" };
+const openingSequence = [openingLesson, machineLesson, sourceLesson, programLesson, addLesson, focusLesson];
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -192,20 +196,23 @@ function validate() {
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, machineLesson, sourceLesson, programLesson, addLesson]) {
+for (const lesson of [...lessons, ...openingSequence.slice(1)]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;
   const programStructure = lesson === programLesson;
   const addReference = lesson === addLesson;
-  const opening = machine || instructionLesson || programStructure || addReference;
+  const focus = lesson === focusLesson;
+  const openingIndex = openingSequence.indexOf(lesson);
+  const opening = openingIndex > 0;
   lesson.ui = {
     stack: index >= lessons.findIndex((l) => l.id === "calls-and-returns"),
     signed: index >= lessons.findIndex((l) => l.id === "signed-readings"),
     hex: index >= lessons.findIndex((l) => l.id === "hexadecimal"),
   };
-  const previous = machine ? { id: "hello-world", title: "Run your first RISC-V program" } : instructionLesson ? machineLesson : programStructure ? sourceLesson : addReference ? programLesson : index === 0 ? addLesson : lessons[index - 1],
-    next = machine ? sourceLesson : instructionLesson ? programLesson : programStructure ? addLesson : addReference ? lessons[0] : lessons[index + 1];
+  const previous = opening ? openingSequence[openingIndex - 1]
+    : index === 0 ? openingSequence.at(-1) : lessons[index - 1];
+  const next = opening ? openingSequence[openingIndex + 1] ?? lessons[0] : lessons[index + 1];
   const body = `<div class="course-layout"><main id="main"${opening ? ' class="machine-lesson"' : ""}>${opening ? "" : navigation(lesson)}<div class="intro"><h1>${escape(lesson.title)}</h1><p>${inline(lesson.summary)}</p>${lesson.id === "addition" ? '<p class="optional-guide">Optional guide: <a href="../../using-the-workbench/">Using the workbench</a></p>' : ""}</div>
  ${lesson.id === "riscv-and-arm" ? transferGuideMarkup(transferGuide) : ""}
  <section class="lesson-guide" aria-label="Before you run">${programStructure ? paragraphs(lesson.before.slice(0, 1)) : paragraphs(lesson.before.slice(0, 2)) + operandDiagram(lesson) + paragraphs(lesson.before.slice(2))}</section>
@@ -217,6 +224,16 @@ ${opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-
  </section>\n` : ""} ${workbenchMarkup(lesson, {
    identity: toolCopy.identity,
    feedback: toolCopy.lessonFeedback,
+   sourceControls: focus ? `<section id="source-folding" aria-label="Source folding">
+    <button type="button" id="focus-source" aria-pressed="false" aria-controls="source-editor">Focus on instructions</button>
+    <div class="source-fold-regions" role="group" aria-label="Source regions">
+      <button type="button" id="fold-entry" aria-expanded="true" aria-controls="source-editor">Fold entry and setup</button>
+      <button type="button" id="fold-exit" aria-expanded="true" aria-controls="source-editor">Fold exit</button>
+    </div>
+    <p>Folding changes only the view. The assembler still receives the complete program.</p>
+    <p id="source-fold-unavailable" hidden>Folding is available when the source contains _start and inspect_result in order.</p>
+    <p id="source-fold-status" role="status"></p>
+   </section>` : "",
    sourceNotes: programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
    overview: machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
     <h2 id="machine-state-heading">Processor and memory</h2>
@@ -227,11 +244,11 @@ ${opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-
     </div>
     <p id="machine-observation" role="status">Start stepping to observe the initial state.</p>
     <p id="machine-output" hidden><strong>Console output</strong> <span></span></p>
-   </section>` : instructionLesson ? `<section id="instruction-state" aria-labelledby="instruction-state-heading">
+   </section>` : instructionLesson || focus ? `<section id="instruction-state" aria-labelledby="instruction-state-heading">
     <h2 id="instruction-state-heading">Machine instructions</h2>
     <p>GNU objdump disassembly (aliases disabled). Bytes appear in memory address order.</p>
     <dl class="instruction-registers"><dt>PC</dt><dd><code data-instruction-register="pc">—</code></dd><dt>t0</dt><dd><code data-instruction-register="t0">—</code></dd><dt>t1</dt><dd><code data-instruction-register="t1">—</code></dd><dt>t2</dt><dd><code data-instruction-register="t2">—</code></dd></dl>
-    <p id="instruction-observation" role="status">Start stepping to build and observe the current program.</p>
+    <p id="instruction-observation" role="status">Start stepping to build and observe the current program.</p>${focus ? '\n    <p>Linked <code>inspect_result</code> address <code id="instruction-checkpoint">—</code></p>' : ""}
     <div id="instruction-listing" role="region" aria-label="Mapped machine instructions" tabindex="0"></div>
     <p id="instruction-output" hidden><strong>Console output</strong> <span></span></p>
    </section>` : programStructure ? `<section id="program-state" aria-labelledby="program-state-heading">
@@ -302,7 +319,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
     new URL("index.html", dir),
     document(lesson.title, body, {
       styles:
-        addReference ? ["../../course/machine-state.css", "../../course/add-reference.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css"] : machine ? ["../../course/machine-state.css"] : lesson.id === "addition-wraps"
+        focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css"] : machine ? ["../../course/machine-state.css"] : lesson.id === "addition-wraps"
           ? ["../../course/counter-wrap.css"]
           : lesson.id === "riscv-and-arm"
             ? ["../../course/transfer-guide.css"]
@@ -315,11 +332,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
     lesson.starter,
   );
 }
-const openingLesson = {
-  id: "hello-world",
-  title: "Run your first RISC-V program",
-};
-const courseContents = `<p id="course-progress" role="status"></p><details id="course-contents" class="course-contents"><summary>Course contents <span>${lessons.length + 5} lessons</span></summary><div class="course-contents-body"><ol><li><a href="./lessons/${openingLesson.id}/"><strong>${escape(openingLesson.title)}</strong></a><span class="completion-mark" data-completion="${openingLesson.id}" hidden>✓ Complete</span></li><li><a href="./lessons/${machineLesson.id}/"><strong>${escape(machineLesson.title)}</strong></a><span class="completion-mark" data-completion="${machineLesson.id}" hidden>✓ Complete</span></li><li><a href="./lessons/${sourceLesson.id}/"><strong>${escape(sourceLesson.title)}</strong></a><span class="completion-mark" data-completion="${sourceLesson.id}" hidden>✓ Complete</span></li><li><a href="./lessons/${programLesson.id}/"><strong>${escape(programLesson.title)}</strong></a><span class="completion-mark" data-completion="${programLesson.id}" hidden>✓ Complete</span></li><li><a href="./lessons/${addLesson.id}/"><strong>${escape(addLesson.title)}</strong></a><span class="completion-mark" data-completion="${addLesson.id}" hidden>✓ Complete</span></li></ol>${MODULES.map(
+const courseContents = `<p id="course-progress" role="status"></p><details id="course-contents" class="course-contents"><summary>Course contents <span>${lessons.length + openingSequence.length} lessons</span></summary><div class="course-contents-body"><ol>${openingSequence.map(unit => `<li><a href="./lessons/${unit.id}/"><strong>${escape(unit.title)}</strong></a><span class="completion-mark" data-completion="${unit.id}" hidden>✓ Complete</span></li>`).join("")}</ol>${MODULES.map(
   (module) =>
     `<details class="course-module" id="${module.id}"><summary class="module-heading"><span class="module-number">${module.label}</span><span><strong>${escape(module.title)}</strong><span class="module-summary">${escape(module.summary)}</span></span></summary><ol>${lessons
       .filter((l) => l.module === module.id)

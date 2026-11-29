@@ -39,7 +39,7 @@
     "site/vendor/compiler/COPYING-LGPL-2.1.txt": "512d2d21b6b3384ba64781abb0208a1b87740bc31e2df48e2b206ddb7e4d5779",
     "site/vendor/compiler/tcc.wasm": "047bba88a9c036598d8d3e7e76750736e8304dc9b8f0604f4e33ecc3b5217b0d",
     "site/vendor/runtime/THIRD_PARTY_NOTICES.txt": "a4922e0710b39d5361624edfb858a0a2350e3efea657af50de731431c5845d96",
-    "site/vendor/editor/codemirror.js": "0cb8729015830239dd4f4bf34073035e7619c1fcd4c03642cd43eb57cb773eb7",
+    "site/vendor/editor/codemirror.js": "ccf6ab42adca4fd0e4b9d005d6c330d90b090c8ad191db819856328207cc2345",
     "site/vendor/editor/LICENSES.txt": "1c55f8637aca40a705ae0cdffc78844ca5cfeefd567a198058af2dc60f4beaf4",
     "site/pico2/trip_computer.uf2": "89ee0e79a3352795acdcea18d559658474490c1be04aca022840cb24b908554a",
     "site/pico2/CMakeLists.txt": "a4d4d2657104ee84a94104b5ea7a3d0de0e25ed8f8d6bc7b2e514ae2391f7ae3",

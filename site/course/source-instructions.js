@@ -2,11 +2,12 @@
 import { hex } from "./model.js";
 
 let renderedBuild = null;
-export function renderSourceInstructions(view) {
+export function renderSourceInstructions(view, lessonId = "source-to-machine") {
   const $ = (id) => document.getElementById(id);
   const panel = $("instruction-state");
-  const buildPath = $("instruction-object").closest("figure");
-  panel.hidden = buildPath.hidden = view.context.id !== "source-to-machine";
+  const buildPath = $("instruction-object")?.closest("figure");
+  panel.hidden = view.context.id !== lessonId;
+  if (buildPath) buildPath.hidden = panel.hidden;
   if (panel.hidden) return;
 
   const build = view.stale ? null : view.build;
@@ -65,25 +66,34 @@ export function renderSourceInstructions(view) {
 
   for (const field of panel.querySelectorAll("[data-instruction-register]")) {
     const name = field.dataset.instructionRegister;
-    field.textContent = live
-      ? name === "pc" ? hex(pc) : BigInt(view.state.registers[name]).toString()
-      : "—";
+    if (!live) field.textContent = "—";
+    else if (name === "pc") field.textContent = hex(pc);
+    else {
+      const value = BigInt(view.state.registers[name]);
+      field.textContent = (lessonId === "focus-on-instructions" ? BigInt.asIntN(64, value) : value).toString();
+    }
   }
+  const checkpoint = build?.symbols?.find(symbol => symbol.name === "inspect_result")?.address;
+  if ($("instruction-checkpoint"))
+    $("instruction-checkpoint").textContent = checkpoint == null ? "—" : hex(checkpoint);
+  const atCheckpoint = pc !== null && checkpoint != null && pc === BigInt(checkpoint);
   const message = view.stale
     ? "Source changed. Start stepping to rebuild the listing."
-    : live ? `Paused at ${hex(pc)}. ${current?.closest(".instruction-source-group").firstElementChild.textContent ?? "Source mapping unavailable"}.`
+    : live ? `Paused ${atCheckpoint ? "at inspect_result, " : "at "}${hex(pc)}. ${current?.closest(".instruction-source-group").firstElementChild.textContent ?? "Source mapping unavailable"}.`
     : build ? "Listing from the current executable. Start stepping to observe the processor."
     : "Start stepping to build and observe the current program.";
   if ($("instruction-observation").textContent !== message)
     $("instruction-observation").textContent = message;
-  $("instruction-object").textContent = build?.objectBytes != null
-    ? `${build.objectBytes} bytes`
-    : "—";
-  const meta = build?.elfMetadata;
-  $("instruction-elf").textContent = meta?.elfClass === 2 && meta.machine === 243
-    ? `ELF64 · RISC-V · ${build.bytes} bytes`
-    : "—";
-  $("instruction-entry").textContent = meta ? `Entry ${hex(meta.entry)}` : "—";
+  if (buildPath) {
+    $("instruction-object").textContent = build?.objectBytes != null
+      ? `${build.objectBytes} bytes`
+      : "—";
+    const meta = build?.elfMetadata;
+    $("instruction-elf").textContent = meta?.elfClass === 2 && meta.machine === 243
+      ? `ELF64 · RISC-V · ${build.bytes} bytes`
+      : "—";
+    $("instruction-entry").textContent = meta ? `Entry ${hex(meta.entry)}` : "—";
+  }
 
   const output = $("instruction-output");
   output.hidden = view.badge !== "Finished" || Boolean(view.stale);
