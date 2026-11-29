@@ -29,6 +29,10 @@
       <p>Choose <strong>Build &amp; Run</strong> without changing the code. The course assembles and links your source automatically, then runs the resulting executable on an emulated RISC-V processor. Look in <strong>Output</strong> for <code>Hello, RISC-V!</code></p>
     </div>
     <noscript><p class="notice">JavaScript and WebAssembly are required to build and run. You can still <a href="../../hello.s">read the starter assembly</a> and <a href="https://github.com/snowch/riscv-assembly-lab">view the source</a>.</p></noscript>
+    <div class="build-toolbar">
+      <div class="run-actions"><button id="run" class="primary" disabled>Build & Run</button><button id="stop" disabled>Stop</button><span class="shortcut">Ctrl / ⌘ + Enter</span></div>
+      <p id="run-status" role="status">Loading starter…</p>
+    </div>
     <section class="opening-actions" aria-labelledby="try-heading">
       <h2 id="try-heading">Try it</h2>
       <ol>
@@ -36,10 +40,6 @@
         <li><p>Change the message to <code>Assembly works!</code> and run it. Check that <strong>Output</strong> contains the new message and that the program finishes.</p><p>Keep the quotation marks around the message and leave <code>\n</code> before the closing quotation mark.</p></li>
       </ol>
     </section>
-    <div class="build-toolbar">
-      <div class="run-actions"><button id="run" class="primary" disabled>Build & Run</button><button id="stop" disabled>Stop</button><span class="shortcut">Ctrl / ⌘ + Enter</span></div>
-      <p id="run-status" role="status">Loading starter…</p>
-    </div>
     <div class="workspace">
       <section class="panel editor-panel" aria-labelledby="source-heading">
         <div class="panel-heading"><h2 id="source-heading">hello.s</h2></div>
