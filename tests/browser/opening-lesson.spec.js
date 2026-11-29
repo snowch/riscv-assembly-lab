@@ -74,6 +74,13 @@ test("opening diagram keeps arrows between labelled stages at review widths", as
   test.skip(info.project.name !== "desktop", "This test sets all review viewport widths.");
   await page.goto("/lessons/hello-world/");
   await expect(page.locator("#run")).toBeEnabled();
+  await fillSource(page, messageSource("Assembly works!"));
+  await page.locator("#run").click();
+  await expect(page.locator(".run-panel #opening-check-status")).toContainText(
+    "Practical check complete",
+    { timeout: 45000 },
+  );
+  await expect(page.locator("#console")).toHaveJSProperty("textContent", "Assembly works!\n");
   for (const width of [360, 768, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const theme of ["light", "dark"]) {
@@ -110,4 +117,83 @@ test("opening diagram keeps arrows between labelled stages at review widths", as
       });
     }
   }
+});
+
+async function pausePreparation(page) {
+  // Use the built-in dedicated-worker fallback so Playwright can hold a real
+  // tool download. Run, compile, link and xv6 remain the production paths.
+  await page.addInitScript(() => { window.SharedWorker = undefined; });
+  const requested = Promise.withResolvers();
+  const release = Promise.withResolvers();
+  await page.route("**/as-new.wasm", async (route) => {
+    requested.resolve();
+    await release.promise;
+    // The real request may already be cancelled by the Stop test.
+    await route.continue().catch(() => {});
+  });
+  return { requested: requested.promise, release: release.resolve };
+}
+
+test("edits during preparation keep the submitted output stale and the draft intact", async ({ page }) => {
+  const gate = await pausePreparation(page);
+  await page.goto("/lessons/hello-world/");
+  const submitted = messageSource("Assembly works!");
+  const newer = messageSource("Hello, assembly!");
+  await fillSource(page, submitted);
+  await page.locator("#run").click();
+  try {
+    await gate.requested;
+    await expect(page.locator("#run-status")).toHaveText("Preparing to build and run…");
+    await fillSource(page, newer);
+  } finally {
+    gate.release();
+  }
+  await expect(page.locator("#state-badge")).toHaveText("Finished", { timeout: 45000 });
+  await expect(page.locator("#console")).toHaveJSProperty("textContent", "Assembly works!\n");
+  await expect(page.locator("#snapshot-note")).toBeVisible();
+  await expect(page.locator("#opening-check-status")).toBeEmpty();
+
+  await page.locator("#run").click();
+  await expect(page.locator("#state-badge")).toHaveText("Finished", { timeout: 45000 });
+  await expect(page.locator("#console")).toHaveJSProperty("textContent", "Hello, assembly!\n");
+  await expect(page.locator("#snapshot-note")).toBeHidden();
+  await expect(page.locator("#opening-check-status")).toBeEmpty();
+
+  await page.locator("#restore").click();
+  await expect(page.locator("#source")).toHaveValue(starter);
+  await page.reload();
+  await page.getByRole("button", { name: "Undo restore" }).click();
+  await expect(page.locator("#source")).toHaveValue(newer);
+  await page.reload();
+  await expect(page.locator("#source")).toHaveValue(newer);
+});
+
+test("stopping while a tool downloads prevents late output and permits a fresh run", async ({ page }) => {
+  const gate = await pausePreparation(page);
+  const executions = [];
+  page.on("worker", (worker) => {
+    if (new URL(worker.url()).pathname.endsWith("/worker.js")) executions.push(worker);
+  });
+  await page.goto("/lessons/hello-world/");
+  const submitted = messageSource("Assembly works!");
+  await fillSource(page, submitted);
+  await page.locator("#run").click();
+  try {
+    await gate.requested;
+    await expect(page.locator("#run-status")).toHaveText("Preparing to build and run…");
+    await page.locator("#stop").click();
+    await expect(page.locator("#runner-summary")).toHaveText("Stopped");
+  } finally {
+    gate.release();
+  }
+  await expect(page.locator("#state-badge")).toHaveText("Stopped");
+  await expect(page.locator("#console")).not.toContainText("Assembly works!");
+  await expect(page.locator("#opening-check-status")).toBeEmpty();
+  await expect(page.locator("#source")).toHaveValue(submitted);
+
+  await page.locator("#run").click();
+  await expect(page.locator("#state-badge")).toHaveText("Finished", { timeout: 45000 });
+  await expect(page.locator("#console")).toHaveJSProperty("textContent", "Assembly works!\n");
+  await expect(page.locator("#opening-check-status")).toContainText("Practical check complete");
+  expect(executions).toHaveLength(1);
 });
