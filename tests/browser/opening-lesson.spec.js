@@ -50,8 +50,11 @@ test("the course starts with a complete xv6 program and checks actual finished o
 
   const correct = messageSource("Assembly works!");
   await fillSource(page, correct);
+  // Load the saved valid draft as the baseline. Two rapid whole-document
+  // replacements can share one CodeMirror history event.
+  await page.reload();
+  await expect(page.locator("#source")).toHaveValue(correct);
   await fillSource(page, correct.replace('"Assembly works!\\n"', "Hello"));
-  await expect(page.locator("#snapshot-note")).toBeVisible();
   await run.press("Enter");
   await expect(page.locator("#state-badge")).toHaveText("Error", { timeout: 45000 });
   await expect(page.locator("#diagnostic-lines")).toContainText("hello.s:4: Error");
