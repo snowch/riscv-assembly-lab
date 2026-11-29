@@ -51,15 +51,6 @@ export function renderCompletion() {
   document.querySelectorAll("[data-completion]").forEach((el) => {
     el.hidden = !ids.has(el.dataset.completion);
   });
-  const row = document.getElementById("course-row-progress");
-  if (row) {
-    const known = [...document.querySelectorAll("[data-completion]")];
-    row.textContent =
-      known.filter((n) => ids.has(n.dataset.completion)).length +
-      " / " +
-      known.length +
-      " complete";
-  }
   const progress = document.getElementById("course-progress");
   if (progress)
     progress.textContent = `${document.querySelectorAll("[data-completion]").length} lessons · ${ids.size} marked complete in this browser.`;

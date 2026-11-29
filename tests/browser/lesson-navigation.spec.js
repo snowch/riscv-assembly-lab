@@ -41,6 +41,7 @@ test("breadcrumbs provide a compact accessible course menu and reveal the linked
       await expect(page.locator(".lesson-breadcrumbs")).toContainText(
         "First instructions",
       );
+      await expect(page.locator("#course-row-progress")).toHaveCount(0);
       await expect(menu).toBeHidden();
       const heading = await page.locator("h1").boundingBox();
       await toggle.focus();
@@ -116,6 +117,7 @@ test("breadcrumbs provide a compact accessible course menu and reveal the linked
       await expect(completed).toBeHidden();
       await page.locator(".lesson-breadcrumbs > ol > li > a").click();
       await expect(page).toHaveURL(/\/#fundamentals$/);
+      await expect(page.locator("#course-progress")).toContainText("marked complete");
       await expect(page.locator("#course-contents")).toHaveJSProperty(
         "open",
         true,

@@ -362,10 +362,6 @@ body > header > nav {
   color: var(--accent);
   font-weight: 600;
 }
-.course-row #course-row-progress {
-  color: var(--muted);
-  font-size: 14px;
-}
 .course-row .lesson-breadcrumbs {
   margin: 0;
   min-width: 0;
