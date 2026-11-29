@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Edit, assemble and run a small RISC-V assembly program in your browser, using GNU tools and a real xv6 guest.">
   <meta name="theme-color" content="#087e72">
-  <title>Hello, RISC-V! · RISC-V Assembly Lab</title>
+  <title>Run your first RISC-V program · RISC-V Assembly Lab</title>
   <link rel="icon" href="../../icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../course/workbench.css">
   <link rel="stylesheet" href="../../course/calculator.css">
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../../course-style.css">
   <link rel="stylesheet" href="../../app-status.css">
   <link rel="stylesheet" href="../../runtime-recovery.css">
+  <link rel="stylesheet" href="./lesson.css">
   <script type="module" src="../../runner-controls.mjs"></script>
   <script type="module" src="../../app.js"></script>
 </head>
@@ -23,8 +24,9 @@
   <header><a class="brand" href="../../"><span class="logo" aria-hidden="true">≋</span><span class="brand-name">RISC-V Assembly Lab<small class="brand-subtitle">Run assembly and C</small></span></a><nav aria-label="Site"><button id="code-runner-open" type="button" aria-haspopup="dialog">Code runner<span id="runner-summary">Stopped</span></button><!-- app-status-control --><button id="open-calculator" aria-label="Calculator" title="Calculator" type="button" aria-haspopup="dialog" aria-controls="calculator-dialog" aria-expanded="false" disabled><svg class="ui-icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M320-320v50q0 13 8.5 21.5T350-240q13 0 21.5-8.5T380-270v-50h50q13 0 21.5-8.5T460-350q0-13-8.5-21.5T430-380h-50v-50q0-13-8.5-21.5T350-460q-13 0-21.5 8.5T320-430v50h-50q-13 0-21.5 8.5T240-350q0 13 8.5 21.5T270-320h50Zm230 50h140q13 0 21.5-8.5T720-300q0-13-8.5-21.5T690-330H550q-13 0-21.5 8.5T520-300q0 13 8.5 21.5T550-270Zm0-100h140q13 0 21.5-8.5T720-400q0-13-8.5-21.5T690-430H550q-13 0-21.5 8.5T520-400q0 13 8.5 21.5T550-370Zm70-208 35 35q9 9 21 9t21-9q8-8 8.5-20.5T698-585l-36-37 35-35q9-9 9-21t-9-21q-9-9-21-9t-21 9l-35 35-35-35q-9-9-21-9t-21 9q-9 9-9 21t9 21l35 35-36 37q-8 9-8 21t9 21q9 9 21 9t21-9l35-35Zm-340-14h140q13 0 21.5-8.5T450-622q0-13-8.5-21.5T420-652H280q-13 0-21.5 8.5T250-622q0 13 8.5 21.5T280-592Zm-80 472q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Z"/></svg><span class="header-tool-label">Calculator</span></button><button id="open-reference" aria-label="Reference" title="Reference" type="button" aria-haspopup="dialog" aria-controls="instruction-reference" aria-expanded="false" disabled><svg class="ui-icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M260-320q47 0 91.5 10.5T440-278v-394q-41-24-87-36t-93-12q-36 0-71.5 7T120-692v396q35-12 69.5-18t70.5-6Zm260 42q44-21 88.5-31.5T700-320q36 0 70.5 6t69.5 18v-396q-33-14-68.5-21t-71.5-7q-47 0-93 12t-87 36v394Zm-40 97q-14 0-26.5-3.5T430-194q-39-23-82-34.5T260-240q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q46-24 96-36t102-12q58 0 113.5 15T480-740q51-30 106.5-45T700-800q52 0 102 12t96 36q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-45 0-88 11.5T530-194q-11 6-23.5 9.5T480-181ZM280-494Zm280-115q0-9 6.5-18.5T581-640q29-10 58-15t61-5q20 0 39.5 2.5T778-651q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-600q-26 0-51 5t-48 13q-18 7-29.5-1T560-609Zm0 220q0-9 6.5-18.5T581-420q29-10 58-15t61-5q20 0 39.5 2.5T778-431q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-380q-26 0-51 4.5T601-363q-18 7-29.5-.5T560-389Zm0-110q0-9 6.5-18.5T581-530q29-10 58-15t61-5q20 0 39.5 2.5T778-541q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-490q-26 0-51 5t-48 13q-18 7-29.5-1T560-499Z"/></svg><span class="header-tool-label">Reference</span></button><label class="theme-label">Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></nav></header>
   <main id="main">
     <div class="intro">
-      <h1>Hello, RISC-V!</h1>
-      <p>How does an assembly program send text to the screen? The editor starts with a complete xv6 program. Choose Build &amp; Run without changing it and look for <code>Hello, RISC-V!</code> in Console.</p>
+      <h1>Run your first RISC-V program</h1>
+      <p>You are going to run a complete assembly program. It asks an operating system called xv6 to display a message, then finishes. You do not need to understand every line yet.</p>
+      <p>Choose <strong>Build &amp; Run</strong> without changing the code. The course assembles and links your source automatically, then runs the resulting executable on an emulated RISC-V processor. Look in <strong>Output</strong> for <code>Hello, RISC-V!</code></p>
     </div>
     <noscript><p class="notice">JavaScript and WebAssembly are required to build and run. You can still <a href="../../hello.s">read the starter assembly</a> and <a href="https://github.com/snowch/riscv-assembly-lab">view the source</a>.</p></noscript>
     <div class="build-toolbar">
@@ -35,19 +37,57 @@
     <div class="workspace">
       <section class="panel editor-panel" aria-labelledby="source-heading">
         <div class="panel-heading"><h2 id="source-heading">hello.s</h2></div>
-        <div class="editor hello-editor"><textarea id="source" aria-label="Assembly source: hello.s" aria-describedby="save-state" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" disabled></textarea></div>
+        <div class="editor hello-editor"><textarea id="source" tabindex="0" aria-label="Assembly source: hello.s" aria-describedby="save-state" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" disabled></textarea></div>
         <div class="editor-footer"><span id="save-state">Loading starter…</span><div><button id="restore" class="text-button" disabled>Restore starter</button><button id="download" class="text-button" disabled>Download .s</button></div></div>
       </section>
       <section class="panel run-panel" aria-labelledby="console-heading">
-        <div class="panel-heading"><h2 id="console-heading">Console</h2><span id="state-badge" class="tag">Ready</span></div>
+        <div class="panel-heading"><h2 id="console-heading">Output</h2><span id="state-badge" class="tag">Ready</span></div>
         <div class="console-wrap"><pre id="console" tabindex="0" aria-label="Program output"><span class="placeholder">Your program’s output will appear here.</span></pre></div>
         <details id="diagnostics"><summary>Build diagnostics <span id="diagnostics-summary">Not built yet</span></summary><div id="diagnostic-lines"><p>Assembler and linker messages appear here.</p></div></details>
         <details><summary>xv6 serial log <span>Boot and shell output</span></summary><pre id="serial" tabindex="0" aria-label="Full xv6 serial output">Not started yet.</pre></details>
       </section>
     </div>
-    <section class="next-step" aria-labelledby="try-heading"><div><h2 id="try-heading">Change the message</h2><p>In the <code>.ascii</code> line, change <code>"Hello, RISC-V!\n"</code> to <code>"Trip ready!\n"</code>. Choose Build &amp; Run, then check Console for your new message. The assembler computes <code>message_length</code> from the message bytes; leave that line unchanged. Then change <code>"Trip ready!\n"</code> to <code>"Trip\nready!\n"</code> and choose Build &amp; Run again. Does Console put the two words on separate lines? Each <code>\n</code> starts a new line.</p></div></section>
-    <section class="next-step" aria-labelledby="focused-heading"><div><h2 id="focused-heading">Try a focused lesson</h2><p>Work with three lines of addition code and inspect the registers. The program entry and reporting code are supplied.</p><p><a href="../../lessons/addition/">Open the addition lesson →</a></p></div></section>
-    <details class="explanation"><summary>What is this program asking xv6 to do?</summary><div class="explanation-body"><p>The <code>write</code> system call sends bytes to the console. Registers <code>a0</code>, <code>a1</code> and <code>a2</code> hold its arguments: output file, message address and byte count. <code>a7</code> selects the system call. <code>ecall</code> enters the operating system.</p><p>The program then calls <code>exit</code> to finish. These system call numbers belong to <strong>xv6</strong>: <code>write = 16</code>, <code>exit = 2</code>. Linux and teaching simulators can use different numbers.</p><p><code>li</code> loads a number; <code>la</code> loads an address. They are assembler pseudo-instructions which GNU <code>as</code> translates into RISC-V machine instructions.</p></div></details>
+    <section class="opening-reading" aria-labelledby="what-ran">
+      <h2 id="what-ran">What ran?</h2>
+      <dl>
+        <dt>Source</dt><dd>The assembly text you can edit.</dd>
+        <dt>Executable</dt><dd>The machine instructions and data produced by assembling and linking the source.</dd>
+        <dt>Processor</dt><dd>Executes the machine instructions.</dd>
+        <dt>Emulator</dt><dd>Software that reproduces the behavior of the RISC-V machine in your browser.</dd>
+        <dt>xv6</dt><dd>The operating system running inside that emulated machine. The program asks it to write bytes to standard output and to exit.</dd>
+      </dl>
+      <p>The message is data. The instructions under <code>_start</code> request the output and then exit. The assembler calculates <code>message_length</code>, so it updates when the message changes. In this lesson, keep the rest of the program unchanged. Later lessons explain every part.</p>
+    </section>
+    <section class="next-step" aria-labelledby="try-heading">
+      <div>
+        <h2 id="try-heading">Change the message</h2>
+        <p>In the editor, change only <code>Hello, RISC-V!</code> to <code>Hello, assembly!</code> on the <code>.ascii</code> line. Keep the quotation marks and <code>\n</code>. Before running, predict the new output. Choose <strong>Build &amp; Run</strong> again and compare <strong>Output</strong> with your prediction.</p>
+      </div>
+    </section>
+    <figure class="execution-path">
+      <figcaption>A conceptual path from source to output. The arrows show the order of the steps.</figcaption>
+      <ol role="list">
+        <li><span>Source text</span><svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
+        <li><span>Assembler and linker</span><svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
+        <li><span>Executable</span><svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
+        <li class="execution-machine">
+          <span>Emulated RISC-V machine</span>
+          <span class="execution-os">xv6 <span>User program</span></span>
+          <span class="execution-write">xv6 write <svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></span>
+        </li>
+        <li><span>Output</span></li>
+      </ol>
+    </figure>
+    <section class="next-step" aria-labelledby="check-heading">
+      <div>
+        <h2 id="check-heading">Practical check</h2>
+        <p>Change the message to <code>Assembly works!</code> and run it. Check that <strong>Output</strong> contains the new message and that the program finishes.</p>
+        <p>Keep the quotation marks around the message and leave <code>\n</code> before the closing quotation mark.</p>
+        <p id="opening-check-status" role="status"></p>
+        <p>You changed data in a complete program. The next lesson follows instructions inside the processor.</p>
+        <p><a href="../addition/">Continue to addition →</a></p>
+      </div>
+    </section>
     <details class="explanation"><summary>How the browser builds and runs it</summary><div class="explanation-body"><p><a href="../../using-the-workbench/" target="_blank" rel="noopener" aria-label="Using the workbench (opens in a new tab)">Using the workbench ↗</a> (new tab)</p><p>GNU <code>as</code> assembles your source and GNU <code>ld</code> links a real ELF64 executable. It is installed as <code>workbench</code> in a fresh xv6 filesystem. The WebAssembly RISC-V CPU boots xv6 and runs that executable.</p><p>This page runs one assembly file with an entry named <code>_start</code>. It offers Build &amp; Run and Stop. To step through the starter, open <a href="../../playground/">Playground</a>. Under Tools → Projects → Examples, choose Hello World and select Open example. To step through your edits, choose Download .s above. In Playground, use Tools → Projects → Import file and choose Complete assembly program. Source is limited to 64 KiB, executables to 256 KiB and execution to 30 seconds. Console input is unavailable.</p><p>No compilation server or account is needed. Your draft saves in this browser when storage is available. Each run starts a disposable machine; guest filesystem changes are discarded.</p></div></details>
     <details class="explanation"><summary>References, source and licences</summary><div class="explanation-body"><ul><li><a href="https://github.com/riscv-non-isa/riscv-asm-manual">RISC-V Assembly Programmer’s Manual</a></li><li><a href="https://github.com/mit-pdos/xv6-riscv/blob/d7c0a1b7a703f7366942092f9cf421b6cd111a36/kernel/syscall.h">xv6 system call numbers</a> and <a href="https://pdos.csail.mit.edu/6.1810/2025/xv6/book-riscv-rev5.pdf">xv6 book</a></li><li><a href="../../NOTICE.md">Runtime and toolchain provenance, licences and corresponding source</a></li></ul><p>Builds use Lucas Teske’s <a href="https://github.com/racerxdl/riscv-online-asm">WebAssembly port of GNU binutils</a>. Guest execution reuses the pinned CPU and xv6 images from <a href="https://snowch.github.io/xv6-lab/">xv6 Lab</a>.</p></div></details>
   </main>

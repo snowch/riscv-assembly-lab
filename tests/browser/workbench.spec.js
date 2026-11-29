@@ -123,7 +123,7 @@ test("CPU traps are reported and unavailable storage keeps editing usable", asyn
   await expect(page.locator("#save-state")).toContainText("tab-only");
   await fillSource(page, ".text\n.global _start\n_start: .word 0\n");
   await page.locator("#run").click();
-  await page.locator("#runner-intro [data-continue]").click();
+  await expect(page.locator("#runner-intro")).toBeHidden();
   await expect(page.locator("#state-badge")).toHaveText("Error", {
     timeout: 45000,
   });

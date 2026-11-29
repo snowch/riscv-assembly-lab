@@ -127,11 +127,13 @@ export async function mountWorkbench(options = {}) {
     previousReading = window.riscvWorkbench?.readingSnapshot();
     preparing = true;
     status("Preparing to build and run…", "Starting");
+    const submittedSource = source.value;
     const generation = ++epoch;
     let prepared;
     try {
-      prepared = await acquireRunner();
+      prepared = await acquireRunner({ showIntro: options.showRunnerIntro });
     } catch (error) {
+      if (generation !== epoch) return;
       terminate();
       status(
         error.name === "AbortError"
@@ -144,11 +146,11 @@ export async function mountWorkbench(options = {}) {
     }
     if (generation !== epoch) return;
     preparing = false;
-    builtSource = source.value;
+    builtSource = submittedSource;
     output = "";
     serial = "";
     options.onBuildStart?.(builtSource);
-    $("snapshot-note").hidden = true;
+    $("snapshot-note").hidden = source.value === builtSource;
     $("console").textContent = "";
     $("serial").textContent = "";
     $("diagnostics").open = false;

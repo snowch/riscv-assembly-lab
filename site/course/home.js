@@ -66,7 +66,8 @@ export function renderCompletion() {
 }
 if (
   !document.getElementById("lesson-data") &&
-  !document.getElementById("playground-data")
+  !document.getElementById("playground-data") &&
+  !document.body.classList.contains("hello-page")
 ) {
   setupTheme();
   renderCompletion();
