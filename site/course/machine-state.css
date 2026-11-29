@@ -1,3 +1,21 @@
+.machine-actions {
+  max-width: 78ch;
+  margin: 1rem 0;
+}
+
+.machine-actions ol {
+  margin: .4rem 0 0;
+  padding-inline-start: 1.5rem;
+}
+
+.machine-actions li + li {
+  margin-top: .6rem;
+}
+
+.machine-actions p {
+  margin: .25rem 0;
+}
+
 .machine-workbench:has(.workspace-identity[data-context="lesson"]) #run,
 .machine-workbench:has(.workspace-identity[data-context="lesson"]) #debug,
 .machine-workbench:has(.workspace-identity[data-context="lesson"]) .phone-observation {

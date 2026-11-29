@@ -5,13 +5,21 @@
   "summary": "Step through a complete program and see how each instruction changes the processor’s state.",
   "kind": "program",
   "language": "asm",
-  "observe": ["x0", "t0", "t1", "t2"],
+  "observe": [
+    "x0",
+    "t0",
+    "t1",
+    "t2"
+  ],
   "result": "t2",
-  "references": ["integer", "rv64", "xv6"],
+  "references": [
+    "integer",
+    "rv64",
+    "xv6"
+  ],
   "before": [
     "A register is a small storage location inside the processor. RISC-V has 32 integer registers, numbered x0–x31. t0, t1 and t2 are names for x5, x6 and x7. In this RV64 machine each holds 64 bits. x0 always reads zero.",
-    "The program counter (PC) is a separate register containing the address of the next instruction at a debugger pause. Memory contains instructions and data. The arithmetic and logic unit (ALU) performs arithmetic or logic on values read from registers.",
-    "Choose Start stepping. Read the PC and the actual register values before the first instruction. Choose Step instruction three times, comparing the PC and register values with the previous pause each time. The highlighted source line shows which instruction runs next."
+    "The program counter (PC) is a separate register containing the address of the next instruction at a debugger pause. Memory contains instructions and data. The arithmetic and logic unit (ALU) performs arithmetic or logic on values read from registers."
   ],
   "explanation": [
     "The addi instruction adds a small constant to a register. Here the register it reads is x0, so the first two instructions put 3 in t0 and 4 in t1. The add instruction adds those two register values and puts 7 in t2.",
@@ -26,5 +34,6 @@
     "Change the first addi to use 6 and the second to use 2.",
     "Choose Start stepping, then Step instruction three times. At the pause after add, check that t2 holds 8 and the highlighted line is the first exit instruction.",
     "Choose Continue and check that the program finishes with no console output."
-  ]
+  ],
+  "firstRun": "Choose Start stepping. Read the PC and the actual register values before the first instruction. Choose Step instruction three times, comparing the PC and register values with the previous pause each time. The highlighted source line shows which instruction runs next."
 }
