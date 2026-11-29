@@ -1,0 +1,67 @@
+.machine-workbench:has(.workspace-identity[data-context="lesson"]) #run,
+.machine-workbench:has(.workspace-identity[data-context="lesson"]) #debug,
+.machine-workbench:has(.workspace-identity[data-context="lesson"]) .phone-observation {
+  display: none;
+}
+
+#machine-state {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+}
+
+.machine-state-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .75rem;
+}
+
+.machine-state-box {
+  min-width: 0;
+  padding: .75rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--surface);
+}
+
+.machine-state-box dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: .3rem .75rem;
+}
+
+.machine-state-box dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#machine-memory {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#machine-memory li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem;
+  padding: .25rem;
+}
+
+#machine-memory [aria-current="step"] {
+  background: var(--notice);
+  border-inline-start: 3px solid var(--accent);
+  font-weight: 650;
+}
+
+#machine-output span {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 42rem) {
+  .machine-state-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -6,6 +6,7 @@ import { createPlaygroundLayout } from "../playground/layout.js";
 import { mountProjects } from "../playground/app.js";
 import projectConfig from "./project-tools-config.js";
 import { resourceSummary } from "./html.js";
+import { renderMachineState } from "./machine-state.js";
 import { mountCounterWrap } from "./counter-wrap.js";
 setupTheme();
 renderCompletion();
@@ -37,8 +38,15 @@ for (const [id, symbol] of [
 }
 const layout = createPlaygroundLayout(projectConfig.copy.workspace);
 let manager;
+const machineLesson = lesson.id === "meet-the-machine";
 const controller = createWorkbench(lesson, {
-  onView: layout.update,
+  messages: machineLesson ? {
+    ready: "Choose Start stepping to pause at the first instruction.",
+  } : undefined,
+  onView(view) {
+    layout.update(view);
+    if (machineLesson) renderMachineState(view);
+  },
   onDraft: (...args) => manager?.onDraft(...args),
   onPinsChange: (pins) => manager?.onPins(pins),
   onSnapshot(snapshot) {
