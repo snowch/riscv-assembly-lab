@@ -205,6 +205,7 @@ export function createWorkbench(
       context: lesson,
       build: builtInfo,
       buildSource: builtSource,
+      output,
       pc: currentPc,
       stale: builtFingerprint !== null && fingerprint() !== builtFingerprint,
       pins: [...debuggerPanel.pins],
@@ -1000,7 +1001,7 @@ export function createWorkbench(
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
       event.preventDefault();
-      $("run").click();
+      $(lesson.id === "meet-the-machine" ? "step" : "run").click();
     }
   });
   if (curriculum && lesson.challenge) {
@@ -1301,14 +1302,14 @@ export function createWorkbench(
   }
   source.value = restoreDraft(lesson.starter);
   if (curriculum) restoreUndo();
-  if (lesson.id === "system-calls" || lesson.kind === "program")
+  if (lesson.id === "system-calls" || (lesson.kind === "program" && lesson.id !== "meet-the-machine"))
     workbench.inspect("output");
   startingState();
   completeSource();
   clearState();
   controls();
   status(
-    "Ready. Build and run locally, or start stepping through real machine instructions.",
+    messages.ready ?? "Ready. Build and run locally, or start stepping through real machine instructions.",
   );
 
   function updateContextUI() {

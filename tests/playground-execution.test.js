@@ -78,3 +78,52 @@ test("a saved bare-metal project boots edited source directly and prints its tot
     /Define park/,
   );
 });
+
+test("the machine-state lesson observes genuine xv6 PCs and register transitions", async () => {
+  const starter = await readFile(
+    new URL("../content/opening/meet-the-machine.s", import.meta.url),
+    "utf8",
+  );
+  const context = projectContext({ ...newProject("program"), source: starter });
+  const cases = [
+    [3, 4, 7],
+    [3, 9, 12],
+    [6, 2, 8],
+    [0, 5, 5],
+    [8, 0, 8],
+  ];
+  for (const [left, right, sum] of cases) {
+    const source = starter
+      .replace("t0, x0, 3", "t0, x0, " + left)
+      .replace("t1, x0, 4", "t1, x0, " + right);
+    const built = await build(source, context);
+    assert.equal(built.program, source);
+    const paused = execute(built.elf, { debugEntry: built.entry });
+    assert.equal(paused.paused, true);
+    const { vm } = paused;
+    try {
+      const changes = [BigInt(left), BigInt(right), BigInt(sum)];
+      const registerValues = () => [5, 6, 7].map((register) => vm.read_register(register));
+      const expected = registerValues();
+      for (let step = 0; step < 4; step++) {
+        const instruction = built.disassembly[step];
+        assert.equal(vm.read_pc(), BigInt(instruction.address));
+        assert.equal(instruction.address, built.entry + 4 * step);
+        assert.equal(instruction.sourceLine, 5 + step);
+        assert.equal(vm.read_register(0), 0n);
+        assert.deepEqual(registerValues(), expected);
+        if (step < 3) {
+          vm.run_cycles(1);
+          expected[step] = changes[step];
+        }
+      }
+    } finally {
+      vm.free();
+    }
+    const { output } = execute(built.elf);
+    assert.match(
+      output.replaceAll("\r", ""),
+      /\$ workbench; echo __COURSE_DONE__\n__COURSE_DONE__/,
+    );
+  }
+});

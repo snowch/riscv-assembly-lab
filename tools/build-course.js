@@ -30,6 +30,12 @@ const toolCopy = JSON.parse(
     "utf8",
   ),
 );
+const machineLesson = JSON.parse(
+  await readFile(new URL("../content/opening/meet-the-machine.json", import.meta.url), "utf8"),
+);
+machineLesson.starter = await readFile(
+  new URL("../content/opening/meet-the-machine.s", import.meta.url), "utf8",
+);
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -175,24 +181,45 @@ function validate() {
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (let index = 0; index < lessons.length; index++) {
-  const lesson = lessons[index];
+for (const lesson of [...lessons, machineLesson]) {
+  const index = lessons.indexOf(lesson);
+  const machine = lesson === machineLesson;
   lesson.ui = {
     stack: index >= lessons.findIndex((l) => l.id === "calls-and-returns"),
     signed: index >= lessons.findIndex((l) => l.id === "signed-readings"),
     hex: index >= lessons.findIndex((l) => l.id === "hexadecimal"),
   };
-  const previous = lessons[index - 1],
+  const previous = machine ? { id: "hello-world", title: "Run your first RISC-V program" } : lessons[index - 1],
     next = lessons[index + 1];
-  const body = `<div class="course-layout"><main id="main">${navigation(lesson)}<div class="intro"><h1>${escape(lesson.title)}</h1><p>${inline(lesson.summary)}</p>${lesson.id === "addition" ? '<p class="optional-guide">Optional guide: <a href="../../using-the-workbench/">Using the workbench</a></p>' : ""}</div>
+  const body = `<div class="course-layout"><main id="main"${machine ? ' class="machine-lesson"' : ""}>${machine ? "" : navigation(lesson)}<div class="intro"><h1>${escape(lesson.title)}</h1><p>${inline(lesson.summary)}</p>${lesson.id === "addition" ? '<p class="optional-guide">Optional guide: <a href="../../using-the-workbench/">Using the workbench</a></p>' : ""}</div>
  ${lesson.id === "riscv-and-arm" ? transferGuideMarkup(transferGuide) : ""}
  <section class="lesson-guide" aria-label="Before you run">${paragraphs(lesson.before.slice(0, 2))}${operandDiagram(lesson)}${paragraphs(lesson.before.slice(2))}</section>
  ${lesson.prediction ? `<section id="prediction-block" class="prediction-block" aria-labelledby="prediction-heading"><h2 id="prediction-heading">Predict the result</h2><p>For your first comparison, run the starting code unchanged. If the editor holds a draft, choose Restore starter. Undo restore brings back your draft.</p><p>${inline(lesson.prediction.prompt)}</p><div class="prediction-entry"><label for="prediction">Your prediction <span>(optional, ${escape(lesson.ui.signed || lesson.prediction.reading === "hex" ? (lesson.prediction.reading ?? "signed") : "decimal")} reading)</span></label><input id="prediction" inputmode="text" autocomplete="off"><button id="prediction-hint-button" type="button" aria-expanded="false" aria-controls="prediction-hint">Hint</button></div><p id="prediction-hint" hidden>${inline(lesson.prediction.hint)}</p><p id="prediction-feedback" role="status">Choose Build &amp; Run to see the CPU’s result and check your prediction.</p></section>` : ""}
  <noscript><p>Building and stepping require JavaScript and WebAssembly. <a href="./${lesson.language === "c" ? "lesson.c" : "lesson.s"}">Read the starting code</a>.</p></noscript>
- ${workbenchMarkup(lesson, { identity: toolCopy.identity, feedback: toolCopy.lessonFeedback })}
+${machine ? ` <section class="machine-actions" aria-labelledby="machine-actions-heading">
+  <h2 id="machine-actions-heading">Try it</h2>
+  <ol>
+    <li><p>${inline(lesson.firstRun)}</p></li>
+    <li><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details></li>
+    <li><strong>Practical check</strong>${paragraphs(lesson.independentTask)}</li>
+  </ol>
+ </section>\n` : ""} ${workbenchMarkup(lesson, {
+   identity: toolCopy.identity,
+   feedback: toolCopy.lessonFeedback,
+   overview: machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
+    <h2 id="machine-state-heading">Processor and memory</h2>
+    <p>This is a simplified machine model. The PC and register values come from the paused processor. Memory shows instruction addresses from the executable.</p>
+    <div class="machine-state-grid">
+      <div class="machine-state-box"><h3>Processor</h3><dl><dt>PC</dt><dd><code data-machine="pc">—</code></dd><dt>x0</dt><dd><code data-machine="zero">—</code></dd><dt>t0</dt><dd><code data-machine="t0">—</code></dd><dt>t1</dt><dd><code data-machine="t1">—</code></dd><dt>t2</dt><dd><code data-machine="t2">—</code></dd></dl><p>Arithmetic and logic unit (ALU)</p></div>
+      <div class="machine-state-box"><h3>Memory</h3><ol id="machine-memory" aria-label="Instruction addresses"></ol></div>
+    </div>
+    <p id="machine-observation" role="status">Start stepping to observe the initial state.</p>
+    <p id="machine-output" hidden><strong>Console output</strong> <span></span></p>
+   </section>` : "",
+ })}
  <section class="lesson-explanation" aria-labelledby="explanation-heading"><h2 id="explanation-heading">What the instructions do</h2>${paragraphs(lesson.explanation)}${lesson.id === "addition-wraps" ? counterWrapMarkup(counterWrapCopy) : ""}</section>
- <section id="experiment" class="next-step"><div><h2>Change it and run again</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details></div></section>
- ${lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>Write your own program</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol></div></section>`}
+ ${machine ? "" : `<section id="experiment" class="next-step"><div><h2>Change it and run again</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details></div></section>`}
+ ${lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : machine ? "" : `<section id="independent-task" class="next-step"><div><h2>Write your own program</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol></div></section>`}
  ${lesson.bootTransfer ? `<section id="boot-transfer" class="lesson-explanation">
  <h2>Boot in QEMU</h2>
  <p>${inline(lesson.bootTransfer.qemuIntro)}</p>
@@ -214,7 +241,7 @@ for (let index = 0; index < lessons.length; index++) {
     new URL("index.html", dir),
     document(lesson.title, body, {
       styles:
-        lesson.id === "addition-wraps"
+        machine ? ["../../course/machine-state.css"] : lesson.id === "addition-wraps"
           ? ["../../course/counter-wrap.css"]
           : lesson.id === "riscv-and-arm"
             ? ["../../course/transfer-guide.css"]
@@ -231,7 +258,7 @@ const openingLesson = {
   id: "hello-world",
   title: "Run your first RISC-V program",
 };
-const courseContents = `<p id="course-progress" role="status"></p><details id="course-contents" class="course-contents"><summary>Course contents <span>${lessons.length + 1} lessons</span></summary><div class="course-contents-body"><ol><li><a href="./lessons/${openingLesson.id}/"><strong>${escape(openingLesson.title)}</strong></a><span class="completion-mark" data-completion="${openingLesson.id}" hidden>✓ Complete</span></li></ol>${MODULES.map(
+const courseContents = `<p id="course-progress" role="status"></p><details id="course-contents" class="course-contents"><summary>Course contents <span>${lessons.length + 2} lessons</span></summary><div class="course-contents-body"><ol><li><a href="./lessons/${openingLesson.id}/"><strong>${escape(openingLesson.title)}</strong></a><span class="completion-mark" data-completion="${openingLesson.id}" hidden>✓ Complete</span></li><li><a href="./lessons/${machineLesson.id}/"><strong>${escape(machineLesson.title)}</strong></a><span class="completion-mark" data-completion="${machineLesson.id}" hidden>✓ Complete</span></li></ol>${MODULES.map(
   (module) =>
     `<details class="course-module" id="${module.id}"><summary class="module-heading"><span class="module-number">${module.label}</span><span><strong>${escape(module.title)}</strong><span class="module-summary">${escape(module.summary)}</span></span></summary><ol>${lessons
       .filter((l) => l.module === module.id)
