@@ -1,0 +1,145 @@
+# Canonical lesson inventory
+
+Baseline main commit `4babf918345b53b868f7be7e392bf739ecd5d4de`. The generator orders 60 lessons across 16 modules. The previous lesson in table order is the navigation predecessor. The prerequisite graph in [the roadmap](roadmap.md#prerequisites) describes conceptual dependencies. Unit IDs refer to the binding plan in #39. Dispositions are proposals for architect review. Removal here refers to required progression. Preserve stable routes where feasible. Case counts come from each canonical lesson’s challenge fixtures.
+
+## First instructions
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Add two register values](../../site/lessons/addition/index.html) | 3 | rewrite | 1.5; 2.3 | Use exact full-source reference first; retain fresh fixture concepts. |
+| [Add a constant](../../site/lessons/constants-and-inputs/index.html) | 3 | merge | 2.3 | ADDI and input setup overlap with base arithmetic. |
+| [Read and replace a register](../../site/lessons/register-reuse/index.html) | 3 | merge | 2.3 | Read-before-write belongs with operand order. |
+| [Follow instructions in order](../../site/lessons/instruction-order/index.html) | 3 | merge | 1.2; 3.6 | Reuse state progression after full source is introduced. |
+| [Use the zero register](../../site/lessons/zero-register/index.html) | 3 | move | 1.2; 2.3 | Introduce x0 before relying on it in operands. |
+
+## Registers and readings
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Read hexadecimal](../../site/lessons/hexadecimal/index.html) | 3 | rewrite | 2.1 | Use specified scratch width and explain XLEN separately. |
+| [Read one pattern two ways](../../site/lessons/signed-readings/index.html) | 3 | merge | 2.2; 2.8 | Separate interpretation from comparison. |
+| [Build a larger constant](../../site/lessons/building-constants/index.html) | 3 | move | 3.4–3.5 | Retain constant construction for U format and pseudo-expansion. |
+| [Calculate with the low 32 bits](../../site/lessons/word-arithmetic/index.html) | 3 | rewrite | 2.5 | Check all required W operations and sign extension. |
+
+## Arithmetic and range
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Keep the bits that fit](../../site/lessons/addition-wraps/index.html) | 3 | move | 2.3 | Reuse modular arithmetic and boundary evidence. |
+| [Check unsigned carry explicitly](../../site/lessons/carry-without-flags/index.html) | 4 | merge | 2.4 | Pair carry with signed-overflow contrast on shared boundaries. |
+| [Check the signed range](../../site/lessons/signed-overflow/index.html) | 4 | merge | 2.4 | Retain explicit sign checks. |
+| [Measure ticks across a wrap](../../site/lessons/elapsed-time/index.html) | 3 | rewrite | 2.4 | Reuse modulo cases as standalone practice after removing trip framing. |
+
+## Bits, shifts and masks
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Keep selected warning bits](../../site/lessons/bit-masks/index.html) | 3 | rewrite | 2.6 | Use specified status byte. |
+| [Set, clear and toggle warnings](../../site/lessons/set-clear-toggle/index.html) | 3 | merge | 2.6 | Combine mask actions on specified status byte. |
+| [Move and replace a field](../../site/lessons/logical-shifts/index.html) | 3 | merge | 2.7 | Compare with sign-filling shift on approved inputs. |
+| [Shift a signed reading right](../../site/lessons/arithmetic-shifts/index.html) | 4 | merge | 2.7 | Keep signed reading and rounding edge. |
+
+## Comparisons and branches
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Turn a comparison into a value](../../site/lessons/compare-values/index.html) | 3 | merge | 2.8 | Retain SLT fixture mechanics. |
+| [Compare the same bits two ways](../../site/lessons/signed-unsigned-comparison/index.html) | 3 | rewrite | 2.8 | Use paired SLT/SLTU evidence. |
+| [Choose which instructions run](../../site/lessons/branch-paths/index.html) | 4 | rewrite | 2.9 | Use actual PC and both paths. |
+| [Keep the larger input](../../site/lessons/choosing-maximum/index.html) | 3 | rewrite | 2.9 | Binding unit chooses minimum; retain comparison testing approach. |
+
+## Loops
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Count upwards through repeated work](../../site/lessons/counting-up/index.html) | 4 | rewrite | 2.11 | Use specified sum 1..N. |
+| [Count down to zero](../../site/lessons/counting-down/index.html) | 4 | merge | 2.11 | Offer bounded loop reasoning if approved. |
+| [Choose when the first test happens](../../site/lessons/test-before-body/index.html) | 3 | merge | 2.11; 14.3 | Retain zero-length and loop-bound cases for approved examples. |
+| [Stop when further work cannot help](../../site/lessons/stopping-sentinel/index.html) | 4 | rewrite | 4.7 | Reuse bounded scanning after removing trip-specific context. |
+
+## Memory and transfer widths
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Read bytes by address](../../site/lessons/memory-bytes/index.html) | 3 | move | 4.1; 4.3 | Introduce addresses before memory width. |
+| [Move a complete value through memory](../../site/lessons/loads-and-stores/index.html) | 3 | rewrite | 4.2 | Bind effective address and bytes to paused machine. |
+| [Choose how a narrow load fills a register](../../site/lessons/load-widths/index.html) | 3 | rewrite | 4.3 | Check all required loads and signed versus unsigned result. |
+| [Store only the low bits](../../site/lessons/narrowing-stores/index.html) | 3 | merge | 4.3 | Include adjacent-byte preservation. |
+
+## Arrays, strings and pointers
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Scale an array index](../../site/lessons/array-addresses/index.html) | 3 | move | 4.5 | Reapply scaled index in sum and min/max. |
+| [Walk an array without crossing its end](../../site/lessons/sum-array/index.html) | 4 | rewrite | 4.5; 7.11 | Reuse bounds checks and collect an actual trace for model input. |
+| [Count bytes up to a terminator](../../site/lessons/zero-terminated-strings/index.html) | 5 | rewrite | 4.7; 4.9 | Retain bounded length and add copy. |
+
+## Products and division
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Keep the product bits you need](../../site/lessons/products/index.html) | 3 | merge | 2.12 | Pair low and high products. |
+| [Read both halves of a product](../../site/lessons/high-products/index.html) | 3 | rewrite | 2.12 | Confirm signed, unsigned and mixed high halves. |
+| [Keep the quotient and the remainder](../../site/lessons/division-remainders/index.html) | 4 | rewrite | 2.13 | Preserve zero and signed minimum cases; add missing variants. |
+| [Scale before dividing](../../site/lessons/safe-scaling/index.html) | 4 | rewrite | 2.13 | Reuse exact-arithmetic boundary cases after removing trip framing. |
+
+## Functions and the stack
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Call a helper and come back](../../site/lessons/calls-and-returns/index.html) | 3 | rewrite | 5.1–5.2 | Use specified leaf add and actual ra evidence. |
+| [Keep the return address across a call](../../site/lessons/preserving-return-address/index.html) | 3 | rewrite | 5.4 | Use independent caller fixtures and observed stack state. |
+| [Keep values in a stack frame](../../site/lessons/stack-frames/index.html) | 3 | rewrite | 5.3 | Show 16-byte alignment and exact stack bytes. |
+| [Make progress towards the base case](../../site/lessons/recursive-progress/index.html) | 4 | rewrite | 5.5 | Use bounded factorial; add stack arguments. |
+
+## Debugging working code
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Stop before the extra iteration](../../site/lessons/debug-loop-boundary/index.html) | 3 | move | 14.3 | Reuse breakpoint and bad-boundary investigation. |
+| [Find the wrong byte reading](../../site/lessons/debug-load-width/index.html) | 4 | merge | 4.3 | Reuse incorrect signedness investigation. |
+| [Follow the saved return address](../../site/lessons/debug-return-address/index.html) | 3 | move | 14.3 | Reuse actual saved-return investigation. |
+| [Stop an access before it leaves the range](../../site/lessons/debug-memory-boundary/index.html) | 4 | move | 4.4; 11.7 | Keep observed guest fault and safe boundary as distinct evidence. |
+
+## C and real instructions
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Follow a C return value](../../site/lessons/c-return-values/index.html) | 3 | rewrite | 5.6 | Add both assembly/C calling directions. |
+| [Choose a result in C](../../site/lessons/c-decisions/index.html) | 4 | merge | 5.6 | Potential supplemental compiler observation. |
+| [Compile a counted loop](../../site/lessons/c-loops/index.html) | 4 | merge | 6.7 | Potential reuse in mixed-language program after approved mapping. |
+| [Use a local array in C](../../site/lessons/c-memory/index.html) | 4 | merge | 5.7 | Reuse actual compiler disassembly; add aggregate ABI. |
+
+## C at the boundaries
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Keep a type’s width separate from a register’s width](../../site/lessons/c-integer-widths/index.html) | 4 | merge | 5.7 | Retain boundary type rules beside ABI. |
+| [Separate C overflow from machine wrapping](../../site/lessons/c-overflow-contracts/index.html) | 3 | move | 5.6 | Keep C semantics and machine arithmetic distinct. |
+| [Check a sum before using it](../../site/lessons/checked-addition/index.html) | 4 | merge | 2.4; 5.6 | Reuse range tests where approved. |
+
+## Working programs in xv6
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Ask xv6 to write bytes](../../site/lessons/system-calls/index.html) | 3 | rewrite | 1.4; 11.3 | Split reading the complete source from tracing the guest boundary. |
+| [Follow the executable’s entry contract](../../site/lessons/elf-entry/index.html) | 3 | rewrite | 1.3; 6.5; 11.2 | Progress from first executable to sections/segments and actual load. |
+| [Keep an access inside its permitted range](../../site/lessons/memory-protection/index.html) | 5 | rewrite | 11.7 | Preserve real read/write guard fault tests. |
+| [Write and run a complete assembly program](../../site/lessons/complete-assembly-program/index.html) | — | rewrite | 1.1; 1.4; 1.7 | Replace late full-source introduction with the binding opening sequence. |
+| [Build a checked trip calculation](../../site/lessons/trip-computer/index.html) | 4 | remove | — | Retire required trip project; retain legitimate infrastructure and stable route. |
+
+## Bare-metal boot
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Boot a bare-metal trip computer](../../site/lessons/boot-trip-computer/index.html) | — | remove | 12.1; 12.7 | Retire required trip project; reuse boot/UART infrastructure and preserve route. |
+
+## Further readings
+
+| Current lesson | Cases | Proposed disposition | Epic units | Reason |
+| --- | ---: | --- | --- | --- |
+| [Derive fixed-width negation](../../site/lessons/twos-complement/index.html) | 4 | move | 2.2 | Promote prerequisite to required integer representation with approved -5. |
+| [Moving from RISC-V to Arm](../../site/lessons/riscv-and-arm/index.html) | 3 | keep | — | Retain optional comparison resource outside required progression. |
+| [Inspect a floating-point encoding as bits](../../site/lessons/floating-point-bits/index.html) | 4 | rewrite | 8.1 | Retain integer interpretation as representation teaching; require native FP separately. |
+
+Optional or supporting surfaces outside the count include Hello World, the workbench and Pico 2 guides, the independent Playground, the instruction reference and calculator. The home page and guide sources are also generated. Each legacy lesson’s original code, objectives, provenance, and fixtures are in [the canonical content](../../content/).

@@ -1,0 +1,57 @@
+# Course engineering roadmap
+
+Parent [epic #39](https://github.com/snowch/riscv-assembly-lab/issues/39) and [audit #40](https://github.com/snowch/riscv-assembly-lab/issues/40). The course baseline is [4babf918345b53b868f7be7e392bf739ecd5d4de](https://github.com/snowch/riscv-assembly-lab/tree/4babf918345b53b868f7be7e392bf739ecd5d4de). Main advanced to 02cbc7a5380798c816b5fe8955882c0f17320b16 during the audit with only agent protocol documentation added. The [published course](https://snowch.github.io/riscv-assembly-lab/) and canonical generator start with focused addition; the complete xv6 lesson appears late in progression. Optional Hello World already uses editable full source. The intended curriculum order and acceptance criteria come from the epic and architect decisions.
+
+- [Lesson-by-lesson inventory and proposed dispositions](inventory.md)
+- [ISA and architecture coverage](coverage.md)
+- [Runtime support and evidence boundaries](runtime.md)
+
+## Prerequisites
+
+The current authoring contract assumes basic C programming and no assembly. The epic requires basic programming or an optional primer and assumes no architecture or OS expertise. The existing navigation is linear and offers an independent Playground; it does not enforce the conceptual graph. This graph transcribes engineering and teaching prerequisites implied by the epic. The architect approves module outcomes and exact entry/exit criteria before implementation.
+
+| Part | Entry prerequisite | Evidence at exit from the binding plan |
+| --- | --- | --- |
+| I. Meet the machine | Basic programming or approved primer | Run and edit a complete program, inspect real state, build/debug an independent three-number sum and export it |
+| II. Integer assembly | I; run and inspect code | Solve decimal digit count with boundary tests; interpret width and signedness |
+| III. Instructions and processor | I–II; PC, operands, flow | Decode and trace a real loop, explain datapath and next PC |
+| IV. Memory and data | I–III; hex, width, offsets | Independent array/string routines with guards and boundaries |
+| V. Functions and ABI | I–IV; JAL/JALR, stack memory | Independent min/max/sum library with a separate caller |
+| VI. Building executables | I.3 and V; instructions, symbols and ABI | Repair multi-object link and reproduce exported build with GNU tools |
+| VII. Processor performance | III–IV; datapath, branch and array trace | Compare forwarding and cache configurations on the array-sum trace |
+| VIII. Floating point | II, IV–V; representation and ABI; qualified execution path | Native calibration with rounding and exceptional test cases |
+| IX. Extensions | III for compressed PC, II for bit operations, IV for vector arrays; qualified engines | Demonstrate mixed-width stepping and scoped extensions, including scalar/vector array correctness where approved |
+| X. Concurrency | III–IV and VII; fetch, memory and model assumptions; qualified multi-hart engine | Repair shared counter and verify multi-hart behavior |
+| XI. xv6 and privilege | I, IV, VI; OS, memory, ELF | Build independent output utility; explain trap and protection using actual evidence |
+| XII. Bare metal | IV–VI and XI; ABI, ELF and privilege | Boot reproducible UART timer-interrupt counter |
+| XIII. Physical hardware (optional) | II, IV–V and XII concepts; I.8 offers preview | Build and verify optional RV32 timer/LED/button work against board-specific requirements |
+| XIV. Independent mastery | Prior core work; optional board path independent | Build/link/debug/test from blank source and explain execution, performance assumptions and porting |
+
+## Review gates and proposed work breakdown
+
+| Work package | Engineering dependency and boundary |
+| --- | --- |
+| [#40 Baseline and roadmap](https://github.com/snowch/riscv-assembly-lab/issues/40) | Documentation. Architect reviews inventory mappings before they become curriculum work. |
+| [#41 Opening 1.1](https://github.com/snowch/riscv-assembly-lab/issues/41) | Approved specification; start after #40 merges. Reuse full-source workbench and existing Hello World assets. |
+| Opening 1.2–1.4 and 1.6–1.8 | Separate reviewable units after prior approved sequencing and explicit unit specifications; keep 1.5 in the ordered plan. |
+| [#43 ADD](https://github.com/snowch/riscv-assembly-lab/issues/43) | 1.5 depends on approved ordered opening predecessors and exact ADD spec. Establish state contracts without applying new UX elsewhere. |
+| [#44 LD/ST](https://github.com/snowch/riscv-assembly-lab/issues/44), [#42 branch/loop](https://github.com/snowch/riscv-assembly-lab/issues/42), [#45 call/stack](https://github.com/snowch/riscv-assembly-lab/issues/45) | Spec requests can proceed separately. Implementation waits for any shared contracts and relevant predecessors to merge unless architect explicitly approves isolation. |
+| Core II–VI and reference pattern rollout | Split by unit or one coherent fixture/interaction; scale only after all four reference experiences receive architect approval. Reuse actual tests for compatible examples; no unapproved mapping. |
+| Runtime qualification | Separate focused evidence issues for C instruction length, native F/D and guest context, atomics/multi-hart, privilege and selected Zbb/RVV. Design approval and targeted independent checks precede runtime-dependent lesson claims. |
+| Processor performance and advanced labs VII–X | Separate pipeline/branch/cache models from any execution adapters. Require qualified engine evidence for native extension/concurrency work. |
+| XI–XIII | Split guest and bare-metal work by privilege, MMIO, timer/trap and build targets. Optional Pico 2 artifacts and physical verification have separate evidence. |
+| XIV, migration and final audit | Preserve stable lesson routes where feasible, existing downloads, offline release coherence and saved projects. Independent architect audit of lessons, checkpoints and exact merged evidence closes the epic. |
+
+## Reuse and technical constraints
+
+Canonical data are loaded by [course-data](../../tools/course-data.js) and rendered by [build-course](../../tools/build-course.js). Use the checked-in generated site and [release build](../../tools/build-site.mjs) together when validating routes and offline assets. Preserve content copyright and [runtime provenance](../../site/NOTICE.md).
+
+Reuse the [workbench controller](../../site/course/workbench-controller.js), [editor](../../site/course/editor.js), [debugger](../../site/course/debugger.js), [unified layout](../../site/course/unified-layout.js) and [Playground projects](../../site/playground/projects.js). Keep execution and visualization data tied to the actual built source and observed PC. Existing pauses carry registers/bytes and object/disassembly context; model stages need a separate representation. Back/reset semantics require qualified snapshots or deterministic replay. Teach the actual paused observation point. Keep full-source and reporter-backed modes explicit and preserve storage, undo, downloads, cancellation and offline worker release versions.
+
+The legacy focused-addition branch is the historical merged [PR #2](https://github.com/snowch/riscv-assembly-lab/pull/2). Current canonical addition and its shared runtime on main are the starting point. The [architect's SVG design reference](https://github.com/snowch/riscv-assembly-lab/blob/808971d433782523b93fb0bbd26769dc1d2c8ea1/docs/review-assets/riscv-curriculum-ux.svg) is the reference for later implementation review. Current main has no open implementation PR for any of the four reference tasks as of this audit.
+
+## Baseline verification
+
+Local Node 24.22.3: npm ci, build:editor, check:assets (32 pinned assets), build:course (60 lessons in 16 modules), generated diff check, and npm test (53 tests and the native background-protocol check) passed. [Exact baseline CI run](https://github.com/snowch/riscv-assembly-lab/actions/runs/45941396500) also passed independent QEMU reference/counter/corpus checks, Playwright and Pages deploy; the CI browser-previews artifact provides baseline renders. QEMU user mode was not installed locally. Local tests reproduce actual edited assembly execution, whole-program execution without instrumentation, debugger sampling, C compilation and guest guard-page faults. No new learner-facing changes were made in the audit.
+
+Baseline boundaries include late complete source, no verified native FP guest context, no multi-hart evidence, no cycle timing, no interactive stdin and no attached board execution. Tablet/360 px diagram geometry and detailed accessibility are future reference acceptance checks. The current automated browser viewport presets are 390 and 1440 px; do not assume they cover the complete epic acceptance matrix.
