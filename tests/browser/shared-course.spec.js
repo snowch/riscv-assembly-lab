@@ -104,9 +104,19 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await page.locator("#runner-idle").selectOption("60");
   await page.locator("#code-runner-dialog [data-close]").click();
   await page.locator("#prediction").fill("42");
-  await page
-    .locator("#source-editor .cm-content")
-    .fill("li t0,19\nli t1,23\nadd t2,t0,t1");
+  const editor = page.locator("#source-editor .cm-content");
+  // Enter each line via the editor rather than injecting a multiline text
+  // replacement, which can lose lines on the mobile Chromium input path.
+  await editor.press("Control+a");
+  await page.keyboard.insertText("li t0,19");
+  await expect(page.locator("#source")).toHaveValue("li t0,19");
+  await editor.press("End");
+  await editor.press("Enter");
+  await page.keyboard.insertText("li t1,23");
+  await editor.press("End");
+  await editor.press("Enter");
+  await page.keyboard.insertText("add t2,t0,t1");
+  await expect(page.locator("#source")).toHaveValue("li t0,19\nli t1,23\nadd t2,t0,t1");
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished", {
     timeout: 60000,
