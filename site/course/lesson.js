@@ -7,6 +7,7 @@ import { mountProjects } from "../playground/app.js";
 import projectConfig from "./project-tools-config.js";
 import { resourceSummary } from "./html.js";
 import { renderSourceInstructions } from "./source-instructions.js";
+import { independentProgramId } from "./independent-program.js";
 import { mountAddReference } from "./add-reference.js";
 import { renderProgramStructure } from "./program-structure.js";
 import { renderMachineState } from "./machine-state.js";
@@ -42,11 +43,14 @@ for (const [id, symbol] of [
 const layout = createPlaygroundLayout(projectConfig.copy.workspace);
 let manager;
 const machineLesson = lesson.id === "meet-the-machine";
-const instructionLesson = ["source-to-machine", "focus-on-instructions"].includes(lesson.id);
+const independentProgram = lesson.id === independentProgramId;
+const instructionLesson = independentProgram || ["source-to-machine", "focus-on-instructions"].includes(lesson.id);
 const programStructure = lesson.id === "program-structure";
 const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
 const controller = createWorkbench(lesson, {
-  messages: machineLesson || instructionLesson ? {
+  messages: independentProgram ? {
+    ready: "Write your program in the editor. Select Pause at inspect_result, then choose Start debugging.",
+  } : machineLesson || instructionLesson ? {
     ready: "Choose Start stepping to pause at the first instruction.",
   } : undefined,
   onView(view) {

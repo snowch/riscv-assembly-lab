@@ -418,6 +418,14 @@ export function createSourceEditor(
           ]),
         });
     },
+    get draftState() {
+      return view.state;
+    },
+    restoreDraftState(state) {
+      view.setState(state);
+      textarea.value = state.doc.toString();
+      exposeBreakpoints();
+    },
     get folds() {
       const existing = foldsIn(view.state);
       return regionRanges(view.state).map(region => ({

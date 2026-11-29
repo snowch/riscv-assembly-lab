@@ -10,6 +10,7 @@ import {
 import { REGISTERS, registerIndex } from "../site/course/model.js";
 import { counterWrapMarkup } from "../site/course/counter-wrap.js";
 import { transferGuideMarkup } from "../site/course/transfer-guide.js";
+import { independentProgramHelp, independentProgramPractice, independentSourceControls } from "./independent-program-markup.js";
 const root = new URL("../site/", import.meta.url),
   lessons = await loadLessons();
 await writeReference(lessons);
@@ -49,8 +50,12 @@ const addLesson = JSON.parse(await readFile(new URL("../content/opening/add-insi
 addLesson.starter = await readFile(new URL("../content/opening/add-inside-processor.s", import.meta.url), "utf8");
 const focusLesson = JSON.parse(await readFile(new URL("../content/opening/focus-on-instructions.json", import.meta.url), "utf8"));
 focusLesson.starter = await readFile(new URL("../content/opening/focus-on-instructions.s", import.meta.url), "utf8");
+const independentLesson = JSON.parse(await readFile(new URL("../content/opening/write-your-own-program.json", import.meta.url), "utf8"));
+independentLesson.starter = "";
+independentLesson.referenceSource = await readFile(new URL("../content/opening/write-your-own-program-reference.s", import.meta.url), "utf8");
+independentLesson.debugSource = independentLesson.referenceSource.replace("add t2, t2, t3", "add t2, t0, t3");
 const openingLesson = { id: "hello-world", title: "Run your first RISC-V program" };
-const openingSequence = [openingLesson, machineLesson, sourceLesson, programLesson, addLesson, focusLesson];
+const openingSequence = [openingLesson, machineLesson, sourceLesson, programLesson, addLesson, focusLesson, independentLesson];
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -203,6 +208,7 @@ for (const lesson of [...lessons, ...openingSequence.slice(1)]) {
   const programStructure = lesson === programLesson;
   const addReference = lesson === addLesson;
   const focus = lesson === focusLesson;
+  const independent = lesson === independentLesson;
   const openingIndex = openingSequence.indexOf(lesson);
   const opening = openingIndex > 0;
   lesson.ui = {
@@ -217,10 +223,10 @@ for (const lesson of [...lessons, ...openingSequence.slice(1)]) {
  ${lesson.id === "riscv-and-arm" ? transferGuideMarkup(transferGuide) : ""}
  <section class="lesson-guide" aria-label="Before you run">${programStructure ? paragraphs(lesson.before.slice(0, 1)) : paragraphs(lesson.before.slice(0, 2)) + operandDiagram(lesson) + paragraphs(lesson.before.slice(2))}</section>
  ${lesson.prediction ? `<section id="prediction-block" class="prediction-block" aria-labelledby="prediction-heading"><h2 id="prediction-heading">Predict the result</h2><p>For your first comparison, run the starting code unchanged. If the editor holds a draft, choose Restore starter. Undo restore brings back your draft.</p><p>${inline(lesson.prediction.prompt)}</p><div class="prediction-entry"><label for="prediction">Your prediction <span>(optional, ${escape(lesson.ui.signed || lesson.prediction.reading === "hex" ? (lesson.prediction.reading ?? "signed") : "decimal")} reading)</span></label><input id="prediction" inputmode="text" autocomplete="off"><button id="prediction-hint-button" type="button" aria-expanded="false" aria-controls="prediction-hint">Hint</button></div><p id="prediction-hint" hidden>${inline(lesson.prediction.hint)}</p><p id="prediction-feedback" role="status">Choose Build &amp; Run to see the CPU’s result and check your prediction.</p></section>` : ""}
- <noscript><p>Building and stepping require JavaScript and WebAssembly. <a href="./${lesson.language === "c" ? "lesson.c" : "lesson.s"}">Read the starting code</a>.</p></noscript>
+ <noscript><p>Building and stepping require JavaScript and WebAssembly.${independent ? "" : ` <a href="./${lesson.language === "c" ? "lesson.c" : "lesson.s"}">Read the starting code</a>.`}</p></noscript>
 ${opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-heading">
   <h2 id="machine-actions-heading">Try it</h2>
-  <p>${inline(lesson.firstRun)}</p>
+  <p>${inline(lesson.firstRun)}</p>${independent ? `<p>${inline(lesson.firstObservation)}</p>` : ""}
  </section>\n` : ""} ${workbenchMarkup(lesson, {
    identity: toolCopy.identity,
    feedback: toolCopy.lessonFeedback,
@@ -233,8 +239,8 @@ ${opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-
     <p>Folding changes only the view. The assembler still receives the complete program.</p>
     <p id="source-fold-unavailable" hidden>Folding is available when the source contains _start and inspect_result in order.</p>
     <p id="source-fold-status" role="status"></p>
-   </section>` : "",
-   sourceNotes: programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
+   </section>` : independent ? independentSourceControls : "",
+   sourceNotes: independent ? independentProgramHelp(lesson) : programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
    overview: machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
     <h2 id="machine-state-heading">Processor and memory</h2>
     <p>This is a simplified machine model. The PC and register values come from the paused processor. Memory shows instruction addresses from the executable.</p>
@@ -244,10 +250,10 @@ ${opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-
     </div>
     <p id="machine-observation" role="status">Start stepping to observe the initial state.</p>
     <p id="machine-output" hidden><strong>Console output</strong> <span></span></p>
-   </section>` : instructionLesson || focus ? `<section id="instruction-state" aria-labelledby="instruction-state-heading">
-    <h2 id="instruction-state-heading">Machine instructions</h2>
+   </section>` : instructionLesson || focus || independent ? `<section id="instruction-state" aria-labelledby="instruction-state-heading">
+    <h2 id="instruction-state-heading">${independent ? "Registers and machine instructions" : "Machine instructions"}</h2>
     <p>GNU objdump disassembly (aliases disabled). Bytes appear in memory address order.</p>
-    <dl class="instruction-registers"><dt>PC</dt><dd><code data-instruction-register="pc">—</code></dd><dt>t0</dt><dd><code data-instruction-register="t0">—</code></dd><dt>t1</dt><dd><code data-instruction-register="t1">—</code></dd><dt>t2</dt><dd><code data-instruction-register="t2">—</code></dd></dl>
+    <dl class="instruction-registers"><dt>PC</dt><dd><code data-instruction-register="pc">—</code></dd><dt>t0</dt><dd><code data-instruction-register="t0">—</code></dd><dt>t1</dt><dd><code data-instruction-register="t1">—</code></dd><dt>t2</dt><dd><code data-instruction-register="t2">—</code></dd>${independent ? '<dt>t3</dt><dd><code data-instruction-register="t3">—</code></dd>' : ""}</dl>
     <p id="instruction-observation" role="status">Start stepping to build and observe the current program.</p>${focus ? '\n    <p>Linked <code>inspect_result</code> address <code id="instruction-checkpoint">—</code></p>' : ""}
     <div id="instruction-listing" role="region" aria-label="Mapped machine instructions" tabindex="0"></div>
     <p id="instruction-output" hidden><strong>Console output</strong> <span></span></p>
@@ -295,9 +301,9 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
     <li><strong>Linked executable</strong><p>The linker’s Executable and Linkable Format (ELF) output.</p><code id="instruction-elf">—</code><svg class="instruction-path-arrow" aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
     <li><strong>Loaded process</strong><p>The xv6 loader loads the executable and starts it at its entry address.</p><code id="instruction-entry">—</code></li>
   </ol>
- </figure>\n` : ""} <section class="lesson-explanation" aria-labelledby="explanation-heading"><h2 id="explanation-heading">What the instructions do</h2>${paragraphs(lesson.explanation)}${lesson.id === "addition-wraps" ? counterWrapMarkup(counterWrapCopy) : ""}</section>
+ </figure>\n` : ""} ${independent ? independentProgramPractice(lesson) : `<section class="lesson-explanation" aria-labelledby="explanation-heading"><h2 id="explanation-heading">What the instructions do</h2>${paragraphs(lesson.explanation)}${lesson.id === "addition-wraps" ? counterWrapMarkup(counterWrapCopy) : ""}</section>
  ${`<section id="experiment" class="next-step"><div><h2>Change it and run again</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}
- ${lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}
+ ${lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
  ${lesson.bootTransfer ? `<section id="boot-transfer" class="lesson-explanation">
  <h2>Boot in QEMU</h2>
  <p>${inline(lesson.bootTransfer.qemuIntro)}</p>
@@ -319,7 +325,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
     new URL("index.html", dir),
     document(lesson.title, body, {
       styles:
-        focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css"] : machine ? ["../../course/machine-state.css"] : lesson.id === "addition-wraps"
+        independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css"] : machine ? ["../../course/machine-state.css"] : lesson.id === "addition-wraps"
           ? ["../../course/counter-wrap.css"]
           : lesson.id === "riscv-and-arm"
             ? ["../../course/transfer-guide.css"]
@@ -327,7 +333,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
       data: `<script type="application/json" id="lesson-data">${payload}</script>`,
     }),
   );
-  await writeFile(
+  if (!independent) await writeFile(
     new URL(lesson.language === "c" ? "lesson.c" : "lesson.s", dir),
     lesson.starter,
   );

@@ -20,6 +20,7 @@ import { completion, setComplete, renderCompletion } from "./home.js";
 import { focusLessonId, focusRegions, containsLine, regionLabel } from "./source-folding.js";
 import { addLine } from "./add-reference.js";
 import { callLines, programRegions } from "./program-structure.js";
+import { independentProgramId, resultLabel } from "./independent-program.js";
 import toolCopy from "./tool-context-copy.js";
 const feedback = toolCopy.lessonFeedback;
 export function createWorkbench(
@@ -63,6 +64,18 @@ export function createWorkbench(
     lastStep = null;
   let session = null;
   const tabDrafts = new Map();
+  const independentEditorStates = new Map();
+  const attemptKey = `riscv-assembly-lab:${independentProgramId}:attempted:v1`;
+  let independentAttempted = false;
+  if (initialContext.id === independentProgramId) {
+    try { independentAttempted = localStorage.getItem(attemptKey) === "1"; } catch {}
+    $("broken-sum-task").textContent = initialContext.debugTask;
+  }
+  const isIndependent = () => curriculum && lesson.id === independentProgramId;
+  const draftLabel = () => activity === "challenge" ? "Exercise" :
+    isIndependent() ? (activity === "broken-sum" ? "Debug a broken sum" : "Your program") : "Example";
+  const draftStarter = () => activity === "challenge" ? lesson.challenge.starter :
+    activity === "broken-sum" ? lesson.debugSource : lesson.starter;
   const caseRecords = new Map();
   const workbench = setupWorkbench();
   $("source").disabled = false;
@@ -86,7 +99,7 @@ export function createWorkbench(
       stackRoot: $("inspect-stack"),
       lesson,
       onBreakpoints(selection) {
-        session?.setBreakpoints(selection);
+        session?.setBreakpoints(selectedBreakpoints(selection));
         lineNumbers();
         if (["program-structure", "add-inside-processor"].includes(lesson.id)) publishView();
       },
@@ -109,6 +122,29 @@ export function createWorkbench(
   const fixture = () =>
     activity === "challenge" ? lesson.challenge.cases[caseIndex] : {};
   const fingerprint = () => JSON.stringify([source.value, activity, caseIndex]);
+  function selectedBreakpoints(selection = debuggerPanel.getBreakpoints()) {
+    return isIndependent() && $("independent-breakpoint").checked
+      ? { ...selection, symbols: [resultLabel] } : selection;
+  }
+  function updateIndependentDraft() {
+    if (!isIndependent()) return;
+    const broken = activity === "broken-sum";
+    $("independent-draft-tools").hidden = !broken;
+    $("open-broken-sum").disabled = !independentAttempted || broken;
+    $("broken-sum-availability").hidden = independentAttempted;
+  }
+  function recordIndependentAttempt() {
+    if (!isIndependent() || activity !== "explore" || independentAttempted || !builtSource?.trim()) return;
+    independentAttempted = true;
+    try { localStorage.setItem(attemptKey, "1"); } catch {}
+    updateIndependentDraft();
+  }
+  function clearIndependentCompletion() {
+    if (!isIndependent() || activity !== "explore" || !$("lesson-complete").checked) return;
+    $("lesson-complete").checked = false;
+    setComplete(lesson.id, false);
+    renderCompletion();
+  }
   function status(message, badge = "Ready", error = false) {
     $("run-status").textContent = message;
     $("state-badge").textContent = badge;
@@ -146,7 +182,7 @@ export function createWorkbench(
       undoSource !== null
         ? "Undo restore"
         : curriculum
-          ? "Restore starter"
+          ? (isIndependent() ? "Reset draft" : "Restore starter")
           : "Restore loaded source";
   }
   function updateExercise() {
@@ -322,6 +358,7 @@ export function createWorkbench(
     $("continue").disabled = !paused || batch;
     $("stop").disabled = !busy && !paused && !batch;
     source.readOnly = batch;
+    if (isIndependent()) $("independent-breakpoint").disabled = busy || batch;
     if ($("prediction")) $("prediction").readOnly = busy || paused || batch;
     document
       .querySelectorAll("#case-picker button, #case-results button")
@@ -705,6 +742,7 @@ export function createWorkbench(
       );
       publishView();
     } else if (event.type === "built") {
+      recordIndependentAttempt();
       builtInfo = event;
       debuggerPanel.setBuild(event, builtSource);
       lineNumbers();
@@ -840,6 +878,7 @@ export function createWorkbench(
       stale();
       publishView();
     } else if (event.type === "error") {
+      if (!event.runtimeLoad) recordIndependentAttempt();
       if (event.runtimeLoad && previousRun) {
         restoreReading(previousRun);
         diagnostics(event.message, true);
@@ -917,7 +956,7 @@ export function createWorkbench(
       fixture: test,
       debug,
       startAtBreakpoint,
-      breakpoints: debuggerPanel.getBreakpoints(),
+      breakpoints: selectedBreakpoints(),
       watches: debuggerPanel.getWatches(),
     });
     return captureRecord();
@@ -984,7 +1023,7 @@ export function createWorkbench(
   }
   $("run").addEventListener("click", () => startRun());
   $("debug").addEventListener("click", () => {
-    if (!["program-structure", "add-inside-processor", focusLessonId].includes(lesson.id)) workbench.inspect("debugger");
+    if (!["program-structure", "add-inside-processor", focusLessonId, independentProgramId].includes(lesson.id)) workbench.inspect("debugger");
     startRun(true, true);
   });
   $("step").addEventListener("click", () => {
@@ -1053,6 +1092,7 @@ export function createWorkbench(
       renderFoldingControls();
     });
   function onSourceChange() {
+    clearIndependentCompletion();
     if (lesson.id === focusLessonId) {
       source.setFolds([]);
       $("source-fold-status").textContent = "";
@@ -1244,11 +1284,49 @@ export function createWorkbench(
         );
     });
   }
+  function switchIndependentDraft(next) {
+    if (!isIndependent() || !independentAttempted || next === activity) return;
+    workbench.preservePosition(() => {
+      cancelExecution();
+      saveDraft();
+      independentEditorStates.set(activity, source.draftState);
+      activity = next;
+      restoreUndo();
+      const nextSource = restoreDraft(draftStarter());
+      const previous = independentEditorStates.get(activity);
+      if (previous?.doc.toString() === nextSource) source.restoreDraftState(previous);
+      else source.value = nextSource;
+      builtInfo = null;
+      builtSource = null;
+      builtFingerprint = null;
+      output = serial = "";
+      debuggerPanel.sourceChanged();
+      $("console").textContent = "Not run yet.";
+      $("serial").textContent = "Not started yet.";
+      $("diagnostic-lines").replaceChildren();
+      $("diagnostics-summary").textContent = "Not built yet";
+      $("elf-layout").textContent = "Build once to inspect its actual load segments.";
+      $("step-location").textContent = "";
+      $("editor-context").textContent = draftLabel();
+      updateIndependentDraft();
+      clearState();
+      completeSource();
+      status(next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
+      controls();
+    });
+    source.focus();
+    $("source-editor").scrollIntoView({ block: "nearest" });
+  }
+  $("independent-breakpoint")?.addEventListener("change", () => {
+    if (isIndependent()) session.setBreakpoints(selectedBreakpoints());
+  });
+  $("open-broken-sum")?.addEventListener("click", () => switchIndependentDraft("broken-sum"));
+  $("return-independent-draft")?.addEventListener("click", () => switchIndependentDraft("explore"));
   $("restore").addEventListener("click", () => {
     cancelExecution();
     debuggerPanel.sourceChanged();
-    const fallback =
-      activity === "challenge" ? lesson.challenge.starter : lesson.starter;
+    const fallback = draftStarter();
+    if (undoSource !== null || source.value !== fallback) clearIndependentCompletion();
     if (undoSource !== null) {
       source.value = undoSource;
       undoSource = null;
@@ -1395,9 +1473,11 @@ export function createWorkbench(
     });
   }
   source.value = restoreDraft(lesson.starter);
+  if (isIndependent()) $("editor-context").textContent = draftLabel();
+  updateIndependentDraft();
   selectProgramBreakpoints();
   if (curriculum) restoreUndo();
-  if (lesson.id === "system-calls" || (lesson.kind === "program" && !["meet-the-machine", "source-to-machine", "program-structure", "add-inside-processor", focusLessonId].includes(lesson.id)))
+  if (lesson.id === "system-calls" || (lesson.kind === "program" && !["meet-the-machine", "source-to-machine", "program-structure", "add-inside-processor", focusLessonId, independentProgramId].includes(lesson.id)))
     workbench.inspect("output");
   startingState();
   completeSource();
@@ -1418,17 +1498,16 @@ export function createWorkbench(
       ? toolCopy.identity.lessonKind
       : toolCopy.identity.projectKind;
     $("workspace-name").textContent = curriculum ? lesson.title : lesson.name;
-    $("editor-context").textContent = curriculum
-      ? activity === "challenge"
-        ? "Exercise"
-        : "Example"
-      : "Project";
+    $("editor-context").textContent = curriculum ? draftLabel() : "Project";
+    if (!curriculum && $("independent-draft-tools")) $("independent-draft-tools").hidden = true;
+    updateIndependentDraft();
     document.querySelector(".workspace-identity").dataset.context = curriculum
       ? "lesson"
       : "project";
   }
   function replaceContext(next) {
     cancelExecution();
+    independentEditorStates.clear();
     source.destroy();
     lesson = next;
     activity = "explore";
@@ -1564,8 +1643,7 @@ export function createWorkbench(
     batch = false;
     selectProgramBreakpoints();
     activeLine = null;
-    $("editor-context").textContent =
-      activity === "challenge" ? "Exercise" : "Example";
+    $("editor-context").textContent = draftLabel();
     if ($("return-example"))
       $("return-example").hidden = activity !== "challenge";
     if ($("prediction-block"))
@@ -1654,8 +1732,7 @@ export function createWorkbench(
         restoreUndo();
         source.value = saved.source;
         if ($("prediction")) $("prediction").value = saved.prediction;
-        $("editor-context").textContent =
-          activity === "challenge" ? "Exercise" : "Example";
+        $("editor-context").textContent = draftLabel();
         $("return-example").hidden = activity !== "challenge";
         clearState();
         startingState();

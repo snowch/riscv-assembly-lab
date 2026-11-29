@@ -1,5 +1,7 @@
 // Copyright © 2026 Christopher Snow
 import { hex } from "./model.js";
+import { linkedInstruction } from "./debugging.js";
+import { independentProgramId, resultLabel } from "./independent-program.js";
 
 let renderedBuild = null;
 export function renderSourceInstructions(view, lessonId = "source-to-machine") {
@@ -10,6 +12,7 @@ export function renderSourceInstructions(view, lessonId = "source-to-machine") {
   if (buildPath) buildPath.hidden = panel.hidden;
   if (panel.hidden) return;
 
+  const independent = lessonId === independentProgramId;
   const build = view.stale ? null : view.build;
   const live = view.paused && Boolean(build) && view.pc != null && view.state;
   const pc = live ? BigInt(view.pc) : null;
@@ -70,17 +73,27 @@ export function renderSourceInstructions(view, lessonId = "source-to-machine") {
     else if (name === "pc") field.textContent = hex(pc);
     else {
       const value = BigInt(view.state.registers[name]);
-      field.textContent = (lessonId === "focus-on-instructions" ? BigInt.asIntN(64, value) : value).toString();
+      field.textContent = ((independent || lessonId === "focus-on-instructions") ? BigInt.asIntN(64, value) : value).toString();
     }
   }
-  const checkpoint = build?.symbols?.find(symbol => symbol.name === "inspect_result")?.address;
+  const checkpoint = linkedInstruction(build, resultLabel);
+  if (independent) {
+    const location = $("independent-breakpoint-status");
+    const line = checkpoint?.sourceLine;
+    const guidance = view.stale ? "Source changed. Build again to resolve inspect_result." :
+      checkpoint ? `Linked to ${line ? "source line " + line + " at " : ""}${hex(checkpoint.address)}.` :
+      build ? "No linked instruction named inspect_result. Check the label or select a numbered instruction line in the editor." :
+      "Build to resolve this label.";
+    if (location.textContent !== guidance) location.textContent = guidance;
+  }
   if ($("instruction-checkpoint"))
-    $("instruction-checkpoint").textContent = checkpoint == null ? "—" : hex(checkpoint);
-  const atCheckpoint = pc !== null && checkpoint != null && pc === BigInt(checkpoint);
+    $("instruction-checkpoint").textContent = checkpoint == null ? "—" : hex(checkpoint.address);
+  const atCheckpoint = pc !== null && checkpoint != null && pc === BigInt(checkpoint.address);
   const message = view.stale
     ? "Source changed. Start stepping to rebuild the listing."
     : live ? `Paused ${atCheckpoint ? "at inspect_result, " : "at "}${hex(pc)}. ${current?.closest(".instruction-source-group").firstElementChild.textContent ?? "Source mapping unavailable"}.`
     : build ? "Listing from the current executable. Start stepping to observe the processor."
+    : independent ? "Start debugging or start stepping to observe the current program."
     : "Start stepping to build and observe the current program.";
   if ($("instruction-observation").textContent !== message)
     $("instruction-observation").textContent = message;

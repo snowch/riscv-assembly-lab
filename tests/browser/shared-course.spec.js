@@ -65,6 +65,34 @@ test("built header preserves System preference and follows the rendered device t
   await expect(page.locator("html")).toHaveAttribute("data-theme", "system");
   await expect(page.locator("body")).toHaveCSS("background-color", light);
 });
+test("runner settings close preserves focus already moved to the editor", async ({
+  page,
+}) => {
+  await page.goto(base + "/lessons/addition/");
+  const opener = page.locator("#code-runner-open");
+  const dialog = page.locator("#code-runner-dialog");
+  const editor = page.locator("#source-editor .cm-content");
+  await opener.click();
+  await dialog.locator("[data-close]").click();
+  await expect(opener).toBeFocused();
+
+  await opener.click();
+  // Closing a native dialog queues its close event. Move focus in the
+  // same turn to exercise the close handler after focus has moved.
+  await dialog.evaluate(async (settings) => {
+    const closed = new Promise((resolve) =>
+      settings.addEventListener("close", resolve, { once: true }),
+    );
+    settings.querySelector("[data-close]").click();
+    document.querySelector("#source-editor .cm-content").focus();
+    await closed;
+  });
+  await expect(editor).toBeFocused();
+  await editor.press("Control+a");
+  await page.keyboard.insertText("li t0,19");
+  await expect(page.locator("#source")).toHaveValue("li t0,19");
+});
+
 test("header tools, explicit runner preparation, saved work and complete fresh-tab offline execution", async ({
   page,
   context,

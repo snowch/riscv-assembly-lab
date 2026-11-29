@@ -232,10 +232,17 @@ button.onclick = () => {
   if (port) request("status").catch(() => {});
 };
 dialog.querySelector("[data-close]").onclick = () => dialog.close();
-dialog.addEventListener(
-  "close",
-  () => origin?.isConnected && origin.focus({ preventScroll: true }),
-);
+dialog.addEventListener("close", () => {
+  const focused = document.activeElement;
+  // Native dialogs restore focus before the close event is dispatched.
+  // Only supply a fallback when focus is still unassigned.
+  if (
+    !dialog.open &&
+    (focused === document.body || dialog.contains(focused)) &&
+    origin?.isConnected
+  )
+    origin.focus({ preventScroll: true });
+});
 dialog.querySelector("[data-start]").onclick = async () => {
   acknowledge();
   try {

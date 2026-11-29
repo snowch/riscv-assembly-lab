@@ -3,6 +3,7 @@ import { buildProgram } from "../build.js";
 import { compileObject } from "./compiler.js";
 import { makeProgram } from "./model.js";
 import { readElf } from "./elf.js";
+import { independentProgramId } from "./independent-program.js";
 export async function buildLesson(
   fragment,
   lesson,
@@ -129,7 +130,7 @@ async function disassemble(
   m.FS.writeFile("program.elf", bytes);
   m.FS.writeFile("program.s", source);
   m.FS.writeFile("lesson.c", fragment);
-  const instructionLesson = ["source-to-machine", "add-inside-processor", "focus-on-instructions"].includes(lesson.id);
+  const instructionLesson = ["source-to-machine", "add-inside-processor", "focus-on-instructions", independentProgramId].includes(lesson.id);
   const status = m.callMain([
     "-d",
     ...(instructionLesson ? ["--show-raw-insn", "-M", "no-aliases"] : ["--no-show-raw-insn"]),
