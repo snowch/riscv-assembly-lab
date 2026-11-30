@@ -40,5 +40,5 @@ for entry in draft:
     if id=="read-add-bits": required="Draft 3.1 validation of approved shell required before propagation"
     rows.append([id,f"/lessons/{id}/",entry.get("unit","legacy"),entry["module"],"main+draft" if id in mainids else "draft #71 only",activity,action,evidence,shell,issue,required,inventory.get(id,"Canonical required route; no retirement proposed" if not entry.get("legacy") else "No accepted replacement; retain"),"None at baseline; reference tests pending","needs redesign"])
 with Path("docs/course-audit/ux-route-ledger.csv").open("w",newline="") as f:
-    w=csv.writer(f);w.writerow(["id","route","unit","module","presence","activity","primary action target","expected evidence","baseline shell","baseline issue / inspection","required fix","replacement/disposition","viewport/action evidence","status"]);w.writerows(rows)
+    w=csv.writer(f,lineterminator="\n");w.writerow(["id","route","unit","module","presence","activity","primary action target","expected evidence","baseline shell","baseline issue / inspection","required fix","replacement/disposition","viewport/action evidence","status"]);w.writerows(rows)
 print(f"Main {len(main)}; draft {len(draft)}; union {len(rows)}; legacy proposals {len(inventory)}")
