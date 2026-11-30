@@ -1,0 +1,20 @@
+name: Chapter II jump reference evidence
+on:
+  push:
+    branches: [review/chapter210-46ea8c1]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify evidence
+        working-directory: evidence/chapter-2-10
+        run: |
+          sha256sum -c SHA256SUMS
+          unzip -t chapter-2-10-evidence.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter-2-10-46ea8c1
+          path: evidence/chapter-2-10
