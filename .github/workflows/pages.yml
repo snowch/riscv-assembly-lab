@@ -54,6 +54,8 @@ jobs:
         run: node tools/check-encoding-u-reference.js
       - name: Check pseudo-instruction objects and linked execution with independent tools
         run: node tools/check-pseudo-link-reference.js
+      - name: Check fetch and next-PC fixtures with independent QEMU
+        run: node tools/check-fetch-next-pc-reference.js
       - name: Check every lesson and challenge corpus
         run: npm run test:course
       - run: npx playwright install --with-deps chromium
