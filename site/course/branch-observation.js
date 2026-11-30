@@ -2,7 +2,7 @@ import { renderLiveStepSummary } from "./live-step-summary.js";
 // Copyright © 2026 Christopher Snow
 import { REGISTERS } from './model.js';
 import { registerReading } from './number-readings.js';
-import { linkedInstruction } from './debugging.js';
+import { linkedInstruction,resolveBreakpoints } from './debugging.js';
 const descriptions={beq:'equal',bne:'not equal',blt:'signed less than',bge:'signed greater than or equal',bltu:'unsigned less than',bgeu:'unsigned greater than or equal'};
 const operations={0:'beq',1:'bne',4:'blt',5:'bge',6:'bltu',7:'bgeu'};
 const address=value=>value==null?'—':'0x'+BigInt.asUintN(64,BigInt(value)).toString(16);
@@ -62,6 +62,13 @@ export function mountBranchReference(root,lesson){
     set('branch-current-pc',address(observation.pc));
     set('branch-status',view.stale?'Source changed. Start debugging the current source again.':observation.live?(done?'Paused at done.':'Actual machine pause.'):view.badge==='Finished'?'Program finished. Live readings cleared.':'Start debugging before the branch to observe its operands.');
     const {before,after}=observation;
+    const linkedDone=!view.stale?linkedInstruction(view.build,lesson.chapterResultLabel):null;
+    const configured=view.build&&!view.stale?resolveBreakpoints(view.build,view.effectiveBreakpoints??{}):[];
+    const hasDone=Boolean(linkedDone&&configured.includes(BigInt(linkedDone.address)));
+    const otherBreakpoints=configured.filter(pc=>pc!==before?.instruction.branch&&pc!==observation.pc);
+    const nextAction=after&&!done?(hasDone?
+      (otherBreakpoints.some(pc=>pc!==BigInt(linkedDone.address))?"Choose Continue toward the configured done breakpoint; another breakpoint may pause first.":"Choose Continue to pause at done, then inspect t2."):
+      otherBreakpoints.length?`No linked done breakpoint is configured. Continue may pause at ${otherBreakpoints.map(address).join(", ")} or finish.`:"No linked done breakpoint is configured. Select a real breakpoint in Tools → Debugger, or Continue to finish."):"";
     $('branch-diagram').hidden=!before;
     $('branch-path-detail').hidden=!before;
     set('branch-result-path',done&&after?`Observed branch next PC ${address(after.pc)} (${after.path==='same'?'same candidate address':after.path}).`:'No single branch step captured in this run.');
@@ -77,7 +84,7 @@ export function mountBranchReference(root,lesson){
       set('branch-next-pc',address(after?.pc));
       const path=after?.path;
       set('branch-outcome',!after?'Predict the path, then choose Step instruction. Neither candidate is observed yet.':path==='same'?'Both candidate addresses coincide; PC alone cannot distinguish the condition.':path==='other'?'Observed next PC differs from both decoded candidates. Inspect the actual debugger.':`Observed ${path} path.`);
-      set('branch-next-action',after&&!done?'Choose Continue to pause at done, then inspect t2.':'');
+      set('branch-next-action',nextAction);
       for(const candidate of ['taken','fall-through']){
         const box=$('branch-'+candidate),selected=path===candidate;
         box.toggleAttribute('data-observed',selected);
@@ -90,16 +97,24 @@ export function mountBranchReference(root,lesson){
     }
     for(const [name,key] of [['t0','t0'],['t1','t1'],['x0','zero']])set('branch-register-'+name,observation.live?registerReading(observation.state.registers[key]).hex:'—');
     const current=observation.live?view.build?.disassembly.find(i=>BigInt(i.address)===observation.pc):null;
+    let branchInputs="",candidates="";
+    if(before){
+      const ins=before.instruction,registers=before.state.registers;
+      const reading=ins.op==="beq"||ins.op==="bne"?"hex":ins.op.endsWith("u")?"unsigned":"signed";
+      const display=reg=>`${reg==="zero"?"x0":reg} = ${registerReading(registers[reg])[reading]}`;
+      branchInputs=`Decoded ${ins.op.toUpperCase()} · ${ins.description}. Actual branch operands (${reading==="hex"?"bit patterns":reading}): ${display(ins.rs1)}; ${display(ins.rs2)}.`;
+      candidates=`Decoded target ${address(ins.target)}; fall-through ${address(ins.fall)}. ${after?"":"Neither candidate is observed yet."}`;
+    }
     renderLiveStepSummary(observation.live&&!done?{
-      current:"Current: "+(current?.text??("PC "+address(observation.pc))),
-      inputs:before&&!after?`Actual ${before.instruction.rs1} = ${registerReading(before.state.registers[before.instruction.rs1]).hex}; ${before.instruction.rs2} = ${registerReading(before.state.registers[before.instruction.rs2]).hex}`:"",
+      current:`Current PC ${address(observation.pc)} · ${current?.text??"No mapped instruction"}`,
+      inputs:branchInputs,
       last:after?"Last captured branch: "+before.instruction.ins.text:"",
-      destination:after?`Actual next PC ${address(after.pc)} · ${after.path==='same'?'same candidate address':after.path==='other'?'different from both decoded candidates':after.path}`:"",
-      interpretation:before&&!after?`Decoded target ${address(before.instruction.target)}; fall-through ${address(before.instruction.fall)}. Neither is observed yet.`:""
+      destination:after?`Actual next PC ${address(after.pc)} · ${after.path==='same'?'same candidate address; PC alone cannot distinguish':after.path==='other'?'different from both decoded candidates':after.path}`:"",
+      interpretation:candidates+(after&&nextAction?" "+nextAction:"")
     }:null);
     const targetLine=branchSourceLine(view.source),linked=targetLine==null?null:view.build?.disassembly.find(i=>i.sourceLine-view.build.lineOffset===targetLine);
     const decoded=linked&&decodeBranch(view.build,linked.address);
     const breakpoint=document.getElementById('chapter-breakpoint-status');
-    breakpoint.textContent=view.stale?'Source changed; build again to resolve breakpoints.':view.chapterStart&&targetLine==null?'A unique conditional branch was not found. Select a real breakpoint in Tools → Debugger.':view.chapterStart&&decoded?`Linked branch ${address(decoded.branch)}${observation.done!=null?' and done '+address(observation.done):''}.`:!view.chapterStart&&observation.done!=null?'Linked done '+address(observation.done)+'.':'Build to resolve the selected breakpoint.';
+    breakpoint.textContent=view.stale?'Source changed; build again to resolve breakpoints.':view.chapterStart&&targetLine==null?'A unique conditional branch was not found. Select a real breakpoint in Tools → Debugger.':view.chapterStart&&decoded?`Linked branch ${address(decoded.branch)}${hasDone?" and done "+address(linkedDone.address):"; no linked done breakpoint configured"}.`:!view.chapterStart&&hasDone?"Linked done "+address(linkedDone.address)+".":view.build?"No linked done breakpoint configured. Select a real breakpoint in Tools → Debugger.":"Build to resolve the selected breakpoint.";
   };
 }

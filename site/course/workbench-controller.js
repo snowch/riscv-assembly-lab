@@ -106,7 +106,7 @@ export function createWorkbench(
       onBreakpoints(selection) {
         session?.setBreakpoints(selectedBreakpoints(selection));
         lineNumbers();
-        if (["program-structure", "add-inside-processor"].includes(lesson.id)) publishView();
+        if (lesson.branchReference || ["program-structure", "add-inside-processor"].includes(lesson.id)) publishView();
       },
       onWatches(watches) {
         session?.setWatches(watches);
@@ -314,6 +314,7 @@ export function createWorkbench(
       state,
       lastStep,
       breakpoints: debuggerPanel.getBreakpoints(),
+      effectiveBreakpoints: lesson.branchReference ? selectedBreakpoints() : undefined,
       observationWhen,
       paused,
       busy,

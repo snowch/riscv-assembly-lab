@@ -31,3 +31,11 @@
   .branch-operand dl{grid-template-columns:4.4rem minmax(0,1fr);align-items:start;gap:.2rem;}
   .branch-operand dd{margin:0;}
 }
+
+/* Shorter desktop operand rows keep the actual condition/path in reach without
+   changing the reference diagram or moving the full editable source. */
+.branch-operand dl{grid-template-columns:4.4rem minmax(0,1fr);align-items:start;gap:.2rem;}
+.branch-operand dd{margin:0;}
+#branch-diagram-heading{margin:.55rem 0 .3rem;}
+#branch-diagram>p{margin:.35rem 0 .5rem;font-size:.9rem;}
+.branch-node p{margin:.2rem 0;}

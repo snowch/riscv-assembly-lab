@@ -11,7 +11,7 @@ const step=async page=>{await el(page,'step').press('Enter');await pause(page);a
 const done=async page=>{await el(page,'continue').press('Enter');await pause(page);await expect(el(page,'branch-result')).toBeVisible();};
 const finish=async page=>{await el(page,'continue').press('Enter');await expect(badge(page)).toHaveText('Finished',{timeout:45000});await expect(el(page,'branch-result')).toBeHidden();await expect(el(page,'branch-diagram')).toBeHidden();await expect(el(page,'branch-next-pc')).toHaveText('—');};
 const inputs=(code,a,b)=>code.replace(/addi t0, x0, [^\n]+/,'addi t0, x0, '+a).replace(/addi t1, x0, [^\n]+/,'addi t1, x0, '+b);
-async function before(page,a,b){await expect(el(page,'branch-diagram')).toBeVisible();await expect(el(page,'branch-left-signed')).toHaveText(String(a));await expect(el(page,'branch-right-signed')).toHaveText(String(b));await expect(el(page,'branch-next-pc')).toHaveText('—');await expect(page.locator('[data-live-step=inputs]')).toContainText('Actual t0');await expect(page.locator('.branch-path[data-observed]')).toHaveCount(0);const pc=await el(page,'branch-pc').textContent(),fall=await el(page,'branch-fall').textContent();expect(BigInt(fall)).toBe(BigInt(pc)+4n);}
+async function before(page,a,b){await expect(el(page,'branch-diagram')).toBeVisible();await expect(el(page,'branch-left-signed')).toHaveText(String(a));await expect(el(page,'branch-right-signed')).toHaveText(String(b));await expect(el(page,'branch-next-pc')).toHaveText('—');await expect(page.locator('[data-live-step=inputs]')).toContainText('Actual branch operands');await expect(page.locator('[data-live-step=inputs]')).toContainText('Decoded');await expect(page.locator('[data-live-step=current]')).toContainText('Current PC');await expect(page.locator('[data-live-step=interpretation]')).toContainText('Neither candidate is observed yet');await expect(page.locator('.branch-path[data-observed]')).toHaveCount(0);const pc=await el(page,'branch-pc').textContent(),fall=await el(page,'branch-fall').textContent();expect(BigInt(fall)).toBe(BigInt(pc)+4n);}
 async function path(page,expected){await expect(el(page,'branch-outcome')).toHaveText('Observed '+expected+' path.');await expect(page.locator('.branch-path[data-observed]')).toHaveCount(1);await expect(el(page,'branch-'+expected)).toHaveAttribute('data-observed','');const address=await el(page,expected==='taken'?'branch-target':'branch-fall').textContent();await expect(el(page,'branch-next-pc')).toHaveText(address);await expect(el(page,'branch-current-pc')).toHaveText(address);await expect(page.locator('[data-live-step=destination]')).toContainText('Actual next PC '+address);}
 async function capture(page,name,info){
   if(info.project.name!=='desktop')return;
@@ -41,8 +41,31 @@ test('2.9 actual BLT candidate paths, observed fall-through/taken/equal, result 
 });
 test('2.9 companion signed/unsigned branches and independent BGE repair are separate complete drafts',async({page},info)=>{
   test.setTimeout(180000);await page.goto('/lessons/branch-next-pc/');const starter=await source(page).inputValue();await page.locator('[data-chapter-draft="comparison"]').first().press('Enter');const comparison=await source(page).inputValue();await expect(el(page,'chapter-start-breakpoint')).toBeChecked();await debug(page);await before(page,-1,1);await step(page);await path(page,'taken');await done(page);await finish(page);
-  await fillSource(page,comparison.replace('blt t0','bltu t0'));await debug(page);await before(page,-1,1);await expect(el(page,'branch-left-unsigned')).toHaveText('18446744073709551615');await step(page);await path(page,'fall-through');await capture(page,'unsigned',info);await done(page);await finish(page);
+  await fillSource(page,comparison.replace('blt t0','bltu t0'));await debug(page);await before(page,-1,1);await expect(el(page,'branch-left-unsigned')).toHaveText('18446744073709551615');await expect(page.locator('[data-live-step=inputs]')).toContainText('unsigned): t0 = 18446744073709551615');await step(page);await path(page,'fall-through');await capture(page,'unsigned',info);await done(page);await finish(page);
   await page.locator('[data-chapter-draft="exercise"]').first().press('Enter');const wrong=await source(page).inputValue();await debug(page);await before(page,7,5);await expect(el(page,'branch-condition')).toContainText('BGE');await step(page);await path(page,'taken');await done(page);await expect(el(page,'branch-result-signed')).toHaveText('7');await finish(page);
   const fixed=wrong.replace('addi t2, t1, 0','addi t2, t0, 0').replace('choose_first:\n    addi t2, t0, 0','choose_first:\n    addi t2, t1, 0');await fillSource(page,fixed);await debug(page);await before(page,7,5);await step(page);await path(page,'taken');await done(page);await expect(el(page,'branch-result-signed')).toHaveText('5');await finish(page);
   await page.locator('[data-chapter-draft="explore"]').first().press('Enter');await expect(source(page)).toHaveValue(starter);await page.reload();await expect(source(page)).toHaveValue(starter);await page.locator('[data-chapter-draft="exercise"]').first().press('Enter');await expect(source(page)).toHaveValue(fixed);
+});
+
+test('renamed done label never promises an unavailable checkpoint after an actual branch step',async({page})=>{
+  await page.goto('/lessons/branch-next-pc/');const starter=await source(page).inputValue();
+  const renamed=starter.replace('jal x0, done','jal x0, finish_point').replace('done:','finish_point:');
+  await fillSource(page,renamed);await debug(page);await before(page,7,5);await step(page);await path(page,'fall-through');
+  await expect(el(page,'branch-next-action')).toContainText('No linked done breakpoint is configured');
+  await expect(el(page,'branch-next-action')).not.toContainText('Continue to pause at done');
+  await expect(page.locator('[data-live-step=interpretation]')).toContainText('No linked done breakpoint is configured');
+  await expect(el(page,'chapter-breakpoint-status')).toContainText('no linked done breakpoint configured');
+  await el(page,'continue').press('Enter');await expect(badge(page)).toHaveText('Finished',{timeout:45000});
+  await expect(el(page,'chapter-live-step')).toBeHidden();await expect(el(page,'branch-diagram')).toBeHidden();
+});
+
+test('coincident target and fall-through remain ambiguous after genuine single step',async({page})=>{
+  await page.goto('/lessons/branch-next-pc/');const starter=await source(page).inputValue();
+  await fillSource(page,starter.replace('blt t0, t1, choose_first','blt t0, t1, .+4'));
+  await debug(page);await before(page,7,5);
+  await expect(el(page,'branch-target')).toHaveText(await el(page,'branch-fall').textContent());
+  await step(page);await expect(el(page,'branch-outcome')).toContainText('PC alone cannot distinguish');
+  await expect(page.locator('.branch-path[data-observed]')).toHaveCount(0);
+  await expect(page.locator('[data-live-step=destination]')).toContainText('PC alone cannot distinguish');
+  await done(page);await expect(el(page,'branch-result-signed')).toHaveText('5');await finish(page);
 });
