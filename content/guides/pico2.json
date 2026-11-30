@@ -3,10 +3,87 @@
   "intro": "Boot the trip computer on a Raspberry Pi Pico 2, then edit the assembly and build your own RISC-V firmware in the browser.",
   "sections": [
     {
+      "id": "setup",
+      "title": "What you need and how to connect",
+      "paragraphs": [
+        "For this optional hardware exercise, use the non-wireless Raspberry Pi Pico 2 (RP2350) and a USB data cable. One cable supplies power and transfers data; no breadboard, separate power supply or GPIO wiring is required for this basic USB setup."
+      ],
+      "illustrations": [
+        {
+          "type": "split",
+          "heading": "Identify the board",
+          "paragraphs": [
+            "The Micro-USB B connector carries power and data. Hold the BOOTSEL button to enter programming mode. The RP2350 is the microcontroller that runs the firmware.",
+            "The original Pico (RP2040) is Arm-only and cannot run this RISC-V firmware. This guide does not qualify Pico 2 W compatibility.",
+            "The drawings are original instructional illustrations, not physical test photographs. The board outline and component locations follow these official references."
+          ],
+          "figure": {
+            "file": "board.svg",
+            "alt": "Pico 2 top view: Micro-USB B connector at top, on-board GP25 LED to the left, BOOTSEL beneath the connector toward the left, and RP2350 chip near the middle.",
+            "caption": "Original simplified top view of the non-wireless Pico 2.",
+            "width": 400,
+            "height": 255
+          },
+          "imageFirst": true,
+          "links": [
+            {
+              "href": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html#layout_non-wireless",
+              "label": "Official non-wireless board layout"
+            },
+            {
+              "href": "https://pip.raspberrypi.com/documents/RP-008299-DS",
+              "label": "Pico 2 datasheet"
+            }
+          ],
+          "compat": false
+        },
+        {
+          "type": "text",
+          "heading": "Connect to a computer",
+          "paragraphs": [
+            "Choose the cable that matches your computer's USB port (Windows, macOS or Linux). The computer is the USB host; the Pico 2 is the USB device. Use a data-capable cable, not a charge-only cable."
+          ],
+          "links": []
+        },
+        {
+          "type": "pair",
+          "figures": [
+            {
+              "file": "computer-a.svg",
+              "alt": "Computer USB-A port connected by USB-A male to Micro-B male data cable to Pico 2 Micro-B port.",
+              "caption": "USB-A port: USB-A-to-Micro-B data cable.",
+              "width": 420,
+              "height": 170
+            },
+            {
+              "file": "computer-c.svg",
+              "alt": "Computer USB-C port connected by USB-C male to Micro-B male data cable to Pico 2 Micro-B port.",
+              "caption": "USB-C port: USB-C-to-Micro-B data cable.",
+              "width": 420,
+              "height": 170
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "heading": null,
+          "paragraphs": [
+            "The file manager and serial terminal are different software stages on the same USB connection."
+          ],
+          "links": [
+            {
+              "href": "#phone",
+              "label": "Mobile connection choices"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "download",
       "title": "Download the compiled firmware",
       "paragraphs": [
-        "This UF2 targets the Raspberry Pi Pico 2 in RISC-V mode. Connect the board with a USB data cable that has Micro-USB at the board end. For a USB-C phone, use a USB-C to Micro-USB data cable or a USB-C OTG adapter with a USB-A to Micro-USB data cable."
+        "This UF2 targets the non-wireless Raspberry Pi Pico 2 in RISC-V mode."
       ],
       "downloads": [
         {
@@ -24,27 +101,152 @@
     {
       "id": "flash",
       "title": "Load it and check the output",
-      "steps": [
-        "Hold BOOTSEL while connecting the Pico 2 over USB. Release the button when the `RP2350` drive appears.",
-        "Copy `trip_computer.uf2` to that drive. This replaces the firmware on the board. The drive disappears as the Pico 2 restarts.",
-        "Open the new USB serial port in a terminal. Its name may look like `/dev/ttyACM0` on Linux, `/dev/cu.usbmodem…` on macOS, or `COM` followed by a number on Windows. Check for `Trip total: 42 km` about once a second."
+      "paragraphs": [
+        "BOOTSEL starts USB mass-storage programming mode. The three drawings show the expected sequence, not a captured hardware test."
+      ],
+      "illustrations": [
+        {
+          "type": "steps",
+          "steps": [
+            {
+              "heading": "Hold BOOTSEL and connect",
+              "paragraphs": [
+                "Disconnect USB first. Hold BOOTSEL while connecting the data cable to the Pico 2. Release the button when the host's file manager shows the `RP2350` volume."
+              ],
+              "figure": {
+                "file": "flash-connect.svg",
+                "alt": "Hold the labelled BOOTSEL button while connecting the previously disconnected Micro-B USB data cable; release when RP2350 appears.",
+                "caption": "BOOTSEL is beneath the USB port, toward the left.",
+                "width": 400,
+                "height": 210
+              }
+            },
+            {
+              "heading": "Copy the UF2",
+              "paragraphs": [
+                "Copy `trip_computer.uf2` to the `RP2350` volume in the file manager."
+              ],
+              "warning": "This overwrites the existing firmware.",
+              "figure": {
+                "file": "flash-copy-trip.svg",
+                "alt": "Illustrative file manager copying trip_computer.uf2 into the RP2350 volume; existing firmware is overwritten.",
+                "caption": "File manager illustration; volume presentation varies by operating system.",
+                "width": 400,
+                "height": 150
+              }
+            },
+            {
+              "heading": "Keep the cable connected",
+              "paragraphs": [
+                "The volume normally disappears as the Pico 2 restarts. The installed firmware now runs on the physical RP2350 in RISC-V mode. Keep the same data cable connected for serial output."
+              ],
+              "figure": {
+                "file": "flash-reboot.svg",
+                "alt": "The RP2350 volume disappears from file manager; same cable stays connected as board restarts into firmware.",
+                "caption": "Programming mode ends; firmware starts.",
+                "width": 400,
+                "height": 145
+              }
+            }
+          ]
+        },
+        {
+          "type": "split",
+          "heading": "See output on your computer",
+          "paragraphs": [
+            "Open the new USB CDC serial port in a terminal. Its name may look like `/dev/ttyACM0` on Linux, `/dev/cu.usbmodem…` on macOS, or `COM` followed by a number on Windows. These are examples, not guaranteed port names.",
+            "For this firmware, expect `Trip total: 42 km` about once a second. Observe the actual result on your own hardware."
+          ],
+          "figure": {
+            "file": "serial-computer.svg",
+            "alt": "Expected output illustration: Pico 2 uses same USB CDC cable to computer terminal, which displays Trip total: 42 km.",
+            "caption": "Expected example output, not a captured test.",
+            "width": 400,
+            "height": 177
+          },
+          "imageFirst": false,
+          "links": [],
+          "compat": false
+        }
       ]
     },
     {
       "id": "phone",
       "title": "Test it from a phone",
       "paragraphs": [
-        "On an Android phone with USB host support, connect the Pico 2 with a data cable or an OTG adapter and data cable. If your file manager mounts the `RP2350` drive, copy the UF2 there. After the board restarts, open Serial USB Terminal, grant USB access and connect to the Pico 2. If you connect and see no output, turn on DTR in the terminal’s control lines.",
-        "A USB-C iPhone may be able to copy the UF2 if Files mounts the `RP2350` drive. Use a computer for the serial check unless you have an iPhone app that supports the board’s USB serial interface."
+        "An Android phone or tablet with USB host (OTG) support may supply power and transfer data to the Pico 2. A USB-C-to-C cable cannot connect directly to the board's Micro-B socket."
       ],
-      "links": [
+      "illustrations": [
         {
-          "href": "https://play.google.com/store/apps/details?id=de.kai_morich.serial_usb_terminal",
-          "label": "Serial USB Terminal for Android"
+          "type": "pair",
+          "figures": [
+            {
+              "file": "android-direct.svg",
+              "alt": "USB-C Android phone or tablet acting as host, with USB-C male to Micro-B male data cable connected to Pico 2.",
+              "caption": "Direct cable: USB-C-to-Micro-B data cable.",
+              "width": 420,
+              "height": 170
+            },
+            {
+              "file": "android-otg.svg",
+              "alt": "Android USB-C host accepts the USB-C male plug of an OTG adapter; USB-A female socket accepts USB-A male of a Micro-B data cable; Micro-B male connects to Pico 2.",
+              "caption": "OTG adapter: USB-C male to USB-A female adapter, then USB-A male to Micro-B male data cable.",
+              "width": 420,
+              "height": 204
+            }
+          ]
         },
         {
-          "href": "https://support.apple.com/guide/iphone/iph95baac91f/ios",
-          "label": "External drives in iPhone Files"
+          "type": "text",
+          "heading": null,
+          "paragraphs": [
+            "If the file manager mounts the `RP2350` volume, copy the UF2 using the three steps above. Not every phone or tablet supports this storage mode. After the board restarts, open Serial USB Terminal, grant USB access, select the Pico 2 and connect. Enable DTR in the terminal's control lines if required."
+          ],
+          "links": []
+        },
+        {
+          "type": "split",
+          "heading": "If the board is not detected",
+          "paragraphs": [
+            "Check that the cable carries data, the device supports USB host/OTG, and USB permission is granted. If power is insufficient, try a compatible powered USB hub where necessary, or use a computer. Both storage support and a compatible USB CDC serial app are required for the complete workflow."
+          ],
+          "figure": {
+            "file": "serial-android.svg",
+            "alt": "Expected terminal output on Android via same USB CDC cable: grant USB access, enable DTR if required, expect Trip total: 42 km.",
+            "caption": "Expected output for this example; not an Android compatibility test.",
+            "width": 400,
+            "height": 177
+          },
+          "imageFirst": true,
+          "links": [
+            {
+              "href": "https://play.google.com/store/apps/details?id=de.kai_morich.serial_usb_terminal",
+              "label": "Serial USB Terminal for Android"
+            }
+          ],
+          "compat": false
+        },
+        {
+          "type": "split",
+          "heading": "USB-C iPhone or iPad (optional)",
+          "paragraphs": [
+            "Use a compatible data cable or host adapter to the Pico 2 Micro-B port. Files may expose the RP2350 volume if the device supports it. USB serial app compatibility is separate and not guaranteed; use a computer for the serial check if unavailable. Lightning support is not assumed."
+          ],
+          "figure": {
+            "file": "ios-direct.svg",
+            "alt": "Conditional USB-C iPhone or iPad host connection by compatible USB-C to Micro-B data cable to Pico 2.",
+            "caption": "Connection example only; storage and serial support depend on host.",
+            "width": 420,
+            "height": 170
+          },
+          "imageFirst": false,
+          "links": [
+            {
+              "href": "https://support.apple.com/en-gb/guide/iphone/iph95baac91f/ios",
+              "label": "External drives in iPhone Files"
+            }
+          ],
+          "compat": true
         }
       ]
     },
@@ -54,6 +256,50 @@
       "paragraphs": [
         "Find `.word 12, 7, 23` near the end of the assembly. Change 7 to 17 and predict the new trip total.",
         "Choose Build UF2, download the result and copy it to the Pico 2 in BOOTSEL mode. Compare the USB serial line with your prediction. Next, add a fourth reading or try an array of zeros."
+      ],
+      "illustrations": [
+        {
+          "type": "flow",
+          "heading": "Where the code executes",
+          "paragraphs": [
+            "Building in the browser and running on the hardware are different stages. Follow the numbered path:"
+          ],
+          "stages": [
+            {
+              "location": "Browser · host",
+              "title": "Edit assembly",
+              "description": "Computer, phone or tablet."
+            },
+            {
+              "location": "Browser · local build",
+              "title": "Assembler → linker → UF2 packager",
+              "description": "Build for RV32 RISC-V."
+            },
+            {
+              "location": "Host file",
+              "title": "Download .uf2",
+              "description": "The binary file does not run in the browser."
+            },
+            {
+              "location": "USB programming",
+              "title": "Hold BOOTSEL and copy",
+              "description": "Copy to RP2350; firmware replaces the previous image."
+            },
+            {
+              "location": "Physical board",
+              "title": "RP2350 executes",
+              "description": "RV32 bare-metal firmware runs after restart."
+            },
+            {
+              "location": "Physical result",
+              "title": "Observe output",
+              "description": "USB serial for this firmware, or a board LED for LED firmware."
+            }
+          ],
+          "after": [
+            "Elsewhere in the course the browser executes RV64 programs in an emulated xv6 machine. That binary is not compatible with this RV32 bare-metal target. The browser does not directly execute code on an attached board."
+          ]
+        }
       ]
     },
     {

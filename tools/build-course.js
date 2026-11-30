@@ -411,6 +411,8 @@ await writeFile(
   }),
 );
 
+import { picoIllustrations } from "./pico2-guide-markup.js";
+await import("./pico2-diagrams.js");
 const picoGuide = JSON.parse(
   await readFile(new URL("../content/guides/pico2.json", import.meta.url), "utf8"),
 );
@@ -420,9 +422,10 @@ const picoBuilder = `<label for="pico-source">Trip computer assembly</label>
 <div class="pico-actions"><button class="primary" id="pico-build" disabled>Build UF2</button><button id="pico-restore" disabled>Restore starter</button><a id="pico-download" download="trip_computer.uf2" hidden>Download your UF2</a></div>
 <p id="pico-status" role="status"></p><pre id="pico-diagnostics" hidden></pre>
 <noscript><p>Enable JavaScript to build firmware in the browser.</p></noscript>`;
-const picoGuideBody = `<main id="main" class="workbench-guide"><p><a class="guide-back" href="../lessons/boot-trip-computer/#boot-transfer">← Boot a bare-metal trip computer</a></p><article><div class="intro"><h1>${escape(picoGuide.title)}</h1><p>${inline(picoGuide.intro)}</p></div><nav class="guide-contents" aria-label="On this page">${picoGuide.sections.map(({ id, title }) => `<a href="#${escape(id)}">${escape(title)}</a>`).join("")}</nav>
+const picoGuideBody = `<main id="main" class="workbench-guide pico-guide"><p><a class="guide-back" href="../lessons/boot-trip-computer/#boot-transfer">← Boot a bare-metal trip computer</a></p><article><div class="intro"><h1>${escape(picoGuide.title)}</h1><p>${inline(picoGuide.intro)}</p></div><nav class="guide-contents" aria-label="On this page">${picoGuide.sections.map(({ id, title }) => `<a href="#${escape(id)}">${escape(title)}</a>`).join("")}</nav>
 ${picoGuide.sections.map((section) => `<section id="${escape(section.id)}"><h2>${escape(section.title)}</h2>
 ${paragraphs(section.paragraphs)}
+${picoIllustrations(section.illustrations)}
 ${section.id === "experiment" ? picoBuilder : ""}
 ${section.downloads ? `<p>${section.downloads.map(({ href, label }) => `<a href="${escape(href)}" download>${escape(label)}</a>`).join(" · ")}</p>` : ""}
 ${section.commands ? `<pre tabindex="0"><code>${escape(section.commands.join("\n"))}</code></pre>` : ""}
@@ -435,7 +438,7 @@ await writeFile(
   document(picoGuide.title, picoGuideBody, {
     prefix: "../",
     script: "./build-page.js",
-    styles: ["../course/guide.css", "./build.css"],
+    styles: ["../course/guide.css", "./build.css", "./setup.css"],
   }),
 );
 
