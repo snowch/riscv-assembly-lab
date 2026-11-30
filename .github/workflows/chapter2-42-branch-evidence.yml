@@ -1,0 +1,19 @@
+name: Chapter II branch reference evidence transfer
+on:
+  push:
+    branches: [review/chapter2-42-branch-reference]
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify evidence archive
+        working-directory: evidence/chapter2-42-branch
+        run: sha256sum -c SHA256SUMS && unzip -t chapter2-42-branch.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter2-42-branch-fbcf3c8
+          path: evidence/chapter2-42-branch/
+          if-no-files-found: error
