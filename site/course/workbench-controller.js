@@ -1807,40 +1807,13 @@ export function createWorkbench(
       pins: [...debuggerPanel.pins],
       caseRecords: [...caseRecords],
       tabDrafts: [...tabDrafts],
+      diagnosticText: $("diagnostic-lines").textContent,
+      displayedOutput: $("console").textContent,
     };
   }
   function restoreReading(value) {
     if (!value) return;
     showHelloCompletion();
-    if (isHelloOutput() && !value.lesson) {
-      // Versioned app restart may carry the legacy Hello controller's
-      // real reading snapshot. Restore its source/undo and earlier output
-      // verbatim, never treat the restored record as a new execution.
-      if (typeof value.source !== "string" ||
-          (value.undoRestore !== null && typeof value.undoRestore !== "string") ||
-          (value.builtSource !== null && typeof value.builtSource !== "string") ||
-          typeof value.output !== "string" || typeof value.serial !== "string") return;
-      cancelExecution();
-      source.value = value.source;
-      undoSource = value.undoRestore;
-      builtSource = value.builtSource;
-      builtFingerprint = builtSource === null ? null : JSON.stringify([builtSource, activity, caseIndex]);
-      builtInfo = null;
-      output = builtSource === null ? "" : value.output;
-      serial = builtSource === null ? "" : value.serial;
-      $("console").textContent = output;
-      $("serial").textContent = serial;
-      updateRestoreLabel();
-      saveDraft();
-      completeSource();
-      diagnostics(typeof value.diagnostics === "string" ? value.diagnostics : "");
-      workbench.inspect("output");
-      if (builtSource === null) status("Draft restored. Choose Build & Run to execute your program.");
-      else status("Earlier result restored. Run again to use your current source.", "Earlier result");
-      stale();
-      publishView();
-      return;
-    }
     cancelExecution();
     curriculum = value.curriculum;
     lessonSession = value.lessonSession;
@@ -1893,9 +1866,18 @@ export function createWorkbench(
     }
     renderOutput();
     $("serial").textContent = serial || "Not started yet.";
+    if (isHelloOutput()) {
+      // Preserve the current reading rather than manufacturing a finished
+      // message for a never-started or failed build.
+      $("console").textContent = value.displayedOutput;
+      saveDraft();
+      updateRestoreLabel();
+      workbench.inspect("output");
+      if (value.diagnosticText) diagnostics(value.diagnosticText);
+    }
     stale();
     publishView();
-    if (builtInfo)
+    if (builtInfo || (isHelloOutput() && builtSource !== null))
       status(
         "Earlier result restored. Build & Run to check this course version.",
         "Earlier result",
@@ -1903,18 +1885,7 @@ export function createWorkbench(
   }
   const api = {
     isBusy: () => busy || paused || batch,
-    // Output-only app restart records retain the original portable Hello
-    // shape. Internal recovery still uses the common full reading snapshot.
-    readingSnapshot: () => isHelloOutput() ? {
-      source: source.value,
-      undoRestore: undoSource,
-      builtSource,
-      output,
-      serial,
-      status: $("run-status").textContent,
-      state: $("state-badge").textContent,
-      diagnostics: $("diagnostic-lines").textContent,
-    } : readingSnapshot(),
+    readingSnapshot,
     restoreReading,
     refreshReading() {
       if (state) {

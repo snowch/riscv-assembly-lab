@@ -78,28 +78,6 @@
 .reference-workbench .compact-low{font-size:.75rem;margin-top:2px;}
 .compact-reference-scratch .scratch-row-label:empty{display:none;}
 .compact-reference-scratch #scratch-unsigned-sum{margin:0;}
-/* Output-only configuration uses the same source/action/feedback hierarchy.
-   Existing Hello controller retains its exact draft key and practical check. */
-.reference-output-shell{
-  display:grid;gap:0;border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:clip;
-  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;
-}
-.reference-output-shell .panel{border:0;border-radius:0;box-shadow:none;}
-.reference-output-shell .editor-panel{border-right:1px solid var(--border);}
-.reference-output-shell .editor{height:360px;min-height:220px;resize:vertical;}
-.reference-output-shell .build-toolbar{border-top:1px solid var(--border);padding:8px;margin:0;position:static;}
-.reference-output-shell .run-actions{padding:0;display:flex;gap:4px;flex-wrap:wrap;}
-.reference-output-shell .run-actions button{flex:none;width:auto;min-height:40px;font-size:.8rem;}
-.reference-output-shell .shortcut{font-size:.72rem;width:auto;}
-.reference-output-shell #run-status{font-size:.8rem;margin:4px 0;}
-.reference-output-shell .run-panel .panel-heading{padding:8px;min-height:40px;}
-.reference-output-shell .run-panel .panel-heading h2{font-size:1rem;}
-.reference-output-shell .console-wrap{margin:0 8px 8px;}
-.reference-output-shell #console{min-height:100px;}
-@media(max-width:950px){
-  .reference-output-shell{grid-template-columns:minmax(0,1fr);}
-  .reference-output-shell .editor-panel{border-right:0;border-bottom:1px solid var(--border);}
-}
 
 .reference-workbench .build-toolbar #step-location:empty {display:none;}
 .reference-workbench .build-toolbar #step-location {font-size:.75rem;margin:0;}

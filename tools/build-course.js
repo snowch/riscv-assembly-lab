@@ -382,14 +382,10 @@ const helloContext = { ...openingLesson, kind: "program", language: "asm",
   observe: [], result: "a0", data: [], ui: { stack: false, signed: false, hex: false },
   referenceShell: "output", referenceComposition: true };
 const helloWorkbench = workbenchMarkup(helloContext, { identity:toolCopy.identity, feedback:toolCopy.lessonFeedback }).replace(/^[ \t]+$/gm, "");
-// Reuse the opening lesson's authored learning material; replace only the
-// legacy workspace with the common program workbench. Keep the legacy template
-// and controller for compatibility/previous-release verification.
+// The authored opening page supplies teaching copy; the one common controller
+// supplies its actual editable, output-only code workbench.
 const helloCommonPage = helloTemplate
-  .replace('Choose <strong>Build &amp; Run</strong> beneath the code. Look in <strong>Output</strong> for <code>Hello, RISC-V!</code>.', 'Choose <strong>Build &amp; Run</strong>. With the starter, <strong>Output</strong> shows <code>Hello, RISC-V!</code>. Saved draft? <a href="#restore">Restore starter / Undo restore</a>.')
-  .replace('<script type="module" src="../../app.js"></script>', '<script type="module" src="../../course/lesson.js"></script>')
-  .replace('<link rel="stylesheet" href="../../course/reference-workbench.css">', '<link rel="stylesheet" href="../../course/course.css"><link rel="stylesheet" href="../../course/debugger.css"><link rel="stylesheet" href="../../playground/playground.css"><link rel="stylesheet" href="../../course/unified-workspace.css"><link rel="stylesheet" href="../../course/reference-workbench.css">')
-  .replace(/    <div id="workbench"[\s\S]*?<section class="opening-actions"/, helloWorkbench + '\n    <section class="opening-actions"')
+  .replace('<!-- hello-workbench -->', helloWorkbench)
   .replace('    <!-- lesson-navigation -->', `    ${programResourcesMarkup(helloContext)}<div id="lesson-references"></div></section>\n    <!-- lesson-navigation -->`)
   .replace('</body>', `<script type="application/json" id="lesson-data">${JSON.stringify(helloContext).replaceAll("<", "\\u003c")}</script></body>`);
 await writeFile(new URL("lessons/hello-world/index.html", root),

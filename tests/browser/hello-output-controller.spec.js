@@ -1,5 +1,5 @@
 // Copyright © 2026 Christopher Snow
-// Exercise the actual common output route and the unchanged legacy controller.
+// Exercise the actual common output route and current reading snapshots.
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { fillSource } from "./editor-helpers.js";
@@ -12,17 +12,9 @@ const fixtureRoute = "/lessons/hello-world/";
 const status = page => page.locator("#opening-check-status");
 const badge = page => page.locator("#state-badge");
 const output = page => page.locator("#console");
-const draftKey = "riscv-assembly-lab:hello-source:v1";
+const draftKey = "riscv-assembly-lab:hello-world:explore:v2";
 const completionKey = "riscv-assembly-lab:complete:v1";
 test.use({storageState:{cookies:[],origins:[]},serviceWorkers:"block"});
-
-// Serve the unchanged legacy template only for the explicit legacy test URL.
-// Both pages still use their real controllers, worker and persistent storage.
-const legacyRoute = "/lessons/hello-world/?legacy-test=1";
-async function legacyFixture(page) {
-  const html = await readFile(new URL("../../content/opening/hello-world.html", import.meta.url), "utf8");
-  await page.route("**/lessons/hello-world/?legacy-test=1", route => route.fulfill({contentType:"text/html", body:html}));
-}
 
 async function run(page, stdout) {
   await page.getByRole("button",{name:"Build & Run",exact:true}).click();
@@ -132,49 +124,53 @@ test("common output preparation stop retires the cancelled session and prevents 
   expect(executions).toHaveLength(1);
 });
 
-test("old real Hello reading snapshot restores earlier output, latest draft and undo without a new completion",async({page})=>{
+test("current Hello reading snapshot restores genuine earlier output, latest draft and undo without a new completion",async({page})=>{
   test.setTimeout(120000);
-  await legacyFixture(page);
-  await page.goto(legacyRoute);
-  await expect(page.locator("#source")).toHaveValue(starter);
-  await fillSource(page,messageSource("Earlier output"));
-  await run(page,"Earlier output\n");
-  const newer=messageSource("Newer saved draft");
-  await fillSource(page,newer);
-  await page.getByRole("button",{name:"Restore starter",exact:true}).click();
-  await expect(page.locator("#source")).toHaveValue(starter);
-  const old=await page.evaluate(()=>window.riscvWorkbench.readingSnapshot());
-  expect(old.source).toBe(starter);
-  expect(old.undoRestore).toBe(newer);
-  expect(old.output).toBe("Earlier output\n");
   await page.goto(fixtureRoute);
-  await expect(page.locator("#run")).toBeEnabled();
-  // Pass the actual former controller's record through the same restore API
-  // used by app restart. Full old-to-new release migration needs the real route.
-  await page.evaluate(value=>window.riscvWorkbench.restoreReading(value),old);
-  await expect(badge(page)).toHaveText("Earlier result");
-  await expect(output(page)).toHaveJSProperty("textContent","Earlier output\n");
-  await expect(page.locator("#source")).toHaveValue(starter);
+  await expect(page.locator('#run')).toBeEnabled();
+  await fillSource(page,messageSource('Observed result'));
+  await run(page,'Observed result\n');
+  const newer=messageSource('Newer saved draft');
+  await fillSource(page,newer);
+  await page.getByRole('button',{name:'Restore starter',exact:true}).click();
+  const record=await page.evaluate(()=>window.riscvWorkbench.readingSnapshot());
+  expect(record.source).toBe(starter);
+  expect(record.undoSource).toBe(newer);
+  expect(record.output).toBe('Observed result\n');
+  expect(record.lesson.id).toBe('hello-world');
+  await page.reload();
+  await expect(page.locator('#run')).toBeEnabled();
+  await page.evaluate(value=>window.riscvWorkbench.restoreReading(value),record);
+  await expect(badge(page)).toHaveText('Earlier result');
+  await expect(output(page)).toHaveJSProperty('textContent','Observed result\n');
   await expect(status(page)).toBeEmpty();
-  await page.getByRole("button",{name:"Undo restore",exact:true}).click();
-  await expect(page.locator("#source")).toHaveValue(newer);
-  await run(page,"Newer saved draft\n");
+  await expect(page.locator('#snapshot-note')).toBeVisible();
+  await page.getByRole('button',{name:'Undo restore',exact:true}).click();
+  await expect(page.locator('#source')).toHaveValue(newer);
+  await run(page,'Newer saved draft\n');
   await expect(status(page)).toBeEmpty();
-  await page.getByRole("button",{name:"Restore starter",exact:true}).click();
-  const common=await page.evaluate(()=>window.riscvWorkbench.readingSnapshot());
-  expect(common.source).toBe(starter);
-  expect(common.undoRestore).toBe(newer);
-  expect(common.output).toBe("Newer saved draft\n");
-  expect(common.state).toBe("Finished");
-  // A saved old release can still read the output-only snapshot shape.
-  await legacyFixture(page);
-  await page.goto(legacyRoute);
-  await expect(page.locator("#source")).toHaveValue(starter);
-  await page.evaluate(value=>window.riscvWorkbench.restoreReading(value),common);
-  await expect(output(page)).toHaveJSProperty("textContent","Newer saved draft\n");
+  expect(await completion(page)).not.toContain('hello-world');
+});
+
+test("current reading restore does not claim unstarted or failed Hello source finished",async({page})=>{
+  await page.goto(fixtureRoute);
+  await expect(page.locator('#run')).toBeEnabled();
+  const initial=await page.evaluate(()=>window.riscvWorkbench.readingSnapshot());
+  const initialText=await output(page).textContent();
+  await page.evaluate(record=>window.riscvWorkbench.restoreReading(record),initial);
+  await expect(output(page)).toHaveJSProperty('textContent',initialText);
+  await expect(badge(page)).toHaveText('Ready');
+  await fillSource(page,'.invalid_directive\n'+starter);
+  await page.locator('#run').click();
+  await expect(badge(page)).toHaveText('Error',{timeout:60000});
+  const record=await page.evaluate(()=>window.riscvWorkbench.readingSnapshot());
+  await page.reload();
+  await expect(page.locator('#run')).toBeEnabled();
+  await page.evaluate(value=>window.riscvWorkbench.restoreReading(value),record);
+  await expect(badge(page)).toHaveText('Earlier result');
+  await expect(output(page)).toBeEmpty();
+  await expect(page.locator('#diagnostic-lines')).toContainText(/invalid_directive/i);
   await expect(status(page)).toBeEmpty();
-  await page.getByRole("button",{name:"Undo restore",exact:true}).click();
-  await expect(page.locator("#source")).toHaveValue(newer);
 });
 
 test("common output runtime acquisition failure preserves edit made during preparation",async({page})=>{
