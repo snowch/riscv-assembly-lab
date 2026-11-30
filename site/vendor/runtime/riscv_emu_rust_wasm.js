@@ -23,6 +23,12 @@ function getStringFromWasm0(ptr, len) {
     return cachedTextDecoder.decode(getUint8ArrayMemory0().subarray(ptr, ptr + len));
 }
 
+function takeFromExternrefTable0(idx) {
+    const value = wasm.__wbindgen_export_0.get(idx);
+    wasm.__externref_table_dealloc(idx);
+    return value;
+}
+
 let WASM_VECTOR_LEN = 0;
 
 function passArray8ToWasm0(arg, malloc) {
@@ -168,6 +174,36 @@ export class WasmRiscv {
     free() {
         const ptr = this.__destroy_into_raw();
         wasm.__wbg_wasmriscv_free(ptr, 0);
+    }
+    /**
+     * Save the release's pristine checkpoint before guest disk I/O.
+     * @returns {Uint8Array}
+     */
+    boot_checkpoint() {
+        const ret = wasm.wasmriscv_boot_checkpoint(this.__wbg_ptr);
+        if (ret[3]) {
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        var v1 = getArrayU8FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        return v1;
+    }
+    /**
+     * Reconstruct an independently owned machine, with this run's disk.
+     * @param {Uint8Array} bytes
+     * @param {Uint8Array} disk
+     * @returns {WasmRiscv}
+     */
+    static restore_boot_checkpoint(bytes, disk) {
+        const ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ptr1 = passArray8ToWasm0(disk, wasm.__wbindgen_malloc);
+        const len1 = WASM_VECTOR_LEN;
+        const ret = wasm.wasmriscv_restore_boot_checkpoint(ptr0, len0, ptr1, len1);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return WasmRiscv.__wrap(ret[0]);
     }
     /**
      * Creates a new `WasmRiscv`.
@@ -446,6 +482,10 @@ function __wbg_get_imports() {
         table.set(offset + 2, true);
         table.set(offset + 3, false);
         ;
+    };
+    imports.wbg.__wbindgen_string_new = function(arg0, arg1) {
+        const ret = getStringFromWasm0(arg0, arg1);
+        return ret;
     };
     imports.wbg.__wbindgen_throw = function(arg0, arg1) {
         throw new Error(getStringFromWasm0(arg0, arg1));

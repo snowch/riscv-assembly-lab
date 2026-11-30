@@ -11,8 +11,8 @@
   },
   "riscvRust": {
     "commit": "8ee69d7a5dc7ef6d8b2bda96bf86d2923f2cf176",
-    "changes": "User/Supervisor page permissions, SUM/MXR, MPRV and translation-cache invalidation; Rust1.85.1, wasm-bindgen0.2.100",
-    "source": "site/sources/riscv-rust-permissions-source.tar.gz"
+    "changes": "User/Supervisor page permissions, SUM/MXR, MPRV and translation-cache invalidation; Rust1.85.1, wasm-bindgen0.2.100; typed pre-filesystem xv6 boot checkpoint",
+    "source": "site/sources/riscv-rust-checkpoint-source.tar.gz"
   },
   "sha256": {
     "site/images/fs.img": "90397a946f1a5d458361df39e54056512f083b2a3fb3ecf750889a4eed6d0d4b",
@@ -29,8 +29,8 @@
     "site/vendor/binutils/riscv64-linux-gnu-ld.js": "d7f070c408969f00e5ea2627c75cfc80942b6a74050737e69da2542795217e9f",
     "site/vendor/runtime/LICENSE-riscv-rust": "8acf4083ad9a498e4a10554ea52814a414e5f4401a3f9cf6db59b9aa6640a95b",
     "site/vendor/runtime/LICENSE-xv6": "677302f30c9882c1f81b9be8ceda6efd4edff5576b9e02963b6114cf70c3162c",
-    "site/vendor/runtime/riscv_emu_rust_wasm.js": "f18ff9cce28f75bae6673d99ea52d164dfc50ed1d5e29eb53a1e0aca99a7c694",
-    "site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm": "acecbb32bb10570246f74889001c06f85d307fa4a24395e1bf85cfb2eb34b5c7",
+    "site/vendor/runtime/riscv_emu_rust_wasm.js": "16907bd03561b33a7f06f8e846f6fc9edaf214c65e7514b880ceec653800d31c",
+    "site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm": "e320b51ebb318e8f15fac1eaaa56103602c8b30a78fda35bdf4f88527c90ac4e",
     "site/sources/riscv-rust-permissions-source.tar.gz": "5559f947b5483a6e85d02acd5141551e56a9dd3c21cf3e6aaac97c899e1df226",
     "site/sources/riscv-rust-permissions.patch": "1da2839b6458e4a6453daedbdd14299f7802174b7e55132de30fc41b268a3709",
     "site/sources/tcc-source.tar.gz": "abff0af6154eecc427c0ea1d17ea3614f42390f55d9be2c10eb99d100eea6603",
@@ -38,7 +38,7 @@
     "site/vendor/binutils/riscv64-linux-gnu-objdump.js": "a35e146d9048a80dbd2c1883e3b513c66e8584b0f827f53436c098535211ad1e",
     "site/vendor/compiler/COPYING-LGPL-2.1.txt": "512d2d21b6b3384ba64781abb0208a1b87740bc31e2df48e2b206ddb7e4d5779",
     "site/vendor/compiler/tcc.wasm": "047bba88a9c036598d8d3e7e76750736e8304dc9b8f0604f4e33ecc3b5217b0d",
-    "site/vendor/runtime/THIRD_PARTY_NOTICES.txt": "a4922e0710b39d5361624edfb858a0a2350e3efea657af50de731431c5845d96",
+    "site/vendor/runtime/THIRD_PARTY_NOTICES.txt": "9cad89fcb13215debfa4dae016f74459c09a59d92cd69294afe6cc559d5f4c16",
     "site/vendor/editor/codemirror.js": "ccf6ab42adca4fd0e4b9d005d6c330d90b090c8ad191db819856328207cc2345",
     "site/vendor/editor/LICENSES.txt": "1c55f8637aca40a705ae0cdffc78844ca5cfeefd567a198058af2dc60f4beaf4",
     "site/pico2/trip_computer.uf2": "89ee0e79a3352795acdcea18d559658474490c1be04aca022840cb24b908554a",
@@ -46,7 +46,11 @@
     "site/pico2/trip.S": "0da2d19ef1a976aba39a10a504d28787b06072b0a3b6d04546fb5e63a329b93e",
     "site/pico2/THIRD-PARTY-NOTICES.txt": "0f51751733255960c5b3555e7ff37a860d89550f5e547fa583fdff0ffd63f5c7",
     "site/pico2/runtime.o": "b11907f27816c1f646237d938d34618ed4ab9293895ffe1ac7c0721d74dabcc6",
-    "site/pico2/runtime.ld": "f3e3438fa4998fce46996b6ce989ffe99a1f39bac2cd8eba68d04dad3d7611b2"
+    "site/pico2/runtime.ld": "f3e3438fa4998fce46996b6ce989ffe99a1f39bac2cd8eba68d04dad3d7611b2",
+    "site/sources/riscv-rust-checkpoint-source.tar.gz": "6fa593b173c46552abefaa85bc96f6ecb4cdc494b22b3234f0481b5e73215312",
+    "site/sources/riscv-rust-checkpoint.patch": "82e8839beab049a78ae9c1e1dc9dce91f39a30c6cbd7de9fbf6b81e3d87a6c8a",
+    "site/images/boot-checkpoint.bin": "41def4bb3ddeebc6c435510bcd4435837fd7ba393324c538e7ef8f6d05bc3048",
+    "site/images/boot-checkpoint.json": "6f61b4f41e6aeaa03b7ca534a69c47f47b8c249092772bf09a6a1a10c73a721b"
   },
   "compiler": {
     "upstream": "lupyuen/tcc-riscv32-wasm",
