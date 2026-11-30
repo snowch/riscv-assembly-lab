@@ -1,0 +1,20 @@
+name: Chapter II published smoke evidence
+on:
+  push:
+    branches: [review/chapter2-published-317e19c]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify evidence archive
+        working-directory: evidence/chapter2-published
+        run: |
+          sha256sum -c SHA256SUMS
+          python3 verify-archive.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter2-published-317e19c
+          path: evidence/chapter2-published
