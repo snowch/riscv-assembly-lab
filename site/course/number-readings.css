@@ -38,3 +38,24 @@
 
 .scratch-groups{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;text-align:center;font-size:.8rem;}
 .scratch-groups span{border-bottom:2px solid var(--border);padding:.2rem;}
+
+/* Reuse the approved ADD reference's source/observation grid. The actual
+   register panel must not leave an empty inspector column beside the code. */
+.machine-workbench:has(#number-observation:not([hidden])) #run,
+.machine-workbench:has(#number-observation:not([hidden])) #debug{display:inline-flex;}
+.number-scratch:has(#scratch-signed) .scratch-readings{grid-template-columns:repeat(2,minmax(0,1fr));}
+@media(min-width:951px){
+  .machine-workbench.unified-workbench .workspace>#number-observation{
+    grid-column:3;grid-row:1;margin:.45rem;align-self:start;
+  }
+  #number-observation .number-registers{grid-template-columns:1fr;}
+  #number-observation .number-register h3{margin:0 0 .35rem;}
+  #number-observation .number-register dl{grid-template-columns:minmax(0,40%) minmax(0,1fr);align-items:start;gap:.35rem;}
+  #number-observation .number-register dd{margin:0;}
+}
+@media(max-width:950px){
+  .machine-workbench.unified-workbench .workspace>#number-observation{grid-column:1;grid-row:2;margin:.45rem;}
+}
+@media(max-width:420px){
+  .number-scratch:has(#scratch-signed) .scratch-readings{grid-template-columns:1fr;}
+}

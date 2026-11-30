@@ -22,6 +22,13 @@ async function evidence(page, name, info){
       for(const selector of ["#number-scratch",".scratch-bits","#number-observation"]){
         expect(await page.locator(selector).first().evaluate(el=>{const b=el.getBoundingClientRect();return b.left>=0&&b.right<=innerWidth;})).toBe(true);
       }
+      const layout=await page.evaluate(()=>{
+        const editor=document.querySelector(".editor-panel").getBoundingClientRect();
+        const observations=document.querySelector("#number-observation").getBoundingClientRect();
+        return {sideBySide:observations.left>=editor.right-1 && Math.abs(observations.top-editor.top)<20,
+          stacked:observations.top>=editor.bottom-1};
+      });
+      expect(width>=951?layout.sideBySide:layout.stacked).toBe(true);
       await page.screenshot({path:`.artifacts/chapter2-${name}-${width}-${theme}.png`,fullPage:true});
     }
   }
