@@ -36,6 +36,10 @@ The CPU wrapper and WebAssembly binary are now **rebuilt from the same pinned ri
 
 [Patched source and locked build archive](sources/riscv-rust-permissions-source.tar.gz) · [patch](sources/riscv-rust-permissions.patch) · [dependency notices](vendor/runtime/THIRD_PARTY_NOTICES.txt). The exact build uses Rust **1.85.1**, target `wasm32-unknown-unknown`, and wasm-bindgen **0.2.100**. A clean source extraction and rebuild produces the same WASM SHA-256 recorded in the repository manifest. Native Rust tests pass 29 cases, with 11 pre-existing upstream ignored tests; integration checks verify actual xv6 guard read/write faults and valid execution. Full source/build records and independent technical review are in the repository’s `docs/`.
 
+## xv6 boot checkpoint extension
+
+The current runtime adds a release-bound, typed checkpoint created by executing the real xv6 kernel to the entry of `fsinit`, before its first filesystem I/O. Every execution restores an independent machine and inserts the newly linked ELF into its own fresh disk image before resuming xv6. If the checkpoint is absent or mismatched, the runner cold-boots. No learner state is saved or shared. The earlier permission-corrected archive above is retained for provenance; the current [locked runtime source](sources/riscv-rust-checkpoint-source.tar.gz), [checkpoint patch](sources/riscv-rust-checkpoint.patch) and updated [dependency notices](vendor/runtime/THIRD_PARTY_NOTICES.txt) include the new serde/bincode dependencies and reproducible build steps.
+
 ## Browser C compiler and disassembler
 
 C lessons use the unchanged RV64 TinyCC WebAssembly binary from [lupyuen/tcc-riscv32-wasm](https://github.com/lupyuen/tcc-riscv32-wasm/tree/8cffa69ed303d80206b7cb6e6e3737506243777c), commit `8cffa69ed303d80206b7cb6e6e3737506243777c`. Despite its repository name, it targets 64-bit RISC-V. TinyCC is LGPL-2.1-or-later: [licence](vendor/compiler/COPYING-LGPL-2.1.txt), [complete corresponding source](sources/tcc-source.tar.gz). Its MIT-licensed adapter is reused from xv6-lab.

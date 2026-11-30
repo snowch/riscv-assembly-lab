@@ -17,16 +17,18 @@ onmessage = async ({ data }) => {
   try {
     send("phase", { phase: "loading", message: "Loading tools and xv6…" });
     const prepared = data.prepared;
-    const [as, ld, script, kernel, disk, runtime, builder, filesystem] =
+    const [as, ld, script, kernel, disk, runtimeBytes, runtime, builder, filesystem, checkpointHelper] =
       await Promise.all([
         prepared?.as ?? asset("./vendor/binutils/as-new.wasm"),
         prepared?.ld ?? asset("./vendor/binutils/ld-new.wasm"),
         asset("./user.ld", true),
         prepared?.kernel ?? asset("./images/kernel"),
         prepared?.disk ?? asset("./images/fs.img"),
+        prepared?.runtime ?? asset("./vendor/runtime/riscv_emu_rust_wasm_bg.wasm"),
         import("./vendor/runtime/riscv_emu_rust_wasm.js"),
         import("./build.js"),
         import("./filesystem.js"),
+        import("./xv6-checkpoint.mjs"),
       ]);
     building = true;
     send("phase", { phase: "building", message: "Assembling and linking…" });
@@ -37,15 +39,12 @@ onmessage = async ({ data }) => {
       data.filename,
     );
     send("built", { diagnostics: built.diagnostics, bytes: built.elf.length });
-    await runtime.default({
-      module_or_path:
-        prepared?.runtime ?? "./vendor/runtime/riscv_emu_rust_wasm_bg.wasm",
+    await runtime.default({ module_or_path: runtimeBytes });
+    const { vm, restored } = await checkpointHelper.createXv6(runtime, {
+      kernel, disk, runtimeBytes,
+      checkpoint: prepared ? prepared.checkpoint : await checkpointHelper.loadCheckpoint(),
+      runDisk: filesystem.replaceGuestFile(disk, "workbench", built.elf),
     });
-    const vm = runtime.WasmRiscv.new();
-    vm.setup_program(kernel);
-    vm.setup_filesystem(
-      filesystem.replaceGuestFile(disk, "workbench", built.elf),
-    );
     const token =
       "__LAB_DONE_" + crypto.randomUUID().replaceAll("-", "") + "__";
     const command = `workbench; echo ${token}\n`;
@@ -54,7 +53,7 @@ onmessage = async ({ data }) => {
       outputBytes = 0;
     const decoder = new TextDecoder();
     const started = performance.now();
-    send("phase", { phase: "running", message: "Starting xv6…" });
+    send("phase", { phase: "running", message: restored ? "Restoring xv6 checkpoint…" : "Starting xv6…" });
     function tick() {
       try {
         if (performance.now() - started > 30000)

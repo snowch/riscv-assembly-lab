@@ -453,9 +453,9 @@ onmessage = async ({ data }) => {
     await runtime.default({
       module_or_path: assets.modules.runtime,
     });
-    vm = runtime.WasmRiscv.new();
     activeStarted = performance.now();
     if (bareMetal) {
+      vm = runtime.WasmRiscv.new();
       vm.setup_program(built.elf);
       if (
         lesson.debug &&
@@ -469,13 +469,15 @@ onmessage = async ({ data }) => {
       mode = lesson.debug ? "continue" : "fast";
       send("phase", { phase: "running", message: "Booting the bare-metal ELF…" });
     } else {
-      vm.setup_program(kernel);
-      vm.setup_filesystem(
-        filesystem.replaceGuestFile(disk, "workbench", built.elf),
-      );
+      const { createXv6 } = await import("../xv6-checkpoint.mjs");
+      const machine = await createXv6(runtime, {
+        kernel, disk, runtimeBytes: assets.runtime, checkpoint: assets.checkpoint,
+        runDisk: filesystem.replaceGuestFile(disk, "workbench", built.elf),
+      });
+      vm = machine.vm;
       token = "__COURSE_" + crypto.randomUUID().replaceAll("-", "") + "__";
       mode = "boot";
-      send("phase", { phase: "running", message: "Starting xv6…" });
+      send("phase", { phase: "running", message: machine.restored ? "Restoring xv6 checkpoint…" : "Starting xv6…" });
     }
     schedule();
   } catch (error) {
