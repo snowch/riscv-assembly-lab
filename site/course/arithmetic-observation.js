@@ -1,4 +1,5 @@
 import { createJumpTracker, jumpRowValues, jumpSourceLine } from "./jump-observation.js";
+import { createProductTracker, productSlot } from "./product-observation.js";
 import { renderLiveStepSummary } from "./live-step-summary.js";
 // Copyright © 2026 Christopher Snow
 import { REGISTERS, registerIndex } from "./model.js";
@@ -14,7 +15,7 @@ export function chapterStartLine(source, target) {
   const lines=source.split("\n").flatMap((line,index)=>normalizeInstruction(line)===match?[index+1]:[]);
   return lines.length===1?lines[0]:null;
 }
-const binary=new Set(["add","sub","addw","subw","slt","sltu","xor","and","or","sll","srl","sra"]);
+const binary=new Set(["add","sub","addw","subw","slt","sltu","xor","and","or","sll","srl","sra","mul","mulh","mulhu","mulhsu","mulw"]);
 const immediate=new Set(["addi","addiw","andi","ori","xori","slli","srli","srai","slti","sltiu"]);
 const parseImmediate=value=>value.startsWith("-0x")?-BigInt(value.slice(1)):BigInt(value);
 export function decodeArithmetic(instruction) {
@@ -113,6 +114,7 @@ function setJumpValue(element, value) {
 export function createArithmeticObserver(root,lesson) {
   let build=null, before=null, completed=null, resultVisible=false;
   const isJump=lesson.arithmeticMode==="jump",jumpTracker=isJump?createJumpTracker():null;
+  const productTracker = lesson.arithmeticMode === "multiply" ? createProductTracker() : null;
   const $=id=>root.querySelector("#"+id);
   const set=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
   const jumpHistory = isJump ? document.getElementById("jump-history") : null;
@@ -145,6 +147,7 @@ export function createArithmeticObserver(root,lesson) {
     }
     if (root.hidden) {
       if (jumpTracker) jumpTracker({...view, build: null}, false);
+      productTracker?.(null);
       renderLiveStepSummary();
       return;
     }
@@ -157,10 +160,12 @@ export function createArithmeticObserver(root,lesson) {
     if(live){
       if(before&&before.pc!==pc){
         const trace=view.lastStep;
-        completed=trace&&BigInt(trace.from)===before.pc&&BigInt(trace.to)===pc
+        const actualStep = trace && BigInt(trace.from) === before.pc && BigInt(trace.to) === pc;
+        const adjacentPause = !productTracker || view.pauseId === before.pauseId + 1;
+        completed=actualStep && adjacentPause
           ?actualArithmeticStep(before.instruction??{},before.state,view.state):null;
       }
-      if(!before||before.pc!==pc||before.state!==view.state)before={pc,state:view.state,instruction:current};
+      if(!before||before.pc!==pc||before.state!==view.state)before={pc,state:view.state,instruction:current,pauseId:view.pauseId};
     }
     const checkpoint=linkedInstruction(view.stale?null:view.build,"inspect_result");
     const atResult=Boolean(live&&checkpoint&&pc===BigInt(checkpoint.address));
@@ -217,6 +222,13 @@ export function createArithmeticObserver(root,lesson) {
           ? "No arithmetic operand mapping for this pause. Inspect the actual machine instructions using Tools → Debugger."
           : "Step a mapped arithmetic instruction to compare genuine input and destination values.");
     }
+    if (productTracker) {
+      const captured = productTracker(build, live ? view.state.registers : null, completed);
+      const product = $("multiply-evidence");
+      product.hidden = !live || !(productSlot(pending) || Object.keys(captured).length);
+      for (const half of product.querySelectorAll("[data-product-half]"))
+        set(half, captured[half.dataset.productHalf] ?? "—");
+    }
     const evidence=live?derivedBitEvidence(lesson.arithmeticMode,completed)??derivedBitEvidence(lesson.arithmeticMode,pending):null;
     if($("arithmetic-bit-evidence"))renderBitEvidence($("arithmetic-bit-evidence"),evidence);
     const lastEvidence=live&&completed?derivedBitEvidence(lesson.arithmeticMode,completed):null;
@@ -227,6 +239,12 @@ export function createArithmeticObserver(root,lesson) {
     }else if(lastEvidence?.kind==="mask")interpretation=`Actual mask ${lastEvidence.rows[1].hex}; observed low eight bits ${lastEvidence.rows[2].bits}.`;
     else if(lastEvidence?.kind==="shift")interpretation=`Derived from captured operands: count ${lastEvidence.count}, ${lastEvidence.count} × ${lastEvidence.fill} at ${lastEvidence.side} end.`;
     else if(lastEvidence?.kind==="compare")interpretation=lastEvidence.reading+" comparison; destination is an ordinary register.";
+    else if (productTracker && productSlot(completed)) {
+      const op = completed.operation;
+      interpretation = op === "mul" ? "Captured low 64 bits of the product."
+        : op === "mulw" ? "Captured the sign-extended low 32-bit product."
+        : "Captured high 64 bits for this operand interpretation.";
+    }
     else if(completed?.operation==="sltu")interpretation="Unsigned comparison; destination is an ordinary register, not a flag.";
     const operands=step=>step.inputs.map(i=>labelRegister(i.name)+" = "+i.value).join("; ");
     const jumpSummary = {

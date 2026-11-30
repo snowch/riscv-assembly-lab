@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { loadLessons } from "../tools/course-data.js";
 const site=new URL("../site/",import.meta.url);
 const read=path => readFile(new URL(path,site),"utf8");
-const chapterTwo=["read-bits","one-pattern-two-readings","add-subtract","carry-overflow","word-results","change-selected-bits","shift-and-sign","compare-same-bits","branch-next-pc","jump-next-pc","loop-sum"];
+const chapterTwo=["read-bits","one-pattern-two-readings","add-subtract","carry-overflow","word-results","change-selected-bits","shift-and-sign","compare-same-bits","branch-next-pc","jump-next-pc","loop-sum","multiply-halves"];
 const opening=[
   "hello-world","meet-the-machine","source-to-machine","program-structure",
   "add-inside-processor","focus-on-instructions","write-your-own-program","take-program-outside",

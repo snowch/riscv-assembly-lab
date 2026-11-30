@@ -152,6 +152,14 @@
     "unit": "2.11"
   },
   {
+    "id": "multiply-halves",
+    "title": "Multiply: low and high halves",
+    "summary": "Read the low 64 bits, compare three high halves and inspect the sign-extended word product.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.12"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",

@@ -19,3 +19,7 @@ The page and toolchain are self-hosted. A managed preparation host supplies disp
 ### Chapter II JALR qualification
 
 The exact unit 2.10 odd-target regression revealed a JALR bit-zero defect in the bundled functional CPU. The locked source correction clears bit zero after the effective target addition; the regenerated checkpoint manifest binds the new WASM. Actual native, xv6 and independent QEMU checks, including odd/even targets and link repairs, are recorded in [runtime correction](../runtime-jalr-correction.md). This is targeted qualification of the specified jump forms, not wider alignment or hardware timing support.
+
+### Chapter II multiplication qualification
+
+Unit 2.12 uses MUL, MULH, MULHU, MULHSU and MULW. Actual xv6 single steps cover the seven worked vectors, all four repaired exercise vectors and one isolated failure for each planted instruction. The independent QEMU test uses the same multiplication bodies with a Linux test epilogue that checks all five outputs, both preserved inputs and x0. The BigInt oracle serves regression checks. The learner view groups destinations captured during real steps. [xv6 verification](../../tests/multiply-halves.test.js) · [QEMU checker](../../tools/check-multiply-reference.js)

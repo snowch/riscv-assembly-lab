@@ -67,7 +67,7 @@ function arithmeticObservationMarkup(lesson) {
       <p id="jump-active-next"></p>
       <p id="jump-active-values"></p>
       <p id="jump-first-link-note" hidden>${escape(lesson.firstLinkNote)}</p>
-    </section>` : ""}
+    </section>` : ""}${lesson.arithmeticMode === "multiply" ? multiplyEvidenceMarkup() : ""}
     <details id="arithmetic-details" open><summary>${isJump ? "All current register readings" : "Machine steps and all observed registers"}</summary>
       ${isJump ? "" : `<h3>Single machine step</h3><p>Inputs and the old destination are read at the actual pause before the instruction. The last step shows the destination observed afterwards. Continue does not invent intermediate steps.</p>
       <p id="arithmetic-no-step">Step a mapped arithmetic instruction to compare genuine values.</p>
@@ -79,6 +79,29 @@ function arithmeticObservationMarkup(lesson) {
     </details>
     ${lesson.arithmeticMode==="overflow"?'<section id="arithmetic-reference" hidden><h3>Mathematical reference (not observed CPU state)</h3><p>Calculated from the current two observed input patterns; compare with the actual sum and ordinary register indicators.</p><p id="arithmetic-reference-values"></p></section>':""}
   </section>${isJump ? jumpHistoryMarkup(lesson) : ""}`;
+}
+
+function multiplyEvidenceMarkup() {
+  const pairs = [
+    ["Signed × signed", "mulh", "MULH t3"],
+    ["Unsigned × unsigned", "mulhu", "MULHU t4"],
+    ["Signed × unsigned", "mulhsu", "MULHSU t5"],
+  ];
+  return `
+    <section id="multiply-evidence" hidden aria-labelledby="multiply-evidence-heading">
+      <h3 id="multiply-evidence-heading">Mathematical 128-bit product</h3>
+      <p>Read each pair high:low. The pairs group captured register values. A half appears after you step its instruction.</p>
+      <ul class="multiply-pairs">
+        ${pairs.map(([label, op, instruction]) => `<li>
+          <strong>${label}</strong>
+          <dl>
+            <div><dt>High · <code>${instruction}</code></dt><dd><code data-product-half="${op}">—</code></dd></div>
+            <div><dt>Low · <code>MUL t2</code></dt><dd><code data-product-half="mul">—</code></dd></div>
+          </dl>
+        </li>`).join("")}
+      </ul>
+      <p>Sign-extended word · <code>MULW t6</code> <code data-product-half="mulw">—</code></p>
+    </section>`;
 }
 
 function jumpHistoryMarkup(lesson) {
@@ -93,13 +116,16 @@ function jumpHistoryMarkup(lesson) {
   </section>`;
 }
 
-export function caseTable(columns,rows,caption="Try these fresh inputs") {
+export function caseTable(columns,rows,caption="Try these fresh inputs", multiply = false) {
+  if (multiply) {
+    return `<table class="chapter-cases multiply-cases" role="table"><caption>${escape(caption)}</caption><thead role="rowgroup"><tr role="row">${columns.map(c=>`<th scope="col" role="columnheader">${escape(c)}</th>`).join("")}</tr></thead><tbody role="rowgroup">${rows.map(row=>`<tr role="row">${row.map((cell, i)=>`<td role="cell"><span class="multiply-case-label" aria-hidden="true">${escape(columns[i])}</span><code>${escape(cell)}</code></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  }
   return `<table class="chapter-cases"><caption>${escape(caption)}</caption><thead><tr>${columns.map(c=>`<th scope="col">${escape(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td><code>${escape(cell)}</code></td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 export function numberPracticeMarkup(lesson, keyFilter) {
   return Object.entries(lesson.chapterDrafts).filter(([key])=>keyFilter===undefined || key===keyFilter).map(([key,draft])=>`<section class="next-step" id="chapter-${key}"><div><h2>${escape(draft.title)}</h2><p>${escape(draft.task)}</p>
     ${draft.cases?`<p>${escape(draft.caseInstructions??"Open the exercise draft. Edit the explicit first immediate for each case, then leave Pause at inspect_result selected and choose Start debugging. At the pause, compare t0 to the input and t2 to the full expected result. Choose Continue to finish before the next case.")}</p>
-    ${caseTable(draft.caseColumns??["Input t0 (unchanged)","Expected t2"],draft.cases)}<details><summary>A hint</summary><p>${escape(draft.hint)}</p></details>`:""}
+    ${caseTable(draft.caseColumns??["Input t0 (unchanged)","Expected t2"],draft.cases,"Try these fresh inputs",lesson.arithmeticMode === "multiply")}<details><summary>A hint</summary><p>${escape(draft.hint)}</p></details>`:""}
     <p><button type="button" data-chapter-draft="${key}">${escape(draft.buttonLabel ?? "Open "+draft.title.toLowerCase())}</button> <a href="#workbench">Return to the code workbench</a></p></div>
   </section>`).join("");
 }
