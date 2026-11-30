@@ -1,0 +1,20 @@
+name: Chapter II jump presentation evidence
+on:
+  push:
+    branches: [review/chapter210-refine-8f6cdcb]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify evidence archive
+        working-directory: evidence/chapter-2-10-refinement
+        run: |
+          sha256sum -c SHA256SUMS
+          unzip -t chapter-2-10-refinement.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter-2-10-refinement-8f6cdcb
+          path: evidence/chapter-2-10-refinement
