@@ -3,6 +3,7 @@ import { branchSourceLine } from "./branch-observation.js";
 import { chapterStartLine } from "./arithmetic-observation.js";
 // Copyright © 2026 Christopher Snow
 import { Session } from "./session.js";
+import { runtimeRecovery } from "../runner-controls.mjs";
 import { lessonDraftKeys } from "./draft-keys.js";
 import { linkedInstruction } from "./debugging.js";
 import { DebuggerPanel } from "./debugger.js";
@@ -80,6 +81,11 @@ export function createWorkbench(
     try { independentAttempted = localStorage.getItem(attemptKey) === "1"; } catch {}
     $("broken-sum-task").textContent = initialContext.debugTask;
   }
+  // Stage B: only the actual complete Hello output configuration gets these
+  // policies. All other generated lessons and independent projects keep
+  // their existing cancellation and completion behavior.
+  const isHelloOutput = () => curriculum && lesson.id === "hello-world" &&
+    lesson.kind === "program" && lesson.referenceShell === "output";
   const isIndependent = () => curriculum && lesson.id === independentProgramId;
   const isChapterDraft = () => curriculum && Boolean(lesson.chapterDrafts);
   const supportsFolding = () => lesson.id === focusLessonId || (curriculum && lesson.foldSource);
@@ -399,18 +405,18 @@ export function createWorkbench(
       for(const id of ["run","debug","step"])$(id).classList.toggle("primary",id==="run");
     }
     $("run").disabled = busy || batch;
-    $("debug").disabled = busy || batch;
+    $("debug").disabled = isHelloOutput() || busy || batch;
     debuggerPanel.setBusy({ busy, paused, batch });
     lineNumbers();
     // During a single chapter step keep the focused control in the tab order.
     // The click guard still rejects a second command until the real pause.
     const retainedStep = isChapterDraft() && stepInFlight && busy && !paused && !batch;
-    $("step").disabled = !retainedStep && ((busy && !paused) || batch);
+    $("step").disabled = isHelloOutput() || (!retainedStep && ((busy && !paused) || batch));
     if(retainedStep)$("step").setAttribute("aria-disabled","true");
     else $("step").removeAttribute("aria-disabled");
     $("step").textContent = paused || retainedStep ? "Step instruction" : "Start stepping";
     $("continue").hidden = curriculum && !paused;
-    $("continue").disabled = !paused || batch;
+    $("continue").disabled = isHelloOutput() || !paused || batch;
     if (lesson.loopLabel) {
       const loop = linkedInstruction(builtInfo, lesson.loopLabel);
       const done = linkedInstruction(builtInfo, lesson.chapterResultLabel);
@@ -439,6 +445,25 @@ export function createWorkbench(
       "use-reference",
     ])
       if ($(id)) $(id).disabled = batch;
+  }
+  function showHelloCompletion(saved = true) {
+    const check = $("opening-check-status");
+    if (check) check.textContent = saved
+      ? "Practical check complete. Saved in this browser."
+      : "Practical check complete for this tab.";
+  }
+  function finishHelloOutput() {
+    if (!isHelloOutput() || builtFingerprint === null || fingerprint() !== builtFingerprint) return;
+    if (output === "Assembly works!\n" && !completion().includes(lesson.id)) {
+      showHelloCompletion(setComplete(lesson.id, true));
+      renderCompletion();
+    }
+    const finishedFingerprint = builtFingerprint;
+    requestAnimationFrame(() => {
+      if (isHelloOutput() && builtFingerprint === finishedFingerprint &&
+          fingerprint() === finishedFingerprint && $("state-badge").textContent === "Finished")
+        revealReferenceFeedback($("run"), $("console"), $("source-editor"));
+    });
   }
   function clearState(
     note = "Run your code to capture the actual register values.",
@@ -946,7 +971,7 @@ export function createWorkbench(
               "Start stepping or Start debugging to observe this program’s registers.",
           );
         status(
-          lesson.target === "bare-metal"
+          isHelloOutput() ? "Run finished. Edit the message and build again." : lesson.target === "bare-metal"
             ? "Reached park. Inspect the bytes your program sent to the UART."
             : resultRun?(resultReached?(output.trim()?"Finished · console output available in Tools. Live register readings cleared.":"Finished · no console output. Live register readings cleared."):"Finished · result checkpoint not reached. No result observed."):(messages.programFinished ??
               "Program finished. Inspect Output, or start stepping to capture register observations."),
@@ -966,9 +991,28 @@ export function createWorkbench(
       renderOutput();
       stale();
       publishView();
+      finishHelloOutput();
     } else if (event.type === "error") {
       stepInFlight=false;
       if (!event.runtimeLoad) recordIndependentAttempt();
+      if (event.runtimeLoad && previousRun && isHelloOutput()) {
+        // Restore only prior output identity, not the source or undo record:
+        // a learner may have edited while the submitted tools were loading.
+        ({ builtInfo, builtSource, builtFingerprint, output, serial } = previousRun);
+        busy = paused = false;
+        $("console").textContent = output;
+        $("serial").textContent = serial;
+        controls();
+        diagnostics(event.message, true);
+        status(builtSource === null
+          ? "Runner files could not be loaded. Your source is kept."
+          : "Runner files could not be loaded. Your earlier result is kept.",
+          "Could not start", true);
+        stale();
+        publishView();
+        runtimeRecovery.open();
+        return;
+      }
       if (event.runtimeLoad && previousRun) {
         restoreReading(previousRun);
         diagnostics(event.message, true);
@@ -1045,6 +1089,10 @@ export function createWorkbench(
     clearState("Building and running your code…");
     controls();
     stale();
+    if (isHelloOutput()) {
+      workbench.inspect("output");
+      status("Preparing to build and run…", "Starting");
+    }
     await session.start({
       source: code,
       lesson,
@@ -1054,7 +1102,7 @@ export function createWorkbench(
       requiredResult:requireResult,
       breakpoints: requireResult?{symbols:[lesson.chapterResultLabel??resultLabel]}:selectedBreakpoints(),
       watches: debuggerPanel.getWatches(),
-    });
+    }, { showIntro: !isHelloOutput() });
     return captureRecord();
   }
   function renderOutput() {
@@ -1113,7 +1161,7 @@ export function createWorkbench(
     stale();
   }
   function startRun(debug = false, startAtBreakpoint = false, requireResult = false) {
-    if (batch) return;
+    if (batch || (isHelloOutput() && debug)) return;
     if (busy && !paused) return;
     cancelExecution();
     runOnce({ debug, startAtBreakpoint, requireResult }).catch(() => {});
@@ -1196,7 +1244,10 @@ export function createWorkbench(
       source.setFolds([]);
       $("source-fold-status").textContent = "";
     }
-    if (busy || paused) {
+    // Hello's submitted full program may finish while a newer draft is
+    // edited. The existing fingerprint marks its output stale and prevents
+    // automatic completion for the newer source. Debugger lessons stop as before.
+    if ((busy || paused) && !isHelloOutput()) {
       session.stop();
       activeLine = null;
     }
@@ -1581,7 +1632,14 @@ export function createWorkbench(
       );
     }
   });
-  if (curriculum) {
+  if (isHelloOutput()) {
+    if (completion().includes(lesson.id)) showHelloCompletion();
+    // The actual automatic completion is driven only by the done branch.
+    if ($("lesson-complete")) {
+      $("lesson-complete").checked = completion().includes(lesson.id);
+      $("lesson-complete").disabled = true;
+    }
+  } else if (curriculum) {
     $("lesson-complete").checked = completion().includes(lesson.id);
     $("lesson-complete").addEventListener("change", () => {
       const saved = setComplete(lesson.id, $("lesson-complete").checked);
@@ -1730,6 +1788,35 @@ export function createWorkbench(
   }
   function restoreReading(value) {
     if (!value) return;
+    if (isHelloOutput() && !value.lesson) {
+      // Versioned app restart may carry the legacy Hello controller's
+      // real reading snapshot. Restore its source/undo and earlier output
+      // verbatim, never treat the restored record as a new execution.
+      if (typeof value.source !== "string" ||
+          (value.undoRestore !== null && typeof value.undoRestore !== "string") ||
+          (value.builtSource !== null && typeof value.builtSource !== "string") ||
+          typeof value.output !== "string" || typeof value.serial !== "string") return;
+      cancelExecution();
+      source.value = value.source;
+      undoSource = value.undoRestore;
+      builtSource = value.builtSource;
+      builtFingerprint = builtSource === null ? null : JSON.stringify([builtSource, activity, caseIndex]);
+      builtInfo = null;
+      output = builtSource === null ? "" : value.output;
+      serial = builtSource === null ? "" : value.serial;
+      $("console").textContent = output;
+      $("serial").textContent = serial;
+      updateRestoreLabel();
+      saveDraft();
+      completeSource();
+      diagnostics(typeof value.diagnostics === "string" ? value.diagnostics : "");
+      workbench.inspect("output");
+      if (builtSource === null) status("Draft restored. Choose Build & Run to execute your program.");
+      else status("Earlier result restored. Run again to use your current source.", "Earlier result");
+      stale();
+      publishView();
+      return;
+    }
     cancelExecution();
     curriculum = value.curriculum;
     lessonSession = value.lessonSession;
@@ -1792,7 +1879,18 @@ export function createWorkbench(
   }
   const api = {
     isBusy: () => busy || paused || batch,
-    readingSnapshot,
+    // Output-only app restart records retain the original portable Hello
+    // shape. Internal recovery still uses the common full reading snapshot.
+    readingSnapshot: () => isHelloOutput() ? {
+      source: source.value,
+      undoRestore: undoSource,
+      builtSource,
+      output,
+      serial,
+      status: $("run-status").textContent,
+      state: $("state-badge").textContent,
+      diagnostics: $("diagnostic-lines").textContent,
+    } : readingSnapshot(),
     restoreReading,
     refreshReading() {
       if (state) {
