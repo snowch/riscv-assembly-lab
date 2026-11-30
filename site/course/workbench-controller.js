@@ -1040,6 +1040,13 @@ export function createWorkbench(
       diagnostics(event.message, true);
       status(resultRun && event.message.includes("No unique linked inspect_result")
         ? event.message : isHelloOutput() ? "See Build and execution messages below for the error." : feedback.errorStatus, "Error", true);
+      if (isHelloOutput()) {
+        const failedFingerprint = builtFingerprint;
+        requestAnimationFrame(() => {
+          if (builtFingerprint !== failedFingerprint || fingerprint() !== failedFingerprint || $("state-badge").textContent !== "Error") return;
+          revealReferenceFeedback($("run"), $("diagnostic-lines").querySelector(".diagnostic-link") ?? $("diagnostic-lines").firstElementChild, $("source-editor"));
+        });
+      }
       publishView();
     } else if (event.type === "stopped") {
       stepInFlight=false;

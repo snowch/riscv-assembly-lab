@@ -251,6 +251,7 @@ for (const theme of ["light", "dark"]) test(`Hello learner feedback and historic
   await expect(page.locator('#run-status')).toHaveText('See Build and execution messages below for the error.');
   await expect(page.locator('#diagnostics')).toHaveJSProperty('open',true);
   await expect(page.locator('#diagnostic-lines')).toContainText(/invalid_directive/i);
+  await expect(page.locator('#diagnostic-lines .diagnostic-link').first()).toBeInViewport();
   await expect(status(page)).toHaveText('Previously completed · saved in this browser');
   await page.screenshot({path:`.artifacts/hello-feedback-${theme}-${test.info().project.name}-error-history.png`});
   await fillSource(page,messageSource('Different'));
