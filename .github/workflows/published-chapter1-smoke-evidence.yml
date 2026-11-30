@@ -1,0 +1,19 @@
+name: Published Chapter I smoke evidence transfer
+on:
+  push:
+    branches: [review/published-chapter1-smoke]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the original smoke archive checksum
+        working-directory: docs/review-assets/published-chapter1-smoke
+        run: sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: published-chapter1-smoke-2a0418f
+          path: docs/review-assets/published-chapter1-smoke/
+          if-no-files-found: error
