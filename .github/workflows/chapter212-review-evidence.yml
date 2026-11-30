@@ -1,0 +1,20 @@
+name: Chapter II observation refinements evidence
+on:
+  push:
+    branches: [review/chapter212-refine-d2b7911]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify evidence archive
+        working-directory: evidence/chapter-2-12-refinement
+        run: |
+          sha256sum -c SHA256SUMS
+          unzip -t chapter-2-12-refinement.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter-2-12-refinement-d2b7911
+          path: evidence/chapter-2-12-refinement
