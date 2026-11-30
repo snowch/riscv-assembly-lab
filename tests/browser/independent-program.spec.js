@@ -185,6 +185,7 @@ test("build diagnostics stay genuine and Stop preserves source during preparatio
   await page.locator("#debug").click();
   await expect(badge(page)).toHaveText("Error", {timeout:45000});
   await expect(page.locator("#diagnostic-lines")).toContainText("bogus_opcode");
+  await page.screenshot({path:`.artifacts/independent-program-error-${test.info().project.name}.png`,fullPage:true});
   await fillSource(page, reference);
   await pauseAtResult(page, 21);
   await finish(page);

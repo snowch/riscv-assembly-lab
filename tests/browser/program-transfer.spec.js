@@ -47,8 +47,9 @@ async function capture(page, moment, element) {
 }
 
 async function pauseProject(page, source, inputs) {
-  const label=source.split("\n").findIndex(line=>line.trim()==="inspect_result:");
-  const nextLine=label+2;
+  const lines=source.split("\n");
+  const label=lines.findIndex(line=>line.trim().startsWith("inspect_result:"));
+  const nextLine=label+(lines[label].trim()==="inspect_result:"?2:1);
   await page.locator(`[data-breakpoint-line="${nextLine}"]`).click();
   await page.locator("#debug").click();
   await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
@@ -59,12 +60,16 @@ async function pauseProject(page, source, inputs) {
   if (await pin.getAttribute("aria-pressed")!=="true") await pin.click();
   for (const [name,value] of Object.entries(inputs))
     await expect(page.locator(`#${name}-decimal`)).toHaveText(String(value));
-  const pc=await page.locator("#step-location").textContent();
+  const pc=(await page.locator("#step-location").textContent()).match(/PC (0x[0-9a-f]+)/i)?.[1];
+  expect(pc).toBeTruthy();
   await openTools(page,"program");
   await page.locator("#program-mode").selectOption("instructions");
-  await expect(page.locator("#machine-listing")).toContainText("10014");
+  const current=page.locator("#machine-listing [aria-current=step]");
+  await expect(current).toHaveCount(1);
+  expect(BigInt(await current.getAttribute("data-address"))).toBe(BigInt(pc));
+  await expect(current.locator(".machine-source-line")).toContainText(String(nextLine));
   await openTools(page,"registers");
-  expect(pc).toContain("10014");
+  return pc;
 }
 
 async function finishProject(page) {
@@ -213,4 +218,19 @@ test("transfer and independent source execution work from the saved offline rele
     server.closeAllConnections();
     await new Promise(resolve=>server.close(resolve));
   }
+});
+
+test("optional Pico 2 scope is truthful, accessible and fits every review width", async ({page},info)=>{
+  test.skip(info.project.name!=="desktop","One responsive pass covers all review sizes.");
+  await page.goto(route);
+  const disclosure=page.getByText("Optional — meet the physical hardware",{exact:true});
+  const hardware=disclosure.locator("..");
+  await expect(hardware).toHaveJSProperty("open",false);
+  await disclosure.press("Enter");
+  await expect(hardware).toHaveJSProperty("open",true);
+  await expect(hardware).toContainText("The optional Pico 2 firmware example is not yet build-qualified. You do not need a board for this chapter.");
+  await expect(hardware.getByRole("link")).toHaveCount(0);
+  await capture(page,"hardware-scope","details.transfer-optional:last-of-type");
+  await disclosure.press("Enter");
+  await expect(hardware).toHaveJSProperty("open",false);
 });

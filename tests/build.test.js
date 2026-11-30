@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { buildProgram } from '../site/build.js';
 import { replaceGuestFile } from '../site/filesystem.js';
 import init, { WasmRiscv } from '../site/vendor/runtime/riscv_emu_rust_wasm.js';
@@ -53,8 +53,18 @@ test('empty and excessive source fail before the assembler', async () => {
   await assert.rejects(buildProgram('#'.repeat(65537), inputs, factories), /64 KiB/);
 });
 test('opening lesson sources and generated pages have no Mermaid content', async () => {
+  const lessonDirectories = (await readdir(new URL('../site/lessons/', import.meta.url), {withFileTypes:true})).filter(entry=>entry.isDirectory());
   for (const file of [
+    ...lessonDirectories.map(entry=>'site/lessons/'+entry.name+'/index.html'),
     'tools/build-course.js',
+    'tools/course-navigation.js',
+    'content/opening/hello-world.html',
+    'site/course/navigation.css',
+    'site/course/navigation.js',
+    'site/course/home.js',
+    'site/course/catalog.json',
+    'content/opening/meet-the-machine.json',
+    'site/lessons/meet-the-machine/index.html',
     'site/app.js',
     'site/index.html',
     'site/lessons/hello-world/index.html',

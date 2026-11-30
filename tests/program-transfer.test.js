@@ -60,3 +60,24 @@ test("actual imported complete projects reach the same result checkpoint and fin
     } finally { vm.free(); }
   }
 });
+
+
+test("the unqualified optional Pico 2 firmware has no Chapter I download", async () => {
+  const html = await text("site/lessons/take-program-outside/index.html");
+  const hardware = html.match(/<details class="transfer-optional"><summary>Optional — meet the physical hardware<\/summary>([\s\S]*?)<\/details>/)?.[1];
+  assert.ok(hardware);
+  assert.match(hardware, /The optional Pico 2 firmware example is not yet build-qualified\. You do not need a board for this chapter\./);
+  assert.match(hardware, /RV32 RISC-V/);
+  assert.match(hardware, /RP2040.*Arm-only/);
+  assert.doesNotMatch(hardware, /<a\b[^>]*download|href="[^"]*\.uf2/);
+});
+
+test("target comparison distinguishes assembler configuration from verified execution", async () => {
+  const html = await text("site/lessons/take-program-outside/index.html");
+  assert.match(html, /instruction set architecture \(ISA\)/);
+  assert.match(html, /Executable and Linkable Format \(ELF\)/);
+  assert.match(html, /UF2 is a file format for transferring firmware/);
+  assert.match(html, /uses base integer instructions, so it does not establish execution support for every extension/);
+  assert.equal([...html.matchAll(/<dt>Assembler target<\/dt><dd>RV64GC<\/dd><dt>Toolchain ABI<\/dt><dd>LP64D<\/dd><dt>Guest interface<\/dt><dd>xv6 system calls<\/dd>/g)].length, 2);
+  assert.match(html, /A Pico 2 cannot load the 64-bit xv6 ELF as firmware/);
+});

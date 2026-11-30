@@ -38,7 +38,7 @@ test("the machine lesson follows real instruction pauses and clears stale state"
     await expect(page.locator(".cm-execution-line")).toBeVisible();
   }
   if (info.project.name === "desktop") {
-    for (const width of [360,768,1440]) {
+    for (const width of [360,768,1024,1440]) {
       await page.setViewportSize({width,height:1000});
       for (const theme of ["light","dark"]) {
         await setTheme(page,theme);

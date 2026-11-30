@@ -13,7 +13,7 @@ export function programTransferMarkup(lesson, previous, navigation, adjacent) {
           <p>File missing? <a href="./sum.s" download>Download the reference source</a> (7, 5 and 9 give t2=21 at inspect_result).</p></li>
         <li><p>${importSource}</p><p><a class="primary transfer-action" href="../../playground/" target="_blank" rel="noopener">Open Playground (new tab)</a></p>
           <p>Keep this lesson available in the first tab while you work. A project with an existing name gets a numbered name, and the previous project is preserved. Source from this lesson uses UTF-8 with LF line endings. Importing other text files can normalize line endings in the editor.</p></li>
-        <li><p>${observe}</p><p>In Registers, choose Pin t3 to keep it beside the other results. Editing source clears its breakpoints. Select the line again before the next build. Use the current build’s disassembly in Tools → Program → Machine instructions to see the linked instructions and addresses.</p></li>
+        <li><p>${observe}</p><p>Editing source clears its breakpoints. Select the line again before the next build. Use the current build’s disassembly in Tools → Program → Machine instructions to see the linked instructions and addresses.</p></li>
         <li><p>${edit}</p><p>For extra checks, try (0, 4, 8) and (13, 9, 0). Expect 12 and 22 at the result breakpoint. If storage is unavailable, use Project actions → Export project before leaving. The JSON file keeps source and setup, without a saved CPU state.</p></li>
       </ol>
       <p>${reflection}</p>
@@ -26,12 +26,14 @@ export function programTransferMarkup(lesson, previous, navigation, adjacent) {
     </section>
     <section aria-labelledby="targets-heading">
       <h2 id="targets-heading">What changes between targets?</h2>
+      <p>An instruction set architecture (ISA) defines the machine instructions available to software. An assembler target selects which instruction families the assembler accepts. The browser and host builds target RV64GC; this exercise uses base integer instructions, so it does not establish execution support for every extension.</p>
+      <p>An application binary interface (ABI) specifies conventions such as register use. Executable and Linkable Format (ELF) is a file format for compiled or assembled programs. UF2 is a file format for transferring firmware to a board. A Pico 2 cannot load the 64-bit xv6 ELF as firmware.</p>
       <div id="transfer-targets" class="transfer-targets">
-        <section><h3>Browser</h3><dl><dt>Instructions (ISA)</dt><dd>RV64GC</dd><dt>Program interface (ABI)</dt><dd>LP64D, xv6 system calls</dd><dt>Executable</dt><dd>64-bit RISC-V ELF</dd><dt>Loader and machine</dt><dd>xv6 inside the browser’s functional emulator</dd></dl></section>
-        <section><h3>Compatible host emulator</h3><dl><dt>Instructions (ISA)</dt><dd>RV64GC</dd><dt>Program interface (ABI)</dt><dd>LP64D, xv6 system calls</dd><dt>Executable</dt><dd>64-bit RISC-V ELF</dd><dt>Loader and machine</dt><dd>Matching xv6 guest on a compatible emulated machine</dd></dl></section>
-        <section><h3>Physical Pico 2</h3><dl><dt>Instructions (ISA)</dt><dd>RV32 RISC-V mode</dd><dt>Program interface (ABI)</dt><dd>Board firmware and peripherals</dd><dt>Executable</dt><dd>Board-specific firmware, packaged as UF2 for loading</dd><dt>Loader and machine</dt><dd>RP2350 boot ROM and physical microcontroller</dd></dl></section>
+        <section><h3>Browser</h3><dl><dt>Assembler target</dt><dd>RV64GC</dd><dt>Toolchain ABI</dt><dd>LP64D</dd><dt>Guest interface</dt><dd>xv6 system calls</dd><dt>Executable</dt><dd>64-bit RISC-V ELF</dd><dt>Loader and machine</dt><dd>xv6 inside the browser’s functional emulator</dd></dl></section>
+        <section><h3>Compatible host emulator</h3><dl><dt>Assembler target</dt><dd>RV64GC</dd><dt>Toolchain ABI</dt><dd>LP64D</dd><dt>Guest interface</dt><dd>xv6 system calls</dd><dt>Executable</dt><dd>64-bit RISC-V ELF</dd><dt>Loader and machine</dt><dd>Matching xv6 guest on a compatible emulated machine</dd></dl></section>
+        <section><h3>Physical Pico 2</h3><dl><dt>Processor ISA</dt><dd>RV32 RISC-V mode</dd><dt>Program interface</dt><dd>Board firmware and peripherals</dd><dt>Executable</dt><dd>Board-specific firmware, packaged as UF2 for loading</dd><dt>Loader and machine</dt><dd>RP2350 boot ROM and physical microcontroller</dd></dl></section>
       </div>
-      <p>An application binary interface (ABI) specifies conventions such as register use and the program’s operating-system interface. The same instruction set can support different ABIs, executable formats, and loaders.</p>
+      <p>The same instruction set can support different ABIs, executable formats, and loaders. The guest interface here is specific to xv6.</p>
     </section>
     <details class="transfer-optional"><summary>Optional — build and inspect the xv6 executable outside the browser</summary>
       <p>The reference bundle contains the same complete source, the lab linker script, and toolchain provenance. It uses xv6’s system calls (exit=2), so a Linux user-mode emulator cannot execute this ELF with the correct ABI.</p>
@@ -53,7 +55,7 @@ qemu-system-riscv64 -machine virt -cpu rv64,pmp=false -bios none -kernel kernel 
     </details>
     <details class="transfer-optional"><summary>Optional — meet the physical hardware</summary>
       <p>Pico 2 is a physical microcontroller with RV32 RISC-V cores when booted in RISC-V mode. Your current program targets 64-bit RISC-V and xv6. A Pico 2 needs a board-specific firmware image, startup and peripheral code. In the optional hardware track you will build one.</p>
-      <p>The original Pico (RP2040) is Arm-only. The standard Pico 2 LED preview requires a separate firmware build and board verification. No board is needed for this chapter.</p>
+      <p>The original Pico (RP2040) is Arm-only. The optional Pico 2 firmware example is not yet build-qualified. You do not need a board for this chapter.</p>
     </details>
     ${adjacent}
   </main></div>`;
