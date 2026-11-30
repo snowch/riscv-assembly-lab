@@ -16,7 +16,9 @@ Why this boundary matters: the existing loader edits an xv6 image outside the gu
 
 ## Reproduce
 
-The complete current locked Rust source and license notices are in `site/sources/riscv-rust-checkpoint-source.tar.gz`; the additional patch against the earlier permission-corrected source is `site/sources/riscv-rust-checkpoint.patch`. See the archive's REBUILD.md. Rust 1.85.1 and wasm-bindgen CLI 0.2.100 reproduce both shipped runtime artifacts byte for byte.
+The original checkpoint-extension locked Rust source and license notices are in `site/sources/riscv-rust-checkpoint-source.tar.gz`; the additional patch against the earlier permission-corrected source is `site/sources/riscv-rust-checkpoint.patch`. See the archive's REBUILD.md. Rust 1.85.1 and wasm-bindgen CLI 0.2.100 reproduce both shipped runtime artifacts byte for byte.
+
+The current #66 JALR-corrected source is `site/sources/riscv-rust-jalr-source.tar.gz`, with `site/sources/riscv-rust-jalr.patch` applied to the checkpoint-extension archive. See [runtime correction](runtime-jalr-correction.md).
 
 From the repository, `node tools/generate-boot-checkpoint.mjs` creates a new checkpoint from the actual bundled runtime/kernel/disk. Update asset-manifest hashes when intentionally replacing matching assets. `npm run check:assets` verifies the pinned hashes and regenerates the checkpoint in memory to confirm it is exactly reproducible. No precomputed learner execution results are distributed.
 

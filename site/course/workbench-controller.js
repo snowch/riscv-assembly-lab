@@ -1,3 +1,4 @@
+import { jumpSourceLine } from "./jump-observation.js";
 import { branchSourceLine } from "./branch-observation.js";
 import { chapterStartLine } from "./arithmetic-observation.js";
 // Copyright © 2026 Christopher Snow
@@ -131,7 +132,7 @@ export function createWorkbench(
     if ((isIndependent() && $("independent-breakpoint").checked) || (isChapterDraft() && $("chapter-breakpoint").checked))
       return { ...selection, symbols: [lesson.chapterResultLabel??resultLabel] };
     if(isChapterDraft() && lesson.chapterStartBreakpoint && $("chapter-start-breakpoint")?.checked){
-      const line=lesson.branchReference?branchSourceLine(source.value):chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
+      const line=lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
       if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference?{symbols:[lesson.chapterResultLabel]}:{})};
     }
     return selection;

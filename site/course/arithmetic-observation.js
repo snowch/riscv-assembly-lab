@@ -1,3 +1,4 @@
+import { createJumpTracker, jumpRowValues, jumpSourceLine } from "./jump-observation.js";
 import { renderLiveStepSummary } from "./live-step-summary.js";
 // Copyright © 2026 Christopher Snow
 import { REGISTERS, registerIndex } from "./model.js";
@@ -100,17 +101,18 @@ export function overflowRoles(source,build,pc) {
 }
 export function createArithmeticObserver(root,lesson) {
   let build=null, before=null, completed=null, resultVisible=false;
+  const isJump=lesson.arithmeticMode==="jump",jumpTracker=isJump?createJumpTracker():null;
   const $=id=>root.querySelector("#"+id);
   const set=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
   function labelRegister(reg){return reg==="zero"?"x0":reg;}
   function rowFor(row, kind) {
     const tr=document.createElement("tr");tr.setAttribute("role","row");
-    const headings=["Instruction","Actual inputs","Destination before → after"];
-    for(const [index,value] of [
+    const headings=isJump?["PC before and instruction","Decoded next-PC rule and link","Actual next PC","Observed link before → after"]:["Instruction","Actual inputs","Destination before → after"];
+    for(const [index,value] of (isJump?jumpRowValues(row):[
       kind+" · "+row.instruction,
       row.inputs.map(i=>labelRegister(i.name)+" = "+i.value).join("; "),
       labelRegister(row.destination)+": "+row.before+" → "+(row.after??"Not yet executed")
-    ].entries()) {
+    ]).entries()) {
       const td=document.createElement("td");td.setAttribute("role","cell");
       const label=document.createElement("span");label.className="arith-mobile-label";label.setAttribute("aria-hidden","true");label.textContent=headings[index];
       td.append(label,document.createTextNode(value));tr.append(td);
@@ -156,10 +158,11 @@ export function createArithmeticObserver(root,lesson) {
     const active=$("arithmetic-active-source");
     const line=current?.sourceLine==null?null:current.sourceLine-build.lineOffset;
     set(active,line>0?`Source line ${line}: ${(view.buildSource.split("\n")[line-1]?.trim()??"Source unavailable")}`:"No active mapped source line.");
-    const pending=current&&!atResult?actualArithmeticStep(current,view.state):null;
-    $("arithmetic-step-rows").replaceChildren(...(live?[completed&&rowFor(completed,"Last step"),pending&&rowFor(pending,"Before")].filter(Boolean):[]));
-    $("arithmetic-no-step").hidden=Boolean(live&&(completed||pending));
-    set($("arithmetic-no-step"),atResult?"Reached inspect_result without an observed single arithmetic step immediately before it.":live?"No arithmetic operand mapping for this pause. Inspect the actual machine instructions using Tools → Debugger.":"Step a mapped arithmetic instruction to compare genuine input and destination values.");
+    const jump=jumpTracker?.(view,live)??{rows:[],pending:null};
+    const pending=!isJump&&current&&!atResult?actualArithmeticStep(current,view.state):null;
+    $("arithmetic-step-rows").replaceChildren(...(isJump?[...jump.rows,jump.pending].filter(Boolean).slice(-3).map(row=>rowFor(row,"")):live?[completed&&rowFor(completed,"Last step"),pending&&rowFor(pending,"Before")].filter(Boolean):[]));
+    $("arithmetic-no-step").hidden=Boolean(live&&(isJump?(jump.rows.length||jump.pending):(completed||pending)));
+    set($("arithmetic-no-step"),isJump?"Step a linked JAL or JALR to observe actual next PC and link.":atResult?"Reached inspect_result without an observed single arithmetic step immediately before it.":live?"No arithmetic operand mapping for this pause. Inspect the actual machine instructions using Tools → Debugger.":"Step a mapped arithmetic instruction to compare genuine input and destination values.");
     const evidence=live?derivedBitEvidence(lesson.arithmeticMode,completed)??derivedBitEvidence(lesson.arithmeticMode,pending):null;
     if($("arithmetic-bit-evidence"))renderBitEvidence($("arithmetic-bit-evidence"),evidence);
     const lastEvidence=live&&completed?derivedBitEvidence(lesson.arithmeticMode,completed):null;
@@ -172,7 +175,8 @@ export function createArithmeticObserver(root,lesson) {
     else if(lastEvidence?.kind==="compare")interpretation=lastEvidence.reading+" comparison; destination is an ordinary register.";
     else if(completed?.operation==="sltu")interpretation="Unsigned comparison; destination is an ordinary register, not a flag.";
     const operands=step=>step.inputs.map(i=>labelRegister(i.name)+" = "+i.value).join("; ");
-    renderLiveStepSummary(live&&!atResult?{
+    const lastJump=jump.rows.at(-1);
+    renderLiveStepSummary(live&&!atResult&&isJump?{current:"Current PC "+view.pc+" · "+(current?.text??"No mapped instruction"),inputs:`Actual t2 = ${registerReading(view.state.registers.t2).signed} · t0 = ${registerReading(view.state.registers.t0).hex} · x0 = ${registerReading(view.state.registers.zero).unsigned}.`+(jump.pending?" Decoded: "+jump.pending.rule+"; "+jump.pending.linkRule:""),last:lastJump?"Last captured jump: "+lastJump.instruction:"",destination:lastJump?"Actual next PC "+jumpRowValues(lastJump)[2]+" · "+jumpRowValues(lastJump)[3]:"",interpretation:jump.pending?"Actual next PC is not observed until Step instruction.":""}:live&&!atResult?{
       current:"Current: "+(current?.text??("PC "+view.pc)),
       inputs:pending?"Actual inputs: "+operands(pending)+" · old "+labelRegister(pending.destination)+" = "+pending.before:"No mapped arithmetic operands at this pause; use Tools → Debugger.",
       last:completed?"Last actual step: "+completed.instruction:"",
@@ -200,7 +204,7 @@ export function createArithmeticObserver(root,lesson) {
     }
     const address=document.getElementById("chapter-breakpoint-status");
     const target=view.chapterStart&&lesson.chapterStartBreakpoint?
-      chapterStartLine(view.source,lesson.chapterStartBreakpoint.instruction):null;
+      (isJump?jumpSourceLine(view.source):chapterStartLine(view.source,lesson.chapterStartBreakpoint.instruction)):null;
     const linked=view.chapterStart?view.build?.disassembly.find(i=>target!=null&&i.sourceLine-view.build.lineOffset===target):checkpoint;
     set(address,view.stale?"Source changed; build again to resolve the selected breakpoint.":
       linked?"Linked to "+registerReading(linked.address).hex+".":

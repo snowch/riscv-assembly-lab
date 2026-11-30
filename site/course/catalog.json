@@ -136,6 +136,14 @@
     "unit": "2.9"
   },
   {
+    "id": "jump-next-pc",
+    "title": "Jump and choose the next instruction",
+    "summary": "Observe unconditional jumps, actual next PCs and optional link registers.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.10"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",

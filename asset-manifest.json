@@ -11,8 +11,8 @@
   },
   "riscvRust": {
     "commit": "8ee69d7a5dc7ef6d8b2bda96bf86d2923f2cf176",
-    "changes": "User/Supervisor page permissions, SUM/MXR, MPRV and translation-cache invalidation; Rust1.85.1, wasm-bindgen0.2.100; typed pre-filesystem xv6 boot checkpoint",
-    "source": "site/sources/riscv-rust-checkpoint-source.tar.gz"
+    "changes": "User/Supervisor page permissions, SUM/MXR, MPRV and translation-cache invalidation; Rust1.85.1, wasm-bindgen0.2.100; typed pre-filesystem xv6 boot checkpoint; JALR target bit-zero clearing",
+    "source": "site/sources/riscv-rust-jalr-source.tar.gz"
   },
   "sha256": {
     "site/images/fs.img": "90397a946f1a5d458361df39e54056512f083b2a3fb3ecf750889a4eed6d0d4b",
@@ -30,7 +30,7 @@
     "site/vendor/runtime/LICENSE-riscv-rust": "8acf4083ad9a498e4a10554ea52814a414e5f4401a3f9cf6db59b9aa6640a95b",
     "site/vendor/runtime/LICENSE-xv6": "677302f30c9882c1f81b9be8ceda6efd4edff5576b9e02963b6114cf70c3162c",
     "site/vendor/runtime/riscv_emu_rust_wasm.js": "16907bd03561b33a7f06f8e846f6fc9edaf214c65e7514b880ceec653800d31c",
-    "site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm": "e320b51ebb318e8f15fac1eaaa56103602c8b30a78fda35bdf4f88527c90ac4e",
+    "site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm": "01dfd10632027eefd1ba7c41eba80fb93402ad4b35ea5eba321725c1cabd5ea3",
     "site/sources/riscv-rust-permissions-source.tar.gz": "5559f947b5483a6e85d02acd5141551e56a9dd3c21cf3e6aaac97c899e1df226",
     "site/sources/riscv-rust-permissions.patch": "1da2839b6458e4a6453daedbdd14299f7802174b7e55132de30fc41b268a3709",
     "site/sources/tcc-source.tar.gz": "abff0af6154eecc427c0ea1d17ea3614f42390f55d9be2c10eb99d100eea6603",
@@ -50,7 +50,9 @@
     "site/sources/riscv-rust-checkpoint-source.tar.gz": "6fa593b173c46552abefaa85bc96f6ecb4cdc494b22b3234f0481b5e73215312",
     "site/sources/riscv-rust-checkpoint.patch": "82e8839beab049a78ae9c1e1dc9dce91f39a30c6cbd7de9fbf6b81e3d87a6c8a",
     "site/images/boot-checkpoint.bin": "41def4bb3ddeebc6c435510bcd4435837fd7ba393324c538e7ef8f6d05bc3048",
-    "site/images/boot-checkpoint.json": "6f61b4f41e6aeaa03b7ca534a69c47f47b8c249092772bf09a6a1a10c73a721b"
+    "site/images/boot-checkpoint.json": "7c1b91da3fe027797a9e8126816fa1e494c667354ed780dac484f41f47572d7a",
+    "site/sources/riscv-rust-jalr-source.tar.gz": "03f76b829db733d4493083af2ca345d60d34f78265be9182c1b2b273efd3043e",
+    "site/sources/riscv-rust-jalr.patch": "29e7f7cce344adf924641b1a86d01fa872913488f9c970a3bc887172531a204c"
   },
   "compiler": {
     "upstream": "lupyuen/tcc-riscv32-wasm",

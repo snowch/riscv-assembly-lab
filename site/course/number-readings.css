@@ -128,3 +128,8 @@
 }
 
 #workbench #step[aria-disabled="true"]{opacity:.55;cursor:default;}
+/* Jump evidence has one extra column, with compact exact addresses. */
+.jump-observation .arith-step-table th:first-child{width:23%;}
+.jump-observation .arith-step-table th:nth-child(2){width:34%;}
+.jump-observation .arith-step-table th:nth-child(3){width:18%;}
+.jump-observation .arith-step-table th:nth-child(4){width:25%;}
