@@ -1,0 +1,136 @@
+/* #76 Phase A only. One shared opt-in shell; remaining routes await approval. */
+.reference-workbench .workspace-identity,
+.reference-workbench > .starting-state,
+.reference-workbench #source-help,
+.reference-workbench .build-toolbar .workspace-tools { display:none; }
+.reference-workbench .editor-panel .panel-heading {
+  display:flex; align-items:center; gap:4px; flex-wrap:wrap;
+  padding:4px 8px; min-height:40px; border-bottom:1px solid var(--border);
+}
+.reference-workbench .editor-panel .panel-heading h2{margin-right:auto;}
+.reference-workbench .editor-panel .panel-heading button {
+  font-size:.78rem; padding:4px 8px; min-height:32px; width:auto;
+}
+.reference-workbench .workspace .editor {
+  height:var(--editor-fixed-height,clamp(220px,var(--editor-content-height,240px),360px));
+  min-height:220px;
+}
+.reference-workbench .workspace .editor.expanded {height:max(360px,min(65vh,720px));}
+.reference-workbench .source-code-editor{font-size:14.4px;line-height:22px;}
+.reference-workbench .build-toolbar {
+  padding:8px; gap:4px; border-top:1px solid var(--border); border-bottom:0;
+}
+.reference-workbench .run-actions{gap:4px;}
+.reference-workbench .run-actions button{min-height:40px;padding:6px 9px;}
+.reference-workbench .build-toolbar #snapshot-note{margin:0;font-size:.82rem;}
+.reference-workbench .build-toolbar #step-location {display:none;}
+.reference-workbench[data-reference-active="true"][data-reference-shell="result"]:not([data-tools-open="true"]) #debug,
+.reference-workbench[data-reference-active="true"][data-reference-shell="result"]:not([data-reference-paused="true"]):not([data-tools-open="true"]) #step{display:none;}
+.reference-workbench[data-reference-shell="result"] .build-toolbar #run{display:inline-flex;}
+.reference-workbench .editor-footer{padding:4px 8px;border-top:1px solid var(--border);}
+.reference-workbench .editor-footer .workbench-context{gap:4px;}
+.reference-workbench .number-observation {
+  margin:0;padding:8px 12px;border:0;border-radius:0;background:var(--surface);
+}
+.reference-workbench .number-observation h2,.reference-workbench #add-state h2{font-size:1rem;margin:0 0 4px;}
+.reference-workbench .number-observation p{margin:4px 0;font-size:.84rem;}
+.reference-workbench .number-registers{display:grid;grid-template-columns:1fr;gap:4px;margin:4px 0;}
+.reference-workbench .number-register{border:0;border-top:1px solid var(--border);border-radius:0;padding:4px 0;}
+.reference-workbench .number-register h3{font-size:.88rem;margin:0 0 2px}
+.reference-workbench .number-register dl{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:4px;align-items:center;}
+.reference-workbench .number-register dt,.reference-workbench .number-register dd{font-size:.82rem;margin:0;}
+.reference-workbench .number-low{padding:0;border:0;}
+.reference-workbench #add-state{margin:0;padding:8px 12px;}
+@media(max-width:950px){
+  .machine-workbench.reference-workbench .workspace>#number-observation{grid-column:1;grid-row:2;margin:0;}
+  .machine-workbench.reference-workbench .workspace>#add-state{grid-column:1;grid-row:2;margin:0;}
+  .machine-workbench.reference-workbench .workspace>.add-model-frame{grid-row:3;}
+  .reference-workbench .workspace>.editor-panel{border-right:0;border-bottom:1px solid var(--border);}
+}
+/* Compact 2.1/2.2 scratch reference only; do not stretch to the workbench. */
+.compact-reference-scratch {
+  max-width:360px;padding:0;border:0;border-radius:0;background:transparent;margin:12px 0;
+}
+.compact-reference-scratch h2{font-size:1.05rem;margin:0 0 4px;}
+.compact-reference-scratch p{font-size:.84rem;margin:4px 0;}
+.compact-reference-scratch .scratch-bits{grid-template-columns:repeat(4,minmax(0,1fr)) 8px repeat(4,minmax(0,1fr));gap:2px;}
+.compact-reference-scratch .scratch-bits > :nth-child(5){grid-column:6;}
+.compact-reference-scratch .scratch-bits > :nth-child(4),.compact-reference-scratch .scratch-bits > :nth-child(5){margin:0;}
+.compact-reference-scratch .scratch-bits button{min-width:0;min-height:40px;padding:2px;font-size:1rem;}
+.compact-reference-scratch .scratch-bits span{padding:0;font-size:.7rem;}
+.compact-reference-scratch .scratch-groups{gap:12px;font-size:.75rem;}
+.compact-reference-scratch .scratch-row-label{font-size:.75rem;margin:4px 0 0;}
+.compact-reference-scratch .scratch-readings{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0;}
+.compact-reference-scratch .scratch-readings > div{border:0;padding:0;border-radius:0;min-width:0;}
+.compact-reference-scratch .scratch-readings strong{font-size:.7rem;display:block;}
+.compact-reference-scratch .scratch-readings p{font-size:.73rem;}
+.compact-reference-scratch .scratch-actions button{font-size:.78rem;min-height:32px;padding:4px 8px;}
+.reference-workbench[data-reference-active="true"][data-reference-shell="result"]:not([data-tools-open="true"]) #debug,
+.reference-workbench[data-reference-active="true"][data-reference-shell="result"]:not([data-tools-open="true"]):not([data-reference-paused="true"]) #step {display:none!important;}
+.reference-workbench[data-reference-shell="result"] #sticky-operation{display:none;}
+.reference-workbench[data-reference-active="true"][data-reference-shell="step"]:not([data-tools-open="true"]) #run{display:none!important;}
+.reference-workbench[data-reference-shell="step"] #debug{display:inline-flex;}
+
+
+.reference-workbench .compact-register-observation .number-register{padding:6px 0;}
+.reference-workbench .compact-reading{display:flex;gap:4px 8px;flex-wrap:wrap;align-items:baseline;font-size:.85rem;min-width:0;}
+.reference-workbench .compact-reading code{font-size:.82rem;overflow-wrap:anywhere;}
+.reference-workbench .compact-low{font-size:.75rem;margin-top:2px;}
+.compact-reference-scratch .scratch-row-label:empty{display:none;}
+.compact-reference-scratch #scratch-unsigned-sum{margin:0;}
+/* Output-only configuration uses the same source/action/feedback hierarchy.
+   Existing Hello controller retains its exact draft key and practical check. */
+.reference-output-shell{
+  display:grid;gap:0;border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:clip;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;
+}
+.reference-output-shell .panel{border:0;border-radius:0;box-shadow:none;}
+.reference-output-shell .editor-panel{border-right:1px solid var(--border);}
+.reference-output-shell .editor{height:360px;min-height:220px;resize:vertical;}
+.reference-output-shell .build-toolbar{border-top:1px solid var(--border);padding:8px;margin:0;position:static;}
+.reference-output-shell .run-actions{padding:0;display:flex;gap:4px;flex-wrap:wrap;}
+.reference-output-shell .run-actions button{flex:none;width:auto;min-height:40px;font-size:.8rem;}
+.reference-output-shell .shortcut{font-size:.72rem;width:auto;}
+.reference-output-shell #run-status{font-size:.8rem;margin:4px 0;}
+.reference-output-shell .run-panel .panel-heading{padding:8px;min-height:40px;}
+.reference-output-shell .run-panel .panel-heading h2{font-size:1rem;}
+.reference-output-shell .console-wrap{margin:0 8px 8px;}
+.reference-output-shell #console{min-height:100px;}
+@media(max-width:950px){
+  .reference-output-shell{grid-template-columns:minmax(0,1fr);}
+  .reference-output-shell .editor-panel{border-right:0;border-bottom:1px solid var(--border);}
+}
+
+.reference-workbench .build-toolbar #step-location:empty {display:none;}
+.reference-workbench .build-toolbar #step-location {font-size:.75rem;margin:0;}
+.reference-workbench[data-reference-shell="result"] .build-toolbar #snapshot-note[hidden]{display:none;}
+
+.reference-workbench #add-state .add-observed-table :is(th,td){padding:4px 2px;}
+.reference-workbench #add-state .add-observed-table caption{margin:4px 0;}
+
+/* Future reference validation: existing live encoding summary follows the
+   single action row, not the top of the workspace. */
+.reference-workbench #chapter-live-step {border-top:1px solid var(--border);border-bottom:0;}
+.machine-workbench.reference-workbench .workspace>#number-observation{margin:0;}
+
+/* Phase A review: one compact live outcome, with full readings disclosed below. */
+.reference-workbench .editor-panel .panel-heading h2 {font-size:.9rem;line-height:1.4;margin:0 auto 0 0;}
+.reference-workbench .reference-immediate {font-weight:650;font-size:.92rem;line-height:1.45;margin:6px 0;padding:8px;background:var(--notice);border-radius:6px;overflow-wrap:anywhere;}
+.reference-workbench :is(#number-register-details,#add-register-details)>summary {padding:6px 0;min-height:36px;}
+.reference-workbench[data-reference-shell="result"] #chapter-draft-controls {margin:0;padding:6px 8px;border:0;border-bottom:1px solid var(--border);}
+.reference-workbench[data-reference-shell="result"] #chapter-draft-controls p {margin:3px 0;font-size:.82rem;}
+.reference-workbench[data-reference-shell="result"] .chapter-draft-buttons button {font-size:.8rem;min-height:36px;padding:5px 8px;}
+.reference-workbench #chapter-active-cases {overflow-wrap:anywhere;}
+
+.reference-workbench[data-reference-shell="result"] .chapter-draft-buttons button:disabled {display:none;}
+/* Opt-in reference validation also retains the existing live-step summary next
+   to the single action on wide screens. Detailed encoding remains alongside. */
+@media(min-width:951px){
+  .reference-workbench #chapter-live-step:not([hidden]){display:block;padding:.65rem .8rem;background:var(--surface);min-width:0;}
+  .reference-workbench #chapter-live-step h3{font-size:1rem;margin:0 0 .35rem;}
+  .reference-workbench #chapter-live-step p{font-size:.85rem;margin:.18rem 0;overflow-wrap:anywhere;}
+  .reference-workbench #chapter-live-step [data-live-step="current"],.reference-workbench #chapter-live-step [data-live-step="last"]{font-weight:650;}
+  .reference-workbench #chapter-live-step [data-live-step="inputs"],.reference-workbench #chapter-live-step [data-live-step="destination"]{font-family:var(--mono,monospace);}
+  .reference-workbench #chapter-live-step .live-step-last:has([data-live-step="last"]:not([hidden])){border-inline-start:3px solid var(--accent);padding-inline-start:.45rem;margin:.35rem 0;}
+  .reference-workbench #chapter-live-step a{display:inline-flex;align-items:center;min-height:44px;font-size:.85rem;}
+}

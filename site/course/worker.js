@@ -434,6 +434,7 @@ onmessage = async ({ data }) => {
       built,
       breakpointSelection,
     );
+    if(data.requiredResult && selectedBreakpoints.length!==1)throw new Error("No unique linked inspect_result instruction. Restore or repair the result label, then Run to result again.");
     send("built", {
       bytes: built.elf.length,
       ...(bareMetal || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),

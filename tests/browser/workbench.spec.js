@@ -28,7 +28,11 @@ test("real build, edited output, diagnostics, draft and recovery", async ({
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/lessons/hello-world/");
   await expect(page.locator("#run")).toBeEnabled();
+  // #75 deliberately places the single action after the complete editor.
+  // Bringing the editor into view must also put its adjacent action within reach.
+  await page.locator("#source-editor").evaluate(el => el.scrollIntoView({ block: "center" }));
   await expect(page.locator("#run")).toBeInViewport();
+  expect(await page.evaluate(() => Math.abs(document.querySelector(".build-toolbar").getBoundingClientRect().top - document.querySelector("#source-editor").getBoundingClientRect().bottom))).toBeLessThanOrEqual(16);
   const starter = await page.locator("#source").inputValue();
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished", {

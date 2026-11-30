@@ -15,8 +15,8 @@
     "Changing how we read a pattern does not change the stored bits. Registers do not store a signedness label.",
     "To form the eight-bit pattern for -5, flip every bit of +5, then add one and keep eight bits."
   ],
-  "firstRun": "Now run the same idea on the real RV64 machine. The not pseudo-instruction flips all 64 bits. The next instruction adds one. Inspect the complete hexadecimal register patterns and both decimal readings. The eight-bit scratch model above does not change the processor.",
-  "firstObservation": "Choose Start stepping. Observe the actual initial register values, then choose Step instruction three times. Inspect t0, t1 and t2 after each instruction. At inspect_result, compare the patterns and both readings. Choose Continue to finish the program.",
+  "firstRun": "Now run the same idea on the real RV64 machine. The not pseudo-instruction flips all 64 bits. The next instruction adds one. The changed register’s signed and full hexadecimal readings appear first. Open All register readings and low bytes for the complete patterns and both decimal readings. The eight-bit scratch model above does not change the processor.",
+  "firstObservation": "Choose Start stepping. Observe the actual initial register values, then choose Step instruction three times. Compare the changed register after each instruction; open All register readings and low bytes to inspect t0, t1 and t2. At inspect_result, compare the patterns and both readings. Choose Continue to finish the program.",
   "explanation": [
     "The assembler emits XORI with immediate -1 for not t1,t0. This operation flips every bit in t0 and writes the result to t1; the next instruction adds one.",
     "At inspect_result in the starter, t0 = 0x0000000000000005, t1 = 0xfffffffffffffffa (signed -6, unsigned 18446744073709551610) and t2 = 0xfffffffffffffffb (signed -5, unsigned 18446744073709551611). t0 is unchanged.",

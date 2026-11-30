@@ -1,5 +1,6 @@
 // Copyright © 2026 Christopher Snow
 // One editor and a compact observation remain mounted while optional tools change.
+import { placeReferenceAction } from "./reference-layout.js";
 export function createUnifiedDock(root, { program, inspector, copy }) {
   const $ = (id) => document.getElementById(id);
   root.classList.add("unified-workbench");
@@ -58,6 +59,44 @@ export function createUnifiedDock(root, { program, inspector, copy }) {
   const observation = root.querySelector(".phone-observation");
   root.querySelector(".workspace").append(observation);
   root.querySelector(".workspace-view-tabs").hidden = true;
+  // #76 opt-in only: move the existing controls, never duplicate them.
+  // DOM order follows the learner's task: source → action → observation.
+  if(root.dataset.referenceShell){
+    root.classList.add("reference-workbench");
+    const editor=$("source-editor"),header=root.querySelector(".editor-panel .panel-heading"),
+      toolbar=root.querySelector(".build-toolbar"),workspace=root.querySelector(".workspace"),
+      footer=root.querySelector(".editor-footer"),setup=$("inspect-setup");
+    header.querySelector(".tag")?.setAttribute("hidden","");
+    const focus=$("focus-source");
+    if(focus)header.append(focus);
+    header.append(tools);
+    setup.prepend($("expand-editor"),$("fullscreen-workspace"));
+    placeReferenceAction(editor,toolbar);
+    const liveSummary = $("chapter-live-step");
+    if (liveSummary) toolbar.after(liveSummary);
+    workspace.after(footer);
+    const context=root.querySelector(".workbench-context");
+    if(context)footer.prepend(context);
+    const bar=root.querySelector(".workbench-bar");
+    bar.hidden=true;
+    const folding=$("source-folding");
+    if(folding)setup.append(folding);
+    const draft=$("chapter-draft-controls");
+    if(draft){
+      if(root.dataset.referenceShell==="result"){
+        workspace.before(draft);
+        const manual=$("chapter-manual-breakpoint");
+        if(manual)$("inspect-debugger").prepend(manual);
+      }else footer.after(draft);
+    }
+    const help=root.querySelector(".lab-help");
+    if(help)setup.append(help);
+    const note=$("snapshot-note");
+    toolbar.append(note);
+    const encoding=$("add-encoding");
+    if(encoding)workspace.after(encoding);
+  }
+
   function open(value) {
     dock.hidden = !value;
     tools.setAttribute("aria-expanded", String(value));

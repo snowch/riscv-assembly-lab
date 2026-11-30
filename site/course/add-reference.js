@@ -125,12 +125,19 @@ export function mountAddReference() {
       for (const reg of ["t0","t1","t2"])
         set("add-"+moment+"-"+reg, dec(pair?.state.registers[reg]));
     }
+    set("add-prior-hex", before ? "0x" + BigInt.asUintN(64, BigInt(before.state.registers.t2)).toString(16).padStart(16,"0") : "—");
+    const immediate = $("add-immediate");
+    const beforeLive = before && instruction && pc === instruction.address;
+    const afterLive = after && before && pc === after.pc && view.lastStep &&
+      BigInt(view.lastStep.from) === instruction?.address && BigInt(view.lastStep.to) === pc;
+    immediate.hidden = !(beforeLive || afterLive);
+    set("add-immediate", afterLive ? `ADD: ${dec(before.state.registers.t0)} + ${dec(before.state.registers.t1)} → t2 = ${dec(after.state.registers.t2)}` : beforeLive ? `Actual inputs: t0 = ${dec(before.state.registers.t0)} · t1 = ${dec(before.state.registers.t1)}` : "");
     const status = view.stale ? "Source changed. Start debugging again for fresh observations." :
       view.badge === "Stopped" ? "Stopped. Start debugging for fresh observations." :
       view.badge === "Error" ? "Build or execution failed. Check the diagnostics." :
       view.build && !instruction ? "Explanation unavailable: the linked source does not contain the supported ADD with t0, t1 and t2." :
       view.busy ? "Running the current program…" :
-      instruction && pc === instruction.address ? "Paused before ADD. Predict the value t2 will contain after ADD. Step instruction once and compare it with the After ADD column." :
+      instruction && pc === instruction.address ? "Paused before ADD. Predict the value t2 will contain after ADD. Step instruction once to observe the actual result." :
       after && pc === after.pc ? "Observed one machine instruction after ADD." :
       after ? "The table retains the recorded before/after ADD pauses, not exit register values." :
       before ? "Before-ADD observation recorded. Step ADD at its breakpoint to observe the result." :

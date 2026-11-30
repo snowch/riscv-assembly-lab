@@ -23,6 +23,7 @@ import { debuggerMarkup } from "./debugger.js";
 import { completion, setComplete, renderCompletion } from "./home.js";
 import { focusLessonId, focusRegions, containsLine, regionLabel } from "./source-folding.js";
 import { addLine } from "./add-reference.js";
+import { revealReferenceFeedback } from "./reference-layout.js";
 import { callLines, programRegions } from "./program-structure.js";
 import { independentProgramId, resultLabel } from "./independent-program.js";
 import toolCopy from "./tool-context-copy.js";
@@ -68,6 +69,7 @@ export function createWorkbench(
     lastStep = null,
     pauseId = null;
   let stepInFlight = false;
+  let resultRun = false, resultReached = false, resultRevealed = false;
   let session = null;
   const tabDrafts = new Map();
   const independentEditorStates = new Map();
@@ -152,11 +154,17 @@ export function createWorkbench(
     const controls = $("chapter-draft-controls");
     if (!controls) return;
     controls.hidden = !isChapterDraft();
+    if ($("chapter-manual-breakpoint")) $("chapter-manual-breakpoint").hidden = !isChapterDraft();
     if (!isChapterDraft()) return;
     const task = $("chapter-active-task");
     const draft = lesson.chapterDrafts[activity];
     task.hidden = !draft;
     task.textContent = draft?.task ?? "";
+    const cases = $("chapter-active-cases");
+    if (cases) {
+      cases.hidden = !draft?.cases;
+      cases.textContent = draft?.cases ? "Fresh cases (input t0 → expected t2): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case." : "";
+    }
     for (const button of document.querySelectorAll("[data-chapter-draft]"))
       button.disabled = button.dataset.chapterDraft === activity;
   }
@@ -267,6 +275,7 @@ export function createWorkbench(
     const controls = $("source-folding");
     if (!controls) return;
     controls.hidden = !supportsFolding();
+    $("focus-source").hidden = controls.hidden;
     if (controls.hidden) return;
     const regions = source.folds;
     const toggle = $("focus-source");
@@ -379,6 +388,15 @@ export function createWorkbench(
         delete button.dataset.batchDisabled;
       }
     }
+    $("workbench").dataset.referencePaused=String(paused);
+    $("workbench").dataset.referenceActive=String(curriculum);
+    if($("workbench").dataset.referenceShell==="result")$("run").textContent=curriculum&&lesson.referenceShell==="result"?"Run to result":"Build & Run";
+    if(curriculum&&lesson.referenceShell==="step"){
+      const primary=paused||lesson.referenceStart==="step"?"step":"debug";
+      for(const id of ["run","debug","step"])$(id).classList.toggle("primary",id===primary);
+    } else if($("workbench").dataset.referenceShell){
+      for(const id of ["run","debug","step"])$(id).classList.toggle("primary",id==="run");
+    }
     $("run").disabled = busy || batch;
     $("debug").disabled = busy || batch;
     debuggerPanel.setBusy({ busy, paused, batch });
@@ -403,7 +421,7 @@ export function createWorkbench(
     source.readOnly = batch;
     if (isIndependent()) $("independent-breakpoint").disabled = busy || batch;
     if (isChapterDraft()) {
-      $("chapter-breakpoint").disabled = busy || batch;
+      $("chapter-breakpoint").disabled = busy || batch || (lesson.referenceShell === "result" && resultRun && paused);
       if ($("chapter-start-breakpoint")) $("chapter-start-breakpoint").disabled = busy || batch;
     }
     if ($("prediction")) $("prediction").readOnly = busy || paused || batch;
@@ -789,6 +807,22 @@ export function createWorkbench(
         }[event.phase],
       );
       publishView();
+      // The worker sends its snapshot before the paused phase. Only reveal
+      // after the latter has rendered real live values, not placeholder rows.
+      if (paused && curriculum && (lesson.referenceShell === "step" ||
+          (resultRun && resultReached && !resultRevealed))) {
+        resultRevealed = resultReached;
+        requestAnimationFrame(() => {
+          if (!paused || builtFingerprint !== fingerprint()) return;
+          const target = lesson.id === "add-inside-processor"
+            ? $("add-immediate")?.hidden ? $("add-observation") : $("add-immediate")
+            : document.querySelector("#number-step-summary:not([hidden])")
+              ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=destination]:not([hidden])")
+              ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=current]")
+              ?? $("number-observation");
+          revealReferenceFeedback(document.querySelector(".build-toolbar .primary"), target, $("source-editor"));
+        });
+      }
     } else if (event.type === "built") {
       recordIndependentAttempt();
       builtInfo = event;
@@ -818,6 +852,9 @@ export function createWorkbench(
       currentPc = event.pc;
       pauseId = event.pauseId;
       lastStep = event.trace ?? null;
+      const target=resultRun?linkedInstruction(builtInfo,lesson.chapterResultLabel??resultLabel):null;
+      const atResult=Boolean(target&&BigInt(event.pc)===BigInt(target.address));
+      if(atResult)resultReached=true;
       if (event.complete) debugFinalState = event.state;
       showState(event.state, event.when);
       $("step-observations").hidden = false;
@@ -854,7 +891,7 @@ export function createWorkbench(
           : `Paused · PC ${event.pc} · ${instruction?.text ?? event.nextInstruction ?? ""}`;
       lineNumbers(activeLine);
       if (activeLine > 0)
-        source.scrollToLine(activeLine, { contained: !curriculum });
+        source.scrollToLine(activeLine, { contained: !curriculum || Boolean(lesson.referenceShell) });
       $("trace-list").replaceChildren(
         ...trace.map((item) => {
           const li = document.createElement("li");
@@ -863,6 +900,7 @@ export function createWorkbench(
         }),
       );
       stale();
+      if(atResult){status("Paused at inspect_result · actual current source result","Paused");}
       publishView();
     } else if (event.type === "done") {
       stepInFlight=false;
@@ -909,7 +947,7 @@ export function createWorkbench(
         status(
           lesson.target === "bare-metal"
             ? "Reached park. Inspect the bytes your program sent to the UART."
-            : (messages.programFinished ??
+            : resultRun?(resultReached?(output.trim()?"Finished · console output available in Tools. Live register readings cleared.":"Finished · no console output. Live register readings cleared."):"Finished · result checkpoint not reached. No result observed."):(messages.programFinished ??
               "Program finished. Inspect Output, or start stepping to capture register observations."),
           "Finished",
         );
@@ -947,7 +985,8 @@ export function createWorkbench(
       predictionUnavailable();
       clearState("No completed register snapshot. Check the diagnostics.");
       diagnostics(event.message, true);
-      status(feedback.errorStatus, "Error", true);
+      status(resultRun && event.message.includes("No unique linked inspect_result")
+        ? event.message : feedback.errorStatus, "Error", true);
       publishView();
     } else if (event.type === "stopped") {
       stepInFlight=false;
@@ -967,9 +1006,11 @@ export function createWorkbench(
   async function runOnce({
     debug = false,
     startAtBreakpoint = false,
+    requireResult = false,
     code = source.value,
     test = fixture(),
   } = {}) {
+    resultRun=requireResult;resultReached=false;resultRevealed=false;
     previousRun = readingSnapshot();
     builtSource = code;
     builtFingerprint = fingerprint();
@@ -1009,7 +1050,8 @@ export function createWorkbench(
       fixture: test,
       debug,
       startAtBreakpoint,
-      breakpoints: selectedBreakpoints(),
+      requiredResult:requireResult,
+      breakpoints: requireResult?{symbols:[lesson.chapterResultLabel??resultLabel]}:selectedBreakpoints(),
       watches: debuggerPanel.getWatches(),
     });
     return captureRecord();
@@ -1069,13 +1111,13 @@ export function createWorkbench(
     );
     stale();
   }
-  function startRun(debug = false, startAtBreakpoint = false) {
+  function startRun(debug = false, startAtBreakpoint = false, requireResult = false) {
     if (batch) return;
     if (busy && !paused) return;
     cancelExecution();
-    runOnce({ debug, startAtBreakpoint }).catch(() => {});
+    runOnce({ debug, startAtBreakpoint, requireResult }).catch(() => {});
   }
-  $("run").addEventListener("click", () => startRun());
+  $("run").addEventListener("click", () => curriculum&&lesson.referenceShell==="result"?startRun(true,true,true):startRun());
   $("debug").addEventListener("click", () => {
     if (!isChapterDraft() && !["program-structure", "add-inside-processor", focusLessonId, independentProgramId].includes(lesson.id)) workbench.inspect("debugger");
     startRun(true, true);
@@ -1190,7 +1232,11 @@ export function createWorkbench(
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
       event.preventDefault();
-      $(["meet-the-machine", "source-to-machine", focusLessonId].includes(lesson.id) ? "step" : "run").click();
+      const referenceStep = curriculum && lesson.referenceShell === "step";
+      const action = referenceStep
+        ? paused || lesson.referenceStart === "step" ? "step" : "debug"
+        : ["meet-the-machine", "source-to-machine", focusLessonId].includes(lesson.id) ? "step" : "run";
+      $(action).click();
     }
   });
   if (curriculum && lesson.challenge) {
@@ -1375,7 +1421,7 @@ export function createWorkbench(
       updateChapterDraft();
       clearState();
       completeSource();
-      status(isChapterDraft() ? draftLabel()+" draft opened. Start debugging at the selected breakpoint." : next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
+      status(isChapterDraft() ? draftLabel()+ (lesson.referenceShell === "result" ? " draft opened. Choose Run to result." : " draft opened. Start debugging at the selected breakpoint.") : next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
       controls();
     });
     source.focus();
@@ -1385,7 +1431,7 @@ export function createWorkbench(
     if (isIndependent()) session.setBreakpoints(selectedBreakpoints());
   });
   $("chapter-breakpoint")?.addEventListener("change", () => {
-    if (isChapterDraft()) { session.setBreakpoints(selectedBreakpoints()); publishView(); }
+    if (isChapterDraft()) { if (!resultRun || lesson.referenceShell !== "result") session.setBreakpoints(selectedBreakpoints()); publishView(); }
   });
   $("chapter-start-breakpoint")?.addEventListener("change", () => {
     if (isChapterDraft()) { session.setBreakpoints(selectedBreakpoints()); publishView(); }
@@ -1557,7 +1603,9 @@ export function createWorkbench(
   clearState();
   controls();
   status(
-    messages.ready ?? "Ready. Build and run locally, or start stepping through real machine instructions.",
+    curriculum && lesson.referenceShell === "result" ? "Ready. Run to result to build and pause at inspect_result."
+      : curriculum && lesson.referenceShell === "step" ? `Ready. ${lesson.referenceStart === "step" ? "Start stepping" : "Start debugging"} to observe the real CPU.`
+      : messages.ready ?? "Ready. Build and run locally, or start stepping through real machine instructions.",
   );
 
   function updateContextUI() {

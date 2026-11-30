@@ -4,15 +4,16 @@ import { divisionPairs } from "../site/course/division-observation.js";
 const rows=(label, values)=>`<div class="scratch-row-label">${label}</div><div class="scratch-bits">${values.map(value=>`<span>${value}</span>`).join("")}</div>`;
 export function scratchMarkup(lesson) {
   const signed=lesson.numberReadings==="signed";
-  return `<section class="number-scratch" id="number-scratch" aria-labelledby="scratch-heading">
+  const compact=Boolean(lesson.referenceShell);
+  return `<section class="number-scratch${lesson.referenceShell?" compact-reference-scratch":""}" id="number-scratch" aria-labelledby="scratch-heading">
     <h2 id="scratch-heading">${signed?"Eight-bit signed and unsigned model":"Eight-bit notation model"}</h2>
-    <p>Mathematical scratch model only. These controls do not change the actual processor or source.</p>
-    ${signed?'<p id="scratch-stage" role="status">Starting pattern</p>':"<p>Click bit 7. What happened to the unsigned value? Click it again to restore 0x2A.</p>"}
-    <div class="scratch-groups" aria-label="Four-bit groups"><span>Left four bits</span><span>Right four bits</span></div>
-    ${rows("Bit position",[7,6,5,4,3,2,1,0])}
-    ${rows("Unsigned weight",[128,64,32,16,8,4,2,1])}
+    <p>${compact?"Scratch only; source and CPU do not change.":"Mathematical scratch model only. These controls do not change the actual processor or source."}</p>
+    ${signed?'<p id="scratch-stage" role="status">Starting pattern</p>':compact?"<p>Toggle bit 7 and compare the readings.</p>":"<p>Click bit 7. What happened to the unsigned value? Click it again to restore 0x2A.</p>"}
+    ${compact?"<p>Bit index / weight</p>":'<div class="scratch-groups" aria-label="Four-bit groups"><span>Left four bits</span><span>Right four bits</span></div>'}
+    ${rows(compact?"":"Bit position",[7,6,5,4,3,2,1,0])}
+    ${rows(compact?"":"Unsigned weight",[128,64,32,16,8,4,2,1])}
     ${signed?rows("Signed weight",[-128,64,32,16,8,4,2,1]):""}
-    <div class="scratch-row-label">Bit pattern</div><div class="scratch-bits" role="group" aria-label="Scratch bits, highest on the left">${Array.from({length:8},(_,index)=>`<button type="button" data-scratch-bit="${7-index}" aria-pressed="false">0</button>`).join("")}</div>
+    ${compact?"":'<div class="scratch-row-label">Bit pattern</div>'}<div class="scratch-bits" role="group" aria-label="Scratch bits, highest on the left">${Array.from({length:8},(_,index)=>`<button type="button" data-scratch-bit="${7-index}" aria-pressed="false">0</button>`).join("")}</div>
     <div class="scratch-readings" aria-live="polite" aria-atomic="true">
       <div><strong>Binary</strong><code id="scratch-binary"></code></div><div><strong>Hexadecimal</strong><code id="scratch-hex"></code></div>
       <div><strong>Unsigned decimal</strong><code id="scratch-unsigned"></code><p id="scratch-unsigned-sum"></p></div>
@@ -22,8 +23,7 @@ export function scratchMarkup(lesson) {
     ${signed?`<div id="scratch-addition" hidden><h3>Add one to the complemented pattern</h3><p id="scratch-carry"></p></div><p id="scratch-boundary" role="status"></p>
     <p>At the starting stage, construct −1 (0xFF), −128 (0x80), +127 (0x7F) and zero (0x00). Next shows the complement; Next again adds one. Use Previous to return and edit the starting pattern.</p>
     <p>Eight bits have 256 patterns: signed −128 to 127; unsigned 0 to 255. The final pattern for −5 weighs −128 + 64 + 32 + 16 + 8 + 2 + 1 = −5; unsigned it is 251. Try negating the 0xFB pattern to return to 0x05.</p>`:
-    `<p><code>0b</code> means binary; <code>0x</code> means hexadecimal. Hexadecimal letters may be uppercase or lowercase.</p>
-    <details><summary>Try reading more patterns</summary><p>Construct 0x93 using the bit buttons, then check your groups.</p><button type="button" id="scratch-check-construction">Check 0x93</button><p id="scratch-construction-feedback" role="status"></p>
+    `<details><summary>Try reading more patterns</summary><p><code>0b</code> means binary; <code>0x</code> means hexadecimal. Hexadecimal letters may be uppercase or lowercase.</p><p>Construct 0x93 using the bit buttons, then check your groups.</p><button type="button" id="scratch-check-construction">Check 0x93</button><p id="scratch-construction-feedback" role="status"></p>
       <p>Read 0110 0101 in hexadecimal and decimal.</p><div class="scratch-answer"><label>Hexadecimal <input id="scratch-answer-hex" autocomplete="off" maxlength="4"></label><label>Decimal <input id="scratch-answer-decimal" inputmode="numeric" autocomplete="off" maxlength="3"></label><button type="button" id="scratch-check-reading">Check reading</button></div><p id="scratch-reading-feedback" role="status"></p>
       <table><caption>Reference patterns</caption><thead><tr><th scope="col">Binary</th><th scope="col">Hex</th><th scope="col">Decimal</th></tr></thead><tbody>${[["0000 0000","00",0],["0000 1111","0F",15],["0001 0000","10",16],["1000 0000","80",128],["1111 1111","FF",255]].map(r=>`<tr>${r.map(v=>`<td><code>${v}</code></td>`).join("")}</tr>`).join("")}</tbody></table>
     </details>`}
@@ -32,18 +32,26 @@ export function scratchMarkup(lesson) {
 export function chapterSourceControls(lesson) {
   const startInExample = lesson.chapterStartBreakpoint?.startInExample !== false;
   return `<section id="chapter-draft-controls" aria-label="Complete program activities">
-    ${lesson.chapterStartBreakpoint?`<fieldset class="chapter-breakpoints"><legend>Pause at</legend><label><input id="chapter-start-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?" checked":""}> ${escape(lesson.chapterStartBreakpoint.label)}</label><label><input id="chapter-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?"":" checked"}> At <code>${escape(lesson.chapterResultLabel??"inspect_result")}</code></label></fieldset>`:'<label><input id="chapter-breakpoint" type="checkbox" checked> Pause at <code>inspect_result</code></label>'}
-    <p id="chapter-breakpoint-status" role="status">Build to resolve this label.</p>
+    ${lesson.referenceShell==="result"?'<div id="chapter-manual-breakpoint"><p><strong>Manual debugging only.</strong> Run to result always pauses at inspect_result.</p><label><input id="chapter-breakpoint" type="checkbox" checked> Manual debug: pause at <code>inspect_result</code></label><p id="chapter-breakpoint-status" role="status">Build to resolve this label.</p></div><p class="reference-result-target">Run to result pauses at <code>inspect_result</code>.</p>':lesson.chapterStartBreakpoint?`<fieldset class="chapter-breakpoints"><legend>Pause at</legend><label><input id="chapter-start-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?" checked":""}> ${escape(lesson.chapterStartBreakpoint.label)}</label><label><input id="chapter-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?"":" checked"}> At <code>${escape(lesson.chapterResultLabel??"inspect_result")}</code></label></fieldset>`:'<label><input id="chapter-breakpoint" type="checkbox" checked> Pause at <code>inspect_result</code></label>'}
+    ${lesson.referenceShell!=="result"?'<p id="chapter-breakpoint-status" role="status">Build to resolve this label.</p>':""}
     <div class="chapter-draft-buttons"><button type="button" data-chapter-draft="explore" disabled>${escape(lesson.chapterReturnLabel??"Return to example")}</button>${Object.entries(lesson.chapterDrafts).map(([key,draft])=>`<button type="button" data-chapter-draft="${key}">${escape(draft.buttonLabel ?? "Open "+draft.title.toLowerCase())}</button>`).join("")}</div>
-    <p id="chapter-active-task" hidden></p>
+    <p id="chapter-active-task" hidden></p>${lesson.referenceShell==="result"?'\n    <p id="chapter-active-cases" hidden></p>':""}
   </section>`;
 }
 export function numberObservationMarkup(lesson) {
   if(lesson.arithmeticMode)return arithmeticObservationMarkup(lesson);
+  if(lesson.referenceShell)return `<section id="number-observation" class="number-observation compact-register-observation" aria-labelledby="number-observation-heading">
+    <h2 id="number-observation-heading">Actual RV64 readings</h2>
+    <p id="number-observation-status" role="status">Choose ${lesson.referenceShell==="result"?"Run to result":"Start stepping"} to observe real registers.</p>
+    ${lesson.numberReadings==="signed"?'<p id="number-step-summary" class="reference-immediate" role="status" hidden></p><details id="number-register-details"><summary>All register readings and low bytes</summary>':""}
+    <div class="number-registers">${lesson.observe.map(reg=>`<div data-number-register="${reg}" class="number-register"><div class="compact-reading"><strong><code>${reg}</code></strong><code data-read="hex" aria-label="Full 64-bit hexadecimal">—</code><span>Unsigned <code data-read="unsigned">—</code></span>${lesson.numberReadings==="signed"?'<span>Signed <code data-read="signed">—</code></span>':""}</div><div class="compact-low">Low byte <code data-read="low">—</code></div></div>`).join("")}</div>${lesson.numberReadings==="signed"?"</details>":""}
+    ${lesson.numberReadings==="signed"?'<details><summary>Linked XORI instructions</summary><pre id="number-disassembly">Build to inspect linked instructions.</pre></details>':""}
+  </section>`;
+
   return `<section id="number-observation" class="number-observation" aria-labelledby="number-observation-heading">
     <h2 id="number-observation-heading">Actual RV64 register readings</h2>
-    <p>All hexadecimal digits show the full 64-bit pattern (XLEN = 64). The low-byte inset shows only the lowest eight of those bits.</p>
-    <p id="number-observation-status" role="status">Start stepping or debug at inspect_result.</p>
+    ${lesson.referenceShell?"":'<p>All hexadecimal digits show the full 64-bit pattern (XLEN = 64). The low-byte inset shows only the lowest eight of those bits.</p>'}
+    <p id="number-observation-status" role="status">${lesson.referenceShell?"Run to result to observe actual values.":"Start stepping or debug at inspect_result."}</p>
     <div class="number-registers">${lesson.observe.map(reg=>`<section data-number-register="${reg}" class="number-register"><h3><code>${reg}</code></h3><dl>
       <dt>Full 64-bit hexadecimal</dt><dd><code data-read="hex">—</code></dd>
       <dt>Unsigned decimal</dt><dd><code data-read="unsigned">—</code></dd>
