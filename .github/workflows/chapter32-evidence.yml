@@ -1,0 +1,20 @@
+name: Chapter III unit 3.2 evidence
+on:
+  push:
+    branches: [review/chapter32-223df1e]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify evidence archive
+        working-directory: evidence/chapter-3-2
+        run: |
+          sha256sum -c SHA256SUMS
+          unzip -t chapter32.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter32-223df1e
+          path: evidence/chapter-3-2
