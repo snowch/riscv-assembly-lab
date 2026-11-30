@@ -1,6 +1,8 @@
 // Copyright © 2026 Christopher Snow
 import { expect, test } from "@playwright/test";
 import { setTheme } from "./theme-control.js";
+import { fillSource } from "./editor-helpers.js";
+import { alternative } from "../fixtures/digit-counter-cases.js";
 import { mkdir, writeFile, readFile } from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
@@ -56,7 +58,10 @@ async function installContrastProbe(page) {
           return {title:card.textContent,link:textContrast(card),caption:textContrast(card.querySelector("span")),
             focusVisible:card.matches(":focus-visible"),outline:{style:style.outlineStyle,width:parseFloat(style.outlineWidth),
               againstCard:ratio(over(outline,cardBg),cardBg),againstOutside:ratio(over(outline,outside),outside)}};
-        })};
+        }),
+        controls:[...document.querySelectorAll(".machine-lesson:has(#chapter-draft-controls) :is(#run,#debug,#step,#continue,#stop,#focus-source,#chapter-draft-controls button,.scratch-bits button,.scratch-actions button)")]
+          .filter(button=>button.getClientRects().length&&!button.disabled&&button.getAttribute("aria-disabled")!=="true")
+          .map(button=>({label:button.textContent.trim(),reading:textContrast(button)}))};
       window.navigationContrastMeasurements.push(result);
       return result;
     }
@@ -153,6 +158,36 @@ for(const route of routes){
     await writeFile(`.artifacts/nav-contrast-${route}-${info.project.name}.json`,JSON.stringify(measurements,null,2));
   });
 }
+
+test("Chapter II source and debugger controls keep contrast during actual theme changes",async({page})=>{
+  test.setTimeout(120000);
+  await page.emulateMedia({colorScheme:"light",reducedMotion:"no-preference"});
+  for(const route of ["read-bits","decimal-digit-counter"]){
+    await page.goto(`/lessons/${route}/`);
+    await setTheme(page,"light");
+    if(route==="decimal-digit-counter"){
+      await fillSource(page,alternative);
+      await page.locator("#debug").click();
+      await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+    }
+    await installContrastProbe(page);
+    for(const theme of ["dark","light","dark"]){
+      await setTheme(page,theme);
+      const sample=await page.evaluate(()=>window.navigationContrastSample("control-theme"));
+      expect(sample.controls.length).toBeGreaterThan(0);
+      for(const control of sample.controls)
+        expect(control.reading.ratio,`${route} ${theme}: ${control.label}`).toBeGreaterThanOrEqual(4.5);
+    }
+    const changes=await page.evaluate(()=>window.navigationContrastChanges);
+    expect(changes.filter(change=>change.trigger==="theme-change").length).toBeGreaterThanOrEqual(3);
+    for(const change of changes)for(const control of change.controls)
+      expect(control.reading.ratio,`${route} immediate ${change.theme}: ${control.label}`).toBeGreaterThanOrEqual(4.5);
+    if(route==="decimal-digit-counter"){
+      await page.locator("#stop").click();
+      await expect(page.locator("#state-badge")).toHaveText("Stopped",{timeout:45000});
+    }
+  }
+});
 
 test("packaged release theme controls keep special-template navigation contrast",async({page})=>{
   test.setTimeout(90000);

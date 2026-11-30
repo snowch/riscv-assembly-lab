@@ -226,3 +226,9 @@
 }
 
 .algorithm-hints { list-style: none; padding-inline-start: 0; }
+
+/* The text color changes with the theme immediately. Keep its paired
+   button background synchronized, as with the lesson navigation cards. */
+.machine-lesson:has(#chapter-draft-controls) button {
+  transition: none;
+}
