@@ -1,0 +1,20 @@
+name: Chapter II integrated contrast evidence
+on:
+  push:
+    branches: [review/chapter2-contrast-e9ff66e]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify evidence archive
+        working-directory: evidence/chapter2-integrated
+        run: |
+          sha256sum -c SHA256SUMS
+          unzip -t chapter2-contrast.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter2-contrast-e9ff66e
+          path: evidence/chapter2-integrated
