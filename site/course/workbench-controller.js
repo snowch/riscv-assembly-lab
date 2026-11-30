@@ -68,7 +68,7 @@ export function createWorkbench(
     lastStep = null,
     pauseId = null;
   let stepInFlight = false;
-  let resultRun = false, resultReached = false;
+  let resultRun = false, resultReached = false, resultRevealed = false;
   let session = null;
   const tabDrafts = new Map();
   const independentEditorStates = new Map();
@@ -800,6 +800,22 @@ export function createWorkbench(
         }[event.phase],
       );
       publishView();
+      // The worker sends its snapshot before the paused phase. Only reveal
+      // after the latter has rendered real live values, not placeholder rows.
+      if (paused && curriculum && (lesson.referenceShell === "step" ||
+          (resultRun && resultReached && !resultRevealed)) &&
+          matchMedia("(max-width: 950px)").matches) {
+        resultRevealed = resultReached;
+        requestAnimationFrame(() => {
+          if (!paused || builtFingerprint !== fingerprint()) return;
+          const target = lesson.id === "add-inside-processor"
+            ? $("add-after-t2")?.textContent !== "—" ? $("add-after-t2") : $("add-before-t2")
+            : document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=destination]:not([hidden])")
+              ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=current]")
+              ?? document.querySelector("#number-observation [data-number-register]:last-child [data-read=hex]");
+          target?.scrollIntoView({ block: "nearest" });
+        });
+      }
     } else if (event.type === "built") {
       recordIndependentAttempt();
       builtInfo = event;
@@ -831,7 +847,6 @@ export function createWorkbench(
       lastStep = event.trace ?? null;
       const target=resultRun?linkedInstruction(builtInfo,lesson.chapterResultLabel??resultLabel):null;
       const atResult=Boolean(target&&BigInt(event.pc)===BigInt(target.address));
-      const firstResult=atResult&&!resultReached;
       if(atResult)resultReached=true;
       if (event.complete) debugFinalState = event.state;
       showState(event.state, event.when);
@@ -880,19 +895,6 @@ export function createWorkbench(
       stale();
       if(atResult){status("Paused at inspect_result · actual current source result","Paused");}
       publishView();
-      // Reveal real feedback only after it has been rendered. A long observation
-      // panel must not pull the learner away from the adjacent Step action.
-      if (curriculum && (firstResult || lesson.referenceShell === "step") &&
-          matchMedia("(max-width: 950px)").matches) {
-        requestAnimationFrame(() => {
-          const target = lesson.id === "add-inside-processor"
-            ? $("add-after-t2")?.textContent !== "—" ? $("add-after-t2") : $("add-before-t2")
-            : document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=destination]:not([hidden])")
-              ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=current]")
-              ?? document.querySelector("#number-observation [data-number-register]:last-child [data-read=hex]");
-          target?.scrollIntoView({ block: "nearest" });
-        });
-      }
     } else if (event.type === "done") {
       stepInFlight=false;
       busy = false;
@@ -1001,7 +1003,7 @@ export function createWorkbench(
     code = source.value,
     test = fixture(),
   } = {}) {
-    resultRun=requireResult;resultReached=false;
+    resultRun=requireResult;resultReached=false;resultRevealed=false;
     previousRun = readingSnapshot();
     builtSource = code;
     builtFingerprint = fingerprint();
@@ -1594,7 +1596,9 @@ export function createWorkbench(
   clearState();
   controls();
   status(
-    messages.ready ?? "Ready. Build and run locally, or start stepping through real machine instructions.",
+    curriculum && lesson.referenceShell === "result" ? "Ready. Run to result to build and pause at inspect_result."
+      : curriculum && lesson.referenceShell === "step" ? `Ready. ${lesson.referenceStart === "step" ? "Start stepping" : "Start debugging"} to observe the real CPU.`
+      : messages.ready ?? "Ready. Build and run locally, or start stepping through real machine instructions.",
   );
 
   function updateContextUI() {
