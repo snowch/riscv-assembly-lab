@@ -45,7 +45,12 @@ export const jFields = [
   ["rd",11,7,"Link destination; x0 discards the link."],
   ["opcode",6,0,"JAL opcode."],
 ];
-export const fieldLabel=id=>({"imm":"imm[11:0]","imm-high":"imm[11:5]","imm-low":"imm[4:0]","imm-12":"imm[12]","imm-10-5":"imm[10:5]","imm-4-1":"imm[4:1]","imm-11":"imm[11]","imm-20":"imm[20]","imm-10-1":"imm[10:1]","imm-19-12":"imm[19:12]"})[id]??id;
+export const uFields = [
+  ["imm-upper",31,12,"Upper 20 encoded bits; append twelve zero bits and sign-extend the resulting 32-bit value."],
+  ["rd",11,7,"Destination register; x0 discards the write."],
+  ["opcode",6,0,"Selects LUI or AUIPC."],
+];
+export const fieldLabel=id=>({"imm":"imm[11:0]","imm-high":"imm[11:5]","imm-low":"imm[4:0]","imm-12":"imm[12]","imm-10-5":"imm[10:5]","imm-4-1":"imm[4:1]","imm-11":"imm[11]","imm-20":"imm[20]","imm-10-1":"imm[10:1]","imm-19-12":"imm[19:12]","imm-upper":"imm[31:12]"})[id]??id;
 const fieldGroup=id=>id.startsWith("imm")?"immediate":id;
 const name = reg => reg === "zero" ? "x0 (zero)" : reg;
 const addr = value => "0x" + BigInt(value).toString(16);
@@ -53,9 +58,9 @@ const hex32 = value => "0x" + value.toString(16).padStart(8,"0");
 const reading = (state,reg) => state?.registers?.[reg] == null ? null : registerReading(state.registers[reg]);
 // Selection only: source identifies a candidate breakpoint, never instruction bits.
 export function encodingSourceLine(source,mode="r-add"){
-  const pattern=mode==="b-j"?/^\s*(?:[\w.$]+:\s*)?(?:beq|bne)\s+[^,]+,[^,]+,[^#;]+(?:#.*)?$/i:mode==="i-s"?/^\s*(?:[\w.$]+:\s*)?addi\s+(?:t1|x6)\s*,\s*(?:x0|zero)\s*,\s*[^#;]+(?:#.*)?$/i:/^\s*(?:[\w.$]+:\s*)?(?:add|sub)\s+[^,]+,[^,]+,[^#;]+(?:#.*)?$/i;
+  const pattern=mode==="u"?/^\s*(?:[\w.$]+:\s*)?(?:lui|auipc)\s+[^,]+,[^#;]+(?:#.*)?$/i:mode==="b-j"?/^\s*(?:[\w.$]+:\s*)?(?:beq|bne)\s+[^,]+,[^,]+,[^#;]+(?:#.*)?$/i:mode==="i-s"?/^\s*(?:[\w.$]+:\s*)?addi\s+(?:t1|x6)\s*,\s*(?:x0|zero)\s*,\s*[^#;]+(?:#.*)?$/i:/^\s*(?:[\w.$]+:\s*)?(?:add|sub)\s+[^,]+,[^,]+,[^#;]+(?:#.*)?$/i;
   const lines=source.split("\n").flatMap((line,i)=>pattern.test(line)?[i+1]:[]);
-  return lines.length===1?lines[0]:null;
+  return mode==="u"?(lines[0]??null):lines.length===1?lines[0]:null;
 }
 export function linkedEncoding(build,pc){
   const row=build?.disassembly?.find(i=>BigInt(i.address)===BigInt(pc));
@@ -77,8 +82,8 @@ function decodeFields(evidence,operation,format,spec){
     return {id,high,low,width,value,bits:value.toString(2).padStart(width,"0"),meaning,reg:["rd","rs1","rs2"].includes(id)?REGISTERS[value]:null};
   });
   const reg=id=>fields.find(f=>f.id===id)?.reg??null;
-  const width=format==="B"?13:format==="J"?21:12;
-  const imm=format==="B"?Number(((w>>31n)&1n)<<12n|((w>>7n)&1n)<<11n|((w>>25n)&63n)<<5n|((w>>8n)&15n)<<1n):format==="J"?Number(((w>>31n)&1n)<<20n|((w>>12n)&255n)<<12n|((w>>20n)&1n)<<11n|((w>>21n)&1023n)<<1n):format==="I"?Number((w>>20n)&0xfffn):format==="S"?Number(((w>>25n)&127n)<<5n|((w>>7n)&31n)):null;
+  const width=format==="U"?32:format==="B"?13:format==="J"?21:12;
+  const imm=format==="U"?Number(w&0xfffff000n):format==="B"?Number(((w>>31n)&1n)<<12n|((w>>7n)&1n)<<11n|((w>>25n)&63n)<<5n|((w>>8n)&15n)<<1n):format==="J"?Number(((w>>31n)&1n)<<20n|((w>>12n)&255n)<<12n|((w>>20n)&1n)<<11n|((w>>21n)&1023n)<<1n):format==="I"?Number((w>>20n)&0xfffn):format==="S"?Number(((w>>25n)&127n)<<5n|((w>>7n)&31n)):null;
   return {...evidence,operation,format,fields,rd:reg("rd"),rs1:reg("rs1"),rs2:reg("rs2"),
     immediate:imm===null?null:BigInt.asIntN(width,BigInt(imm)),immediateBits:imm===null?null:imm.toString(2).padStart(width,"0")};
 }
@@ -97,6 +102,12 @@ export function decodeBJ(evidence){
   if(opcode===0x6fn)return decodeFields(evidence,"JAL","J",jFields);
   return null;
 }
+export function decodeU(evidence){
+  if(!evidence||evidence.word===null||evidence.bytes.length!==4)return null;
+  const opcode=evidence.word&127n;
+  if(opcode===0x37n||opcode===0x17n)return decodeFields(evidence,opcode===0x37n?"LUI":"AUIPC","U",uFields);
+  return null;
+}
 export function pcRelative(decoded){
   if(!decoded||!["B","J"].includes(decoded.format))return null;
   const target=BigInt.asUintN(64,decoded.pc+decoded.immediate),next=BigInt.asUintN(64,decoded.pc+4n);
@@ -104,6 +115,7 @@ export function pcRelative(decoded){
 }
 export function decodedCalculation(decoded,state){
   if(!decoded||decoded.immediate===null)return null;
+  if(decoded.format==="U")return {kind:"upper",immediate:decoded.immediate,value:BigInt.asUintN(64,(decoded.operation==="AUIPC"?decoded.pc:0n)+decoded.immediate)};
   const relative=pcRelative(decoded);if(relative)return {...relative,kind:"relative",immediate:decoded.immediate};
   const base=reading(state,decoded.rs1);
   if(!base)return null;
@@ -116,8 +128,8 @@ export function mappedEncoding(build,pc,mode="r-add"){
   const line=evidence.row.sourceLine;
   if(!Number.isInteger(line)||build.disassembly.filter(i=>i.sourceLine===line).length!==1)
     return {evidence,decoded:null,reason:"The source-to-instruction mapping is absent or ambiguous."};
-  const decoded=mode==="b-j"?decodeBJ(evidence):mode==="i-s"?decodeIS(evidence):decodeRAdd(evidence);
-  return {evidence,decoded,reason:decoded?"":mode==="b-j"?"The BEQ/BNE/JAL decoder is not applicable to this linked instruction.":mode==="i-s"?"The ADDI/LD/SD decoder is not applicable to this linked instruction.":"The ADD decoder is not applicable to this linked instruction."};
+  const decoded=mode==="u"?decodeU(evidence):mode==="b-j"?decodeBJ(evidence):mode==="i-s"?decodeIS(evidence):decodeRAdd(evidence);
+  return {evidence,decoded,reason:decoded?"":mode==="u"?"The LUI/AUIPC decoder is not applicable to this linked instruction.":mode==="b-j"?"The BEQ/BNE/JAL decoder is not applicable to this linked instruction.":mode==="i-s"?"The ADDI/LD/SD decoder is not applicable to this linked instruction.":"The ADD decoder is not applicable to this linked instruction."};
 }
 export function createEncodingTracker(mode="r-add",lessonId="read-add-bits"){
   let build=null,previous=null,last=null;
@@ -135,7 +147,7 @@ export function createEncodingTracker(mode="r-add",lessonId="read-add-bits"){
         const register=decoded.rd??decoded.rs2;
         const before=reading(previous.state,register),after=reading(view.state,register);
         const left=reading(previous.state,decoded.rs1),right=reading(previous.state,decoded.rs2);
-        if((decoded.format==="J"&&before&&after)||(decoded.format==="B"&&left&&right)||(before&&after&&left&&(!decoded.rs2||right)))last={decoded,before,after,left,right,next:pc,calculation:decodedCalculation(decoded,previous.state)};
+        if((["J","U"].includes(decoded.format)&&before&&after)||(decoded.format==="B"&&left&&right)||(before&&after&&left&&(!decoded.rs2||right)))last={decoded,before,after,left,right,next:pc,calculation:decodedCalculation(decoded,previous.state)};
       }
       previous={pc,pauseId:view.pauseId,state:view.state,current};
     }
@@ -143,7 +155,7 @@ export function createEncodingTracker(mode="r-add",lessonId="read-add-bits"){
   };
 }
 const instructionName=evidence=>evidence?.row?.text.trim().split(/\s+/)[0].toUpperCase()??"the next instruction";
-const calculationText=(decoded,calc)=>calc?.kind==="relative"?"Decoded target: "+addr(decoded.pc)+" + ("+calc.immediate+") = "+addr(calc.target)+(calc.fallthrough!==null?"; fall-through: "+addr(calc.fallthrough)+(calc.target===calc.fallthrough?" (both candidates are identical)":""):"; decoded link PC + 4: "+addr(calc.link)+(decoded.rd==="zero"?" (discarded by x0)":""))+". Calculation, not observed next PC.":calc? (calc.kind==="sum"?"Decoded sum (calculation, not observed result): ":"Decoded byte address (calculation, not observed memory data): ")+
+const calculationText=(decoded,calc)=>calc?.kind==="upper"?"Calculated expected destination: "+(decoded.operation==="AUIPC"?addr(decoded.pc)+" + ("+calc.immediate+") = ":"")+registerReading(calc.value).hex+(decoded.rd==="zero"?" (discarded by x0)":"")+". Calculation, not observed register result.":calc?.kind==="relative"?"Decoded target: "+addr(decoded.pc)+" + ("+calc.immediate+") = "+addr(calc.target)+(calc.fallthrough!==null?"; fall-through: "+addr(calc.fallthrough)+(calc.target===calc.fallthrough?" (both candidates are identical)":""):"; decoded link PC + 4: "+addr(calc.link)+(decoded.rd==="zero"?" (discarded by x0)":""))+". Calculation, not observed next PC.":calc? (calc.kind==="sum"?"Decoded sum (calculation, not observed result): ":"Decoded byte address (calculation, not observed memory data): ")+
   name(decoded.rs1)+" "+calc.base.hex+" + ("+calc.immediate+") = "+addr(calc.value):"";
 export function mountEncoding(root,lesson){
   const mode=lesson.encodingMode,track=createEncodingTracker(mode,lesson.id),$=id=>root.querySelector("#"+id);
@@ -165,6 +177,11 @@ export function mountEncoding(root,lesson){
       set("encoding-immediate-bits",immediate?shown.immediateBits:"—");
       set("encoding-offset-bits",immediate?shown.immediateBits.slice(0,-1):"—");
       set("encoding-offset-width",immediate?String(shown.immediateBits.length):"—");
+      if(shown?.format==="U"&&immediate){
+        set("encoding-u-encoded-sign",shown.immediateBits[0]);set("encoding-u-encoded-rest",shown.immediateBits.slice(1,20));
+        set("encoding-u-shifted-sign",shown.immediateBits[0]);set("encoding-u-shifted-rest",shown.immediateBits.slice(1,20));
+        set("encoding-u-shifted-hex",hex32(BigInt.asUintN(32,shown.immediate)));
+      }else for(const id of ["encoding-u-encoded-sign","encoding-u-encoded-rest","encoding-u-shifted-sign","encoding-u-shifted-rest","encoding-u-shifted-hex"])set(id,"—");
       set("encoding-immediate-signed",immediate?String(shown.immediate):"—");
       set("encoding-immediate-extended",immediate?registerReading(shown.immediate).hex:"—");
     }
@@ -205,7 +222,7 @@ export function mountEncoding(root,lesson){
     const candidate=view.chapterStart?view.build?.disassembly.filter(i=>selectedLine!==null&&i.sourceLine-view.build.lineOffset===selectedLine):null;
     const checkpoint=linkedInstruction(view.stale?null:view.build,"inspect_result"),status=document.getElementById("chapter-breakpoint-status");
     if(status)status.textContent=view.stale?"Source changed; choose Start debugging again.":view.chapterStart?
-      selectedLine===null?(mode==="b-j"?"The BEQ/BNE":mode==="i-s"?"The ADDI t1":"The ADD/SUB")+" candidate is absent or ambiguous. Use the actual Debugger to choose a breakpoint.":candidate?.length===1?"Linked candidate "+addr(candidate[0].address)+".":view.build?"No unique linked candidate; use the actual Debugger.":"Build to resolve the selected instruction.":
+      selectedLine===null?(mode==="u"?"The first U-format":mode==="b-j"?"The BEQ/BNE":mode==="i-s"?"The ADDI t1":"The ADD/SUB")+" candidate is absent or ambiguous. Use the actual Debugger to choose a breakpoint.":candidate?.length===1?"Linked candidate "+addr(candidate[0].address)+".":view.build?"No unique linked candidate; use the actual Debugger.":"Build to resolve the selected instruction.":
       checkpoint?"Linked inspect_result "+addr(checkpoint.address)+".":"Build to resolve inspect_result.";
     if(!observation||root.hidden){clear();set("encoding-status",view.stale?"Source changed; choose Start debugging again.":"Start debugging to observe actual linked bytes.");return;}
     const {current,last,pc,state}=observation;
@@ -220,18 +237,18 @@ export function mountEncoding(root,lesson){
     if(last){
       set("encoding-last-heading-text","Last actual "+last.decoded.operation+" step");
       set("encoding-last-pc",addr(last.decoded.pc)+" → "+addr(last.next));
-      set("encoding-last-inputs",last.decoded.format==="J"?"No source registers; decoded displacement "+last.decoded.immediate:name(last.decoded.rs1)+" = "+last.left.hex+" ("+last.left.signed+")"+(last.right?" ; "+name(last.decoded.rs2)+" = "+last.right.hex+" ("+last.right.signed+")":" ; decoded immediate "+last.decoded.immediate));
+      set("encoding-last-inputs",last.decoded.format==="U"?"No source registers; decoded signed immediate "+last.decoded.immediate:last.decoded.format==="J"?"No source registers; decoded displacement "+last.decoded.immediate:name(last.decoded.rs1)+" = "+last.left.hex+" ("+last.left.signed+")"+(last.right?" ; "+name(last.decoded.rs2)+" = "+last.right.hex+" ("+last.right.signed+")":" ; decoded immediate "+last.decoded.immediate));
       set("encoding-last-destination",last.decoded.format==="B"?"No destination register; actual next PC "+addr(last.next)+(last.calculation.target===last.calculation.fallthrough?" (both candidates identical)":last.next===last.calculation.target?" (matches decoded target)":last.next===last.calculation.fallthrough?" (matches fall-through)":" (matches neither candidate)"): (last.decoded.rd?name(last.decoded.rd):"No destination register; actual store source "+name(last.decoded.rs2))+": "+last.before.hex+" ("+last.before.signed+") → "+last.after.hex+" ("+last.after.signed+")");
       set("encoding-last-calculation",calculationText(last.decoded,last.calculation));
     }
     let inputs="",calc="";
     if(current.decoded){
       const d=current.decoded,l=reading(state,d.rs1),r=reading(state,d.rs2),old=reading(state,d.rd);
-      if(d.format==="J"&&old)inputs="No source registers; old "+name(d.rd)+" = "+old.hex;
+      if(["J","U"].includes(d.format)&&old)inputs="No source registers; old "+name(d.rd)+" = "+old.hex;
       else if(l)inputs=name(d.rs1)+" = "+l.hex+(r?"; "+name(d.rs2)+" = "+r.hex:"; decoded immediate "+d.immediate)+(old?"; old "+name(d.rd)+" = "+old.hex:"");
       calc=calculationText(d,decodedCalculation(d,state));
     }
-    set("encoding-no-rd",current.decoded?.format==="B"?"No destination register; actual branch chooses its next PC.":current.decoded?.format==="J"&&current.decoded.rd==="zero"?"JAL link is discarded by x0.":current.decoded?.operation==="SD"?"No destination register. SD uses rs2 as the value to store.":"");
+    set("encoding-no-rd",current.decoded?.format==="U"?"Neither instruction jumps."+(current.decoded.rd==="zero"?" The destination x0 discards the result.":""):current.decoded?.format==="B"?"No destination register; actual branch chooses its next PC.":current.decoded?.format==="J"&&current.decoded.rd==="zero"?"JAL link is discarded by x0.":current.decoded?.operation==="SD"?"No destination register. SD uses rs2 as the value to store.":"");
     set("encoding-inputs",inputs||"Read the actual current registers below.");set("encoding-calculation",calc);
     for(const row of root.querySelectorAll("[data-encoding-register]")){
       const value=reading(state,row.dataset.encodingRegister);

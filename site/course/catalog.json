@@ -200,6 +200,14 @@
     "unit": "3.3"
   },
   {
+    "id": "read-upper-immediates",
+    "title": "Read U-format instructions: LUI and AUIPC",
+    "summary": "Read the actual 20-bit upper immediate, sign-extend it on RV64 and compare LUI and AUIPC against real destination changes.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.4"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",

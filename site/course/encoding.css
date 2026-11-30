@@ -63,3 +63,13 @@
   .encoding-format-b{grid-template-columns:repeat(4,minmax(0,1fr));}
   .encoding-format-j{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr) minmax(0,1.4fr) repeat(2,minmax(0,1fr));}
 }
+.encoding-format-u strong{font-size:.82rem;white-space:nowrap;}
+.encoding-u-bits{display:inline-flex;flex-wrap:wrap;align-items:center;max-width:100%;gap:.15rem;}
+.encoding-sign-bit{outline:2px solid var(--accent);border-radius:.15rem;}
+.encoding-appended-zero{border:1px dashed var(--accent);border-radius:.15rem;}
+@container (min-width:481px){
+  .encoding-format-u{grid-template-columns:minmax(0,3fr) repeat(2,minmax(0,1fr));}
+}
+@container (max-width:480px){
+  .encoding-format-u [data-encoding-field="imm-upper"] code{grid-column:1/-1;white-space:normal;overflow-wrap:anywhere;}
+}
