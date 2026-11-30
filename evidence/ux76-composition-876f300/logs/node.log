@@ -1,0 +1,15 @@
+✔ Hello explore uses exact existing raw-source and undo keys, without copying (1.398359ms)
+✔ existing chapter and activity keys stay distinct and byte-identical (0.393653ms)
+✔ all 256 eight-bit patterns have precise weights, notations and complement/add-one stages (6.657411ms)
+✔ exact RV64 signed and unsigned readings use all bits, never JS Number (0.271632ms)
+✔ 2.1 actual GNU notation equivalence, cross-byte result and fresh exercise inputs (30175.344575ms)
+✔ 2.2 actual XORI, 64-bit extremes, low-byte comparison and independent exercise cases (36051.522671ms)
+✔ canonical and generated Chapter II materials use complete editable programs and no Mermaid (5.03315ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66490.280108

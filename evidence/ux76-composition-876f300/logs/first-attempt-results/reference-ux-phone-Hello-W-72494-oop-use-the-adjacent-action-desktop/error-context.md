@@ -1,0 +1,213 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - link "RISC-V Assembly Lab" [ref=e4] [cursor=pointer]:
+      - /url: ../../
+      - generic [ref=e5]: ≋
+      - generic [ref=e6]: RISC-V Assembly Lab
+    - navigation "Site" [ref=e7]:
+      - button "Code runner Stopped" [ref=e8] [cursor=pointer]:
+        - generic:
+          - img
+        - generic [ref=e9]: Code runner
+        - generic [ref=e10]: Stopped
+      - button "App status and offline access" [ref=e11] [cursor=pointer]:
+        - generic:
+          - img
+        - generic: Offline
+      - button "Calculator" [ref=e12] [cursor=pointer]:
+        - img [ref=e13]
+        - generic [ref=e15]: Calculator
+      - button "Reference" [ref=e16] [cursor=pointer]:
+        - img [ref=e17]
+        - generic [ref=e19]: Reference
+      - button "Switch to dark theme" [ref=e20] [cursor=pointer]:
+        - generic:
+          - img
+        - generic: Theme
+  - main [ref=e22]:
+    - generic [ref=e24]:
+      - button "Course lessons" [ref=e25] [cursor=pointer]:
+        - text: Course lessons
+        - img [ref=e27]
+      - navigation "Breadcrumb" [ref=e29]:
+        - list [ref=e30]:
+          - listitem [ref=e31]:
+            - text: /
+            - link "Chapter 1 — Meet the machine" [ref=e32] [cursor=pointer]:
+              - /url: ../../#chapter-1
+          - listitem [ref=e33]:
+            - generic [ref=e34]: Add two numbers inside the processor
+    - heading "Add two numbers inside the processor" [level=1] [ref=e36]
+    - region "Before you run" [ref=e37]:
+      - paragraph [ref=e39]: ADD reads t0 and t1, adds their values and writes the result to t2. The destination comes first.
+    - paragraph [ref=e40]: Choose Start debugging (Before ADD). Predict t2, then Step instruction once and compare the actual sum.
+    - region "Code workbench" [ref=e41]:
+      - generic [ref=e42]:
+        - region "lesson.s" [ref=e43]:
+          - generic [ref=e44]:
+            - generic [ref=e45]:
+              - heading "lesson.s" [level=2] [ref=e46]
+              - button "Tools" [ref=e47] [cursor=pointer]
+            - generic [ref=e50]:
+              - group "Source breakpoints" [ref=e51]:
+                - generic [ref=e52]:
+                  - button "Set breakpoint at source line 1" [disabled] [ref=e54]: "1"
+                  - button "Set breakpoint at source line 2" [disabled] [ref=e56]: "2"
+                  - button "Set breakpoint at source line 3" [disabled] [ref=e58]: "3"
+                  - button "Set breakpoint at source line 4" [disabled] [ref=e60]: "4"
+                  - button "Set breakpoint at source line 5" [disabled] [ref=e62]: "5"
+                  - button "Set breakpoint at source line 6" [disabled] [ref=e64]: "6"
+                  - button "Remove breakpoint at source line 7" [disabled] [pressed] [ref=e66]: "7"
+                  - button "Set breakpoint at source line 8" [disabled] [ref=e68]: "8"
+                  - button "Set breakpoint at source line 9" [disabled] [ref=e70]: "9"
+                  - button "Set breakpoint at source line 10" [disabled] [ref=e72]: "10"
+                  - button "Set breakpoint at source line 11" [disabled] [ref=e74]: "11"
+              - textbox "Lesson assembly source" [ref=e75]:
+                - generic [ref=e76]: .option norvc
+                - generic [ref=e77]: .text
+                - generic [ref=e78]: .globl _start
+                - generic [ref=e79]: "_start:"
+                - generic [ref=e80]: addi t0, x0, 7
+                - generic [ref=e81]: addi t1, x0, 5
+                - generic [ref=e82]: add t2, t0, t1
+                - generic [ref=e83]: addi a0, x0, 0
+                - generic [ref=e84]: addi a7, x0, 2
+                - generic [ref=e85]: ecall
+            - generic [ref=e87]:
+              - generic [ref=e88]:
+                - button "Start debugging" [disabled] [ref=e89]
+                - button "Start stepping" [disabled] [ref=e90]
+                - button "Stop" [ref=e91] [cursor=pointer]
+              - status [ref=e92]: Ready. Start debugging to observe the real CPU.
+        - 'region "ADD: observed processor state" [ref=e93]':
+          - 'heading "ADD: observed processor state" [level=2] [ref=e94]'
+          - status [ref=e95]: Running the current program…
+          - paragraph [ref=e96]: The starter does not initialise t2 before ADD, so its previous value may be arbitrary.
+          - group [ref=e97]:
+            - generic "Full PC and before/after registers" [ref=e98] [cursor=pointer]
+          - group "Pause before ADD" [ref=e99]:
+            - generic [ref=e100]: Pause before ADD
+            - generic [ref=e101]:
+              - checkbox "Before ADD —" [checked] [disabled] [ref=e102]
+              - text: Before ADD
+              - code [ref=e103]: —
+        - figure "Illustration of this instruction, not hardware timing. Model controls do not execute or reverse the program." [ref=e104]:
+          - generic [ref=e105]:
+            - strong [ref=e106]: Illustration of this instruction, not hardware timing.
+            - text: Model controls do not execute or reverse the program.
+          - paragraph [ref=e107]: Pause at a supported ADD to obtain the model's actual inputs.
+      - region "Linked instruction encoding" [ref=e108]:
+        - heading "Linked instruction" [level=3] [ref=e109]
+        - generic [ref=e110]:
+          - term [ref=e111]: Encoded word
+          - definition [ref=e112]:
+            - code [ref=e113]: —
+          - term [ref=e114]: Bytes in address order
+          - definition [ref=e115]:
+            - code [ref=e116]: —
+        - paragraph [ref=e117]: "Register operand fields (from the linked word):"
+        - generic [ref=e118]:
+          - generic [ref=e119]:
+            - strong [ref=e120]: rs2 · source 2
+            - code [ref=e121]: —
+          - generic [ref=e122]:
+            - strong [ref=e123]: rs1 · source 1
+            - code [ref=e124]: —
+          - generic [ref=e125]:
+            - strong [ref=e126]: rd · destination
+            - code [ref=e127]: —
+      - generic [ref=e128]:
+        - generic [ref=e130]: Example
+        - generic [ref=e131]: Draft saves in this browser
+        - generic [ref=e132]:
+          - button "Restore starter" [ref=e133] [cursor=pointer]
+          - button "Download code" [ref=e134] [cursor=pointer]
+      - text: → →
+    - region "Explore the program" [ref=e135]:
+      - heading "Explore the program" [level=2] [ref=e136]
+      - paragraph [ref=e137]: The complete program puts 7 into t0 and 5 into t1. The ADD instruction reads two source registers, adds their values and writes the result into a destination register. ADD is the operation; t2, t0 and t1 are its operands. In this instruction, the destination comes first.
+      - paragraph [ref=e138]: "The register aliases t0, t1 and t2 name x5, x6 and x7 respectively. The machine instruction encodes the register numbers: rs1 and rs2 identify the source registers, and rd identifies the destination. We will examine the full instruction encoding later."
+      - paragraph [ref=e139]: Choose Start debugging. The Before ADD breakpoint is selected automatically for the starting source. Stop immediately before ADD. Which two registers supply values? Which register will receive the sum? Predict the value t2 will contain after ADD. Step instruction once and compare your prediction with the observed ADD result. Open Full PC and before/after registers for the detailed table. Use the illustration's Next, Previous and Reset controls to explore how ADD works; those controls do not execute or reverse the program. Choose Continue to finish before changing the source.
+    - region "What the instructions do" [ref=e140]:
+      - heading "What the instructions do" [level=2] [ref=e141]
+      - paragraph [ref=e142]: The PC at the first pause identifies the linked ADD instruction. With the starting code, its four bytes in memory address order are b3 83 62 00. After one real machine instruction, the PC advances by four bytes. The source registers keep their values; ADD overwrites t2 with their sum regardless of its prior value.
+      - paragraph [ref=e143]: The conceptual datapath illustrates decoding the instruction, reading the source registers, computing a result in the arithmetic and logic unit (ALU), and writing the destination register. These stages explain the operation, not hardware timing. The model computes its result from the observed inputs. Only the actual Step instruction control obtains an observed after-ADD register state.
+      - paragraph [ref=e144]: In the next lesson we will focus on particular regions of the same complete program without changing what is assembled or executed.
+    - generic [ref=e146]:
+      - heading "Change it and run again" [level=2] [ref=e147]
+      - paragraph [ref=e148]: Change only 7 to 19 in the visible source. Start debugging again, inspect the before-ADD registers, predict the result and step ADD. Compare the actual result with 24, then choose Continue to finish.
+      - group [ref=e149]:
+        - generic "A hint" [ref=e150] [cursor=pointer]
+      - paragraph [ref=e151]:
+        - link "Return to the code workbench" [ref=e152] [cursor=pointer]:
+          - /url: "#workbench"
+    - generic [ref=e154]:
+      - heading "Practical check" [level=2] [ref=e155]
+      - list [ref=e156]:
+        - listitem [ref=e157]: Change the two input constants to 9 and 6. Predict and verify 15 using the actual breakpoint and step.
+        - listitem [ref=e158]: Try 0 and 9, 12 and 0, then 13 and 13. Predict each sum and compare the actual after-ADD register values with 9, 12 and 26.
+        - listitem [ref=e159]: Choose Continue to finish each program. The observed t2 value is from a debugger pause, not printed output or an exit-state report.
+      - paragraph [ref=e160]:
+        - link "Return to the code workbench" [ref=e161] [cursor=pointer]:
+          - /url: "#workbench"
+    - region "Lesson resources" [ref=e162]:
+      - group [ref=e163]:
+        - generic "Executable layout" [ref=e164] [cursor=pointer]:
+          - img [ref=e165]
+          - strong [ref=e168]: Executable layout
+          - img [ref=e170]
+      - group [ref=e172]:
+        - generic "Using the playground" [ref=e173] [cursor=pointer]:
+          - img [ref=e174]
+          - strong [ref=e177]: Using the playground
+          - img [ref=e179]
+      - group [ref=e181]:
+        - 'generic "References Base integer instructions · RV64 integer instructions · GNU assembler: RISC-V syntax · The xv6 source used by this lab" [ref=e182] [cursor=pointer]':
+          - img [ref=e183]
+          - generic [ref=e185]:
+            - strong [ref=e186]: References
+            - generic [ref=e187]: "Base integer instructions · RV64 integer instructions · GNU assembler: RISC-V syntax · The xv6 source used by this lab"
+          - img [ref=e189]
+      - link "Using the workbench" [ref=e191] [cursor=pointer]:
+        - /url: ../../using-the-workbench/
+        - img [ref=e192]
+        - generic [ref=e194]: Using the workbench
+        - img [ref=e196]
+    - generic [ref=e198]:
+      - generic [ref=e199]:
+        - checkbox "Mark lesson complete" [ref=e200]
+        - text: Mark lesson complete
+      - paragraph [ref=e201]: Saved in this browser when storage is available.
+    - navigation "Lesson navigation" [ref=e202]:
+      - link "← Previous lesson How a complete program starts and finishes" [ref=e203] [cursor=pointer]:
+        - /url: ../program-structure/
+        - generic [ref=e204]: ← Previous lesson
+        - text: How a complete program starts and finishes
+      - link "Next lesson → Focus on instructions without hiding the program" [ref=e205] [cursor=pointer]:
+        - /url: ../focus-on-instructions/
+        - generic [ref=e206]: Next lesson →
+        - text: Focus on instructions without hiding the program
+  - contentinfo [ref=e207]:
+    - paragraph [ref=e208]: Copyright © 2026 Christopher Snow
+    - generic [ref=e209]:
+      - link "Source" [ref=e210] [cursor=pointer]:
+        - /url: https://github.com/snowch/riscv-assembly-lab
+      - link "Sources and licences" [ref=e211] [cursor=pointer]:
+        - /url: ../../releases/2184e63a64d233430dd537314b2b9140367feac29c06dfd039971807de56f1e8/NOTICE.md
+      - link "Arm Assembly Lab" [ref=e212] [cursor=pointer]:
+        - /url: https://snowch.github.io/assembly-lab/
+      - link "Report a problem" [ref=e213] [cursor=pointer]:
+        - /url: https://github.com/snowch/riscv-assembly-lab/issues
+  - dialog "Code runs on your device" [ref=e214]:
+    - heading "Code runs on your device" [level=2] [ref=e215]
+    - paragraph [ref=e216]: The assembler, C compiler and xv6 emulator use this device’s CPU and memory. Preparing the tools once makes later runs faster. Each run starts a fresh machine.
+    - paragraph [ref=e217]: The prepared tools are released after 30 minutes without a run.
+    - paragraph [ref=e218]: Use Code runner in the header to change the time or free memory sooner. Your code, predictions and saved projects are kept.
+    - button "Continue run" [active] [ref=e219] [cursor=pointer]
+    - button "Runner settings" [ref=e220] [cursor=pointer]
+```

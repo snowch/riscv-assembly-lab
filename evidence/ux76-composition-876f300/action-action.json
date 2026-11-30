@@ -1,0 +1,268 @@
+[
+  {
+    "route": "read-bits",
+    "state": "360-light-direct",
+    "beforeScroll": 200,
+    "actionScroll": 264,
+    "learnerScroll": 64
+  },
+  {
+    "route": "hello-world",
+    "state": "360-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 47,
+    "learnerScroll": 47
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "360-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "360-light-direct",
+    "beforeScroll": 229,
+    "actionScroll": 293,
+    "learnerScroll": 64
+  },
+  {
+    "route": "read-bits",
+    "state": "360-dark-direct",
+    "beforeScroll": 200,
+    "actionScroll": 264,
+    "learnerScroll": 64
+  },
+  {
+    "route": "hello-world",
+    "state": "360-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 47,
+    "learnerScroll": 47
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "360-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "360-dark-direct",
+    "beforeScroll": 229,
+    "actionScroll": 293,
+    "learnerScroll": 64
+  },
+  {
+    "route": "read-bits",
+    "state": "768-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "768-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "768-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "768-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 36,
+    "learnerScroll": 36
+  },
+  {
+    "route": "read-bits",
+    "state": "768-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "768-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "768-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "768-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 36,
+    "learnerScroll": 36
+  },
+  {
+    "route": "read-bits",
+    "state": "1024-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "1024-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1024-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1024-light-direct",
+    "beforeScroll": 22,
+    "actionScroll": 87,
+    "learnerScroll": 65
+  },
+  {
+    "route": "read-bits",
+    "state": "1024-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "1024-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1024-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1024-dark-direct",
+    "beforeScroll": 22,
+    "actionScroll": 87,
+    "learnerScroll": 65
+  },
+  {
+    "route": "read-bits",
+    "state": "1440-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "1440-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1440-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1440-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "1440-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "1440-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1440-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1440-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "exercise-wrong-starter",
+    "beforeScroll": 562,
+    "actionScroll": 562,
+    "learnerScroll": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "exercise-repaired-0x2f",
+    "beforeScroll": 846,
+    "actionScroll": 846,
+    "learnerScroll": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "exercise-repaired-0",
+    "beforeScroll": 846,
+    "actionScroll": 846,
+    "learnerScroll": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "exercise-repaired-0xff",
+    "beforeScroll": 846,
+    "actionScroll": 846,
+    "learnerScroll": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "exercise-repaired-0x100",
+    "beforeScroll": 846,
+    "actionScroll": 846,
+    "learnerScroll": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "exercise-return-example",
+    "beforeScroll": 320,
+    "actionScroll": 320,
+    "learnerScroll": 0
+  }
+]

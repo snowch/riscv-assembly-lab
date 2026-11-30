@@ -1,0 +1,257 @@
+
+Running 27 tests using 3 workers
+
+(node:424727) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:424725) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:424726) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:424725) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:424726) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:424727) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+UX_GEOMETRY read-bits 360-light-initial {"width":360,"height":800,"editor":278,"header":41,"toolbar":100.78125,"actionGap":0,"resultGap":0,"primary":["run"],"button":40,"bits":[{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40}],"scratch":332,"overflow":0}
+UX_GEOMETRY read-bits 360-dark-initial {"width":360,"height":800,"editor":278,"header":41,"toolbar":100.78125,"actionGap":0,"resultGap":0,"primary":["run"],"button":40,"bits":[{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40}],"scratch":332,"overflow":0}
+UX_GEOMETRY read-bits 768-light-initial {"width":768,"height":1024,"editor":278,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":0,"primary":["run"],"button":40,"bits":[{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40}],"scratch":360,"overflow":0}
+COMPOSITION read-bits 360-light {"width":360,"height":800,"scroll":0,"header":113,"editorTop":736.640625,"editorHeadingTop":695.640625,"editorHeadingBottom":736.640625,"lines":2,"overflow":0,"model":{"width":332,"left":14,"top":370.21875},"copy":{"right":346,"bottom":362.21875}}
+UX_GEOMETRY read-bits 768-dark-initial {"width":768,"height":1024,"editor":278,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":0,"primary":["run"],"button":40,"bits":[{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40}],"scratch":360,"overflow":0}
+COMPOSITION one-pattern-two-readings 360-light {"width":360,"height":800,"scroll":0,"header":113,"editorTop":743.8125,"editorHeadingTop":702.8125,"editorHeadingBottom":743.8125,"lines":1,"overflow":0,"model":{"width":332,"left":14,"top":305.515625},"copy":{"right":346,"bottom":297.515625}}
+UX_GEOMETRY read-bits 1024-light-initial {"width":1024,"height":900,"editor":278,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":10,"primary":["run"],"button":40,"bits":[{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40}],"scratch":360,"overflow":0}
+COMPOSITION hello-world 360-light {"width":360,"height":800,"scroll":0,"header":113,"editorTop":437.921875,"editorHeadingTop":397.921875,"editorHeadingBottom":437.921875,"lines":10,"overflow":0,"model":null,"copy":null}
+UX_GEOMETRY read-bits 1024-dark-initial {"width":1024,"height":900,"editor":278,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":10,"primary":["run"],"button":40,"bits":[{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40}],"scratch":360,"overflow":0}
+UX_GEOMETRY read-bits 1440-light-initial {"width":1440,"height":1000,"editor":278,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":10,"primary":["run"],"button":40,"bits":[{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40}],"scratch":360,"overflow":0}
+COMPOSITION add-inside-processor 360-light {"width":360,"height":800,"scroll":0,"header":113,"editorTop":456.5,"editorHeadingTop":415.5,"editorHeadingBottom":456.5,"lines":10,"overflow":0,"model":null,"copy":{"right":346,"bottom":327.109375}}
+  ✓   1 [desktop] › tests/browser/reference-composition.spec.js:7:3 › initial reference composition 360x800 light (4.5s)
+UX_GEOMETRY read-bits 1440-dark-initial {"width":1440,"height":1000,"editor":278,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":10,"primary":["run"],"button":40,"bits":[{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40}],"scratch":360,"overflow":0}
+  ✓   3 [desktop] › tests/browser/reference-ux.spec.js:76:25 › reference geometry and one primary action: read-bits (5.3s)
+COMPOSITION read-bits 360-dark {"width":360,"height":800,"scroll":0,"header":113,"editorTop":736.640625,"editorHeadingTop":695.640625,"editorHeadingBottom":736.640625,"lines":2,"overflow":0,"model":{"width":332,"left":14,"top":370.21875},"copy":{"right":346,"bottom":362.21875}}
+UX_GEOMETRY hello-world 360-light-initial {"width":360,"height":800,"editor":360,"header":40,"toolbar":113.84375,"actionGap":0,"resultGap":0,"primary":["run"],"button":40,"bits":[],"scratch":null,"overflow":0}
+COMPOSITION one-pattern-two-readings 360-dark {"width":360,"height":800,"scroll":0,"header":113,"editorTop":743.8125,"editorHeadingTop":702.8125,"editorHeadingBottom":743.8125,"lines":1,"overflow":0,"model":{"width":332,"left":14,"top":305.515625},"copy":{"right":346,"bottom":297.515625}}
+UX_GEOMETRY hello-world 360-dark-initial {"width":360,"height":800,"editor":360,"header":40,"toolbar":113.84375,"actionGap":0,"resultGap":0,"primary":["run"],"button":40,"bits":[],"scratch":null,"overflow":0}
+UX_GEOMETRY hello-world 768-light-initial {"width":768,"height":1024,"editor":360,"header":40,"toolbar":69.84375,"actionGap":0,"resultGap":0,"primary":["run"],"button":40,"bits":[],"scratch":null,"overflow":0}
+COMPOSITION hello-world 360-dark {"width":360,"height":800,"scroll":0,"header":113,"editorTop":437.921875,"editorHeadingTop":397.921875,"editorHeadingBottom":437.921875,"lines":10,"overflow":0,"model":null,"copy":null}
+UX_GEOMETRY hello-world 768-dark-initial {"width":768,"height":1024,"editor":360,"header":40,"toolbar":69.84375,"actionGap":0,"resultGap":0,"primary":["run"],"button":40,"bits":[],"scratch":null,"overflow":0}
+UX_GEOMETRY hello-world 1024-light-initial {"width":1024,"height":900,"editor":360,"header":40,"toolbar":92.265625,"actionGap":0,"resultGap":0,"primary":["run"],"button":40,"bits":[],"scratch":null,"overflow":0}
+COMPOSITION add-inside-processor 360-dark {"width":360,"height":800,"scroll":0,"header":113,"editorTop":456.5,"editorHeadingTop":415.5,"editorHeadingBottom":456.5,"lines":10,"overflow":0,"model":null,"copy":{"right":346,"bottom":327.109375}}
+UX_GEOMETRY hello-world 1024-dark-initial {"width":1024,"height":900,"editor":360,"header":40,"toolbar":92.265625,"actionGap":0,"resultGap":0,"primary":["run"],"button":40,"bits":[],"scratch":null,"overflow":0}
+  ✓   4 [desktop] › tests/browser/reference-composition.spec.js:7:3 › initial reference composition 360x800 dark (2.9s)
+UX_GEOMETRY hello-world 1440-light-initial {"width":1440,"height":1000,"editor":360,"header":40,"toolbar":69.84375,"actionGap":0,"resultGap":0,"primary":["run"],"button":40,"bits":[],"scratch":null,"overflow":0}
+UX_GEOMETRY hello-world 1440-dark-initial {"width":1440,"height":1000,"editor":360,"header":40,"toolbar":69.84375,"actionGap":0,"resultGap":0,"primary":["run"],"button":40,"bits":[],"scratch":null,"overflow":0}
+  ✓   5 [desktop] › tests/browser/reference-ux.spec.js:76:25 › reference geometry and one primary action: hello-world (2.7s)
+COMPOSITION read-bits 768-light {"width":768,"height":1024,"scroll":0,"header":120.375,"editorTop":554.640625,"editorHeadingTop":513.640625,"editorHeadingBottom":554.640625,"lines":10,"overflow":0,"model":{"width":360,"left":391,"top":228.96875},"copy":{"right":367.96875,"bottom":406.484375}}
+UX_GEOMETRY add-inside-processor 360-light-initial {"width":360,"height":800,"editor":278,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":0,"primary":["debug"],"button":40,"bits":[],"scratch":null,"overflow":0}
+COMPOSITION one-pattern-two-readings 768-light {"width":768,"height":1024,"scroll":0,"header":120.375,"editorTop":710.90625,"editorHeadingTop":669.90625,"editorHeadingBottom":710.90625,"lines":11,"overflow":0,"model":{"width":360,"left":391,"top":228.96875},"copy":{"right":367.96875,"bottom":457.8125}}
+UX_GEOMETRY add-inside-processor 360-dark-initial {"width":360,"height":800,"editor":278,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":0,"primary":["debug"],"button":40,"bits":[],"scratch":null,"overflow":0}
+COMPOSITION hello-world 768-light {"width":768,"height":1024,"scroll":0,"header":120.375,"editorTop":362.703125,"editorHeadingTop":322.703125,"editorHeadingBottom":362.703125,"lines":14,"overflow":0,"model":null,"copy":null}
+UX_GEOMETRY add-inside-processor 768-light-initial {"width":768,"height":1024,"editor":278,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":0,"primary":["debug"],"button":40,"bits":[],"scratch":null,"overflow":0}
+UX_GEOMETRY add-inside-processor 768-dark-initial {"width":768,"height":1024,"editor":278,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":0,"primary":["debug"],"button":40,"bits":[],"scratch":null,"overflow":0}
+COMPOSITION add-inside-processor 768-light {"width":768,"height":1024,"scroll":0,"header":120.375,"editorTop":392.9375,"editorHeadingTop":351.9375,"editorHeadingBottom":392.9375,"lines":10,"overflow":0,"model":null,"copy":{"right":710.59375,"bottom":281.65625}}
+UX_GEOMETRY add-inside-processor 1024-light-initial {"width":1024,"height":900,"editor":278,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":10,"primary":["debug"],"button":40,"bits":[],"scratch":null,"overflow":0}
+  ✓   6 [desktop] › tests/browser/reference-composition.spec.js:7:3 › initial reference composition 768x1024 light (2.4s)
+UX_GEOMETRY add-inside-processor 1024-dark-initial {"width":1024,"height":900,"editor":278,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":10,"primary":["debug"],"button":40,"bits":[],"scratch":null,"overflow":0}
+UX_GEOMETRY add-inside-processor 1440-light-initial {"width":1440,"height":1000,"editor":278,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":10,"primary":["debug"],"button":40,"bits":[],"scratch":null,"overflow":0}
+UX_GEOMETRY add-inside-processor 1440-dark-initial {"width":1440,"height":1000,"editor":278,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":10,"primary":["debug"],"button":40,"bits":[],"scratch":null,"overflow":0}
+COMPOSITION read-bits 768-dark {"width":768,"height":1024,"scroll":0,"header":120.375,"editorTop":554.640625,"editorHeadingTop":513.640625,"editorHeadingBottom":554.640625,"lines":10,"overflow":0,"model":{"width":360,"left":391,"top":228.96875},"copy":{"right":367.96875,"bottom":406.484375}}
+  ✓   7 [desktop] › tests/browser/reference-ux.spec.js:76:25 › reference geometry and one primary action: add-inside-processor (2.7s)
+COMPOSITION one-pattern-two-readings 768-dark {"width":768,"height":1024,"scroll":0,"header":120.375,"editorTop":710.90625,"editorHeadingTop":669.90625,"editorHeadingBottom":710.90625,"lines":11,"overflow":0,"model":{"width":360,"left":391,"top":228.96875},"copy":{"right":367.96875,"bottom":457.8125}}
+UX_GEOMETRY one-pattern-two-readings 360-light-initial {"width":360,"height":800,"editor":300,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":0,"primary":["step"],"button":40,"bits":[{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40}],"scratch":332,"overflow":0}
+COMPOSITION hello-world 768-dark {"width":768,"height":1024,"scroll":0,"header":120.375,"editorTop":362.703125,"editorHeadingTop":322.703125,"editorHeadingBottom":362.703125,"lines":14,"overflow":0,"model":null,"copy":null}
+UX_GEOMETRY one-pattern-two-readings 360-dark-initial {"width":360,"height":800,"editor":300,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":0,"primary":["step"],"button":40,"bits":[{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40},{"width":38.5,"height":40}],"scratch":332,"overflow":0}
+UX_GEOMETRY one-pattern-two-readings 768-light-initial {"width":768,"height":1024,"editor":300,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":0,"primary":["step"],"button":40,"bits":[{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40}],"scratch":360,"overflow":0}
+COMPOSITION add-inside-processor 768-dark {"width":768,"height":1024,"scroll":0,"header":120.375,"editorTop":392.9375,"editorHeadingTop":351.9375,"editorHeadingBottom":392.9375,"lines":10,"overflow":0,"model":null,"copy":{"right":710.59375,"bottom":281.65625}}
+  ✓   8 [desktop] › tests/browser/reference-composition.spec.js:7:3 › initial reference composition 768x1024 dark (2.2s)
+UX_GEOMETRY one-pattern-two-readings 768-dark-initial {"width":768,"height":1024,"editor":300,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":0,"primary":["step"],"button":40,"bits":[{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40}],"scratch":360,"overflow":0}
+UX_GEOMETRY one-pattern-two-readings 1024-light-initial {"width":1024,"height":900,"editor":300,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":10,"primary":["step"],"button":40,"bits":[{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40}],"scratch":360,"overflow":0}
+UX_GEOMETRY one-pattern-two-readings 1024-dark-initial {"width":1024,"height":900,"editor":300,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":10,"primary":["step"],"button":40,"bits":[{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40}],"scratch":360,"overflow":0}
+COMPOSITION read-bits 1024-light {"width":1024,"height":900,"scroll":0,"header":68.375,"editorTop":505.90625,"editorHeadingTop":464.90625,"editorHeadingBottom":505.90625,"lines":10,"overflow":0,"model":{"width":360,"left":643.609375,"top":180.234375},"copy":{"right":612.890625,"bottom":344.578125}}
+UX_GEOMETRY one-pattern-two-readings 1440-light-initial {"width":1440,"height":1000,"editor":300,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":10,"primary":["step"],"button":40,"bits":[{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40}],"scratch":360,"overflow":0}
+UX_GEOMETRY one-pattern-two-readings 1440-dark-initial {"width":1440,"height":1000,"editor":300,"header":41,"toolbar":80.890625,"actionGap":0,"resultGap":10,"primary":["step"],"button":40,"bits":[{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40},{"width":42,"height":40}],"scratch":360,"overflow":0}
+  ✓   9 [desktop] › tests/browser/reference-ux.spec.js:76:25 › reference geometry and one primary action: one-pattern-two-readings (2.6s)
+COMPOSITION one-pattern-two-readings 1024-light {"width":1024,"height":900,"scroll":0,"header":68.375,"editorTop":637.53125,"editorHeadingTop":596.53125,"editorHeadingBottom":637.53125,"lines":11,"overflow":0,"model":{"width":360,"left":643.609375,"top":180.234375},"copy":{"right":612.890625,"bottom":395.90625}}
+COMPOSITION hello-world 1024-light {"width":1024,"height":900,"scroll":0,"header":68.375,"editorTop":313.96875,"editorHeadingTop":273.96875,"editorHeadingBottom":313.96875,"lines":14,"overflow":0,"model":null,"copy":null}
+COMPOSITION add-inside-processor 1024-light {"width":1024,"height":900,"scroll":0,"header":68.375,"editorTop":319.5625,"editorHeadingTop":278.5625,"editorHeadingBottom":319.5625,"lines":10,"overflow":0,"model":null,"copy":{"right":713.984375,"bottom":232.921875}}
+  ✓  10 [desktop] › tests/browser/reference-composition.spec.js:7:3 › initial reference composition 1024x900 light (2.4s)
+COMPOSITION read-bits 1024-dark {"width":1024,"height":900,"scroll":0,"header":68.375,"editorTop":505.90625,"editorHeadingTop":464.90625,"editorHeadingBottom":505.90625,"lines":10,"overflow":0,"model":{"width":360,"left":643.609375,"top":180.234375},"copy":{"right":612.890625,"bottom":344.578125}}
+COMPOSITION one-pattern-two-readings 1024-dark {"width":1024,"height":900,"scroll":0,"header":68.375,"editorTop":637.53125,"editorHeadingTop":596.53125,"editorHeadingBottom":637.53125,"lines":11,"overflow":0,"model":{"width":360,"left":643.609375,"top":180.234375},"copy":{"right":612.890625,"bottom":395.90625}}
+COMPOSITION hello-world 1024-dark {"width":1024,"height":900,"scroll":0,"header":68.375,"editorTop":313.96875,"editorHeadingTop":273.96875,"editorHeadingBottom":313.96875,"lines":14,"overflow":0,"model":null,"copy":null}
+COMPOSITION add-inside-processor 1024-dark {"width":1024,"height":900,"scroll":0,"header":68.375,"editorTop":319.5625,"editorHeadingTop":278.5625,"editorHeadingBottom":319.5625,"lines":10,"overflow":0,"model":null,"copy":{"right":713.984375,"bottom":232.921875}}
+  ✓  12 [desktop] › tests/browser/reference-composition.spec.js:7:3 › initial reference composition 1024x900 dark (1.8s)
+COMPOSITION read-bits 1440-light {"width":1440,"height":1000,"scroll":0,"header":68.375,"editorTop":512.234375,"editorHeadingTop":471.234375,"editorHeadingBottom":512.234375,"lines":10,"overflow":0,"model":{"width":360,"left":976,"top":186.5625},"copy":{"right":797.59375,"bottom":350.90625}}
+COMPOSITION one-pattern-two-readings 1440-light {"width":1440,"height":1000,"scroll":0,"header":68.375,"editorTop":643.859375,"editorHeadingTop":602.859375,"editorHeadingBottom":643.859375,"lines":11,"overflow":0,"model":{"width":360,"left":976,"top":186.5625},"copy":{"right":797.59375,"bottom":402.234375}}
+COMPOSITION hello-world 1440-light {"width":1440,"height":1000,"scroll":0,"header":68.375,"editorTop":320.296875,"editorHeadingTop":280.296875,"editorHeadingBottom":320.296875,"lines":14,"overflow":0,"model":null,"copy":null}
+COMPOSITION add-inside-processor 1440-light {"width":1440,"height":1000,"scroll":0,"header":68.375,"editorTop":325.890625,"editorHeadingTop":284.890625,"editorHeadingBottom":325.890625,"lines":10,"overflow":0,"model":null,"copy":{"right":797.59375,"bottom":239.25}}
+  ✓  13 [desktop] › tests/browser/reference-composition.spec.js:7:3 › initial reference composition 1440x1000 light (1.8s)
+COMPOSITION read-bits 1440-dark {"width":1440,"height":1000,"scroll":0,"header":68.375,"editorTop":512.234375,"editorHeadingTop":471.234375,"editorHeadingBottom":512.234375,"lines":10,"overflow":0,"model":{"width":360,"left":976,"top":186.5625},"copy":{"right":797.59375,"bottom":350.90625}}
+COMPOSITION one-pattern-two-readings 1440-dark {"width":1440,"height":1000,"scroll":0,"header":68.375,"editorTop":643.859375,"editorHeadingTop":602.859375,"editorHeadingBottom":643.859375,"lines":11,"overflow":0,"model":{"width":360,"left":976,"top":186.5625},"copy":{"right":797.59375,"bottom":402.234375}}
+COMPOSITION hello-world 1440-dark {"width":1440,"height":1000,"scroll":0,"header":68.375,"editorTop":320.296875,"editorHeadingTop":280.296875,"editorHeadingBottom":320.296875,"lines":14,"overflow":0,"model":null,"copy":null}
+COMPOSITION add-inside-processor 1440-dark {"width":1440,"height":1000,"scroll":0,"header":68.375,"editorTop":325.890625,"editorHeadingTop":284.890625,"editorHeadingBottom":325.890625,"lines":10,"overflow":0,"model":null,"copy":{"right":797.59375,"bottom":239.25}}
+  ✓  14 [desktop] › tests/browser/reference-composition.spec.js:7:3 › initial reference composition 1440x1000 dark (1.9s)
+  ✓  15 [desktop] › tests/browser/reference-composition.spec.js:70:1 › notation practice is after the first executable task and retains actual scratch answers (789ms)
+  ✘   2 [desktop] › tests/browser/number-readings.spec.js:49:1 › 2.1 scratch notation toggles do not change the genuine program; separate exercise draft (47.3s)
+(node:428075) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:428075) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  11 [desktop] › tests/browser/reference-ux.spec.js:99:1 › 2.1 visible Run to result builds current source, clears stale readings, and rejects missing checkpoint (46.0s)
+(node:428386) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:428386) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  16 [desktop] › tests/browser/number-readings.spec.js:94:1 › 2.2 model stages, actual 64-bit signed readings, comparison and independent exercise (46.0s)
+  ✘  17 [desktop] › tests/browser/reference-ux.spec.js:163:1 › phone Hello World actual output and ADD/signed instruction loop use the adjacent action (51.2s)
+(node:428844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:428844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+UX_ACTION read-bits 360-light-direct {"beforeScroll":200,"actionScroll":264,"learnerScroll":64}
+  ✘  18 [desktop] › tests/browser/reference-ux.spec.js:298:3 › direct edited reference actions 360x800 light (8.0s)
+
+
+  1) [desktop] › tests/browser/number-readings.spec.js:49:1 › 2.1 scratch notation toggles do not change the genuine program; separate exercise draft 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('#number-observation-status')
+    Expected pattern: [32m/^Actual paused PC .*at inspect_result/[39m
+    Received string:  [31m"Choose Run to result to observe this source at inspect_result."[39m
+    Timeout: 45000ms
+
+    Call log:
+    [2m  - Expect "toHaveText" with timeout 45000ms[22m
+    [2m  - waiting for locator('#number-observation-status')[22m
+    [2m    48 × locator resolved to <p role="status" id="number-observation-status">Choose Run to result to observe this source at in…</p>[22m
+    [2m       - unexpected value "Choose Run to result to observe this source at inspect_result."[22m
+
+
+       7 | const debug=async page=>{
+       8 |   await page.locator(page.url().includes("/read-bits/")?"#run":"#debug").click();
+    >  9 |   await expect(page.locator("#number-observation-status")).toHaveText(/^Actual paused PC .*at inspect_result/, {timeout:45000});
+         |                                                            ^
+      10 | };
+      11 | const stop=async page=>{
+      12 |   await page.locator("#stop").click();
+        at debug (/workspace/riscv-chapter-i-retrofit/tests/browser/number-readings.spec.js:9:60)
+        at /workspace/riscv-chapter-i-retrofit/tests/browser/number-readings.spec.js:49:3
+
+    Error Context: test-results/number-readings-2-1-scratc-ef9ee-ram-separate-exercise-draft-desktop/error-context.md
+
+  2) [desktop] › tests/browser/number-readings.spec.js:94:1 › 2.2 model stages, actual 64-bit signed readings, comparison and independent exercise 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('#number-observation-status')
+    Expected substring: [32m"Actual paused PC"[39m
+    Received string:    [31m"Start stepping or debug at inspect_result to see genuine register values."[39m
+    Timeout: 45000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 45000ms[22m
+    [2m  - waiting for locator('#number-observation-status')[22m
+    [2m    48 × locator resolved to <p role="status" id="number-observation-status">Start stepping or debug at inspect_result to see …</p>[22m
+    [2m       - unexpected value "Start stepping or debug at inspect_result to see genuine register values."[22m
+
+
+      86 |   await expect(source(page)).toHaveValue(starter);
+      87 |   await page.locator("#step").click();
+    > 88 |   await expect(page.locator("#number-observation-status")).toContainText("Actual paused PC",{timeout:45000});
+         |                                                            ^
+      89 |   for(const [reg,value] of [["t0","5"],["t1","-6"],["t2","-5"]]){
+      90 |     await page.locator("#step").click();
+      91 |     await expect(field(page,reg,"signed")).toHaveText(value);
+        at /workspace/riscv-chapter-i-retrofit/tests/browser/number-readings.spec.js:88:60
+
+    Error Context: test-results/number-readings-2-2-model--c31be-on-and-independent-exercise-desktop/error-context.md
+
+  3) [desktop] › tests/browser/reference-ux.spec.js:99:1 › 2.1 visible Run to result builds current source, clears stale readings, and rejects missing checkpoint 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('#number-observation-status')
+    Expected pattern: [32m/^Actual paused PC .*at inspect_result/[39m
+    Received string:  [31m"Choose Run to result to observe this source at inspect_result."[39m
+    Timeout: 45000ms
+
+    Call log:
+    [2m  - Expect "toHaveText" with timeout 45000ms[22m
+    [2m  - waiting for locator('#number-observation-status')[22m
+    [2m    48 × locator resolved to <p role="status" id="number-observation-status">Choose Run to result to observe this source at in…</p>[22m
+    [2m       - unexpected value "Choose Run to result to observe this source at inspect_result."[22m
+
+
+      61 |   async function runResult(t0,t2,suffix){
+      62 |     await run.click();
+    > 63 |     await expect(page.locator('#number-observation-status')).toHaveText(/^Actual paused PC .*at inspect_result/,{timeout:45000});
+         |                                                              ^
+      64 |     await expect(hex(page,'t0')).toHaveText(t0);
+      65 |     await expect(hex(page,'t2')).toHaveText(t2);
+      66 |     await expect(hex(page,'t2')).toBeInViewport();
+        at runResult (/workspace/riscv-chapter-i-retrofit/tests/browser/reference-ux.spec.js:63:62)
+        at /workspace/riscv-chapter-i-retrofit/tests/browser/reference-ux.spec.js:69:3
+
+    Error Context: test-results/reference-ux-2-1-visible-R-9a9e0--rejects-missing-checkpoint-desktop/error-context.md
+
+  4) [desktop] › tests/browser/reference-ux.spec.js:163:1 › phone Hello World actual output and ADD/signed instruction loop use the adjacent action 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('#add-observation')
+    Expected substring: [32m"Paused before ADD"[39m
+    Received string:    [31m"Running the current program…"[39m
+    Timeout: 45000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 45000ms[22m
+    [2m  - waiting for locator('#add-observation')[22m
+    [2m    48 × locator resolved to <p role="status" id="add-observation">Running the current program…</p>[22m
+    [2m       - unexpected value "Running the current program…"[22m
+
+
+      110 |   await page.goto('/lessons/add-inside-processor/');
+      111 |   await page.locator('.build-toolbar .primary').click();
+    > 112 |   await expect(page.locator('#add-observation')).toContainText('Paused before ADD',{timeout:45000});
+          |                                                  ^
+      113 |   await expect(page.locator('#add-before-t0')).toHaveText('7');
+      114 |   await expect(page.locator('#add-before-t1')).toHaveText('5');
+      115 |   await expect(page.locator('#step')).toHaveClass(/primary/);
+        at /workspace/riscv-chapter-i-retrofit/tests/browser/reference-ux.spec.js:112:50
+
+    Error Context: test-results/reference-ux-phone-Hello-W-72494-oop-use-the-adjacent-action-desktop/error-context.md
+
+  5) [desktop] › tests/browser/reference-ux.spec.js:298:3 › direct edited reference actions 360x800 light 
+
+    Test was interrupted.
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('[data-number-register="t0"] [data-read="hex"]')
+    Expected: [32m"0x000000000000003b"[39m
+    Received: [31m"—"[39m
+
+    Call log:
+    [2m  - Expect "toHaveText" with timeout 45000ms[22m
+    [2m  - waiting for locator('[data-number-register="t0"] [data-read="hex"]')[22m
+    [2m    10 × locator resolved to <code data-read="hex" aria-label="Full 64-bit hexadecimal">—</code>[22m
+    [2m       - unexpected value "—"[22m
+
+
+      186 |         await fillSource(page,source.replace('0x2a','0x3b'));
+      187 |         const y=await activate(page,'#run',ref.route,suffix);
+    > 188 |         await expect(hex(page,'t0')).toHaveText('0x000000000000003b',{timeout:45000});
+          |                                      ^
+      189 |         await expect(hex(page,'t2')).toHaveText('0x000000000000004b');
+      190 |         await directFeedback(page,ref,suffix,'#number-observation',y);
+      191 |         await page.locator('#continue').click();
+        at /workspace/riscv-chapter-i-retrofit/tests/browser/reference-ux.spec.js:188:38
+
+  4 failed
+    [desktop] › tests/browser/number-readings.spec.js:49:1 › 2.1 scratch notation toggles do not change the genuine program; separate exercise draft 
+    [desktop] › tests/browser/number-readings.spec.js:94:1 › 2.2 model stages, actual 64-bit signed readings, comparison and independent exercise 
+    [desktop] › tests/browser/reference-ux.spec.js:99:1 › 2.1 visible Run to result builds current source, clears stale readings, and rejects missing checkpoint 
+    [desktop] › tests/browser/reference-ux.spec.js:163:1 › phone Hello World actual output and ADD/signed instruction loop use the adjacent action 
+  1 interrupted
+    [desktop] › tests/browser/reference-ux.spec.js:298:3 › direct edited reference actions 360x800 light 
+  9 did not run
+  13 passed (2.0m)

@@ -1,0 +1,74 @@
+[
+  {
+    "width": 360,
+    "theme": "light",
+    "action": true,
+    "outcome": true,
+    "sourcePixels": 360,
+    "gap": 0,
+    "overflow": 0
+  },
+  {
+    "width": 360,
+    "theme": "dark",
+    "action": true,
+    "outcome": true,
+    "sourcePixels": 360,
+    "gap": 0,
+    "overflow": 0
+  },
+  {
+    "width": 768,
+    "theme": "light",
+    "action": true,
+    "outcome": true,
+    "sourcePixels": 360,
+    "gap": 0,
+    "overflow": 0
+  },
+  {
+    "width": 768,
+    "theme": "dark",
+    "action": true,
+    "outcome": true,
+    "sourcePixels": 360,
+    "gap": 0,
+    "overflow": 0
+  },
+  {
+    "width": 1024,
+    "theme": "light",
+    "action": true,
+    "outcome": true,
+    "sourcePixels": 360,
+    "gap": 0,
+    "overflow": 0
+  },
+  {
+    "width": 1024,
+    "theme": "dark",
+    "action": true,
+    "outcome": true,
+    "sourcePixels": 360,
+    "gap": 0,
+    "overflow": 0
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "action": true,
+    "outcome": true,
+    "sourcePixels": 360,
+    "gap": 0,
+    "overflow": 0
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "action": true,
+    "outcome": true,
+    "sourcePixels": 360,
+    "gap": 0,
+    "overflow": 0
+  }
+]

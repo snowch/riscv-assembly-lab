@@ -1,0 +1,278 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - link "RISC-V Assembly Lab Run assembly and C" [ref=e4] [cursor=pointer]:
+      - /url: ../../
+      - generic [ref=e5]: ≋
+      - generic [ref=e6]:
+        - text: RISC-V Assembly Lab
+        - generic [ref=e7]: Run assembly and C
+    - navigation "Site" [ref=e8]:
+      - button "Code runner Stopped" [ref=e9] [cursor=pointer]:
+        - generic:
+          - img
+        - generic [ref=e10]: Code runner
+        - generic [ref=e11]: Stopped
+      - button "App status and offline access" [ref=e12] [cursor=pointer]:
+        - generic:
+          - img
+        - generic: Offline
+      - button "Calculator" [ref=e13] [cursor=pointer]:
+        - img [ref=e14]
+        - generic [ref=e16]: Calculator
+      - button "Reference" [ref=e17] [cursor=pointer]:
+        - img [ref=e18]
+        - generic [ref=e20]: Reference
+      - button "Switch to dark theme" [ref=e21] [cursor=pointer]:
+        - generic:
+          - img
+        - generic: Theme
+  - main [ref=e23]:
+    - generic [ref=e25]:
+      - button "Course lessons" [ref=e26] [cursor=pointer]:
+        - text: Course lessons
+        - img [ref=e28]
+      - navigation "Breadcrumb" [ref=e30]:
+        - list [ref=e31]:
+          - listitem [ref=e32]:
+            - text: /
+            - link "Chapter 2 — Integer assembly" [ref=e33] [cursor=pointer]:
+              - /url: ../../#chapter-2
+          - listitem [ref=e34]:
+            - text: /
+            - generic [ref=e35]: Read bits in binary and hexadecimal
+    - heading "Read bits in binary and hexadecimal" [level=1] [ref=e37]
+    - region "Before you run" [ref=e38]:
+      - generic [ref=e39]:
+        - paragraph [ref=e40]: "Each bit is 0 or 1. Add the weights of the 1 bits to read a number. Four bits make one hexadecimal digit: 0010 is 2 and 1010 is A."
+        - paragraph [ref=e41]:
+          - code [ref=e42]: 0010 1010 = 0x2A = 42
+      - region "Eight-bit model" [ref=e43]:
+        - generic [ref=e44]:
+          - heading "Eight-bit model" [level=2] [ref=e45]
+          - button "Reset to 0x2A" [ref=e46] [cursor=pointer]
+        - paragraph [ref=e47]: Toggle bit 7. Only this model changes.
+        - paragraph [ref=e48]: Bit index / weight
+        - generic [ref=e49]:
+          - generic [ref=e50]: "7"
+          - generic [ref=e51]: "6"
+          - generic [ref=e52]: "5"
+          - generic [ref=e53]: "4"
+          - generic [ref=e54]: "3"
+          - generic [ref=e55]: "2"
+          - generic [ref=e56]: "1"
+          - generic [ref=e57]: "0"
+        - generic [ref=e58]:
+          - generic [ref=e59]: "128"
+          - generic [ref=e60]: "64"
+          - generic [ref=e61]: "32"
+          - generic [ref=e62]: "16"
+          - generic [ref=e63]: "8"
+          - generic [ref=e64]: "4"
+          - generic [ref=e65]: "2"
+          - generic [ref=e66]: "1"
+        - group "Scratch bits, highest on the left" [ref=e67]:
+          - button "Bit 7, weight 128, value 0" [ref=e68] [cursor=pointer]: "0"
+          - button "Bit 6, weight 64, value 0" [ref=e69] [cursor=pointer]: "0"
+          - button "Bit 5, weight 32, value 1" [pressed] [ref=e70] [cursor=pointer]: "1"
+          - button "Bit 4, weight 16, value 0" [ref=e71] [cursor=pointer]: "0"
+          - button "Bit 3, weight 8, value 1" [pressed] [ref=e72] [cursor=pointer]: "1"
+          - button "Bit 2, weight 4, value 0" [ref=e73] [cursor=pointer]: "0"
+          - button "Bit 1, weight 2, value 1" [pressed] [ref=e74] [cursor=pointer]: "1"
+          - button "Bit 0, weight 1, value 0" [ref=e75] [cursor=pointer]: "0"
+        - generic [ref=e76]:
+          - generic [ref=e77]:
+            - strong [ref=e78]: Binary
+            - code [ref=e79]: 0b0010 1010
+          - generic [ref=e80]:
+            - strong [ref=e81]: Hexadecimal
+            - code [ref=e82]: "0x2A"
+          - generic [ref=e83]:
+            - strong [ref=e84]: Unsigned decimal
+            - code [ref=e85]: "42"
+            - paragraph [ref=e86]: 32 + 8 + 2 = 42
+    - paragraph [ref=e87]: Choose Run to result to see t0 and t2 before exit. Compare the 64-bit hex and decimal readings.
+    - region "Code workbench" [ref=e88]:
+      - generic [ref=e89]:
+        - region "lesson.s" [ref=e90]:
+          - generic [ref=e91]:
+            - generic [ref=e92]:
+              - heading "lesson.s" [level=2] [ref=e93]
+              - button "Focus on instructions" [ref=e94] [cursor=pointer]
+              - button "Tools" [ref=e95] [cursor=pointer]
+            - generic [ref=e98]:
+              - group "Source breakpoints" [ref=e99]:
+                - generic [ref=e100]:
+                  - button "Set breakpoint at source line 1" [disabled] [ref=e102]: "1"
+                  - button "Set breakpoint at source line 2" [disabled] [ref=e104]: "2"
+                  - button "Set breakpoint at source line 3" [disabled] [ref=e106]: "3"
+                  - button "Set breakpoint at source line 4" [disabled] [ref=e108]: "4"
+                  - button "Set breakpoint at source line 5" [disabled] [ref=e110]: "5"
+                  - button "Set breakpoint at source line 6" [disabled] [ref=e112]: "6"
+                  - button "Set breakpoint at source line 7" [disabled] [ref=e114]: "7"
+                  - button "Set breakpoint at source line 8" [disabled] [ref=e116]: "8"
+                  - button "Set breakpoint at source line 9" [disabled] [ref=e118]: "9"
+                  - button "Set breakpoint at source line 10" [disabled] [ref=e120]: "10"
+                  - button "Set breakpoint at source line 11" [disabled] [ref=e122]: "11"
+              - textbox "Lesson assembly source" [ref=e123]:
+                - generic [ref=e124]: .option norvc
+                - generic [ref=e125]: .text
+                - generic [ref=e126]: .globl _start
+                - generic [ref=e127]: "_start:"
+                - generic [ref=e128]: addi t0, x0, 0x2a
+                - generic [ref=e129]: addi t2, t0, 0x10
+                - generic [ref=e130]: "inspect_result:"
+                - generic [ref=e131]: addi a0, x0, 0
+                - generic [ref=e132]: addi a7, x0, 2
+                - generic [ref=e133]: ecall
+            - generic [ref=e135]:
+              - generic [ref=e136]:
+                - button "Run to result" [disabled] [ref=e137]
+                - button "Stop" [ref=e138] [cursor=pointer]
+              - status [ref=e139]: Ready. Run to result to build and pause at inspect_result.
+        - separator "Editor width" [ref=e140]
+        - region "Actual RV64 readings" [ref=e141]:
+          - heading "Actual RV64 readings" [level=2] [ref=e142]
+          - status [ref=e143]: Choose Run to result to observe this source at inspect_result.
+          - generic [ref=e144]:
+            - generic [ref=e145]:
+              - generic [ref=e146]:
+                - strong [ref=e147]:
+                  - code [ref=e148]: t0
+                - code [ref=e149]: —
+                - generic [ref=e150]:
+                  - text: Unsigned
+                  - code [ref=e151]: —
+              - generic [ref=e152]:
+                - text: Low byte
+                - code [ref=e153]: —
+            - generic [ref=e154]:
+              - generic [ref=e155]:
+                - strong [ref=e156]:
+                  - code [ref=e157]: t2
+                - code [ref=e158]: —
+                - generic [ref=e159]:
+                  - text: Unsigned
+                  - code [ref=e160]: —
+              - generic [ref=e161]:
+                - text: Low byte
+                - code [ref=e162]: —
+          - paragraph [ref=e163]: The model uses 8 bits; these registers hold 64. Continue finishes the program; no console output is expected.
+      - generic [ref=e164]:
+        - generic [ref=e166]: Example
+        - generic [ref=e167]: Draft saves in this browser
+        - generic [ref=e168]:
+          - button "Restore starter" [ref=e169] [cursor=pointer]
+          - button "Download code" [ref=e170] [cursor=pointer]
+      - text: → →
+    - region "More model practice" [ref=e171]:
+      - group [ref=e172]:
+        - generic "Try reading more patterns" [ref=e173] [cursor=pointer]
+    - region "What the instructions do" [ref=e174]:
+      - heading "What the instructions do" [level=2] [ref=e175]
+      - paragraph [ref=e176]: The assembler reads the notation; the processor operates on the bits. At inspect_result, t0 is 42 (0x000000000000002a) and t2 is 58 (0x000000000000003a) in the starter. The second immediate 0x10 is decimal 16, not 10.
+    - generic [ref=e178]:
+      - heading "Change it and run again" [level=2] [ref=e179]
+      - paragraph [ref=e180]: "Change only the first immediate to 42, then 0b00101010. Run to result each time: does the pattern change? Try 0x3b and 0xff next. Predict t2 and compare the actual full register. Continue to finish."
+      - group [ref=e181]:
+        - generic "A hint" [ref=e182] [cursor=pointer]
+      - paragraph [ref=e183]:
+        - link "Return to the code workbench" [ref=e184] [cursor=pointer]:
+          - /url: "#workbench"
+    - generic [ref=e186]:
+      - heading "Independent exercise" [level=2] [ref=e187]
+      - paragraph [ref=e188]: The first instruction loads a count into t0. Add hexadecimal 0x10 to t0 and put the answer in t2. Keep t0 unchanged.
+      - paragraph [ref=e189]: Open the exercise draft. Change the first immediate to the input for each case. Choose Run to result. Compare t0 with the input and t2 with the full expected result. Choose Continue to finish before the next case.
+      - table "Try these fresh inputs" [ref=e190]:
+        - caption [ref=e191]: Try these fresh inputs
+        - rowgroup [ref=e192]:
+          - row "Input t0 (unchanged) Expected t2" [ref=e193]:
+            - columnheader "Input t0 (unchanged)" [ref=e194]
+            - columnheader "Expected t2" [ref=e195]
+        - rowgroup [ref=e196]:
+          - row "0x2f 0x3f" [ref=e197]:
+            - cell "0x2f" [ref=e198]:
+              - code [ref=e199]: "0x2f"
+            - cell "0x3f" [ref=e200]:
+              - code [ref=e201]: "0x3f"
+          - row "0 0x10" [ref=e202]:
+            - cell "0" [ref=e203]:
+              - code [ref=e204]: "0"
+            - cell "0x10" [ref=e205]:
+              - code [ref=e206]: "0x10"
+          - row "0xff 0x10f" [ref=e207]:
+            - cell "0xff" [ref=e208]:
+              - code [ref=e209]: "0xff"
+            - cell "0x10f" [ref=e210]:
+              - code [ref=e211]: "0x10f"
+          - row "0x100 0x110" [ref=e212]:
+            - cell "0x100" [ref=e213]:
+              - code [ref=e214]: "0x100"
+            - cell "0x110" [ref=e215]:
+              - code [ref=e216]: "0x110"
+      - group [ref=e217]:
+        - generic "A hint" [ref=e218] [cursor=pointer]
+      - paragraph [ref=e219]:
+        - button "Open independent exercise" [ref=e220] [cursor=pointer]
+        - link "Return to the code workbench" [ref=e221] [cursor=pointer]:
+          - /url: "#workbench"
+    - region "Lesson resources" [ref=e222]:
+      - group [ref=e223]:
+        - generic "Executable layout" [ref=e224] [cursor=pointer]:
+          - img [ref=e225]
+          - strong [ref=e228]: Executable layout
+          - img [ref=e230]
+      - group [ref=e232]:
+        - generic "Using the playground" [ref=e233] [cursor=pointer]:
+          - img [ref=e234]
+          - strong [ref=e237]: Using the playground
+          - img [ref=e239]
+      - group [ref=e241]:
+        - 'generic "References Base integer instructions · RV64 integer instructions · GNU assembler: RISC-V syntax · The xv6 source used by this lab" [ref=e242] [cursor=pointer]':
+          - img [ref=e243]
+          - generic [ref=e245]:
+            - strong [ref=e246]: References
+            - generic [ref=e247]: "Base integer instructions · RV64 integer instructions · GNU assembler: RISC-V syntax · The xv6 source used by this lab"
+          - img [ref=e249]
+      - link "Using the workbench" [ref=e251] [cursor=pointer]:
+        - /url: ../../using-the-workbench/
+        - img [ref=e252]
+        - generic [ref=e254]: Using the workbench
+        - img [ref=e256]
+    - generic [ref=e258]:
+      - generic [ref=e259]:
+        - checkbox "Mark lesson complete" [ref=e260]
+        - text: Mark lesson complete
+      - paragraph [ref=e261]: Saved in this browser when storage is available.
+    - navigation "Lesson navigation" [ref=e262]:
+      - link "← Previous lesson Take your program outside the lesson" [ref=e263] [cursor=pointer]:
+        - /url: ../take-program-outside/
+        - generic [ref=e264]: ← Previous lesson
+        - text: Take your program outside the lesson
+      - link "Next lesson → One pattern, two readings" [ref=e265] [cursor=pointer]:
+        - /url: ../one-pattern-two-readings/
+        - generic [ref=e266]: Next lesson →
+        - text: One pattern, two readings
+  - contentinfo [ref=e267]:
+    - paragraph [ref=e268]: Copyright © 2026 Christopher Snow
+    - generic [ref=e269]:
+      - link "Source" [ref=e270] [cursor=pointer]:
+        - /url: https://github.com/snowch/riscv-assembly-lab
+      - link "Sources and licences" [ref=e271] [cursor=pointer]:
+        - /url: ../../releases/2184e63a64d233430dd537314b2b9140367feac29c06dfd039971807de56f1e8/NOTICE.md
+      - link "Arm Assembly Lab" [ref=e272] [cursor=pointer]:
+        - /url: https://snowch.github.io/assembly-lab/
+      - link "Report a problem" [ref=e273] [cursor=pointer]:
+        - /url: https://github.com/snowch/riscv-assembly-lab/issues
+  - dialog "Code runs on your device" [ref=e274]:
+    - heading "Code runs on your device" [level=2] [ref=e275]
+    - paragraph [ref=e276]: The assembler, C compiler and xv6 emulator use this device’s CPU and memory. Preparing the tools once makes later runs faster. Each run starts a fresh machine.
+    - paragraph [ref=e277]: The prepared tools are released after 30 minutes without a run.
+    - paragraph [ref=e278]: Use Code runner in the header to change the time or free memory sooner. Your code, predictions and saved projects are kept.
+    - button "Continue run" [active] [ref=e279] [cursor=pointer]
+    - button "Runner settings" [ref=e280] [cursor=pointer]
+```

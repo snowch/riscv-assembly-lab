@@ -1,0 +1,17 @@
+
+Running 8 tests using 1 worker
+
+(node:435930) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:435930) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/browser/reference-composition.spec.js:99:3 › actual reference diagnostics 360x800 light (5.8s)
+  ✓  2 [desktop] › tests/browser/reference-composition.spec.js:99:3 › actual reference diagnostics 360x800 dark (6.1s)
+  ✓  3 [desktop] › tests/browser/reference-composition.spec.js:99:3 › actual reference diagnostics 768x1024 light (5.0s)
+  ✓  4 [desktop] › tests/browser/reference-composition.spec.js:99:3 › actual reference diagnostics 768x1024 dark (6.1s)
+  ✓  5 [desktop] › tests/browser/reference-composition.spec.js:99:3 › actual reference diagnostics 1024x900 light (5.0s)
+  ✓  6 [desktop] › tests/browser/reference-composition.spec.js:99:3 › actual reference diagnostics 1024x900 dark (4.7s)
+  ✓  7 [desktop] › tests/browser/reference-composition.spec.js:99:3 › actual reference diagnostics 1440x1000 light (5.7s)
+  ✓  8 [desktop] › tests/browser/reference-composition.spec.js:99:3 › actual reference diagnostics 1440x1000 dark (5.0s)
+
+  8 passed (44.8s)
