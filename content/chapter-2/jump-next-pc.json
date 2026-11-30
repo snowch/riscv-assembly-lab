@@ -33,10 +33,11 @@
     "A conditional branch selects a next instruction based on its operands. JAL is an unconditional PC-relative jump: its encoded offset is added to the current PC. The link register optionally retains the address of the following instruction."
   ],
   "firstRun": "Leave Before JAL to target selected and choose Start debugging. Predict the next PC, then choose Step instruction. Compare the actual next PC with target and the new t0 with after_jump.",
-  "stepTeaching": "JAL changes the PC unconditionally. Its destination register gets the address of the following machine instruction, not the jump target. JALR gets its target from a register plus an immediate, with bit zero cleared. Naming x0 discards the link.",
+  "firstLinkNote": "This program has not assigned t0 yet. Its old value is not an input to JAL; JAL overwrites it with the address of after_jump.",
+  "stepTeaching": "JAL changes the PC unconditionally. Its destination register gets the address of the following machine instruction, not the jump target. JALR adds a sign-extended immediate to its source register and then clears bit zero of the sum. Naming x0 discards the link.",
   "firstObservation": "Step the target ADDI and inspect t2=7. Step JALR and observe the PC at after_jump and t0 unchanged. Step ADDI to observe t2=10, then JAL x0 to inspect_result. Check x0=0 and t2=10, then Continue to finish.",
   "explanation": [
-    "The table distinguishes a decoded next-PC calculation from a real single-step observation. The instructions here are four bytes because .option norvc disables compressed instructions; not all RISC-V instructions are four bytes. The first JAL saves its PC + 4 in t0; the JALR uses t0 to return to after_jump without saving another link. The last JAL jumps over the target instructions without saving a link."
+    "The jump history labels decoded calculations and the next PC and link actually observed after each single step. The instructions here are four bytes because .option norvc disables compressed instructions; not all RISC-V instructions are four bytes. The first JAL saves its PC + 4 in t0; the JALR uses t0 to return to after_jump without saving another link. The last JAL jumps over the target instructions without saving a link."
   ],
   "experiment": {
     "task": "Change the target ADDI constant 7 to −4 and the after_jump ADDI constant 3 to 2. Start debugging before JAL and step the same instructions. Predict and inspect t2=−2 at inspect_result, then Continue.",

@@ -10,11 +10,11 @@ export function renderLiveStepSummary(data=null){
     node.hidden=!value;
   }
 }
-export function liveStepSummaryMarkup(){
+export function liveStepSummaryMarkup(jump = false){
   return `<section id="chapter-live-step" hidden aria-labelledby="chapter-live-step-heading">
     <h3 id="chapter-live-step-heading">Live machine step</h3>
     <div class="live-step-current"><p data-live-step="current"></p><p data-live-step="inputs"></p></div>
     <div class="live-step-last" aria-live="polite" aria-atomic="true"><p data-live-step="last"></p><p data-live-step="destination"></p></div>
-    <p data-live-step="interpretation"></p><a href="#number-observation">Detailed actual observations</a>
+    <p data-live-step="interpretation"></p><a href="${jump ? "#jump-history" : "#number-observation"}">${jump ? "Jump history" : "Detailed actual observations"}</a>
   </section>`;
 }

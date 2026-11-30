@@ -99,11 +99,24 @@ export function overflowRoles(source,build,pc) {
     t6:done(4)?"Sign of sum":"Sum sign not yet computed"
   };
 }
+// Allow wrapping between values while keeping each observed hexadecimal value whole.
+function setJumpValue(element, value) {
+  const children = value.split(/(0x[0-9a-f]+)/gi).map((part, index) => {
+    if (index % 2 === 0) return document.createTextNode(part);
+    const code = document.createElement("code");
+    code.textContent = part;
+    return code;
+  });
+  element.replaceChildren(...children);
+}
+
 export function createArithmeticObserver(root,lesson) {
   let build=null, before=null, completed=null, resultVisible=false;
   const isJump=lesson.arithmeticMode==="jump",jumpTracker=isJump?createJumpTracker():null;
   const $=id=>root.querySelector("#"+id);
   const set=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
+  const jumpHistory = isJump ? document.getElementById("jump-history") : null;
+  const stepRows = isJump ? jumpHistory.querySelector("#arithmetic-step-rows") : $("arithmetic-step-rows");
   function labelRegister(reg){return reg==="zero"?"x0":reg;}
   function rowFor(row, kind) {
     const tr=document.createElement("tr");tr.setAttribute("role","row");
@@ -115,16 +128,26 @@ export function createArithmeticObserver(root,lesson) {
     ]).entries()) {
       const td=document.createElement("td");td.setAttribute("role","cell");
       const label=document.createElement("span");label.className="arith-mobile-label";label.setAttribute("aria-hidden","true");label.textContent=headings[index];
-      td.append(label,document.createTextNode(value));tr.append(td);
+      if (isJump) {
+        const reading = document.createElement("span");
+        setJumpValue(reading, value);
+        td.append(label, reading);
+      } else td.append(label, document.createTextNode(value));
+      tr.append(td);
     }
     return tr;
   }
   return view=>{
     root.hidden=view.context.id!==lesson.id;
+    if (jumpHistory) jumpHistory.hidden = root.hidden;
     if(root.hidden||view.stale||!view.build||["Stopped","Error","Finished","Earlier result"].includes(view.badge)){
       build=before=completed=null;
     }
-    if(root.hidden){renderLiveStepSummary();return;}
+    if (root.hidden) {
+      if (jumpTracker) jumpTracker({...view, build: null}, false);
+      renderLiveStepSummary();
+      return;
+    }
     if(view.build!==build&&!view.stale&&!["Stopped","Error","Finished","Earlier result"].includes(view.badge)){
       build=view.build;before=completed=null;
     }
@@ -160,9 +183,40 @@ export function createArithmeticObserver(root,lesson) {
     set(active,line>0?`Source line ${line}: ${(view.buildSource.split("\n")[line-1]?.trim()??"Source unavailable")}`:"No active mapped source line.");
     const jump=jumpTracker?.(view,live)??{rows:[],pending:null};
     const pending=!isJump&&current&&!atResult?actualArithmeticStep(current,view.state):null;
-    $("arithmetic-step-rows").replaceChildren(...(isJump?[...jump.rows,jump.pending].filter(Boolean).slice(-3).map(row=>rowFor(row,"")):live?[completed&&rowFor(completed,"Last step"),pending&&rowFor(pending,"Before")].filter(Boolean):[]));
-    $("arithmetic-no-step").hidden=Boolean(live&&(isJump?(jump.rows.length||jump.pending):(completed||pending)));
-    set($("arithmetic-no-step"),isJump?"Step a linked JAL or JALR to observe actual next PC and link.":atResult?"Reached inspect_result without an observed single arithmetic step immediately before it.":live?"No arithmetic operand mapping for this pause. Inspect the actual machine instructions using Tools → Debugger.":"Step a mapped arithmetic instruction to compare genuine input and destination values.");
+    let jumpNote = "";
+    const lastJump = jump.rows.at(-1);
+    if (isJump) {
+      const recent = [...jump.rows, jump.pending].filter(Boolean).slice(-3);
+      stepRows.replaceChildren(...recent.map(row => rowFor(row, "")));
+      jumpHistory.querySelector("#jump-step-table").hidden = recent.length === 0;
+      const link = jump.pending ?? lastJump;
+      // This explanation describes the untouched example and its linked first JAL.
+      const firstLine = jumpSourceLine(lesson.starter);
+      const firstJump = build?.disassembly.find(i => i.sourceLine - build.lineOffset === firstLine);
+      if (link && view.buildSource === lesson.starter && firstJump &&
+          link.pc === BigInt(firstJump.address)) jumpNote = lesson.firstLinkNote;
+      $("jump-active-link").hidden = !link || atResult;
+      $("jump-first-link-note").hidden = !jumpNote || atResult;
+      if (link) {
+        const values = jumpRowValues(link);
+        set($("jump-active-label"), jump.pending ? "Current jump link" : "Last captured jump link");
+        setJumpValue($("jump-active-next"), "Actual next PC · " + values[2]);
+        setJumpValue($("jump-active-values"), values[3]);
+      } else {
+        set($("jump-active-next"), "");
+        set($("jump-active-values"), "");
+      }
+    } else {
+      stepRows.replaceChildren(...(live ? [
+        completed && rowFor(completed, "Last step"), pending && rowFor(pending, "Before"),
+      ].filter(Boolean) : []));
+      $("arithmetic-no-step").hidden = Boolean(live && (completed || pending));
+      set($("arithmetic-no-step"), atResult
+        ? "Reached inspect_result without an observed single arithmetic step immediately before it."
+        : live
+          ? "No arithmetic operand mapping for this pause. Inspect the actual machine instructions using Tools → Debugger."
+          : "Step a mapped arithmetic instruction to compare genuine input and destination values.");
+    }
     const evidence=live?derivedBitEvidence(lesson.arithmeticMode,completed)??derivedBitEvidence(lesson.arithmeticMode,pending):null;
     if($("arithmetic-bit-evidence"))renderBitEvidence($("arithmetic-bit-evidence"),evidence);
     const lastEvidence=live&&completed?derivedBitEvidence(lesson.arithmeticMode,completed):null;
@@ -175,14 +229,23 @@ export function createArithmeticObserver(root,lesson) {
     else if(lastEvidence?.kind==="compare")interpretation=lastEvidence.reading+" comparison; destination is an ordinary register.";
     else if(completed?.operation==="sltu")interpretation="Unsigned comparison; destination is an ordinary register, not a flag.";
     const operands=step=>step.inputs.map(i=>labelRegister(i.name)+" = "+i.value).join("; ");
-    const lastJump=jump.rows.at(-1);
-    renderLiveStepSummary(live&&!atResult&&isJump?{current:"Current PC "+view.pc+" · "+(current?.text??"No mapped instruction"),inputs:`Actual t2 = ${registerReading(view.state.registers.t2).signed} · t0 = ${registerReading(view.state.registers.t0).hex} · x0 = ${registerReading(view.state.registers.zero).unsigned}.`+(jump.pending?" Decoded: "+jump.pending.rule+"; "+jump.pending.linkRule:""),last:lastJump?"Last captured jump: "+lastJump.instruction:"",destination:lastJump?"Actual next PC "+jumpRowValues(lastJump)[2]+" · "+jumpRowValues(lastJump)[3]:"",interpretation:jump.pending?"Actual next PC is not observed until Step instruction.":""}:live&&!atResult?{
+    const jumpSummary = {
+      current: "Current PC " + view.pc + " · " + (current?.text ?? "No mapped instruction"),
+      inputs: live && isJump
+        ? `Actual t2 = ${registerReading(view.state.registers.t2).signed} · t0 = ${registerReading(view.state.registers.t0).hex} · x0 = ${registerReading(view.state.registers.zero).unsigned}.` +
+          (jump.pending ? " Decoded · " + jump.pending.rule + ". " + jump.pending.linkRule : "")
+        : "",
+      last: lastJump ? "Last captured jump: " + lastJump.instruction : "",
+      destination: lastJump ? "Actual next PC " + jumpRowValues(lastJump)[2] + " · " + jumpRowValues(lastJump)[3] : "",
+      interpretation: jumpNote || (jump.pending ? "Actual next PC is observed after Step instruction." : ""),
+    };
+    renderLiveStepSummary(live && !atResult ? (isJump ? jumpSummary : {
       current:"Current: "+(current?.text??("PC "+view.pc)),
       inputs:pending?"Actual inputs: "+operands(pending)+" · old "+labelRegister(pending.destination)+" = "+pending.before:"No mapped arithmetic operands at this pause; use Tools → Debugger.",
       last:completed?"Last actual step: "+completed.instruction:"",
       destination:completed?labelRegister(completed.destination)+": "+completed.before+" → "+completed.after:"",
-      interpretation
-    }:null);
+      interpretation,
+    }) : null);
     const roles=live&&lesson.arithmeticMode==="overflow"?overflowRoles(view.buildSource,build,pc):{};
     for(const row of root.querySelectorAll("[data-number-register],[data-result-register]")){
       const reg=row.dataset.numberRegister??row.dataset.resultRegister;

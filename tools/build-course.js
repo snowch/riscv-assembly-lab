@@ -231,7 +231,7 @@ ${opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-
   <p>${inline(lesson.firstRun)}</p>${independent || (numberReadings && !lesson.arithmeticMode) ? `<p>${inline(lesson.firstObservation)}</p>` : ""}
  </section>\n` : ""} ${workbenchMarkup(lesson, {
    identity: toolCopy.identity,
-   liveSummary: lesson.arithmeticMode ? liveStepSummaryMarkup() : "",
+   liveSummary: lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode === "jump") : "",
    feedback: toolCopy.lessonFeedback,
    sourceControls: (focus || numberReadings ? `<section id="source-folding" aria-label="Source folding">
     <button type="button" id="focus-source" aria-pressed="false" aria-controls="source-editor">Focus on instructions</button>
