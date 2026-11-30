@@ -102,3 +102,14 @@
 
 #arithmetic-result .arith-register-table th:first-child{width:42%;}
 .arithmetic-next-action{font-size:.88rem;margin:.55rem 0;}
+
+#arithmetic-bit-evidence{border:1px solid var(--border);border-radius:.5rem;padding:.55rem;margin:.6rem 0;min-width:0;}
+#arithmetic-bit-evidence p{font-size:.86rem;overflow-wrap:anywhere;margin:.45rem 0;}
+.bit-evidence-table caption{text-align:left;font-size:.84rem;font-weight:650;margin:.35rem 0;}
+.arithmetic-observation .bit-evidence-table th,.arithmetic-observation .bit-evidence-table td{padding:.25rem .12rem;text-align:center;font-size:.78rem;}
+.arithmetic-observation .bit-evidence-table th:first-child{width:28%;text-align:left;}
+.bit-evidence-table td{font-family:var(--mono,monospace);}
+
+.arithmetic-observation .word-evidence td,.arithmetic-observation .compare-evidence td{white-space:pre-line;text-align:left;}
+.arithmetic-observation .word-evidence th:first-child{width:27%;}
+.arithmetic-observation .compare-evidence th:first-child{width:31%;}

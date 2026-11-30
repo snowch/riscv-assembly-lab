@@ -96,6 +96,38 @@
     "unit": "2.4"
   },
   {
+    "id": "word-results",
+    "title": "32-bit arithmetic in 64-bit registers",
+    "summary": "Compare W arithmetic with full-width arithmetic and observe sign extension.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.5"
+  },
+  {
+    "id": "change-selected-bits",
+    "title": "Change selected bits with masks",
+    "summary": "Keep, set, clear and toggle selected bits in a register.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.6"
+  },
+  {
+    "id": "shift-and-sign",
+    "title": "Shift left, shift right and preserve the sign",
+    "summary": "Observe discarded bits, zero-fill and sign-fill using real shift instructions.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.7"
+  },
+  {
+    "id": "compare-same-bits",
+    "title": "Compare the same bits as signed and unsigned",
+    "summary": "Compare actual signed and unsigned operands and ordinary 0/1 results.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.8"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",

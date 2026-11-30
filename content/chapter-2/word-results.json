@@ -1,0 +1,134 @@
+{
+  "id": "word-results",
+  "module": "chapter-2",
+  "title": "32-bit arithmetic in 64-bit registers",
+  "summary": "Compare W arithmetic with full-width arithmetic and observe sign extension.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "zero"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "word",
+  "arithmeticResults": [
+    "t2",
+    "t3",
+    "t4",
+    "t5"
+  ],
+  "foldSource": true,
+  "chapterStartBreakpoint": {
+    "instruction": "addw t2,t0,t1",
+    "label": "Before ADDW"
+  },
+  "before": [
+    "W instructions operate on 32-bit portions of 64-bit registers, not a separate register file."
+  ],
+  "firstRun": "Leave Before ADDW selected. Choose Start debugging. Predict the low 32 bits, step ADDW and inspect t2.",
+  "stepTeaching": "ADDW keeps the low 32 bits of the sum, then copies bit 31 into bits 63–32. ADD keeps the low 64 bits. Both write a full 64-bit register. SUBW and ADDIW use the same result-width rule.",
+  "firstObservation": "Step ADD and compare t3 with t2. Then step SUBW and ADDIW. At inspect_result compare the actual full patterns and low-word/high-word groups. Continue to finish; stdout is normally empty.",
+  "explanation": [
+    "The default t2 is 0xffffffff80000000, t3 is 0x0000000080000000, t4 is 0x000000007ffffffe and t5 is 0x000000007fffffff. The inputs remain unchanged.",
+    "W instructions ignore high input bits. The low word is the 32-bit result; the high word repeats its bit 31. ADDIW has a signed 12-bit immediate −2048..2047, not an unsigned immediate range. No flags are read or written."
+  ],
+  "experiment": {
+    "task": "Edit the two visible li operands for each case. Select At inspect_result, debug, compare t2–t5 and unchanged t0/t1, then Continue.",
+    "hint": "Compare the full actual hexadecimal patterns at inspect_result. The case table gives expected readings, not execution output."
+  },
+  "workedCases": {
+    "columns": [
+      "Input t0",
+      "Input t1",
+      "ADDW t2",
+      "ADD t3",
+      "SUBW t4",
+      "ADDIW t5"
+    ],
+    "rows": [
+      [
+        "0x7fffffff",
+        "1",
+        "0xffffffff80000000",
+        "0x0000000080000000",
+        "0x000000007ffffffe",
+        "0x000000007fffffff"
+      ],
+      [
+        "0x12345678ffffffff",
+        "1",
+        "0",
+        "0x1234567900000000",
+        "0xfffffffffffffffe",
+        "0xffffffffffffffff"
+      ],
+      [
+        "0x80000000",
+        "1",
+        "0xffffffff80000001",
+        "0x80000001",
+        "0x7fffffff",
+        "0xffffffff80000000"
+      ]
+    ]
+  },
+  "followups": [],
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent exercise",
+      "sourceFile": "word-results-exercise.s",
+      "task": "Write the sign-extended low-32-bit sum into t2. Preserve t0 and t1.",
+      "hint": "Repair ADD to use the W result-width rule. Equivalent valid arithmetic is accepted.",
+      "caseColumns": [
+        "Input t0",
+        "Input t1",
+        "Expected t2"
+      ],
+      "caseInstructions": "Open the independent exercise, repair the visible instructions, and edit the visible li input operands for each case. Select At inspect_result, choose Start debugging and compare the actual registers with the expected results, including unchanged inputs and x0. Choose Continue to finish every run; stdout is normally empty.",
+      "cases": [
+        [
+          "0x7fffffff",
+          "1",
+          "0xffffffff80000000"
+        ],
+        [
+          "0xffffffff",
+          "1",
+          "0"
+        ],
+        [
+          "0x1234567800000000",
+          "2",
+          "2"
+        ],
+        [
+          "0x80000000",
+          "0",
+          "0xffffffff80000000"
+        ],
+        [
+          "-1",
+          "-1",
+          "0xfffffffffffffffe"
+        ],
+        [
+          "3",
+          "4",
+          "7"
+        ]
+      ]
+    }
+  }
+}

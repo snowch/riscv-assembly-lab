@@ -1,0 +1,173 @@
+{
+  "id": "shift-and-sign",
+  "module": "chapter-2",
+  "title": "Shift left, shift right and preserve the sign",
+  "summary": "Observe discarded bits, zero-fill and sign-fill using real shift instructions.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "zero"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "shift",
+  "arithmeticResults": [
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6"
+  ],
+  "foldSource": true,
+  "chapterStartBreakpoint": {
+    "instruction": "sll t2,t0,t1",
+    "label": "Before SLL"
+  },
+  "before": [
+    "A shift moves the bits of a 64-bit register. Bits that leave its width are discarded."
+  ],
+  "firstRun": "Leave Before SLL selected. Choose Start debugging. Predict t2, step SLL, then compare the right shifts.",
+  "stepTeaching": "Logical right fills with zeros. Arithmetic right copies the original sign bit. Left shifts fill with zeros and discard bits that leave the 64-bit register. The register shift count uses only the low six bits of rs2; an immediate shift count must be 0–63.",
+  "firstObservation": "Step SRL and SRA and compare t3 and t4; then step SRLI and SRAI. Read the actual high and low bit windows with the middle omitted, and the derived fill and discard explanation. Continue at inspect_result; stdout is normally empty.",
+  "explanation": [
+    "Default t2=0xffffffffffffffe0, t3=t5=0x3ffffffffffffffe, t4=t6=0xfffffffffffffffe. Register counts 0 and 64 both give effective zero, 65 gives 1. The immediate examples still use 2.",
+    "For −9 shifted right arithmetically by 2, the result is −3. Arithmetic right shift rounds negative division by powers of two toward minus infinity; DIV rounds toward zero. They are not universally equivalent."
+  ],
+  "experiment": {
+    "task": "Edit t0 and t1 for each case. Select At inspect_result, debug and compare t2–t6. The final immediate shifts always use count 2. Continue every run.",
+    "hint": "Compare the full actual hexadecimal patterns at inspect_result. The case table gives expected readings, not execution output."
+  },
+  "workedCases": {
+    "columns": [
+      "Input t0",
+      "Count t1",
+      "SLL t2",
+      "SRL t3",
+      "SRA t4"
+    ],
+    "rows": [
+      [
+        "-8",
+        "2",
+        "0xffffffffffffffe0",
+        "0x3ffffffffffffffe",
+        "0xfffffffffffffffe"
+      ],
+      [
+        "8",
+        "2",
+        "32",
+        "2",
+        "2"
+      ],
+      [
+        "-9",
+        "2",
+        "-36",
+        "0x3ffffffffffffffd",
+        "-3"
+      ],
+      [
+        "-8",
+        "0",
+        "-8",
+        "0xfffffffffffffff8",
+        "-8"
+      ],
+      [
+        "-8",
+        "64",
+        "-8",
+        "0xfffffffffffffff8",
+        "-8"
+      ],
+      [
+        "1",
+        "63",
+        "0x8000000000000000",
+        "0",
+        "0"
+      ],
+      [
+        "-8",
+        "65",
+        "-16",
+        "0x7ffffffffffffffc",
+        "-4"
+      ]
+    ]
+  },
+  "followups": [
+    {
+      "title": "Try the immediate form",
+      "task": "Restore starter inputs. Replace SLL with slli t2,t0,2. Select At inspect_result and debug. Try immediate counts 0 and 63. Next edit the immediate to 64 and choose Build & Run; read the actual assembler diagnostic. Undo the last edit and rebuild, then debug at inspect_result and Continue.",
+      "hint": "RV64 register counts use the low six bits; an encoded shift immediate must be in range 0–63."
+    }
+  ],
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent exercise",
+      "sourceFile": "shift-and-sign-exercise.s",
+      "task": "Write logical right in t2 and arithmetic right in t3. Preserve both inputs.",
+      "hint": "Use SRL for zero-fill; SRA for sign-fill.",
+      "caseColumns": [
+        "Input t0",
+        "Count t1",
+        "Expected t2",
+        "Expected t3"
+      ],
+      "caseInstructions": "Open the independent exercise, repair the visible instructions, and edit the visible li input operands for each case. Select At inspect_result, choose Start debugging and compare the actual registers with the expected results, including unchanged inputs and x0. Choose Continue to finish every run; stdout is normally empty.",
+      "cases": [
+        [
+          "-9",
+          "2",
+          "0x3ffffffffffffffd",
+          "0xfffffffffffffffd"
+        ],
+        [
+          "8",
+          "2",
+          "2",
+          "2"
+        ],
+        [
+          "-1",
+          "63",
+          "1",
+          "0xffffffffffffffff"
+        ],
+        [
+          "0x8000000000000000",
+          "1",
+          "0x4000000000000000",
+          "0xc000000000000000"
+        ],
+        [
+          "-8",
+          "64",
+          "0xfffffffffffffff8",
+          "0xfffffffffffffff8"
+        ],
+        [
+          "-8",
+          "65",
+          "0x7ffffffffffffffc",
+          "0xfffffffffffffffc"
+        ]
+      ]
+    }
+  }
+}
