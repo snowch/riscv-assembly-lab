@@ -29,28 +29,26 @@
     "label": "Before the ADD",
     "includeResult": true
   },
-  "before": [
-    "Here .option norvc asks the assembler not to emit compressed instructions. The full register width (64 bits) is not the instruction length (32 bits here)."
-  ],
-  "firstRun": "Leave Before the ADD selected. Choose Start debugging. Look at the actual four bytes and word. Select each field to read its bit range and meaning. Predict which register changes, then choose Step instruction and compare the observed destination and current PC.",
+  "before": [],
+  "firstRun": "Leave Before the ADD selected. Choose Start debugging. Look at the actual four bytes and word. On a phone, open Detailed actual observations to reach the fields. Select each field to read its bit range and meaning. Predict which register changes, then choose Step instruction and compare the observed destination and current PC.",
   "firstObservation": "At inspect_result, check that t2 is 12, t0 and t1 are unchanged, t3 is 77, t4 is 55, and x0 remains zero. Choose Continue to finish. The console is normally empty.",
   "explanation": [
     "The assembler encodes an ADD as a 32-bit R-format instruction. The bytes in memory are stored least-significant byte first on this target. Reading the word from bit 31 down to bit 0 gives the six fields shown in the workbench. The opcode and function fields select the operation; the three register fields identify the two sources and the destination.",
     "The instruction contains register numbers, not the values 7 and 5. The processor reads those values from its registers when it executes the instruction. Here .option norvc asks the assembler not to emit compressed instructions. The full register width (64 bits) is not the instruction length (32 bits here)."
   ],
   "experiment": {
-    "task": "Change the ADD destination to t3. Rebuild, pause and select rd: its value changes from 7 to 28 (word 0x00628e33). Step: t3 becomes 12 and t2 stays 99. Restore the starter, swap the two ADD source registers, and repeat. The word is 0x005303b3; the sum stays 12.",
+    "task": "Change the ADD destination to t3. Choose Start debugging again and select rd: its value changes from 7 to 28 (word 0x00628e33). Step: t3 becomes 12 and t2 stays 99. Restore the starter, swap the two ADD source registers, and choose Start debugging again. The word is 0x005303b3; the sum stays 12.",
     "hint": "rs1 and rs2 identify the register numbers; the values are read at execution."
   },
   "followups": [
     {
       "title": "Change values without changing the instruction",
-      "task": "Restore the starter. Change only the first two ADDI constants to 3 and 9, then to 3 and 8. Rebuild and step ADD for each case. Compare the actual word (0x006283b3 in both cases) and t2 (12 then 11).",
+      "task": "Restore the starter. Change only the first two ADDI constants to 3 and 9, then to 3 and 8. Choose Start debugging again and step ADD for each case. Compare the actual word (0x006283b3 in both cases) and t2 (12 then 11).",
       "hint": "The ADD contains register numbers, not their contents."
     },
     {
       "title": "Discard a destination",
-      "task": "Restore the starter. Change the ADD destination to x0. Rebuild and pause; expect word 0x00628033 and rd=0. Step and observe x0=0 and t2=99.",
+      "task": "Restore the starter. Change the ADD destination to x0. Choose Start debugging again; expect word 0x00628033 and rd=0. Step and observe x0=0 and t2=99.",
       "hint": "x0 discards writes."
     },
     {

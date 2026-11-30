@@ -40,6 +40,7 @@ test("actual linked R-format fields, keyboard selection, genuine step and unsupp
   await page.goto("/lessons/read-add-bits/");
   await expect(el(page,"source")).toHaveValue(starter);await expect(el(page,"focus-source")).toHaveAttribute("aria-pressed","false");
   await debug(page);await expect(el(page,"encoding-word")).toHaveText("0x006283b3");
+  await expect(el(page,"chapter-live-step")).toContainText("word 0x006283b3");
   await expect(page.locator("[data-encoding-byte] dd")).toHaveText(["b3","83","62","00"]);
   await expect(fields(page).locator("[data-bits]")).toHaveText(["0000000","00110","00101","000","00111","0110011"]);
   await expect(reg(page,"t2")).toHaveText("99");const current=await el(page,"encoding-current").textContent();
@@ -52,6 +53,7 @@ test("actual linked R-format fields, keyboard selection, genuine step and unsupp
   await step(page);await expect(el(page,"encoding-step")).toBeVisible();
   await expect(el(page,"encoding-detail-title")).toContainText("Last captured ADD");
   await expect(el(page,"encoding-current")).toContainText("addi");
+  await expect(el(page,"chapter-live-step")).toContainText("The current PC is now at ADDI. The captured ADD's bytes remain below.");
   await expect(el(page,"encoding-last-destination")).toContainText("0x0000000000000063 (99) → 0x000000000000000c (12)");
   for(const [r,v] of Object.entries({t0:7,t1:5,t2:12,t3:77,t4:55,zero:0}))await expect(reg(page,r)).toHaveText(String(v));
   const [from,to]=(await el(page,"encoding-last-pc").textContent()).split(" → ").map(BigInt);expect(to-from).toBe(4n);

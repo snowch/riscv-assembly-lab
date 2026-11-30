@@ -48,3 +48,12 @@
   .encoding-fields button{display:grid;grid-template-rows:1.2rem 2.25rem 1.15rem 1.15rem 1.05rem;align-items:center;justify-items:center;justify-content:stretch;gap:.2rem;}
   .encoding-fields [data-selected]{grid-row:5;}
 }
+@container (min-width:481px){
+  .encoding-format-i{grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));}
+}
+#encoding-immediate{border:1px solid var(--border);border-radius:.5rem;padding:.65rem;margin:.7rem 0;}
+#encoding-immediate h4{margin-top:0;}
+#encoding-immediate p{margin-bottom:0;}
+.encoding-observation p:empty{display:none;}
+/* The split immediate labels must stay on one line within the compact strip. */
+.encoding-format-s strong,.encoding-format-i strong{font-size:.78rem;white-space:nowrap;}

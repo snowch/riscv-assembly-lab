@@ -184,6 +184,14 @@
     "unit": "3.1"
   },
   {
+    "id": "read-immediate-offsets",
+    "title": "Read I-format immediates and S-format offsets",
+    "summary": "Decode actual linked ADDI, LD and SD bytes; follow signed offsets to byte addresses and verify actual readbacks.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.2"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",
