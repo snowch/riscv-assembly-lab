@@ -1,6 +1,6 @@
 import { liveStepSummaryMarkup } from "../site/course/live-step-summary.js";
 import { branchReferenceMarkup } from "./branch-reference-markup.js";
-import { scratchMarkup, chapterSourceControls, numberObservationMarkup, numberPracticeMarkup, caseTable } from "./number-readings-markup.js";
+import { scratchMarkup, scratchPracticeMarkup, chapterSourceControls, numberObservationMarkup, numberPracticeMarkup, caseTable } from "./number-readings-markup.js";
 import { addReferenceMarkup, addEncodingMarkup } from "./add-reference-markup.js";
 // Copyright © 2026 Christopher Snow
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -120,9 +120,10 @@ function document(
     script = "../../course/lesson.js",
     data = "",
     styles = [],
+    composition = false,
   } = {},
 ) {
-  return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#087e72"><meta name="description" content="Learn RISC-V by writing and running real assembly and C in your browser."><title>${escape(title)} · RISC-V Assembly Lab</title><link rel="icon" href="${prefix}icon.svg" type="image/svg+xml"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}course/course.css"><link rel="stylesheet" href="${prefix}course/debugger.css"><link rel="stylesheet" href="${prefix}course/workbench.css">${styles.filter(path=>!path.endsWith("/reference-workbench.css")).map((path) => `<link rel="stylesheet" href="${escape(path)}">`).join("")}<link rel="stylesheet" href="${prefix}playground/playground.css"><link rel="stylesheet" href="${prefix}course/unified-workspace.css">${styles.filter(path=>path.endsWith("/reference-workbench.css")).map(path=>`<link rel="stylesheet" href="${escape(path)}">`).join("")}<link rel="stylesheet" href="${prefix}course/calculator.css"><link rel="stylesheet" href="${prefix}course/instruction-reference.css"><link rel="stylesheet" href="${prefix}course-style.css"><link rel="stylesheet" href="${prefix}course/navigation.css"><link rel="stylesheet" href="${prefix}app-status.css"><link rel="stylesheet" href="${prefix}runtime-recovery.css"><script type="module" src="${prefix}runner-controls.mjs"></script><script type="module" src="${prefix}course/instruction-reference.js"></script><script type="module" src="${prefix}course/calculator.js"></script><script type="module" src="${script}"></script></head><body class="course-page">${header(prefix)}${body}${footer(prefix)}${data}</body></html>\n`
+  return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#087e72"><meta name="description" content="Learn RISC-V by writing and running real assembly and C in your browser."><title>${escape(title)} · RISC-V Assembly Lab</title><link rel="icon" href="${prefix}icon.svg" type="image/svg+xml"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}course/course.css"><link rel="stylesheet" href="${prefix}course/debugger.css"><link rel="stylesheet" href="${prefix}course/workbench.css">${styles.filter(path=>!path.endsWith("/reference-workbench.css")).map((path) => `<link rel="stylesheet" href="${escape(path)}">`).join("")}<link rel="stylesheet" href="${prefix}playground/playground.css"><link rel="stylesheet" href="${prefix}course/unified-workspace.css">${styles.filter(path=>path.endsWith("/reference-workbench.css")).map(path=>`<link rel="stylesheet" href="${escape(path)}">`).join("")}<link rel="stylesheet" href="${prefix}course/calculator.css"><link rel="stylesheet" href="${prefix}course/instruction-reference.css"><link rel="stylesheet" href="${prefix}course-style.css"><link rel="stylesheet" href="${prefix}course/navigation.css"><link rel="stylesheet" href="${prefix}app-status.css"><link rel="stylesheet" href="${prefix}runtime-recovery.css">${composition?`<link rel="stylesheet" href="${prefix}course/reference-composition.css">`:""}<script type="module" src="${prefix}runner-controls.mjs"></script><script type="module" src="${prefix}course/instruction-reference.js"></script><script type="module" src="${prefix}course/calculator.js"></script><script type="module" src="${script}"></script></head><body class="course-page${composition?" reference-composition":""}">${header(prefix)}${body}${footer(prefix)}${data}</body></html>\n`
     .split("\n")
     .map((line) => line.trimEnd())
     .join("\n");
@@ -219,18 +220,24 @@ for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo
   if(lesson.id==="one-pattern-two-readings"){lesson.referenceShell="step";lesson.referenceStart="step";}
   if(addReference){lesson.referenceShell="step";lesson.referenceStart="debug";}
   const opening = openingIndex > 0 || numberReadings;
+  const composition = Boolean(lesson.referenceShell);
+  if (composition) lesson.referenceComposition = true;
+  const notation = lesson.id === "read-bits";
+  const signedReference = lesson.id === "one-pattern-two-readings";
+  const compactIntro = composition ? `<section class="reference-introduction${numberReadings?' reference-introduction-model':''}" aria-label="Before you run"><div class="reference-introduction-copy">${notation?paragraphs(lesson.before)+'<p class="reference-worked-notation"><code>0010 1010 = 0x2A = 42</code></p>':signedReference?'<p>Same bits, two readings: the leftmost weight is +128 unsigned or −128 signed. To negate +5, flip the eight bits and add one.</p>':'<p>ADD reads t0 and t1, adds their values and writes the result to t2. The destination comes first.</p>'}</div>${numberReadings?scratchMarkup(lesson):""}</section>` : "";
+  const compactTask = notation?lesson.firstRun:signedReference?"Choose Start stepping, then Step instruction three times. Compare the signed and full hex readings.":"Choose Start debugging (Before ADD). Predict t2, then Step instruction once and compare the actual sum.";
   lesson.ui = {
     stack: index >= lessons.findIndex((l) => l.id === "calls-and-returns"),
     signed: numberReadings || index >= lessons.findIndex((l) => l.id === "signed-readings"),
     hex: numberReadings || index >= lessons.findIndex((l) => l.id === "hexadecimal"),
   };
-  const body = `<div class="course-layout"><main id="main"${opening ? ' class="machine-lesson"' : ""}>${courseNavigation.navigation(lesson.id)}<div class="intro"><h1>${escape(lesson.title)}</h1><p>${inline(lesson.summary)}</p>${lesson.id === "addition" ? '<p class="optional-guide">Optional guide: <a href="../../using-the-workbench/">Using the workbench</a></p>' : ""}</div>
+  const body = `<div class="course-layout"><main id="main"${opening ? ' class="machine-lesson"' : ""}>${courseNavigation.navigation(lesson.id)}<div class="intro"><h1>${escape(lesson.title)}</h1>${composition?"":`<p>${inline(lesson.summary)}</p>`}${lesson.id === "addition" ? '<p class="optional-guide">Optional guide: <a href="../../using-the-workbench/">Using the workbench</a></p>' : ""}</div>
  ${lesson.id === "riscv-and-arm" ? transferGuideMarkup(transferGuide) : ""}
- <section class="lesson-guide" aria-label="Before you run">${programStructure ? paragraphs(lesson.before.slice(0, 1)) : paragraphs(lesson.before.slice(0, 2)) + operandDiagram(lesson) + paragraphs(lesson.before.slice(2))}</section>
- ${numberReadings && !lesson.arithmeticMode ? scratchMarkup(lesson) : ""}
+ ${composition?compactIntro:`<section class="lesson-guide" aria-label="Before you run">${programStructure ? paragraphs(lesson.before.slice(0, 1)) : paragraphs(lesson.before.slice(0, 2)) + operandDiagram(lesson) + paragraphs(lesson.before.slice(2))}</section>
+ ${numberReadings && !lesson.arithmeticMode ? scratchMarkup(lesson) : ""}`}
  ${lesson.prediction ? `<section id="prediction-block" class="prediction-block" aria-labelledby="prediction-heading"><h2 id="prediction-heading">Predict the result</h2><p>For your first comparison, run the starting code unchanged. If the editor holds a draft, choose Restore starter. Undo restore brings back your draft.</p><p>${inline(lesson.prediction.prompt)}</p><div class="prediction-entry"><label for="prediction">Your prediction <span>(optional, ${escape(lesson.ui.signed || lesson.prediction.reading === "hex" ? (lesson.prediction.reading ?? "signed") : "decimal")} reading)</span></label><input id="prediction" inputmode="text" autocomplete="off"><button id="prediction-hint-button" type="button" aria-expanded="false" aria-controls="prediction-hint">Hint</button></div><p id="prediction-hint" hidden>${inline(lesson.prediction.hint)}</p><p id="prediction-feedback" role="status">Choose Build &amp; Run to see the CPU’s result and check your prediction.</p></section>` : ""}
  <noscript><p>Building and stepping require JavaScript and WebAssembly.${independent ? "" : ` <a href="./${lesson.language === "c" ? "lesson.c" : "lesson.s"}">Read the starting code</a>.`}</p></noscript>
-${opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-heading">
+${composition?`<p class="reference-first-action">${inline(compactTask)}</p>`:opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-heading">
   <h2 id="machine-actions-heading">Try it</h2>
   <p>${inline(lesson.firstRun)}</p>${independent || lesson.algorithmHints || (numberReadings && !lesson.arithmeticMode) ? `<p>${inline(lesson.firstObservation)}</p>` : ""}${lesson.algorithmHints ? `<ol class="algorithm-hints" role="list">${lesson.algorithmHints.map((hint,i)=>`<li><details><summary>Hint ${i+1}</summary><p>${escape(hint)}</p></details></li>`).join("")}</ol>` : ""}
  </section>\n` : ""} ${workbenchMarkup(lesson, {
@@ -289,7 +296,7 @@ ${opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-
 
 </section>
 ` : addReference ? addReferenceMarkup() : "",
- })}
+ })}${composition?"\n"+scratchPracticeMarkup(lesson)+ (notation?"":`<section class="reference-followup" aria-label="Explore the program"><h2>Explore the program</h2>${signedReference?paragraphs([lesson.firstRun,lesson.firstObservation]):paragraphs([...lesson.before,lesson.firstRun])}</section>`):""}
 ${programStructure ? `  <figure id="program-boundary" class="program-boundary" aria-labelledby="program-boundary-caption">
     <figcaption id="program-boundary-caption">Conceptual explanation: user program and xv6 inside the emulated machine</figcaption>
     <div class="program-boundary-grid"><strong>User program</strong><span class="program-flow-spacer" aria-hidden="true"></span><strong>xv6 operating system</strong>
@@ -334,6 +341,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
   await writeFile(
     new URL("index.html", dir),
     document(lesson.title, body, {
+      composition,
       styles:
         numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css"] : machine ? ["../../course/machine-state.css"] : lesson.id === "addition-wraps"
           ? ["../../course/counter-wrap.css"]

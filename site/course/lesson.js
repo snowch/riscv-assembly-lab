@@ -20,7 +20,7 @@ renderCompletion();
 setupCourseNavigation();
 const lesson = JSON.parse(document.getElementById("lesson-data").textContent);
 mountCounterWrap(document.getElementById("counter-wrap"), lesson.id);
-mountNumberScratch(document.getElementById("number-scratch"), lesson.numberReadings);
+mountNumberScratch(document.getElementById("number-scratch"), lesson.numberReadings, document.getElementById("number-scratch-practice"));
 lesson.kind ??= lesson.language === "c" ? "c" : "asm";
 const requiredMemory = lesson.memory;
 lesson.memory ??= "data";

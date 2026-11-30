@@ -154,7 +154,7 @@ export function createWorkbench(
   function updateChapterDraft() {
     const controls = $("chapter-draft-controls");
     if (!controls) return;
-    controls.hidden = !isChapterDraft();
+    controls.hidden = !isChapterDraft() || (lesson.referenceComposition && lesson.referenceShell === "result" && activity === "explore");
     if ($("chapter-manual-breakpoint")) $("chapter-manual-breakpoint").hidden = !isChapterDraft();
     if (!isChapterDraft()) return;
     const task = $("chapter-active-task");
