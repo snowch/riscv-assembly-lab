@@ -56,6 +56,8 @@ jobs:
         run: node tools/check-pseudo-link-reference.js
       - name: Check fetch and next-PC fixtures with independent QEMU
         run: node tools/check-fetch-next-pc-reference.js
+      - name: Check datapath instruction fixtures with independent QEMU
+        run: node tools/check-datapath-reference.js
       - name: Check every lesson and challenge corpus
         run: npm run test:course
       - run: npx playwright install --with-deps chromium
