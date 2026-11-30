@@ -1,0 +1,20 @@
+name: Chapter II digit counter and journey evidence
+on:
+  push:
+    branches: [review/chapter214-f743a6d]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify evidence archive
+        working-directory: evidence/chapter-2-14
+        run: |
+          sha256sum -c SHA256SUMS
+          unzip -t chapter-2-14.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter-2-14-f743a6d
+          path: evidence/chapter-2-14
