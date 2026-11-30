@@ -295,6 +295,9 @@ test('signed immediate result tracks actual edited steps and clears on stale or 
   await page.locator('#step').click();
   await expect(page.locator('#number-step-summary')).toHaveText('No displayed register changed in this step.',{timeout:45000});
   await page.locator('#continue').click();
+  await expect(page.locator('#number-observation-status')).toHaveText(/^Actual paused PC .*at inspect_result/,{timeout:45000});
+  await expect(page.locator('#number-step-summary')).toContainText('Actual pause:');
+  await page.locator('#continue').click();
   await expect(page.locator('#state-badge')).toHaveText('Finished',{timeout:45000});
   await expect(page.locator('#number-step-summary')).toBeHidden();
 });
