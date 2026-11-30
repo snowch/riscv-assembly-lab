@@ -1,0 +1,32 @@
+/* Copyright © 2026 Christopher Snow. Original accessible guide illustrations. */
+.pico-guide .pico-figure {margin:0;min-width:0;}
+.pico-guide .pico-figure img {display:block;width:100%;height:auto;max-width:100%;border:1px solid var(--border);border-radius:.6rem;background:var(--soft);color-scheme:inherit;}
+.pico-guide .pico-figure figcaption {font-size:.9rem;color:var(--muted);margin:.35rem 0 0;line-height:1.45;overflow-wrap:anywhere;}
+.pico-guide .pico-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start;margin:1rem 0;}
+.pico-guide .pico-pair h3,.pico-guide .pico-split h3 {font-size:1rem;margin:0 0 .45rem;}
+.pico-guide .pico-split {display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:1rem;align-items:center;margin:1rem 0;}
+.pico-guide .pico-split > * {min-width:0;}
+.pico-guide .pico-split p {margin:.35rem 0;}
+.pico-guide .pico-steps {list-style:none;padding:0;margin:1rem 0;counter-reset:pico-step;}
+.pico-guide .pico-steps > li {counter-increment:pico-step;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1rem;align-items:center;border:1px solid var(--border);border-radius:.6rem;background:var(--surface);padding:.85rem;margin:.65rem 0;min-width:0;}
+.pico-guide .pico-steps h3 {display:flex;gap:.5rem;align-items:center;margin:0 0 .35rem;font-size:1.05rem;}
+.pico-guide .pico-steps h3::before {content:counter(pico-step);display:grid;place-items:center;flex:0 0 1.8rem;height:1.8rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:750;}
+.pico-guide .pico-steps p {margin:.35rem 0;max-width:65ch;}
+.pico-guide .pico-steps .pico-figure {margin:0;}
+.pico-guide .pico-warning {border-inline-start:4px solid var(--error);padding:.5rem .8rem;background:var(--soft);border-radius:.3rem;}
+.pico-guide .pico-flow {list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.85rem;padding:0;margin:.8rem 0;counter-reset:flow;}
+.pico-guide .pico-flow li {counter-increment:flow;position:relative;border:1px solid var(--border);border-radius:.55rem;background:var(--surface);padding:.75rem;min-width:0;overflow-wrap:anywhere;}
+.pico-guide .pico-flow li::before {content:counter(flow,decimal-leading-zero);display:block;color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:.08em;}
+.pico-guide .pico-flow strong {display:block;color:var(--ink);line-height:1.35;margin:.2rem 0;}
+.pico-guide .pico-flow span {display:block;font-size:.9rem;color:var(--muted);line-height:1.45;}
+.pico-guide .pico-flow-arrow {position:absolute;right:calc(-.85rem + 1px);top:50%;transform:translateY(-50%);color:var(--accent);width:14px;height:14px;display:grid;place-items:center;line-height:0;}
+.pico-guide .pico-flow li:nth-child(-n+3) {border-top:3px solid var(--accent);}
+.pico-guide .pico-flow li:nth-child(n+4) {border-top:3px solid var(--line,var(--border));}
+.pico-guide .pico-flow-label {font-size:.86rem;font-weight:650;color:var(--muted);}
+.pico-guide .pico-compat {padding:.65rem .8rem;background:var(--soft);border:1px solid var(--border);border-radius:.55rem;}
+@media(max-width:680px){
+  .pico-guide .pico-pair,.pico-guide .pico-split,.pico-guide .pico-steps > li{grid-template-columns:1fr;}
+  .pico-guide .pico-pair,.pico-guide .pico-split {gap:.9rem;}
+  .pico-guide .pico-steps > li{padding:.7rem;gap:.6rem;}
+}
+@media(max-width:1000px){.pico-guide .pico-flow{grid-template-columns:1fr;gap:.85rem;}.pico-guide .pico-flow-arrow{right:auto;left:50%;top:auto;bottom:calc(-.85rem + 1px);transform:translateX(-50%) rotate(90deg);}.pico-guide .pico-flow li::before{display:inline-block;margin-right:.45rem;}.pico-guide .pico-flow li strong{display:inline;}}
