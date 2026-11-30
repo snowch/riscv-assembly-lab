@@ -1,0 +1,16 @@
+✔ complete canonical ADD executes real before/after snapshots on all six input pairs (20192.824885ms)
+✔ unsupported operand changes, unrelated operation and ambiguous source cannot use the canonical model (171.424291ms)
+✔ real ADD overwrites a separately initialized destination and leaves both sources unchanged (5614.999565ms)
+✔ all 256 eight-bit patterns have precise weights, notations and complement/add-one stages (11.425322ms)
+✔ exact RV64 signed and unsigned readings use all bits, never JS Number (0.365379ms)
+✔ 2.1 actual GNU notation equivalence, cross-byte result and fresh exercise inputs (37146.235091ms)
+✔ 2.2 actual XORI, 64-bit extremes, low-byte comparison and independent exercise cases (36778.282905ms)
+✔ canonical and generated Chapter II materials use complete editable programs and no Mermaid (10.944475ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74186.433893

@@ -1,0 +1,17 @@
+LAYOUT hello-world 360 800 {"header":40,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":21,"fullyVisibleSourceLines":11,"actionRows":1}
+LAYOUT hello-world 768 1024 {"header":40,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":21,"fullyVisibleSourceLines":15,"actionRows":1}
+LAYOUT hello-world 1024 900 {"header":40,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":21,"fullyVisibleSourceLines":15,"actionRows":1}
+LAYOUT hello-world 1440 1000 {"header":40,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":21,"fullyVisibleSourceLines":15,"actionRows":1}
+LAYOUT read-bits 360 800 {"header":41,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":11,"fullyVisibleSourceLines":11,"actionRows":1}
+EXERCISE_ADJACENCY { caseToEditor: 51, manualInDebugger: true, manualVisible: false }
+LAYOUT read-bits 768 1024 {"header":41,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":11,"fullyVisibleSourceLines":11,"actionRows":1}
+LAYOUT read-bits 1024 900 {"header":41,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":11,"fullyVisibleSourceLines":11,"actionRows":1}
+LAYOUT read-bits 1440 1000 {"header":41,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":11,"fullyVisibleSourceLines":11,"actionRows":1}
+LAYOUT add-inside-processor 360 800 {"header":41,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":11,"fullyVisibleSourceLines":11,"actionRows":1}
+LAYOUT add-inside-processor 768 1024 {"header":41,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":11,"fullyVisibleSourceLines":11,"actionRows":1}
+LAYOUT add-inside-processor 1024 900 {"header":41,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":11,"fullyVisibleSourceLines":11,"actionRows":1}
+LAYOUT add-inside-processor 1440 1000 {"header":41,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":11,"fullyVisibleSourceLines":11,"actionRows":1}
+LAYOUT one-pattern-two-readings 360 800 {"header":41,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":12,"fullyVisibleSourceLines":12,"actionRows":1}
+LAYOUT one-pattern-two-readings 768 1024 {"header":41,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":12,"fullyVisibleSourceLines":12,"actionRows":1}
+LAYOUT one-pattern-two-readings 1024 900 {"header":41,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":12,"fullyVisibleSourceLines":12,"actionRows":1}
+LAYOUT one-pattern-two-readings 1440 1000 {"header":41,"fontSize":"15.3px","lineHeight":"21.42px","sourceLines":12,"fullyVisibleSourceLines":12,"actionRows":1}
