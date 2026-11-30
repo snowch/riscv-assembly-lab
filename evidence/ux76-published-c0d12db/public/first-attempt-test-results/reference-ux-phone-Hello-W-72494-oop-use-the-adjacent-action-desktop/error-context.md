@@ -1,0 +1,175 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to workspace" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - link "RISC-V Assembly Lab Run assembly and C" [ref=e4] [cursor=pointer]:
+      - /url: ../../
+      - generic [ref=e5]: ≋
+      - generic [ref=e6]:
+        - text: RISC-V Assembly Lab
+        - generic [ref=e7]: Run assembly and C
+    - navigation "Site" [ref=e8]:
+      - button "Code runner Ready" [ref=e9] [cursor=pointer]:
+        - generic:
+          - img
+        - generic [ref=e10]: Code runner
+        - generic [ref=e11]: Ready
+      - button "App status and offline access" [ref=e12] [cursor=pointer]:
+        - generic:
+          - img
+        - generic: Offline
+      - button "Calculator" [ref=e13] [cursor=pointer]:
+        - img [ref=e14]
+        - generic [ref=e16]: Calculator
+      - button "Reference" [ref=e17] [cursor=pointer]:
+        - img [ref=e18]
+        - generic [ref=e20]: Reference
+      - button "Switch to dark theme" [ref=e21] [cursor=pointer]:
+        - generic:
+          - img
+        - generic: Theme
+  - main [ref=e22]:
+    - generic [ref=e24]:
+      - button "Course lessons" [ref=e25] [cursor=pointer]:
+        - text: Course lessons
+        - img [ref=e27]
+      - navigation "Breadcrumb" [ref=e29]:
+        - list [ref=e30]:
+          - listitem [ref=e31]:
+            - text: /
+            - link "Chapter 1 — Meet the machine" [ref=e32] [cursor=pointer]:
+              - /url: ../../#chapter-1
+          - listitem [ref=e33]:
+            - text: /
+            - generic [ref=e34]: Run your first RISC-V program
+    - generic [ref=e35]:
+      - heading "Run your first RISC-V program" [level=1] [ref=e36]
+      - paragraph [ref=e37]: You are going to run a complete assembly program. It asks an operating system called xv6 to display a message, then finishes. You do not need to understand every line yet.
+      - paragraph [ref=e38]:
+        - text: Choose
+        - strong [ref=e39]: Build & Run
+        - text: beneath the code. Look in
+        - strong [ref=e40]: Output
+        - text: for
+        - code [ref=e41]: Hello, RISC-V!
+        - text: . If you see a saved draft instead of the starter, choose Restore starter; Undo restore brings it back.
+    - region "Try it" [ref=e42]:
+      - heading "Try it" [level=2] [ref=e43]
+      - list [ref=e44]:
+        - listitem [ref=e45]:
+          - paragraph [ref=e46]:
+            - text: In the editor, change only
+            - code [ref=e47]: Hello, RISC-V!
+            - text: to
+            - code [ref=e48]: Hello, assembly!
+            - text: on the
+            - code [ref=e49]: .ascii
+            - text: line. Keep the quotation marks and
+            - code [ref=e50]: \n
+            - text: . Predict the output, then Build & Run and compare.
+        - listitem [ref=e51]:
+          - paragraph [ref=e52]:
+            - text: Change the message to
+            - code [ref=e53]: Assembly works!
+            - text: and run it. Check that
+            - strong [ref=e54]: Output
+            - text: contains the new message and that the program finishes.
+    - generic "Code workbench" [ref=e55]:
+      - region "hello.s" [ref=e56]:
+        - heading "hello.s" [level=2] [ref=e58]
+        - generic [ref=e62]:
+          - generic [ref=e65]: "1"
+          - 'textbox "Assembly source: hello.s" [ref=e66]'
+        - generic [ref=e68]:
+          - generic [ref=e69]:
+            - button "Build & Run" [ref=e70] [cursor=pointer]
+            - generic [ref=e71]: Ctrl / ⌘ + Enter
+          - status [ref=e72]: Could not finish. Check the diagnostics below.
+      - region "Output" [ref=e73]:
+        - generic [ref=e74]:
+          - heading "Output" [level=2] [ref=e75]
+          - generic [ref=e76]: Error
+        - generic "Program output" [ref=e78]
+        - status
+        - group [ref=e79]:
+          - generic "Build diagnostics Check messages" [ref=e80] [cursor=pointer]:
+            - text: Build diagnostics
+            - generic [ref=e81]: Check messages
+          - 'button "hello.s:1: Error: Enter an assembly program first." [ref=e83] [cursor=pointer]'
+        - group [ref=e84]:
+          - generic "xv6 serial log Output from this run" [ref=e85] [cursor=pointer]:
+            - text: xv6 serial log
+            - generic [ref=e86]: Output from this run
+    - generic [ref=e87]:
+      - generic [ref=e88]: Draft saved in this browser
+      - generic [ref=e89]:
+        - button "Restore starter" [ref=e90] [cursor=pointer]
+        - button "Download .s" [ref=e91] [cursor=pointer]
+    - region "What ran?" [ref=e92]:
+      - heading "What ran?" [level=2] [ref=e93]
+      - generic [ref=e94]:
+        - term [ref=e95]: Source
+        - definition [ref=e96]: The assembly text you can edit.
+        - term [ref=e97]: Executable
+        - definition [ref=e98]: The machine instructions and data produced by assembling and linking the source.
+        - term [ref=e99]: Processor
+        - definition [ref=e100]: Executes the machine instructions.
+        - term [ref=e101]: Emulator
+        - definition [ref=e102]: Software that reproduces the behavior of the RISC-V machine in your browser.
+        - term [ref=e103]: xv6
+        - definition [ref=e104]: The operating system running inside that emulated machine. The program asks it to write bytes to standard output and to exit.
+      - paragraph [ref=e105]:
+        - text: The message is data. The instructions under
+        - code [ref=e106]: _start
+        - text: request the output and then exit. The assembler calculates
+        - code [ref=e107]: message_length
+        - text: ", so it updates when the message changes. In this lesson, keep the rest of the program unchanged. Later lessons explain every part."
+    - figure "A conceptual path from source to output. The arrows show the order of the steps." [ref=e108]:
+      - generic [ref=e109]: A conceptual path from source to output. The arrows show the order of the steps.
+      - list [ref=e110]:
+        - listitem [ref=e111]:
+          - generic [ref=e112]: Source text
+          - img [ref=e113]
+        - listitem [ref=e115]:
+          - generic [ref=e116]: Assembler and linker
+          - img [ref=e117]
+        - listitem [ref=e119]:
+          - generic [ref=e120]: Executable
+          - img [ref=e121]
+        - listitem [ref=e123]:
+          - generic [ref=e124]: Emulated RISC-V machine
+          - generic [ref=e125]:
+            - text: xv6
+            - generic [ref=e126]: User program
+          - generic [ref=e127]:
+            - text: xv6 write
+            - img [ref=e128]
+        - listitem [ref=e130]:
+          - generic [ref=e131]: Output
+    - paragraph [ref=e132]: You changed data in a complete program. The next lesson follows instructions inside the processor.
+    - navigation "Lesson navigation" [ref=e133]:
+      - link "Course overview Choose a lesson" [ref=e134] [cursor=pointer]:
+        - /url: ../../
+        - generic [ref=e135]: Course overview
+        - text: Choose a lesson
+      - link "Next lesson → Meet the machine" [ref=e136] [cursor=pointer]:
+        - /url: ../meet-the-machine/
+        - generic [ref=e137]: Next lesson →
+        - text: Meet the machine
+    - group [ref=e138]:
+      - generic "How the browser builds and runs it" [ref=e139] [cursor=pointer]
+    - group [ref=e140]:
+      - generic "References, source and licences" [ref=e141] [cursor=pointer]
+  - contentinfo [ref=e142]:
+    - paragraph [ref=e143]: Copyright © 2026 Christopher Snow
+    - generic [ref=e144]:
+      - link "Arm Assembly Lab" [ref=e145] [cursor=pointer]:
+        - /url: https://snowch.github.io/assembly-lab/
+      - link "Explore xv6" [ref=e146] [cursor=pointer]:
+        - /url: https://snowch.github.io/xv6-lab/
+      - link "Report a problem" [ref=e147] [cursor=pointer]:
+        - /url: https://github.com/snowch/riscv-assembly-lab/issues
+```

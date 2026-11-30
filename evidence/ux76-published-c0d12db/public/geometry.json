@@ -1,0 +1,3884 @@
+[
+  {
+    "route": "read-bits",
+    "state": "360-light-initial",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 100.78125,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "360-dark-initial",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 100.78125,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "768-light-initial",
+    "width": 768,
+    "height": 1024,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "768-dark-initial",
+    "width": 768,
+    "height": 1024,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "1024-light-initial",
+    "width": 1024,
+    "height": 900,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "1024-dark-initial",
+    "width": 1024,
+    "height": 900,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "1440-light-initial",
+    "width": 1440,
+    "height": 1000,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "1440-dark-initial",
+    "width": 1440,
+    "height": 1000,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "360-light-initial",
+    "width": 360,
+    "height": 800,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 113.84375,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "360-dark-initial",
+    "width": 360,
+    "height": 800,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 113.84375,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "768-light-initial",
+    "width": 768,
+    "height": 1024,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 69.84375,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "768-dark-initial",
+    "width": 768,
+    "height": 1024,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 69.84375,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "1024-light-initial",
+    "width": 1024,
+    "height": 900,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 92.265625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "1024-dark-initial",
+    "width": 1024,
+    "height": 900,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 92.265625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "1440-light-initial",
+    "width": 1440,
+    "height": 1000,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 69.84375,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "1440-dark-initial",
+    "width": 1440,
+    "height": 1000,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 69.84375,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "360-light-initial",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "debug"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "360-dark-initial",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "debug"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "768-light-initial",
+    "width": 768,
+    "height": 1024,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "debug"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "768-dark-initial",
+    "width": 768,
+    "height": 1024,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "debug"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1024-light-initial",
+    "width": 1024,
+    "height": 900,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "debug"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1024-dark-initial",
+    "width": 1024,
+    "height": 900,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "debug"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1440-light-initial",
+    "width": 1440,
+    "height": 1000,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "debug"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1440-dark-initial",
+    "width": 1440,
+    "height": 1000,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "debug"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "360-light-initial",
+    "width": 360,
+    "height": 800,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "360-dark-initial",
+    "width": 360,
+    "height": 800,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "768-light-initial",
+    "width": 768,
+    "height": 1024,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "768-dark-initial",
+    "width": 768,
+    "height": 1024,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1024-light-initial",
+    "width": 1024,
+    "height": 900,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1024-dark-initial",
+    "width": 1024,
+    "height": 900,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1440-light-initial",
+    "width": 1440,
+    "height": 1000,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1440-dark-initial",
+    "width": 1440,
+    "height": 1000,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "360-light-direct",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 124.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "360-light-direct",
+    "width": 360,
+    "height": 800,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 91.421875,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "360-light-direct-paused-before",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 169.671875,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "360-light-direct",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 169.671875,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "360-light-direct-initial-pause",
+    "width": 360,
+    "height": 800,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 169.671875,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "360-light-direct-t0",
+    "width": 360,
+    "height": 800,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 169.671875,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "360-light-direct-t1",
+    "width": 360,
+    "height": 800,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 169.671875,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "360-light-direct-t2",
+    "width": 360,
+    "height": 800,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 169.671875,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "360-dark-direct",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 124.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "360-dark-direct",
+    "width": 360,
+    "height": 800,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 91.421875,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "360-dark-direct-paused-before",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 169.671875,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "360-dark-direct",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 169.671875,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "360-dark-direct-initial-pause",
+    "width": 360,
+    "height": 800,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 169.671875,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "360-dark-direct-t0",
+    "width": 360,
+    "height": 800,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 169.671875,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "360-dark-direct-t1",
+    "width": 360,
+    "height": 800,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 169.671875,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "360-dark-direct-t2",
+    "width": 360,
+    "height": 800,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 169.671875,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "768-light-direct",
+    "width": 768,
+    "height": 1024,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "768-light-direct",
+    "width": 768,
+    "height": 1024,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 57,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "768-light-direct-paused-before",
+    "width": 768,
+    "height": 1024,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "768-light-direct",
+    "width": 768,
+    "height": 1024,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "768-light-direct-initial-pause",
+    "width": 768,
+    "height": 1024,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "768-light-direct-t0",
+    "width": 768,
+    "height": 1024,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "768-light-direct-t1",
+    "width": 768,
+    "height": 1024,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "768-light-direct-t2",
+    "width": 768,
+    "height": 1024,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "768-dark-direct",
+    "width": 768,
+    "height": 1024,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "768-dark-direct",
+    "width": 768,
+    "height": 1024,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 57,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "768-dark-direct-paused-before",
+    "width": 768,
+    "height": 1024,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "768-dark-direct",
+    "width": 768,
+    "height": 1024,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "768-dark-direct-initial-pause",
+    "width": 768,
+    "height": 1024,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "768-dark-direct-t0",
+    "width": 768,
+    "height": 1024,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "768-dark-direct-t1",
+    "width": 768,
+    "height": 1024,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "768-dark-direct-t2",
+    "width": 768,
+    "height": 1024,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "1024-light-direct",
+    "width": 1024,
+    "height": 900,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "1024-light-direct",
+    "width": 1024,
+    "height": 900,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 69.84375,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1024-light-direct-paused-before",
+    "width": 1024,
+    "height": 900,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1024-light-direct",
+    "width": 1024,
+    "height": 900,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1024-light-direct-initial-pause",
+    "width": 1024,
+    "height": 900,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1024-light-direct-t0",
+    "width": 1024,
+    "height": 900,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1024-light-direct-t1",
+    "width": 1024,
+    "height": 900,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1024-light-direct-t2",
+    "width": 1024,
+    "height": 900,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "1024-dark-direct",
+    "width": 1024,
+    "height": 900,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "1024-dark-direct",
+    "width": 1024,
+    "height": 900,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 69.84375,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1024-dark-direct-paused-before",
+    "width": 1024,
+    "height": 900,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1024-dark-direct",
+    "width": 1024,
+    "height": 900,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1024-dark-direct-initial-pause",
+    "width": 1024,
+    "height": 900,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1024-dark-direct-t0",
+    "width": 1024,
+    "height": 900,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1024-dark-direct-t1",
+    "width": 1024,
+    "height": 900,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1024-dark-direct-t2",
+    "width": 1024,
+    "height": 900,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "1440-light-direct",
+    "width": 1440,
+    "height": 1000,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "1440-light-direct",
+    "width": 1440,
+    "height": 1000,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 57,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1440-light-direct-paused-before",
+    "width": 1440,
+    "height": 1000,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1440-light-direct",
+    "width": 1440,
+    "height": 1000,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1440-light-direct-initial-pause",
+    "width": 1440,
+    "height": 1000,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1440-light-direct-t0",
+    "width": 1440,
+    "height": 1000,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1440-light-direct-t1",
+    "width": 1440,
+    "height": 1000,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1440-light-direct-t2",
+    "width": 1440,
+    "height": 1000,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "1440-dark-direct",
+    "width": 1440,
+    "height": 1000,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 80.890625,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "hello-world",
+    "state": "1440-dark-direct",
+    "width": 1440,
+    "height": 1000,
+    "editor": 360,
+    "header": 40,
+    "toolbar": 57,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1440-dark-direct-paused-before",
+    "width": 1440,
+    "height": 1000,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "add-inside-processor",
+    "state": "1440-dark-direct",
+    "width": 1440,
+    "height": 1000,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [],
+    "scratch": null,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1440-dark-direct-initial-pause",
+    "width": 1440,
+    "height": 1000,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1440-dark-direct-t0",
+    "width": 1440,
+    "height": 1000,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1440-dark-direct-t1",
+    "width": 1440,
+    "height": 1000,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "one-pattern-two-readings",
+    "state": "1440-dark-direct-t2",
+    "width": 1440,
+    "height": 1000,
+    "editor": 300,
+    "header": 41,
+    "toolbar": 105.28125,
+    "actionGap": 0,
+    "resultGap": 10,
+    "primary": [
+      "step"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      },
+      {
+        "width": 42,
+        "height": 40
+      }
+    ],
+    "scratch": 360,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "exercise-wrong-starter",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 124.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "exercise-repaired-0x2f",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 124.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "exercise-repaired-0",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 124.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "exercise-repaired-0xff",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 124.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "exercise-repaired-0x100",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 124.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  },
+  {
+    "route": "read-bits",
+    "state": "exercise-return-example",
+    "width": 360,
+    "height": 800,
+    "editor": 278,
+    "header": 41,
+    "toolbar": 124.890625,
+    "actionGap": 0,
+    "resultGap": 0,
+    "primary": [
+      "run"
+    ],
+    "button": 40,
+    "bits": [
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      },
+      {
+        "width": 38.59375,
+        "height": 40
+      },
+      {
+        "width": 38.609375,
+        "height": 40
+      }
+    ],
+    "scratch": 332.8125,
+    "overflow": 0
+  }
+]

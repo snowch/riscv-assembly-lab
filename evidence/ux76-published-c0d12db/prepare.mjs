@@ -24,6 +24,12 @@ for (const name of [
     // The reference and offline suites continue to exercise real service workers.
     adapted = adapted.replace('test.use({ storageState:', 'test.use({ serviceWorkers: "block", storageState:');
   }
+  if (name === "reference-ux.spec.js") {
+    // The separate Hello controller loads its starter asynchronously. On the
+    // public network wait for the complete starter before copying/editing it.
+    adapted = adapted.replace("  const starter=await page.locator('#source').inputValue();",
+      "  await expect(page.locator('#source')).toHaveValue(/_start:/);\n  const starter=await page.locator('#source').inputValue();");
+  }
   if (name.endsWith(".spec.js")) {
     // Explicitly verify every loaded learner page is the selected release.
     adapted = adapted.replace(/(await page\.goto\([^\n]+\);)/g,

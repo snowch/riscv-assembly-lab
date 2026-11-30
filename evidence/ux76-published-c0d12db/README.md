@@ -14,3 +14,15 @@ The matrix tests use the actual edited primary actions at 360×800, 768×1024, 1
 Local qualification uses the exact merged release served under the same application path on loopback. It is separate from actual public-release acceptance.
 
 Local qualification passed: 24/24 browser tests using the full runner, all 331 local versioned payloads and four public-form local route hashes. The first local run had two deliberate network-race timeouts because the built release service worker intercepted the test request. The adapted opening-suite configuration allows those two tests to hold the actual WASM request; targeted retry passed both, and the entire final local runner passed. The product files and shipped tests are unchanged. The logs and extracted measurements in this preparation checkpoint are local loopback observations only.
+
+## Published Phase A verification — 30 November 2026
+
+The GitHub main [check and deploy run](https://github.com/snowch/riscv-assembly-lab/actions/runs/46499337728) succeeded for the exact product commit above (114 Node tests; 373 browser passes, 25 intentional skips). The live release matched the exact manifest and all 331 versioned payloads, root and four reference routes before browser execution.
+
+The public browser suite covered all 24 distinct cases successfully: 23 passed in the first run; the combined phone case initially read the Hello World source before asynchronous loading had completed, then passed on an isolated retry after the evidence runner explicitly waited for the starter source. This was a test readiness correction, not a product fix. Both logs and original failure diagnostics are retained. The public suite verifies real edited results on all four references, including actual offline execution, wrong answers, repaired source, stale/error recovery and delayed-request races.
+
+The extracted public measurements contain 102 geometry records, 70 direct action/result states and 38 action scroll records. Maximum absolute action gap: 0 CSS px; maximum measured result gap: 10 CSS px; horizontal overflow: 0; all 70 direct states show the action and actual outcome, with at least 278 CSS px of editor visible. The 191 screenshots are unscaled browser captures.
+
+The owner's subsequent question about aesthetic quality prompted a separate, initial-scroll-position review, recorded in [Visual review](public/VISUAL_REVIEW.md). Functional smoke evidence is not a claim of whole-page visual acceptance. The architect should disposition the visual finding before wider application.
+
+Post-browser verification confirmed the same exact release again, including all 331 payloads and route identities. The first post-browser HTTP attempt received a transient 503; the full retry succeeded. Both HTTP logs are retained.
