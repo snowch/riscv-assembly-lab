@@ -69,11 +69,17 @@ export function linkedEncoding(build,pc){
   if(!bytes?.length||!bytes.every(b=>/^[0-9a-f]{2}$/i.test(b)))return null;
   return {row,pc:BigInt(pc),bytes,word:bytes.length===4?bytes.reduce((w,b,i)=>w|(BigInt("0x"+b)<<BigInt(i*8)),0n):null};
 }
-export function decodeRAdd(evidence){
-  if(!evidence||evidence.word===null||evidence.bytes.length!==4)return null;
-  const w=evidence.word;
-  if((w&127n)!==0x33n||((w>>12n)&7n)!==0n||((w>>25n)&127n)!==0n)return null;
-  return decodeFields(evidence,"ADD","R",rFields);
+export function decodeRArithmetic(evidence) {
+  if (!evidence || evidence.word === null || evidence.bytes.length !== 4) return null;
+  const w = evidence.word;
+  if ((w & 127n) !== 0x33n || ((w >> 12n) & 7n) !== 0n) return null;
+  const funct7 = (w >> 25n) & 127n;
+  if (funct7 !== 0n && funct7 !== 0x20n) return null;
+  return decodeFields(evidence, funct7 === 0n ? "ADD" : "SUB", "R", rFields);
+}
+export function decodeRAdd(evidence) {
+  const decoded = decodeRArithmetic(evidence);
+  return decoded?.operation === "ADD" ? decoded : null;
 }
 function decodeFields(evidence,operation,format,spec){
   const w=evidence.word;
