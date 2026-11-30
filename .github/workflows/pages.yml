@@ -29,7 +29,9 @@ jobs:
         run: npm run build:course && git diff --exit-code -- site/index.html site/lessons/ site/using-the-workbench/ site/playground/index.html site/course/catalog.json site/course/tool-context-copy.js site/course/project-tools-config.js site/course/reference-data.js
       - run: npm test
       - name: Install independent RISC-V execution checker
-        run: sudo apt-get update && sudo apt-get install -y qemu-user
+        run: sudo apt-get update && sudo apt-get install -y qemu-user qemu-system-misc binutils-riscv64-linux-gnu
+      - name: Verify external xv6 reference build and shell return
+        run: npm run test:xv6-transfer
       - name: Verify independent instruction-reference recordings
         run: npm run test:reference
       - name: Check both counter directions against xv6 and QEMU

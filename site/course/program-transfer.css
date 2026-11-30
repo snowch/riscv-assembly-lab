@@ -1,0 +1,62 @@
+.program-transfer {
+  max-width: 78rem;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.transfer-steps {
+  max-width: 82ch;
+  padding-inline-start: 1.5rem;
+}
+
+.transfer-steps li {
+  margin-block: 1rem;
+  padding-inline-start: .25rem;
+}
+
+.transfer-action {
+  display: inline-block;
+  margin-block: .25rem;
+}
+
+.transfer-checks,
+.transfer-optional {
+  min-width: 0;
+  margin-block: 1.25rem;
+  padding: .9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+}
+
+.transfer-checks legend,
+.transfer-optional summary {
+  font-weight: 650;
+}
+.transfer-optional pre {
+  max-width: 100%;
+  overflow-x: auto;
+  font-size: .85rem;
+}
+
+.transfer-targets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: .75rem;
+}
+.transfer-targets > section {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: .65rem;
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.transfer-targets h3 {
+  margin-block: 0 .5rem;
+}
+.transfer-targets dt {
+  font-weight: 650;
+}
+.transfer-targets dd {
+  margin: 0 0 .7rem;
+}

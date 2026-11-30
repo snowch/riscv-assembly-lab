@@ -11,6 +11,7 @@
     "build:course": "node tools/build-course.js",
     "test:course": "node tools/check-course.js",
     "build:editor": "node tools/build-editor.js",
+    "test:xv6-transfer": "python3 tools/check-xv6-transfer.py",
     "test:reference": "node tools/reference-recordings.js --check",
     "test:counter": "node tools/check-counter-wrap.js",
     "build": "npm run build:course && node tools/build-site.mjs"

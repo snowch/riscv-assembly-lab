@@ -11,6 +11,8 @@ import { REGISTERS, registerIndex } from "../site/course/model.js";
 import { counterWrapMarkup } from "../site/course/counter-wrap.js";
 import { transferGuideMarkup } from "../site/course/transfer-guide.js";
 import { independentProgramHelp, independentProgramPractice, independentSourceControls } from "./independent-program-markup.js";
+import { programTransferMarkup } from "./program-transfer-markup.js";
+import { sourceZip } from "../site/course/zip.js";
 const root = new URL("../site/", import.meta.url),
   lessons = await loadLessons();
 await writeReference(lessons);
@@ -55,7 +57,8 @@ independentLesson.starter = "";
 independentLesson.referenceSource = await readFile(new URL("../content/opening/write-your-own-program-reference.s", import.meta.url), "utf8");
 independentLesson.debugSource = independentLesson.referenceSource.replace("add t2, t2, t3", "add t2, t0, t3");
 const openingLesson = { id: "hello-world", title: "Run your first RISC-V program" };
-const openingSequence = [openingLesson, machineLesson, sourceLesson, programLesson, addLesson, focusLesson, independentLesson];
+const transferLesson = JSON.parse(await readFile(new URL("../content/opening/take-program-outside.json", import.meta.url), "utf8"));
+const openingSequence = [openingLesson, machineLesson, sourceLesson, programLesson, addLesson, focusLesson, independentLesson, transferLesson];
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -201,7 +204,7 @@ function validate() {
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, ...openingSequence.slice(1)]) {
+for (const lesson of [...lessons, ...openingSequence.slice(1, -1)]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;
@@ -338,6 +341,25 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
     lesson.starter,
   );
 }
+const transferDir = new URL(`lessons/${transferLesson.id}/`, root);
+await mkdir(transferDir, { recursive: true });
+await writeFile(new URL("index.html", transferDir), document(transferLesson.title,
+  programTransferMarkup(transferLesson, independentLesson, lessons[0]), {
+    script: "../../course/program-transfer.js",
+    styles: ["../../course/program-transfer.css"],
+  }));
+await writeFile(new URL("sum.s", transferDir), independentLesson.referenceSource);
+const linkerScript = await readFile(new URL("course/user.ld", root), "utf8");
+const transferReadme = await readFile(new URL("../content/opening/xv6-reference-readme.txt", import.meta.url), "utf8");
+const transferBundle = sourceZip({
+  "sum.s": independentLesson.referenceSource,
+  "user.ld": linkerScript,
+  "README.txt": transferReadme,
+  "prepare-xv6-image.mjs": await readFile(new URL("../content/opening/prepare-xv6-image.mjs", import.meta.url), "utf8"),
+  "filesystem.mjs": await readFile(new URL("filesystem.js", root), "utf8"),
+  "LICENSE-xv6-lab.txt": await readFile(new URL("vendor/LICENSE-xv6-lab", root), "utf8"),
+});
+await writeFile(new URL("xv6-reference.zip", transferDir), new Uint8Array(await transferBundle.arrayBuffer()));
 const courseContents = `<p id="course-progress" role="status"></p><details id="course-contents" class="course-contents"><summary>Course contents <span>${lessons.length + openingSequence.length} lessons</span></summary><div class="course-contents-body"><ol>${openingSequence.map(unit => `<li><a href="./lessons/${unit.id}/"><strong>${escape(unit.title)}</strong></a><span class="completion-mark" data-completion="${unit.id}" hidden>✓ Complete</span></li>`).join("")}</ol>${MODULES.map(
   (module) =>
     `<details class="course-module" id="${module.id}"><summary class="module-heading"><span class="module-number">${module.label}</span><span><strong>${escape(module.title)}</strong><span class="module-summary">${escape(module.summary)}</span></span></summary><ol>${lessons

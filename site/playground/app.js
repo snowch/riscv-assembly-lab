@@ -404,10 +404,7 @@ export function mountProjects(
       $("import-project-name").value = pendingImport.name;
       $("import-project-kind").value = pendingImport.kind;
       $("import-project-kind").disabled = pendingJson;
-      $("import-preview").textContent = pendingImport.source
-        .split("\n")
-        .slice(0, 12)
-        .join("\n");
+      $("import-preview").textContent = pendingImport.source;
       $("import-error").textContent = "";
       $("import-project-dialog").showModal();
     } catch (error) {
