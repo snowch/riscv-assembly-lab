@@ -57,3 +57,9 @@
 .encoding-observation p:empty{display:none;}
 /* The split immediate labels must stay on one line within the compact strip. */
 .encoding-format-s strong,.encoding-format-i strong{font-size:.78rem;white-space:nowrap;}
+.encoding-format-b strong,.encoding-format-j strong{font-size:.78rem;white-space:nowrap;}
+.encoding-implicit-zero{border:1px solid var(--accent);border-radius:.2rem;margin-left:.15rem;}
+@container (min-width:481px){
+  .encoding-format-b{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .encoding-format-j{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr) minmax(0,1.4fr) repeat(2,minmax(0,1fr));}
+}

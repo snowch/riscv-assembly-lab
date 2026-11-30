@@ -1,8 +1,8 @@
 // Copyright © 2026 Christopher Snow
 import { escape } from "../site/course/html.js";
-import { rFields, iFields, sFields, fieldLabel } from "../site/course/encoding-observation.js";
+import { rFields, iFields, sFields, bFields, jFields, fieldLabel } from "../site/course/encoding-observation.js";
 export function encodingMarkup(lesson){
-  const groups=lesson.encodingMode==="i-s"?[["I",iFields],["S",sFields]]:[["R",rFields]];
+  const groups=lesson.encodingMode==="b-j"?[["B",bFields],["J",jFields]]:lesson.encodingMode==="i-s"?[["I",iFields],["S",sFields]]:[["R",rFields]];
   return `<section id="number-observation" class="number-observation encoding-observation" tabindex="-1" aria-labelledby="encoding-heading">
     <h2 id="encoding-heading">Read the actual instruction</h2>
     <p id="encoding-status" role="status">Start debugging to observe actual linked bytes.</p>
@@ -18,12 +18,12 @@ export function encodingMarkup(lesson){
           ${fields.map(([field,high,low])=>`<button type="button" data-encoding-field="${field}" aria-pressed="false"><strong>${fieldLabel(field)}</strong><span class="encoding-range">[${high}:${low}] · ${high-low+1} bits</span><code data-bits>—</code><span data-value>—</span><span data-selected hidden>Selected</span></button>`).join("")}
         </div>`).join("")}
         <p id="encoding-selected" role="status" aria-live="polite"></p>
-        ${lesson.encodingMode==="i-s"?'<section id="encoding-immediate" hidden><h4>Reconstructed signed immediate</h4><p>12 bits: <code id="encoding-immediate-bits">—</code> · Signed decimal: <code id="encoding-immediate-signed">—</code> · Sign-extended RV64: <code id="encoding-immediate-extended">—</code></p></section>':""}
+        ${lesson.encodingMode==="b-j"?'<section id="encoding-immediate" hidden><h4>Reconstructed signed byte displacement</h4><p><span id="encoding-offset-width"></span> bits, high to low: <code id="encoding-offset-bits">—</code><code class="encoding-implicit-zero">0</code> <span>(implicit bit 0)</span></p><p>Signed decimal: <code id="encoding-immediate-signed">—</code> · Sign-extended RV64: <code id="encoding-immediate-extended">—</code></p></section>':lesson.encodingMode==="i-s"?'<section id="encoding-immediate" hidden><h4>Reconstructed signed immediate</h4><p>12 bits: <code id="encoding-immediate-bits">—</code> · Signed decimal: <code id="encoding-immediate-signed">—</code> · Sign-extended RV64: <code id="encoding-immediate-extended">—</code></p></section>':""}
         <p>Selection explains linked bits; it does not execute or change the program.</p>
       </section>
       <section id="encoding-step" hidden aria-labelledby="encoding-step-heading">
         <h3 id="encoding-step-heading"><span id="encoding-last-heading-text"></span></h3>
-        <dl><dt>PC before → actual next PC</dt><dd id="encoding-last-pc"></dd><dt>Actual input register values before step</dt><dd id="encoding-last-inputs"></dd><dt>${lesson.encodingMode==="i-s"?"Actual destination or store source before → after":"Actual destination before → after"}</dt><dd id="encoding-last-destination"></dd></dl><p id="encoding-last-calculation"></p>
+        <dl><dt>PC before → actual next PC</dt><dd id="encoding-last-pc"></dd><dt>Actual input register values before step</dt><dd id="encoding-last-inputs"></dd><dt>${lesson.encodingMode==="b-j"?"Actual link or branch outcome":lesson.encodingMode==="i-s"?"Actual destination or store source before → after":"Actual destination before → after"}</dt><dd id="encoding-last-destination"></dd></dl><p id="encoding-last-calculation"></p>
       </section>
       <h3>Actual RV64 register readings at this pause</h3>
       <table class="encoding-registers"><thead><tr><th scope="col">Register</th><th scope="col">64-bit hexadecimal and signed reading</th></tr></thead><tbody>${lesson.observe.map(reg=>`<tr data-encoding-register="${reg}"><th scope="row"><code>${reg==="zero"?"x0":reg}</code></th><td><code data-hex>—</code><br>Signed <code data-signed>—</code></td></tr>`).join("")}</tbody></table>

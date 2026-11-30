@@ -192,6 +192,14 @@
     "unit": "3.2"
   },
   {
+    "id": "read-pc-relative-offsets",
+    "title": "Read B-format and J-format PC-relative offsets",
+    "summary": "Reconstruct signed branch and jump displacements from actual linked bytes; compare calculated targets and links with real execution.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.3"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",

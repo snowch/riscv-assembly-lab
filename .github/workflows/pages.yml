@@ -48,6 +48,8 @@ jobs:
         run: node tools/check-encoding-add-reference.js
       - name: Check I/S encoding with independent QEMU
         run: node tools/check-encoding-is-reference.js
+      - name: Check B/J encoding with independent QEMU
+        run: node tools/check-encoding-bj-reference.js
       - name: Check every lesson and challenge corpus
         run: npm run test:course
       - run: npx playwright install --with-deps chromium
