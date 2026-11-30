@@ -1,0 +1,101 @@
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x10000034
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          390432 (bytes into file)
+  Flags:                             0x1, RVC, soft-float ABI
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         6
+  Size of section headers:           40 (bytes)
+  Number of section headers:         36
+  Section header string table index: 35
+
+Program Headers:
+  Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
+  RISCV_ATTRIBUT 0x05aa39 0x00000000 0x00000000 0x000a4 0x00000 R   0x1
+  LOAD           0x001000 0x10000000 0x10000000 0x01670 0x01670 R E 0x1000
+  LOAD           0x003000 0x20000000 0x10001670 0x00334 0x00334 RWE 0x1000
+  LOAD           0x0039a4 0x100019a4 0x100019a4 0x00014 0x00014 R   0x1000
+  LOAD           0x000338 0x20000338 0x100019a4 0x00000 0x001fc RW  0x1000
+  GNU_STACK      0x000000 0x00000000 0x00000000 0x00000 0x00000 RW  0x10
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .riscv.attributes
+   01     .text .rodata .binary_info
+   02     .data
+   03     .flash_end
+   04     .bss
+   05
+Attribute Section: riscv
+File Attributes
+  Tag_RISCV_stack_align: 16-bytes
+  Tag_RISCV_arch: "rv32i2p1_m2p0_a2p1_c2p0_b1p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcb1p0_zcmp1p0_zba1p0_zbb1p0_zbkb1p0_zbs1p0_xh3bextm1p0"
+  Tag_RISCV_priv_spec: 1
+  Tag_RISCV_priv_spec_minor: 11
+
+
+firmware/pico2-led/artifacts/pico2_led.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+100000da <main>:
+100000da:	1141             	addi	sp,sp,-16
+100000dc:	4565             	li	a0,25
+100000de:	c606             	sw	ra,12(sp)
+100000e0:	2801             	jal	100000f0 <gpio_init>
+100000e2:	d00007b7         	lui	a5,0xd0000
+100000e6:	02000737         	lui	a4,0x2000
+100000ea:	df98             	sw	a4,56(a5)
+100000ec:	cf98             	sw	a4,24(a5)
+100000ee:	a001             	j	100000ee <main+0x14>
+
+Disassembly of section .data:
+
+File firmware/pico2-led/artifacts/pico2_led.uf2 family ID 'rp2350-riscv':
+
+Program Information
+ name:                pico2_led
+ binary start:        0x10000000
+ binary end:          0x100019b8
+ target chip:         RP2350
+ image type:          RISC-V
+
+Fixed Pin Information
+ none
+
+Build Information
+ sdk version:         2.3.1
+ pico_board:          pico2
+ boot2_name:          boot2_w25q080
+ build date:          Sep  4 2026
+ build attributes:    Release
+
+Metadata Block 1
+ address:             0x10000014
+ next block address:  0x100019a4
+ block type:          image def
+ target chip:         RP2350
+ image type:          RISC-V
+ extra security:      not enabled
+ entry point:         EP 0x10000036, SP 0x20082000
+
+Metadata Block 2
+ address:             0x100019a4
+ next block address:  0x10000014
+ block type:          ignored
+
+f3c9328aec0820bc8e8643454b8c97ec7d724422b92fc03c262f03eacb4c1eab pico2_led.elf
+dea02de3dd6c57d5b050aae4c104131240017db0e35a434205618c6f98bbe564 pico2_led.uf2
+PASS: ELF entry 0x10000034; 26 RISC-V flash pages; 6584 ELF load bytes match UF2.
+Physical board execution: NOT TESTED.
