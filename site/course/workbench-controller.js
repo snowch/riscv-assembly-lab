@@ -1545,7 +1545,7 @@ export function createWorkbench(
     });
   }
   source.value = restoreDraft(lesson.starter);
-  if (isIndependent()) $("editor-context").textContent = draftLabel();
+  if (isIndependent() || lesson.chapterExploreLabel) $("editor-context").textContent = draftLabel();
   updateIndependentDraft();
   updateChapterDraft();
   selectProgramBreakpoints();

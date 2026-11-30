@@ -224,3 +224,5 @@
   .division-cases tbody tr { grid-template-columns: minmax(0,1fr); }
   .division-cases td { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .15rem .5rem; }
 }
+
+.algorithm-hints { list-style: none; padding-inline-start: 0; }

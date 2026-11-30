@@ -55,6 +55,7 @@ test("independent editable scaffold, alternative loop, reference visits, separat
   test.setTimeout(190000);
   await page.goto("/lessons/decimal-digit-counter/");
   await expect(el(page,"source")).toHaveValue(scaffold);
+  await expect(el(page,"editor-context")).toHaveText("Your digit counter");
   await expect(el(page,"chapter-breakpoint")).toBeChecked();
   await expect(el(page,"focus-source")).toHaveAttribute("aria-pressed","false");
   await expect(page.getByRole("region",{name:"Try it"})).toContainText("Initialize every algorithm register");
@@ -88,6 +89,7 @@ test("independent editable scaffold, alternative loop, reference visits, separat
 
   await draft(page,"reference").press("Enter");
   await expect(el(page,"source")).toHaveValue(reference);
+  await expect(el(page,"editor-context")).toHaveText("Reference solution");
   await expect(el(page,"chapter-start-breakpoint")).toBeChecked();
   await start(page);
   for(const [i,[copy,count]] of [[10,1],[1,2],[0,3]].entries()){
