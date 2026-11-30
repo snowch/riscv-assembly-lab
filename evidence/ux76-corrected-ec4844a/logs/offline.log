@@ -1,0 +1,10 @@
+
+Running 1 test using 1 worker
+
+(node:500890) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:500890) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › .artifacts/ec4844a-offline/offline-reference.spec.js:4:1 › saved exact release executes real edited results on all four reference routes offline (58.5s)
+
+  1 passed (1.0m)

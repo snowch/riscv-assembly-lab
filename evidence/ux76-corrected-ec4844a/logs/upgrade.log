@@ -1,0 +1,12 @@
+
+Running 1 test using 1 worker
+
+(node:499939) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:499939) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+UPGRADE_RELEASES {"legacy":{"commit":"27489088735ec828db4b186b80becb883bf86069","id":"698dd482f38b8dfd588457cac7ff2dcd1df798183ab5109be2ff8dd4a4eb5d78"},"candidate":{"commit":"ec4844a62923fffa1b79cefc001f451f0b739e4c","id":"aef5c02bf57c01e6db45d587220e880df07f3f806298dde177497fe53a91543e"}}
+UPGRADE_COMPLETE {"legacy":"698dd482f38b8dfd588457cac7ff2dcd1df798183ab5109be2ff8dd4a4eb5d78","candidate":"aef5c02bf57c01e6db45d587220e880df07f3f806298dde177497fe53a91543e","completion":["addition","hello-world"],"sameOrigin":true,"offlineOutput":"Recovered old draft\n","sourceExportExact":true,"persistedUndoConsumed":true}
+  ✓  1 .artifacts/upgrade-correction/release-upgrade.spec.mjs:74:1 › real older release creates completion, other draft and Undo restore; updates and runs offline on same origin (1.2m)
+
+  1 passed (1.3m)

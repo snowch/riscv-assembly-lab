@@ -1,0 +1,1 @@
+import {defineConfig} from '@playwright/test';export default defineConfig({testDir:'.',timeout:120000,workers:1,use:{baseURL:'http://127.0.0.1:4297',launchOptions:{executablePath:'/usr/bin/chromium'},serviceWorkers:'block',viewport:{width:360,height:800}}});

@@ -1,0 +1,10 @@
+
+Running 1 test using 1 worker
+
+(node:509285) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:509285) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 .artifacts/ec4844a-tab-only/tab-only.spec.js:3:1 › actual Hello completion remains tab-only if persistence fails, and becomes historical after edit (10.3s)
+
+  1 passed (12.0s)
