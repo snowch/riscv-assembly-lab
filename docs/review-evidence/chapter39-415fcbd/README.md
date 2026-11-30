@@ -1,0 +1,9 @@
+# Chapter III unit 3.9 independent loop technical qualification
+
+Exact product commit `415fcbde846f9169f9dc42f16052f992f539a5f4` on existing draft #71. Technical base `27489088735ec828db4b186b80becb883bf86069`; current merged main `c0d12db6cd4d50792afec82a07ee68488d0087e6` awaits Phase A published smoke. Chapter III will incorporate the approved retrofits in sequence.
+
+The complete `starter.s` matches the [3.9 approved specification](https://github.com/snowch/riscv-assembly-lab/issues/70#issuecomment-7280308621). Run `node --test tests/independent-loop.test.js` at the implementation commit. It checks the actual linked R/I/B/J words and bytes, instruction fields and signed immediates, real loop/result PC, all register values at every actual step, and actual xv6 shell return. Default faulty and repaired traces contain all 13 real chronological transitions, including repeated PCs. The seven fresh cases run both repairs and wrong SUB programs; both zero-product cases may pass the faulty program. Out-of-range ADDI is genuinely rejected and followed by a working rebuild. The focused suite covers 17 real guest runs (16 specified default/fresh cases plus the recovery rerun).
+
+Run `node tools/check-independent-loop-reference.js` with QEMU on PATH or `RISCV_QEMU` set. Sixteen distinct teaching bodies execute with a disclosed Linux assertion/exit epilogue; six wrong-result exits are expected, while two zero-product faulty cases return success. Node 24.22.3 and QEMU 10.0.13 locally.
+
+The complete logs and build/asset outputs are checksummed in this directory. Source, linked bytes and actual instruction boundaries are qualified. The prediction interface, chronological browser trace including Continue gaps, draft/export/offline and integrated UX remain to be implemented and accepted.
