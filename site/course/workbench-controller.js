@@ -3,6 +3,7 @@ import { branchSourceLine } from "./branch-observation.js";
 import { chapterStartLine } from "./arithmetic-observation.js";
 // Copyright © 2026 Christopher Snow
 import { Session } from "./session.js";
+import { lessonDraftKeys } from "./draft-keys.js";
 import { linkedInstruction } from "./debugging.js";
 import { DebuggerPanel } from "./debugger.js";
 import {
@@ -127,8 +128,8 @@ export function createWorkbench(
     });
   let source = mountEditor();
   let debuggerPanel = mountDebugger();
-  const key = () => `riscv-assembly-lab:${lesson.id}:${activity}:v2`;
-  const undoKey = () => `${key()}:previous`;
+  const key = () => lessonDraftKeys(lesson.id, activity).source;
+  const undoKey = () => lessonDraftKeys(lesson.id, activity).undo;
   const fixture = () =>
     activity === "challenge" ? lesson.challenge.cases[caseIndex] : {};
   const fingerprint = () => JSON.stringify([source.value, activity, caseIndex]);

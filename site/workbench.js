@@ -7,6 +7,7 @@ import {
   runtimeRecovery,
 } from "./runner-controls.mjs";
 import { createSourceEditor } from "./course/editor.js";
+import { helloDraftKey } from "./course/draft-keys.js";
 // Shared editor, draft, build, cancellation and theme controls.
 export async function mountWorkbench(options = {}) {
   const $ = (id) => document.getElementById(id);
@@ -21,7 +22,7 @@ export async function mountWorkbench(options = {}) {
     },
   });
   source.readOnly = true;
-  const draftKey = options.draftKey ?? "riscv-assembly-lab:hello-source:v1",
+  const draftKey = options.draftKey ?? helloDraftKey,
     undoKey = `${draftKey}:undo-restore`,
     themeKey = "riscv-assembly-lab:theme";
   let starter = "",
