@@ -2,7 +2,7 @@
 
 This short C board adapter is an optional physical-hardware preview for [issue #64](https://github.com/snowch/riscv-assembly-lab/issues/64). It is **build-qualified, not physically verified**. No board is required for Chapter I. It is not an assembly exercise. Hardware programming in assembly is separate later course work.
 
-The exact [C source](main.c) uses the pinned Pico SDK to initialise the standard non-W Raspberry Pi **Pico 2** onboard LED, set the GPIO direction to output, turn it on, and idle. The SDK provides startup and board-specific peripheral access. The 64-bit xv6 ELF from the browser cannot run as this 32-bit bare-metal microcontroller firmware: the instruction width, startup, execution environment and loader differ.
+The exact [C source](main.c) uses the pinned Pico SDK to initialise the standard non-W Raspberry Pi **Pico 2** onboard LED, set the GPIO direction to output, turn it on, and idle. The SDK provides startup and board-specific peripheral access. The browser program targets RV64 and xv6. This firmware targets RV32 bare metal: the integer register width (XLEN), executable/ABI, startup, loader and peripheral access differ. RV32 and RV64 do not mean 32-bit and 64-bit instruction encodings.
 
 ## Candidate files
 
