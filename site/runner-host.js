@@ -133,6 +133,20 @@ async function prepare() {
         kernel: await bytes("images/kernel"),
         disk: await bytes("images/fs.img"),
       };
+    }
+    // An earlier preparation may have succeeded while the optional checkpoint
+    // was unavailable. Retry on the next host preparation, not on every run.
+    if (!value.checkpoint) {
+      try {
+        const [metadata, checkpointBytes] = await Promise.all([
+          bytes("images/boot-checkpoint.json", true),
+          bytes("images/boot-checkpoint.bin"),
+        ]);
+        value.checkpoint = {
+          metadata: JSON.parse(metadata),
+          bytes: checkpointBytes,
+        };
+      } catch {}
       await cache(value);
     }
     if (epoch !== generation)
