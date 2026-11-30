@@ -1,0 +1,310 @@
+
+> riscv-assembly-lab@0.1.0 test
+> node --test tests/*.test.js && node tests/background-protocol.cjs
+
+✔ complete canonical ADD executes real before/after snapshots on all six input pairs (15804.641659ms)
+✔ unsupported operand changes, unrelated operation and ambiguous source cannot use the canonical model (298.127797ms)
+✔ real ADD overwrites a separately initialized destination and leaves both sources unchanged (4803.650299ms)
+✔ 2.3 actual linked initial boundary, before/after steps, read-before-write and x0 (5478.905065ms)
+✔ 2.3 real wrap inputs, signed immediate diagnostics and boundary cases (28324.612998ms)
+✔ 2.4 actual SLTU/SLT/XOR/AND steps identify intermediate and final values (2245.528494ms)
+✔ 2.4 actual all worked and fresh cases, both single-fix failures, elapsed practice (53827.990709ms)
+✔ new lessons are complete editable source, no Mermaid (6.55797ms)
+✔ 2.9 actual BLT candidate addresses and both observed paths including equality, all canonical cases (12883.49044ms)
+✔ independent BGE wrong starter fails both paths; repaired assignments all fresh cases (20377.070547ms)
+✔ all BEQ/BNE/BGE/BLTU/BGEU companion observations use actual linked bytes and real next PC (27279.256793ms)
+✔ no fabricated branch path, unsupported instruction or ambiguous source, and exact folding boundaries (81.235732ms)
+✔ GNU as + ld produce real RISC-V ELF; fresh xv6 guests execute edited text (9002.470243ms)
+✔ assembler errors preserve actual source lines (8.593771ms)
+✔ missing entry and undefined symbols fail linking (66.223482ms)
+✔ empty and excessive source fail before the assembler (0.847191ms)
+✔ opening lesson sources and generated pages have no Mermaid content (58.048225ms)
+✔ calculator prefix entry retains exact 64-bit patterns without truncating paste (1.150199ms)
+✔ calculator decimal reading enforces each signed or unsigned range exactly (0.292011ms)
+✔ calculator full and retained arithmetic agree at signed and unsigned boundaries (1.301963ms)
+✔ addition carries agree with independent column addition and signed ranges (1.672931ms)
+✔ the canonical course catalogue contains all eight ordered opening routes and every legacy lesson (52.559492ms)
+✔ each four-bit increment retains exactly the low bits and accounts for the extra bit (0.982571ms)
+✔ the three real increments cross the boundary and their elapsed difference recovers the count (0.761465ms)
+✔ the elapsed interpretation cannot distinguish additional complete turns (0.124143ms)
+✔ invalid model and stored input cannot become a counter state (0.478486ms)
+✔ canonical copy substitutes every number and is safe to embed (6.295567ms)
+✔ both actual directions retain four bits and distinguish carry from borrow (0.756106ms)
+✔ the explorer cycles indefinitely in either direction and its history is bounded (0.761956ms)
+✔ restoration preserves legacy values and reconstructs only valid recent operations (0.590192ms)
+✔ native examples and the stated editable experiments remain real RV64 arithmetic (21990.864195ms)
+✔ actual GNU/xv6 instructions agree with all 32 counter operations (3129.764521ms)
+✔ complete catalogue has stable unique routes, exercises and provenance (0.944675ms)
+✔ general snapshot captures registers, word wrap, memory and stack preservation (15600.962502ms)
+✔ real C compilation, aggregate initialisers and disassembly are executable (3193.979628ms)
+✔ breakpoint and stepping read actual CPU state before and after each instruction (2241.394906ms)
+✔ guard checks reject read-before-check and writes while allowing the reference (7882.744659ms)
+✔ fragment diagnostics map correctly and partial or duplicate reports have no observation (2.282722ms)
+✔ owned state-report filtering keeps learner output and incomplete reports (3505.477317ms)
+✔ line breakpoints resolve exact emitted instructions and repeated loop hits advance on the CPU (2469.1964ms)
+✔ memory watches and stack slots read actual bytes and mark inaccessible addresses (2194.002863ms)
+✔ adjacent breakpoints and the final checkpoint never skip an instruction boundary (2401.700107ms)
+✔ actual complete digit counter reaches inspect_result and preserves its full unsigned input for every specified case (29724.480168ms)
+✔ actual branch visits for 100 reveal the three working-copy and counter pairs (2188.504013ms)
+Actual faulty counts: precheck zero = 0; signed division at UINT64_MAX = 1
+✔ real alternative loop and boundary repair succeed, faulty unsigned-domain implementations fail (18950.123671ms)
+✔ canonical scaffold, reference and exercise remain visible complete programs, without a solution in the starter (7.749878ms)
+✔ actual xv6 steps qualify all eight divide and remainder instructions including the ISA edge cases (21872.804231ms)
+✔ repaired complete division exercise passes the five fresh cases and each planted opcode fails independently (16815.218909ms)
+✔ division evidence checks captured pairs, word interpretation and exceptional conditions (5.342783ms)
+✔ division sources and generated lesson use complete editable programs and no Mermaid (5.873918ms)
+Actual linked word and xv6 result: b3 83 62 00 add t2,t0,t1 7 5 [ 12, 77, 55 ]
+Actual linked word and xv6 result: 33 8e 62 00 add t3,t0,t1 7 5 [ 99, 12, 55 ]
+Actual linked word and xv6 result: b3 03 53 00 add t2,t1,t0 7 5 [ 12, 77, 55 ]
+Actual linked word and xv6 result: b3 83 62 00 add t2,t0,t1 3 9 [ 12, 77, 55 ]
+Actual linked word and xv6 result: b3 83 62 00 add t2,t0,t1 3 8 [ 11, 77, 55 ]
+Actual linked word and xv6 result: 33 80 62 00 add x0,t0,t1 7 5 [ 99, 77, 55 ]
+Actual linked word and xv6 result: b3 83 62 40 sub t2,t0,t1 7 5 [ 2, 77, 55 ]
+✔ 3.1 actual linked ADD encoding, values vs fields, destination x0 and unsupported SUB (16763.479562ms)
+Actual linked word and xv6 result: b3 83 62 00 add t2,t0,t0 7 5 wrong starter
+Actual linked word and xv6 result: b3 83 52 00 add t2,t0,t0 7 5 [ 14, 77, 55 ]
+Actual linked word and xv6 result: b3 83 62 00 add t4,t1,t1 3 -4 wrong starter
+Actual linked word and xv6 result: b3 0e 63 00 add t4,t1,t1 3 -4 [ 99, 77, -8 ]
+Actual linked word and xv6 result: b3 83 62 00 add t3,t0,t1 -1 2 wrong starter
+Actual linked word and xv6 result: 33 8e 62 00 add t3,t0,t1 -1 2 [ 99, 1, 55 ]
+Actual linked word and xv6 result: b3 83 62 00 add x0,t0,t1 2 4 wrong starter
+Actual linked word and xv6 result: 33 80 62 00 add x0,t0,t1 2 4 [ 99, 77, 55 ]
+✔ four fresh complete programs match target word and actual destination; wrong starter fails both (18666.69807ms)
+✔ field boundaries, unsupported lengths/opcodes, ambiguous source and stale capture (1.065074ms)
+✔ same-source canonical generated HTML and no Mermaid; real assembler rejects invalid register (22.902934ms)
+Genuine xv6 { n: 2, rd: 't2' } linked P 10010 visits [
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 16 ],
+  [ 'JAL', 16, 24 ]
+]
+Genuine xv6 { n: 0, rd: 't2' } linked P 10010 visits [ [ 'BEQ', 0, 16 ], [ 'JAL', 16, 24 ] ]
+Genuine xv6 { n: 1, rd: 't2' } linked P 10010 visits [
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 16 ],
+  [ 'JAL', 16, 24 ]
+]
+Genuine xv6 { n: 4, rd: 't2' } linked P 10010 visits [
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 16 ],
+  [ 'JAL', 16, 24 ]
+]
+Genuine xv6 { n: 2, rd: 't3' } linked P 10010 visits [
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 16 ],
+  [ 'JAL', 16, 24 ]
+]
+Genuine xv6 { n: 2, rd: 'x0' } linked P 10010 visits [
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 16 ],
+  [ 'JAL', 16, 24 ]
+]
+Genuine xv6 { n: 1, rd: 't2', comparison: true } linked P 1000c visits [ [ 'BNE', 8, 12 ], [ 'JAL', 12, 20 ] ]
+Genuine xv6 { n: 2, rd: 't2', comparison: true } linked P 1000c visits [ [ 'BNE', 8, 0 ], [ 'BNE', 8, 12 ], [ 'JAL', 12, 20 ] ]
+Genuine xv6 { n: 3, rd: 't2', comparison: true } linked P 1000c visits [
+  [ 'BNE', 8, 0 ],
+  [ 'BNE', 8, 0 ],
+  [ 'BNE', 8, 12 ],
+  [ 'JAL', 12, 20 ]
+]
+✔ actual PC-relative words, worked branches, JAL links and bottom-tested comparison (21286.138062ms)
+Genuine xv6 { n: 0, rd: 't2' } linked P 10010 visits [ [ 'BEQ', 0, 16 ], [ 'JAL', 16, 24 ] ]
+Genuine xv6 { n: 1, rd: 't2' } linked P 10010 visits [
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 16 ],
+  [ 'JAL', 16, 24 ]
+]
+Genuine xv6 { n: 3, rd: 't3' } linked P 10010 visits [
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 16 ],
+  [ 'JAL', 16, 24 ]
+]
+Genuine xv6 { n: 5, rd: 'x0' } linked P 10010 visits [
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 16 ],
+  [ 'JAL', 16, 24 ]
+]
+Genuine xv6 { n: 3, rd: 't2', fault: 'branch', remaining: 3, count: 0 } linked P 10010 visits [ [ 'BNE', 0, 16 ], [ 'JAL', 16, 24 ] ]
+Genuine xv6 { n: 3, rd: 't2', fault: 'back', remaining: 2, count: 1 } linked P 10010 visits [ [ 'BEQ', 0, 4 ], [ 'JAL', 12, 16 ], [ 'JAL', 16, 24 ] ]
+Genuine xv6 { n: 1, rd: 'x0', fault: 'link', remaining: 0, count: 1 } linked P 10010 visits [
+  [ 'BEQ', 0, 4 ],
+  [ 'JAL', 12, 0 ],
+  [ 'BEQ', 0, 16 ],
+  [ 'JAL', 16, 24 ]
+]
+✔ four independent repairs and three isolated defects (18294.225673ms)
+✔ B/J signed extremes, complete bit ranges and unsupported instructions (1.433487ms)
+✔ actual equal candidate branch, unsupported JALR and assembler diagnostics (2752.395448ms)
+✔ actual xv6 immediate bounds, signed LD/SD cases and readbacks (16619.79589ms)
+✔ four independent repairs and incorrect starter plus individual offset faults (44249.003403ms)
+✔ bounded decoder rejects shifts, other widths, compressed and ambiguous source (1.217859ms)
+✔ complete canonical source and real assembler immediate overflow diagnostic (20.081886ms)
+Genuine xv6 U case { l: 74565, a: 1 } P 10010 [ '123452b7', '1317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 524287, a: 1 } P 10010 [ '7ffff2b7', '1317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 524288, a: 1 } P 10010 [ '800002b7', '1317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 1048575, a: 1 } P 10010 [ 'fffff2b7', '1317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 74565, a: 0 } P 10010 [ '123452b7', '317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 74565, a: 1048575 } P 10010 [ '123452b7', 'fffff317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 74565, a: 524288 } P 10010 [ '123452b7', '80000317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 74565, a: 1, shift: true } P 10014 [ '123452b7', '1317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 74565, a: 1, rd: 'x0' } P 10010 [ '12345037', '1317', '800003b7', 'fffffe17' ]
+✔ actual LUI/AUIPC signed values, PC shift, destination discard and guard preservation (21479.369391ms)
+Genuine xv6 U case { l: 524287, a: 0 } P 10010 [ '7ffff2b7', '317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 524288, a: 1048575 } P 10010 [ '800002b7', 'fffff317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 1048575, a: 524288 } P 10010 [ 'fffff2b7', '80000317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 0, a: 2 } P 10010 [ '2b7', '2317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 524287, a: 0, fault: 'first' } P 10010 [ '7ffff297', '317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 524287, a: 0, fault: 'second' } P 10010 [ '7ffff2b7', '337', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 524288, a: 1048575, fault: 'first' } P 10010 [ '80000297', 'fffff317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 524288, a: 1048575, fault: 'second' } P 10010 [ '800002b7', 'fffff337', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 1048575, a: 524288, fault: 'first' } P 10010 [ 'fffff297', '80000317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 1048575, a: 524288, fault: 'second' } P 10010 [ 'fffff2b7', '80000337', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 0, a: 2, fault: 'first' } P 10010 [ '297', '2317', '800003b7', 'fffffe17' ]
+Genuine xv6 U case { l: 0, a: 2, fault: 'second' } P 10010 [ '2b7', '2337', '800003b7', 'fffffe17' ]
+✔ four fresh repairs and each wrong opcode independently (30161.315129ms)
+✔ pure U decoder field coverage, unsupported and ambiguous mapping (1.386979ms)
+✔ actual unsupported ADDI, real GNU field error, complete canonical source (2295.662955ms)
+xv6 7 5 12 beq ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 12 t4 1
+xv6 7 4 12 beq ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 11 t4 0
+✔ worked starter and edit execute actual ADD and both BEQ next-PC paths (4825.85804ms)
+xv6 7 5 12 bne ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 12 t4 0
+xv6 7 4 12 bne ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 11 t4 1
+xv6 0 0 0 bne ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 0 t4 0
+xv6 -4 2 -2 bne ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 -2 t4 0
+xv6 -4 2 -1 bne ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 -2 t4 1
+xv6 2047 1 -2048 bne ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 2048 t4 1
+xv6 -1 1 0 bne ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 0 t4 0
+✔ repaired BNE reaches the correct path for all fresh inputs and modulo-64 wrap (18212.764221ms)
+xv6 7 5 12 beq ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 12 t4 1
+xv6 7 4 12 beq ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 11 t4 0
+xv6 0 0 0 beq ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 0 t4 1
+xv6 -4 2 -2 beq ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 -2 t4 1
+xv6 -4 2 -1 beq ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 -2 t4 0
+xv6 2047 1 -2048 beq ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 2048 t4 0
+xv6 -1 1 0 beq ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 0 t4 1
+✔ unchanged exercise BEQ reaches the wrong path on every fresh input (19003.834863ms)
+✔ actual malformed branch is rejected by the assembler (11.260348ms)
+✔ the six input sets reach the linked checkpoint and finish through actual xv6 (17941.12077ms)
+✔ the broken sum produces real mismatches and can accidentally pass a case (9212.256547ms)
+✔ missing entry and malformed code are rejected, and non-code symbols cannot select breakpoints (146.825647ms)
+✔ 2.5 exact genuine W steps and all specified high-word cases; correct and wrong independent source (35094.558596ms)
+✔ 2.6 actual mask steps, high bits, both register forms and all single remaining defects (45006.329817ms)
+✔ 2.7 real shift steps, count edges, immediate error and independent directions (49541.822461ms)
+✔ 2.8 real comparison steps, signed/unsigned immediate and every discriminating case (41250.914201ms)
+✔ canonical 2.5–2.8 pages have complete expanded source and no Mermaid (8.223521ms)
+✔ 2.10 actual three jumps, edited constants and bit-zero clearing (9708.1763ms)
+✔ all four independent link repairs discriminate actual wrong and correct results (22619.828498ms)
+✔ jump selection handles wrong starter and rejects missing/ambiguous target; unmapped op not fabricated (91.094098ms)
+✔ 2.11 complete visible loop executes all canonical inputs and independent repair cases (18374.438241ms)
+✔ wrong BGE exits early for positive inputs and keeps visiting loop for zero (11572.390292ms)
+✔ self-target steps bind the prior visit and Continue and inspection add no inferred observation (2401.769528ms)
+✔ generated loop lesson uses one complete editable source and a single debugger toolbar (18.50965ms)
+✔ actual XV6 single steps qualify all five multiply instructions for the seven specified vectors (17227.412049ms)
+✔ the repaired complete exercise passes four fresh cases and each wrong opcode fails independently (14521.663039ms)
+✔ product evidence retains only captured destinations for one build and one operand pair (6.847162ms)
+✔ all 256 eight-bit patterns have precise weights, notations and complement/add-one stages (6.728405ms)
+✔ exact RV64 signed and unsigned readings use all bits, never JS Number (0.357078ms)
+✔ 2.1 actual GNU notation equivalence, cross-byte result and fresh exercise inputs (26239.710521ms)
+✔ 2.2 actual XORI, 64-bit extremes, low-byte comparison and independent exercise cases (34778.715088ms)
+✔ canonical and generated Chapter II materials use complete editable programs and no Mermaid (8.515031ms)
+✔ nested lesson assets pin to one release and every recorded byte hash matches (26.254785ms)
+✔ initial publication keeps even unchanged older lazy assets; later publication verifies their exact bytes (38.418299ms)
+✔ Pico drawings are original local accessible SVGs sharing one verified non-wireless board model (12.95915ms)
+✔ canonical guide preserves real source/build/downloads and describes illustrated steps, compatibility and expected outcomes (3.241738ms)
+✔ complete assembly projects execute their own entry and exit without instrumentation (2934.018137ms)
+✔ full-program debugger pauses at the real entry before executing user instructions (2755.751264ms)
+✔ a saved bare-metal project boots edited source directly and prints its total (182.62806ms)
+✔ the machine-state lesson observes genuine xv6 PCs and register transitions (24324.186734ms)
+✔ source-to-machine observes actual pseudo-instruction expansion, bytes and register state (15459.073131ms)
+✔ project roundtrip retains exact source, kind and 64-bit starting setup (5.519873ms)
+✔ lesson transfer contains current code and selected fixture inputs/data without answer material (2.233615ms)
+✔ register and byte setup reject ambiguous or reserved inputs and preserve exact patterns (1.136867ms)
+✔ untrusted project metadata, versions and oversized source are rejected before use (0.754372ms)
+✔ project storage saves, reloads, removes and restores a named project (1.463699ms)
+✔ separate workspace tabs cannot drop each other’s new projects (0.307263ms)
+✔ simultaneous changes to one project keep the other tab’s source as a separate recovery copy (0.430004ms)
+✔ blocked/quota storage retains tab projects and never overwrites unreadable saved data (0.363717ms)
+✔ deleting a remotely edited project retains the other tab’s newer source (0.552185ms)
+✔ folded program sections retain every source byte, including user labels and data (1.169305ms)
+✔ C projection shows the supplied caller separately from actual C source (1.458512ms)
+✔ complete assembly programs have one unfolded exact source section (0.133166ms)
+✔ program structure uses approved unmodified full source and contiguous source regions (5.381899ms)
+✔ real ELF, compressed source mapping, memory bytes, write return and exit for all five prescribed cases (12268.02861ms)
+✔ actual xv6 write with invalid descriptor returns an error; getpid is not a write (4488.345687ms)
+✔ reference download and source bundle contain exactly the canonical program and pinned script (6.632895ms)
+✔ actual imported complete projects reach the same result checkpoint and finish (9868.525489ms)
+✔ the unqualified optional Pico 2 firmware has no Chapter I download (4.015414ms)
+✔ target comparison distinguishes assembler configuration from verified execution (0.836786ms)
+Genuine xv6 pseudo/link {"first":2047,"second":2048,"datum":"datum_a","callee":"add_one"} LI counts 1 2 datum 11000 callee 10028 link 1001c final t0 2048
+Genuine xv6 pseudo/link {"first":2048,"second":2048,"datum":"datum_a","callee":"add_one"} LI counts 2 2 datum 11000 callee 1002c link 10020 final t0 2049
+Genuine xv6 pseudo/link {"first":-2048,"second":2048,"datum":"datum_a","callee":"add_one"} LI counts 1 2 datum 11000 callee 10028 link 1001c final t0 -2047
+Genuine xv6 pseudo/link {"first":-2049,"second":2048,"datum":"datum_a","callee":"add_one"} LI counts 2 2 datum 11000 callee 1002c link 10020 final t0 -2048
+Genuine xv6 pseudo/link {"first":2047,"second":2048,"datum":"datum_b","callee":"add_one"} LI counts 1 2 datum 11008 callee 10028 link 1001c final t0 2048
+Genuine xv6 pseudo/link {"first":2047,"second":2048,"datum":"datum_a","callee":"add_two"} LI counts 1 2 datum 11000 callee 10030 link 1001c final t0 2049
+Genuine xv6 pseudo/link {"first":2048,"second":-2049,"datum":"datum_b","callee":"add_two"} LI counts 2 2 datum 11008 callee 10034 link 10020 final t0 2050
+Genuine xv6 pseudo/link {"first":-2048,"second":2047,"datum":"datum_a","callee":"add_one"} LI counts 1 1 datum 11000 callee 10024 link 10018 final t0 -2047
+Genuine xv6 pseudo/link {"first":-2049,"second":0,"datum":"datum_b","callee":"add_one"} LI counts 2 1 datum 11008 callee 10028 link 1001c final t0 -2048
+Genuine xv6 pseudo/link {"first":0,"second":4097,"datum":"datum_a","callee":"add_two"} LI counts 1 2 datum 11000 callee 10030 link 1001c final t0 2
+✔ actual same-build object, linked GNU mapping and real xv6 steps for worked and all fresh cases (26023.511159ms)
+Genuine xv6 pseudo/link {"first":2048,"second":-2049,"datum":"datum_a","callee":"add_two"} LI counts 2 2 datum 11000 callee 10034 link 10020 final t0 2050
+Genuine xv6 pseudo/link {"first":2048,"second":-2049,"datum":"datum_b","callee":"add_one"} LI counts 2 2 datum 11008 callee 1002c link 10020 final t0 2049
+✔ defined wrong LA and CALL targets fail the relevant fresh checks, without changing other observed values (4924.259272ms)
+✔ undefined LA symbol really assembles to an unresolved relocation but link rejects it (108.734002ms)
+✔ object capture is opt-in; malformed ELF and invalid relocation references are explicitly rejected (160.071851ms)
+✔ unsupported or ambiguous instruction mapping remains explicit, never fabricates a correspondence (111.077657ms)
+✔ the reference includes every mnemonic in the course assembly examples and exercises (6.444494ms)
+✔ each worked example has a source-matched, independently checked CPU recording (3.851141ms)
+✔ invalid reference records cannot silently share IDs or name nonexistent registers (0.530073ms)
+✔ focus regions preserve the calculation and exact result label (1.770476ms)
+✔ complete folding lesson builds deterministic ELF and reaches real checkpoint values (14527.685447ms)
+✔ complete-program bridge owns real data, a helper result and exit (5726.058475ms)
+✔ full listings retain actual assembly mappings without assigning wrapper lines to compiled C (3366.628465ms)
+✔ example pins are explicit, canonical and optional in older project files (2.442233ms)
+✔ the directional reference keeps foreign code read-only and preserves the original workspace (7.276522ms)
+✔ the exact project caller and requested edits execute with 64-bit inputs and a real return (9462.491882ms)
+cold-to-shell ms 1345
+checkpoint-to-shell ms 665
+checkpoint-to-shell ms 665
+✔ restored and cold xv6 execute edited complete ELFs and isolate disk writes (11227.462651ms)
+✔ restored machines produce the same real instruction checkpoint as cold boot (2571.810745ms)
+✔ missing or incompatible snapshot falls back to a pristine cold machine (254.545869ms)
+ℹ tests 139
+ℹ suites 0
+ℹ pass 139
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 365194.455979
+PASS native abort handoff keeps consent, imports only verified responses, bounds unresolved records, resumes missing files, retains earlier complete course and stages a verified update and ignores late native events
