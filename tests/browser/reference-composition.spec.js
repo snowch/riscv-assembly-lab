@@ -64,3 +64,25 @@ test("notation practice is after the first executable task and retains actual sc
   await expect(page.locator('[data-chapter-draft="exercise"]')).toHaveCount(1);
   await expect(page.locator('#chapter-exercise [data-chapter-draft="exercise"]')).toBeVisible();
 });
+
+for (const [width,height] of sizes) for (const theme of ["light","dark"]) {
+  test(`actual reference diagnostics ${width}x${height} ${theme}`,async({page},info)=>{
+    test.skip(info.project.name !== "desktop", "Explicit viewport matrix");
+    test.setTimeout(180000);
+    await page.setViewportSize({width,height});
+    for (const route of routes) {
+      await page.goto(`/lessons/${route}/`);
+      await expect(page.locator("#source")).toHaveValue(/_start:/);
+      await setTheme(page,theme);
+      const source=await page.locator("#source").inputValue();
+      await page.locator(".source-code-editor .cm-content").fill(".invalid_directive\n"+source);
+      await expect(page.locator("#source")).toHaveValue(".invalid_directive\n"+source);
+      const action=route==="add-inside-processor"?"#debug":route==="one-pattern-two-readings"?"#step":"#run";
+      await page.locator(action).click();
+      await expect(page.locator("#state-badge")).toHaveText("Error",{timeout:60000});
+      await expect(page.locator("#diagnostic-lines")).toContainText(/invalid_directive/i);
+      await expect(page.locator("#console")).not.toHaveJSProperty("textContent","Assembly works!\n");
+      await page.screenshot({path:`.artifacts/composition-${route}-${width}-${theme}-error.png`});
+    }
+  });
+}
