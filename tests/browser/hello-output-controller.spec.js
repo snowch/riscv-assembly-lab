@@ -1,5 +1,5 @@
 // Copyright © 2026 Christopher Snow
-// Test-only common output configuration, not a learner-facing migration.
+// Exercise the actual common output route and the unchanged legacy controller.
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { fillSource } from "./editor-helpers.js";
@@ -7,7 +7,7 @@ import { fillSource } from "./editor-helpers.js";
 const starter = await readFile(new URL("../../site/hello.s", import.meta.url), "utf8");
 const messageSource = msg => starter.replace("Hello, RISC-V!", msg);
 const target = messageSource("Assembly works!");
-const fixtureRoute = "/lessons/system-calls/";
+const fixtureRoute = "/lessons/hello-world/";
 const status = page => page.locator("#opening-check-status");
 const badge = page => page.locator("#state-badge");
 const output = page => page.locator("#console");
@@ -15,24 +15,14 @@ const draftKey = "riscv-assembly-lab:hello-source:v1";
 const completionKey = "riscv-assembly-lab:complete:v1";
 test.use({storageState:{cookies:[],origins:[]},serviceWorkers:"block"});
 
-async function commonFixture(page) {
-  await page.route("**/lessons/system-calls/", async route => {
-    const response=await route.fetch();
-    const html=await response.text();
-    const data=/(<script type="application\/json" id="lesson-data">)([\s\S]*?)(<\/script>)/;
-    expect(data.test(html)).toBe(true);
-    const body=html.replace(data,(_,before,raw,after)=>{
-      const lesson=JSON.parse(raw);
-      Object.assign(lesson,{id:"hello-world",kind:"program",referenceShell:"output",starter,sourceName:"hello.s"});
-      delete lesson.challenge;
-      delete lesson.prediction;
-      return before+JSON.stringify(lesson).replaceAll("<","\\u003c")+after;
-    }).replace(/(<pre id="console"[^>]*>[\s\S]*?<\/pre>)/,'$1<p id="opening-check-status" role="status"></p>');
-    await route.fulfill({response,body});
-  });
-  await page.goto(fixtureRoute);
-  await expect(page.locator("#run")).toBeEnabled();
+// Serve the unchanged legacy template only for the explicit legacy test URL.
+// Both pages still use their real controllers, worker and persistent storage.
+const legacyRoute = "/lessons/hello-world/?legacy-test=1";
+async function legacyFixture(page) {
+  const html = await readFile(new URL("../../content/opening/hello-world.html", import.meta.url), "utf8");
+  await page.route("**/lessons/hello-world/?legacy-test=1", route => route.fulfill({contentType:"text/html", body:html}));
 }
+
 async function run(page, stdout) {
   await page.getByRole("button",{name:"Build & Run",exact:true}).click();
   await expect(page.locator("#runner-intro")).toBeHidden();
@@ -56,7 +46,8 @@ async function holdPreparation(page) {
 
 test("common output-only configuration runs the exact complete source, automatically completes only on fresh finished stdout",async({page})=>{
   test.setTimeout(120000);
-  await commonFixture(page);
+  await page.goto(fixtureRoute);
+  await expect(page.locator("#run")).toBeEnabled();
   await expect(page.locator("#source")).toHaveValue(starter);
   await expect(status(page)).toBeEmpty();
   await expect(page.locator("#debug")).toBeDisabled();
@@ -86,7 +77,8 @@ test("common output-only configuration runs the exact complete source, automatic
 test("common output preparation edit retains newer draft and stale genuine result without completion",async({page})=>{
   test.setTimeout(120000);
   const gate=await holdPreparation(page);
-  await commonFixture(page);
+  await page.goto(fixtureRoute);
+  await expect(page.locator("#run")).toBeEnabled();
   const newer=messageSource("Newer draft");
   await fillSource(page,target);
   await page.locator("#run").click();
@@ -120,7 +112,8 @@ test("common output preparation stop retires the cancelled session and prevents 
   const gate=await holdPreparation(page);
   const executions=[];
   page.on("worker",worker=>{if(new URL(worker.url()).pathname.endsWith("/course/worker.js"))executions.push(worker);});
-  await commonFixture(page);
+  await page.goto(fixtureRoute);
+  await expect(page.locator("#run")).toBeEnabled();
   await fillSource(page,target);
   await page.locator("#run").click();
   try {
@@ -140,7 +133,8 @@ test("common output preparation stop retires the cancelled session and prevents 
 
 test("old real Hello reading snapshot restores earlier output, latest draft and undo without a new completion",async({page})=>{
   test.setTimeout(120000);
-  await page.goto("/lessons/hello-world/");
+  await legacyFixture(page);
+  await page.goto(legacyRoute);
   await expect(page.locator("#source")).toHaveValue(starter);
   await fillSource(page,messageSource("Earlier output"));
   await run(page,"Earlier output\n");
@@ -152,7 +146,8 @@ test("old real Hello reading snapshot restores earlier output, latest draft and 
   expect(old.source).toBe(starter);
   expect(old.undoRestore).toBe(newer);
   expect(old.output).toBe("Earlier output\n");
-  await commonFixture(page);
+  await page.goto(fixtureRoute);
+  await expect(page.locator("#run")).toBeEnabled();
   // Pass the actual former controller's record through the same restore API
   // used by app restart. Full old-to-new release migration needs the real route.
   await page.evaluate(value=>window.riscvWorkbench.restoreReading(value),old);
@@ -171,7 +166,8 @@ test("old real Hello reading snapshot restores earlier output, latest draft and 
   expect(common.output).toBe("Newer saved draft\n");
   expect(common.state).toBe("Finished");
   // A saved old release can still read the output-only snapshot shape.
-  await page.goto("/lessons/hello-world/");
+  await legacyFixture(page);
+  await page.goto(legacyRoute);
   await expect(page.locator("#source")).toHaveValue(starter);
   await page.evaluate(value=>window.riscvWorkbench.restoreReading(value),common);
   await expect(output(page)).toHaveJSProperty("textContent","Newer saved draft\n");
@@ -187,7 +183,8 @@ test("common output runtime acquisition failure preserves edit made during prepa
   await page.route("**/as-new.wasm",async route=>{
     requested.resolve();await release.promise;await route.abort().catch(()=>{});
   });
-  await commonFixture(page);
+  await page.goto(fixtureRoute);
+  await expect(page.locator("#run")).toBeEnabled();
   await fillSource(page,target);
   await page.locator("#run").click();
   const newer=messageSource("Keep my latest edit");
@@ -208,7 +205,8 @@ test("common output runtime acquisition failure preserves edit made during prepa
 
 test("printing target text without normal termination does not complete the practical check",async({page})=>{
   test.setTimeout(120000);
-  await commonFixture(page);
+  await page.goto(fixtureRoute);
+  await expect(page.locator("#run")).toBeEnabled();
   // Keep the actual write but deliberately loop before exit. Stop the real
   // session after the observed stdout, not at a simulated completion event.
   const nonterminating=target.replace("    # exit(0)","keep_running:\n    j keep_running\n\n    # exit(0)");

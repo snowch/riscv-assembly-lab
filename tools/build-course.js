@@ -377,8 +377,22 @@ const transferBundle = sourceZip({
 });
 await writeFile(new URL("xv6-reference.zip", transferDir), new Uint8Array(await transferBundle.arrayBuffer()));
 const helloTemplate = await readFile(new URL("../content/opening/hello-world.html", import.meta.url), "utf8");
+const helloContext = { ...openingLesson, kind: "program", language: "asm",
+  starter: await readFile(new URL("hello.s", root), "utf8"), sourceName: "hello.s",
+  observe: [], result: "a0", data: [], ui: { stack: false, signed: false, hex: false },
+  referenceShell: "output", referenceComposition: true };
+const helloWorkbench = workbenchMarkup(helloContext, { identity:toolCopy.identity, feedback:toolCopy.lessonFeedback }).replace(/^[ \t]+$/gm, "");
+// Reuse the opening lesson's authored learning material; replace only the
+// legacy workspace with the common program workbench. Keep the legacy template
+// and controller for compatibility/previous-release verification.
+const helloCommonPage = helloTemplate
+  .replace('<script type="module" src="../../app.js"></script>', '<script type="module" src="../../course/lesson.js"></script>')
+  .replace('<link rel="stylesheet" href="../../course/reference-workbench.css">', '<link rel="stylesheet" href="../../course/course.css"><link rel="stylesheet" href="../../course/debugger.css"><link rel="stylesheet" href="../../playground/playground.css"><link rel="stylesheet" href="../../course/unified-workspace.css"><link rel="stylesheet" href="../../course/reference-workbench.css">')
+  .replace(/    <div id="workbench"[\s\S]*?<section class="opening-actions"/, helloWorkbench + '\n    <section class="opening-actions"')
+  .replace('    <!-- lesson-navigation -->', `    ${programResourcesMarkup(helloContext)}<div id="lesson-references"></div></section>\n    <!-- lesson-navigation -->`)
+  .replace('</body>', `<script type="application/json" id="lesson-data">${JSON.stringify(helloContext).replaceAll("<", "\\u003c")}</script></body>`);
 await writeFile(new URL("lessons/hello-world/index.html", root),
-  helloTemplate.replace("<!-- course-navigation -->", courseNavigation.navigation(openingLesson.id))
+  helloCommonPage.replace("<!-- course-navigation -->", courseNavigation.navigation(openingLesson.id))
     .replace("<!-- lesson-navigation -->", courseNavigation.adjacent(openingLesson.id)));
 const courseContents = courseNavigation.contents();
 const home = `<main id="main" class="course-home"><section class="intro home-hero"><div class="home-hero-copy"><h1>Learn <span class="architecture-name">RISC-V</span> assembly by running it.</h1><p>Run a complete RISC-V assembly program in xv6.</p><h2>Before you start</h2><p>You should know basic C, including variables, if statements, loops, functions and arrays. You can read small binary numbers using place values. No assembly, hexadecimal, two’s complement or pointers are assumed. <a href="https://snowch.github.io/bit-lab/">Bit Lab</a> offers an optional binary refresher.</p><a class="primary home-start" href="./lessons/${courseNavigation.catalogue[0].id}/">Start the course →</a></div><div class="home-hero-art"><img src="./assets/riscv-hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></div></section>${courseContents}<section class="course-introduction"><p><a href="./playground/">${escape(playgroundCopy.links.homeLabel)}</a> · ${escape(playgroundCopy.links.homeDescription)}</p><p>Optional guide: <a href="./using-the-workbench/">Using the workbench</a>.</p><h2>Registers hold bits. Instructions decide what they mean.</h2><p>Start with a complete program in Chapter 1. Predict a result, run or step the code, and inspect actual observations. Earlier course modules remain available and include fragment exercises with supplied entry and reporting code.</p><p>The target is 64-bit RISC-V with the RV64GC instruction set and the standard integer calling convention. Programs run as real xv6 user processes. RISC-V has no Arm condition flags; the arithmetic and branch lessons teach its own mechanisms.</p><p>An assembler turns assembly text into machine-code bytes. A linker joins those pieces and resolves their addresses to make an executable file. The GNU assembler and linker do that locally here. The C lessons add the pinned TinyCC compiler. Source drafts and completion marks stay in this browser; guest files are disposable. <a href="./NOTICE.md">Sources and runtime details</a>.</p></section></main>`;

@@ -1,6 +1,5 @@
 // Copyright © 2026 Christopher Snow
-// Technical fixture only: exercise the real common draft controller with the
-// unchanged Hello program before switching the learner-facing Hello route.
+// Exercise the legacy controller and the actual common Hello route with the same stored draft.
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { fillSource } from "./editor-helpers.js";
@@ -11,24 +10,16 @@ const newDraft = starter.replace("Hello, RISC-V!", "Common controller draft") + 
 const legacy = "riscv-assembly-lab:hello-source:v1";
 const legacyUndo = legacy + ":undo-restore";
 const unneededCopy = "riscv-assembly-lab:hello-world:explore:v2";
-const fixtureRoute = "/lessons/system-calls/";
+const fixtureRoute = "/lessons/hello-world/";
 
-async function commonControllerFixture(page) {
-  // Only the test's lesson data changes. Real common controller, editor,
-  // assembler, linker, worker and storage remain the production paths.
-  await page.route("**/lessons/system-calls/", async route => {
-    const response = await route.fetch();
-    const html = await response.text();
-    const data = /(<script type="application\/json" id="lesson-data">)([\s\S]*?)(<\/script>)/;
-    expect(data.test(html)).toBe(true);
-    const body = html.replace(data, (_, before, raw, after) => {
-      const lesson = JSON.parse(raw);
-      Object.assign(lesson, { id: "hello-world", kind: "program", starter, sourceName: "hello.s" });
-      return before + JSON.stringify(lesson).replaceAll("<", "\\u003c") + after;
-    });
-    await route.fulfill({ response, body });
-  });
+// Serve the unchanged legacy template only for the explicit legacy test URL.
+// Both pages still use their real controllers, worker and persistent storage.
+const legacyRoute = "/lessons/hello-world/?legacy-test=1";
+async function legacyFixture(page) {
+  const html = await readFile(new URL("../../content/opening/hello-world.html", import.meta.url), "utf8");
+  await page.route("**/lessons/hello-world/?legacy-test=1", route => route.fulfill({contentType:"text/html", body:html}));
 }
+
 async function storage(page, key) {
   return page.evaluate(key => localStorage.getItem(key), key);
 }
@@ -44,7 +35,8 @@ async function restore(page, label) {
 
 test("legacy and common Hello controller share one source and undo record, including actual complete execution", async ({page}) => {
   test.setTimeout(120000);
-  await page.goto("/lessons/hello-world/");
+  await legacyFixture(page);
+  await page.goto(legacyRoute);
   await ready(page, starter);
   await fillSource(page, oldDraft);
   await restore(page, "Restore starter");
@@ -52,7 +44,6 @@ test("legacy and common Hello controller share one source and undo record, inclu
   expect(await storage(page, legacy)).toBe(starter);
   expect(await storage(page, legacyUndo)).toBe(oldDraft);
   // The real common controller initializes from that exact legacy pair.
-  await commonControllerFixture(page);
   await page.goto(fixtureRoute);
   await ready(page, starter);
   await restore(page, "Undo restore");
@@ -71,7 +62,8 @@ test("legacy and common Hello controller share one source and undo record, inclu
   await ready(page, starter);
   expect(await storage(page, legacyUndo)).toBe(newDraft);
   // Reopening the existing legacy route still reads edits and undo from common.
-  await page.goto("/lessons/hello-world/");
+  await legacyFixture(page);
+  await page.goto(legacyRoute);
   await ready(page, starter);
   await restore(page, "Undo restore");
   await ready(page, newDraft);
@@ -82,11 +74,11 @@ test("legacy and common Hello controller share one source and undo record, inclu
 });
 
 test("an intentionally empty legacy source is preserved and is a valid undo value in common", async ({page}) => {
-  await page.goto("/lessons/hello-world/");
+  await legacyFixture(page);
+  await page.goto(legacyRoute);
   await ready(page, starter);
   await fillSource(page, "");
   await expect.poll(() => storage(page, legacy)).toBe("");
-  await commonControllerFixture(page);
   await page.goto(fixtureRoute);
   await ready(page, "");
   await restore(page, "Restore starter");
@@ -98,7 +90,8 @@ test("an intentionally empty legacy source is preserved and is a valid undo valu
   await ready(page, "");
   expect(await storage(page, legacy)).toBe("");
   expect(await storage(page, legacyUndo)).toBeNull();
-  await page.goto("/lessons/hello-world/");
+  await legacyFixture(page);
+  await page.goto(legacyRoute);
   await ready(page, "");
   expect(await storage(page, unneededCopy)).toBeNull();
 });

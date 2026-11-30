@@ -99,6 +99,7 @@ export function createWorkbench(
   const mountEditor = () =>
     createSourceEditor($("source"), {
       language: lesson.language,
+      breakpoints: !isHelloOutput(),
       foldRegions: supportsFolding() ? text=>focusRegions(text, lesson.chapterResultLabel) : undefined,
       onFoldsChanged() {
         renderFoldingControls();
@@ -824,7 +825,7 @@ export function createWorkbench(
       busy = !paused;
       controls();
       status(
-        event.message,
+        isHelloOutput() && event.phase === "running" ? "Running your program…" : event.message,
         {
           loading: "Loading",
           building: "Building",
@@ -1006,8 +1007,8 @@ export function createWorkbench(
         diagnostics(event.message, true);
         status(builtSource === null
           ? "Runner files could not be loaded. Your source is kept."
-          : "Runner files could not be loaded. Your earlier result is kept.",
-          "Could not start", true);
+          : "Earlier result restored. Run again to use your current source.",
+          builtSource === null ? "Could not start" : previousRun.badge, true);
         stale();
         publishView();
         runtimeRecovery.open();
@@ -1057,6 +1058,7 @@ export function createWorkbench(
   } = {}) {
     resultRun=requireResult;resultReached=false;resultRevealed=false;
     previousRun = readingSnapshot();
+    if (isHelloOutput()) previousRun.badge = $("state-badge").textContent;
     builtSource = code;
     builtFingerprint = fingerprint();
     initialFixture = test;
@@ -1109,7 +1111,7 @@ export function createWorkbench(
     $("console").textContent =
       (lesson.kind === "program" ? output : learnerOutput(output)) ||
       (lesson.kind === "program"
-        ? "No console text from this program."
+        ? isHelloOutput() ? "(The program finished without console output.)" : "No console text from this program."
         : "No console text from your code. The state report is in the serial log.");
   }
   function captureRecord(error = null) {
@@ -1664,6 +1666,7 @@ export function createWorkbench(
   status(
     curriculum && lesson.referenceShell === "result" ? "Ready. Run to result to build and pause at inspect_result."
       : curriculum && lesson.referenceShell === "step" ? `Ready. ${lesson.referenceStart === "step" ? "Start stepping" : "Start debugging"} to observe the real CPU.`
+      : isHelloOutput() ? "Ready to build. Choose Build & Run to execute your program."
       : messages.ready ?? "Ready. Build and run locally, or start stepping through real machine instructions.",
   );
 

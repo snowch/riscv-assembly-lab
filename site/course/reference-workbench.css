@@ -134,3 +134,29 @@
   .reference-workbench #chapter-live-step .live-step-last:has([data-live-step="last"]:not([hidden])){border-inline-start:3px solid var(--accent);padding-inline-start:.45rem;margin:.35rem 0;}
   .reference-workbench #chapter-live-step a{display:inline-flex;align-items:center;min-height:44px;font-size:.85rem;}
 }
+
+/* Output-only common reference: same source/action/observation structure, no
+   default debugger, project or duplicate code panels. The common controller's
+   optional DOM stays outside the visible beginner workspace. */
+.reference-workbench[data-reference-shell="output"] .workspace {
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+}
+.reference-workbench[data-reference-shell="output"] :is(#debug,#step,#continue,#workspace-divider,.phone-observation,#step-location,.workbench-context) { display:none!important; }
+.reference-workbench[data-reference-shell="output"] .workspace>.reference-output-observation {
+  grid-column:2;grid-row:1;min-width:0;border:0;box-shadow:none;border-radius:0;
+}
+.reference-output-observation .panel-heading {padding:8px 12px;min-height:40px;}
+.reference-output-observation .panel-heading h2 {font-size:1rem;}
+.reference-output-observation .inspection-view {padding:0 12px;}
+.reference-output-observation #program-output {border:0;}
+.reference-output-observation #program-output>summary {display:none;}
+.reference-output-observation #console {min-height:100px;padding:12px;background:var(--code);border:1px solid var(--border);border-radius:8px;}
+.reference-output-observation #opening-check-status {margin:6px 12px;font-size:.88rem;}
+.reference-output-observation #opening-check-status:empty {margin:0;}
+.reference-output-observation #serial-log {margin:0 12px;}
+.reference-output-observation #diagnostics>summary,.reference-output-observation #serial-log>summary {padding:8px 0;min-height:40px;}
+.hello-page:has(.reference-workbench[data-reference-shell="output"]) .lesson-resources {display:none;}
+@media(max-width:950px){
+  .reference-workbench[data-reference-shell="output"] .workspace {grid-template-columns:minmax(0,1fr);}
+  .reference-workbench[data-reference-shell="output"] .workspace>.reference-output-observation {grid-column:1;grid-row:2;}
+}

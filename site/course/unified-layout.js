@@ -4,6 +4,7 @@ import { placeReferenceAction } from "./reference-layout.js";
 export function createUnifiedDock(root, { program, inspector, copy }) {
   const $ = (id) => document.getElementById(id);
   root.classList.add("unified-workbench");
+  const outputOnly = root.dataset.referenceShell === "output";
   const tools = document.createElement("button");
   tools.id = "workspace-tools-toggle";
   tools.type = "button";
@@ -70,6 +71,7 @@ export function createUnifiedDock(root, { program, inspector, copy }) {
     const focus=$("focus-source");
     if(focus)header.append(focus);
     header.append(tools);
+    if (outputOnly) tools.hidden = true;
     setup.prepend($("expand-editor"),$("fullscreen-workspace"));
     placeReferenceAction(editor,toolbar);
     const liveSummary = $("chapter-live-step");
@@ -95,9 +97,34 @@ export function createUnifiedDock(root, { program, inspector, copy }) {
     toolbar.append(note);
     const encoding=$("add-encoding");
     if(encoding)workspace.after(encoding);
+    if (outputOnly) {
+      // Keep the common output/status/diagnostic nodes in the workspace,
+      // rather than duplicating an inspector or hiding stdout behind Tools.
+      const result = document.createElement("section");
+      result.className = "panel run-panel reference-output-observation";
+      result.setAttribute("aria-labelledby", "inspection-heading");
+      inspector.classList.remove("run-panel");
+      const heading = inspector.querySelector(".panel-heading");
+      $("inspection-heading").textContent = "Output";
+      const output = $("inspect-output"), diagnostics = $("inspect-diagnostics");
+      for (const panel of [output, diagnostics]) {
+        panel.hidden = false;
+        panel.removeAttribute("role");
+        panel.removeAttribute("aria-labelledby");
+        panel.removeAttribute("tabindex");
+      }
+      const check = document.createElement("p");
+      check.id = "opening-check-status";
+      check.setAttribute("role", "status");
+      const serial = $("serial-log");
+      result.append(heading, output, check, diagnostics, serial);
+      workspace.append(result);
+      $("diagnostics").open = false;
+    }
   }
 
   function open(value) {
+    if (outputOnly) value = false;
     dock.hidden = !value;
     tools.setAttribute("aria-expanded", String(value));
     root.dataset.toolsOpen = String(value);
@@ -106,7 +133,7 @@ export function createUnifiedDock(root, { program, inspector, copy }) {
     window.dispatchEvent(new Event("resize"));
   }
   function select(name, focus = false) {
-    if (name === "code") return;
+    if (name === "code" || outputOnly) return;
     open(true);
     const id = name === "inspect" ? "registers" : name;
     const tab = $("tab-" + id);
