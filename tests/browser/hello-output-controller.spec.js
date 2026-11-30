@@ -3,6 +3,7 @@
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { fillSource } from "./editor-helpers.js";
+import { setTheme } from "./theme-control.js";
 
 const starter = await readFile(new URL("../../site/hello.s", import.meta.url), "utf8");
 const messageSource = msg => starter.replace("Hello, RISC-V!", msg);
@@ -70,7 +71,7 @@ test("common output-only configuration runs the exact complete source, automatic
   expect(await completion(page)).toContain("hello-world");
   await page.reload();
   await expect(page.locator("#source")).toHaveValue(target);
-  await expect(status(page)).toContainText("Practical check complete");
+  await expect(status(page)).toHaveText("Previously completed · saved in this browser");
   await expect(output(page)).not.toHaveJSProperty("textContent","Assembly works!\n");
 });
 
@@ -223,4 +224,49 @@ test("printing target text without normal termination does not complete the prac
   await fillSource(page,target);
   await run(page,"Assembly works!\n");
   await expect(status(page)).toContainText("Practical check complete");
+});
+
+for (const theme of ["light", "dark"]) test(`Hello learner feedback and historical completion ${theme}`, async ({page}) => {
+  test.setTimeout(120000);
+  await page.setViewportSize({width:360,height:800});
+  await page.goto(fixtureRoute);
+  await setTheme(page,theme);
+  await expect(page.locator('#run')).toBeEnabled();
+  await expect(page.locator('.reference-first-action')).toContainText('With the starter');
+  await expect(page.getByRole('link',{name:'Restore starter / Undo restore'})).toHaveAttribute('href','#restore');
+  await expect(page.locator('#hello-next-edit')).toBeHidden();
+  await run(page,'Hello, RISC-V!\n');
+  await expect(page.locator('#hello-next-edit')).toBeInViewport();
+  await expect(page.locator('#hello-next-edit')).toContainText('Hello, assembly!');
+  await page.screenshot({path:`.artifacts/hello-feedback-${theme}-${test.info().project.name}-next-edit.png`});
+  await fillSource(page,messageSource('Hello, assembly!'));
+  await run(page,'Hello, assembly!\n');
+  await fillSource(page,target);
+  await run(page,'Assembly works!\n');
+  await expect(status(page)).toHaveText('Practical check complete for this run · saved in this browser');
+  await fillSource(page,'.invalid_directive\n'+target);
+  await expect(status(page)).toHaveText('Previously completed · saved in this browser');
+  await page.locator('#run').click();
+  await expect(badge(page)).toHaveText('Error',{timeout:60000});
+  await expect(page.locator('#run-status')).toHaveText('See Build and execution messages below for the error.');
+  await expect(page.locator('#diagnostics')).toHaveJSProperty('open',true);
+  await expect(page.locator('#diagnostic-lines')).toContainText(/invalid_directive/i);
+  await expect(status(page)).toHaveText('Previously completed · saved in this browser');
+  await page.screenshot({path:`.artifacts/hello-feedback-${theme}-${test.info().project.name}-error-history.png`});
+  await fillSource(page,messageSource('Different'));
+  await run(page,'Different\n');
+  await expect(status(page)).toHaveText('Previously completed · saved in this browser');
+  await fillSource(page,target);
+  await run(page,'Assembly works!\n');
+  await expect(status(page)).toHaveText('Practical check complete for this run · saved in this browser');
+  await page.screenshot({path:`.artifacts/hello-feedback-${theme}-${test.info().project.name}-recovered.png`});
+  await page.reload();
+  await expect(status(page)).toHaveText('Previously completed · saved in this browser');
+  await page.getByRole('link',{name:'Restore starter / Undo restore'}).click();
+  await expect(page.locator('#restore')).toBeInViewport();
+  await page.locator('#restore').click();
+  await expect(page.locator('#source')).toHaveValue(starter);
+  await page.locator('#restore').click();
+  await expect(page.locator('#source')).toHaveValue(target);
+  expect(await completion(page)).toContain('hello-world');
 });

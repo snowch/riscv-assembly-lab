@@ -116,8 +116,12 @@ export function createUnifiedDock(root, { program, inspector, copy }) {
       const check = document.createElement("p");
       check.id = "opening-check-status";
       check.setAttribute("role", "status");
+      const next = document.createElement("p");
+      next.id = "hello-next-edit";
+      next.hidden = true;
+      next.textContent = "Change the message on the .ascii line to Hello, assembly! (keep the quotes and \\n), then run again.";
       const serial = $("serial-log");
-      result.append(heading, output, check, diagnostics, serial);
+      result.append(heading, output, check, next, diagnostics, serial);
       workspace.append(result);
       $("diagnostics").open = false;
     }

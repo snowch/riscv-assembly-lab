@@ -84,6 +84,7 @@ export function createWorkbench(
   // Stage B: only the actual complete Hello output configuration gets these
   // policies. All other generated lessons and independent projects keep
   // their existing cancellation and completion behavior.
+  let helloCompletionSaved = true;
   const isHelloOutput = () => curriculum && lesson.id === "hello-world" &&
     lesson.kind === "program" && lesson.referenceShell === "output";
   const isIndependent = () => curriculum && lesson.id === independentProgramId;
@@ -447,23 +448,29 @@ export function createWorkbench(
     ])
       if ($(id)) $(id).disabled = batch;
   }
-  function showHelloCompletion(saved = true) {
+  function showHelloCompletion(current = false) {
+    if (!isHelloOutput()) return;
     const check = $("opening-check-status");
-    if (check) check.textContent = saved
-      ? "Practical check complete. Saved in this browser."
-      : "Practical check complete for this tab.";
+    if (!check) return;
+    check.textContent = !completion().includes(lesson.id) ? "" : current
+      ? `Practical check complete for this run · ${helloCompletionSaved ? "saved in this browser" : "tab only"}`
+      : `Previously completed · ${helloCompletionSaved ? "saved in this browser" : "tab only"}`;
   }
   function finishHelloOutput() {
     if (!isHelloOutput() || builtFingerprint === null || fingerprint() !== builtFingerprint) return;
-    if (output === "Assembly works!\n" && !completion().includes(lesson.id)) {
-      showHelloCompletion(setComplete(lesson.id, true));
-      renderCompletion();
-    }
+    if (output === "Assembly works!\n") {
+      if (!completion().includes(lesson.id)) {
+        helloCompletionSaved = setComplete(lesson.id, true);
+        renderCompletion();
+      }
+      showHelloCompletion(true);
+    } else showHelloCompletion();
+    $("hello-next-edit").hidden = output === "Assembly works!\n" || output === "Hello, assembly!\n";
     const finishedFingerprint = builtFingerprint;
     requestAnimationFrame(() => {
       if (isHelloOutput() && builtFingerprint === finishedFingerprint &&
           fingerprint() === finishedFingerprint && $("state-badge").textContent === "Finished")
-        revealReferenceFeedback($("run"), $("console"), $("source-editor"));
+        revealReferenceFeedback($("run"), $("hello-next-edit").hidden ? $("opening-check-status").textContent ? $("opening-check-status") : $("console") : $("hello-next-edit"), $("source-editor"));
     });
   }
   function clearState(
@@ -1032,7 +1039,7 @@ export function createWorkbench(
       clearState("No completed register snapshot. Check the diagnostics.");
       diagnostics(event.message, true);
       status(resultRun && event.message.includes("No unique linked inspect_result")
-        ? event.message : feedback.errorStatus, "Error", true);
+        ? event.message : isHelloOutput() ? "See Build and execution messages below for the error." : feedback.errorStatus, "Error", true);
       publishView();
     } else if (event.type === "stopped") {
       stepInFlight=false;
@@ -1058,7 +1065,11 @@ export function createWorkbench(
   } = {}) {
     resultRun=requireResult;resultReached=false;resultRevealed=false;
     previousRun = readingSnapshot();
-    if (isHelloOutput()) previousRun.badge = $("state-badge").textContent;
+    if (isHelloOutput()) {
+      previousRun.badge = $("state-badge").textContent;
+      showHelloCompletion();
+      $("hello-next-edit").hidden = true;
+    }
     builtSource = code;
     builtFingerprint = fingerprint();
     initialFixture = test;
@@ -1241,6 +1252,7 @@ export function createWorkbench(
       renderFoldingControls();
     });
   function onSourceChange() {
+    showHelloCompletion();
     clearIndependentCompletion();
     if (supportsFolding()) {
       source.setFolds([]);
@@ -1495,6 +1507,7 @@ export function createWorkbench(
   $("open-broken-sum")?.addEventListener("click", () => switchIndependentDraft("broken-sum"));
   $("return-independent-draft")?.addEventListener("click", () => switchIndependentDraft("explore"));
   $("restore").addEventListener("click", () => {
+    showHelloCompletion();
     cancelExecution();
     debuggerPanel.sourceChanged();
     const fallback = draftStarter();
@@ -1791,6 +1804,7 @@ export function createWorkbench(
   }
   function restoreReading(value) {
     if (!value) return;
+    showHelloCompletion();
     if (isHelloOutput() && !value.lesson) {
       // Versioned app restart may carry the legacy Hello controller's
       // real reading snapshot. Restore its source/undo and earlier output

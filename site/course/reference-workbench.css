@@ -153,6 +153,7 @@
 .reference-output-observation #console {min-height:100px;padding:12px;background:var(--code);border:1px solid var(--border);border-radius:8px;}
 .reference-output-observation #opening-check-status {margin:6px 12px;font-size:.88rem;}
 .reference-output-observation #opening-check-status:empty {margin:0;}
+.reference-output-observation #hello-next-edit {margin:6px 12px;font-size:.88rem;}
 .reference-output-observation #serial-log {margin:0 12px;}
 .reference-output-observation #diagnostics>summary,.reference-output-observation #serial-log>summary {padding:8px 0;min-height:40px;}
 .hello-page:has(.reference-workbench[data-reference-shell="output"]) .lesson-resources {display:none;}
