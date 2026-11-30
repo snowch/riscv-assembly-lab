@@ -1,0 +1,32 @@
+BEFORE Live machine step
+
+Current PC 0x10014 · add t2,t0,t1 · word 0x006283b3
+
+t0 = 0x0000000000000007; t1 = 0x0000000000000005; old t2 = 0x0000000000000063
+
+Select an instruction field; it does not change the processor.
+
+Detailed actual observations
+AFTER Live machine step
+
+Current PC 0x10018 · addi a0,zero,0
+
+Last captured ADD at 0x10014 · actual next PC 0x10018
+
+t2: 0x0000000000000063 (99) → 0x000000000000000c (12)
+
+The current PC is now at ADDI. The captured ADD's bytes remain below.
+
+Detailed actual observations
+AFTER_VIEWS {
+  '#step': { top: 379.515625, bottom: 419.515625, visible: true },
+  '#chapter-live-step [data-live-step=destination]': { top: 666.734375, bottom: 714.421875, visible: true }
+}
+GEOMETRY light {"width":360,"actionGap":0,"summaryGap":0,"summaryHeight":285.953125,"observationGap":0,"overflow":0}
+GEOMETRY dark {"width":360,"actionGap":0,"summaryGap":0,"summaryHeight":285.953125,"observationGap":0,"overflow":0}
+GEOMETRY light {"width":768,"actionGap":0,"summaryGap":0,"summaryHeight":214.421875,"observationGap":0,"overflow":0}
+GEOMETRY dark {"width":768,"actionGap":0,"summaryGap":0,"summaryHeight":214.421875,"observationGap":0,"overflow":0}
+GEOMETRY light {"width":1024,"actionGap":0,"summaryGap":-107.796875,"summaryHeight":0,"observationGap":10,"overflow":0}
+GEOMETRY dark {"width":1024,"actionGap":0,"summaryGap":-107.796875,"summaryHeight":0,"observationGap":10,"overflow":0}
+GEOMETRY light {"width":1440,"actionGap":0,"summaryGap":-120.890625,"summaryHeight":0,"observationGap":10,"overflow":0}
+GEOMETRY dark {"width":1440,"actionGap":0,"summaryGap":-120.890625,"summaryHeight":0,"observationGap":10,"overflow":0}

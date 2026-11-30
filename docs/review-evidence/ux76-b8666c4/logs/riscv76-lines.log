@@ -1,0 +1,34 @@
+LINES read-bits 360 800 light {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+LINES read-bits 360 800 dark {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+LINES read-bits 768 1024 light {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+LINES read-bits 768 1024 dark {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+LINES read-bits 1024 900 light {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+LINES read-bits 1024 900 dark {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+LINES read-bits 1440 1000 light {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+LINES read-bits 1440 1000 dark {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+FOLD read-bits {"sourceBytesPreserved":true,"ariaPressed":"true","header":41}
+LINES hello-world 360 800 light {"sourceLines":21,"fullyVisible":11,"lineHeight":"28.8px","editorHeight":358,"actionRows":1}
+LINES hello-world 360 800 dark {"sourceLines":21,"fullyVisible":11,"lineHeight":"28.8px","editorHeight":358,"actionRows":1}
+LINES hello-world 768 1024 light {"sourceLines":21,"fullyVisible":15,"lineHeight":"22px","editorHeight":358,"actionRows":1}
+LINES hello-world 768 1024 dark {"sourceLines":21,"fullyVisible":15,"lineHeight":"22px","editorHeight":358,"actionRows":1}
+LINES hello-world 1024 900 light {"sourceLines":21,"fullyVisible":15,"lineHeight":"22px","editorHeight":358,"actionRows":1}
+LINES hello-world 1024 900 dark {"sourceLines":21,"fullyVisible":15,"lineHeight":"22px","editorHeight":358,"actionRows":1}
+LINES hello-world 1440 1000 light {"sourceLines":21,"fullyVisible":15,"lineHeight":"22px","editorHeight":358,"actionRows":1}
+LINES hello-world 1440 1000 dark {"sourceLines":21,"fullyVisible":15,"lineHeight":"22px","editorHeight":358,"actionRows":1}
+LINES add-inside-processor 360 800 light {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+LINES add-inside-processor 360 800 dark {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+LINES add-inside-processor 768 1024 light {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+LINES add-inside-processor 768 1024 dark {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+LINES add-inside-processor 1024 900 light {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+LINES add-inside-processor 1024 900 dark {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+LINES add-inside-processor 1440 1000 light {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+LINES add-inside-processor 1440 1000 dark {"sourceLines":11,"fullyVisible":11,"lineHeight":"22px","editorHeight":276,"actionRows":1}
+LINES one-pattern-two-readings 360 800 light {"sourceLines":12,"fullyVisible":12,"lineHeight":"22px","editorHeight":298,"actionRows":1}
+LINES one-pattern-two-readings 360 800 dark {"sourceLines":12,"fullyVisible":12,"lineHeight":"22px","editorHeight":298,"actionRows":1}
+LINES one-pattern-two-readings 768 1024 light {"sourceLines":12,"fullyVisible":12,"lineHeight":"22px","editorHeight":298,"actionRows":1}
+LINES one-pattern-two-readings 768 1024 dark {"sourceLines":12,"fullyVisible":12,"lineHeight":"22px","editorHeight":298,"actionRows":1}
+LINES one-pattern-two-readings 1024 900 light {"sourceLines":12,"fullyVisible":12,"lineHeight":"22px","editorHeight":298,"actionRows":1}
+LINES one-pattern-two-readings 1024 900 dark {"sourceLines":12,"fullyVisible":12,"lineHeight":"22px","editorHeight":298,"actionRows":1}
+LINES one-pattern-two-readings 1440 1000 light {"sourceLines":12,"fullyVisible":12,"lineHeight":"22px","editorHeight":298,"actionRows":1}
+LINES one-pattern-two-readings 1440 1000 dark {"sourceLines":12,"fullyVisible":12,"lineHeight":"22px","editorHeight":298,"actionRows":1}
+FOLD one-pattern-two-readings {"sourceBytesPreserved":true,"ariaPressed":"true","header":41}

@@ -1,0 +1,15 @@
+
+Running 2 tests using 2 workers
+
+(node:342342) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:342343) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:342342) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:342343) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [phone] › tests/browser/workbench.spec.js:23:1 › real build, edited output, diagnostics, draft and recovery (21.2s)
+  ✓  1 [desktop] › tests/browser/workbench.spec.js:23:1 › real build, edited output, diagnostics, draft and recovery (21.3s)
+
+  2 passed (23.3s)

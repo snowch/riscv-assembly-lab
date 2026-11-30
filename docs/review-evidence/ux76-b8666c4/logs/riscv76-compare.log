@@ -1,0 +1,8 @@
+BASELINE 360 800 light { aboveActionGap: 160.109375, editor: 360, overflow: 0 }
+BASELINE 360 800 dark { aboveActionGap: 160.109375, editor: 360, overflow: 0 }
+BASELINE 768 1024 light { aboveActionGap: 115.265625, editor: 322, overflow: 0 }
+BASELINE 768 1024 dark { aboveActionGap: 115.265625, editor: 322, overflow: 0 }
+BASELINE 1024 900 light { aboveActionGap: 115.265625, editor: 322, overflow: 0 }
+BASELINE 1024 900 dark { aboveActionGap: 115.265625, editor: 322, overflow: 0 }
+BASELINE 1440 1000 light { aboveActionGap: 115.265625, editor: 322, overflow: 0 }
+BASELINE 1440 1000 dark { aboveActionGap: 115.265625, editor: 322, overflow: 0 }

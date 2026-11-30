@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+(node:337550) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:337550) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+encoding before [33m360[39m light {"aligned":false,"overflow":false,"fit":true,"right":false,"summary":true,"summaryGap":0}
+encoding before [33m360[39m dark {"aligned":false,"overflow":false,"fit":true,"right":false,"summary":true,"summaryGap":0}
+encoding before [33m768[39m light {"aligned":true,"overflow":false,"fit":true,"right":false,"summary":true,"summaryGap":0}
+encoding before [33m768[39m dark {"aligned":true,"overflow":false,"fit":true,"right":false,"summary":true,"summaryGap":0}
+encoding before [33m1024[39m light {"aligned":false,"overflow":false,"fit":true,"right":true,"summary":false,"summaryGap":-921.796875}
+encoding before [33m1024[39m dark {"aligned":false,"overflow":false,"fit":true,"right":true,"summary":false,"summaryGap":-921.796875}
+encoding before [33m1440[39m light {"aligned":true,"overflow":false,"fit":true,"right":true,"summary":false,"summaryGap":-934.890625}
+encoding before [33m1440[39m dark {"aligned":true,"overflow":false,"fit":true,"right":true,"summary":false,"summaryGap":-934.890625}
+encoding after [33m360[39m light {"aligned":false,"overflow":false,"fit":true,"right":false,"summary":true,"summaryGap":0}
+encoding after [33m360[39m dark {"aligned":false,"overflow":false,"fit":true,"right":false,"summary":true,"summaryGap":0}
+encoding after [33m768[39m light {"aligned":true,"overflow":false,"fit":true,"right":false,"summary":true,"summaryGap":0}
+encoding after [33m768[39m dark {"aligned":true,"overflow":false,"fit":true,"right":false,"summary":true,"summaryGap":0}
+encoding after [33m1024[39m light {"aligned":false,"overflow":false,"fit":true,"right":true,"summary":false,"summaryGap":-917.796875}
+encoding after [33m1024[39m dark {"aligned":false,"overflow":false,"fit":true,"right":true,"summary":false,"summaryGap":-917.796875}
+encoding after [33m1440[39m light {"aligned":true,"overflow":false,"fit":true,"right":true,"summary":false,"summaryGap":-930.890625}
+encoding after [33m1440[39m dark {"aligned":true,"overflow":false,"fit":true,"right":true,"summary":false,"summaryGap":-930.890625}
+encoding unsupported [33m360[39m light {"aligned":true,"overflow":false,"fit":true,"right":false,"summary":true,"summaryGap":0}
+encoding unsupported [33m360[39m dark {"aligned":true,"overflow":false,"fit":true,"right":false,"summary":true,"summaryGap":0}
+encoding unsupported [33m768[39m light {"aligned":true,"overflow":false,"fit":true,"right":false,"summary":true,"summaryGap":0}
+encoding unsupported [33m768[39m dark {"aligned":true,"overflow":false,"fit":true,"right":false,"summary":true,"summaryGap":0}
+encoding unsupported [33m1024[39m light {"aligned":true,"overflow":false,"fit":true,"right":true,"summary":false,"summaryGap":-917.796875}
+encoding unsupported [33m1024[39m dark {"aligned":true,"overflow":false,"fit":true,"right":true,"summary":false,"summaryGap":-917.796875}
+encoding unsupported [33m1440[39m light {"aligned":true,"overflow":false,"fit":true,"right":true,"summary":false,"summaryGap":-930.890625}
+encoding unsupported [33m1440[39m dark {"aligned":true,"overflow":false,"fit":true,"right":true,"summary":false,"summaryGap":-930.890625}
+  ✓  1 [desktop] › tests/browser/encoding-add.spec.js:38:1 › actual linked R-format fields, keyboard selection, genuine step and unsupported SUB (32.5s)
+
+  1 passed (34.0s)

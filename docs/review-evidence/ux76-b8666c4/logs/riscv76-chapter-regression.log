@@ -1,0 +1,14 @@
+
+Running 5 tests using 1 worker
+
+(node:343012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:343012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/browser/chapter-journey.spec.js:61:1 › first-time Chapter I journey runs complete programs, repairs source and transfers its own actual file (1.5m)
+  ✓  2 [desktop] › tests/browser/chapter-navigation.spec.js:48:1 › Start follows all eight opening lessons, with the same compact menu and completion state (14.9s)
+  ✓  3 [desktop] › tests/browser/chapter-navigation.spec.js:100:1 › progress counts only catalogue IDs and refreshes across tabs (965ms)
+  ✓  4 [desktop] › tests/browser/chapter-navigation.spec.js:117:1 › tab-only completion marks remain visible in the same menu when persistence fails (1.1s)
+  ✓  5 [desktop] › tests/browser/chapter-navigation.spec.js:135:1 › the saved release keeps the canonical chapter, navigation, and catalogue available offline (1.5m)
+
+  5 passed (3.4m)

@@ -1,0 +1,10 @@
+
+Running 1 test using 1 worker
+
+(node:348382) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:348382) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/browser/chapter-navigation.spec.js:135:1 › the saved release keeps the canonical chapter, navigation, and catalogue available offline (1.4m)
+
+  1 passed (1.4m)
