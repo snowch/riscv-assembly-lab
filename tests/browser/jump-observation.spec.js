@@ -31,7 +31,12 @@ test('actual JAL/JALR PC and link, odd base, edited constants, clearing and resp
   await step(page);await expect(reg(page,'t2')).toHaveText('10');await step(page);await expect(el(page,'arithmetic-result')).toBeVisible();await expect(rows(page)).toHaveCount(3);await expect(page.locator('[data-result-register="t2"] [data-read="signed"]')).toHaveText('10');await capture(page,'result',info);await finish(page);
   await fillSource(page,starter.replace('addi t2,x0,7','addi t2,x0,-4').replace('addi t2,t2,3','addi t2,t2,2').replace('    jalr','    addi t0,t0,1\n    jalr'));await debug(page);
   await step(page);await step(page);await step(page);await expect(rows(page).last()).toContainText('t0 0x10009');await step(page);await expect(rows(page).last()).toContainText('0x10008');await step(page);await step(page);await expect(page.locator('[data-result-register="t2"] [data-read="signed"]')).toHaveText('-2');await finish(page);
-  await el(page,'restore').click();await debug(page);await step(page);await fillSource(page,starter+'\n# edited');await expect(rows(page)).toHaveCount(0);await expect(el(page,'chapter-live-step')).toBeHidden();await el(page,'stop').click();
+  await el(page,'restore').click();await debug(page);await step(page);await fillSource(page,starter+'\n# edited');await expect(rows(page)).toHaveCount(0);await expect(el(page,'chapter-live-step')).toBeHidden();await expect(badge(page)).toHaveText('Stopped',{timeout:45000});
+  // Editing a paused complete program automatically stops the old machine.
+  // Exercise explicit Stop separately on a fresh actual step.
+  await debug(page);await step(page);await expect(rows(page)).toHaveCount(1);
+  await el(page,'stop').click();await expect(badge(page)).toHaveText('Stopped',{timeout:45000});await expect(rows(page)).toHaveCount(0);await expect(el(page,'chapter-live-step')).toBeHidden();
+  await el(page,'chapter-breakpoint').check();await debug(page);await expect(page.locator('[data-result-register="t2"] [data-read="signed"]')).toHaveText('10');await expect(rows(page)).toHaveCount(0);await finish(page);
 });
 test('actual broken and repaired link in separate complete exercise drafts',async({page})=>{
   await page.goto('/lessons/jump-next-pc/');const starter=await el(page,'source').inputValue();
