@@ -1,0 +1,20 @@
+name: Pico 2 illustration evidence
+on:
+  push:
+    branches: [review/pico72-4033891]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify evidence archive
+        working-directory: evidence/pico2-illustrations
+        run: |
+          sha256sum -c SHA256SUMS
+          unzip -t pico72.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pico72-4033891
+          path: evidence/pico2-illustrations
