@@ -1,0 +1,19 @@
+name: Chapter II units 2.3–2.4 evidence transfer
+on:
+  push:
+    branches: [review/chapter2-66-unit-evidence]
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify archive
+        working-directory: evidence/chapter2-66
+        run: sha256sum -c SHA256SUMS && unzip -t chapter2-66-evidence.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter2-66-unit-evidence-ef1471d
+          path: evidence/chapter2-66/
+          if-no-files-found: error
