@@ -5,6 +5,7 @@ import path from "node:path";
 import { readFile } from "node:fs/promises";
 import { setTheme } from "./theme-control.js";
 import { fillSource } from "./editor-helpers.js";
+import { alternative,broken,scaffold,withInput } from "../fixtures/digit-counter-cases.js";
 
 const chapter="Chapter 1 — Meet the machine";
 const sequence=[
@@ -26,7 +27,7 @@ async function menu(page,id) {
   await expect(panel.locator(".course-menu-legacy")).toHaveJSProperty("open",false);
   await expect(panel.locator('.chapter-menu-group[data-course-module="chapter-1"] a')).toHaveCount(8);
   await expect(panel.locator('a[aria-current="page"]')).toHaveAttribute("href",`../${id}/`);
-  await expect(marks(page)).toHaveCount(81);
+  await expect(marks(page)).toHaveCount(82);
   return toggle;
 }
 async function capture(page,moment,selector) {
@@ -47,7 +48,7 @@ async function capture(page,moment,selector) {
 test("Start follows all eight opening lessons, with the same compact menu and completion state",async({page},info)=>{
   test.setTimeout(140000);
   await page.goto("/");
-  await expect(page.locator("#course-progress")).toHaveText("81 lessons · 0 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("82 lessons · 0 marked complete in this browser.");
   await page.locator("#course-contents > summary").click();
   await page.locator("#chapter-1 > summary").click();
   await expect(page.locator("#chapter-1 li")).toHaveCount(8);
@@ -94,22 +95,22 @@ test("Start follows all eight opening lessons, with the same compact menu and co
   await expect(page).toHaveURL(/\/#chapter-1$/);
   await expect(page.locator("#course-contents")).toHaveJSProperty("open",true);
   await expect(page.locator("#chapter-1")).toHaveJSProperty("open",true);
-  await expect(page.locator("#course-progress")).toHaveText("81 lessons · 2 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("82 lessons · 2 marked complete in this browser.");
 });
 test("progress counts only catalogue IDs and refreshes across tabs",async({page,context})=>{
   await page.goto("/");
   await page.evaluate(()=>localStorage.setItem("riscv-assembly-lab:complete:v1",JSON.stringify(["addition","retired-route"])));
   await page.reload();
-  await expect(page.locator("#course-progress")).toHaveText("81 lessons · 1 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("82 lessons · 1 marked complete in this browser.");
   const tab=await context.newPage();
   await tab.goto("/lessons/take-program-outside/");
   await tab.locator("#lesson-complete").check();
-  await expect(page.locator("#course-progress")).toHaveText("81 lessons · 2 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("82 lessons · 2 marked complete in this browser.");
   const toggle=await menu(tab,"take-program-outside");
   await expect(tab.locator('#course-navigation [data-completion="take-program-outside"]')).toBeVisible();
   await toggle.press("Escape");
   await tab.locator("#lesson-complete").uncheck();
-  await expect(page.locator("#course-progress")).toHaveText("81 lessons · 1 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("82 lessons · 1 marked complete in this browser.");
   expect(await tab.evaluate(()=>JSON.parse(localStorage.getItem("riscv-assembly-lab:complete:v1")))).toContain("retired-route");
   await tab.close();
 });
@@ -133,7 +134,7 @@ test("tab-only completion marks remain visible in the same menu when persistence
 });
 test("the saved release keeps the canonical chapter, navigation, and catalogue available offline",async({page,context},info)=>{
   test.skip(info.project.name!=="desktop","One portable release covers these static routes.");
-  test.setTimeout(210000);
+  test.setTimeout(240000);
   const root=path.resolve(".build/site");
   const mime={".html":"text/html",".js":"text/javascript",".mjs":"text/javascript",".json":"application/json",".css":"text/css",".wasm":"application/wasm"};
   const server=http.createServer(async(req,res)=>{
@@ -155,7 +156,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await page.goto(base+"/");
     const catalogue=await page.evaluate(()=>fetch("./course/catalog.json").then(r=>r.json()));
     expect(catalogue.slice(0,8).map(x=>x.id)).toEqual(sequence);
-    expect(catalogue.length).toBe(81);
+    expect(catalogue.length).toBe(82);
     await page.getByRole("link",{name:/Start the course/}).click();
     for(const id of sequence){
       await expect(page).toHaveURL(new RegExp(`/lessons/${id}/$`));
@@ -239,6 +240,36 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await expect(page.locator('[data-division-draft="explore"] [data-remainder-hex]').first()).toHaveText("0xffffffffffffffff",{timeout:45000});
     await page.locator("#stop").click();
     await expect(page.locator("#state-badge")).toHaveText("Stopped",{timeout:45000});
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/decimal-digit-counter\/$/);
+    await expect(page.locator("#source")).toHaveValue(scaffold);
+    await fillSource(page,alternative);
+    await page.locator("#debug").click();
+    await expect(page.locator('[data-result-register="t2"] [data-read="unsigned"]')).toHaveText("3",{timeout:45000});
+    await page.locator("#continue").click();
+    await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+    await page.locator('[data-chapter-draft="exercise"]').first().click();
+    await fillSource(page,withInput(broken,"0"));
+    await page.locator("#debug").click();
+    await expect(page.locator('[data-result-register="t2"] [data-read="unsigned"]')).toHaveText("0",{timeout:45000});
+    await page.locator("#continue").click();
+    await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+    const repaired=withInput(broken.replace("    beq t1,x0,inspect_result\n",""),"0");
+    await fillSource(page,repaired);
+    await page.locator("#debug").click();
+    await expect(page.locator('[data-result-register="t2"] [data-read="unsigned"]')).toHaveText("1",{timeout:45000});
+    await expect(page.locator('[data-result-register="t0"] [data-read="unsigned"]')).toHaveText("0");
+    await page.locator("#continue").click();
+    await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+    const downloaded=page.waitForEvent("download");
+    await page.getByRole("button",{name:"Download code",exact:true}).click();
+    expect(await readFile(await (await downloaded).path(),"utf8")).toBe(repaired);
+    await page.locator('[data-chapter-draft="explore"]').first().click();
+    await expect(page.locator("#source")).toHaveValue(alternative);
+    await page.locator("#lesson-complete").check();
+    await expect(page.locator("#lesson-complete")).toBeChecked();
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/addition\/$/);
   }finally{
     await context.setOffline(false);server.closeAllConnections();
     await new Promise(resolve=>server.close(resolve));

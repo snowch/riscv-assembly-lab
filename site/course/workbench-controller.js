@@ -81,7 +81,7 @@ export function createWorkbench(
   const isChapterDraft = () => curriculum && Boolean(lesson.chapterDrafts);
   const supportsFolding = () => lesson.id === focusLessonId || (curriculum && lesson.foldSource);
   const draftLabel = () => activity === "challenge" ? "Exercise" :
-    isIndependent() ? (activity === "broken-sum" ? "Debug a broken sum" : "Your program") : isChapterDraft() ? (lesson.chapterDrafts[activity]?.title ?? "Example") : "Example";
+    isIndependent() ? (activity === "broken-sum" ? "Debug a broken sum" : "Your program") : isChapterDraft() ? (lesson.chapterDrafts[activity]?.title ?? lesson.chapterExploreLabel ?? "Example") : "Example";
   const draftStarter = () => activity === "challenge" ? lesson.challenge.starter :
     activity === "broken-sum" ? lesson.debugSource : lesson.chapterDrafts?.[activity]?.starter ?? lesson.starter;
   const caseRecords = new Map();
@@ -137,7 +137,7 @@ export function createWorkbench(
       if (lesson.loopLabel)
         return { ...selection, symbols: [lesson.loopLabel, lesson.chapterResultLabel] };
       const line=lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
-      if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference?{symbols:[lesson.chapterResultLabel]}:{})};
+      if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference||lesson.chapterStartBreakpoint.includeResult?{symbols:[lesson.chapterResultLabel??resultLabel]}:{})};
     }
     return selection;
   }
@@ -1350,7 +1350,7 @@ export function createWorkbench(
       independentEditorStates.set(activity, source.draftState);
       activity = next;
       if (isChapterDraft() && lesson.chapterStartBreakpoint) {
-        const start = next === "explore" || Boolean(lesson.chapterDrafts[next]?.startAtBranch);
+        const start = (next === "explore" && lesson.chapterStartBreakpoint.startInExample !== false) || Boolean(lesson.chapterDrafts[next]?.startAtBranch);
         $("chapter-start-breakpoint").checked = start;
         $("chapter-breakpoint").checked = !start;
       }

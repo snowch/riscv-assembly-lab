@@ -27,3 +27,7 @@ Unit 2.12 uses MUL, MULH, MULHU, MULHSU and MULW. Actual xv6 single steps cover 
 ### Chapter II division qualification
 
 Unit 2.13 exercises DIV, REM, DIVU, REMU, DIVW, REMW, DIVUW and REMUW, including a zero divisor and both signed minimum divided by −1 cases. The actual xv6 regression qualifies nine worked vectors, five repaired exercise vectors and one isolated failure for each planted opcode. Independent QEMU checks the same instruction bodies with explicit Linux assertions. The workbench distinguishes instruction-step captures from actual final register readings and labels the quotient relation as a mathematical check. [xv6 verification](../../tests/division.test.js) · [QEMU checker](../../tools/check-division-reference.js)
+
+### Chapter II decimal counter qualification
+
+The 2.14 reference and independent alternative use unsigned division, a working copy and a loop. Real xv6 execution covers all twelve specified inputs through UINT64_MAX, each branch visit for 100, the alternate loop with an inline checkpoint, the repaired zero-boundary draft and both faulty variants. The precheck returned zero for input zero. Signed division returned one at UINT64_MAX. Independent QEMU checks the complete instruction bodies with explicit Linux assertions. The learner's complete source is manually checked at actual breakpoints, with no automatic grading. [xv6 verification](../../tests/digit-counter.test.js) · [QEMU checker](../../tools/check-digit-counter-reference.js)

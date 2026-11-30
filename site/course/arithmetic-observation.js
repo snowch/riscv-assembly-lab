@@ -117,6 +117,7 @@ export function createArithmeticObserver(root,lesson) {
   const isJump=lesson.arithmeticMode==="jump",jumpTracker=isJump?createJumpTracker():null;
   const productTracker = lesson.arithmeticMode === "multiply" ? createProductTracker() : null;
   const divisionTracker = lesson.arithmeticMode === "division" ? createDivisionTracker() : null;
+  const digitCounter = lesson.arithmeticMode === "digit-counter";
   const $=id=>root.querySelector("#"+id);
   const set=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
   const jumpHistory = isJump ? document.getElementById("jump-history") : null;
@@ -172,11 +173,17 @@ export function createArithmeticObserver(root,lesson) {
     }
     const checkpoint=linkedInstruction(view.stale?null:view.build,"inspect_result");
     const atResult=Boolean(live&&checkpoint&&pc===BigInt(checkpoint.address));
-    $("arithmetic-result").hidden=!atResult;
+    $("arithmetic-result").hidden=!atResult && !(digitCounter && live);
+    if (digitCounter) {
+      set($("arithmetic-result-heading"), atResult ? "Actual readings at inspect_result" : "Actual register readings at this pause");
+      set($("arithmetic-result").querySelector(".arithmetic-next-action"), atResult
+        ? "Compare t0 and t2 with your manual predictions. Choose Continue to finish."
+        : "Read the current registers. Continue goes to the next configured breakpoint. Step instruction executes one machine instruction.");
+    }
     if(atResult!==resultVisible){
       resultVisible=atResult;
       root.toggleAttribute("data-at-result",atResult);
-      $("arithmetic-details").open=!atResult;
+      $("arithmetic-details").open=!atResult&&!digitCounter;
       const editor=root.parentElement.querySelector(".editor-panel");
       // Match visual and reading order at the result boundary. The actual
       // source remains unfolded and accessible; the same observer moves.
@@ -265,6 +272,9 @@ export function createArithmeticObserver(root,lesson) {
     const pairInputs = (productVisible || divisionVisible)
       ? ["t0", "t1"].map(reg => reg + " = " + registerReading(view.state.registers[reg]).hex).join(" · ")
       : "";
+    const digitReadings = digitCounter && live
+      ? ["t0","t1","t2"].map(reg => reg + " = " + registerReading(view.state.registers[reg]).unsigned).join(" · ")
+      : "";
     const jumpSummary = {
       current: "Current PC " + view.pc + " · " + (current?.text ?? "No mapped instruction"),
       inputs: live && isJump
@@ -277,7 +287,8 @@ export function createArithmeticObserver(root,lesson) {
     };
     renderLiveStepSummary(live && (!atResult || productVisible || divisionVisible) ? (isJump ? jumpSummary : {
       current: atResult ? "Paused at inspect_result" : "Current: " + (current?.text ?? ("PC " + view.pc)),
-      inputs:pairInputs ? "Actual inputs: " + pairInputs
+      inputs:digitReadings ? "Actual registers (unsigned): " + digitReadings
+        : pairInputs ? "Actual inputs: " + pairInputs
         : pending ? "Actual inputs: "+operands(pending)+" · old "+labelRegister(pending.destination)+" = "+pending.before
         : "No mapped arithmetic operands at this pause; use Tools → Debugger.",
       last:completed?"Last actual step: "+completed.instruction:"",

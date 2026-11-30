@@ -168,6 +168,14 @@
     "unit": "2.13"
   },
   {
+    "id": "decimal-digit-counter",
+    "title": "Write a decimal digit counter",
+    "summary": "Write and debug a complete program that counts decimal digits using unsigned division and a loop.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.14"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",
