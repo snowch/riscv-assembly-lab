@@ -32,7 +32,7 @@
     "includeResult": true
   },
   "before": [
-    "An address identifies a byte location. The data here contains four eight-byte words. LD reads eight bytes and SD writes eight bytes. The label words has a linked address A; the program sets t0 to A + 8. This lesson reads the encoded offsets, not a memory datapath."
+    "An address identifies a byte location. The data here contains four eight-byte words. LD reads eight bytes and SD writes eight bytes. The label words has a linked address A; the program sets t0 to A + 8. This lesson reads the encoded offsets, not a memory datapath. Registers this program has not yet written, such as t2 before LD, can contain arbitrary initial values rather than zero. The debugger shows their actual contents."
   ],
   "firstRun": "Leave Before ADDI t1 selected. Choose Start debugging. On a phone, open Detailed actual observations to select a field. Read the 12-bit immediate, predict t1, then Step instruction. At LD, predict the byte address from the actual base t0 and decoded offset; step and read t2. At SD, choose either immediate fragment to join its bits, then predict the byte address. Step and check t2 is unchanged: SD has no destination register.",
   "firstObservation": "Step the four explicit LD readbacks (or Continue to inspect_result). They are actual instructions that reveal the effect of the store. Predict which readback changes. At inspect_result, t3 is 0x1122334455667788, t4 is 0x0102030405060708, t5 is 0x1122334455667788 and t6 is 0x000000000badc0de. The source t2, base t0 and t1 stay unchanged. Choose Continue to finish; stdout is normally empty.",
