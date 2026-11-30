@@ -1,0 +1,18 @@
+{
+  "id": "take-program-outside",
+  "module": "chapter-1",
+  "title": "Take your program outside the lesson",
+  "summary": "Import your own complete program into Playground and run it independently.",
+  "steps": [
+    "In the previous lesson you wrote a complete program. Download its assembly source. You now have the program in a file, rather than only a saved lesson draft.",
+    "Open Playground. Choose Tools, Projects, then Project actions and Import file. Select the .s file, choose Complete assembly program under Import as, and preview the source. Name it Three-number sum and choose Open imported project. Your lesson draft stays where it was.",
+    "Find inspect_result. If the label is on its own line, select the numbered source line of the instruction immediately after it. If the label and instruction share a line, select that line. Choose Start debugging to pause before that instruction. Open Tools → Registers and choose Pin t3. Compare t0, t1, t3 and t2 with your result from the lesson. Continue until the program finishes. It has no console output.",
+    "Locate the instructions that set the three input registers and change the inputs to 4, 8 and 3. Predict t2, select the result breakpoint again, then rebuild with Start debugging and inspect it. You should observe t0=4, t1=8, t3=3 and t2=15. Continue to finish. Reopen the project from the Projects list and check that your changes are still there.",
+    "You have now run a program you wrote without a lesson preparing its code. The same instructions can run on compatible RISC-V processors. The way a whole program starts, communicates and exits depends on the operating system or hardware."
+  ],
+  "checks": [
+    "I imported my complete source into a new Playground project, leaving my lesson draft in place.",
+    "I checked the result at inspect_result and continued until the program finished.",
+    "I edited the inputs, checked the new result and reopened or exported my project."
+  ]
+}

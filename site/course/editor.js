@@ -29,9 +29,14 @@ import {
   syntaxHighlighting,
   HighlightStyle,
   indentUnit,
+  codeFolding,
+  foldEffect,
+  unfoldEffect,
+  foldedRanges,
   cpp,
   tags,
 } from "../vendor/editor/codemirror.js";
+import { regionLabel } from "./source-folding.js";
 
 // Highlight assembly notation only. GNU as remains the source of diagnostics.
 const assembly = StreamLanguage.define({
@@ -197,6 +202,8 @@ export function createSourceEditor(
     breakpoints = true,
     onChange = () => {},
     onToggleBreakpoint = () => {},
+    foldRegions,
+    onFoldsChanged = () => {},
   } = {},
 ) {
   const readOnly = new Compartment();
@@ -213,6 +220,7 @@ export function createSourceEditor(
           ...debug,
           activeLine: null,
           breakpoints: [],
+          regions: [],
         });
       for (const effect of transaction.effects)
         if (effect.is(setDebug))
@@ -224,17 +232,13 @@ export function createSourceEditor(
   });
   function debugValue(state, config) {
     const line = config.activeLine;
-    return {
-      ...config,
-      decorations:
-        line > 0 && line <= state.doc.lines
-          ? Decoration.set([
-              Decoration.line({ class: "cm-execution-line" }).range(
-                state.doc.line(line).from,
-              ),
-            ])
-          : Decoration.none,
-    };
+    const decorations = [];
+    if (line > 0 && line <= state.doc.lines)
+      decorations.push(Decoration.line({ class: "cm-execution-line" }).range(state.doc.line(line).from));
+    for (const region of config.regions ?? [])
+      for (let n = region.start; n <= Math.min(region.end, state.doc.lines); n++)
+        decorations.push(Decoration.line({ class: "cm-program-" + region.name }).range(state.doc.line(n).from));
+    return { ...config, decorations: Decoration.set(decorations, true) };
   }
   class BreakpointMarker extends GutterMarker {
     constructor(line, selected, disabled) {
@@ -299,7 +303,35 @@ export function createSourceEditor(
     autocorrect: "off",
     autocomplete: "off",
   };
+  function regionRanges(state) {
+    return (foldRegions?.(state.doc.toString()) ?? []).map(region => ({
+      ...region,
+      from: state.doc.line(region.first).from,
+      to: state.doc.line(region.last).to,
+    })).filter(region => region.from < region.to);
+  }
+  function foldsIn(state) {
+    const folds = [];
+    foldedRanges(state).between(0, state.doc.length, (from, to) => {
+      folds.push({ from, to });
+    });
+    return folds;
+  }
+  const sameRange = (a,b) => a.from === b.from && a.to === b.to;
+  const folding = foldRegions ? codeFolding({
+    preparePlaceholder(state, range) {
+      const region = regionRanges(state).find(item => sameRange(item, range));
+      return region ? regionLabel(region) : "Folded source";
+    },
+    placeholderDOM(_view, _unfold, label) {
+      const marker = document.createElement("span");
+      marker.className = "source-fold-placeholder";
+      marker.textContent = label + " folded";
+      return marker;
+    },
+  }) : [];
   const extensions = [
+    folding,
     history(),
     drawSelection(),
     highlightActiveLine(),
@@ -340,6 +372,8 @@ export function createSourceEditor(
     }),
     EditorView.contentAttributes.of(attributes),
     EditorView.updateListener.of((update) => {
+      if (foldRegions && foldedRanges(update.startState) !== foldedRanges(update.state))
+        queueMicrotask(() => { if (alive) onFoldsChanged(); });
       if (!update.docChanged) return;
       textarea.value = update.state.doc.toString();
       if (!changeQueued) {
@@ -383,6 +417,36 @@ export function createSourceEditor(
             EditorView.editable.of(false),
           ]),
         });
+    },
+    get draftState() {
+      return view.state;
+    },
+    restoreDraftState(state) {
+      view.setState(state);
+      textarea.value = state.doc.toString();
+      exposeBreakpoints();
+    },
+    get folds() {
+      const existing = foldsIn(view.state);
+      return regionRanges(view.state).map(region => ({
+        ...region, folded: existing.some(range => sameRange(region, range)),
+      }));
+    },
+    setFolds(ids) {
+      if (!foldRegions) return;
+      const requested = regionRanges(view.state).filter(region => ids.includes(region.id));
+      const existing = foldsIn(view.state);
+      const effects = [
+        ...existing.filter(range => !requested.some(region => sameRange(region, range)))
+          .map(range => unfoldEffect.of(range)),
+        ...requested.filter(region => !existing.some(range => sameRange(region, range)))
+          .map(({from,to}) => foldEffect.of({from,to})),
+      ];
+      if (effects.length) view.dispatch({ effects });
+    },
+    get visibleLineCount() {
+      return view.state.doc.lines - foldsIn(view.state).reduce((count, range) =>
+        count + view.state.doc.lineAt(range.to).number - view.state.doc.lineAt(range.from).number, 0);
     },
     get readOnly() {
       return lastReadOnly;
@@ -429,8 +493,9 @@ export function createSourceEditor(
       activeLine = null,
       breakpoints = [],
       disabled = false,
+      regions = [],
     } = {}) {
-      debug = { activeLine, breakpoints: [...breakpoints], disabled };
+      debug = { activeLine, breakpoints: [...breakpoints], disabled, regions };
       const focused = view.dom.querySelector(".cm-breakpoint-button:focus");
       const line = focused?.dataset.breakpointLine;
       view.dispatch({ effects: setDebug.of(debug) });

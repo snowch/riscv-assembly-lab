@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { buildProgram } from '../site/build.js';
 import { replaceGuestFile } from '../site/filesystem.js';
 import init, { WasmRiscv } from '../site/vendor/runtime/riscv_emu_rust_wasm.js';
@@ -53,12 +53,48 @@ test('empty and excessive source fail before the assembler', async () => {
   await assert.rejects(buildProgram('#'.repeat(65537), inputs, factories), /64 KiB/);
 });
 test('opening lesson sources and generated pages have no Mermaid content', async () => {
+  const lessonDirectories = (await readdir(new URL('../site/lessons/', import.meta.url), {withFileTypes:true})).filter(entry=>entry.isDirectory());
   for (const file of [
+    ...lessonDirectories.map(entry=>'site/lessons/'+entry.name+'/index.html'),
     'tools/build-course.js',
+    'tools/course-navigation.js',
+    'content/opening/hello-world.html',
+    'site/course/navigation.css',
+    'site/course/navigation.js',
+    'site/course/home.js',
+    'site/course/catalog.json',
+    'content/opening/meet-the-machine.json',
+    'site/lessons/meet-the-machine/index.html',
     'site/app.js',
     'site/index.html',
     'site/lessons/hello-world/index.html',
     'site/lessons/hello-world/lesson.css',
+    'content/opening/source-to-machine.json',
+    'site/course/source-instructions.js',
+    'site/course/source-instructions.css',
+    'site/lessons/source-to-machine/index.html',
+    'content/opening/focus-on-instructions.json',
+    'site/course/source-folding.js',
+    'site/course/source-folding.css',
+    'site/lessons/focus-on-instructions/index.html',
+    'content/opening/write-your-own-program.json',
+    'content/opening/write-your-own-program-reference.s',
+    'site/course/independent-program.css',
+    'tools/independent-program-markup.js',
+    'site/lessons/write-your-own-program/index.html',
+    'content/opening/take-program-outside.json',
+    'site/course/program-transfer.css',
+    'tools/program-transfer-markup.js',
+    'site/lessons/take-program-outside/index.html',
+    'content/opening/program-structure.json',
+    'site/course/program-structure.js',
+    'site/course/program-structure.css',
+    'site/lessons/program-structure/index.html',
+    'content/opening/add-inside-processor.json',
+    'site/course/add-reference.js',
+    'site/course/add-reference.css',
+    'tools/add-reference-markup.js',
+    'site/lessons/add-inside-processor/index.html',
   ]) {
     const text = await readFile(new URL('../' + file, import.meta.url), 'utf8');
     assert.doesNotMatch(text, /(?:mermaid|\.mmd\b)/i, file);

@@ -3,6 +3,7 @@ import { buildProgram } from "../build.js";
 import { compileObject } from "./compiler.js";
 import { makeProgram } from "./model.js";
 import { readElf } from "./elf.js";
+import { independentProgramId } from "./independent-program.js";
 export async function buildLesson(
   fragment,
   lesson,
@@ -48,6 +49,7 @@ export async function buildLesson(
       .filter(Boolean)
       .join("\n"),
     program: program.source,
+    elfMetadata: { entry: elf.entry, elfClass: elf.elfClass, machine: elf.machine },
     lineOffset: program.lineOffset,
     entry:
       lesson.kind === "program"
@@ -63,6 +65,8 @@ export async function buildLesson(
       text[0]?.start ??
       0,
     hasDataSymbol: symbol("lesson_data") !== undefined,
+    messageAddress: symbol("message"),
+    messageLength: symbol("message_length"),
     symbols: [...elf.symbols.values()]
       .filter(
         (s) =>
@@ -126,9 +130,10 @@ async function disassemble(
   m.FS.writeFile("program.elf", bytes);
   m.FS.writeFile("program.s", source);
   m.FS.writeFile("lesson.c", fragment);
+  const instructionLesson = ["source-to-machine", "add-inside-processor", "focus-on-instructions", independentProgramId].includes(lesson.id);
   const status = m.callMain([
     "-d",
-    "--no-show-raw-insn",
+    ...(instructionLesson ? ["--show-raw-insn", "-M", "no-aliases"] : ["--no-show-raw-insn"]),
     "--line-numbers",
     "program.elf",
   ]);
@@ -166,7 +171,21 @@ async function disassemble(
     const instruction = line.match(/^\s*([0-9a-f]+):\s+(.+)$/);
     if (!instruction) continue;
     const address = parseInt(instruction[1], 16);
-    const record = { address, text: instruction[2], sourceLine, sourceFile };
+    const raw = instructionLesson
+      ? instruction[2].match(/^([0-9a-f]{4,})\s+(.+)$/)
+      : null;
+    const mapped = !instructionLesson || sourceFile?.split("/").at(-1) === "program.s";
+    const record = {
+      address,
+      text: raw ? raw[2] : instruction[2],
+      sourceLine: mapped ? sourceLine : null,
+      sourceFile: mapped ? sourceFile : null,
+    };
+    if (raw) {
+      const offset = elf.offset(address);
+      record.bytes = [...elf.bytes.subarray(offset, offset + raw[1].length / 2)]
+        .map((byte) => byte.toString(16).padStart(2, "0")).join(" ");
+    }
     allInstructions.push(record);
     if (
       full
@@ -180,7 +199,7 @@ async function disassemble(
     )
       result.push({
         ...record,
-        sourceLine: lesson.language === "c" ? null : sourceLine,
+        sourceLine: lesson.language === "c" ? null : record.sourceLine,
       });
   }
   return { disassembly: result, allInstructions };

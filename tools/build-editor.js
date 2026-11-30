@@ -14,7 +14,7 @@ const result = await build({
       export { EditorView, keymap, lineNumbers, gutter, GutterMarker, Decoration, drawSelection, highlightActiveLine, highlightSpecialChars } from "@codemirror/view";
       export { defaultKeymap, history, historyKeymap, indentWithTab, undo, redo } from "@codemirror/commands";
       export { search, searchKeymap, openSearchPanel, highlightSelectionMatches } from "@codemirror/search";
-      export { StreamLanguage, bracketMatching, indentOnInput, syntaxHighlighting, HighlightStyle, indentUnit } from "@codemirror/language";
+      export { StreamLanguage, bracketMatching, indentOnInput, syntaxHighlighting, HighlightStyle, indentUnit, codeFolding, foldEffect, unfoldEffect, foldedRanges } from "@codemirror/language";
       export { cpp } from "@codemirror/lang-cpp";
       export { tags } from "@lezer/highlight";
     `,

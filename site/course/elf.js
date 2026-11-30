@@ -65,6 +65,9 @@ export function readElf(input) {
   return {
     bytes,
     view,
+    entry: u64(24),
+    elfClass: bytes[4],
+    machine: u16(18),
     sections,
     symbols,
     tables,

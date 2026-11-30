@@ -684,6 +684,9 @@
 }
 #import-preview {
   max-height: 200px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   background: var(--code);
   border: 1px solid var(--border);
   border-radius: 8px;

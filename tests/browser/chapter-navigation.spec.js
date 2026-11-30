@@ -1,0 +1,170 @@
+// Copyright © 2026 Christopher Snow
+import { expect,test } from "@playwright/test";
+import http from "node:http";
+import path from "node:path";
+import { readFile } from "node:fs/promises";
+import { setTheme } from "./theme-control.js";
+import { fillSource } from "./editor-helpers.js";
+
+const chapter="Chapter 1 — Meet the machine";
+const sequence=[
+  "hello-world","meet-the-machine","source-to-machine","program-structure",
+  "add-inside-processor","focus-on-instructions","write-your-own-program","take-program-outside",
+];
+const next=page=>page.getByRole("navigation",{name:"Lesson navigation"}).getByRole("link",{name:/Next lesson/});
+const marks=page=>page.locator("#course-navigation [data-completion]");
+async function menu(page,id) {
+  const toggle=page.locator("#course-toggle"), panel=page.locator("#course-navigation");
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toBeEnabled();
+  await expect(panel).toBeHidden();
+  await expect(page.getByRole("navigation",{name:"Breadcrumb"})).toContainText(chapter);
+  await expect(page.locator("#course-row-progress")).toHaveCount(0);
+  await toggle.press("Enter");
+  await expect(panel).toBeVisible();
+  await expect(panel.locator(".chapter-menu-group")).toHaveJSProperty("open",true);
+  await expect(panel.locator(".course-menu-legacy")).toHaveJSProperty("open",false);
+  await expect(panel.locator(".chapter-menu-group a")).toHaveCount(8);
+  await expect(panel.locator('a[aria-current="page"]')).toHaveAttribute("href",`../${id}/`);
+  await expect(marks(page)).toHaveCount(68);
+  return toggle;
+}
+async function capture(page,moment,selector) {
+  for(const width of [360,768,1024,1440]){
+    await page.setViewportSize({width,height:1000});
+    for(const theme of ["light","dark"]){
+      await setTheme(page,theme);
+      await page.locator(selector).scrollIntoViewIfNeeded();
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+      expect(await page.locator(selector).evaluate(node=>{
+        const b=node.getBoundingClientRect();
+        return b.left>=0 && b.right<=innerWidth;
+      })).toBe(true);
+      await page.screenshot({path:`.artifacts/chapter-navigation-${moment}-${width}-${theme}.png`,fullPage:true});
+    }
+  }
+}
+test("Start follows all eight opening lessons, with the same compact menu and completion state",async({page},info)=>{
+  test.setTimeout(140000);
+  await page.goto("/");
+  await expect(page.locator("#course-progress")).toHaveText("68 lessons · 0 marked complete in this browser.");
+  await page.locator("#course-contents > summary").click();
+  await page.locator("#chapter-1 > summary").click();
+  await expect(page.locator("#chapter-1 li")).toHaveCount(8);
+  const chapterPaths=await page.locator("#chapter-1 a").evaluateAll(links=>links.map(link=>link.getAttribute("href")));
+  expect(chapterPaths).toEqual(sequence.map(id=>`./lessons/${id}/`));
+  await expect(page.locator("#fundamentals")).toHaveJSProperty("open",false);
+  if(info.project.name==="desktop")await capture(page,"overview","#chapter-1");
+  await page.getByRole("link",{name:/Start the course/}).click();
+  for(const [index,id] of sequence.entries()){
+    await expect(page).toHaveURL(new RegExp(`/lessons/${id}/$`));
+    const toggle=await menu(page,id);
+    if(index===0){
+      await expect(page.locator("#run")).toBeEnabled();
+      await toggle.press("Escape");
+      await expect(page.locator("#course-navigation")).toBeHidden();
+      const starter=await page.locator("#source").inputValue();
+      await fillSource(page,starter.replace("Hello, RISC-V!","Assembly works!"));
+      await page.locator("#run").click();
+      await expect(page.locator("#opening-check-status")).toContainText("Practical check complete",{timeout:45000});
+      await toggle.press("Enter");
+      await expect(page.locator('#course-navigation [data-completion="hello-world"]')).toBeVisible();
+    }else{
+      const previous=page.getByRole("navigation",{name:"Lesson navigation"}).getByRole("link",{name:/Previous lesson/});
+      await expect(previous).toHaveAttribute("href",`../${sequence[index-1]}/`);
+      await expect(page.locator('#course-navigation [data-completion="hello-world"]')).toBeVisible();
+      if(index===1) {
+        await toggle.press("Escape");
+        await page.locator("#lesson-complete").check();
+        await toggle.press("Enter");
+        await expect(page.locator('#course-navigation [data-completion="meet-the-machine"]')).toBeVisible();
+      }
+      if(index===2 && info.project.name==="desktop") await capture(page,"menu","#course-navigation");
+    }
+    await toggle.press("Escape");
+    await expect(toggle).toBeFocused();
+    await expect(page.locator("#course-navigation")).toBeHidden();
+    await expect(next(page)).toHaveAttribute("href",`../${sequence[index+1]??"addition"}/`);
+    await next(page).click();
+  }
+  await expect(page).toHaveURL(/\/lessons\/addition\/$/);
+  await expect(page.getByRole("navigation",{name:"Breadcrumb"})).toContainText("First instructions");
+  await page.getByRole("navigation",{name:"Lesson navigation"}).getByRole("link",{name:/Previous lesson/}).click();
+  await page.locator(".lesson-breadcrumbs li a").click();
+  await expect(page).toHaveURL(/\/#chapter-1$/);
+  await expect(page.locator("#course-contents")).toHaveJSProperty("open",true);
+  await expect(page.locator("#chapter-1")).toHaveJSProperty("open",true);
+  await expect(page.locator("#course-progress")).toHaveText("68 lessons · 2 marked complete in this browser.");
+});
+test("progress counts only catalogue IDs and refreshes across tabs",async({page,context})=>{
+  await page.goto("/");
+  await page.evaluate(()=>localStorage.setItem("riscv-assembly-lab:complete:v1",JSON.stringify(["addition","retired-route"])));
+  await page.reload();
+  await expect(page.locator("#course-progress")).toHaveText("68 lessons · 1 marked complete in this browser.");
+  const tab=await context.newPage();
+  await tab.goto("/lessons/take-program-outside/");
+  await tab.locator("#lesson-complete").check();
+  await expect(page.locator("#course-progress")).toHaveText("68 lessons · 2 marked complete in this browser.");
+  const toggle=await menu(tab,"take-program-outside");
+  await expect(tab.locator('#course-navigation [data-completion="take-program-outside"]')).toBeVisible();
+  await toggle.press("Escape");
+  await tab.locator("#lesson-complete").uncheck();
+  await expect(page.locator("#course-progress")).toHaveText("68 lessons · 1 marked complete in this browser.");
+  expect(await tab.evaluate(()=>JSON.parse(localStorage.getItem("riscv-assembly-lab:complete:v1")))).toContain("retired-route");
+  await tab.close();
+});
+test("tab-only completion marks remain visible in the same menu when persistence fails",async({page})=>{
+  await page.addInitScript(()=>{
+    const original=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(key,value){
+      if(key==="riscv-assembly-lab:complete:v1")throw new DOMException("Blocked","QuotaExceededError");
+      return original.call(this,key,value);
+    };
+  });
+  await page.goto("/lessons/take-program-outside/");
+  await page.locator("#lesson-complete").check();
+  await expect(page.locator("#transfer-completion-status")).toContainText("tab-only");
+  const toggle=await menu(page,"take-program-outside");
+  await expect(page.locator('#course-navigation [data-completion="take-program-outside"]')).toBeVisible();
+  await toggle.press("Escape");
+  await page.locator("#lesson-complete").uncheck();
+  await toggle.press("Enter");
+  await expect(page.locator('#course-navigation [data-completion="take-program-outside"]')).toBeHidden();
+});
+test("the saved release keeps the canonical chapter, navigation, and catalogue available offline",async({page,context},info)=>{
+  test.skip(info.project.name!=="desktop","One portable release covers these static routes.");
+  test.setTimeout(170000);
+  const root=path.resolve(".build/site");
+  const mime={".html":"text/html",".js":"text/javascript",".mjs":"text/javascript",".json":"application/json",".css":"text/css",".wasm":"application/wasm"};
+  const server=http.createServer(async(req,res)=>{
+    try{
+      const pathname=new URL(req.url,"http://local").pathname;
+      const file=pathname.endsWith("/")?pathname+"index.html":pathname;
+      res.setHeader("Content-Type",mime[path.extname(file)]??"application/octet-stream");
+      res.end(await readFile(path.join(root,file)));
+    }catch{res.statusCode=404;res.end();}
+  });
+  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+  const base="http://127.0.0.1:"+server.address().port;
+  try{
+    await page.goto(base+"/");
+    await page.locator("#app-status-open").click();
+    await page.locator("#download-update").click();
+    await expect(page.locator("#version-status")).toContainText("Downloaded and ready",{timeout:120000});
+    await context.setOffline(true);
+    await page.goto(base+"/");
+    const catalogue=await page.evaluate(()=>fetch("./course/catalog.json").then(r=>r.json()));
+    expect(catalogue.slice(0,8).map(x=>x.id)).toEqual(sequence);
+    expect(catalogue.length).toBe(68);
+    await page.getByRole("link",{name:/Start the course/}).click();
+    for(const id of sequence){
+      await expect(page).toHaveURL(new RegExp(`/lessons/${id}/$`));
+      const toggle=await menu(page,id);await toggle.press("Escape");
+      await next(page).click();
+    }
+    await expect(page).toHaveURL(/\/lessons\/addition\/$/);
+  }finally{
+    await context.setOffline(false);server.closeAllConnections();
+    await new Promise(resolve=>server.close(resolve));
+  }
+});

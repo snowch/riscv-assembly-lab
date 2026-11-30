@@ -83,3 +83,21 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Keep the initial action beside the source; later tasks follow the observations. */
+.machine-actions { margin-block: .8rem; }
+.machine-actions h2 { margin-block: .4rem; }
+.machine-lesson .workbench.unified-workbench .workspace { align-items: start; }
+.machine-lesson .unified-workbench .workspace > .editor-panel {
+  align-self: start;
+  height: auto;
+  min-height: 0;
+  border-right: 0;
+}
+body:not(.project-active) .machine-lesson #complete-program,
+body:not(.project-active) .machine-lesson #complete-program-guide,
+body:not(.project-active) .machine-lesson #open-complete-guide,
+body:not(.project-active) .machine-lesson .complete-program-link,
+.project-active .machine-lesson .machine-actions,
+.project-active .machine-lesson #program-source-regions,
+.project-active .machine-lesson .program-boundary { display: none; }

@@ -1,0 +1,4787 @@
+[
+  {
+    "trigger": "addition explicit light normal",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition explicit light hover",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition explicit light hover",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition explicit light keyboard focus",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition explicit light keyboard focus",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "theme-change",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "attribute-change",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition explicit dark normal",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition explicit dark hover",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition explicit dark hover",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition explicit dark keyboard focus",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition explicit dark keyboard focus",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "theme-change",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "attribute-change",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition system light normal",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition system light hover",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition system light hover",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition system light keyboard focus",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition system light keyboard focus",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "system-change",
+    "theme": "system",
+    "systemDark": true,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition system dark normal",
+    "theme": "system",
+    "systemDark": true,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition system dark hover",
+    "theme": "system",
+    "systemDark": true,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition system dark hover",
+    "theme": "system",
+    "systemDark": true,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition system dark keyboard focus",
+    "theme": "system",
+    "systemDark": true,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition system dark keyboard focus",
+    "theme": "system",
+    "systemDark": true,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "system-change",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition system light again normal",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition system light again hover",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition system light again hover",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition system light again keyboard focus",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition system light again keyboard focus",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "theme-change",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "attribute-change",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition preview 360 light",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "theme-change",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "attribute-change",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition preview 360 dark",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "theme-change",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "attribute-change",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition preview 768 light",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "theme-change",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "attribute-change",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition preview 768 dark",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "theme-change",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "attribute-change",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition preview 1024 light",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "theme-change",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "attribute-change",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition preview 1024 dark",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "theme-change",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "attribute-change",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition preview 1440 light",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "theme-change",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "attribute-change",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "addition preview 1440 dark",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "← Previous lessonTake your program outside the lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Add a constant",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  }
+]

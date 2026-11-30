@@ -60,6 +60,7 @@ test("the course starts with a complete xv6 program and checks actual finished o
   await expect(page.locator("#diagnostic-lines")).toContainText("hello.s:4: Error");
   await expect(output).toBeEmpty();
   await expect(status).toBeEmpty();
+  await page.screenshot({path:`.artifacts/opening-error-${test.info().project.name}.png`,fullPage:true});
   await page.locator(".cm-content").press("Control+z");
   await expect(page.locator("#source")).toHaveValue(correct);
   await runAndRead("Assembly works!");
@@ -70,6 +71,7 @@ test("the course starts with a complete xv6 program and checks actual finished o
   await expect(status).toContainText("Practical check complete");
   await page.goto("/");
   await page.locator("#course-contents > summary").click();
+  await page.locator("#chapter-1 > summary").click();
   await expect(page.locator('[data-completion="hello-world"]')).toBeVisible();
 });
 
@@ -84,7 +86,7 @@ test("opening diagram keeps arrows between labelled stages at review widths", as
     { timeout: 45000 },
   );
   await expect(page.locator("#console")).toHaveJSProperty("textContent", "Assembly works!\n");
-  for (const width of [360, 768, 1440]) {
+  for (const width of [360, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const theme of ["light", "dark"]) {
       await setTheme(page, theme);

@@ -501,32 +501,6 @@ input:not([type="checkbox"]) {
   font-size: 0.78rem;
   margin: 0.2rem 0;
 }
-.lesson-navigation {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin: 1rem 0;
-}
-.lesson-navigation a {
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1rem;
-  background: var(--surface);
-  text-decoration: none;
-  white-space: normal;
-  font-size: 0.95rem;
-  font-weight: 650;
-}
-.lesson-navigation a:last-child {
-  text-align: right;
-}
-.lesson-navigation span {
-  display: block;
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 400;
-  margin-bottom: 0.4rem;
-}
 .course-home {
   max-width: 1100px;
 }
@@ -640,9 +614,6 @@ input:not([type="checkbox"]) {
   .lesson-toolbar button {
     font-size: 0.8rem;
   }
-  .lesson-navigation {
-    font-size: 0.8rem;
-  }
 }
 @media (max-width: 520px) {
   .course-layout main {
@@ -735,13 +706,6 @@ input:not([type="checkbox"]) {
   }
   .challenge-section {
     padding: 1rem;
-  }
-  .lesson-navigation {
-    gap: 0.6rem;
-  }
-  .lesson-navigation a {
-    padding: 0.8rem;
-    font-size: 0.83rem;
   }
   .course-module strong {
     font-size: 0.95rem;
@@ -985,61 +949,9 @@ input:not([type="checkbox"]) {
   height: 24px;
   flex: none;
 }
-.lesson-breadcrumbs {
-  display: block;
-  margin-bottom: 0.9rem;
-  font-size: 0.8rem;
-}
-.lesson-breadcrumbs > ol {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 0.6rem;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.lesson-breadcrumbs > ol > li {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-width: 0;
-}
-.lesson-breadcrumbs > ol > li + li::before {
-  content: "/";
-  color: var(--muted);
-}
-.lesson-breadcrumbs > ol > li > a,
-.lesson-breadcrumbs > ol > li > span {
-  padding: 0.6rem 0;
-  white-space: normal;
-}
-.lesson-breadcrumbs > ol > li > a {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-.lesson-breadcrumbs > ol > li > span {
-  color: var(--muted);
-}
-#course-navigation {
-  position: relative;
-  border: 0;
-}
-#course-navigation > summary {
-  display: flex;
-  gap: 0.6rem;
-  align-items: center;
-  padding: 0.6rem 0.1rem;
-  min-height: 44px;
-  color: var(--accent);
-  font-size: inherit;
-  list-style: none;
-}
-#course-navigation > summary::-webkit-details-marker,
 .resource-row > summary::-webkit-details-marker {
   display: none;
 }
-#course-navigation > summary::after,
 .resource-chevron {
   content: "";
   display: block;
@@ -1049,69 +961,6 @@ input:not([type="checkbox"]) {
   border-width: 0 1.7px 1.7px 0;
   transform: rotate(45deg);
   flex: none;
-}
-#course-navigation[open] > summary::after {
-  transform: rotate(225deg);
-}
-.course-menu {
-  position: absolute;
-  display: block;
-  top: calc(100% + 0.25rem);
-  left: 0;
-  z-index: 20;
-  width: min(35rem, calc(100vw - 2.6rem));
-  max-height: 65vh;
-  overflow: auto;
-  overscroll-behavior: contain;
-  padding: 0.65rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 8px 30px #0002;
-}
-#course-navigation:not([open]) .course-menu {
-  display: none;
-}
-.course-menu > a {
-  display: flex;
-  padding: 0.65rem;
-  min-height: 44px;
-  text-decoration: underline;
-}
-.course-menu summary {
-  padding: 0.7rem 0.65rem;
-  font-size: 0.82rem;
-}
-.course-menu ol {
-  list-style: none;
-  margin: 0 0 0.5rem;
-  padding: 0 0.3rem;
-}
-.course-menu li {
-  display: flex;
-  align-items: center;
-}
-.course-menu li a {
-  flex: 1;
-  padding: 0.65rem;
-  min-height: 44px;
-  border-radius: 6px;
-  color: var(--ink);
-  text-decoration: none;
-  white-space: normal;
-}
-.course-menu li a:hover,
-.course-menu li a[aria-current="page"] {
-  background: var(--notice);
-  color: var(--accent);
-}
-.course-menu li a[aria-current="page"] {
-  font-weight: 700;
-  box-shadow: inset 3px 0 var(--accent);
-}
-.course-menu li span {
-  color: var(--accent);
-  margin-right: 0.6rem;
 }
 .operand-diagram {
   margin: 1rem 0;
@@ -1227,10 +1076,6 @@ input:not([type="checkbox"]) {
   border-top: 1px solid var(--border);
 }
 @media (max-width: 520px) {
-  .lesson-breadcrumbs {
-    font-size: 0.75rem;
-    margin-bottom: 0.6rem;
-  }
   .operand-diagram {
     padding: 0.8rem;
   }

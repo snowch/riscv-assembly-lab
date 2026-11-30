@@ -6,17 +6,20 @@ import { setTheme } from "./theme-control.js";
 test("the machine lesson follows real instruction pauses and clears stale state", async ({ page }, info) => {
   test.setTimeout(120000);
   await page.goto("/lessons/hello-world/");
-  await page.getByRole("link", { name: "Meet the machine" }).click();
+  await page.getByRole("navigation", { name: "Lesson navigation" }).getByRole("link", { name: /Next lesson.*Meet the machine/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Meet the machine");
-  const steps = page.getByRole("region", { name: "Try it" }).locator("ol > li");
-  await expect(steps).toHaveCount(3);
-  await expect(steps.nth(0)).toContainText("Choose Start stepping");
-  await expect(steps.nth(1)).toContainText("change 4 to 9");
-  await expect(steps.nth(2)).toContainText("check that the program finishes");
-  expect(await steps.evaluateAll((items) => items.every((item) =>
-    Boolean(item.compareDocumentPosition(document.getElementById("workbench")) &
-      Node.DOCUMENT_POSITION_FOLLOWING),
-  ))).toBe(true);
+  const firstAction = page.getByRole("region", { name: "Try it" });
+  await expect(firstAction).toContainText("Choose Start stepping");
+  await expect(page.locator("#experiment")).toContainText("change 4 to 9");
+  await expect(page.locator("#independent-task")).toContainText("check that the program finishes");
+  // The architect moved follow-up exercises after the initial workbench, not out
+  // of the lesson. Check the new reading order and return-to-code navigation.
+  expect(await firstAction.evaluate(item => Boolean(item.compareDocumentPosition(document.getElementById("workbench")) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  for (const id of ["experiment","independent-task"]) {
+    const section = page.locator("#"+id);
+    expect(await section.evaluate(item=>Boolean(item.compareDocumentPosition(document.getElementById("workbench")) & Node.DOCUMENT_POSITION_PRECEDING))).toBe(true);
+    await expect(section.locator('a[href="#workbench"]')).toBeVisible();
+  }
   const field = (name) => page.locator(`[data-machine="${name}"]`);
   const step = page.locator("#step");
   await expect(field("pc")).toHaveText("—");
@@ -35,7 +38,7 @@ test("the machine lesson follows real instruction pauses and clears stale state"
     await expect(page.locator(".cm-execution-line")).toBeVisible();
   }
   if (info.project.name === "desktop") {
-    for (const width of [360,768,1440]) {
+    for (const width of [360,768,1024,1440]) {
       await page.setViewportSize({width,height:1000});
       for (const theme of ["light","dark"]) {
         await setTheme(page,theme);
