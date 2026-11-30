@@ -1,3 +1,4 @@
+import { encodingSourceLine } from "./encoding-observation.js";
 import { jumpSourceLine } from "./jump-observation.js";
 import { branchSourceLine } from "./branch-observation.js";
 import { chapterStartLine } from "./arithmetic-observation.js";
@@ -136,7 +137,7 @@ export function createWorkbench(
     if(isChapterDraft() && lesson.chapterStartBreakpoint && $("chapter-start-breakpoint")?.checked){
       if (lesson.loopLabel)
         return { ...selection, symbols: [lesson.loopLabel, lesson.chapterResultLabel] };
-      const line=lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
+      const line=lesson.encodingMode?encodingSourceLine(source.value):lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
       if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference||lesson.chapterStartBreakpoint.includeResult?{symbols:[lesson.chapterResultLabel??resultLabel]}:{})};
     }
     return selection;

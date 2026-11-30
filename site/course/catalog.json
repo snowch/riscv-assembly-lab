@@ -176,6 +176,14 @@
     "unit": "2.14"
   },
   {
+    "id": "read-add-bits",
+    "title": "Read an ADD instruction’s bits",
+    "summary": "Read real linked instruction bytes, decode the register fields, then step and observe the processor.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.1"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",
