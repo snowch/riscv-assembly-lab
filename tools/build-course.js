@@ -226,7 +226,7 @@ for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo
  <noscript><p>Building and stepping require JavaScript and WebAssembly.${independent ? "" : ` <a href="./${lesson.language === "c" ? "lesson.c" : "lesson.s"}">Read the starting code</a>.`}</p></noscript>
 ${opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-heading">
   <h2 id="machine-actions-heading">Try it</h2>
-  <p>${inline(lesson.firstRun)}</p>${independent || numberReadings ? `<p>${inline(lesson.firstObservation)}</p>` : ""}
+  <p>${inline(lesson.firstRun)}</p>${independent || (numberReadings && !lesson.arithmeticMode) ? `<p>${inline(lesson.firstObservation)}</p>` : ""}
  </section>\n` : ""} ${workbenchMarkup(lesson, {
    identity: toolCopy.identity,
    feedback: toolCopy.lessonFeedback,

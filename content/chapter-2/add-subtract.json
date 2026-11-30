@@ -15,8 +15,9 @@
   "before": [
     "The first two instructions load 7 and 5 into t0 and t1. The program then adds and subtracts using those register values."
   ],
-  "firstRun": "Leave Before ADD selected, then choose Start debugging. The machine pauses before ADD. Predict t2. The table shows the actual source registers and destination value at this pause.",
-  "firstObservation": "Choose Step instruction once and compare the observed value. Step the next three instructions. ADD reads two registers, ADDI reads one register and a signed number encoded in the instruction, and SUB subtracts its second source from its first. The last ADD names x0 as its destination: the write is discarded. Choose Continue to finish; there is normally no console output.",
+  "stepTeaching": "The machine pauses before ADD. Compare the actual source registers and old destination with the value observed after the step.",
+  "firstRun": "Leave Before ADD selected. Choose Start debugging. Predict t2 from the actual inputs and step ADD.",
+  "firstObservation": "Compare the observed value. Step the next three instructions. ADD reads two registers, ADDI reads one register and a signed number encoded in the instruction, and SUB subtracts its second source from its first. The last ADD names x0 as its destination: the write is discarded. Choose Continue to finish; there is normally no console output.",
   "explanation": [
     "At inspect_result in the starter, t2 = 12, t3 = 9, t4 = 4 and x0 = 0. The inputs t0 and t1 are still 7 and 5.",
     "An RV64 integer register holds 64 bits. If an addition or subtraction needs more bits, only the low 64 bits are kept. This is arithmetic modulo 2^64. The bits have signed and unsigned readings, but ADD itself is the same operation.",

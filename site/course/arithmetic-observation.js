@@ -64,7 +64,7 @@ export function overflowRoles(source,build,pc) {
   };
 }
 export function createArithmeticObserver(root,lesson) {
-  let build=null, before=null, completed=null;
+  let build=null, before=null, completed=null, resultVisible=false;
   const $=id=>root.querySelector("#"+id);
   const set=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
   function labelRegister(reg){return reg==="zero"?"x0":reg;}
@@ -103,25 +103,37 @@ export function createArithmeticObserver(root,lesson) {
       if(!before||before.pc!==pc||before.state!==view.state)before={pc,state:view.state,instruction:current};
     }
     const checkpoint=linkedInstruction(view.stale?null:view.build,"inspect_result");
-    const atResult=live&&checkpoint&&pc===BigInt(checkpoint.address);
+    const atResult=Boolean(live&&checkpoint&&pc===BigInt(checkpoint.address));
+    $("arithmetic-result").hidden=!atResult;
+    if(atResult!==resultVisible){
+      resultVisible=atResult;
+      root.toggleAttribute("data-at-result",atResult);
+      $("arithmetic-details").open=!atResult;
+      const editor=root.parentElement.querySelector(".editor-panel");
+      // Match visual and reading order at the result boundary. The actual
+      // source remains unfolded and accessible; the same observer moves.
+      if(atResult)root.parentElement.insertBefore(root,editor);
+      else editor.after(root);
+    }
     set($("number-observation-status"),view.stale?"Source changed. Build and observe the current source again.":
       live?"Actual paused PC "+view.pc+(atResult?" · at inspect_result":"")+". "+(current?.text??"No linked instruction at this address."):
       view.badge==="Finished"?"Program finished. Live readings are cleared, not exit register values.":"Start debugging at the selected breakpoint or start stepping.");
     const active=$("arithmetic-active-source");
     const line=current?.sourceLine==null?null:current.sourceLine-build.lineOffset;
     set(active,line>0?`Source line ${line}: ${(view.buildSource.split("\n")[line-1]?.trim()??"Source unavailable")}`:"No active mapped source line.");
-    const pending=current?actualArithmeticStep(current,view.state):null;
+    const pending=current&&!atResult?actualArithmeticStep(current,view.state):null;
     $("arithmetic-step-rows").replaceChildren(...(live?[completed&&rowFor(completed,"Last step"),pending&&rowFor(pending,"Before")].filter(Boolean):[]));
     $("arithmetic-no-step").hidden=Boolean(live&&(completed||pending));
-    set($("arithmetic-no-step"),live?"No arithmetic operand mapping for this pause. Inspect the actual machine instructions using Tools → Debugger.":"Step a mapped arithmetic instruction to compare genuine input and destination values.");
+    set($("arithmetic-no-step"),atResult?"Reached inspect_result without an observed single arithmetic step immediately before it.":live?"No arithmetic operand mapping for this pause. Inspect the actual machine instructions using Tools → Debugger.":"Step a mapped arithmetic instruction to compare genuine input and destination values.");
     const roles=live&&lesson.arithmeticMode==="overflow"?overflowRoles(view.buildSource,build,pc):{};
-    for(const row of root.querySelectorAll("[data-number-register]")){
-      const reg=row.dataset.numberRegister;
+    for(const row of root.querySelectorAll("[data-number-register],[data-result-register]")){
+      const reg=row.dataset.numberRegister??row.dataset.resultRegister;
       const value=live?registerReading(view.state.registers[reg]):null;
       for(const key of ["hex","signed","unsigned"])set(row.querySelector('[data-read="'+key+'"]'),value?.[key]??"—");
       const role=row.querySelector("[data-register-role]");
-      role.hidden=!roles[reg];
-      set(role,roles[reg]??"");
+      const label=roles[reg]??(reg==="t2"&&lesson.arithmeticMode==="overflow"&&roles.t3?"Low 64-bit sum":"");
+      role.hidden=!label;
+      set(role,label);
     }
     if($("arithmetic-reference")){
       const available=live&&view.activity!=="elapsed";

@@ -8,10 +8,10 @@ const source=page=>page.locator("#source");
 const badge=page=>page.locator("#state-badge");
 const pause=async page=>expect(badge(page)).toHaveText("Paused",{timeout:45000});
 const selectResult=async page=>{await page.locator("#chapter-breakpoint").check();};
-const debug=async page=>{await page.locator("#debug").click();await pause(page);};
-const step=async page=>{await page.locator("#step").click();await pause(page);};
+const debug=async page=>{await page.locator("#debug").press("Enter");await pause(page);};
+const step=async page=>{await page.locator("#step").press("Enter");await pause(page);};
 const result=async page=>expect(page.locator("#number-observation-status")).toContainText("at inspect_result");
-const finish=async page=>{await page.locator("#continue").click();await expect(badge(page)).toHaveText("Finished",{timeout:45000});await expect(field(page,"t2")).toHaveText("—");};
+const finish=async page=>{await page.locator("#continue").press("Enter");await expect(badge(page)).toHaveText("Finished",{timeout:45000});await expect(field(page,"t2")).toHaveText("—");};
 const withInputs=(text,a,b)=>text.replace(/li t0, [^\n]+/,"li t0, "+a).replace(/li t1, [^\n]+/,"li t1, "+b);
 async function capture(page, name, info){
   if(info.project.name!=="desktop")return;
@@ -22,13 +22,21 @@ async function capture(page, name, info){
       expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
       const geometry=await page.evaluate(()=>{
         const editor=document.querySelector(".editor-panel").getBoundingClientRect();
-        const obs=document.querySelector("#number-observation").getBoundingClientRect();
-        return {side:obs.left>=editor.right-1&&Math.abs(obs.top-editor.top)<20,
-          stacked:obs.top>=editor.bottom-1,within:obs.left>=0&&obs.right<=innerWidth};
+        const observation=document.querySelector("#number-observation"),obs=observation.getBoundingClientRect();
+        const result=observation.hasAttribute("data-at-result"),toolbar=document.querySelector(".build-toolbar").getBoundingClientRect();
+        const resultHeading=document.querySelector("#arithmetic-result-heading").getBoundingClientRect();
+        return {result,side:obs.left>=editor.right-1&&Math.abs(obs.top-editor.top)<20,
+          stacked:result?editor.top>=obs.bottom-1:obs.top>=editor.bottom-1,within:obs.left>=0&&obs.right<=innerWidth,
+          resultGap:resultHeading.top-toolbar.bottom,toolbarY:document.querySelector("#debug").getBoundingClientRect().top+scrollY};
       });
       expect(geometry.within).toBe(true);expect(width>=951?geometry.side:geometry.stacked).toBe(true);
+      if(width===360)expect(geometry.toolbarY).toBeLessThan(850);
+      if(geometry.result)expect(geometry.resultGap).toBeLessThan(180);
+      if(width===360 || geometry.result) console.log(`${name} ${width} ${theme} toolbar Y=${Math.round(geometry.toolbarY)}, result gap=${geometry.result ? Math.round(geometry.resultGap):"n/a"}`);
+      await expect(page.locator("#starting-state")).toBeHidden();
+      await expect(page.locator(".workspace-identity")).toBeHidden();
       const cell=page.locator("#arithmetic-step-rows td").first();
-      if(await cell.count()){
+      if(await cell.isVisible()){
         const layout=await cell.evaluate(td=>({display:getComputedStyle(td).display,label:getComputedStyle(td.firstElementChild).display}));
         expect(layout.display).toBe(width<=420?"block":"table-cell");
         expect(layout.label).toBe(width<=420?"block":"none");
@@ -57,7 +65,16 @@ test("2.3 actual arithmetic steps, wrapped input, diagnostic recovery, separate 
   await step(page);await expect(field(page,"t4","signed")).toHaveText("4");
   await step(page);await expect(field(page,"zero")).toHaveText(value(0));await result(page);
   await expect(page.locator("#arithmetic-step-rows")).toContainText("x0: "+value(0)+" → "+value(0));
+  await expect(page.locator("#arithmetic-result")).toBeVisible();
+  await expect(page.locator("#arithmetic-result [data-result-register]")).toHaveCount(4);
+  await expect(page.locator('[data-result-register="t2"] [data-read="unsigned"]')).toHaveText("12");
+  await expect(page.locator("#arithmetic-details")).toHaveJSProperty("open",false);
+  await expect(page.locator("#arithmetic-step-rows")).not.toContainText("Before · addi a0");
+  await capture(page,"add-result",info);
+  await page.locator("#arithmetic-details > summary").press("Enter");
+  await expect(page.locator("#arithmetic-step-rows")).toBeVisible();
   await finish(page);
+  await expect(page.locator("#arithmetic-result")).toBeHidden();
   await fillSource(page,withInputs(starter,"0xffffffffffffffff","1"));
   await selectResult(page);await debug(page);await result(page);
   await expect(field(page,"t2")).toHaveText(value(0));
@@ -113,7 +130,14 @@ test("2.4 genuine carry and signed checks with intermediate labels, exercise and
   await expect(field(page,"t4","unsigned")).toHaveText("0");
   await expect(role("t4")).toContainText("Signed-overflow indicator");
   await expect(page.locator("#arithmetic-reference")).toContainText("not observed CPU state");
+  await expect(page.locator("#arithmetic-result [data-result-register]")).toHaveCount(3);
+  await expect(page.locator('[data-result-register="t3"] [data-read="unsigned"]')).toHaveText("1");
+  await expect(page.locator('[data-result-register="t4"] [data-register-role]')).toHaveText("Signed-overflow indicator (ordinary register)");
+  await expect(page.locator("#arithmetic-details")).toHaveJSProperty("open",false);
+  await expect(page.locator("#arithmetic-step-rows")).not.toContainText("Before · addi a0");
   await capture(page,"overflow-result",info);
+  await page.locator("#arithmetic-details > summary").press("Enter");
+  await expect(page.locator("#arithmetic-step-rows")).toContainText("Last step");
   await finish(page);
   await fillSource(page,withInputs(starter,"0x8000000000000000","0x8000000000000000"));
   await selectResult(page);await debug(page);await result(page);
@@ -125,6 +149,8 @@ test("2.4 genuine carry and signed checks with intermediate labels, exercise and
   await debug(page);await result(page);
   await expect(field(page,"t3","unsigned")).toHaveText("0");await expect(field(page,"t4","unsigned")).toHaveText("1");
   await expect(role("t4")).toBeHidden();
+  await expect(page.locator('[data-result-register="t4"] [data-register-role]')).toBeHidden();
+  await expect(page.locator('[data-result-register="t4"] [data-read="unsigned"]')).toHaveText("1");
   const fixed=wrong.replace("sltu t3, t0, t2","sltu t3, t2, t0").replace("or t4, t4, t5","and t4, t4, t5");
   await fillSource(page,fixed);await debug(page);await result(page);
   await expect(field(page,"t3","unsigned")).toHaveText("1");await expect(field(page,"t4","unsigned")).toHaveText("0");

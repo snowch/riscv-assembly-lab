@@ -51,16 +51,24 @@ export function numberObservationMarkup(lesson) {
   </section>`;
 }
 function arithmeticObservationMarkup(lesson) {
+  const registerRows=(registers,attribute)=>registers.map(reg=>`<tr ${attribute}="${reg}"><th scope="row"><code>${reg==="zero"?"x0":reg}</code><span data-register-role hidden></span></th><td><code data-read="hex">—</code><div>Unsigned <code data-read="unsigned">—</code></div><div>Signed <code data-read="signed">—</code></div></td></tr>`).join("");
+  const resultRegisters=lesson.arithmeticMode==="overflow"?["t2","t3","t4"]:["t2","t3","t4","zero"];
   return `<section id="number-observation" class="number-observation arithmetic-observation" aria-labelledby="number-observation-heading">
     <h2 id="number-observation-heading">Actual RV64 arithmetic observations</h2>
+    <section id="arithmetic-result" hidden aria-labelledby="arithmetic-result-heading"><h3 id="arithmetic-result-heading">Actual readings at inspect_result</h3>
+      <table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody>${registerRows(resultRegisters,"data-result-register")}</tbody></table>
+      <p class="arithmetic-next-action">Choose Continue to finish; stdout is normally empty.</p>
+    </section>
     <p id="number-observation-status" role="status">Start debugging at the selected breakpoint.</p>
     <p id="arithmetic-active-source"></p>
-    <h3>Single machine step</h3><p>Inputs and the old destination are read at the actual pause before the instruction. The last step shows the destination observed afterwards. Continue does not invent intermediate steps.</p>
-    <p id="arithmetic-no-step">Step a mapped arithmetic instruction to compare genuine values.</p>
-    <table class="arith-step-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Instruction</th><th scope="col" role="columnheader">Actual inputs</th><th scope="col" role="columnheader">Destination before → after</th></tr></thead><tbody id="arithmetic-step-rows" role="rowgroup"></tbody></table>
-    <h3>Actual register readings at this pause</h3>
-    <table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody>
-      ${lesson.observe.map(reg=>`<tr data-number-register="${reg}"><th scope="row"><code>${reg==="zero"?"x0":reg}</code><span data-register-role hidden></span></th><td><code data-read="hex">—</code><div>Unsigned <code data-read="unsigned">—</code></div><div>Signed <code data-read="signed">—</code></div></td></tr>`).join("")}</tbody></table>
+    <details id="arithmetic-details" open><summary>Machine steps and all observed registers</summary>
+      <h3>Single machine step</h3><p>Inputs and the old destination are read at the actual pause before the instruction. The last step shows the destination observed afterwards. Continue does not invent intermediate steps.</p>
+      <p id="arithmetic-no-step">Step a mapped arithmetic instruction to compare genuine values.</p>
+      <table class="arith-step-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Instruction</th><th scope="col" role="columnheader">Actual inputs</th><th scope="col" role="columnheader">Destination before → after</th></tr></thead><tbody id="arithmetic-step-rows" role="rowgroup"></tbody></table>
+      <section id="arithmetic-stage-teaching" aria-label="Instruction explanation"><p>${escape(lesson.stepTeaching??"")}</p><p>${escape(lesson.firstObservation)}</p></section>
+      <h3>Actual register readings at this pause</h3>
+      <table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody>${registerRows(lesson.observe,"data-number-register")}</tbody></table>
+    </details>
     ${lesson.arithmeticMode==="overflow"?'<section id="arithmetic-reference" hidden><h3>Mathematical reference (not observed CPU state)</h3><p>Calculated from the current two observed input patterns; compare with the actual sum and ordinary register indicators.</p><p id="arithmetic-reference-values"></p></section>':""}
   </section>`;
 }

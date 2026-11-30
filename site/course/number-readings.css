@@ -84,3 +84,21 @@
   .chapter-cases{font-size:.82rem;}
   .chapter-cases td,.chapter-cases th{padding:.25rem;}
 }
+
+/* Only the two arithmetic activities omit the redundant lesson identity and
+   generic starting-input panel. Project context still uses the shared UI. */
+.workbench:has(.arithmetic-observation:not([hidden])) .workspace-identity[data-context="lesson"],
+.workbench:has(.arithmetic-observation:not([hidden])) > #starting-state{display:none;}
+#arithmetic-details{margin-block:.6rem;}
+#arithmetic-details>summary{cursor:pointer;font-weight:650;min-height:44px;padding:.45rem 0;}
+#arithmetic-details>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+#arithmetic-result h3{margin:.55rem 0;}
+#arithmetic-stage-teaching{font-size:.9rem;margin-block:.6rem;}
+#arithmetic-stage-teaching p{margin:.4rem 0;}
+@media(max-width:950px){
+  .machine-workbench.unified-workbench .workspace:has(#number-observation[data-at-result])>#number-observation{grid-row:1;}
+  .machine-workbench.unified-workbench .workspace:has(#number-observation[data-at-result])>.editor-panel{grid-row:2;}
+}
+
+#arithmetic-result .arith-register-table th:first-child{width:42%;}
+.arithmetic-next-action{font-size:.88rem;margin:.55rem 0;}
