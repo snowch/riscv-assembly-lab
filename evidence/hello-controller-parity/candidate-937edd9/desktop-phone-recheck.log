@@ -1,0 +1,27 @@
+
+Running 6 tests using 2 workers
+
+(node:467376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:467375) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:467376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:467375) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/browser/workbench.spec.js:72:1 › loop can be stopped, edits remain tied to their build, and layout fits (16.5s)
+  ✓  3 [desktop] › tests/browser/workbench.spec.js:130:1 › asset failure preserves the earlier genuine result and edited source, then retries (26.3s)
+(node:469333) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:469333) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [desktop] › tests/browser/opening-lesson.spec.js:12:1 › the course starts with a complete xv6 program and checks actual finished output (52.5s)
+(node:469955) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:469955) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [phone] › tests/browser/workbench.spec.js:72:1 › loop can be stopped, edits remain tied to their build, and layout fits (15.9s)
+  ✓  6 [phone] › tests/browser/workbench.spec.js:130:1 › asset failure preserves the earlier genuine result and edited source, then retries (37.6s)
+  ✓  4 [phone] › tests/browser/opening-lesson.spec.js:12:1 › the course starts with a complete xv6 program and checks actual finished output (1.0m)
+
+  6 passed (1.9m)

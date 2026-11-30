@@ -1,0 +1,60 @@
+
+Running 22 tests using 2 workers
+
+(node:472830) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:472831) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:472830) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:472831) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+HELLO_INITIAL [33m360[39m light {"scroll":0,"lines":14,"heading":409.875,"actionGap":0,"resultGap":0,"overflow":0,"primary":["run"]}
+HELLO_RESULT [33m360[39m light {"action":true,"output":true,"sourcePixels":360,"scroll":205,"feedbackScroll":186}
+  ✓   1 [desktop] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 360x800 light (16.1s)
+HELLO_INITIAL [33m360[39m dark {"scroll":0,"lines":14,"heading":409.875,"actionGap":0,"resultGap":0,"overflow":0,"primary":["run"]}
+HELLO_RESULT [33m360[39m dark {"action":true,"output":true,"sourcePixels":360,"scroll":205,"feedbackScroll":186}
+  ✓   3 [desktop] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 360x800 dark (12.4s)
+HELLO_INITIAL [33m768[39m light {"scroll":0,"lines":18,"heading":334.65625,"actionGap":0,"resultGap":0,"overflow":0,"primary":["run"]}
+HELLO_RESULT [33m768[39m light {"action":true,"output":true,"sourcePixels":360,"scroll":0,"feedbackScroll":0}
+  ✓   4 [desktop] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 768x1024 light (13.8s)
+HELLO_INITIAL [33m768[39m dark {"scroll":0,"lines":18,"heading":334.65625,"actionGap":0,"resultGap":0,"overflow":0,"primary":["run"]}
+  ✓   2 [desktop] › tests/browser/opening-lesson.spec.js:12:1 › the course starts with a complete xv6 program and checks actual finished output (48.4s)
+HELLO_RESULT [33m768[39m dark {"action":true,"output":true,"sourcePixels":360,"scroll":0,"feedbackScroll":0}
+  ✓   5 [desktop] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 768x1024 dark (14.8s)
+HELLO_INITIAL [33m1024[39m light {"scroll":0,"lines":18,"heading":285.921875,"actionGap":0,"resultGap":0,"overflow":0,"primary":["run"]}
+  ✓   6 [desktop] › tests/browser/workbench.spec.js:72:1 › loop can be stopped, edits remain tied to their build, and layout fits (13.7s)
+HELLO_RESULT [33m1024[39m light {"action":true,"output":true,"sourcePixels":360,"scroll":0,"feedbackScroll":0}
+  ✓   7 [desktop] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 1024x900 light (13.1s)
+HELLO_INITIAL [33m1024[39m dark {"scroll":0,"lines":18,"heading":285.921875,"actionGap":0,"resultGap":0,"overflow":0,"primary":["run"]}
+HELLO_RESULT [33m1024[39m dark {"action":true,"output":true,"sourcePixels":360,"scroll":0,"feedbackScroll":0}
+  ✓   9 [desktop] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 1024x900 dark (12.2s)
+  ✓   8 [desktop] › tests/browser/workbench.spec.js:130:1 › asset failure preserves the earlier genuine result and edited source, then retries (22.1s)
+(node:475226) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+HELLO_INITIAL [33m1440[39m light {"scroll":0,"lines":18,"heading":292.25,"actionGap":0,"resultGap":0,"overflow":0,"primary":["run"]}
+(node:475226) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  -  11 [phone] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 360x800 light
+  -  12 [phone] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 360x800 dark
+  -  13 [phone] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 768x1024 light
+  -  14 [phone] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 768x1024 dark
+  -  15 [phone] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 1024x900 light
+  -  16 [phone] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 1024x900 dark
+  -  17 [phone] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 1440x1000 light
+  -  18 [phone] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 1440x1000 dark
+HELLO_RESULT [33m1440[39m light {"action":true,"output":true,"sourcePixels":360,"scroll":0,"feedbackScroll":0}
+  ✓  10 [desktop] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 1440x1000 light (14.6s)
+HELLO_INITIAL [33m1440[39m dark {"scroll":0,"lines":18,"heading":292.25,"actionGap":0,"resultGap":0,"overflow":0,"primary":["run"]}
+HELLO_RESULT [33m1440[39m dark {"action":true,"output":true,"sourcePixels":360,"scroll":0,"feedbackScroll":0}
+  ✓  20 [desktop] › tests/browser/hello-common-reference.spec.js:6:3 › actual Hello common shell 1440x1000 dark (17.0s)
+(node:476060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:476060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  21 [phone] › tests/browser/workbench.spec.js:72:1 › loop can be stopped, edits remain tied to their build, and layout fits (11.2s)
+  ✓  19 [phone] › tests/browser/opening-lesson.spec.js:12:1 › the course starts with a complete xv6 program and checks actual finished output (41.8s)
+  ✓  22 [phone] › tests/browser/workbench.spec.js:130:1 › asset failure preserves the earlier genuine result and edited source, then retries (14.8s)
+
+  8 skipped
+  14 passed (2.4m)
