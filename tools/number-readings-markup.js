@@ -33,7 +33,7 @@ function notationPractice() {
     </details>`;
 }
 export function scratchPracticeMarkup(lesson) {
-  if (!lesson.referenceComposition || !lesson.numberReadings) return "";
+  if (!lesson.referenceComposition || !lesson.numberReadings || lesson.arithmeticMode) return "";
   return `<section id="number-scratch-practice" class="reference-scratch-practice" aria-label="More model practice">${lesson.numberReadings==="signed"?`<details><summary>Try more signed patterns</summary><p>At the starting stage, construct −1 (0xFF), −128 (0x80), +127 (0x7F) and zero (0x00). Next shows the complement; Next again adds one. Use Previous to return and edit the starting pattern.</p>
     <p>Eight bits have 256 patterns: signed −128 to 127; unsigned 0 to 255. The final pattern for −5 weighs −128 + 64 + 32 + 16 + 8 + 2 + 1 = −5; unsigned it is 251. Try negating the 0xFB pattern to return to 0x05.</p></details>`:notationPractice()}</section>`;
 }

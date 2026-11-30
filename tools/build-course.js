@@ -224,7 +224,8 @@ for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo
   if (composition) lesson.referenceComposition = true;
   const notation = lesson.id === "read-bits";
   const signedReference = lesson.id === "one-pattern-two-readings";
-  const compactIntro = composition ? `<section class="reference-introduction${numberReadings?' reference-introduction-model':''}" aria-label="Before you run"><div class="reference-introduction-copy">${notation?paragraphs(lesson.before)+'<p class="reference-worked-notation"><code>0010 1010 = 0x2A = 42</code></p>':signedReference?'<p>Same bits, two readings: the leftmost weight is +128 unsigned or −128 signed. To negate +5, flip the eight bits and add one.</p>':'<p>ADD reads t0 and t1, adds their values and writes the result to t2. The destination comes first.</p>'}</div>${numberReadings?scratchMarkup(lesson):""}</section>` : "";
+  const numberModel = notation || signedReference;
+  const compactIntro = composition ? `<section class="reference-introduction${numberModel?' reference-introduction-model':''}" aria-label="Before you run"><div class="reference-introduction-copy">${notation?paragraphs(lesson.before)+'<p class="reference-worked-notation"><code>0010 1010 = 0x2A = 42</code></p>':signedReference?'<p>Same bits, two readings: the leftmost weight is +128 unsigned or −128 signed. To negate +5, flip the eight bits and add one.</p>':'<p>ADD reads t0 and t1, adds their values and writes the result to t2. The destination comes first.</p>'}</div>${numberModel?scratchMarkup(lesson):""}</section>` : "";
   const compactTask = notation?lesson.firstRun:signedReference?"Choose Start stepping, then Step instruction three times. Compare the signed and full hex readings.":"Choose Start debugging (Before ADD). Predict t2, then Step instruction once and compare the actual sum.";
   lesson.ui = {
     stack: index >= lessons.findIndex((l) => l.id === "calls-and-returns"),
@@ -296,7 +297,7 @@ ${composition?`<p class="reference-first-action">${inline(compactTask)}</p>`:ope
 
 </section>
 ` : addReference ? addReferenceMarkup() : "",
- })}${composition?"\n"+scratchPracticeMarkup(lesson)+ (notation?"":`<section class="reference-followup" aria-label="Explore the program"><h2>Explore the program</h2>${signedReference?paragraphs([lesson.firstRun,lesson.firstObservation]):paragraphs([...lesson.before,lesson.firstRun])}</section>`):""}
+ })}${composition?"\n"+scratchPracticeMarkup(lesson)+ (notation?"":`<section class="reference-followup" aria-label="Explore the program"><h2>Explore the program</h2>${signedReference?paragraphs([...lesson.before,lesson.firstRun,lesson.firstObservation]):paragraphs([...lesson.before,lesson.firstRun])}</section>`):""}
 ${programStructure ? `  <figure id="program-boundary" class="program-boundary" aria-labelledby="program-boundary-caption">
     <figcaption id="program-boundary-caption">Conceptual explanation: user program and xv6 inside the emulated machine</figcaption>
     <div class="program-boundary-grid"><strong>User program</strong><span class="program-flow-spacer" aria-hidden="true"></span><strong>xv6 operating system</strong>
