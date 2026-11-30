@@ -18,6 +18,7 @@ test("the course starts with a complete xv6 program and checks actual finished o
     "Run your first RISC-V program",
   );
   await expect(page.locator("#source")).toHaveValue(starter);
+  await expect(page.locator("#run")).toBeEnabled();
   const editor = page.getByRole("textbox", { name: "Assembly source: hello.s" });
   await expect(editor).toHaveAttribute("tabindex", "0");
   await editor.focus();
