@@ -160,6 +160,14 @@
     "unit": "2.12"
   },
   {
+    "id": "divide-and-remainder",
+    "title": "Divide and find the remainder",
+    "summary": "Compare signed and unsigned quotient and remainder pairs, including word results and exceptional inputs.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.13"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",

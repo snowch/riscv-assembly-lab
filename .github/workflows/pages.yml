@@ -40,6 +40,8 @@ jobs:
         run: node tools/check-jump-reference.js
       - name: Check multiplication with independent QEMU
         run: node tools/check-multiply-reference.js
+      - name: Check division with independent QEMU
+        run: node tools/check-division-reference.js
       - name: Check every lesson and challenge corpus
         run: npm run test:course
       - run: npx playwright install --with-deps chromium

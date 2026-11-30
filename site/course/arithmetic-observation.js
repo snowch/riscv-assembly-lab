@@ -1,5 +1,6 @@
 import { createJumpTracker, jumpRowValues, jumpSourceLine } from "./jump-observation.js";
 import { createProductTracker, productSlot } from "./product-observation.js";
+import { createDivisionTracker, divisionPairs, divisionSlot, renderDivisionEvidence } from "./division-observation.js";
 import { renderLiveStepSummary } from "./live-step-summary.js";
 // Copyright © 2026 Christopher Snow
 import { REGISTERS, registerIndex } from "./model.js";
@@ -15,7 +16,7 @@ export function chapterStartLine(source, target) {
   const lines=source.split("\n").flatMap((line,index)=>normalizeInstruction(line)===match?[index+1]:[]);
   return lines.length===1?lines[0]:null;
 }
-const binary=new Set(["add","sub","addw","subw","slt","sltu","xor","and","or","sll","srl","sra","mul","mulh","mulhu","mulhsu","mulw"]);
+const binary=new Set(["add","sub","addw","subw","slt","sltu","xor","and","or","sll","srl","sra","mul","mulh","mulhu","mulhsu","mulw","div","rem","divu","remu","divw","remw","divuw","remuw"]);
 const immediate=new Set(["addi","addiw","andi","ori","xori","slli","srli","srai","slti","sltiu"]);
 const parseImmediate=value=>value.startsWith("-0x")?-BigInt(value.slice(1)):BigInt(value);
 export function decodeArithmetic(instruction) {
@@ -115,6 +116,7 @@ export function createArithmeticObserver(root,lesson) {
   let build=null, before=null, completed=null, resultVisible=false;
   const isJump=lesson.arithmeticMode==="jump",jumpTracker=isJump?createJumpTracker():null;
   const productTracker = lesson.arithmeticMode === "multiply" ? createProductTracker() : null;
+  const divisionTracker = lesson.arithmeticMode === "division" ? createDivisionTracker() : null;
   const $=id=>root.querySelector("#"+id);
   const set=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
   const jumpHistory = isJump ? document.getElementById("jump-history") : null;
@@ -148,6 +150,7 @@ export function createArithmeticObserver(root,lesson) {
     if (root.hidden) {
       if (jumpTracker) jumpTracker({...view, build: null}, false);
       productTracker?.(null);
+      divisionTracker?.(null);
       renderLiveStepSummary();
       return;
     }
@@ -161,7 +164,7 @@ export function createArithmeticObserver(root,lesson) {
       if(before&&before.pc!==pc){
         const trace=view.lastStep;
         const actualStep = trace && BigInt(trace.from) === before.pc && BigInt(trace.to) === pc;
-        const adjacentPause = !productTracker || view.pauseId === before.pauseId + 1;
+        const adjacentPause = !(productTracker || divisionTracker) || view.pauseId === before.pauseId + 1;
         completed=actualStep && adjacentPause
           ?actualArithmeticStep(before.instruction??{},before.state,view.state):null;
       }
@@ -231,6 +234,16 @@ export function createArithmeticObserver(root,lesson) {
       for (const half of product.querySelectorAll("[data-product-half]"))
         set(half, captured[half.dataset.productHalf] ?? "—");
     }
+    let divisionVisible = false;
+    let divisionRegisters = null;
+    if (divisionTracker) {
+      const activity = view.activity === "exercise" ? "exercise" : "explore";
+      const pairs = divisionPairs[activity];
+      divisionRegisters = pairs.flatMap(pair => [pair.quotient[1],pair.remainder[1]]);
+      const observation = divisionTracker(build,live ? view.state.registers : null,pairs,completed,atResult);
+      divisionVisible = Boolean(live && (atResult || divisionSlot(pairs,pending) || Object.keys(observation.values).length));
+      renderDivisionEvidence($("division-evidence"),activity,observation,atResult,divisionVisible);
+    }
     const evidence=live?derivedBitEvidence(lesson.arithmeticMode,completed)??derivedBitEvidence(lesson.arithmeticMode,pending):null;
     if($("arithmetic-bit-evidence"))renderBitEvidence($("arithmetic-bit-evidence"),evidence);
     const lastEvidence=live&&completed?derivedBitEvidence(lesson.arithmeticMode,completed):null;
@@ -249,7 +262,7 @@ export function createArithmeticObserver(root,lesson) {
     }
     else if(completed?.operation==="sltu")interpretation="Unsigned comparison; destination is an ordinary register, not a flag.";
     const operands=step=>step.inputs.map(i=>labelRegister(i.name)+" = "+i.value).join("; ");
-    const productInputs = productVisible
+    const pairInputs = (productVisible || divisionVisible)
       ? ["t0", "t1"].map(reg => reg + " = " + registerReading(view.state.registers[reg]).hex).join(" · ")
       : "";
     const jumpSummary = {
@@ -262,19 +275,21 @@ export function createArithmeticObserver(root,lesson) {
       destination: lastJump ? "Actual next PC " + jumpRowValues(lastJump)[2] + " · " + jumpRowValues(lastJump)[3] : "",
       interpretation: jumpNote || (jump.pending ? "Actual next PC is observed after Step instruction." : ""),
     };
-    renderLiveStepSummary(live && (!atResult || productVisible) ? (isJump ? jumpSummary : {
+    renderLiveStepSummary(live && (!atResult || productVisible || divisionVisible) ? (isJump ? jumpSummary : {
       current: atResult ? "Paused at inspect_result" : "Current: " + (current?.text ?? ("PC " + view.pc)),
-      inputs:productInputs ? "Actual inputs: " + productInputs
+      inputs:pairInputs ? "Actual inputs: " + pairInputs
         : pending ? "Actual inputs: "+operands(pending)+" · old "+labelRegister(pending.destination)+" = "+pending.before
         : "No mapped arithmetic operands at this pause; use Tools → Debugger.",
       last:completed?"Last actual step: "+completed.instruction:"",
       destination:completed?labelRegister(completed.destination)+": "+completed.before+" → "+completed.after:"",
       interpretation,
       product: productVisible,
+      division: divisionVisible,
     }) : null);
     const roles=live&&lesson.arithmeticMode==="overflow"?overflowRoles(view.buildSource,build,pc):{};
     for(const row of root.querySelectorAll("[data-number-register],[data-result-register]")){
       const reg=row.dataset.numberRegister??row.dataset.resultRegister;
+      if (divisionRegisters && row.dataset.resultRegister) row.hidden = !divisionRegisters.includes(reg);
       const value=live?registerReading(view.state.registers[reg]):null;
       for(const key of ["hex","signed","unsigned"])set(row.querySelector('[data-read="'+key+'"]'),value?.[key]??"—");
       if(lesson.arithmeticMode==="word")for(const key of ["high","low","sign"])set(row.querySelector('[data-read="'+key+'"]'),value?wordGroups(value.hex)[key]:"—");

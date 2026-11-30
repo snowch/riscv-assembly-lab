@@ -1,0 +1,242 @@
+{
+  "id": "divide-and-remainder",
+  "module": "chapter-2",
+  "title": "Divide and find the remainder",
+  "summary": "Compare signed and unsigned quotient and remainder pairs, including word results and exceptional inputs.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "a1",
+    "a2",
+    "a3",
+    "zero"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "division",
+  "arithmeticResults": [
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "a1",
+    "a2",
+    "a3"
+  ],
+  "foldSource": true,
+  "chapterStartBreakpoint": {
+    "instruction": "div t2,t0,t1",
+    "label": "Before DIV"
+  },
+  "before": [
+    "The M extension supplies divide and remainder instructions. The quotient is the whole-number result of division. The remainder is what is left. Signed DIV truncates the quotient toward zero. A nonzero signed remainder has the dividend’s sign."
+  ],
+  "firstRun": "Leave Before DIV selected and choose Start debugging. Predict whether dividing −7 by 3 gives −2 or −3. Step DIV and read t2, then step REM and read t3. Compare the captured pair with −7 = (−2) × 3 + (−1).",
+  "stepTeaching": "The W instructions use the low 32 bits; all four sign-extend their result to 64 bits, even DIVUW/REMUW. For a zero divisor, RISC-V returns all ones for quotient and dividend for remainder (word results sign-extended); the most negative signed number divided by −1 returns that minimum and zero remainder. These are ISA rules, not permission to divide by zero in C.",
+  "firstObservation": "Step the other six divide and remainder instructions. Compare the signed, unsigned and word pairs. Check the actual register readings at inspect_result, then choose Continue to finish.",
+  "explanation": [
+    "DIVU and REMU read the same 64-bit input patterns as unsigned numbers. For −7 and 3, t4 holds 0x5555555555555553 and t5 holds zero. The four word instructions use only bits 31 through 0 of their inputs. A displayed unsigned word result reads those low 32 bits as unsigned, even when the full 64-bit register pattern has ones in its upper half.",
+    "The example uses a1, a2 and a3 as ordinary working registers. The exit instructions change a0 and a7. Compare each actual quotient and remainder with the mathematical relation in the panel."
+  ],
+  "experiment": {
+    "task": "Edit the two visible LI operands for each case. Select Before DIV and step each instruction, or select At inspect_result to inspect all live result registers after execution. Compare the expected results and choose Continue to finish each run. Include the zero divisor and both signed minimum cases.",
+    "hint": "Read the low 32 bits of the operands for the word instructions. Negative expected numbers describe 64-bit two’s-complement patterns."
+  },
+  "workedCases": {
+    "columns": [
+      "Dividend t0",
+      "Divisor t1",
+      "DIV t2",
+      "REM t3",
+      "DIVU t4",
+      "REMU t5",
+      "DIVW t6",
+      "REMW a1",
+      "DIVUW a2",
+      "REMUW a3"
+    ],
+    "rows": [
+      [
+        "-7",
+        "3",
+        "-2",
+        "-1",
+        "0x5555555555555553",
+        "0",
+        "-2",
+        "-1",
+        "0x55555553",
+        "0"
+      ],
+      [
+        "7",
+        "-3",
+        "-2",
+        "1",
+        "0",
+        "7",
+        "-2",
+        "1",
+        "0",
+        "7"
+      ],
+      [
+        "-7",
+        "-3",
+        "2",
+        "-1",
+        "0",
+        "-7",
+        "2",
+        "-1",
+        "0",
+        "-7"
+      ],
+      [
+        "7",
+        "0",
+        "-1",
+        "7",
+        "-1",
+        "7",
+        "-1",
+        "7",
+        "-1",
+        "7"
+      ],
+      [
+        "0",
+        "0",
+        "-1",
+        "0",
+        "-1",
+        "0",
+        "-1",
+        "0",
+        "-1",
+        "0"
+      ],
+      [
+        "0x8000000000000000",
+        "-1",
+        "0x8000000000000000",
+        "0",
+        "0",
+        "0x8000000000000000",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0x0000000080000000",
+        "0x00000000ffffffff",
+        "0",
+        "0x80000000",
+        "0",
+        "0x80000000",
+        "-2147483648",
+        "0",
+        "0",
+        "-2147483648"
+      ],
+      [
+        "0x00000000ffffffff",
+        "2",
+        "2147483647",
+        "1",
+        "2147483647",
+        "1",
+        "0",
+        "-1",
+        "2147483647",
+        "1"
+      ],
+      [
+        "0x100000005",
+        "0x100000002",
+        "1",
+        "3",
+        "1",
+        "3",
+        "2",
+        "1",
+        "2",
+        "1"
+      ]
+    ]
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Repair the signed quotient and remainder",
+      "sourceFile": "divide-and-remainder-exercise.s",
+      "task": "Repair the first two instructions to produce the signed 64-bit quotient in t2 and remainder in t3. Preserve the unsigned word quotient and remainder in t4 and t5.",
+      "hint": "Use DIV and REM for the signed 64-bit pair. Keep DIVUW and REMUW for the unsigned word pair.",
+      "caseColumns": [
+        "Dividend t0",
+        "Divisor t1",
+        "DIV t2",
+        "REM t3",
+        "DIVUW t4",
+        "REMUW t5"
+      ],
+      "caseInstructions": "Open the independent exercise. Repair the two instructions and edit the two visible LI operands for each fresh case. Select At inspect_result, choose Start debugging and compare the actual results in t2 through t5. Choose Continue to finish each run. Negative expected numbers describe 64-bit two’s-complement patterns.",
+      "cases": [
+        [
+          "-11",
+          "4",
+          "-2",
+          "-3",
+          "0x3ffffffd",
+          "1"
+        ],
+        [
+          "11",
+          "-4",
+          "-2",
+          "3",
+          "0",
+          "11"
+        ],
+        [
+          "-1",
+          "2",
+          "0",
+          "-1",
+          "0x7fffffff",
+          "1"
+        ],
+        [
+          "0x8000000000000000",
+          "-1",
+          "0x8000000000000000",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "9",
+          "0",
+          "-1",
+          "9",
+          "-1",
+          "9"
+        ]
+      ]
+    }
+  }
+}

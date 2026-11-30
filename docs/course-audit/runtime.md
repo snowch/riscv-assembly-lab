@@ -23,3 +23,7 @@ The exact unit 2.10 odd-target regression revealed a JALR bit-zero defect in the
 ### Chapter II multiplication qualification
 
 Unit 2.12 uses MUL, MULH, MULHU, MULHSU and MULW. Actual xv6 single steps cover the seven worked vectors, all four repaired exercise vectors and one isolated failure for each planted instruction. The independent QEMU test uses the same multiplication bodies with a Linux test epilogue that checks all five outputs, both preserved inputs and x0. The BigInt oracle serves regression checks. The learner view groups destinations captured during real steps. [xv6 verification](../../tests/multiply-halves.test.js) · [QEMU checker](../../tools/check-multiply-reference.js)
+
+### Chapter II division qualification
+
+Unit 2.13 exercises DIV, REM, DIVU, REMU, DIVW, REMW, DIVUW and REMUW, including a zero divisor and both signed minimum divided by −1 cases. The actual xv6 regression qualifies nine worked vectors, five repaired exercise vectors and one isolated failure for each planted opcode. Independent QEMU checks the same instruction bodies with explicit Linux assertions. The workbench distinguishes instruction-step captures from actual final register readings and labels the quotient relation as a mathematical check. [xv6 verification](../../tests/division.test.js) · [QEMU checker](../../tools/check-division-reference.js)
