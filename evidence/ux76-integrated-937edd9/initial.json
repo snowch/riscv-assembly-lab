@@ -1,0 +1,586 @@
+[
+  {
+    "label": "COMPOSITION read-bits 360-light",
+    "width": 360,
+    "height": 800,
+    "scroll": 0,
+    "header": 113,
+    "editorTop": 736.640625,
+    "editorHeadingTop": 695.640625,
+    "editorHeadingBottom": 736.640625,
+    "lines": 2,
+    "overflow": 0,
+    "model": {
+      "width": 332,
+      "left": 14,
+      "top": 370.21875
+    },
+    "copy": {
+      "right": 346,
+      "bottom": 362.21875
+    }
+  },
+  {
+    "label": "COMPOSITION one-pattern-two-readings 360-light",
+    "width": 360,
+    "height": 800,
+    "scroll": 0,
+    "header": 113,
+    "editorTop": 743.8125,
+    "editorHeadingTop": 702.8125,
+    "editorHeadingBottom": 743.8125,
+    "lines": 1,
+    "overflow": 0,
+    "model": {
+      "width": 332,
+      "left": 14,
+      "top": 305.515625
+    },
+    "copy": {
+      "right": 346,
+      "bottom": 297.515625
+    }
+  },
+  {
+    "label": "COMPOSITION hello-world 360-light",
+    "width": 360,
+    "height": 800,
+    "scroll": 0,
+    "header": 113,
+    "editorTop": 409.875,
+    "editorHeadingTop": 369.875,
+    "editorHeadingBottom": 409.875,
+    "lines": 14,
+    "overflow": 0,
+    "model": null,
+    "copy": null
+  },
+  {
+    "label": "COMPOSITION add-inside-processor 360-light",
+    "width": 360,
+    "height": 800,
+    "scroll": 0,
+    "header": 113,
+    "editorTop": 456.5,
+    "editorHeadingTop": 415.5,
+    "editorHeadingBottom": 456.5,
+    "lines": 10,
+    "overflow": 0,
+    "model": null,
+    "copy": {
+      "right": 346,
+      "bottom": 327.109375
+    }
+  },
+  {
+    "label": "COMPOSITION read-bits 360-dark",
+    "width": 360,
+    "height": 800,
+    "scroll": 0,
+    "header": 113,
+    "editorTop": 736.640625,
+    "editorHeadingTop": 695.640625,
+    "editorHeadingBottom": 736.640625,
+    "lines": 2,
+    "overflow": 0,
+    "model": {
+      "width": 332,
+      "left": 14,
+      "top": 370.21875
+    },
+    "copy": {
+      "right": 346,
+      "bottom": 362.21875
+    }
+  },
+  {
+    "label": "COMPOSITION one-pattern-two-readings 360-dark",
+    "width": 360,
+    "height": 800,
+    "scroll": 0,
+    "header": 113,
+    "editorTop": 743.8125,
+    "editorHeadingTop": 702.8125,
+    "editorHeadingBottom": 743.8125,
+    "lines": 1,
+    "overflow": 0,
+    "model": {
+      "width": 332,
+      "left": 14,
+      "top": 305.515625
+    },
+    "copy": {
+      "right": 346,
+      "bottom": 297.515625
+    }
+  },
+  {
+    "label": "COMPOSITION hello-world 360-dark",
+    "width": 360,
+    "height": 800,
+    "scroll": 0,
+    "header": 113,
+    "editorTop": 409.875,
+    "editorHeadingTop": 369.875,
+    "editorHeadingBottom": 409.875,
+    "lines": 14,
+    "overflow": 0,
+    "model": null,
+    "copy": null
+  },
+  {
+    "label": "COMPOSITION add-inside-processor 360-dark",
+    "width": 360,
+    "height": 800,
+    "scroll": 0,
+    "header": 113,
+    "editorTop": 456.5,
+    "editorHeadingTop": 415.5,
+    "editorHeadingBottom": 456.5,
+    "lines": 10,
+    "overflow": 0,
+    "model": null,
+    "copy": {
+      "right": 346,
+      "bottom": 327.109375
+    }
+  },
+  {
+    "label": "COMPOSITION read-bits 768-light",
+    "width": 768,
+    "height": 1024,
+    "scroll": 0,
+    "header": 120.375,
+    "editorTop": 554.640625,
+    "editorHeadingTop": 513.640625,
+    "editorHeadingBottom": 554.640625,
+    "lines": 10,
+    "overflow": 0,
+    "model": {
+      "width": 360,
+      "left": 391,
+      "top": 228.96875
+    },
+    "copy": {
+      "right": 367.96875,
+      "bottom": 406.484375
+    }
+  },
+  {
+    "label": "COMPOSITION one-pattern-two-readings 768-light",
+    "width": 768,
+    "height": 1024,
+    "scroll": 0,
+    "header": 120.375,
+    "editorTop": 710.90625,
+    "editorHeadingTop": 669.90625,
+    "editorHeadingBottom": 710.90625,
+    "lines": 11,
+    "overflow": 0,
+    "model": {
+      "width": 360,
+      "left": 391,
+      "top": 228.96875
+    },
+    "copy": {
+      "right": 367.96875,
+      "bottom": 457.8125
+    }
+  },
+  {
+    "label": "COMPOSITION hello-world 768-light",
+    "width": 768,
+    "height": 1024,
+    "scroll": 0,
+    "header": 120.375,
+    "editorTop": 334.65625,
+    "editorHeadingTop": 294.65625,
+    "editorHeadingBottom": 334.65625,
+    "lines": 14,
+    "overflow": 0,
+    "model": null,
+    "copy": null
+  },
+  {
+    "label": "COMPOSITION add-inside-processor 768-light",
+    "width": 768,
+    "height": 1024,
+    "scroll": 0,
+    "header": 120.375,
+    "editorTop": 392.9375,
+    "editorHeadingTop": 351.9375,
+    "editorHeadingBottom": 392.9375,
+    "lines": 10,
+    "overflow": 0,
+    "model": null,
+    "copy": {
+      "right": 710.59375,
+      "bottom": 281.65625
+    }
+  },
+  {
+    "label": "COMPOSITION read-bits 768-dark",
+    "width": 768,
+    "height": 1024,
+    "scroll": 0,
+    "header": 120.375,
+    "editorTop": 554.640625,
+    "editorHeadingTop": 513.640625,
+    "editorHeadingBottom": 554.640625,
+    "lines": 10,
+    "overflow": 0,
+    "model": {
+      "width": 360,
+      "left": 391,
+      "top": 228.96875
+    },
+    "copy": {
+      "right": 367.96875,
+      "bottom": 406.484375
+    }
+  },
+  {
+    "label": "COMPOSITION one-pattern-two-readings 768-dark",
+    "width": 768,
+    "height": 1024,
+    "scroll": 0,
+    "header": 120.375,
+    "editorTop": 710.90625,
+    "editorHeadingTop": 669.90625,
+    "editorHeadingBottom": 710.90625,
+    "lines": 11,
+    "overflow": 0,
+    "model": {
+      "width": 360,
+      "left": 391,
+      "top": 228.96875
+    },
+    "copy": {
+      "right": 367.96875,
+      "bottom": 457.8125
+    }
+  },
+  {
+    "label": "COMPOSITION hello-world 768-dark",
+    "width": 768,
+    "height": 1024,
+    "scroll": 0,
+    "header": 120.375,
+    "editorTop": 334.65625,
+    "editorHeadingTop": 294.65625,
+    "editorHeadingBottom": 334.65625,
+    "lines": 14,
+    "overflow": 0,
+    "model": null,
+    "copy": null
+  },
+  {
+    "label": "COMPOSITION add-inside-processor 768-dark",
+    "width": 768,
+    "height": 1024,
+    "scroll": 0,
+    "header": 120.375,
+    "editorTop": 392.9375,
+    "editorHeadingTop": 351.9375,
+    "editorHeadingBottom": 392.9375,
+    "lines": 10,
+    "overflow": 0,
+    "model": null,
+    "copy": {
+      "right": 710.59375,
+      "bottom": 281.65625
+    }
+  },
+  {
+    "label": "COMPOSITION read-bits 1024-light",
+    "width": 1024,
+    "height": 900,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 505.90625,
+    "editorHeadingTop": 464.90625,
+    "editorHeadingBottom": 505.90625,
+    "lines": 10,
+    "overflow": 0,
+    "model": {
+      "width": 360,
+      "left": 643.609375,
+      "top": 180.234375
+    },
+    "copy": {
+      "right": 612.890625,
+      "bottom": 344.578125
+    }
+  },
+  {
+    "label": "COMPOSITION one-pattern-two-readings 1024-light",
+    "width": 1024,
+    "height": 900,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 637.53125,
+    "editorHeadingTop": 596.53125,
+    "editorHeadingBottom": 637.53125,
+    "lines": 11,
+    "overflow": 0,
+    "model": {
+      "width": 360,
+      "left": 643.609375,
+      "top": 180.234375
+    },
+    "copy": {
+      "right": 612.890625,
+      "bottom": 395.90625
+    }
+  },
+  {
+    "label": "COMPOSITION hello-world 1024-light",
+    "width": 1024,
+    "height": 900,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 285.921875,
+    "editorHeadingTop": 245.921875,
+    "editorHeadingBottom": 285.921875,
+    "lines": 14,
+    "overflow": 0,
+    "model": null,
+    "copy": null
+  },
+  {
+    "label": "COMPOSITION add-inside-processor 1024-light",
+    "width": 1024,
+    "height": 900,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 319.5625,
+    "editorHeadingTop": 278.5625,
+    "editorHeadingBottom": 319.5625,
+    "lines": 10,
+    "overflow": 0,
+    "model": null,
+    "copy": {
+      "right": 713.984375,
+      "bottom": 232.921875
+    }
+  },
+  {
+    "label": "COMPOSITION read-bits 1024-dark",
+    "width": 1024,
+    "height": 900,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 505.90625,
+    "editorHeadingTop": 464.90625,
+    "editorHeadingBottom": 505.90625,
+    "lines": 10,
+    "overflow": 0,
+    "model": {
+      "width": 360,
+      "left": 643.609375,
+      "top": 180.234375
+    },
+    "copy": {
+      "right": 612.890625,
+      "bottom": 344.578125
+    }
+  },
+  {
+    "label": "COMPOSITION one-pattern-two-readings 1024-dark",
+    "width": 1024,
+    "height": 900,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 637.53125,
+    "editorHeadingTop": 596.53125,
+    "editorHeadingBottom": 637.53125,
+    "lines": 11,
+    "overflow": 0,
+    "model": {
+      "width": 360,
+      "left": 643.609375,
+      "top": 180.234375
+    },
+    "copy": {
+      "right": 612.890625,
+      "bottom": 395.90625
+    }
+  },
+  {
+    "label": "COMPOSITION hello-world 1024-dark",
+    "width": 1024,
+    "height": 900,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 285.921875,
+    "editorHeadingTop": 245.921875,
+    "editorHeadingBottom": 285.921875,
+    "lines": 14,
+    "overflow": 0,
+    "model": null,
+    "copy": null
+  },
+  {
+    "label": "COMPOSITION add-inside-processor 1024-dark",
+    "width": 1024,
+    "height": 900,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 319.5625,
+    "editorHeadingTop": 278.5625,
+    "editorHeadingBottom": 319.5625,
+    "lines": 10,
+    "overflow": 0,
+    "model": null,
+    "copy": {
+      "right": 713.984375,
+      "bottom": 232.921875
+    }
+  },
+  {
+    "label": "COMPOSITION read-bits 1440-light",
+    "width": 1440,
+    "height": 1000,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 512.234375,
+    "editorHeadingTop": 471.234375,
+    "editorHeadingBottom": 512.234375,
+    "lines": 10,
+    "overflow": 0,
+    "model": {
+      "width": 360,
+      "left": 976,
+      "top": 186.5625
+    },
+    "copy": {
+      "right": 797.59375,
+      "bottom": 350.90625
+    }
+  },
+  {
+    "label": "COMPOSITION one-pattern-two-readings 1440-light",
+    "width": 1440,
+    "height": 1000,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 643.859375,
+    "editorHeadingTop": 602.859375,
+    "editorHeadingBottom": 643.859375,
+    "lines": 11,
+    "overflow": 0,
+    "model": {
+      "width": 360,
+      "left": 976,
+      "top": 186.5625
+    },
+    "copy": {
+      "right": 797.59375,
+      "bottom": 402.234375
+    }
+  },
+  {
+    "label": "COMPOSITION hello-world 1440-light",
+    "width": 1440,
+    "height": 1000,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 292.25,
+    "editorHeadingTop": 252.25,
+    "editorHeadingBottom": 292.25,
+    "lines": 14,
+    "overflow": 0,
+    "model": null,
+    "copy": null
+  },
+  {
+    "label": "COMPOSITION add-inside-processor 1440-light",
+    "width": 1440,
+    "height": 1000,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 325.890625,
+    "editorHeadingTop": 284.890625,
+    "editorHeadingBottom": 325.890625,
+    "lines": 10,
+    "overflow": 0,
+    "model": null,
+    "copy": {
+      "right": 797.59375,
+      "bottom": 239.25
+    }
+  },
+  {
+    "label": "COMPOSITION read-bits 1440-dark",
+    "width": 1440,
+    "height": 1000,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 512.234375,
+    "editorHeadingTop": 471.234375,
+    "editorHeadingBottom": 512.234375,
+    "lines": 10,
+    "overflow": 0,
+    "model": {
+      "width": 360,
+      "left": 976,
+      "top": 186.5625
+    },
+    "copy": {
+      "right": 797.59375,
+      "bottom": 350.90625
+    }
+  },
+  {
+    "label": "COMPOSITION one-pattern-two-readings 1440-dark",
+    "width": 1440,
+    "height": 1000,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 643.859375,
+    "editorHeadingTop": 602.859375,
+    "editorHeadingBottom": 643.859375,
+    "lines": 11,
+    "overflow": 0,
+    "model": {
+      "width": 360,
+      "left": 976,
+      "top": 186.5625
+    },
+    "copy": {
+      "right": 797.59375,
+      "bottom": 402.234375
+    }
+  },
+  {
+    "label": "COMPOSITION hello-world 1440-dark",
+    "width": 1440,
+    "height": 1000,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 292.25,
+    "editorHeadingTop": 252.25,
+    "editorHeadingBottom": 292.25,
+    "lines": 14,
+    "overflow": 0,
+    "model": null,
+    "copy": null
+  },
+  {
+    "label": "COMPOSITION add-inside-processor 1440-dark",
+    "width": 1440,
+    "height": 1000,
+    "scroll": 0,
+    "header": 68.375,
+    "editorTop": 325.890625,
+    "editorHeadingTop": 284.890625,
+    "editorHeadingBottom": 325.890625,
+    "lines": 10,
+    "overflow": 0,
+    "model": null,
+    "copy": {
+      "right": 797.59375,
+      "bottom": 239.25
+    }
+  }
+]

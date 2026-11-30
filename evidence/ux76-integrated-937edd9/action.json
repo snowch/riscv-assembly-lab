@@ -1,0 +1,230 @@
+[
+  {
+    "label": "UX_ACTION read-bits 360-light-direct",
+    "beforeScroll": 200,
+    "actionScroll": 264,
+    "learnerScroll": 64
+  },
+  {
+    "label": "UX_ACTION hello-world 360-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 19,
+    "learnerScroll": 19
+  },
+  {
+    "label": "UX_ACTION add-inside-processor 360-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION one-pattern-two-readings 360-light-direct",
+    "beforeScroll": 229,
+    "actionScroll": 293,
+    "learnerScroll": 64
+  },
+  {
+    "label": "UX_ACTION read-bits 360-dark-direct",
+    "beforeScroll": 200,
+    "actionScroll": 264,
+    "learnerScroll": 64
+  },
+  {
+    "label": "UX_ACTION hello-world 360-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 19,
+    "learnerScroll": 19
+  },
+  {
+    "label": "UX_ACTION add-inside-processor 360-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION one-pattern-two-readings 360-dark-direct",
+    "beforeScroll": 229,
+    "actionScroll": 293,
+    "learnerScroll": 64
+  },
+  {
+    "label": "UX_ACTION read-bits 768-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION hello-world 768-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION add-inside-processor 768-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION one-pattern-two-readings 768-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 36,
+    "learnerScroll": 36
+  },
+  {
+    "label": "UX_ACTION read-bits 768-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION hello-world 768-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION add-inside-processor 768-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION one-pattern-two-readings 768-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 36,
+    "learnerScroll": 36
+  },
+  {
+    "label": "UX_ACTION read-bits 1024-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION hello-world 1024-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION add-inside-processor 1024-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION one-pattern-two-readings 1024-light-direct",
+    "beforeScroll": 22,
+    "actionScroll": 87,
+    "learnerScroll": 65
+  },
+  {
+    "label": "UX_ACTION read-bits 1024-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION hello-world 1024-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION add-inside-processor 1024-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION one-pattern-two-readings 1024-dark-direct",
+    "beforeScroll": 22,
+    "actionScroll": 87,
+    "learnerScroll": 65
+  },
+  {
+    "label": "UX_ACTION read-bits 1440-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION hello-world 1440-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION add-inside-processor 1440-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION one-pattern-two-readings 1440-light-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION read-bits 1440-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION hello-world 1440-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION add-inside-processor 1440-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION one-pattern-two-readings 1440-dark-direct",
+    "beforeScroll": 0,
+    "actionScroll": 0,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION read-bits exercise-wrong-starter",
+    "beforeScroll": 562,
+    "actionScroll": 562,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION read-bits exercise-repaired-0x2f",
+    "beforeScroll": 846,
+    "actionScroll": 846,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION read-bits exercise-repaired-0",
+    "beforeScroll": 846,
+    "actionScroll": 846,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION read-bits exercise-repaired-0xff",
+    "beforeScroll": 846,
+    "actionScroll": 846,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION read-bits exercise-repaired-0x100",
+    "beforeScroll": 846,
+    "actionScroll": 846,
+    "learnerScroll": 0
+  },
+  {
+    "label": "UX_ACTION read-bits exercise-return-example",
+    "beforeScroll": 320,
+    "actionScroll": 320,
+    "learnerScroll": 0
+  }
+]
