@@ -1,0 +1,19 @@
+name: Chapter II unit evidence transfer
+on:
+  push:
+    branches: [review/chapter2-57-unit-evidence]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify captured evidence archive
+        working-directory: docs/review-assets/chapter2-57
+        run: sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chapter2-57-f06504e
+          path: docs/review-assets/chapter2-57/
+          if-no-files-found: error
