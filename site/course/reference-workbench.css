@@ -107,3 +107,8 @@
 
 .reference-workbench #add-state .add-observed-table :is(th,td){padding:4px 2px;}
 .reference-workbench #add-state .add-observed-table caption{margin:4px 0;}
+
+/* Future reference validation: existing live encoding summary follows the
+   single action row, not the top of the workspace. */
+.reference-workbench #chapter-live-step {border-top:1px solid var(--border);border-bottom:0;}
+.machine-workbench.reference-workbench .workspace>#number-observation{margin:0;}

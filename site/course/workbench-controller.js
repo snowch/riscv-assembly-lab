@@ -887,7 +887,9 @@ export function createWorkbench(
         requestAnimationFrame(() => {
           const target = lesson.id === "add-inside-processor"
             ? $("add-after-t2")?.textContent !== "—" ? $("add-after-t2") : $("add-before-t2")
-            : document.querySelector("#number-observation [data-number-register]:last-child [data-read=hex]");
+            : document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=destination]:not([hidden])")
+              ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=current]")
+              ?? document.querySelector("#number-observation [data-number-register]:last-child [data-read=hex]");
           target?.scrollIntoView({ block: "nearest" });
         });
       }

@@ -72,6 +72,8 @@ export function createUnifiedDock(root, { program, inspector, copy }) {
     header.append(tools);
     setup.prepend($("expand-editor"),$("fullscreen-workspace"));
     placeReferenceAction(editor,toolbar);
+    const liveSummary = $("chapter-live-step");
+    if (liveSummary) toolbar.after(liveSummary);
     workspace.after(footer);
     const context=root.querySelector(".workbench-context");
     if(context)footer.prepend(context);

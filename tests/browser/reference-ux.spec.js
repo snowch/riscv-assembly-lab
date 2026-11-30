@@ -10,7 +10,7 @@ const refs = [
   { route:'one-pattern-two-readings', action:'#step', result:'#number-observation' },
 ];
 const hex=(page,reg)=>page.locator(`[data-number-register="${reg}"] [data-read="hex"]`);
-async function viewportEvidence(page, ref, suffix){
+async function viewportEvidence(page, ref, suffix, anchor='#source-editor'){
   const metrics=await page.evaluate(({action,result})=>{
     const rect=s=>document.querySelector(s).getBoundingClientRect();
     const source=rect('#source-editor'), row=rect('.build-toolbar'), panel=rect('.editor-panel'), observed=rect(result), header=rect('.editor-panel .panel-heading');
@@ -22,14 +22,29 @@ async function viewportEvidence(page, ref, suffix){
   console.log('UX_GEOMETRY',ref.route,suffix,JSON.stringify(metrics));
   expect(Math.abs(metrics.actionGap)).toBeLessThanOrEqual(16);
   expect(metrics.resultGap).toBeGreaterThanOrEqual(-1);
-  if(metrics.width<=950)expect(metrics.resultGap).toBeLessThanOrEqual(16);
+  expect(metrics.resultGap).toBeLessThanOrEqual(16);
   expect(metrics.editor).toBeGreaterThanOrEqual(220);
   expect(metrics.header).toBeLessThanOrEqual(64);
   expect(metrics.overflow).toBeLessThanOrEqual(1);
   expect(metrics.primary).toEqual([ref.action.slice(1)]);
-  if(metrics.scratch!==null)expect(metrics.scratch).toBeLessThanOrEqual(360);
-  await page.locator('#source-editor').scrollIntoViewIfNeeded();
+  if(metrics.scratch!==null){
+    expect(metrics.scratch).toBeLessThanOrEqual(360);
+    expect(metrics.bits).toHaveLength(8);
+    for(const bit of metrics.bits){ expect(bit.width).toBeGreaterThanOrEqual(32); expect(bit.height).toBeGreaterThanOrEqual(40); }
+  }
+  await page.locator(anchor).scrollIntoViewIfNeeded();
   await page.screenshot({path:`.artifacts/ux76-${ref.route}-${suffix}.png`});
+}
+async function resultMatrix(page,ref,suffix){
+  for(const [width,height] of [[360,800],[768,1024],[1024,900],[1440,1000]]){
+    await page.setViewportSize({width,height});
+    for(const theme of ['light','dark']){
+      await setTheme(page,theme);
+      await viewportEvidence(page,ref,`${width}-${theme}-${suffix}`,'.build-toolbar');
+    }
+  }
+  await page.setViewportSize({width:360,height:800});
+  await setTheme(page,'light');
 }
 for(const ref of refs)test(`reference geometry and one primary action: ${ref.route}`,async({page},info)=>{
   test.skip(info.project.name!=='desktop','Explicit review viewport matrix');
@@ -59,6 +74,7 @@ test('2.1 visible Run to result builds current source, clears stale readings, an
     await page.screenshot({path:`.artifacts/ux76-read-bits-${suffix}.png`});
   }
   await runResult('0x000000000000002a','0x000000000000003a','starter-result');
+  await resultMatrix(page,refs[0],'result');
   await fillSource(page,source.replace('0x2a','0x3b'));
   await expect(hex(page,'t2')).toHaveText('—');
   await page.screenshot({path:'.artifacts/ux76-read-bits-edited.png'});
@@ -90,6 +106,7 @@ test('phone Hello World actual output and ADD/signed instruction loop use the ad
   await expect(page.locator('#opening-check-status')).toContainText('Practical check complete');
   await expect(page.locator('#console')).toBeInViewport();
   await page.screenshot({path:'.artifacts/ux76-hello-world-phone-result.png'});
+  await resultMatrix(page,refs[1],'result');
   await page.goto('/lessons/add-inside-processor/');
   await page.locator('.build-toolbar .primary').click();
   await expect(page.locator('#add-observation')).toContainText('Paused before ADD',{timeout:45000});
@@ -102,6 +119,7 @@ test('phone Hello World actual output and ADD/signed instruction loop use the ad
   await expect(page.locator('#add-after-t2')).toBeInViewport();
   await expect(page.locator('#step')).toBeInViewport();
   await page.screenshot({path:'.artifacts/ux76-add-inside-processor-phone-after.png'});
+  await resultMatrix(page,{...refs[2],action:'#step'},'result');
   await page.locator('#stop').click();
   await page.goto('/lessons/one-pattern-two-readings/');
   const signedSource=await page.locator('#source').inputValue();
@@ -119,5 +137,6 @@ test('phone Hello World actual output and ADD/signed instruction loop use the ad
   await expect(hex(page,'t2')).toBeInViewport();
   await expect(page.locator('#step')).toBeInViewport();
   await page.screenshot({path:'.artifacts/ux76-one-pattern-two-readings-phone-result.png'});
+  await resultMatrix(page,refs[3],'result');
   await page.locator('#stop').click();
 });
