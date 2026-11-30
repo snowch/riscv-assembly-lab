@@ -2,7 +2,7 @@
 import { escape, icon } from "../site/course/html.js";
 
 export const chapterOneId = "chapter-1";
-export function createCourseNavigation(opening, lessons, legacyModules) {
+export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = []) {
   const groups = [
     {
       id: chapterOneId,
@@ -10,6 +10,7 @@ export function createCourseNavigation(opening, lessons, legacyModules) {
       summary: "Run and inspect complete programs, then write and debug your own.",
       lessons: opening.map((lesson,index) => ({ ...lesson, module: chapterOneId, unit: `1.${index+1}` })),
     },
+    ...(chapterTwo.length ? [{ id: "chapter-2", title: "Chapter 2 — Integer assembly", summary: "Read register bits, then work with integer instructions.", lessons: chapterTwo.map((lesson,index)=>({...lesson,module:"chapter-2",unit:`2.${index+1}`})) }] : []),
     ...legacyModules.map(module => ({
       ...module,
       legacy: true,
@@ -36,7 +37,7 @@ export function createCourseNavigation(opening, lessons, legacyModules) {
   function navigation(current) {
     const item=catalogue[positions.get(current)];
     if(!item) throw new Error("Unknown course lesson "+current);
-    return `<section class="course-navigation"><div class="course-row"><button id="course-toggle" type="button" disabled aria-expanded="false" aria-controls="course-navigation">Course lessons <span class="course-chevron" aria-hidden="true">${icon("expand_more")}</span></button><nav class="lesson-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../#${item.module}">${escape(item.moduleTitle)}</a></li><li><span aria-current="page">${escape(item.title)}</span></li></ol></nav></div><nav id="course-navigation" class="course-menu" aria-label="Course lessons" hidden><a class="course-overview" href="../../">Course overview</a>${menuGroup(groups[0],current)}<details class="course-menu-legacy"${item.legacy ? " open" : ""}><summary>Earlier course modules</summary><div class="course-outline-grid">${groups.slice(1).map(group=>menuGroup(group,current)).join("")}</div></details></nav></section>`;
+    return `<section class="course-navigation"><div class="course-row"><button id="course-toggle" type="button" disabled aria-expanded="false" aria-controls="course-navigation">Course lessons <span class="course-chevron" aria-hidden="true">${icon("expand_more")}</span></button><nav class="lesson-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../#${item.module}">${escape(item.moduleTitle)}</a></li><li><span aria-current="page">${escape(item.title)}</span></li></ol></nav></div><nav id="course-navigation" class="course-menu" aria-label="Course lessons" hidden><a class="course-overview" href="../../">Course overview</a>${groups.filter(group=>!group.legacy).map(group=>menuGroup(group,current)).join("")}<details class="course-menu-legacy"${item.legacy ? " open" : ""}><summary>Earlier course modules</summary><div class="course-outline-grid">${groups.filter(group=>group.legacy).map(group=>menuGroup(group,current)).join("")}</div></details></nav></section>`;
   }
   function adjacent(current) {
     const {previous,next}=neighbors(current);
@@ -46,7 +47,7 @@ export function createCourseNavigation(opening, lessons, legacyModules) {
     return `<details class="course-module" id="${group.id}"><summary class="module-heading"><span><strong>${escape(group.title)}</strong><span class="module-summary">${escape(group.summary)}</span></span></summary><ol>${group.lessons.map(lesson=>`<li><a href="./lessons/${lesson.id}/"><strong>${escape(lesson.title)}</strong>${lesson.summary?`<span>${escape(lesson.summary)}</span>`:""}</a>${homeMark(lesson.id)}</li>`).join("")}</ol></details>`;
   }
   function contents() {
-    return `<p id="course-progress" role="status"></p><details id="course-contents" class="course-contents"><summary>Course contents <span>${catalogue.length} lessons</span></summary><div class="course-contents-body">${homeGroup(groups[0])}<section class="legacy-course-modules" aria-labelledby="legacy-modules-heading"><h2 id="legacy-modules-heading">Earlier course modules</h2>${groups.slice(1).map(homeGroup).join("")}</section></div></details>`;
+    return `<p id="course-progress" role="status"></p><details id="course-contents" class="course-contents"><summary>Course contents <span>${catalogue.length} lessons</span></summary><div class="course-contents-body">${groups.filter(group=>!group.legacy).map(homeGroup).join("")}<section class="legacy-course-modules" aria-labelledby="legacy-modules-heading"><h2 id="legacy-modules-heading">Earlier course modules</h2>${groups.filter(group=>group.legacy).map(homeGroup).join("")}</section></div></details>`;
   }
   return {groups,catalogue,neighbors,navigation,adjacent,contents};
 }

@@ -22,11 +22,11 @@ async function menu(page,id) {
   await expect(page.locator("#course-row-progress")).toHaveCount(0);
   await toggle.press("Enter");
   await expect(panel).toBeVisible();
-  await expect(panel.locator(".chapter-menu-group")).toHaveJSProperty("open",true);
+  await expect(panel.locator('.chapter-menu-group[data-course-module="chapter-1"]')).toHaveJSProperty("open",true);
   await expect(panel.locator(".course-menu-legacy")).toHaveJSProperty("open",false);
-  await expect(panel.locator(".chapter-menu-group a")).toHaveCount(8);
+  await expect(panel.locator('.chapter-menu-group[data-course-module="chapter-1"] a')).toHaveCount(8);
   await expect(panel.locator('a[aria-current="page"]')).toHaveAttribute("href",`../${id}/`);
-  await expect(marks(page)).toHaveCount(68);
+  await expect(marks(page)).toHaveCount(70);
   return toggle;
 }
 async function capture(page,moment,selector) {
@@ -47,7 +47,7 @@ async function capture(page,moment,selector) {
 test("Start follows all eight opening lessons, with the same compact menu and completion state",async({page},info)=>{
   test.setTimeout(140000);
   await page.goto("/");
-  await expect(page.locator("#course-progress")).toHaveText("68 lessons · 0 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("70 lessons · 0 marked complete in this browser.");
   await page.locator("#course-contents > summary").click();
   await page.locator("#chapter-1 > summary").click();
   await expect(page.locator("#chapter-1 li")).toHaveCount(8);
@@ -84,32 +84,32 @@ test("Start follows all eight opening lessons, with the same compact menu and co
     await toggle.press("Escape");
     await expect(toggle).toBeFocused();
     await expect(page.locator("#course-navigation")).toBeHidden();
-    await expect(next(page)).toHaveAttribute("href",`../${sequence[index+1]??"addition"}/`);
+    await expect(next(page)).toHaveAttribute("href",`../${sequence[index+1]??"read-bits"}/`);
     await next(page).click();
   }
-  await expect(page).toHaveURL(/\/lessons\/addition\/$/);
-  await expect(page.getByRole("navigation",{name:"Breadcrumb"})).toContainText("First instructions");
+  await expect(page).toHaveURL(/\/lessons\/read-bits\/$/);
+  await expect(page.getByRole("navigation",{name:"Breadcrumb"})).toContainText("Chapter 2 — Integer assembly");
   await page.getByRole("navigation",{name:"Lesson navigation"}).getByRole("link",{name:/Previous lesson/}).click();
   await page.locator(".lesson-breadcrumbs li a").click();
   await expect(page).toHaveURL(/\/#chapter-1$/);
   await expect(page.locator("#course-contents")).toHaveJSProperty("open",true);
   await expect(page.locator("#chapter-1")).toHaveJSProperty("open",true);
-  await expect(page.locator("#course-progress")).toHaveText("68 lessons · 2 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("70 lessons · 2 marked complete in this browser.");
 });
 test("progress counts only catalogue IDs and refreshes across tabs",async({page,context})=>{
   await page.goto("/");
   await page.evaluate(()=>localStorage.setItem("riscv-assembly-lab:complete:v1",JSON.stringify(["addition","retired-route"])));
   await page.reload();
-  await expect(page.locator("#course-progress")).toHaveText("68 lessons · 1 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("70 lessons · 1 marked complete in this browser.");
   const tab=await context.newPage();
   await tab.goto("/lessons/take-program-outside/");
   await tab.locator("#lesson-complete").check();
-  await expect(page.locator("#course-progress")).toHaveText("68 lessons · 2 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("70 lessons · 2 marked complete in this browser.");
   const toggle=await menu(tab,"take-program-outside");
   await expect(tab.locator('#course-navigation [data-completion="take-program-outside"]')).toBeVisible();
   await toggle.press("Escape");
   await tab.locator("#lesson-complete").uncheck();
-  await expect(page.locator("#course-progress")).toHaveText("68 lessons · 1 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("70 lessons · 1 marked complete in this browser.");
   expect(await tab.evaluate(()=>JSON.parse(localStorage.getItem("riscv-assembly-lab:complete:v1")))).toContain("retired-route");
   await tab.close();
 });
@@ -155,14 +155,22 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await page.goto(base+"/");
     const catalogue=await page.evaluate(()=>fetch("./course/catalog.json").then(r=>r.json()));
     expect(catalogue.slice(0,8).map(x=>x.id)).toEqual(sequence);
-    expect(catalogue.length).toBe(68);
+    expect(catalogue.length).toBe(70);
     await page.getByRole("link",{name:/Start the course/}).click();
     for(const id of sequence){
       await expect(page).toHaveURL(new RegExp(`/lessons/${id}/$`));
       const toggle=await menu(page,id);await toggle.press("Escape");
       await next(page).click();
     }
-    await expect(page).toHaveURL(/\/lessons\/addition\/$/);
+    await expect(page).toHaveURL(/\/lessons\/read-bits\/$/);
+    await expect(page.locator("#scratch-hex")).toHaveText("0x2A");
+    await page.locator("#debug").click();
+    await expect(page.locator('[data-number-register="t2"] [data-read="hex"]')).toHaveText("0x000000000000003a",{timeout:45000});
+    await page.locator("#continue").click();
+    await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/one-pattern-two-readings\/$/);
+    await expect(page.locator("#scratch-hex")).toHaveText("0x05");
   }finally{
     await context.setOffline(false);server.closeAllConnections();
     await new Promise(resolve=>server.close(resolve));

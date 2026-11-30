@@ -1,0 +1,58 @@
+// Copyright © 2026 Christopher Snow
+import { escape } from "../site/course/html.js";
+const rows=(label, values)=>`<div class="scratch-row-label">${label}</div><div class="scratch-bits">${values.map(value=>`<span>${value}</span>`).join("")}</div>`;
+export function scratchMarkup(lesson) {
+  const signed=lesson.numberReadings==="signed";
+  return `<section class="number-scratch" id="number-scratch" aria-labelledby="scratch-heading">
+    <h2 id="scratch-heading">${signed?"Eight-bit signed and unsigned model":"Eight-bit notation model"}</h2>
+    <p>Mathematical scratch model only. These controls do not change the actual processor or source.</p>
+    ${signed?'<p id="scratch-stage" role="status">Starting pattern</p>':"<p>Click bit 7. What happened to the unsigned value? Click it again to restore 0x2A.</p>"}
+    <div class="scratch-groups" aria-label="Four-bit groups"><span>Left four bits</span><span>Right four bits</span></div>
+    ${rows("Bit position",[7,6,5,4,3,2,1,0])}
+    ${rows("Unsigned weight",[128,64,32,16,8,4,2,1])}
+    ${signed?rows("Signed weight",[-128,64,32,16,8,4,2,1]):""}
+    <div class="scratch-row-label">Bit pattern</div><div class="scratch-bits" role="group" aria-label="Scratch bits, highest on the left">${Array.from({length:8},(_,index)=>`<button type="button" data-scratch-bit="${7-index}" aria-pressed="false">0</button>`).join("")}</div>
+    <div class="scratch-readings" aria-live="polite" aria-atomic="true">
+      <div><strong>Binary</strong><code id="scratch-binary"></code></div><div><strong>Hexadecimal</strong><code id="scratch-hex"></code></div>
+      <div><strong>Unsigned decimal</strong><code id="scratch-unsigned"></code><p id="scratch-unsigned-sum"></p></div>
+      ${signed?'<div><strong>Signed decimal</strong><code id="scratch-signed"></code><p id="scratch-signed-sum"></p></div>':""}
+    </div>
+    <div class="scratch-actions">${signed?'<button type="button" id="scratch-prev">Previous</button><button type="button" id="scratch-next">Next</button>':""}<button type="button" id="scratch-reset">Reset to ${signed?"+5":"0x2A"}</button></div>
+    ${signed?`<div id="scratch-addition" hidden><h3>Add one to the complemented pattern</h3><p id="scratch-carry"></p></div><p id="scratch-boundary" role="status"></p>
+    <p>At the starting stage, construct −1 (0xFF), −128 (0x80), +127 (0x7F) and zero (0x00). Next shows the complement; Next again adds one. Use Previous to return and edit the starting pattern.</p>
+    <p>Eight bits have 256 patterns: signed −128 to 127; unsigned 0 to 255. The final pattern for −5 weighs −128 + 64 + 32 + 16 + 8 + 2 + 1 = −5; unsigned it is 251. Try negating the 0xFB pattern to return to 0x05.</p>`:
+    `<p><code>0b</code> means binary; <code>0x</code> means hexadecimal. Hexadecimal letters may be uppercase or lowercase.</p>
+    <details><summary>Try reading more patterns</summary><p>Construct 0x93 using the bit buttons, then check your groups.</p><button type="button" id="scratch-check-construction">Check 0x93</button><p id="scratch-construction-feedback" role="status"></p>
+      <p>Read 0110 0101 in hexadecimal and decimal.</p><div class="scratch-answer"><label>Hexadecimal <input id="scratch-answer-hex" autocomplete="off" maxlength="4"></label><label>Decimal <input id="scratch-answer-decimal" inputmode="numeric" autocomplete="off" maxlength="3"></label><button type="button" id="scratch-check-reading">Check reading</button></div><p id="scratch-reading-feedback" role="status"></p>
+      <table><caption>Reference patterns</caption><thead><tr><th scope="col">Binary</th><th scope="col">Hex</th><th scope="col">Decimal</th></tr></thead><tbody>${[["0000 0000","00",0],["0000 1111","0F",15],["0001 0000","10",16],["1000 0000","80",128],["1111 1111","FF",255]].map(r=>`<tr>${r.map(v=>`<td><code>${v}</code></td>`).join("")}</tr>`).join("")}</tbody></table>
+    </details>`}
+  </section>`;
+}
+export function chapterSourceControls(lesson) {
+  return `<section id="chapter-draft-controls" aria-label="Complete program activities">
+    <label><input id="chapter-breakpoint" type="checkbox" checked> Pause at <code>inspect_result</code></label>
+    <p id="chapter-breakpoint-status" role="status">Build to resolve this label.</p>
+    <div class="chapter-draft-buttons"><button type="button" data-chapter-draft="explore" disabled>Return to example</button>${Object.entries(lesson.chapterDrafts).map(([key,draft])=>`<button type="button" data-chapter-draft="${key}">${escape(draft.buttonLabel ?? "Open "+draft.title.toLowerCase())}</button>`).join("")}</div>
+    <p id="chapter-active-task" hidden></p>
+  </section>`;
+}
+export function numberObservationMarkup(lesson) {
+  return `<section id="number-observation" class="number-observation" aria-labelledby="number-observation-heading">
+    <h2 id="number-observation-heading">Actual RV64 register readings</h2>
+    <p>All hexadecimal digits show the full 64-bit pattern (XLEN = 64). The low-byte inset shows only the lowest eight of those bits.</p>
+    <p id="number-observation-status" role="status">Start stepping or debug at inspect_result.</p>
+    <div class="number-registers">${lesson.observe.map(reg=>`<section data-number-register="${reg}" class="number-register"><h3><code>${reg}</code></h3><dl>
+      <dt>Full 64-bit hexadecimal</dt><dd><code data-read="hex">—</code></dd>
+      <dt>Unsigned decimal</dt><dd><code data-read="unsigned">—</code></dd>
+      ${lesson.numberReadings==="signed"?'<dt>Signed decimal</dt><dd><code data-read="signed">—</code></dd>':""}
+      <dt>Low 8 of 64 bits</dt><dd class="number-low"><code data-read="low">—</code></dd></dl></section>`).join("")}</div>
+    ${lesson.numberReadings==="signed"?'<h3>Linked XORI instructions (GNU objdump, aliases disabled)</h3><pre id="number-disassembly">Build to inspect the linked instructions.</pre>':""}
+  </section>`;
+}
+export function numberPracticeMarkup(lesson, keyFilter) {
+  return Object.entries(lesson.chapterDrafts).filter(([key])=>keyFilter===undefined || key===keyFilter).map(([key,draft])=>`<section class="next-step" id="chapter-${key}"><div><h2>${escape(draft.title)}</h2><p>${escape(draft.task)}</p>
+    ${draft.cases?`<p>Open the exercise draft. Edit the explicit first immediate for each case, then leave Pause at inspect_result selected and choose Start debugging. At the pause, compare t0 to the input and t2 to the full expected result. Choose Continue to finish before the next case.</p>
+    <table class="chapter-cases"><caption>Try these fresh inputs</caption><thead><tr><th scope="col">Input t0 (unchanged)</th><th scope="col">Expected t2</th></tr></thead><tbody>${draft.cases.map(([input,result])=>`<tr><td><code>${input}</code></td><td><code>${result}</code></td></tr>`).join("")}</tbody></table><details><summary>A hint</summary><p>${escape(draft.hint)}</p></details>`:""}
+    <p><button type="button" data-chapter-draft="${key}">${escape(draft.buttonLabel ?? "Open "+draft.title.toLowerCase())}</button> <a href="#workbench">Return to the code workbench</a></p></div>
+  </section>`).join("");
+}

@@ -72,17 +72,19 @@ export function createWorkbench(
     $("broken-sum-task").textContent = initialContext.debugTask;
   }
   const isIndependent = () => curriculum && lesson.id === independentProgramId;
+  const isChapterDraft = () => curriculum && Boolean(lesson.chapterDrafts);
+  const supportsFolding = () => lesson.id === focusLessonId || (curriculum && lesson.foldSource);
   const draftLabel = () => activity === "challenge" ? "Exercise" :
-    isIndependent() ? (activity === "broken-sum" ? "Debug a broken sum" : "Your program") : "Example";
+    isIndependent() ? (activity === "broken-sum" ? "Debug a broken sum" : "Your program") : isChapterDraft() ? (lesson.chapterDrafts[activity]?.title ?? "Example") : "Example";
   const draftStarter = () => activity === "challenge" ? lesson.challenge.starter :
-    activity === "broken-sum" ? lesson.debugSource : lesson.starter;
+    activity === "broken-sum" ? lesson.debugSource : lesson.chapterDrafts?.[activity]?.starter ?? lesson.starter;
   const caseRecords = new Map();
   const workbench = setupWorkbench();
   $("source").disabled = false;
   const mountEditor = () =>
     createSourceEditor($("source"), {
       language: lesson.language,
-      foldRegions: lesson.id === focusLessonId ? focusRegions : undefined,
+      foldRegions: supportsFolding() ? focusRegions : undefined,
       onFoldsChanged() {
         renderFoldingControls();
         sizeEditor();
@@ -91,7 +93,7 @@ export function createWorkbench(
       onToggleBreakpoint(line) {
         if (busy || batch) return;
         debuggerPanel.toggleLine(line);
-        if (lesson.id !== focusLessonId) workbench.inspect("debugger");
+        if (!supportsFolding()) workbench.inspect("debugger");
       },
     });
   const mountDebugger = () =>
@@ -123,7 +125,7 @@ export function createWorkbench(
     activity === "challenge" ? lesson.challenge.cases[caseIndex] : {};
   const fingerprint = () => JSON.stringify([source.value, activity, caseIndex]);
   function selectedBreakpoints(selection = debuggerPanel.getBreakpoints()) {
-    return isIndependent() && $("independent-breakpoint").checked
+    return ((isIndependent() && $("independent-breakpoint").checked) || (isChapterDraft() && $("chapter-breakpoint").checked))
       ? { ...selection, symbols: [resultLabel] } : selection;
   }
   function updateIndependentDraft() {
@@ -132,6 +134,18 @@ export function createWorkbench(
     $("independent-draft-tools").hidden = !broken;
     $("open-broken-sum").disabled = !independentAttempted || broken;
     $("broken-sum-availability").hidden = independentAttempted;
+  }
+  function updateChapterDraft() {
+    const controls = $("chapter-draft-controls");
+    if (!controls) return;
+    controls.hidden = !isChapterDraft();
+    if (!isChapterDraft()) return;
+    const task = $("chapter-active-task");
+    const draft = lesson.chapterDrafts[activity];
+    task.hidden = !draft;
+    task.textContent = draft?.task ?? "";
+    for (const button of document.querySelectorAll("[data-chapter-draft]"))
+      button.disabled = button.dataset.chapterDraft === activity;
   }
   function recordIndependentAttempt() {
     if (!isIndependent() || activity !== "explore" || independentAttempted || !builtSource?.trim()) return;
@@ -220,7 +234,7 @@ export function createWorkbench(
     }
   }
   function lineNumbers(revealLine = paused ? activeLine : null) {
-    if (lesson.id === focusLessonId && revealLine) {
+    if (supportsFolding() && revealLine) {
       const folds = source.folds;
       const hidden = folds.find(region => region.folded && containsLine(region, revealLine));
       if (hidden) {
@@ -239,7 +253,7 @@ export function createWorkbench(
   function renderFoldingControls(revealLine = paused ? activeLine : null) {
     const controls = $("source-folding");
     if (!controls) return;
-    controls.hidden = lesson.id !== focusLessonId;
+    controls.hidden = !supportsFolding();
     if (controls.hidden) return;
     const regions = source.folds;
     const toggle = $("focus-source");
@@ -332,7 +346,7 @@ export function createWorkbench(
       source: source.value,
       lesson,
       fixture: fixture(),
-      activity: activity === "challenge" ? "exercise" : "example",
+      activity: activity === "challenge" || activity === "exercise" ? "exercise" : "example",
     });
   }
   function controls() {
@@ -359,6 +373,7 @@ export function createWorkbench(
     $("stop").disabled = !busy && !paused && !batch;
     source.readOnly = batch;
     if (isIndependent()) $("independent-breakpoint").disabled = busy || batch;
+    if (isChapterDraft()) $("chapter-breakpoint").disabled = busy || batch;
     if ($("prediction")) $("prediction").readOnly = busy || paused || batch;
     document
       .querySelectorAll("#case-picker button, #case-results button")
@@ -1023,7 +1038,7 @@ export function createWorkbench(
   }
   $("run").addEventListener("click", () => startRun());
   $("debug").addEventListener("click", () => {
-    if (!["program-structure", "add-inside-processor", focusLessonId, independentProgramId].includes(lesson.id)) workbench.inspect("debugger");
+    if (!isChapterDraft() && !["program-structure", "add-inside-processor", focusLessonId, independentProgramId].includes(lesson.id)) workbench.inspect("debugger");
     startRun(true, true);
   });
   $("step").addEventListener("click", () => {
@@ -1071,7 +1086,7 @@ export function createWorkbench(
     publishView();
   });
   $("focus-source")?.addEventListener("click", () => {
-    if (lesson.id !== focusLessonId) return;
+    if (!supportsFolding()) return;
     const regions = source.folds;
     const opening = regions.some(region => region.folded);
     source.setFolds(opening ? [] : regions.filter(region =>
@@ -1083,7 +1098,7 @@ export function createWorkbench(
   });
   for (const id of ["entry","exit"])
     $("fold-" + id)?.addEventListener("click", () => {
-      if (lesson.id !== focusLessonId) return;
+      if (!supportsFolding()) return;
       const regions = source.folds;
       const region = regions.find(candidate => candidate.id === id);
       if (!region || (paused && containsLine(region, activeLine))) return;
@@ -1093,7 +1108,7 @@ export function createWorkbench(
     });
   function onSourceChange() {
     clearIndependentCompletion();
-    if (lesson.id === focusLessonId) {
+    if (supportsFolding()) {
       source.setFolds([]);
       $("source-fold-status").textContent = "";
     }
@@ -1285,7 +1300,9 @@ export function createWorkbench(
     });
   }
   function switchIndependentDraft(next) {
-    if (!isIndependent() || !independentAttempted || next === activity) return;
+    const allowed = isIndependent() && independentAttempted || isChapterDraft() &&
+      (next === "explore" || Object.hasOwn(lesson.chapterDrafts,next));
+    if (!allowed || next === activity) return;
     workbench.preservePosition(() => {
       cancelExecution();
       saveDraft();
@@ -1309,9 +1326,10 @@ export function createWorkbench(
       $("step-location").textContent = "";
       $("editor-context").textContent = draftLabel();
       updateIndependentDraft();
+      updateChapterDraft();
       clearState();
       completeSource();
-      status(next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
+      status(isChapterDraft() ? draftLabel()+" draft opened. Start stepping or debug at inspect_result." : next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
       controls();
     });
     source.focus();
@@ -1320,6 +1338,11 @@ export function createWorkbench(
   $("independent-breakpoint")?.addEventListener("change", () => {
     if (isIndependent()) session.setBreakpoints(selectedBreakpoints());
   });
+  $("chapter-breakpoint")?.addEventListener("change", () => {
+    if (isChapterDraft()) session.setBreakpoints(selectedBreakpoints());
+  });
+  for(const button of document.querySelectorAll("[data-chapter-draft]"))
+    button.addEventListener("click", () => switchIndependentDraft(button.dataset.chapterDraft));
   $("open-broken-sum")?.addEventListener("click", () => switchIndependentDraft("broken-sum"));
   $("return-independent-draft")?.addEventListener("click", () => switchIndependentDraft("explore"));
   $("restore").addEventListener("click", () => {
@@ -1475,9 +1498,10 @@ export function createWorkbench(
   source.value = restoreDraft(lesson.starter);
   if (isIndependent()) $("editor-context").textContent = draftLabel();
   updateIndependentDraft();
+  updateChapterDraft();
   selectProgramBreakpoints();
   if (curriculum) restoreUndo();
-  if (lesson.id === "system-calls" || (lesson.kind === "program" && !["meet-the-machine", "source-to-machine", "program-structure", "add-inside-processor", focusLessonId, independentProgramId].includes(lesson.id)))
+  if (lesson.id === "system-calls" || (lesson.kind === "program" && !isChapterDraft() && !["meet-the-machine", "source-to-machine", "program-structure", "add-inside-processor", focusLessonId, independentProgramId].includes(lesson.id)))
     workbench.inspect("output");
   startingState();
   completeSource();
@@ -1501,6 +1525,7 @@ export function createWorkbench(
     $("editor-context").textContent = curriculum ? draftLabel() : "Project";
     if (!curriculum && $("independent-draft-tools")) $("independent-draft-tools").hidden = true;
     updateIndependentDraft();
+    updateChapterDraft();
     document.querySelector(".workspace-identity").dataset.context = curriculum
       ? "lesson"
       : "project";
@@ -1698,7 +1723,7 @@ export function createWorkbench(
         pins: [...debuggerPanel.pins],
         lesson,
         fixture: fixture(),
-        activity: activity === "challenge" ? "exercise" : "example",
+        activity: activity === "challenge" || activity === "exercise" ? "exercise" : "example",
       };
     },
     loadProject(next) {
