@@ -1,0 +1,15 @@
+✔ GNU as + ld produce real RISC-V ELF; fresh xv6 guests execute edited text (12525.403437ms)
+✔ assembler errors preserve actual source lines (36.653189ms)
+✔ missing entry and undefined symbols fail linking (130.595556ms)
+✔ empty and excessive source fail before the assembler (8.49466ms)
+✔ opening lesson sources and generated pages have no Mermaid content (115.530121ms)
+✔ Hello uses only the current shared workbench in the generated site (5.680136ms)
+✔ all current lessons use independent source and undo keys per activity (1.527162ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13169.000011

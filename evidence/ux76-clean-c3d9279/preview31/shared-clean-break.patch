@@ -1,0 +1,140 @@
+diff --git a/site/course/draft-keys.js b/site/course/draft-keys.js
+index 990e146..6860cfb 100644
+--- a/site/course/draft-keys.js
++++ b/site/course/draft-keys.js
+@@ -1,15 +1,6 @@
+ // Copyright © 2026 Christopher Snow
+ 
+-// The original Hello World controller stores raw source and undo as separate
+-// strings. Reuse those same keys when the common controller opens that lesson,
+-// rather than copying a draft on startup or creating a competing copy that
+-// would diverge when an older saved release is reopened.
+-export const helloDraftKey = "riscv-assembly-lab:hello-source:v1";
+-
+ export function lessonDraftKeys(id, activity) {
+-  if (id === "hello-world" && activity === "explore") {
+-    return { source: helloDraftKey, undo: `${helloDraftKey}:undo-restore` };
+-  }
+   const source = `riscv-assembly-lab:${id}:${activity}:v2`;
+   return { source, undo: `${source}:previous` };
+ }
+diff --git a/site/course/reference-workbench.css b/site/course/reference-workbench.css
+index f259ef1..c3bd100 100644
+--- a/site/course/reference-workbench.css
++++ b/site/course/reference-workbench.css
+@@ -78,28 +78,6 @@
+ .reference-workbench .compact-low{font-size:.75rem;margin-top:2px;}
+ .compact-reference-scratch .scratch-row-label:empty{display:none;}
+ .compact-reference-scratch #scratch-unsigned-sum{margin:0;}
+-/* Output-only configuration uses the same source/action/feedback hierarchy.
+-   Existing Hello controller retains its exact draft key and practical check. */
+-.reference-output-shell{
+-  display:grid;gap:0;border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:clip;
+-  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;
+-}
+-.reference-output-shell .panel{border:0;border-radius:0;box-shadow:none;}
+-.reference-output-shell .editor-panel{border-right:1px solid var(--border);}
+-.reference-output-shell .editor{height:360px;min-height:220px;resize:vertical;}
+-.reference-output-shell .build-toolbar{border-top:1px solid var(--border);padding:8px;margin:0;position:static;}
+-.reference-output-shell .run-actions{padding:0;display:flex;gap:4px;flex-wrap:wrap;}
+-.reference-output-shell .run-actions button{flex:none;width:auto;min-height:40px;font-size:.8rem;}
+-.reference-output-shell .shortcut{font-size:.72rem;width:auto;}
+-.reference-output-shell #run-status{font-size:.8rem;margin:4px 0;}
+-.reference-output-shell .run-panel .panel-heading{padding:8px;min-height:40px;}
+-.reference-output-shell .run-panel .panel-heading h2{font-size:1rem;}
+-.reference-output-shell .console-wrap{margin:0 8px 8px;}
+-.reference-output-shell #console{min-height:100px;}
+-@media(max-width:950px){
+-  .reference-output-shell{grid-template-columns:minmax(0,1fr);}
+-  .reference-output-shell .editor-panel{border-right:0;border-bottom:1px solid var(--border);}
+-}
+ 
+ .reference-workbench .build-toolbar #step-location:empty {display:none;}
+ .reference-workbench .build-toolbar #step-location {font-size:.75rem;margin:0;}
+diff --git a/site/course/workbench-controller.js b/site/course/workbench-controller.js
+index 2c87f8d..70c18bf 100644
+--- a/site/course/workbench-controller.js
++++ b/site/course/workbench-controller.js
+@@ -1807,40 +1807,13 @@ export function createWorkbench(
+       pins: [...debuggerPanel.pins],
+       caseRecords: [...caseRecords],
+       tabDrafts: [...tabDrafts],
++      diagnosticText: $("diagnostic-lines").textContent,
++      displayedOutput: $("console").textContent,
+     };
+   }
+   function restoreReading(value) {
+     if (!value) return;
+     showHelloCompletion();
+-    if (isHelloOutput() && !value.lesson) {
+-      // Versioned app restart may carry the legacy Hello controller's
+-      // real reading snapshot. Restore its source/undo and earlier output
+-      // verbatim, never treat the restored record as a new execution.
+-      if (typeof value.source !== "string" ||
+-          (value.undoRestore !== null && typeof value.undoRestore !== "string") ||
+-          (value.builtSource !== null && typeof value.builtSource !== "string") ||
+-          typeof value.output !== "string" || typeof value.serial !== "string") return;
+-      cancelExecution();
+-      source.value = value.source;
+-      undoSource = value.undoRestore;
+-      builtSource = value.builtSource;
+-      builtFingerprint = builtSource === null ? null : JSON.stringify([builtSource, activity, caseIndex]);
+-      builtInfo = null;
+-      output = builtSource === null ? "" : value.output;
+-      serial = builtSource === null ? "" : value.serial;
+-      $("console").textContent = output;
+-      $("serial").textContent = serial;
+-      updateRestoreLabel();
+-      saveDraft();
+-      completeSource();
+-      diagnostics(typeof value.diagnostics === "string" ? value.diagnostics : "");
+-      workbench.inspect("output");
+-      if (builtSource === null) status("Draft restored. Choose Build & Run to execute your program.");
+-      else status("Earlier result restored. Run again to use your current source.", "Earlier result");
+-      stale();
+-      publishView();
+-      return;
+-    }
+     cancelExecution();
+     curriculum = value.curriculum;
+     lessonSession = value.lessonSession;
+@@ -1893,9 +1866,18 @@ export function createWorkbench(
+     }
+     renderOutput();
+     $("serial").textContent = serial || "Not started yet.";
++    if (isHelloOutput()) {
++      // Preserve the current reading rather than manufacturing a finished
++      // message for a never-started or failed build.
++      $("console").textContent = value.displayedOutput;
++      saveDraft();
++      updateRestoreLabel();
++      workbench.inspect("output");
++      if (value.diagnosticText) diagnostics(value.diagnosticText);
++    }
+     stale();
+     publishView();
+-    if (builtInfo)
++    if (builtInfo || (isHelloOutput() && builtSource !== null))
+       status(
+         "Earlier result restored. Build & Run to check this course version.",
+         "Earlier result",
+@@ -1903,18 +1885,7 @@ export function createWorkbench(
+   }
+   const api = {
+     isBusy: () => busy || paused || batch,
+-    // Output-only app restart records retain the original portable Hello
+-    // shape. Internal recovery still uses the common full reading snapshot.
+-    readingSnapshot: () => isHelloOutput() ? {
+-      source: source.value,
+-      undoRestore: undoSource,
+-      builtSource,
+-      output,
+-      serial,
+-      status: $("run-status").textContent,
+-      state: $("state-badge").textContent,
+-      diagnostics: $("diagnostic-lines").textContent,
+-    } : readingSnapshot(),
++    readingSnapshot,
+     restoreReading,
+     refreshReading() {
+       if (state) {

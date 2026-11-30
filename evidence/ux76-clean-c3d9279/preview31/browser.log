@@ -1,0 +1,33 @@
+
+Running 8 tests using 1 worker
+
+(node:525070) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:525070) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PREVIEW_INITIAL [33m360[39m light {"top":512.640625,"headingBottom":512.640625,"scroll":0,"overflow":0,"lines":12}
+PREVIEW_DIRECT [33m360[39m light {"action":true,"outcome":true,"sourcePixels":360,"gap":0,"overflow":0}
+  ✓  1 [desktop] › tests/browser/encoding-composition-preview.spec.js:5:3 › 3.1 composition preview 360x800 light (9.7s)
+PREVIEW_INITIAL [33m360[39m dark {"top":512.640625,"headingBottom":512.640625,"scroll":0,"overflow":0,"lines":12}
+PREVIEW_DIRECT [33m360[39m dark {"action":true,"outcome":true,"sourcePixels":360,"gap":0,"overflow":0}
+  ✓  2 [desktop] › tests/browser/encoding-composition-preview.spec.js:5:3 › 3.1 composition preview 360x800 dark (7.0s)
+PREVIEW_INITIAL [33m768[39m light {"top":392.9375,"headingBottom":392.9375,"scroll":0,"overflow":0,"lines":14}
+PREVIEW_DIRECT [33m768[39m light {"action":true,"outcome":true,"sourcePixels":360,"gap":0,"overflow":0}
+  ✓  3 [desktop] › tests/browser/encoding-composition-preview.spec.js:5:3 › 3.1 composition preview 768x1024 light (8.2s)
+PREVIEW_INITIAL [33m768[39m dark {"top":392.9375,"headingBottom":392.9375,"scroll":0,"overflow":0,"lines":14}
+PREVIEW_DIRECT [33m768[39m dark {"action":true,"outcome":true,"sourcePixels":360,"gap":0,"overflow":0}
+  ✓  4 [desktop] › tests/browser/encoding-composition-preview.spec.js:5:3 › 3.1 composition preview 768x1024 dark (7.8s)
+PREVIEW_INITIAL [33m1024[39m light {"top":344.203125,"headingBottom":344.203125,"scroll":0,"overflow":0,"lines":14}
+PREVIEW_DIRECT [33m1024[39m light {"action":true,"outcome":true,"sourcePixels":360,"gap":0,"overflow":0}
+  ✓  5 [desktop] › tests/browser/encoding-composition-preview.spec.js:5:3 › 3.1 composition preview 1024x900 light (6.9s)
+PREVIEW_INITIAL [33m1024[39m dark {"top":344.203125,"headingBottom":344.203125,"scroll":0,"overflow":0,"lines":14}
+PREVIEW_DIRECT [33m1024[39m dark {"action":true,"outcome":true,"sourcePixels":360,"gap":0,"overflow":0}
+  ✓  6 [desktop] › tests/browser/encoding-composition-preview.spec.js:5:3 › 3.1 composition preview 1024x900 dark (6.0s)
+PREVIEW_INITIAL [33m1440[39m light {"top":350.53125,"headingBottom":350.53125,"scroll":0,"overflow":0,"lines":14}
+PREVIEW_DIRECT [33m1440[39m light {"action":true,"outcome":true,"sourcePixels":360,"gap":0,"overflow":0}
+  ✓  7 [desktop] › tests/browser/encoding-composition-preview.spec.js:5:3 › 3.1 composition preview 1440x1000 light (6.7s)
+PREVIEW_INITIAL [33m1440[39m dark {"top":350.53125,"headingBottom":350.53125,"scroll":0,"overflow":0,"lines":14}
+PREVIEW_DIRECT [33m1440[39m dark {"action":true,"outcome":true,"sourcePixels":360,"gap":0,"overflow":0}
+  ✓  8 [desktop] › tests/browser/encoding-composition-preview.spec.js:5:3 › 3.1 composition preview 1440x1000 dark (6.6s)
+
+  8 passed (1.0m)
