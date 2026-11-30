@@ -27,6 +27,13 @@ async function capture(page, name, info){
           stacked:obs.top>=editor.bottom-1,within:obs.left>=0&&obs.right<=innerWidth};
       });
       expect(geometry.within).toBe(true);expect(width>=951?geometry.side:geometry.stacked).toBe(true);
+      const cell=page.locator("#arithmetic-step-rows td").first();
+      if(await cell.count()){
+        const layout=await cell.evaluate(td=>({display:getComputedStyle(td).display,label:getComputedStyle(td.firstElementChild).display}));
+        expect(layout.display).toBe(width<=420?"block":"table-cell");
+        expect(layout.label).toBe(width<=420?"block":"none");
+        await expect(page.locator(".arith-step-table").getByRole("columnheader")).toHaveCount(3);
+      }
       await page.screenshot({path:`.artifacts/chapter2-arithmetic-${name}-${width}-${theme}.png`,fullPage:true});
     }
   }
@@ -58,7 +65,9 @@ test("2.3 actual arithmetic steps, wrapped input, diagnostic recovery, separate 
   await expect(field(page,"t4","unsigned")).toHaveText("18446744073709551612");
   await capture(page,"add-wrap",info);
   await finish(page);
-  await fillSource(page,starter);
+  await page.locator("#restore").click();
+  await expect(source(page)).toHaveValue(starter);
+  await selectResult(page);
   await fillSource(page,starter.replace("t2, -3","t2, 2048"));
   await page.locator("#run").click();await expect(badge(page)).toHaveText("Error",{timeout:45000});
   await expect(page.locator("#diagnostic-lines")).toContainText(/illegal operands|immediate|out of range/i);

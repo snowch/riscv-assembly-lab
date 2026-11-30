@@ -69,13 +69,16 @@ export function createArithmeticObserver(root,lesson) {
   const set=(el,value)=>{if(el.textContent!==value)el.textContent=value;};
   function labelRegister(reg){return reg==="zero"?"x0":reg;}
   function rowFor(row, kind) {
-    const tr=document.createElement("tr");
-    for(const value of [
+    const tr=document.createElement("tr");tr.setAttribute("role","row");
+    const headings=["Instruction","Actual inputs","Destination before → after"];
+    for(const [index,value] of [
       kind+" · "+row.instruction,
       row.inputs.map(i=>labelRegister(i.name)+" = "+i.value).join("; "),
       labelRegister(row.destination)+": "+row.before+" → "+(row.after??"Not yet executed")
-    ]) {
-      const td=document.createElement("td");td.textContent=value;tr.append(td);
+    ].entries()) {
+      const td=document.createElement("td");td.setAttribute("role","cell");
+      const label=document.createElement("span");label.className="arith-mobile-label";label.setAttribute("aria-hidden","true");label.textContent=headings[index];
+      td.append(label,document.createTextNode(value));tr.append(td);
     }
     return tr;
   }

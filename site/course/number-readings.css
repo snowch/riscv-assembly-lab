@@ -66,17 +66,21 @@
 .arithmetic-observation table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.85rem;}
 .arithmetic-observation th,.arithmetic-observation td{padding:.35rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);overflow-wrap:anywhere;}
 .arith-step-table td{font-family:var(--mono,monospace);}
+.arith-mobile-label{display:none;}
 .arith-step-table th:first-child{width:26%;}
 .arith-step-table th:nth-child(2),.arith-step-table th:nth-child(3){width:37%;}
-.arith-register-table th{width:32%;}
+.arith-register-table th:first-child{width:32%;}
 .arith-register-table td>code,.arith-register-table td div code{overflow-wrap:anywhere;white-space:normal;}
 [data-register-role]{display:block;font-size:.75rem;font-weight:400;margin-top:.2rem;}
 #arithmetic-reference{border:1px dashed var(--border);border-radius:.4rem;padding:.55rem;margin-top:.6rem;}
 #arithmetic-active-source{font: .85rem var(--mono,monospace);overflow-wrap:anywhere;}
 .project-active :is(#chapter-elapsed,#arithmetic-worked-cases,[id^="arithmetic-followup-"]){display:none;}
 @media(max-width:420px){
-  .arith-step-table{font-size:.78rem;}
-  .arith-step-table th,.arith-step-table td{padding:.2rem;}
+  .arith-step-table,.arith-step-table tbody,.arith-step-table tr,.arith-step-table td{display:block;}
+  .arith-step-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+  .arith-step-table tr{padding:.4rem 0;border-bottom:1px solid var(--border);}
+  .arith-step-table td{padding:.25rem 0;border:0;}
+  .arith-mobile-label{display:block;font-family:inherit;font-size:.75rem;font-weight:650;color:var(--muted);}
   .chapter-cases{font-size:.82rem;}
   .chapter-cases td,.chapter-cases th{padding:.25rem;}
 }
