@@ -4,16 +4,20 @@ export function addReferenceMarkup() {
   return `<section id="add-state" aria-labelledby="add-state-heading">
   <h2 id="add-state-heading">ADD: observed processor state</h2>
   <p id="add-observation" role="status">Choose Start debugging to observe ADD.</p>
+  <p id="add-immediate" class="reference-immediate" role="status" hidden></p>
+  <p>The starter does not initialise t2 before ADD, so its previous value may be arbitrary.</p>
+  <details id="add-register-details"><summary>Full PC and before/after registers</summary>
   <p>Current paused PC: <code id="add-current-pc">—</code></p>
   <table class="add-observed-table"><caption>Register file · actual debugger pauses</caption>
     <thead><tr><th scope="col">Register</th><th scope="col">Before ADD</th><th scope="col">After ADD</th></tr></thead>
     <tbody>${[["pc","PC"],["t0","t0 (x5)"],["t1","t1 (x6)"],["t2","t2 (x7)"]].map(([id,label]) =>
-      `<tr><th scope="row">${label}</th><td><code id="add-before-${id}">—</code>${id === "t2" ? '<small class="add-prior-label">Prior value</small>' : ""}</td><td><code id="add-after-${id}">—</code></td></tr>`).join("")}</tbody>
+      `<tr><th scope="row">${label}</th><td><code id="add-before-${id}">—</code>${id === "t2" ? '<small class="add-prior-label">Prior value · raw hex <code id="add-prior-hex">—</code></small>' : ""}</td><td><code id="add-after-${id}">—</code></td></tr>`).join("")}</tbody>
   </table>
+  <p>These are actual paused observations, not printed output or exit-register values.</p>
+  </details>
   <fieldset class="add-breakpoint"><legend>Pause before ADD</legend>
     <label><input id="add-break-before" type="checkbox"> Before ADD <code id="add-address">—</code></label>
   </fieldset>
-  <p>The starter does not initialise t2. The table shows its actual prior value, which ADD overwrites. After ADD appears after the real step. These are paused observations, not printed output.</p>
   <p id="add-output" hidden></p>
 </section>
   <figure id="add-model-frame" class="add-model-frame" aria-labelledby="add-model-caption">

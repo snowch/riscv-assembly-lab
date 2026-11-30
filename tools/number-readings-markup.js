@@ -32,10 +32,10 @@ export function scratchMarkup(lesson) {
 export function chapterSourceControls(lesson) {
   const startInExample = lesson.chapterStartBreakpoint?.startInExample !== false;
   return `<section id="chapter-draft-controls" aria-label="Complete program activities">
-    ${lesson.chapterStartBreakpoint?`<fieldset class="chapter-breakpoints"><legend>Pause at</legend><label><input id="chapter-start-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?" checked":""}> ${escape(lesson.chapterStartBreakpoint.label)}</label><label><input id="chapter-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?"":" checked"}> At <code>${escape(lesson.chapterResultLabel??"inspect_result")}</code></label></fieldset>`:'<label><input id="chapter-breakpoint" type="checkbox" checked> Pause at <code>inspect_result</code></label>'}
-    <p id="chapter-breakpoint-status" role="status">Build to resolve this label.</p>
+    ${lesson.referenceShell==="result"?'<div id="chapter-manual-breakpoint"><p><strong>Manual debugging only.</strong> Run to result always pauses at inspect_result.</p><label><input id="chapter-breakpoint" type="checkbox" checked> Manual debug: pause at <code>inspect_result</code></label><p id="chapter-breakpoint-status" role="status">Build to resolve this label.</p></div><p class="reference-result-target">Run to result pauses at <code>inspect_result</code>.</p>':lesson.chapterStartBreakpoint?`<fieldset class="chapter-breakpoints"><legend>Pause at</legend><label><input id="chapter-start-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?" checked":""}> ${escape(lesson.chapterStartBreakpoint.label)}</label><label><input id="chapter-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?"":" checked"}> At <code>${escape(lesson.chapterResultLabel??"inspect_result")}</code></label></fieldset>`:'<label><input id="chapter-breakpoint" type="checkbox" checked> Pause at <code>inspect_result</code></label>'}
+    ${lesson.referenceShell!=="result"?'<p id="chapter-breakpoint-status" role="status">Build to resolve this label.</p>':""}
     <div class="chapter-draft-buttons"><button type="button" data-chapter-draft="explore" disabled>${escape(lesson.chapterReturnLabel??"Return to example")}</button>${Object.entries(lesson.chapterDrafts).map(([key,draft])=>`<button type="button" data-chapter-draft="${key}">${escape(draft.buttonLabel ?? "Open "+draft.title.toLowerCase())}</button>`).join("")}</div>
-    <p id="chapter-active-task" hidden></p>
+    <p id="chapter-active-task" hidden></p>${lesson.referenceShell==="result"?'\n    <p id="chapter-active-cases" hidden></p>':""}
   </section>`;
 }
 export function numberObservationMarkup(lesson) {
@@ -43,7 +43,8 @@ export function numberObservationMarkup(lesson) {
   if(lesson.referenceShell)return `<section id="number-observation" class="number-observation compact-register-observation" aria-labelledby="number-observation-heading">
     <h2 id="number-observation-heading">Actual RV64 readings</h2>
     <p id="number-observation-status" role="status">Choose ${lesson.referenceShell==="result"?"Run to result":"Start stepping"} to observe real registers.</p>
-    <div class="number-registers">${lesson.observe.map(reg=>`<div data-number-register="${reg}" class="number-register"><div class="compact-reading"><strong><code>${reg}</code></strong><code data-read="hex" aria-label="Full 64-bit hexadecimal">—</code><span>Unsigned <code data-read="unsigned">—</code></span>${lesson.numberReadings==="signed"?'<span>Signed <code data-read="signed">—</code></span>':""}</div><div class="compact-low">Low byte <code data-read="low">—</code></div></div>`).join("")}</div>
+    ${lesson.numberReadings==="signed"?'<p id="number-step-summary" class="reference-immediate" role="status" hidden></p><details id="number-register-details"><summary>All register readings and low bytes</summary>':""}
+    <div class="number-registers">${lesson.observe.map(reg=>`<div data-number-register="${reg}" class="number-register"><div class="compact-reading"><strong><code>${reg}</code></strong><code data-read="hex" aria-label="Full 64-bit hexadecimal">—</code><span>Unsigned <code data-read="unsigned">—</code></span>${lesson.numberReadings==="signed"?'<span>Signed <code data-read="signed">—</code></span>':""}</div><div class="compact-low">Low byte <code data-read="low">—</code></div></div>`).join("")}</div>${lesson.numberReadings==="signed"?"</details>":""}
     ${lesson.numberReadings==="signed"?'<details><summary>Linked XORI instructions</summary><pre id="number-disassembly">Build to inspect linked instructions.</pre></details>':""}
   </section>`;
 

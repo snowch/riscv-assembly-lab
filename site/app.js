@@ -2,7 +2,7 @@
 import { completion, setComplete, renderCompletion } from "./course/home.js";
 import { setupCourseNavigation } from "./course/navigation.js";
 import { mountWorkbench } from "./workbench.js";
-import { placeReferenceAction } from "./course/reference-layout.js";
+import { placeReferenceAction, revealReferenceFeedback } from "./course/reference-layout.js";
 
 const lesson = "hello-world";
 const check = document.getElementById("opening-check-status");
@@ -23,6 +23,10 @@ if (completed) showCompletion(true);
 await mountWorkbench({
   showRunnerIntro: false,
   onComplete(output, builtSource) {
+    if (document.getElementById("source").value === builtSource) requestAnimationFrame(() => {
+      if (document.getElementById("source").value === builtSource)
+        revealReferenceFeedback(document.getElementById("run"), document.getElementById("console"), document.getElementById("source-editor"));
+    });
     if (completed || output !== "Assembly works!\n") return;
     if (document.getElementById("source").value !== builtSource) return;
     completed = true;

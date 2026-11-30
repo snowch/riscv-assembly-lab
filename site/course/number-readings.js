@@ -112,11 +112,38 @@ export function mountNumberScratch(root, mode) {
   $("scratch-check-reading")?.addEventListener("click",()=>set("scratch-reading-feedback",readPatternFeedback($("scratch-answer-hex").value,$("scratch-answer-decimal").value)));
   render();
 }
+// Track only real paused snapshots of this build. The trace must join the
+// previous and current PCs; repeated UI notifications do not invent changes.
+const stepReadings = new WeakMap();
+function renderSignedStep(root, view, lesson, live) {
+  const summary = root.querySelector("#number-step-summary");
+  if (!summary) return;
+  let prior = stepReadings.get(root);
+  if (view.stale || !view.build || prior?.build !== view.build || ["Stopped", "Error", "Finished"].includes(view.badge)) {
+    prior = null;
+    stepReadings.delete(root);
+  }
+  if (!live) { summary.hidden = true; summary.textContent = ""; return; }
+  if (prior?.pauseId !== view.pauseId || !prior) {
+    const registers = Object.fromEntries(lesson.observe.map(reg => [reg, view.state.registers[reg]]));
+    const trace = view.lastStep;
+    const joined = prior?.pc != null && trace && BigInt(trace.from) === BigInt(prior.pc) && BigInt(trace.to) === BigInt(view.pc);
+    const changed = joined ? lesson.observe.filter(reg => BigInt(registers[reg]) !== BigInt(prior.registers[reg])) : [];
+    const pair = reg => { const r = registerReading(registers[reg]); return `${reg}: signed ${r.signed} · ${r.hex}`; };
+    const text = joined ? changed.length ? "Changed: " + changed.map(pair).join("; ") : "No displayed register changed in this step." : "Actual pause: " + lesson.observe.map(pair).join("; ");
+    prior = { build: view.build, pauseId: view.pauseId, pc: view.pc, registers, text, changed };
+    stepReadings.set(root, prior);
+  }
+  summary.textContent = prior.text;
+  summary.hidden = false;
+}
+
 export function renderNumberObservation(root, view, lesson) {
   if(!root)return;
   root.hidden=view.context.id!==lesson.id;
-  if(root.hidden)return;
+  if(root.hidden){stepReadings.delete(root);return;}
   const live=view.paused && !view.stale && view.build && view.state && view.pc!=null;
+  renderSignedStep(root,view,lesson,live);
   const checkpoint=linkedInstruction(view.stale?null:view.build,"inspect_result");
   const field=root.querySelector("#number-observation-status");
   const atResult=live && checkpoint && BigInt(view.pc)===BigInt(checkpoint.address);

@@ -18,6 +18,7 @@ async function before(page,a,b){
   await expect(field(page,"observation")).toContainText("Paused before ADD",{timeout:45000});
   await expect(field(page,"before-t0")).toHaveText(String(a));
   await expect(field(page,"before-t1")).toHaveText(String(b));
+  await expect(field(page,"immediate")).toHaveText(`Actual inputs: t0 = ${a} · t1 = ${b}`);
   await expect(field(page,"before-t2")).toHaveText(/^-?\d+$/);
   await expect(field(page,"before-pc")).toHaveText(await field(page,"address").textContent());
   await expect(field(page,"after-t2")).toHaveText("—");
@@ -32,8 +33,11 @@ async function after(page,a,b,sum){
   await expect(field(page,"after-t0")).toHaveText(String(a));
   await expect(field(page,"after-t1")).toHaveText(String(b));
   await expect(field(page,"after-t2")).toHaveText(String(sum));
+  await expect(field(page,"immediate")).toHaveText(`ADD: ${a} + ${b} → t2 = ${sum}`);
 }
 async function checkModelGeometry(page){
+  const details=page.locator("#add-register-details");
+  if (!(await details.evaluate(el=>el.open))) await details.locator("summary").click();
   expect(await page.evaluate(()=>{
     const group=document.querySelector(".add-model-controls").getBoundingClientRect();
     const desc=document.querySelector("#add-model-description").getBoundingClientRect();
@@ -188,10 +192,12 @@ test("unsupported instructions, stale edits, undo, draft and cancellation",async
   await before(page,7,5);
   await editLine(page,7,"    add t3, t0, t1");
   await expect(field(page,"observation")).toContainText("Source changed");
+  await expect(field(page,"immediate")).toBeHidden();
   await expect(field(page,"model")).toBeHidden();
   await page.locator("#debug").click();
   await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
   await expect(field(page,"observation")).toContainText("Explanation unavailable");
+  await expect(field(page,"immediate")).toBeHidden();
   await expect(field(page,"model")).toBeHidden();
   await editLine(page,7,"    invalid_instruction t2, t0, t1");
   await page.locator("#debug").click();
@@ -212,6 +218,7 @@ test("unsupported instructions, stale edits, undo, draft and cancellation",async
   await page.locator("#stop").click();
   await expect(field(page,"model")).toBeHidden();
   await expect(field(page,"current-pc")).toHaveText("—");
+  await expect(field(page,"immediate")).toBeHidden();
   await page.locator("#lesson-complete").check();
   await page.reload();
   await expect(page.locator("#lesson-complete")).toBeChecked();
@@ -226,6 +233,7 @@ test("explicit prior destination is observed and overwritten, including long sig
   await expect(page.locator("#source")).toHaveValue(edited);
   await before(page,7,5);
   await expect(field(page,"before-t2")).toHaveText("99");
+  await expect(field(page,"prior-hex")).toHaveText("0x0000000000000063");
   await expect(field(page,"before-t2").locator("..")).toContainText("Prior value");
   await after(page,7,5,12);
   await page.locator("#continue").click();
@@ -234,7 +242,10 @@ test("explicit prior destination is observed and overwritten, including long sig
   await expect(page.locator("#source")).toHaveValue(edited.replace("addi t2, x0, 99","li t2, -9223372036854775808"));
   await before(page,7,5);
   await expect(field(page,"before-t2")).toHaveText("-9223372036854775808");
+  await expect(field(page,"prior-hex")).toHaveText("0x8000000000000000");
   await page.setViewportSize({width:360,height:1000});
+  const details=page.locator("#add-register-details");
+  if (!(await details.evaluate(el=>el.open))) await details.locator("summary").click();
   await field(page,"before-t2").scrollIntoViewIfNeeded();
   await checkModelGeometry(page);
   await expect(field(page,"before-t2")).toBeVisible();

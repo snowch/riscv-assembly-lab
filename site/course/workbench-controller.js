@@ -23,6 +23,7 @@ import { debuggerMarkup } from "./debugger.js";
 import { completion, setComplete, renderCompletion } from "./home.js";
 import { focusLessonId, focusRegions, containsLine, regionLabel } from "./source-folding.js";
 import { addLine } from "./add-reference.js";
+import { revealReferenceFeedback } from "./reference-layout.js";
 import { callLines, programRegions } from "./program-structure.js";
 import { independentProgramId, resultLabel } from "./independent-program.js";
 import toolCopy from "./tool-context-copy.js";
@@ -153,11 +154,17 @@ export function createWorkbench(
     const controls = $("chapter-draft-controls");
     if (!controls) return;
     controls.hidden = !isChapterDraft();
+    if ($("chapter-manual-breakpoint")) $("chapter-manual-breakpoint").hidden = !isChapterDraft();
     if (!isChapterDraft()) return;
     const task = $("chapter-active-task");
     const draft = lesson.chapterDrafts[activity];
     task.hidden = !draft;
     task.textContent = draft?.task ?? "";
+    const cases = $("chapter-active-cases");
+    if (cases) {
+      cases.hidden = !draft?.cases;
+      cases.textContent = draft?.cases ? "Fresh cases (input t0 → expected t2): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case." : "";
+    }
     for (const button of document.querySelectorAll("[data-chapter-draft]"))
       button.disabled = button.dataset.chapterDraft === activity;
   }
@@ -414,7 +421,7 @@ export function createWorkbench(
     source.readOnly = batch;
     if (isIndependent()) $("independent-breakpoint").disabled = busy || batch;
     if (isChapterDraft()) {
-      $("chapter-breakpoint").disabled = busy || batch;
+      $("chapter-breakpoint").disabled = busy || batch || (lesson.referenceShell === "result" && resultRun && paused);
       if ($("chapter-start-breakpoint")) $("chapter-start-breakpoint").disabled = busy || batch;
     }
     if ($("prediction")) $("prediction").readOnly = busy || paused || batch;
@@ -803,17 +810,17 @@ export function createWorkbench(
       // The worker sends its snapshot before the paused phase. Only reveal
       // after the latter has rendered real live values, not placeholder rows.
       if (paused && curriculum && (lesson.referenceShell === "step" ||
-          (resultRun && resultReached && !resultRevealed)) &&
-          matchMedia("(max-width: 950px)").matches) {
+          (resultRun && resultReached && !resultRevealed))) {
         resultRevealed = resultReached;
         requestAnimationFrame(() => {
           if (!paused || builtFingerprint !== fingerprint()) return;
           const target = lesson.id === "add-inside-processor"
-            ? $("add-after-t2")?.textContent !== "—" ? $("add-after-t2") : $("add-before-t2")
-            : document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=destination]:not([hidden])")
+            ? $("add-immediate")?.hidden ? $("add-observation") : $("add-immediate")
+            : document.querySelector("#number-step-summary:not([hidden])")
+              ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=destination]:not([hidden])")
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=current]")
-              ?? document.querySelector("#number-observation [data-number-register]:last-child [data-read=hex]");
-          target?.scrollIntoView({ block: "nearest" });
+              ?? $("number-observation");
+          revealReferenceFeedback(document.querySelector(".build-toolbar .primary"), target, $("source-editor"));
         });
       }
     } else if (event.type === "built") {
@@ -1414,7 +1421,7 @@ export function createWorkbench(
       updateChapterDraft();
       clearState();
       completeSource();
-      status(isChapterDraft() ? draftLabel()+" draft opened. Start debugging at the selected breakpoint." : next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
+      status(isChapterDraft() ? draftLabel()+ (lesson.referenceShell === "result" ? " draft opened. Choose Run to result." : " draft opened. Start debugging at the selected breakpoint.") : next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
       controls();
     });
     source.focus();
@@ -1424,7 +1431,7 @@ export function createWorkbench(
     if (isIndependent()) session.setBreakpoints(selectedBreakpoints());
   });
   $("chapter-breakpoint")?.addEventListener("change", () => {
-    if (isChapterDraft()) { session.setBreakpoints(selectedBreakpoints()); publishView(); }
+    if (isChapterDraft()) { if (!resultRun || lesson.referenceShell !== "result") session.setBreakpoints(selectedBreakpoints()); publishView(); }
   });
   $("chapter-start-breakpoint")?.addEventListener("change", () => {
     if (isChapterDraft()) { session.setBreakpoints(selectedBreakpoints()); publishView(); }

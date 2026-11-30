@@ -19,7 +19,7 @@
   "numberReadings": "notation",
   "foldSource": true,
   "before": [
-    "Each bit is 0 or 1. Add the weights of the 1 bits. Four bits form one hexadecimal digit: 0010 is 2, 1010 is A, so 0010 1010 = 0x2A = 42."
+    "Each bit is 0 or 1. Its weight doubles at each position to the left; add the weights of the 1 bits. Hexadecimal digits A–F stand for 10–15. The prefix 0x means hexadecimal; 0b means binary. Four bits form one hexadecimal digit: 0010 is 2, 1010 is A, so 0010 1010 = 0x2A = 42."
   ],
   "firstRun": "The scratch model is eight bits; actual RV64 registers hold 64. Choose Run to result beneath the complete source to observe t0 and t2 before exit.",
   "firstObservation": "Compare the full hex and decimal readings. Continue finishes the program; no console text is expected.",
@@ -53,7 +53,8 @@
           "0x100",
           "0x110"
         ]
-      ]
+      ],
+      "caseInstructions": "Open the exercise draft. Change the first immediate to the input for each case. Choose Run to result. Compare t0 with the input and t2 with the full expected result. Choose Continue to finish before the next case."
     }
   }
 }
