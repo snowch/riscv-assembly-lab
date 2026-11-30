@@ -113,3 +113,18 @@
 .arithmetic-observation .word-evidence td,.arithmetic-observation .compare-evidence td{white-space:pre-line;text-align:left;}
 .arithmetic-observation .word-evidence th:first-child{width:27%;}
 .arithmetic-observation .compare-evidence th:first-child{width:31%;}
+
+/* A small duplicate of the captured observation, not a second execution UI.
+   On narrow screens it stays immediately below the single existing toolbar. */
+#chapter-live-step{display:none;}
+@media(max-width:950px){
+  #chapter-live-step:not([hidden]){display:block;padding:.65rem .8rem;background:var(--surface);border-bottom:1px solid var(--border);min-width:0;}
+  #chapter-live-step h3{font-size:1rem;margin:0 0 .35rem;}
+  #chapter-live-step p{font-size:.85rem;margin:.18rem 0;overflow-wrap:anywhere;}
+  #chapter-live-step [data-live-step="current"],#chapter-live-step [data-live-step="last"]{font-weight:650;}
+  #chapter-live-step [data-live-step="inputs"],#chapter-live-step [data-live-step="destination"]{font-family:var(--mono,monospace);}
+  #chapter-live-step .live-step-last:has([data-live-step="last"]:not([hidden])){border-inline-start:3px solid var(--accent);padding-inline-start:.45rem;margin:.35rem 0;}
+  #chapter-live-step a{display:inline-flex;align-items:center;min-height:44px;font-size:.85rem;}
+}
+
+#workbench #step[aria-disabled="true"]{opacity:.55;cursor:default;}

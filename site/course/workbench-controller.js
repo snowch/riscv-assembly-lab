@@ -64,6 +64,7 @@ export function createWorkbench(
     currentPc = null,
     observationWhen = "",
     lastStep = null;
+  let stepInFlight = false;
   let session = null;
   const tabDrafts = new Map();
   const independentEditorStates = new Map();
@@ -375,8 +376,13 @@ export function createWorkbench(
     $("debug").disabled = busy || batch;
     debuggerPanel.setBusy({ busy, paused, batch });
     lineNumbers();
-    $("step").disabled = (busy && !paused) || batch;
-    $("step").textContent = paused ? "Step instruction" : "Start stepping";
+    // During a single chapter step keep the focused control in the tab order.
+    // The click guard still rejects a second command until the real pause.
+    const retainedStep = isChapterDraft() && stepInFlight && busy && !paused && !batch;
+    $("step").disabled = !retainedStep && ((busy && !paused) || batch);
+    if(retainedStep)$("step").setAttribute("aria-disabled","true");
+    else $("step").removeAttribute("aria-disabled");
+    $("step").textContent = paused || retainedStep ? "Step instruction" : "Start stepping";
     $("continue").hidden = curriculum && !paused;
     $("continue").disabled = !paused || batch;
     $("stop").disabled = !busy && !paused && !batch;
@@ -756,6 +762,7 @@ export function createWorkbench(
   session = new Session((event) => {
     if (event.type === "phase") {
       paused = event.phase === "paused";
+      if(paused)stepInFlight=false;
       busy = !paused;
       controls();
       status(
@@ -843,6 +850,7 @@ export function createWorkbench(
       stale();
       publishView();
     } else if (event.type === "done") {
+      stepInFlight=false;
       busy = false;
       paused = false;
       $("sticky-operation").hidden = true;
@@ -905,6 +913,7 @@ export function createWorkbench(
       stale();
       publishView();
     } else if (event.type === "error") {
+      stepInFlight=false;
       if (!event.runtimeLoad) recordIndependentAttempt();
       if (event.runtimeLoad && previousRun) {
         restoreReading(previousRun);
@@ -926,6 +935,7 @@ export function createWorkbench(
       status(feedback.errorStatus, "Error", true);
       publishView();
     } else if (event.type === "stopped") {
+      stepInFlight=false;
       busy = false;
       paused = false;
       $("sticky-operation").hidden = true;
@@ -999,6 +1009,7 @@ export function createWorkbench(
     return { state: readState(output), output, serial, builtInfo, error };
   }
   function cancelExecution() {
+    stepInFlight=false;
     if (busy || paused) session.stop();
     activeLine = null;
     $("sticky-operation").hidden = true;
@@ -1054,7 +1065,9 @@ export function createWorkbench(
     startRun(true, true);
   });
   $("step").addEventListener("click", () => {
+    if(batch || (busy&&!paused))return;
     if (paused) {
+      stepInFlight=isChapterDraft();
       busy = true;
       paused = false;
       controls();

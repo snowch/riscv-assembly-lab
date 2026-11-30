@@ -1,3 +1,4 @@
+import { liveStepSummaryMarkup } from "../site/course/live-step-summary.js";
 import { branchReferenceMarkup } from "./branch-reference-markup.js";
 import { scratchMarkup, chapterSourceControls, numberObservationMarkup, numberPracticeMarkup, caseTable } from "./number-readings-markup.js";
 import { addReferenceMarkup, addEncodingMarkup } from "./add-reference-markup.js";
@@ -230,6 +231,7 @@ ${opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-
   <p>${inline(lesson.firstRun)}</p>${independent || (numberReadings && !lesson.arithmeticMode) ? `<p>${inline(lesson.firstObservation)}</p>` : ""}
  </section>\n` : ""} ${workbenchMarkup(lesson, {
    identity: toolCopy.identity,
+   liveSummary: lesson.arithmeticMode ? liveStepSummaryMarkup() : "",
    feedback: toolCopy.lessonFeedback,
    sourceControls: (focus || numberReadings ? `<section id="source-folding" aria-label="Source folding">
     <button type="button" id="focus-source" aria-pressed="false" aria-controls="source-editor">Focus on instructions</button>

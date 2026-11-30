@@ -7,12 +7,12 @@ const el=(page,id)=>page.locator('#'+id);
 const badge=page=>el(page,'state-badge');
 const pause=page=>expect(badge(page)).toHaveText('Paused',{timeout:45000});
 const debug=async page=>{await el(page,'debug').press('Enter');await pause(page);};
-const step=async page=>{await el(page,'step').press('Enter');await pause(page);};
+const step=async page=>{await el(page,'step').press('Enter');await pause(page);await expect(el(page,'step')).toBeFocused();};
 const done=async page=>{await el(page,'continue').press('Enter');await pause(page);await expect(el(page,'branch-result')).toBeVisible();};
 const finish=async page=>{await el(page,'continue').press('Enter');await expect(badge(page)).toHaveText('Finished',{timeout:45000});await expect(el(page,'branch-result')).toBeHidden();await expect(el(page,'branch-diagram')).toBeHidden();await expect(el(page,'branch-next-pc')).toHaveText('—');};
 const inputs=(code,a,b)=>code.replace(/addi t0, x0, [^\n]+/,'addi t0, x0, '+a).replace(/addi t1, x0, [^\n]+/,'addi t1, x0, '+b);
-async function before(page,a,b){await expect(el(page,'branch-diagram')).toBeVisible();await expect(el(page,'branch-left-signed')).toHaveText(String(a));await expect(el(page,'branch-right-signed')).toHaveText(String(b));await expect(el(page,'branch-next-pc')).toHaveText('—');await expect(page.locator('.branch-path[data-observed]')).toHaveCount(0);const pc=await el(page,'branch-pc').textContent(),fall=await el(page,'branch-fall').textContent();expect(BigInt(fall)).toBe(BigInt(pc)+4n);}
-async function path(page,expected){await expect(el(page,'branch-outcome')).toHaveText('Observed '+expected+' path.');await expect(page.locator('.branch-path[data-observed]')).toHaveCount(1);await expect(el(page,'branch-'+expected)).toHaveAttribute('data-observed','');const address=await el(page,expected==='taken'?'branch-target':'branch-fall').textContent();await expect(el(page,'branch-next-pc')).toHaveText(address);await expect(el(page,'branch-current-pc')).toHaveText(address);}
+async function before(page,a,b){await expect(el(page,'branch-diagram')).toBeVisible();await expect(el(page,'branch-left-signed')).toHaveText(String(a));await expect(el(page,'branch-right-signed')).toHaveText(String(b));await expect(el(page,'branch-next-pc')).toHaveText('—');await expect(page.locator('[data-live-step=inputs]')).toContainText('Actual t0');await expect(page.locator('.branch-path[data-observed]')).toHaveCount(0);const pc=await el(page,'branch-pc').textContent(),fall=await el(page,'branch-fall').textContent();expect(BigInt(fall)).toBe(BigInt(pc)+4n);}
+async function path(page,expected){await expect(el(page,'branch-outcome')).toHaveText('Observed '+expected+' path.');await expect(page.locator('.branch-path[data-observed]')).toHaveCount(1);await expect(el(page,'branch-'+expected)).toHaveAttribute('data-observed','');const address=await el(page,expected==='taken'?'branch-target':'branch-fall').textContent();await expect(el(page,'branch-next-pc')).toHaveText(address);await expect(el(page,'branch-current-pc')).toHaveText(address);await expect(page.locator('[data-live-step=destination]')).toContainText('Actual next PC '+address);}
 async function capture(page,name,info){
   if(info.project.name!=='desktop')return;
   for(const width of [360,768,1024,1440]){await page.setViewportSize({width,height:1000});for(const theme of ['light','dark']){
@@ -21,7 +21,15 @@ async function capture(page,name,info){
       const result=root.hasAttribute('data-at-result'),heading=document.querySelector('#branch-result-heading').getBoundingClientRect(),toolbar=document.querySelector('.build-toolbar').getBoundingClientRect();
       return {within:document.documentElement.scrollWidth<=innerWidth&&obs.left>=0&&obs.right<=innerWidth,side:obs.left>=editor.right-1&&Math.abs(obs.top-editor.top)<20,stacked:result?editor.top>=obs.bottom-1:obs.top>=editor.bottom-1,result,resultGap:heading.top-toolbar.bottom,diagram:!svg.height||node.bottom<=svg.top+1&&svg.bottom<=taken.top+1&&svg.bottom<=fall.top+1&&taken.right<=fall.left&&Math.abs(taken.top-fall.top)<1};
     });expect(geometry.within&&geometry.diagram).toBe(true);expect(width>=951?geometry.side:geometry.stacked).toBe(true);if(geometry.result)expect(geometry.resultGap).toBeLessThan(160);
-    await page.screenshot({path:`.artifacts/chapter2-branch-${name}-${width}-${theme}.png`,fullPage:true});
+    const live=await page.locator('#state-badge').textContent()==='Paused' && !(await page.locator('#number-observation').getAttribute('data-at-result')!==null);
+      const compact=page.locator('#chapter-live-step');
+      if(width<=768&&live){
+        await expect(compact).toBeVisible();
+        const gap=await page.evaluate(()=>document.querySelector('#chapter-live-step-heading').getBoundingClientRect().top-document.querySelector('.build-toolbar').getBoundingClientRect().bottom);
+        expect(gap).toBeGreaterThanOrEqual(0);expect(gap).toBeLessThanOrEqual(180);
+        console.log(`live summary ${width} ${theme} gap=${Math.round(gap)}`);
+      }else await expect(compact).toBeHidden();
+      await page.screenshot({path:`.artifacts/chapter2-branch-${name}-${width}-${theme}.png`,fullPage:true});
   }}
 }
 test('2.9 actual BLT candidate paths, observed fall-through/taken/equal, result and fold/undo',async({page},info)=>{

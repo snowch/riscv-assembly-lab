@@ -90,7 +90,7 @@
       "title": "Independent exercise",
       "sourceFile": "word-results-exercise.s",
       "task": "Write the sign-extended low-32-bit sum into t2. Preserve t0 and t1.",
-      "hint": "Repair ADD to use the W result-width rule. Equivalent valid arithmetic is accepted.",
+      "hint": "Repair ADD to use the W result-width rule. Any sequence producing the specified actual result and preserving both inputs is valid. Compare your observed registers with the expected cases.",
       "caseColumns": [
         "Input t0",
         "Input t1",

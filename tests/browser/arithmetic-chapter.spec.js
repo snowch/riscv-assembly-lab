@@ -9,7 +9,7 @@ const badge=page=>page.locator("#state-badge");
 const pause=async page=>expect(badge(page)).toHaveText("Paused",{timeout:45000});
 const selectResult=async page=>{await page.locator("#chapter-breakpoint").check();};
 const debug=async page=>{await page.locator("#debug").press("Enter");await pause(page);};
-const step=async page=>{await page.locator("#step").press("Enter");await pause(page);};
+const step=async page=>{await page.locator("#step").press("Enter");await pause(page);await expect(page.locator("#step")).toBeFocused();};
 const result=async page=>expect(page.locator("#number-observation-status")).toContainText("at inspect_result");
 const finish=async page=>{await page.locator("#continue").press("Enter");await expect(badge(page)).toHaveText("Finished",{timeout:45000});await expect(field(page,"t2")).toHaveText("—");};
 const withInputs=(text,a,b)=>text.replace(/li t0, [^\n]+/,"li t0, "+a).replace(/li t1, [^\n]+/,"li t1, "+b);
@@ -42,6 +42,14 @@ async function capture(page, name, info){
         expect(layout.label).toBe(width<=420?"block":"none");
         await expect(page.locator(".arith-step-table").getByRole("columnheader")).toHaveCount(3);
       }
+      const live=await page.locator('#state-badge').textContent()==='Paused' && !(await page.locator('#number-observation').getAttribute('data-at-result')!==null);
+      const compact=page.locator('#chapter-live-step');
+      if(width<=768&&live){
+        await expect(compact).toBeVisible();
+        const gap=await page.evaluate(()=>document.querySelector('#chapter-live-step-heading').getBoundingClientRect().top-document.querySelector('.build-toolbar').getBoundingClientRect().bottom);
+        expect(gap).toBeGreaterThanOrEqual(0);expect(gap).toBeLessThanOrEqual(180);
+        console.log(`live summary ${width} ${theme} gap=${Math.round(gap)}`);
+      }else await expect(compact).toBeHidden();
       await page.screenshot({path:`.artifacts/chapter2-arithmetic-${name}-${width}-${theme}.png`,fullPage:true});
     }
   }
@@ -119,7 +127,7 @@ test("2.4 genuine carry and signed checks with intermediate labels, exercise and
   const role=reg=>page.locator(`[data-number-register="${reg}"] [data-register-role]`);
   await expect(role("t3")).toHaveText("Carry not yet computed");
   await capture(page,"carry-before",info);
-  await step(page);await expect(field(page,"t3","unsigned")).toHaveText("1");
+  await step(page);await expect(field(page,"t3","unsigned")).toHaveText("1");await expect(page.locator("[data-live-step=last]")).toContainText("sltu");await expect(page.locator("[data-live-step=destination]")).toContainText("→ 0x0000000000000001");
   await expect(role("t3")).toContainText("ordinary register");
   await expect(role("t4")).not.toContainText("Signed-overflow indicator");
   await capture(page,"carry-after",info);

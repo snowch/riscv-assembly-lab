@@ -1,0 +1,20 @@
+// Copyright © 2026 Christopher Snow
+// One compact view of the same captured observations, not another runner or
+// another model. The detailed lesson observer remains authoritative.
+export function renderLiveStepSummary(data=null){
+  const root=document.getElementById('chapter-live-step');if(!root)return;
+  root.hidden=!data;
+  for(const key of ['current','inputs','last','destination','interpretation']){
+    const node=root.querySelector('[data-live-step="'+key+'"]');const value=data?.[key]??'';
+    if(node.textContent!==value)node.textContent=value;
+    node.hidden=!value;
+  }
+}
+export function liveStepSummaryMarkup(){
+  return `<section id="chapter-live-step" hidden aria-labelledby="chapter-live-step-heading">
+    <h3 id="chapter-live-step-heading">Live machine step</h3>
+    <div class="live-step-current"><p data-live-step="current"></p><p data-live-step="inputs"></p></div>
+    <div class="live-step-last" aria-live="polite" aria-atomic="true"><p data-live-step="last"></p><p data-live-step="destination"></p></div>
+    <p data-live-step="interpretation"></p><a href="#number-observation">Detailed actual observations</a>
+  </section>`;
+}

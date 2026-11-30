@@ -12,6 +12,12 @@
   <section id="workbench" class="workbench  machine-workbench" aria-label="Code workbench">
  <div class="workbench-bar"><div class="workbench-context"><span id="editor-context" class="tag" tabindex="-1" aria-live="polite">Example</span><button id="return-lesson" class="text-button" hidden>Return to lesson</button><button id="return-example" class="text-button" hidden>Return to example</button></div><div class="workspace-tools"><button id="expand-editor" class="text-button" aria-expanded="false" aria-controls="source-editor">Expand editor</button><button id="fullscreen-workspace" class="text-button" aria-expanded="false" aria-controls="workbench">Full screen</button></div></div>
  <div class="build-toolbar lesson-toolbar"><div class="workspace-identity" data-context="lesson"><span id="workspace-kind" title="Work through this lesson’s example or exercise with its guidance.">Lesson workspace</span><strong id="workspace-name" title="Add, subtract and keep the bits that fit">Add, subtract and keep the bits that fit</strong><span id="project-origin"></span></div><div class="run-actions"><button id="run" class="primary" disabled>Build &amp; Run</button><button id="debug" disabled>Start debugging</button><button id="step" disabled>Start stepping</button><button id="continue" disabled hidden>Continue</button><button id="stop" disabled>Stop</button></div><p id="run-status" role="status">Loading lesson…</p><p id="sticky-operation" hidden></p><p id="step-location"></p></div>
+ <section id="chapter-live-step" hidden aria-labelledby="chapter-live-step-heading">
+    <h3 id="chapter-live-step-heading">Live machine step</h3>
+    <div class="live-step-current"><p data-live-step="current"></p><p data-live-step="inputs"></p></div>
+    <div class="live-step-last" aria-live="polite" aria-atomic="true"><p data-live-step="last"></p><p data-live-step="destination"></p></div>
+    <p data-live-step="interpretation"></p><a href="#number-observation">Detailed actual observations</a>
+  </section>
  <p id="observation-note" class="workbench-observation" role="status" hidden></p>
  <p id="snapshot-note" class="notice" hidden>These observations belong to the source captured at the start of this run. Build again to use your edits.</p>
 

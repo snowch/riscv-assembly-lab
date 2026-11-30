@@ -1,3 +1,4 @@
+import { renderLiveStepSummary } from "./live-step-summary.js";
 // Copyright © 2026 Christopher Snow
 import { REGISTERS, registerIndex } from "./model.js";
 import { linkedInstruction } from "./debugging.js";
@@ -121,7 +122,7 @@ export function createArithmeticObserver(root,lesson) {
     if(root.hidden||view.stale||!view.build||["Stopped","Error","Finished","Earlier result"].includes(view.badge)){
       build=before=completed=null;
     }
-    if(root.hidden)return;
+    if(root.hidden){renderLiveStepSummary();return;}
     if(view.build!==build&&!view.stale&&!["Stopped","Error","Finished","Earlier result"].includes(view.badge)){
       build=view.build;before=completed=null;
     }
@@ -161,6 +162,23 @@ export function createArithmeticObserver(root,lesson) {
     set($("arithmetic-no-step"),atResult?"Reached inspect_result without an observed single arithmetic step immediately before it.":live?"No arithmetic operand mapping for this pause. Inspect the actual machine instructions using Tools → Debugger.":"Step a mapped arithmetic instruction to compare genuine input and destination values.");
     const evidence=live?derivedBitEvidence(lesson.arithmeticMode,completed)??derivedBitEvidence(lesson.arithmeticMode,pending):null;
     if($("arithmetic-bit-evidence"))renderBitEvidence($("arithmetic-bit-evidence"),evidence);
+    const lastEvidence=live&&completed?derivedBitEvidence(lesson.arithmeticMode,completed):null;
+    let interpretation="";
+    if(lastEvidence?.kind==="word"){
+      const groups=lastEvidence.rows.at(-1).groups;
+      if(groups)interpretation=`Observed high word ${groups.high} · low word ${groups.low} · bit 31 = ${groups.sign}.`;
+    }else if(lastEvidence?.kind==="mask")interpretation=`Actual mask ${lastEvidence.rows[1].hex}; observed low eight bits ${lastEvidence.rows[2].bits}.`;
+    else if(lastEvidence?.kind==="shift")interpretation=`Derived from captured operands: count ${lastEvidence.count}, ${lastEvidence.count} × ${lastEvidence.fill} at ${lastEvidence.side} end.`;
+    else if(lastEvidence?.kind==="compare")interpretation=lastEvidence.reading+" comparison; destination is an ordinary register.";
+    else if(completed?.operation==="sltu")interpretation="Unsigned comparison; destination is an ordinary register, not a flag.";
+    const operands=step=>step.inputs.map(i=>labelRegister(i.name)+" = "+i.value).join("; ");
+    renderLiveStepSummary(live&&!atResult?{
+      current:"Current: "+(current?.text??("PC "+view.pc)),
+      inputs:pending?"Actual inputs: "+operands(pending)+" · old "+labelRegister(pending.destination)+" = "+pending.before:"No mapped arithmetic operands at this pause; use Tools → Debugger.",
+      last:completed?"Last actual step: "+completed.instruction:"",
+      destination:completed?labelRegister(completed.destination)+": "+completed.before+" → "+completed.after:"",
+      interpretation
+    }:null);
     const roles=live&&lesson.arithmeticMode==="overflow"?overflowRoles(view.buildSource,build,pc):{};
     for(const row of root.querySelectorAll("[data-number-register],[data-result-register]")){
       const reg=row.dataset.numberRegister??row.dataset.resultRegister;

@@ -1,3 +1,4 @@
+import { renderLiveStepSummary } from "./live-step-summary.js";
 // Copyright © 2026 Christopher Snow
 import { REGISTERS } from './model.js';
 import { registerReading } from './number-readings.js';
@@ -52,7 +53,7 @@ export function mountBranchReference(root,lesson){
   const set=(id,value)=>{const node=$(id);if(node.textContent!==value)node.textContent=value;};
   let atDone=false;
   return view=>{
-    const observation=observe(view);root.hidden=!observation.active;if(root.hidden)return;
+    const observation=observe(view);root.hidden=!observation.active;if(root.hidden){renderLiveStepSummary();return;}
     const done=Boolean(observation.atDone);
     if(done!==atDone){atDone=done;root.toggleAttribute('data-at-result',done);$('branch-path-detail').open=!done;const editor=root.parentElement.querySelector('.editor-panel');if(done)root.parentElement.insertBefore(root,editor);else editor.after(root);}
     $('branch-result').hidden=!done;
@@ -88,6 +89,14 @@ export function mountBranchReference(root,lesson){
       for(const candidate of ['taken','fall-through'])$('branch-'+candidate).removeAttribute('data-observed');
     }
     for(const [name,key] of [['t0','t0'],['t1','t1'],['x0','zero']])set('branch-register-'+name,observation.live?registerReading(observation.state.registers[key]).hex:'—');
+    const current=observation.live?view.build?.disassembly.find(i=>BigInt(i.address)===observation.pc):null;
+    renderLiveStepSummary(observation.live&&!done?{
+      current:"Current: "+(current?.text??("PC "+address(observation.pc))),
+      inputs:before&&!after?`Actual ${before.instruction.rs1} = ${registerReading(before.state.registers[before.instruction.rs1]).hex}; ${before.instruction.rs2} = ${registerReading(before.state.registers[before.instruction.rs2]).hex}`:"",
+      last:after?"Last captured branch: "+before.instruction.ins.text:"",
+      destination:after?`Actual next PC ${address(after.pc)} · ${after.path==='same'?'same candidate address':after.path==='other'?'different from both decoded candidates':after.path}`:"",
+      interpretation:before&&!after?`Decoded target ${address(before.instruction.target)}; fall-through ${address(before.instruction.fall)}. Neither is observed yet.`:""
+    }:null);
     const targetLine=branchSourceLine(view.source),linked=targetLine==null?null:view.build?.disassembly.find(i=>i.sourceLine-view.build.lineOffset===targetLine);
     const decoded=linked&&decodeBranch(view.build,linked.address);
     const breakpoint=document.getElementById('chapter-breakpoint-status');
