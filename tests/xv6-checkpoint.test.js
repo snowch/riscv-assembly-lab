@@ -104,6 +104,8 @@ test("missing or incompatible snapshot falls back to a pristine cold machine", a
     { metadata: { ...metadata, runtime: "wrong" }, bytes },
     { metadata: { ...metadata, kernel: "wrong" }, bytes },
     { metadata: { ...metadata, disk: "wrong" }, bytes },
+    { metadata: { ...metadata, pc: "bad" }, bytes },
+    { metadata: { ...metadata, pc: "0x1" }, bytes },
   ]) {
     const { vm, restored } = await machine(built.elf, invalid);
     try {

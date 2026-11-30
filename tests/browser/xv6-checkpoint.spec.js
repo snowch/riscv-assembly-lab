@@ -31,3 +31,18 @@ test("missing snapshot falls back to real cold boot, not a fabricated result", a
   await expect(page.locator("#console")).toHaveText("Hello, RISC-V!");
   await expect(page.locator("#serial")).toContainText("xv6 kernel is booting");
 });
+
+test("course debugger restores the checkpoint and steps actual instructions", async ({ page }) => {
+  await page.goto("/lessons/meet-the-machine/");
+  const step = page.locator("#step");
+  await step.click();
+  await expect(page.locator('[data-machine="pc"]')).toHaveText(/^0x[0-9a-f]+$/, { timeout: 45000 });
+  await expect(page.locator("#serial")).toContainText("init: starting sh");
+  await expect(page.locator("#serial")).not.toContainText("xv6 kernel is booting");
+  const entry = BigInt(await page.locator('[data-machine="pc"]').textContent());
+  await step.click();
+  await expect(page.locator('[data-machine="t0"]')).toHaveText("3");
+  await expect(page.locator('[data-machine="pc"]')).toHaveText("0x" + (entry + 4n).toString(16).padStart(16,"0"));
+  await page.locator("#stop").click();
+  await expect(page.locator('[data-machine="pc"]')).toHaveText("—");
+});

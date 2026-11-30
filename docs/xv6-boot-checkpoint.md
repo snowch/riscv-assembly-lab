@@ -25,3 +25,14 @@ From the repository, `node tools/generate-boot-checkpoint.mjs` creates a new che
 `tests/xv6-checkpoint.test.js` builds real edited ELFs, compares genuine cold/checkpoint output and instruction state, writes and reads an actual guest file then verifies it is absent in subsequent runs, checks the save guard after disk I/O, and checks incompatible snapshot fallback. Browser tests exercise successive real runs and cold fallback in desktop/phone layouts. Existing debugger, stop, offline and course tests remain applicable.
 
 This is a functional emulator, not a cycle-accurate hardware timing model. Any reported startup times are wall-clock observations on the testing machine, not architectural processor timing.
+
+### Startup benchmark
+
+Run `node tools/benchmark-boot-checkpoint.mjs`. It initializes the same WASM runtime once, warms both paths, then alternates five runs apiece on the actual release kernel and pristine filesystem, timing creation/restore through the real shell prompt. On the implementation environment (Node 24, 2026-11-30 UTC):
+
+| Path | Five elapsed samples (ms) | Median |
+|---|---|---:|
+| Cold xv6 | 1208, 1164, 1130, 1166, 1216 | 1166 ms |
+| Restored checkpoint | 696, 667, 671, 640, 655 | 667 ms |
+
+The measured boot-to-shell reduction was 499 ms (43%). This does not include assembly/linking, WebAssembly instantiation, shell command entry or learner execution and is not a user-device guarantee.

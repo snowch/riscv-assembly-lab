@@ -27,14 +27,21 @@ export async function createXv6(runtime, { kernel, disk, runtimeBytes, checkpoin
       const { metadata, bytes } = checkpoint;
       if (metadata.schema === 1 && metadata.point === "fsinit" &&
           metadata.bytes === bytes.byteLength && bytes.byteLength <= 4 * 1024 * 1024 &&
+          typeof metadata.pc === "string" && /^0x[0-9a-f]+$/i.test(metadata.pc) &&
           runDisk.byteLength === disk.byteLength &&
           metadata.checkpoint === await hash(bytes) &&
           metadata.kernel === await hash(kernel) &&
           metadata.disk === await hash(disk) &&
           metadata.runtime === await hash(runtimeBytes)) {
+        const expectedPc = BigInt(metadata.pc);
         const vm = runtime.WasmRiscv.restore_boot_checkpoint(bytes, runDisk);
-        if (vm.read_pc() === BigInt(metadata.pc)) return { vm, restored: true };
-        vm.free();
+        let keep = false;
+        try {
+          keep = vm.read_pc() === expectedPc;
+          if (keep) return { vm, restored: true };
+        } finally {
+          if (!keep) vm.free();
+        }
       }
     }
   } catch {
