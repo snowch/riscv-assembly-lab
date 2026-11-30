@@ -80,6 +80,22 @@
     "unit": "2.2"
   },
   {
+    "id": "add-subtract",
+    "title": "Add, subtract and keep the bits that fit",
+    "summary": "Observe register and immediate arithmetic, the effect of writing to x0 and fixed-width results.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.3"
+  },
+  {
+    "id": "carry-overflow",
+    "title": "Detect carry and signed overflow without flags",
+    "summary": "Compute unsigned carry and signed-range overflow as ordinary register values.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.4"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",

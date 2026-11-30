@@ -6,6 +6,7 @@ const choices = [5, 15, 30, 60],
   introKey = "riscv-assembly-lab:runner-intro:1";
 let port,
   host,
+  retiring,
   sequence = 0,
   phase = "Stopped",
   ready = false,
@@ -80,8 +81,26 @@ function render(state = { phase, ready, busy }) {
     ? "Stop code and free memory"
     : "Free memory";
   window.dispatchEvent(new CustomEvent("code-runner-state", { detail: state }));
-  if (!ready && phase.startsWith("Stopped") && wasActive)
+  if (!ready && phase.startsWith("Stopped") && wasActive && !retiring)
     window.dispatchEvent(new Event("runner-free"));
+}
+function closeConnection(connection) {
+  if (connection !== port) return;
+  for (const job of requests.values()) {
+    clearTimeout(job.timer);
+    job.reject(new DOMException("Runner stopped", "AbortError"));
+  }
+  requests.clear();
+  port?.close?.();
+  host?.terminate?.();
+  port = undefined;
+  host = undefined;
+  if (retiring?.connection === connection) {
+    const pending = retiring;
+    retiring = undefined;
+    clearTimeout(pending.timer);
+    pending.resolve();
+  }
 }
 function connect() {
   if (port) return;
@@ -99,17 +118,11 @@ function connect() {
     render({ phase: "Could not start", ready: false, busy: false });
     throw Object.assign(error, { runtimeLoad: true });
   }
+  const connection = port;
   port.onmessage = ({ data }) => {
+    if (connection !== port) return;
     if (data.closed) {
-      for (const job of requests.values()) {
-        clearTimeout(job.timer);
-        job.reject(new DOMException("Runner stopped", "AbortError"));
-      }
-      requests.clear();
-      port?.close?.();
-      host?.terminate?.();
-      port = undefined;
-      host = undefined;
+      closeConnection(connection);
       return;
     }
     if (data.state) {
@@ -126,6 +139,8 @@ function connect() {
     } else job.resolve(data.result);
   };
   port.onmessageerror = () => {
+    if (connection !== port) return;
+    if (retiring?.connection === connection) { render({ phase: "Stopped", ready: false, busy: false }); closeConnection(connection); return; }
     for (const job of requests.values()) {
       clearTimeout(job.timer);
       job.reject(
@@ -139,6 +154,12 @@ function connect() {
     runtimeRecovery.open();
   };
   host.onerror = (event) => {
+    if (connection !== port) return;
+    if (retiring?.connection === connection) {
+      event.preventDefault?.();
+      render({ phase: "Stopped", ready: false, busy: false });
+      closeConnection(connection); return;
+    }
     const required = [...requests.values()].some((job) =>
       ["prepare", "acquire"].includes(job.action),
     );
@@ -159,6 +180,13 @@ function connect() {
   request("idle", { minutes }).catch(() => {});
 }
 function request(action, data = {}) {
+  // A free request is acknowledged before the host's close notification.
+  // A retry must never acquire the retiring host or be cancelled by its
+  // subsequent close event. Old release/phase messages have no new owner.
+  if (retiring && action !== "free") {
+    if (action === "release" || action === "phase") return Promise.resolve();
+    return retiring.promise.then(() => request(action, data));
+  }
   connect();
   const id = ++sequence;
   return new Promise((resolve, reject) => {
@@ -222,9 +250,29 @@ export const runnerPhase = (value) =>
   port && request("phase", { phase: value }).catch(() => {});
 export const runnerStatus = () => ({ phase, ready, busy });
 export async function freeRunner() {
+  if (retiring) {
+    window.dispatchEvent(new Event("runner-free"));
+    return retiring.promise;
+  }
+  if (!port) {
+    window.dispatchEvent(new Event("runner-free"));
+    render({ phase: "Stopped", ready: false, busy: false });
+    return;
+  }
+  const connection = port;
+  let resolve;
+  const promise = new Promise(done => { resolve = done; });
+  const close = () => {
+    if (port !== connection) return;
+    render({ phase: "Stopped", ready: false, busy: false });
+    closeConnection(connection);
+  };
+  retiring = { connection, promise, resolve, timer: setTimeout(close, 5000) };
+  // Mark the locally requested retirement before notifying active sessions.
+  // The subsequent Stopped state is an acknowledgement, not a new cancel.
   window.dispatchEvent(new Event("runner-free"));
-  if (port) await request("free");
-  else render({ phase: "Stopped", ready: false, busy: false });
+  try { await request("free"); } catch { close(); }
+  return promise;
 }
 button.onclick = () => {
   origin = button;

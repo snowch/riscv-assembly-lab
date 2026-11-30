@@ -27,13 +27,14 @@ export class Session {
       if (epoch !== this.epoch)
         throw new DOMException("Run cancelled", "AbortError");
     } catch (error) {
-      this.preparing = false;
-      if (epoch === this.epoch)
+      if (epoch === this.epoch) {
+        this.preparing = false;
         this.onEvent({
           type: error.name === "AbortError" ? "stopped" : "error",
           message: error.message,
           runtimeLoad: !!error.runtimeLoad,
         });
+      }
       throw error;
     }
     this.preparing = false;

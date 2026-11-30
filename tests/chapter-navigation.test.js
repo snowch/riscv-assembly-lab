@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { loadLessons } from "../tools/course-data.js";
 const site=new URL("../site/",import.meta.url);
 const read=path => readFile(new URL(path,site),"utf8");
-const chapterTwo=["read-bits","one-pattern-two-readings"];
+const chapterTwo=["read-bits","one-pattern-two-readings","add-subtract","carry-overflow"];
 const opening=[
   "hello-world","meet-the-machine","source-to-machine","program-structure",
   "add-inside-processor","focus-on-instructions","write-your-own-program","take-program-outside",
@@ -17,9 +17,9 @@ test("the canonical course catalogue contains all eight ordered opening routes a
   assert.equal(new Set(catalogue.map(x=>x.id)).size,catalogue.length);
   assert.deepEqual(catalogue.slice(0,8).map(x=>x.unit),opening.map((_,i)=>`1.${i+1}`));
   assert.ok(catalogue.slice(0,8).every(x=>x.module==="chapter-1" && x.moduleTitle==="Chapter 1 — Meet the machine"));
-  assert.deepEqual(catalogue.slice(8,10).map(x=>x.unit),["2.1","2.2"]);
-  assert.ok(catalogue.slice(8,10).every(x=>x.module==="chapter-2"));
-  assert.ok(catalogue.slice(10).every(x=>x.legacy));
+  assert.deepEqual(catalogue.slice(8,12).map(x=>x.unit),["2.1","2.2","2.3","2.4"]);
+  assert.ok(catalogue.slice(8,12).every(x=>x.module==="chapter-2"));
+  assert.ok(catalogue.slice(12).every(x=>x.legacy));
   const routeDirs=(await readdir(new URL("lessons/",site),{withFileTypes:true})).filter(x=>x.isDirectory()).map(x=>x.name);
   assert.deepEqual(routeDirs.sort(),catalogue.map(x=>x.id).sort());
   const home=await read("index.html");

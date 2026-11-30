@@ -1,3 +1,4 @@
+import { chapterStartLine } from "./arithmetic-observation.js";
 // Copyright © 2026 Christopher Snow
 import { Session } from "./session.js";
 import { DebuggerPanel } from "./debugger.js";
@@ -125,8 +126,13 @@ export function createWorkbench(
     activity === "challenge" ? lesson.challenge.cases[caseIndex] : {};
   const fingerprint = () => JSON.stringify([source.value, activity, caseIndex]);
   function selectedBreakpoints(selection = debuggerPanel.getBreakpoints()) {
-    return ((isIndependent() && $("independent-breakpoint").checked) || (isChapterDraft() && $("chapter-breakpoint").checked))
-      ? { ...selection, symbols: [resultLabel] } : selection;
+    if ((isIndependent() && $("independent-breakpoint").checked) || (isChapterDraft() && $("chapter-breakpoint").checked))
+      return { ...selection, symbols: [resultLabel] };
+    if(isChapterDraft() && lesson.chapterStartBreakpoint && $("chapter-start-breakpoint")?.checked){
+      const line=chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
+      if(line!==null)return {...selection,lines:[...(selection.lines??[]),line]};
+    }
+    return selection;
   }
   function updateIndependentDraft() {
     if (!isIndependent()) return;
@@ -294,6 +300,8 @@ export function createWorkbench(
     onView({
       program,
       source: source.value,
+      activity,
+      chapterStart: Boolean(isChapterDraft() && $("chapter-start-breakpoint")?.checked),
       context: lesson,
       build: builtInfo,
       buildSource: builtSource,
@@ -373,7 +381,10 @@ export function createWorkbench(
     $("stop").disabled = !busy && !paused && !batch;
     source.readOnly = batch;
     if (isIndependent()) $("independent-breakpoint").disabled = busy || batch;
-    if (isChapterDraft()) $("chapter-breakpoint").disabled = busy || batch;
+    if (isChapterDraft()) {
+      $("chapter-breakpoint").disabled = busy || batch;
+      if ($("chapter-start-breakpoint")) $("chapter-start-breakpoint").disabled = busy || batch;
+    }
     if ($("prediction")) $("prediction").readOnly = busy || paused || batch;
     document
       .querySelectorAll("#case-picker button, #case-results button")
@@ -1308,6 +1319,10 @@ export function createWorkbench(
       saveDraft();
       independentEditorStates.set(activity, source.draftState);
       activity = next;
+      if (isChapterDraft() && lesson.chapterStartBreakpoint) {
+        $("chapter-start-breakpoint").checked = next === "explore";
+        $("chapter-breakpoint").checked = next !== "explore";
+      }
       restoreUndo();
       const nextSource = restoreDraft(draftStarter());
       const previous = independentEditorStates.get(activity);
@@ -1339,7 +1354,10 @@ export function createWorkbench(
     if (isIndependent()) session.setBreakpoints(selectedBreakpoints());
   });
   $("chapter-breakpoint")?.addEventListener("change", () => {
-    if (isChapterDraft()) session.setBreakpoints(selectedBreakpoints());
+    if (isChapterDraft()) { session.setBreakpoints(selectedBreakpoints()); publishView(); }
+  });
+  $("chapter-start-breakpoint")?.addEventListener("change", () => {
+    if (isChapterDraft()) { session.setBreakpoints(selectedBreakpoints()); publishView(); }
   });
   for(const button of document.querySelectorAll("[data-chapter-draft]"))
     button.addEventListener("click", () => switchIndependentDraft(button.dataset.chapterDraft));

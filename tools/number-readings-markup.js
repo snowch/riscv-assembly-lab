@@ -30,13 +30,14 @@ export function scratchMarkup(lesson) {
 }
 export function chapterSourceControls(lesson) {
   return `<section id="chapter-draft-controls" aria-label="Complete program activities">
-    <label><input id="chapter-breakpoint" type="checkbox" checked> Pause at <code>inspect_result</code></label>
+    ${lesson.chapterStartBreakpoint?`<fieldset class="chapter-breakpoints"><legend>Pause at</legend><label><input id="chapter-start-breakpoint" name="chapter-breakpoint-mode" type="radio" checked> ${escape(lesson.chapterStartBreakpoint.label)}</label><label><input id="chapter-breakpoint" name="chapter-breakpoint-mode" type="radio"> At <code>inspect_result</code></label></fieldset>`:'<label><input id="chapter-breakpoint" type="checkbox" checked> Pause at <code>inspect_result</code></label>'}
     <p id="chapter-breakpoint-status" role="status">Build to resolve this label.</p>
     <div class="chapter-draft-buttons"><button type="button" data-chapter-draft="explore" disabled>Return to example</button>${Object.entries(lesson.chapterDrafts).map(([key,draft])=>`<button type="button" data-chapter-draft="${key}">${escape(draft.buttonLabel ?? "Open "+draft.title.toLowerCase())}</button>`).join("")}</div>
     <p id="chapter-active-task" hidden></p>
   </section>`;
 }
 export function numberObservationMarkup(lesson) {
+  if(lesson.arithmeticMode)return arithmeticObservationMarkup(lesson);
   return `<section id="number-observation" class="number-observation" aria-labelledby="number-observation-heading">
     <h2 id="number-observation-heading">Actual RV64 register readings</h2>
     <p>All hexadecimal digits show the full 64-bit pattern (XLEN = 64). The low-byte inset shows only the lowest eight of those bits.</p>
@@ -49,10 +50,27 @@ export function numberObservationMarkup(lesson) {
     ${lesson.numberReadings==="signed"?'<h3>Linked XORI instructions (GNU objdump, aliases disabled)</h3><pre id="number-disassembly">Build to inspect the linked instructions.</pre>':""}
   </section>`;
 }
+function arithmeticObservationMarkup(lesson) {
+  return `<section id="number-observation" class="number-observation arithmetic-observation" aria-labelledby="number-observation-heading">
+    <h2 id="number-observation-heading">Actual RV64 arithmetic observations</h2>
+    <p id="number-observation-status" role="status">Start debugging at the selected breakpoint.</p>
+    <p id="arithmetic-active-source"></p>
+    <h3>Single machine step</h3><p>Inputs and the old destination are read at the actual pause before the instruction. The last step shows the destination observed afterwards. Continue does not invent intermediate steps.</p>
+    <p id="arithmetic-no-step">Step a mapped arithmetic instruction to compare genuine values.</p>
+    <table class="arith-step-table"><thead><tr><th scope="col">Instruction</th><th scope="col">Actual inputs</th><th scope="col">Destination before → after</th></tr></thead><tbody id="arithmetic-step-rows"></tbody></table>
+    <h3>Actual register readings at this pause</h3>
+    <table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody>
+      ${lesson.observe.map(reg=>`<tr data-number-register="${reg}"><th scope="row"><code>${reg==="zero"?"x0":reg}</code><span data-register-role hidden></span></th><td><code data-read="hex">—</code><div>Unsigned <code data-read="unsigned">—</code></div><div>Signed <code data-read="signed">—</code></div></td></tr>`).join("")}</tbody></table>
+    ${lesson.arithmeticMode==="overflow"?'<section id="arithmetic-reference" hidden><h3>Mathematical reference (not observed CPU state)</h3><p>Calculated from the current two observed input patterns; compare with the actual sum and ordinary register indicators.</p><p id="arithmetic-reference-values"></p></section>':""}
+  </section>`;
+}
+export function caseTable(columns,rows,caption="Try these fresh inputs") {
+  return `<table class="chapter-cases"><caption>${escape(caption)}</caption><thead><tr>${columns.map(c=>`<th scope="col">${escape(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td><code>${escape(cell)}</code></td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
 export function numberPracticeMarkup(lesson, keyFilter) {
   return Object.entries(lesson.chapterDrafts).filter(([key])=>keyFilter===undefined || key===keyFilter).map(([key,draft])=>`<section class="next-step" id="chapter-${key}"><div><h2>${escape(draft.title)}</h2><p>${escape(draft.task)}</p>
-    ${draft.cases?`<p>Open the exercise draft. Edit the explicit first immediate for each case, then leave Pause at inspect_result selected and choose Start debugging. At the pause, compare t0 to the input and t2 to the full expected result. Choose Continue to finish before the next case.</p>
-    <table class="chapter-cases"><caption>Try these fresh inputs</caption><thead><tr><th scope="col">Input t0 (unchanged)</th><th scope="col">Expected t2</th></tr></thead><tbody>${draft.cases.map(([input,result])=>`<tr><td><code>${input}</code></td><td><code>${result}</code></td></tr>`).join("")}</tbody></table><details><summary>A hint</summary><p>${escape(draft.hint)}</p></details>`:""}
+    ${draft.cases?`<p>${escape(draft.caseInstructions??"Open the exercise draft. Edit the explicit first immediate for each case, then leave Pause at inspect_result selected and choose Start debugging. At the pause, compare t0 to the input and t2 to the full expected result. Choose Continue to finish before the next case.")}</p>
+    ${caseTable(draft.caseColumns??["Input t0 (unchanged)","Expected t2"],draft.cases)}<details><summary>A hint</summary><p>${escape(draft.hint)}</p></details>`:""}
     <p><button type="button" data-chapter-draft="${key}">${escape(draft.buttonLabel ?? "Open "+draft.title.toLowerCase())}</button> <a href="#workbench">Return to the code workbench</a></p></div>
   </section>`).join("");
 }
