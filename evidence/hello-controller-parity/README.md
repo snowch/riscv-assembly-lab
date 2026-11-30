@@ -36,3 +36,23 @@ These fixtures use the pre-existing stable visible labels and test hooks. A cand
 ## Baseline results
 
 30 November 2026: all six tests passed (37.5 s), with six actual stdout executions across online and offline cases, exact source downloads, and preserved unrelated data/progress. Build: 82 lessons, 18 modules, 331 verified payload files. Original main CI and deployment had already passed ([exact main workflow](https://github.com/snowch/riscv-assembly-lab/actions/runs/46499337728)); no candidate CI is claimed for this evidence-only branch. The earlier five-case preliminary run also passed, before the offline case was added. The final six-case log and exact manifest are retained.
+
+## Real release-to-release upgrade baseline
+
+A separate follow-up test creates the entire old learner profile via the actual old website UI, without seeding localStorage or injecting runtime output. The old release is main `27489088735ec828db4b186b80becb883bf86069`, release `698dd482f38b8dfd588457cac7ff2dcd1df798183ab5109be2ff8dd4a4eb5d78`; the current baseline is merged Phase A above. Both manifests are archived. The dynamic localhost server serves the exact built trees and switches the active release on the same origin; immutable older versioned assets remain accessible. Chromium uses real service workers, actual offline-download/update/restart controls and identical browser context/storage, with no mocked runtime or user storage values.
+
+1. In the old release, start fresh, edit and actually run `Assembly works!`, enter a different saved source, restore starter and assert actual raw durable draft and undo bytes. In another real old lesson edit an independent draft, mark the lesson complete using its existing UI, and check both completion IDs.
+2. Save the old release, switch server root, use the real update/restart controls, verify both tabs now have the new release ID. Check old Hello draft and Undo restore, unrelated lesson source and progress, and browser completion.
+3. Disconnect, reload, undo restore, export exact original bytes as `hello.s`, actually execute the recovered source (`Recovered old draft\n` stdout), then reload offline and verify the consumed undo, retained draft, and historical progress.
+
+Reproduce with two built release trees:
+
+```sh
+PARITY_LEGACY_SITE=/path/to/old/.build/site PARITY_SITE=/path/to/new/.build/site \
+  CHROMIUM_PATH=/usr/bin/chromium npx playwright test \
+  --config evidence/hello-controller-parity/release-upgrade.config.mjs
+```
+
+Final result: **1 passed (42.3s)**, two actual xv6 executions across the two releases, two tabs upgraded at the same origin, both course completion IDs and unrelated source preserved, legacy Undo restore and exact offline source download succeeded. [Immediately after upgrade](upgraded-undo.png) and [recovered real offline output](offline-recovered-output.png) are unscaled viewport evidence; full console log in [real-release-upgrade.log](real-release-upgrade.log).
+
+This is a real browser-profile and software-release upgrade, but both baseline releases still use the legacy Hello output controller. It is a qualified baseline/portable test for the actual Stage B controller candidate, **not** evidence that controller migration has been implemented or accepted. Future candidate should run this exact old-to-new path and six seeded baseline tests against the migrated controller; keep exact #51 recovery/stop/stale regressions. No changes to product code, route, UI or scope.
