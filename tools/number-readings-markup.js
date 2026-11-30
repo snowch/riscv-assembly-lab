@@ -30,7 +30,7 @@ export function scratchMarkup(lesson) {
 }
 export function chapterSourceControls(lesson) {
   return `<section id="chapter-draft-controls" aria-label="Complete program activities">
-    ${lesson.chapterStartBreakpoint?`<fieldset class="chapter-breakpoints"><legend>Pause at</legend><label><input id="chapter-start-breakpoint" name="chapter-breakpoint-mode" type="radio" checked> ${escape(lesson.chapterStartBreakpoint.label)}</label><label><input id="chapter-breakpoint" name="chapter-breakpoint-mode" type="radio"> At <code>inspect_result</code></label></fieldset>`:'<label><input id="chapter-breakpoint" type="checkbox" checked> Pause at <code>inspect_result</code></label>'}
+    ${lesson.chapterStartBreakpoint?`<fieldset class="chapter-breakpoints"><legend>Pause at</legend><label><input id="chapter-start-breakpoint" name="chapter-breakpoint-mode" type="radio" checked> ${escape(lesson.chapterStartBreakpoint.label)}</label><label><input id="chapter-breakpoint" name="chapter-breakpoint-mode" type="radio"> At <code>${escape(lesson.chapterResultLabel??"inspect_result")}</code></label></fieldset>`:'<label><input id="chapter-breakpoint" type="checkbox" checked> Pause at <code>inspect_result</code></label>'}
     <p id="chapter-breakpoint-status" role="status">Build to resolve this label.</p>
     <div class="chapter-draft-buttons"><button type="button" data-chapter-draft="explore" disabled>Return to example</button>${Object.entries(lesson.chapterDrafts).map(([key,draft])=>`<button type="button" data-chapter-draft="${key}">${escape(draft.buttonLabel ?? "Open "+draft.title.toLowerCase())}</button>`).join("")}</div>
     <p id="chapter-active-task" hidden></p>

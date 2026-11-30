@@ -1,3 +1,4 @@
+import { mountBranchReference } from "./branch-observation.js";
 // Copyright © 2026 Christopher Snow
 import { createWorkbench } from "./workbench-controller.js";
 import { setupTheme, renderCompletion } from "./home.js";
@@ -50,7 +51,8 @@ const independentProgram = lesson.id === independentProgramId;
 const instructionLesson = independentProgram || ["source-to-machine", "focus-on-instructions"].includes(lesson.id);
 const programStructure = lesson.id === "program-structure";
 const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
-const arithmeticObserver = lesson.arithmeticMode ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
+const branchObserver = lesson.branchReference ? mountBranchReference(document.getElementById("number-observation"), lesson) : null;
+const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
 const controller = createWorkbench(lesson, {
   messages: independentProgram ? {
     ready: "Write your program in the editor. Select Pause at inspect_result, then choose Start debugging.",
@@ -63,7 +65,8 @@ const controller = createWorkbench(lesson, {
     if (instructionLesson) renderSourceInstructions(view, lesson.id);
     if (programStructure) renderProgramStructure(view);
     renderAdd?.(view);
-    if (arithmeticObserver) arithmeticObserver(view);
+    if (branchObserver) branchObserver(view);
+    else if (arithmeticObserver) arithmeticObserver(view);
     else if (lesson.numberReadings) renderNumberObservation(document.getElementById("number-observation"),view,lesson);
   },
   onDraft: (...args) => manager?.onDraft(...args),

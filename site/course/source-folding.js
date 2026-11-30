@@ -1,10 +1,10 @@
 // Copyright © 2026 Christopher Snow
 export const focusLessonId = "focus-on-instructions";
 
-export function focusRegions(source) {
+export function focusRegions(source, checkpointLabel = "inspect_result") {
   const lines = source.split("\n");
   const entry = lines.findIndex(line => /^\s*_start:\s*(?:#.*)?$/.test(line));
-  const checkpoint = lines.findIndex(line => /^\s*inspect_result:\s*(?:#.*)?$/.test(line));
+  const checkpoint = lines.findIndex(line => line.split("#")[0].trim() === checkpointLabel+":");
   const end = lines.findLastIndex(line => line.trim());
   if (entry < 0 || checkpoint <= entry || checkpoint >= end) return [];
   return [

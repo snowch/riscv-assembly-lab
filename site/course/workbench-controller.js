@@ -1,3 +1,4 @@
+import { branchSourceLine } from "./branch-observation.js";
 import { chapterStartLine } from "./arithmetic-observation.js";
 // Copyright © 2026 Christopher Snow
 import { Session } from "./session.js";
@@ -85,7 +86,7 @@ export function createWorkbench(
   const mountEditor = () =>
     createSourceEditor($("source"), {
       language: lesson.language,
-      foldRegions: supportsFolding() ? focusRegions : undefined,
+      foldRegions: supportsFolding() ? text=>focusRegions(text, lesson.chapterResultLabel) : undefined,
       onFoldsChanged() {
         renderFoldingControls();
         sizeEditor();
@@ -127,10 +128,10 @@ export function createWorkbench(
   const fingerprint = () => JSON.stringify([source.value, activity, caseIndex]);
   function selectedBreakpoints(selection = debuggerPanel.getBreakpoints()) {
     if ((isIndependent() && $("independent-breakpoint").checked) || (isChapterDraft() && $("chapter-breakpoint").checked))
-      return { ...selection, symbols: [resultLabel] };
+      return { ...selection, symbols: [lesson.chapterResultLabel??resultLabel] };
     if(isChapterDraft() && lesson.chapterStartBreakpoint && $("chapter-start-breakpoint")?.checked){
-      const line=chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
-      if(line!==null)return {...selection,lines:[...(selection.lines??[]),line]};
+      const line=lesson.branchReference?branchSourceLine(source.value):chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
+      if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference?{symbols:[lesson.chapterResultLabel]}:{})};
     }
     return selection;
   }
@@ -1320,8 +1321,9 @@ export function createWorkbench(
       independentEditorStates.set(activity, source.draftState);
       activity = next;
       if (isChapterDraft() && lesson.chapterStartBreakpoint) {
-        $("chapter-start-breakpoint").checked = next === "explore";
-        $("chapter-breakpoint").checked = next !== "explore";
+        const start = next === "explore" || Boolean(lesson.chapterDrafts[next]?.startAtBranch);
+        $("chapter-start-breakpoint").checked = start;
+        $("chapter-breakpoint").checked = !start;
       }
       restoreUndo();
       const nextSource = restoreDraft(draftStarter());
@@ -1344,7 +1346,7 @@ export function createWorkbench(
       updateChapterDraft();
       clearState();
       completeSource();
-      status(isChapterDraft() ? draftLabel()+" draft opened. Start stepping or debug at inspect_result." : next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
+      status(isChapterDraft() ? draftLabel()+" draft opened. Start debugging at the selected breakpoint." : next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
       controls();
     });
     source.focus();

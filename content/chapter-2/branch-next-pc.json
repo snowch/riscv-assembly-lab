@@ -1,0 +1,226 @@
+{
+  "id": "branch-next-pc",
+  "module": "chapter-2",
+  "title": "Branch to choose the next instruction",
+  "summary": "Compare operands, choose a path and observe the next program counter (PC).",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "zero"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "branch",
+  "arithmeticMode": "branch",
+  "branchReference": true,
+  "foldSource": true,
+  "chapterResultLabel": "done",
+  "chapterStartBreakpoint": {
+    "instruction": "blt t0,t1,choose_first",
+    "label": "Before branch (then at done)"
+  },
+  "before": [
+    "A conditional branch can change the next PC. BLT compares two signed register values directly; it does not read or write condition flags. The program chooses the signed minimum of two inputs."
+  ],
+  "firstRun": "Leave Before branch (then at done) selected. Choose Start debugging. Predict the next PC from t0 and t1, then choose Step instruction.",
+  "firstObservation": "The linked branch has two candidate addresses: its decoded target and the following instruction (branch PC + 4 for these four-byte instructions). Only after a real step can the actual next PC be compared with those candidates.",
+  "explanation": [
+    "BLT takes the target when the first signed operand is less than the second. Otherwise the next PC is the fall-through address. The branch itself does not write t2; the selected assignment writes the minimum. JAL x0,done skips the other assignment without retaining a return address.",
+    "For 7 and 5, BLT is false, the observed next PC is the fall-through, and t2 is 5 at done. For 3 and 9, BLT is true, the observed next PC is the target, and t2 is 3. Equal operands take the fall-through, which still produces the minimum. The diagram shows decoded addresses and actual observed PCs, not a processor timing model."
+  ],
+  "experiment": {
+    "task": "Edit the two visible ADDI input constants for each worked case. Leave Before branch (then at done) selected, start debugging, predict the path and step. Compare the observed next PC with the decoded target and fall-through. Continue to done and inspect t2, then Continue to finish.",
+    "hint": "BLT is strict signed less-than. The branch target is choose_first. The fall-through selects the second value."
+  },
+  "workedCases": {
+    "columns": [
+      "Input t0",
+      "Input t1",
+      "Expected path",
+      "Minimum t2"
+    ],
+    "rows": [
+      [
+        "7",
+        "5",
+        "Fall-through",
+        "5"
+      ],
+      [
+        "3",
+        "9",
+        "Taken",
+        "3"
+      ],
+      [
+        "5",
+        "5",
+        "Fall-through",
+        "5"
+      ],
+      [
+        "-4",
+        "2",
+        "Taken",
+        "-4"
+      ],
+      [
+        "2",
+        "-4",
+        "Fall-through",
+        "-4"
+      ]
+    ]
+  },
+  "chapterDrafts": {
+    "comparison": {
+      "title": "Other branch comparisons",
+      "buttonLabel": "Open branch comparisons",
+      "sourceFile": "branch-next-pc-comparison.s",
+      "startAtBranch": true,
+      "task": "Use this separate complete program to observe how the same branch choices change with the instruction and input readings. Edit the branch mnemonic, keeping its operands and target. Predict before stepping. This comparison exercise is about the actual next PC, not the minimum result.",
+      "hint": "BEQ takes when equal; BNE when different; BGE when the first signed operand is greater than or equal to the second. BLTU/BGEU compare unsigned patterns. For −1 and 1, signed less-than is true but unsigned less-than is false.",
+      "caseColumns": [
+        "Instruction",
+        "t0",
+        "t1",
+        "Expected path"
+      ],
+      "caseInstructions": "Open the comparison draft. For each row, edit the visible branch mnemonic and both ADDI input constants; leave Before branch (then at done) selected, start debugging and step one actual instruction. Compare the observed next PC with the predicted path. Continue to done, then finish.",
+      "cases": [
+        [
+          "beq",
+          "5",
+          "5",
+          "Taken"
+        ],
+        [
+          "beq",
+          "7",
+          "5",
+          "Fall-through"
+        ],
+        [
+          "bne",
+          "7",
+          "5",
+          "Taken"
+        ],
+        [
+          "bne",
+          "5",
+          "5",
+          "Fall-through"
+        ],
+        [
+          "bge",
+          "7",
+          "5",
+          "Taken"
+        ],
+        [
+          "bge",
+          "3",
+          "9",
+          "Fall-through"
+        ],
+        [
+          "bge",
+          "5",
+          "5",
+          "Taken"
+        ],
+        [
+          "blt",
+          "-1",
+          "1",
+          "Taken"
+        ],
+        [
+          "bltu",
+          "-1",
+          "1",
+          "Fall-through"
+        ],
+        [
+          "bltu",
+          "1",
+          "-1",
+          "Taken"
+        ],
+        [
+          "bgeu",
+          "-1",
+          "1",
+          "Taken"
+        ],
+        [
+          "bgeu",
+          "1",
+          "-1",
+          "Fall-through"
+        ]
+      ]
+    },
+    "exercise": {
+      "title": "Independent minimum repair",
+      "sourceFile": "branch-next-pc-exercise.s",
+      "startAtBranch": true,
+      "task": "The branch has been changed from BLT to BGE. Repair the two assignment paths so the complete program still selects the signed minimum. Keep both inputs unchanged.",
+      "hint": "With BGE, choose_first is reached when t0 is greater than or equal to t1. The taken assignment must now use t1; the fall-through must use t0.",
+      "caseColumns": [
+        "Input t0",
+        "Input t1",
+        "Expected BGE path",
+        "Minimum t2"
+      ],
+      "caseInstructions": "Open the independent exercise. Repair the assignments. Edit the two visible ADDI constants for each fresh case. Start debugging before the branch, predict and step the actual branch, then Continue to done, compare t2 and unchanged inputs, and Continue to finish.",
+      "cases": [
+        [
+          "7",
+          "5",
+          "Taken",
+          "5"
+        ],
+        [
+          "3",
+          "9",
+          "Fall-through",
+          "3"
+        ],
+        [
+          "5",
+          "5",
+          "Taken",
+          "5"
+        ],
+        [
+          "-4",
+          "2",
+          "Fall-through",
+          "-4"
+        ],
+        [
+          "2",
+          "-4",
+          "Taken",
+          "-4"
+        ],
+        [
+          "-7",
+          "-2",
+          "Fall-through",
+          "-7"
+        ]
+      ]
+    }
+  }
+}

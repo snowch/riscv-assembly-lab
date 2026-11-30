@@ -128,6 +128,14 @@
     "unit": "2.8"
   },
   {
+    "id": "branch-next-pc",
+    "title": "Branch to choose the next instruction",
+    "summary": "Compare operands, choose a path and observe the next program counter (PC).",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.9"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",
