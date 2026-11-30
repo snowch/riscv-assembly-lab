@@ -222,10 +222,12 @@ export function createArithmeticObserver(root,lesson) {
           ? "No arithmetic operand mapping for this pause. Inspect the actual machine instructions using Tools → Debugger."
           : "Step a mapped arithmetic instruction to compare genuine input and destination values.");
     }
+    let productVisible = false;
     if (productTracker) {
       const captured = productTracker(build, live ? view.state.registers : null, completed);
       const product = $("multiply-evidence");
-      product.hidden = !live || !(productSlot(pending) || Object.keys(captured).length);
+      productVisible = live && Boolean(productSlot(pending) || Object.keys(captured).length);
+      product.hidden = !productVisible;
       for (const half of product.querySelectorAll("[data-product-half]"))
         set(half, captured[half.dataset.productHalf] ?? "—");
     }
@@ -247,6 +249,9 @@ export function createArithmeticObserver(root,lesson) {
     }
     else if(completed?.operation==="sltu")interpretation="Unsigned comparison; destination is an ordinary register, not a flag.";
     const operands=step=>step.inputs.map(i=>labelRegister(i.name)+" = "+i.value).join("; ");
+    const productInputs = productVisible
+      ? ["t0", "t1"].map(reg => reg + " = " + registerReading(view.state.registers[reg]).hex).join(" · ")
+      : "";
     const jumpSummary = {
       current: "Current PC " + view.pc + " · " + (current?.text ?? "No mapped instruction"),
       inputs: live && isJump
@@ -257,12 +262,15 @@ export function createArithmeticObserver(root,lesson) {
       destination: lastJump ? "Actual next PC " + jumpRowValues(lastJump)[2] + " · " + jumpRowValues(lastJump)[3] : "",
       interpretation: jumpNote || (jump.pending ? "Actual next PC is observed after Step instruction." : ""),
     };
-    renderLiveStepSummary(live && !atResult ? (isJump ? jumpSummary : {
-      current:"Current: "+(current?.text??("PC "+view.pc)),
-      inputs:pending?"Actual inputs: "+operands(pending)+" · old "+labelRegister(pending.destination)+" = "+pending.before:"No mapped arithmetic operands at this pause; use Tools → Debugger.",
+    renderLiveStepSummary(live && (!atResult || productVisible) ? (isJump ? jumpSummary : {
+      current: atResult ? "Paused at inspect_result" : "Current: " + (current?.text ?? ("PC " + view.pc)),
+      inputs:productInputs ? "Actual inputs: " + productInputs
+        : pending ? "Actual inputs: "+operands(pending)+" · old "+labelRegister(pending.destination)+" = "+pending.before
+        : "No mapped arithmetic operands at this pause; use Tools → Debugger.",
       last:completed?"Last actual step: "+completed.instruction:"",
       destination:completed?labelRegister(completed.destination)+": "+completed.before+" → "+completed.after:"",
       interpretation,
+      product: productVisible,
     }) : null);
     const roles=live&&lesson.arithmeticMode==="overflow"?overflowRoles(view.buildSource,build,pc):{};
     for(const row of root.querySelectorAll("[data-number-register],[data-result-register]")){

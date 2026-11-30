@@ -9,12 +9,18 @@ export function renderLiveStepSummary(data=null){
     if(node.textContent!==value)node.textContent=value;
     node.hidden=!value;
   }
+  const productLink=root.querySelector('a[href="#multiply-evidence"]');
+  if(productLink){
+    productLink.hidden=!data?.product;
+    root.querySelector('a[href="#number-observation"]').hidden=Boolean(data?.product);
+  }
 }
-export function liveStepSummaryMarkup(jump = false){
+export function liveStepSummaryMarkup(mode){
+  const jump=mode==="jump";
   return `<section id="chapter-live-step" hidden aria-labelledby="chapter-live-step-heading">
     <h3 id="chapter-live-step-heading">Live machine step</h3>
     <div class="live-step-current"><p data-live-step="current"></p><p data-live-step="inputs"></p></div>
     <div class="live-step-last" aria-live="polite" aria-atomic="true"><p data-live-step="last"></p><p data-live-step="destination"></p></div>
-    <p data-live-step="interpretation"></p><a href="${jump ? "#jump-history" : "#number-observation"}">${jump ? "Jump history" : "Detailed actual observations"}</a>
+    <p data-live-step="interpretation"></p><a href="${jump ? "#jump-history" : "#number-observation"}">${jump ? "Jump history" : "Detailed actual observations"}</a>${mode==="multiply"?'<a href="#multiply-evidence" hidden>View product halves</a>':""}
   </section>`;
 }

@@ -9,7 +9,7 @@ const debug=async page=>{await el(page,'debug').press('Enter');await pause(page)
 const step=async page=>{await el(page,'step').press('Enter');await pause(page);await expect(el(page,'step')).toBeFocused();};
 const finish=async page=>{await el(page,'continue').press('Enter');await expect(badge(page)).toHaveText('Finished',{timeout:45000});await expect(rows(page)).toHaveCount(0);};
 const reg=(page,r)=>page.locator('[data-number-register="'+r+'"] [data-read="signed"]');
-const firstLinkCopy = "This program has not assigned t0 yet. Its old value is not an input to JAL; JAL overwrites it with the address of after_jump.";
+const firstLinkCopy = "Before this JAL, the program had not assigned t0. Its old value is not an input to JAL.";
 async function capture(page, name, info) {
   if (info.project.name !== "desktop") return;
   for (const width of [360, 768, 1024, 1440]) {

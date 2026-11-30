@@ -166,7 +166,9 @@
   border-radius: .5rem;
   padding: .55rem;
   margin-block: .6rem;
+  scroll-margin-block-start: 1rem;
 }
+#multiply-evidence:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #multiply-evidence h3, #multiply-evidence p { margin: .3rem 0; }
 #multiply-evidence p { font-size: .88rem; }
 .multiply-pairs { list-style: none; margin: .55rem 0; padding: 0; }

@@ -16,7 +16,7 @@
     <h3 id="chapter-live-step-heading">Live machine step</h3>
     <div class="live-step-current"><p data-live-step="current"></p><p data-live-step="inputs"></p></div>
     <div class="live-step-last" aria-live="polite" aria-atomic="true"><p data-live-step="last"></p><p data-live-step="destination"></p></div>
-    <p data-live-step="interpretation"></p><a href="#number-observation">Detailed actual observations</a>
+    <p data-live-step="interpretation"></p><a href="#number-observation">Detailed actual observations</a><a href="#multiply-evidence" hidden>View product halves</a>
   </section>
  <p id="observation-note" class="workbench-observation" role="status" hidden></p>
  <p id="snapshot-note" class="notice" hidden>These observations belong to the source captured at the start of this run. Build again to use your edits.</p>
@@ -85,15 +85,10 @@ inspect_result:
   </div></details><section id="step-observations" class="step-observations" hidden><h3>Instruction path</h3><p>The program counter (PC) holds the address of the next machine instruction. Arrows record addresses observed during execution.</p><p id="current-instruction"></p><ol id="trace-list"></ol></section></section>
  </section><div id="workspace-divider" role="separator" tabindex="0" aria-label="Editor width" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="75" aria-valuenow="55"></div><section id="number-observation" class="number-observation arithmetic-observation" aria-labelledby="number-observation-heading">
     <h2 id="number-observation-heading">Actual RV64 arithmetic observations</h2>
-    <section id="arithmetic-result" hidden aria-labelledby="arithmetic-result-heading"><h3 id="arithmetic-result-heading">Actual readings at inspect_result</h3>
-      <table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody><tr data-result-register="t2"><th scope="row"><code>t2</code><span data-register-role hidden></span></th><td><code data-read="hex">—</code><div>Unsigned <code data-read="unsigned">—</code></div><div>Signed <code data-read="signed">—</code></div></td></tr><tr data-result-register="t3"><th scope="row"><code>t3</code><span data-register-role hidden></span></th><td><code data-read="hex">—</code><div>Unsigned <code data-read="unsigned">—</code></div><div>Signed <code data-read="signed">—</code></div></td></tr><tr data-result-register="t4"><th scope="row"><code>t4</code><span data-register-role hidden></span></th><td><code data-read="hex">—</code><div>Unsigned <code data-read="unsigned">—</code></div><div>Signed <code data-read="signed">—</code></div></td></tr><tr data-result-register="t5"><th scope="row"><code>t5</code><span data-register-role hidden></span></th><td><code data-read="hex">—</code><div>Unsigned <code data-read="unsigned">—</code></div><div>Signed <code data-read="signed">—</code></div></td></tr><tr data-result-register="t6"><th scope="row"><code>t6</code><span data-register-role hidden></span></th><td><code data-read="hex">—</code><div>Unsigned <code data-read="unsigned">—</code></div><div>Signed <code data-read="signed">—</code></div></td></tr></tbody></table>
-      <p class="arithmetic-next-action">Choose Continue to finish; stdout is normally empty.</p>
-    </section>
-    <p id="number-observation-status" role="status">Start debugging at the selected breakpoint.</p>
-    <p id="arithmetic-active-source"></p>
-    <section id="multiply-evidence" hidden aria-labelledby="multiply-evidence-heading">
+    <section id="multiply-evidence" hidden tabindex="-1" aria-labelledby="multiply-evidence-heading">
       <h3 id="multiply-evidence-heading">Mathematical 128-bit product</h3>
       <p>Read each pair high:low. The pairs group captured register values. A half appears after you step its instruction.</p>
+      <p>If this program has yet to write a destination, its old value is the register’s incoming state. A dash in the product view means you have yet to capture that half.</p>
       <ul class="multiply-pairs">
         <li>
           <strong>Signed × signed</strong>
@@ -117,6 +112,12 @@ inspect_result:
       </ul>
       <p>Sign-extended word · <code>MULW t6</code> <code data-product-half="mulw">—</code></p>
     </section>
+    <section id="arithmetic-result" hidden aria-labelledby="arithmetic-result-heading"><h3 id="arithmetic-result-heading">Actual readings at inspect_result</h3>
+      <table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody><tr data-result-register="t2"><th scope="row"><code>t2</code><span data-register-role hidden></span></th><td><code data-read="hex">—</code><div>Unsigned <code data-read="unsigned">—</code></div><div>Signed <code data-read="signed">—</code></div></td></tr><tr data-result-register="t3"><th scope="row"><code>t3</code><span data-register-role hidden></span></th><td><code data-read="hex">—</code><div>Unsigned <code data-read="unsigned">—</code></div><div>Signed <code data-read="signed">—</code></div></td></tr><tr data-result-register="t4"><th scope="row"><code>t4</code><span data-register-role hidden></span></th><td><code data-read="hex">—</code><div>Unsigned <code data-read="unsigned">—</code></div><div>Signed <code data-read="signed">—</code></div></td></tr><tr data-result-register="t5"><th scope="row"><code>t5</code><span data-register-role hidden></span></th><td><code data-read="hex">—</code><div>Unsigned <code data-read="unsigned">—</code></div><div>Signed <code data-read="signed">—</code></div></td></tr><tr data-result-register="t6"><th scope="row"><code>t6</code><span data-register-role hidden></span></th><td><code data-read="hex">—</code><div>Unsigned <code data-read="unsigned">—</code></div><div>Signed <code data-read="signed">—</code></div></td></tr></tbody></table>
+      <p class="arithmetic-next-action">Choose Continue to finish; stdout is normally empty.</p>
+    </section>
+    <p id="number-observation-status" role="status">Start debugging at the selected breakpoint.</p>
+    <p id="arithmetic-active-source"></p>
     <details id="arithmetic-details" open><summary>Machine steps and all observed registers</summary>
       <h3>Single machine step</h3><p>Inputs and the old destination are read at the actual pause before the instruction. The last step shows the destination observed afterwards. Continue does not invent intermediate steps.</p>
       <p id="arithmetic-no-step">Step a mapped arithmetic instruction to compare genuine values.</p>

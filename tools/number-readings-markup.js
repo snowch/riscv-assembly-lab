@@ -55,7 +55,7 @@ function arithmeticObservationMarkup(lesson) {
   const registerRows=(registers,attribute)=>registers.map(reg=>`<tr ${attribute}="${reg}"><th scope="row"><code>${reg==="zero"?"x0":reg}</code><span data-register-role hidden></span></th><td><code data-read="hex">—</code><div>Unsigned <code data-read="unsigned">—</code></div><div>Signed <code data-read="signed">—</code></div>${lesson.arithmeticMode==="word"?'<div>High word <code data-read="high">—</code></div><div>Low word <code data-read="low">—</code> · bit 31 <code data-read="sign">—</code></div>':""}</td></tr>`).join("");
   const resultRegisters=lesson.arithmeticResults??(lesson.arithmeticMode==="overflow"?["t2","t3","t4"]:["t2","t3","t4","zero"]);
   return `<section id="number-observation" class="number-observation arithmetic-observation${isJump?" jump-observation":""}" aria-labelledby="number-observation-heading">
-    <h2 id="number-observation-heading">${isJump?"Current jump state":"Actual RV64 arithmetic observations"}</h2>
+    <h2 id="number-observation-heading">${isJump?"Current jump state":"Actual RV64 arithmetic observations"}</h2>${lesson.arithmeticMode === "multiply" ? multiplyEvidenceMarkup() : ""}
     <section id="arithmetic-result" hidden aria-labelledby="arithmetic-result-heading"><h3 id="arithmetic-result-heading">Actual readings at inspect_result</h3>
       <table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody>${registerRows(resultRegisters,"data-result-register")}</tbody></table>
       <p class="arithmetic-next-action">Choose Continue to finish; stdout is normally empty.</p>
@@ -67,7 +67,7 @@ function arithmeticObservationMarkup(lesson) {
       <p id="jump-active-next"></p>
       <p id="jump-active-values"></p>
       <p id="jump-first-link-note" hidden>${escape(lesson.firstLinkNote)}</p>
-    </section>` : ""}${lesson.arithmeticMode === "multiply" ? multiplyEvidenceMarkup() : ""}
+    </section>` : ""}
     <details id="arithmetic-details" open><summary>${isJump ? "All current register readings" : "Machine steps and all observed registers"}</summary>
       ${isJump ? "" : `<h3>Single machine step</h3><p>Inputs and the old destination are read at the actual pause before the instruction. The last step shows the destination observed afterwards. Continue does not invent intermediate steps.</p>
       <p id="arithmetic-no-step">Step a mapped arithmetic instruction to compare genuine values.</p>
@@ -88,9 +88,10 @@ function multiplyEvidenceMarkup() {
     ["Signed × unsigned", "mulhsu", "MULHSU t5"],
   ];
   return `
-    <section id="multiply-evidence" hidden aria-labelledby="multiply-evidence-heading">
+    <section id="multiply-evidence" hidden tabindex="-1" aria-labelledby="multiply-evidence-heading">
       <h3 id="multiply-evidence-heading">Mathematical 128-bit product</h3>
       <p>Read each pair high:low. The pairs group captured register values. A half appears after you step its instruction.</p>
+      <p>If this program has yet to write a destination, its old value is the register’s incoming state. A dash in the product view means you have yet to capture that half.</p>
       <ul class="multiply-pairs">
         ${pairs.map(([label, op, instruction]) => `<li>
           <strong>${label}</strong>

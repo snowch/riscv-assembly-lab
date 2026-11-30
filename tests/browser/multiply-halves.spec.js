@@ -1,11 +1,12 @@
 // Copyright © 2026 Christopher Snow
 import { expect, test } from "@playwright/test";
-import { fillSource } from "./editor-helpers.js";
+import { fillSource, openTools } from "./editor-helpers.js";
 import { setTheme } from "./theme-control.js";
 
 const el = (page, id) => page.locator("#" + id);
 const half = (page, op) => page.locator(`[data-product-half="${op}"]`);
 const result = (page, reg) => page.locator(`[data-result-register="${reg}"] [data-read="hex"]`);
+const productLink = page => el(page, "chapter-live-step").getByRole("link", {name: "View product halves"});
 const hex = value => "0x" + BigInt.asUintN(64, BigInt(value)).toString(16).padStart(16, "0");
 const pause = {timeout: 45000};
 const inputs = (source, a, b) => source.replace(/li t0,[^\n]+/, "li t0," + a).replace(/li t1,[^\n]+/, "li t1," + b);
@@ -35,6 +36,8 @@ async function capture(page, info, stage) {
         const toolbar = box(".build-toolbar");
         const live = box("#chapter-live-step-heading");
         const result = box("#arithmetic-result-heading");
+        const product = box("#multiply-evidence-heading");
+        const summary = box("#chapter-live-step");
         const values = [...document.querySelectorAll("[data-product-half], .multiply-cases td code")];
         const unreadable = values.filter(value => {
           const rects = value.getClientRects();
@@ -47,17 +50,23 @@ async function capture(page, info, stage) {
           overflow: document.documentElement.scrollWidth > innerWidth,
           unreadable,
           liveGap: live.height ? live.top - toolbar.bottom : null,
-          resultGap: result.height ? result.top - toolbar.bottom : null,
+          detailGap: summary.height && product.height ? product.top - summary.bottom : null,
+          productFirst: !result.height || product.bottom < result.top,
         };
       });
       console.log(`multiply ${stage} ${width} ${theme} ${JSON.stringify(geometry)}`);
       expect(geometry.overflow).toBe(false);
       expect(geometry.unreadable).toEqual([]);
+      expect(geometry.productFirst).toBe(true);
       if (width <= 768) {
-        const gap = stage === "result" || stage === "high-bit" ? geometry.resultGap : geometry.liveGap;
-        expect(gap).not.toBeNull();
-        expect(gap).toBeGreaterThanOrEqual(0);
-        expect(gap).toBeLessThan(180);
+        expect(geometry.liveGap).not.toBeNull();
+        expect(geometry.liveGap).toBeGreaterThanOrEqual(0);
+        expect(geometry.liveGap).toBeLessThan(180);
+        if (stage === "result" || stage === "high-bit") {
+          expect(geometry.detailGap).not.toBeNull();
+          expect(geometry.detailGap).toBeGreaterThanOrEqual(0);
+          expect(geometry.detailGap).toBeLessThan(180);
+        }
       }
       await page.screenshot({path: `.artifacts/chapter2-multiply-${stage}-${width}-${theme}.png`, fullPage: true});
     }
@@ -76,6 +85,9 @@ test("2.12 shows actual high and low halves incrementally, including a high-bit 
   await expect(el(page, "chapter-start-breakpoint")).toBeChecked();
   await start(page);
   await expect(el(page, "multiply-evidence")).toBeVisible();
+  await expect(el(page, "multiply-evidence")).toContainText("its old value is the register’s incoming state");
+  await expect(el(page, "multiply-evidence").getByRole("listitem")).toHaveCount(3);
+  await expect(el(page, "arithmetic-step-rows")).toContainText("Not yet executed");
   for (const op of ops) await seeHalves(page, op, "—");
   await capture(page, info, "before");
   const expected = [-6n, -1n, 2n, -1n, -6n];
@@ -84,10 +96,20 @@ test("2.12 shows actual high and low halves incrementally, including a high-bit 
     await seeHalves(page, op, hex(expected[index]));
     for (const pending of ops.slice(index + 1)) await seeHalves(page, pending, "—");
     if (op === "mul") await capture(page, info, "low");
+    if (op === "mulh") await capture(page, info, "before-unsigned-high");
     if (op === "mulhu") await capture(page, info, "unsigned-high");
   }
   for (const [i, value] of expected.entries()) await expect(result(page, "t" + (i + 2))).toHaveText(hex(value));
   await capture(page, info, "result");
+  if (info.project.name === "phone") {
+    await expect(el(page, "chapter-live-step").locator('[data-live-step="inputs"]')).toHaveText(
+      `Actual inputs: t0 = ${hex(-2n)} · t1 = ${hex(3n)}`,
+    );
+    await expect(el(page, "chapter-live-step").locator('[data-live-step="destination"]')).toContainText(hex(-6n));
+    await productLink(page).press("Enter");
+    await expect(el(page, "multiply-evidence")).toBeFocused();
+    await expect(el(page, "multiply-evidence-heading")).toBeInViewport();
+  }
   await finish(page);
 
   await fillSource(page, inputs(starter, "-2", "0x8000000000000000"));
@@ -106,11 +128,32 @@ test("2.12 shows actual high and low halves incrementally, including a high-bit 
   await expect(el(page, "state-badge")).toHaveText("Stopped", pause);
   await expect(el(page, "multiply-evidence")).toBeHidden();
   for (const op of ops) await seeHalves(page, op, "—");
+  await expect(productLink(page)).toBeHidden();
   await el(page, "chapter-breakpoint").check();
   await start(page);
   await expect(result(page, "t4")).toHaveText(hex(2n));
   await expect(el(page, "multiply-evidence")).toBeHidden();
   await finish(page);
+});
+
+test("2.12 Continue to the result does not fill unstepped halves, and Stop clears captures", async ({page}) => {
+  await page.goto("/lessons/multiply-halves/");
+  const source = await el(page, "source").inputValue();
+  const resultLine = source.split("\n").findIndex(line => line.trim() === "inspect_result:") + 2;
+  await openTools(page, "debugger");
+  await page.getByRole("button", {name: `Set breakpoint at source line ${resultLine}`}).click();
+  await start(page);
+  await step(page);
+  await seeHalves(page, "mul", hex(-6n));
+  await el(page, "continue").press("Enter");
+  await expect(result(page, "t4")).toHaveText(hex(2n), pause);
+  await seeHalves(page, "mul", hex(-6n));
+  for (const op of ops.slice(1)) await seeHalves(page, op, "—");
+  await el(page, "stop").press("Enter");
+  await expect(el(page, "state-badge")).toHaveText("Stopped", pause);
+  await expect(el(page, "multiply-evidence")).toBeHidden();
+  await expect(productLink(page)).toBeHidden();
+  for (const op of ops) await seeHalves(page, op, "—");
 });
 
 test("2.12 planted high and word instructions fail distinct real inputs and can be repaired", async ({page}) => {
