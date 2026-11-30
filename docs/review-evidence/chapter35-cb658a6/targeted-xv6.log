@@ -1,0 +1,25 @@
+Genuine xv6 pseudo/link {"first":2047,"second":2048,"datum":"datum_a","callee":"add_one"} LI counts 1 2 datum 11000 callee 10028 link 1001c final t0 2048
+Genuine xv6 pseudo/link {"first":2048,"second":2048,"datum":"datum_a","callee":"add_one"} LI counts 2 2 datum 11000 callee 1002c link 10020 final t0 2049
+Genuine xv6 pseudo/link {"first":-2048,"second":2048,"datum":"datum_a","callee":"add_one"} LI counts 1 2 datum 11000 callee 10028 link 1001c final t0 -2047
+Genuine xv6 pseudo/link {"first":-2049,"second":2048,"datum":"datum_a","callee":"add_one"} LI counts 2 2 datum 11000 callee 1002c link 10020 final t0 -2048
+Genuine xv6 pseudo/link {"first":2047,"second":2048,"datum":"datum_b","callee":"add_one"} LI counts 1 2 datum 11008 callee 10028 link 1001c final t0 2048
+Genuine xv6 pseudo/link {"first":2047,"second":2048,"datum":"datum_a","callee":"add_two"} LI counts 1 2 datum 11000 callee 10030 link 1001c final t0 2049
+Genuine xv6 pseudo/link {"first":2048,"second":-2049,"datum":"datum_b","callee":"add_two"} LI counts 2 2 datum 11008 callee 10034 link 10020 final t0 2050
+Genuine xv6 pseudo/link {"first":-2048,"second":2047,"datum":"datum_a","callee":"add_one"} LI counts 1 1 datum 11000 callee 10024 link 10018 final t0 -2047
+Genuine xv6 pseudo/link {"first":-2049,"second":0,"datum":"datum_b","callee":"add_one"} LI counts 2 1 datum 11008 callee 10028 link 1001c final t0 -2048
+Genuine xv6 pseudo/link {"first":0,"second":4097,"datum":"datum_a","callee":"add_two"} LI counts 1 2 datum 11000 callee 10030 link 1001c final t0 2
+✔ actual same-build object, linked GNU mapping and real xv6 steps for worked and all fresh cases (23651.69358ms)
+Genuine xv6 pseudo/link {"first":2048,"second":-2049,"datum":"datum_a","callee":"add_two"} LI counts 2 2 datum 11000 callee 10034 link 10020 final t0 2050
+Genuine xv6 pseudo/link {"first":2048,"second":-2049,"datum":"datum_b","callee":"add_one"} LI counts 2 2 datum 11008 callee 1002c link 10020 final t0 2049
+✔ defined wrong LA and CALL targets fail the relevant fresh checks, without changing other observed values (4503.293814ms)
+✔ undefined LA symbol really assembles to an unresolved relocation but link rejects it (162.506052ms)
+✔ object capture is opt-in; malformed ELF and invalid relocation references are explicitly rejected (127.84745ms)
+✔ unsupported or ambiguous instruction mapping remains explicit, never fabricates a correspondence (82.997858ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28732.725292

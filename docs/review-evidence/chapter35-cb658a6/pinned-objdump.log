@@ -1,0 +1,146 @@
+built 3632 10032 [
+  {
+    address: 65536,
+    text: 'addi\tt0,zero,2047',
+    sourceLine: 13,
+    sourceFile: '//program.s',
+    bytes: '93 02 f0 7f'
+  },
+  {
+    address: 65540,
+    text: 'lui\tt1,0x1',
+    sourceLine: 14,
+    sourceFile: '//program.s',
+    bytes: '37 13 00 00'
+  },
+  {
+    address: 65544,
+    text: 'addiw\tt1,t1,-2048 # 800 <_start-0xf800>',
+    sourceLine: 14,
+    sourceFile: '//program.s',
+    bytes: '1b 03 03 80'
+  },
+  {
+    address: 65548,
+    text: 'auipc\tt2,0x1',
+    sourceLine: 15,
+    sourceFile: '//program.s',
+    bytes: '97 13 00 00'
+  },
+  {
+    address: 65552,
+    text: 'addi\tt2,t2,-12 # 11000 <datum_a>',
+    sourceLine: 15,
+    sourceFile: '//program.s',
+    bytes: '93 83 43 ff'
+  },
+  {
+    address: 65556,
+    text: 'auipc\tra,0x0',
+    sourceLine: 16,
+    sourceFile: '//program.s',
+    bytes: '97 00 00 00'
+  },
+  {
+    address: 65560,
+    text: 'jalr\tra,20(ra) # 10028 <add_one>',
+    sourceLine: 16,
+    sourceFile: '//program.s',
+    bytes: 'e7 80 40 01'
+  },
+  {
+    address: 65564,
+    text: 'addi\ta0,zero,0',
+    sourceLine: 18,
+    sourceFile: '//program.s',
+    bytes: '13 05 00 00'
+  },
+  {
+    address: 65568,
+    text: 'addi\ta7,zero,2',
+    sourceLine: 19,
+    sourceFile: '//program.s',
+    bytes: '93 08 20 00'
+  },
+  {
+    address: 65572,
+    text: 'ecall',
+    sourceLine: 20,
+    sourceFile: '//program.s',
+    bytes: '73 00 00 00'
+  },
+  {
+    address: 65576,
+    text: 'addi\tt0,t0,1',
+    sourceLine: 22,
+    sourceFile: '//program.s',
+    bytes: '93 82 12 00'
+  },
+  {
+    address: 65580,
+    text: 'jalr\tzero,0(ra)',
+    sourceLine: 23,
+    sourceFile: '//program.s',
+    bytes: '67 80 00 00'
+  },
+  {
+    address: 65584,
+    text: 'addi\tt0,t0,2',
+    sourceLine: 25,
+    sourceFile: '//program.s',
+    bytes: '93 82 22 00'
+  },
+  {
+    address: 65588,
+    text: 'jalr\tzero,0(ra)',
+    sourceLine: 26,
+    sourceFile: '//program.s',
+    bytes: '67 80 00 00'
+  }
+]
+object disassembly 0 
+program.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+0000000000000000 <_start>:
+_start():
+//program.s:13
+   0:	7ff00293          	addi	t0,zero,2047
+//program.s:14
+   4:	00001337          	lui	t1,0x1
+   8:	8003031b          	addiw	t1,t1,-2048 # 800 <add_two+0x7d0>
+//program.s:15
+   c:	00000397          	auipc	t2,0x0
+			c: R_RISCV_PCREL_HI20	datum_a
+  10:	00038393          	addi	t2,t2,0 # c <_start+0xc>
+			10: R_RISCV_PCREL_LO12_I	.L0 
+//program.s:16
+  14:	00000097          	auipc	ra,0x0
+			14: R_RISCV_CALL_PLT	add_one
+  18:	000080e7          	jalr	ra,0(ra) # 14 <_start+0x14>
+
+000000000000001c <inspect_result>:
+inspect_result():
+//program.s:18
+  1c:	00000513          	addi	a0,zero,0
+//program.s:19
+  20:	00200893          	addi	a7,zero,2
+//program.s:20
+  24:	00000073          	ecall
+
+0000000000000028 <add_one>:
+add_one():
+//program.s:22
+  28:	00128293          	addi	t0,t0,1
+//program.s:23
+  2c:	00008067          	jalr	zero,0(ra)
+
+0000000000000030 <add_two>:
+add_two():
+//program.s:25
+  30:	00228293          	addi	t0,t0,2
+//program.s:26
+  34:	00008067          	jalr	zero,0(ra)
+

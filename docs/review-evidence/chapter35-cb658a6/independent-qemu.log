@@ -1,0 +1,2 @@
+Independent native readelf object/linked comparisons: 24 passed
+Independent QEMU pseudo/link executions (including two expected wrong-target exits): 12 passed
