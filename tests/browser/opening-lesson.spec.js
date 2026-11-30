@@ -70,6 +70,7 @@ test("the course starts with a complete xv6 program and checks actual finished o
   await expect(status).toContainText("Practical check complete");
   await page.goto("/");
   await page.locator("#course-contents > summary").click();
+  await page.locator("#chapter-1 > summary").click();
   await expect(page.locator('[data-completion="hello-world"]')).toBeVisible();
 });
 

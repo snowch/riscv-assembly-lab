@@ -44,6 +44,8 @@ The current authoring contract assumes basic C programming and no assembly. The 
 
 ## Reuse and technical constraints
 
+Chapter I navigation is generated from [course-navigation](../../tools/course-navigation.js): eight ordered opening lessons under Chapter 1 — Meet the machine and 60 preserved earlier lessons, with stable lesson URLs and module anchors. Its catalogue is checked against the offline release manifest.
+
 Canonical data are loaded by [course-data](../../tools/course-data.js) and rendered by [build-course](../../tools/build-course.js). Use the checked-in generated site and [release build](../../tools/build-site.mjs) together when validating routes and offline assets. Preserve content copyright and [runtime provenance](../../site/NOTICE.md).
 
 Reuse the [workbench controller](../../site/course/workbench-controller.js), [editor](../../site/course/editor.js), [debugger](../../site/course/debugger.js), [unified layout](../../site/course/unified-layout.js) and [Playground projects](../../site/playground/projects.js). Keep execution and visualization data tied to the actual built source and observed PC. Existing pauses carry registers/bytes and object/disassembly context; model stages need a separate representation. Back/reset semantics require qualified snapshots or deterministic replay. Teach the actual paused observation point. New executable lessons use complete editable source expanded by default, without hidden setup or reporter; same-source folding is optional. Preserve legacy reporter-backed projects and unrelated lessons until migrated, and preserve storage, undo, downloads, cancellation and offline worker release versions.

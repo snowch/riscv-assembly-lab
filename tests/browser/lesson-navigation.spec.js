@@ -44,6 +44,7 @@ test("breadcrumbs provide a compact accessible course menu and reveal the linked
       await expect(page.locator("#course-row-progress")).toHaveCount(0);
       await expect(menu).toBeHidden();
       const heading = await page.locator("h1").boundingBox();
+      await expect(toggle).toBeEnabled();
       await toggle.focus();
       await page.keyboard.press("Enter");
       await expect(menu).toBeVisible();

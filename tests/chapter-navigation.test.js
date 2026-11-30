@@ -1,0 +1,39 @@
+// Copyright © 2026 Christopher Snow
+import assert from "node:assert/strict";
+import { readFile, readdir } from "node:fs/promises";
+import { test } from "node:test";
+import { loadLessons } from "../tools/course-data.js";
+const site=new URL("../site/",import.meta.url);
+const read=path => readFile(new URL(path,site),"utf8");
+const opening=[
+  "hello-world","meet-the-machine","source-to-machine","program-structure",
+  "add-inside-processor","focus-on-instructions","write-your-own-program","take-program-outside",
+];
+test("the canonical course catalogue contains all eight ordered opening routes and every legacy lesson",async()=>{
+  const catalogue=JSON.parse(await read("course/catalog.json"));
+  const legacy=await loadLessons();
+  assert.deepEqual(catalogue.map(x=>x.id),[...opening,...legacy.map(x=>x.id)]);
+  assert.equal(new Set(catalogue.map(x=>x.id)).size,catalogue.length);
+  assert.deepEqual(catalogue.slice(0,8).map(x=>x.unit),opening.map((_,i)=>`1.${i+1}`));
+  assert.ok(catalogue.slice(0,8).every(x=>x.module==="chapter-1" && x.moduleTitle==="Chapter 1 — Meet the machine"));
+  assert.ok(catalogue.slice(8).every(x=>x.legacy));
+  const routeDirs=(await readdir(new URL("lessons/",site),{withFileTypes:true})).filter(x=>x.isDirectory()).map(x=>x.name);
+  assert.deepEqual(routeDirs.sort(),catalogue.map(x=>x.id).sort());
+  const home=await read("index.html");
+  assert.match(home,/id="chapter-1"><summary class="module-heading"><span><strong>Chapter 1 — Meet the machine<\/strong>/);
+  assert.match(home,/Earlier course modules/);
+  for(const lesson of catalogue) {
+    assert.equal([...home.matchAll(new RegExp(`href="\\./lessons/${lesson.id}/"`,"g"))].length,lesson.id==="hello-world"?2:1);
+    assert.equal([...home.matchAll(new RegExp(`data-completion="${lesson.id}"`,"g"))].length,1);
+  }
+  for(const [index,item] of catalogue.entries()){
+    const html=await read(`lessons/${item.id}/index.html`);
+    assert.equal([...html.matchAll(/id="course-toggle"/g)].length,1);
+    assert.match(html,new RegExp(`href="../../#${item.module}"`));
+    assert.match(html,new RegExp(`href="../${item.id}/" aria-current="page"`));
+    const footer=html.match(/<nav class="lesson-navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(footer,item.id);
+    assert.match(footer,index===0?/href="..\/..\/"/:new RegExp(`href="../${catalogue[index-1].id}/"`));
+    assert.match(footer,index===catalogue.length-1?/href="..\/..\/"/:new RegExp(`href="../${catalogue[index+1].id}/"`));
+  }
+});

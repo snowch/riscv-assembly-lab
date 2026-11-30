@@ -1,6 +1,6 @@
 {
   "id": "meet-the-machine",
-  "module": "fundamentals",
+  "module": "chapter-1",
   "title": "Meet the machine",
   "summary": "Step through a complete program and see how each instruction changes the processor’s state.",
   "kind": "program",

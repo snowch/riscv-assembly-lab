@@ -1,9 +1,9 @@
 // Copyright © 2026 Christopher Snow
 import { escape } from "../site/course/html.js";
 
-export function programTransferMarkup(lesson, previous, next) {
+export function programTransferMarkup(lesson, previous, navigation, adjacent) {
   const [download, importSource, observe, edit, reflection] = lesson.steps.map(escape);
-  return `<div class="course-layout"><main id="main" class="program-transfer">
+  return `<div class="course-layout"><main id="main" class="program-transfer">${navigation}
     <div class="intro"><h1>${escape(lesson.title)}</h1><p>${escape(lesson.summary)}</p></div>
     <section aria-labelledby="transfer-heading">
       <h2 id="transfer-heading">Run your program in Playground</h2>
@@ -55,6 +55,6 @@ qemu-system-riscv64 -machine virt -cpu rv64,pmp=false -bios none -kernel kernel 
       <p>Pico 2 is a physical microcontroller with RV32 RISC-V cores when booted in RISC-V mode. Your current program targets 64-bit RISC-V and xv6. A Pico 2 needs a board-specific firmware image, startup and peripheral code. In the optional hardware track you will build one.</p>
       <p>The original Pico (RP2040) is Arm-only. The standard Pico 2 LED preview requires a separate firmware build and board verification. No board is needed for this chapter.</p>
     </details>
-    <nav class="lesson-navigation" aria-label="Lesson navigation"><a href="../${previous.id}/"><span>← Previous lesson</span>${escape(previous.title)}</a><a href="../${next.id}/"><span>Next lesson →</span>${escape(next.title)}</a></nav>
+    ${adjacent}
   </main></div>`;
 }

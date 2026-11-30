@@ -6,7 +6,7 @@ import { setTheme } from "./theme-control.js";
 test("the machine lesson follows real instruction pauses and clears stale state", async ({ page }, info) => {
   test.setTimeout(120000);
   await page.goto("/lessons/hello-world/");
-  await page.getByRole("link", { name: "Meet the machine" }).click();
+  await page.getByRole("navigation", { name: "Lesson navigation" }).getByRole("link", { name: /Next lesson.*Meet the machine/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Meet the machine");
   const firstAction = page.getByRole("region", { name: "Try it" });
   await expect(firstAction).toContainText("Choose Start stepping");

@@ -1,6 +1,6 @@
 {
   "id": "add-inside-processor",
-  "module": "fundamentals",
+  "module": "chapter-1",
   "title": "Add two numbers inside the processor",
   "summary": "Connect an actual ADD instruction to its registers, machine encoding and a conceptual processor datapath.",
   "kind": "program",

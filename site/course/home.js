@@ -21,7 +21,9 @@ export function setupTheme() {
     } catch {}
   });
 }
+let tabCompletion = null;
 export function completion() {
+  if (tabCompletion) return [...tabCompletion];
   try {
     const value = JSON.parse(
       preference("riscv-assembly-lab:complete:v1") || "[]",
@@ -41,20 +43,30 @@ export function setComplete(id, done) {
       "riscv-assembly-lab:complete:v1",
       JSON.stringify([...ids]),
     );
+    tabCompletion = null;
     return true;
   } catch {
+    tabCompletion = ids;
     return false;
   }
 }
 export function renderCompletion() {
   const ids = new Set(completion());
+  const catalogue = new Set();
   document.querySelectorAll("[data-completion]").forEach((el) => {
+    catalogue.add(el.dataset.completion);
     el.hidden = !ids.has(el.dataset.completion);
   });
   const progress = document.getElementById("course-progress");
-  if (progress)
-    progress.textContent = `${document.querySelectorAll("[data-completion]").length} lessons · ${ids.size} marked complete in this browser.`;
+  if (progress) {
+    const count = [...catalogue].filter(id => ids.has(id)).length;
+    progress.textContent = `${catalogue.size} lessons · ${count} marked complete in this browser.`;
+  }
 }
+window.addEventListener("storage", event => {
+  if (event.key === "riscv-assembly-lab:complete:v1" || event.key === null)
+    renderCompletion();
+});
 if (
   !document.getElementById("lesson-data") &&
   !document.getElementById("playground-data") &&

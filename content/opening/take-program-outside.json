@@ -1,6 +1,6 @@
 {
   "id": "take-program-outside",
-  "module": "fundamentals",
+  "module": "chapter-1",
   "title": "Take your program outside the lesson",
   "summary": "Import your own complete program into Playground and run it independently.",
   "steps": [

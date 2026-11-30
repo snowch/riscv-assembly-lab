@@ -191,6 +191,7 @@ test("completion and independent drafts survive navigation without forcing progr
   await go(page, "addition");
   const contents = page.locator("#course-navigation");
   await expect(contents).toBeHidden();
+  await expect(page.locator("#course-toggle")).toBeEnabled();
   await page.locator("#course-toggle").focus();
   await page.keyboard.press("Enter");
   await expect(contents).toBeVisible();

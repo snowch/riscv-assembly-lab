@@ -22,4 +22,5 @@ export function setupCourseNavigation() {
       button.focus();
     }
   });
+  button.disabled = false;
 }

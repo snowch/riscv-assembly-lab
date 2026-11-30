@@ -1,6 +1,6 @@
 {
   "id": "focus-on-instructions",
-  "module": "fundamentals",
+  "module": "chapter-1",
   "title": "Focus on instructions without hiding the program",
   "summary": "Step through the same complete program with either source view.",
   "kind": "program",

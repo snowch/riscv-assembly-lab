@@ -1,6 +1,6 @@
 {
   "id": "program-structure",
-  "module": "fundamentals",
+  "module": "chapter-1",
   "title": "How a complete program starts and finishes",
   "summary": "Follow how the familiar program's data, entry point and instructions fit together.",
   "kind": "program",

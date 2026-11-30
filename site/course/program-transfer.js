@@ -1,5 +1,7 @@
 // Copyright © 2026 Christopher Snow
 import { completion, setComplete, renderCompletion } from "./home.js";
+import { setupCourseNavigation } from "./navigation.js";
+setupCourseNavigation();
 
 const lesson = "take-program-outside";
 const mark = document.getElementById("lesson-complete");

@@ -1,6 +1,6 @@
 {
   "id": "source-to-machine",
-  "module": "fundamentals",
+  "module": "chapter-1",
   "title": "From assembly source to machine instructions",
   "summary": "Inspect the machine instructions produced by your assembly program.",
   "kind": "program",

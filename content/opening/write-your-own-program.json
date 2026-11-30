@@ -1,6 +1,6 @@
 {
   "id": "write-your-own-program",
-  "module": "fundamentals",
+  "module": "chapter-1",
   "title": "Write and debug your own program",
   "summary": "Write a complete xv6 program and check its register result.",
   "kind": "program",
