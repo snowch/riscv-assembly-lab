@@ -1,302 +1,546 @@
 [
   {
+    "id": "hello-world",
+    "title": "Run your first RISC-V program",
+    "summary": "Build a complete program, see its output and change its message.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.1"
+  },
+  {
+    "id": "meet-the-machine",
+    "title": "Meet the machine",
+    "summary": "Step through a complete program and see how each instruction changes the processor’s state.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.2"
+  },
+  {
+    "id": "source-to-machine",
+    "title": "From assembly source to machine instructions",
+    "summary": "Inspect the machine instructions produced by your assembly program.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.3"
+  },
+  {
+    "id": "program-structure",
+    "title": "How a complete program starts and finishes",
+    "summary": "Follow how the familiar program's data, entry point and instructions fit together.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.4"
+  },
+  {
+    "id": "add-inside-processor",
+    "title": "Add two numbers inside the processor",
+    "summary": "Connect an actual ADD instruction to its registers, machine encoding and a conceptual processor datapath.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.5"
+  },
+  {
+    "id": "focus-on-instructions",
+    "title": "Focus on instructions without hiding the program",
+    "summary": "Step through the same complete program with either source view.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.6"
+  },
+  {
+    "id": "write-your-own-program",
+    "title": "Write and debug your own program",
+    "summary": "Write a complete xv6 program and check its register result.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.7"
+  },
+  {
+    "id": "take-program-outside",
+    "title": "Take your program outside the lesson",
+    "summary": "Import your own complete program into Playground and run it independently.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.8"
+  },
+  {
     "id": "addition",
+    "title": "Add two register values",
+    "summary": "Read two inputs and write their sum into a separate register.",
     "module": "fundamentals",
-    "title": "Add two register values"
+    "moduleTitle": "First instructions",
+    "legacy": true
   },
   {
     "id": "constants-and-inputs",
+    "title": "Add a constant",
+    "summary": "Use an instruction with a number written directly into it.",
     "module": "fundamentals",
-    "title": "Add a constant"
+    "moduleTitle": "First instructions",
+    "legacy": true
   },
   {
     "id": "register-reuse",
+    "title": "Read and replace a register",
+    "summary": "Use an old register value as the input to the instruction that replaces it.",
     "module": "fundamentals",
-    "title": "Read and replace a register"
+    "moduleTitle": "First instructions",
+    "legacy": true
   },
   {
     "id": "instruction-order",
+    "title": "Follow instructions in order",
+    "summary": "Carry each instruction’s result into the next instruction that reads it.",
     "module": "fundamentals",
-    "title": "Follow instructions in order"
+    "moduleTitle": "First instructions",
+    "legacy": true
   },
   {
     "id": "zero-register",
+    "title": "Use the zero register",
+    "summary": "Read a fixed zero and recognise writes that are deliberately discarded.",
     "module": "fundamentals",
-    "title": "Use the zero register"
+    "moduleTitle": "First instructions",
+    "legacy": true
   },
   {
     "id": "hexadecimal",
+    "title": "Read hexadecimal",
+    "summary": "Use one hexadecimal digit to describe each group of four bits.",
     "module": "bits",
-    "title": "Read hexadecimal"
+    "moduleTitle": "Registers and readings",
+    "legacy": true
   },
   {
     "id": "signed-readings",
+    "title": "Read one pattern two ways",
+    "summary": "Give the same 64 bits an unsigned or a signed interpretation.",
     "module": "bits",
-    "title": "Read one pattern two ways"
+    "moduleTitle": "Registers and readings",
+    "legacy": true
   },
   {
     "id": "building-constants",
+    "title": "Build a larger constant",
+    "summary": "Combine an upper part with a small adjustment to construct a larger pattern.",
     "module": "bits",
-    "title": "Build a larger constant"
+    "moduleTitle": "Registers and readings",
+    "legacy": true
   },
   {
     "id": "word-arithmetic",
+    "title": "Calculate with the low 32 bits",
+    "summary": "Distinguish a full-width result from a sign-extended word result.",
     "module": "bits",
-    "title": "Calculate with the low 32 bits"
+    "moduleTitle": "Registers and readings",
+    "legacy": true
   },
   {
     "id": "addition-wraps",
+    "title": "Keep the bits that fit",
+    "summary": "Observe a sum that exceeds a 64-bit register’s unsigned range.",
     "module": "arithmetic",
-    "title": "Keep the bits that fit"
+    "moduleTitle": "Arithmetic and range",
+    "legacy": true
   },
   {
     "id": "carry-without-flags",
+    "title": "Check unsigned carry explicitly",
+    "summary": "Compare the wrapped sum with an original input to detect unsigned overflow.",
     "module": "arithmetic",
-    "title": "Check unsigned carry explicitly"
+    "moduleTitle": "Arithmetic and range",
+    "legacy": true
   },
   {
     "id": "signed-overflow",
+    "title": "Check the signed range",
+    "summary": "Detect when a wrapped addition disagrees with the expected signed direction.",
     "module": "arithmetic",
-    "title": "Check the signed range"
+    "moduleTitle": "Arithmetic and range",
+    "legacy": true
   },
   {
     "id": "elapsed-time",
+    "title": "Measure ticks across a wrap",
+    "summary": "Use unsigned subtraction when a counter crosses its fixed-width boundary.",
     "module": "arithmetic",
-    "title": "Measure ticks across a wrap"
+    "moduleTitle": "Arithmetic and range",
+    "legacy": true
   },
   {
     "id": "bit-masks",
+    "title": "Keep selected warning bits",
+    "summary": "Use AND to retain only the positions selected by a mask.",
     "module": "logic",
-    "title": "Keep selected warning bits"
+    "moduleTitle": "Bits, shifts and masks",
+    "legacy": true
   },
   {
     "id": "set-clear-toggle",
+    "title": "Set, clear and toggle warnings",
+    "summary": "Change selected positions while preserving every unrelated bit.",
     "module": "logic",
-    "title": "Set, clear and toggle warnings"
+    "moduleTitle": "Bits, shifts and masks",
+    "legacy": true
   },
   {
     "id": "logical-shifts",
+    "title": "Move and replace a field",
+    "summary": "Use logical shifts and masks to place a group of bits.",
     "module": "logic",
-    "title": "Move and replace a field"
+    "moduleTitle": "Bits, shifts and masks",
+    "legacy": true
   },
   {
     "id": "arithmetic-shifts",
+    "title": "Shift a signed reading right",
+    "summary": "Compare zero filling with copying the sign bit.",
     "module": "logic",
-    "title": "Shift a signed reading right"
+    "moduleTitle": "Bits, shifts and masks",
+    "legacy": true
   },
   {
     "id": "compare-values",
+    "title": "Turn a comparison into a value",
+    "summary": "Use a signed comparison to produce a zero-or-one result.",
     "module": "branches",
-    "title": "Turn a comparison into a value"
+    "moduleTitle": "Comparisons and branches",
+    "legacy": true
   },
   {
     "id": "signed-unsigned-comparison",
+    "title": "Compare the same bits two ways",
+    "summary": "Choose signed or unsigned comparison without changing the input bits.",
     "module": "branches",
-    "title": "Compare the same bits two ways"
+    "moduleTitle": "Comparisons and branches",
+    "legacy": true
   },
   {
     "id": "branch-paths",
+    "title": "Choose which instructions run",
+    "summary": "Use a label and a conditional branch to select a warning path.",
     "module": "branches",
-    "title": "Choose which instructions run"
+    "moduleTitle": "Comparisons and branches",
+    "legacy": true
   },
   {
     "id": "choosing-maximum",
+    "title": "Keep the larger input",
+    "summary": "Use two paths to copy the selected input into a result register.",
     "module": "branches",
-    "title": "Keep the larger input"
+    "moduleTitle": "Comparisons and branches",
+    "legacy": true
   },
   {
     "id": "counting-up",
+    "title": "Count upwards through repeated work",
+    "summary": "Build a loop from an entry test, a body and a backward jump.",
     "module": "loops",
-    "title": "Count upwards through repeated work"
+    "moduleTitle": "Loops",
+    "legacy": true
   },
   {
     "id": "counting-down",
+    "title": "Count down to zero",
+    "summary": "Reduce a remaining-work count after each operation.",
     "module": "loops",
-    "title": "Count down to zero"
+    "moduleTitle": "Loops",
+    "legacy": true
   },
   {
     "id": "test-before-body",
+    "title": "Choose when the first test happens",
+    "summary": "Compare a loop that can skip its body with one that always enters once.",
     "module": "loops",
-    "title": "Choose when the first test happens"
+    "moduleTitle": "Loops",
+    "legacy": true
   },
   {
     "id": "stopping-sentinel",
+    "title": "Stop when further work cannot help",
+    "summary": "Use zero brightness as a stopping value as well as checking the remaining count.",
     "module": "loops",
-    "title": "Stop when further work cannot help"
+    "moduleTitle": "Loops",
+    "legacy": true
   },
   {
     "id": "memory-bytes",
+    "title": "Read bytes by address",
+    "summary": "Separate the address of a byte from the value stored at that address.",
     "module": "memory",
-    "title": "Read bytes by address"
+    "moduleTitle": "Memory and transfer widths",
+    "legacy": true
   },
   {
     "id": "loads-and-stores",
+    "title": "Move a complete value through memory",
+    "summary": "Load and copy eight bytes while keeping byte order visible.",
     "module": "memory",
-    "title": "Move a complete value through memory"
+    "moduleTitle": "Memory and transfer widths",
+    "legacy": true
   },
   {
     "id": "load-widths",
+    "title": "Choose how a narrow load fills a register",
+    "summary": "Compare sign extension and zero extension of the same memory bits.",
     "module": "memory",
-    "title": "Choose how a narrow load fills a register"
+    "moduleTitle": "Memory and transfer widths",
+    "legacy": true
   },
   {
     "id": "narrowing-stores",
+    "title": "Store only the low bits",
+    "summary": "Use a narrow store without overwriting neighbouring bytes.",
     "module": "memory",
-    "title": "Store only the low bits"
+    "moduleTitle": "Memory and transfer widths",
+    "legacy": true
   },
   {
     "id": "array-addresses",
+    "title": "Scale an array index",
+    "summary": "Turn an element index into a byte address before loading.",
     "module": "arrays",
-    "title": "Scale an array index"
+    "moduleTitle": "Arrays, strings and pointers",
+    "legacy": true
   },
   {
     "id": "sum-array",
+    "title": "Walk an array without crossing its end",
+    "summary": "Advance a pointer by one element while accumulating unsigned samples.",
     "module": "arrays",
-    "title": "Walk an array without crossing its end"
+    "moduleTitle": "Arrays, strings and pointers",
+    "legacy": true
   },
   {
     "id": "zero-terminated-strings",
+    "title": "Count bytes up to a terminator",
+    "summary": "Combine a zero-byte stopping value with an explicit capacity bound.",
     "module": "arrays",
-    "title": "Count bytes up to a terminator"
+    "moduleTitle": "Arrays, strings and pointers",
+    "legacy": true
   },
   {
     "id": "products",
+    "title": "Keep the product bits you need",
+    "summary": "Multiply a pulse count by its scale and inspect the low 64 bits that survive.",
     "module": "multiply",
-    "title": "Keep the product bits you need"
+    "moduleTitle": "Products and division",
+    "legacy": true
   },
   {
     "id": "high-products",
+    "title": "Read both halves of a product",
+    "summary": "Use the signed or unsigned high-product instruction when a low half is not enough.",
     "module": "multiply",
-    "title": "Read both halves of a product"
+    "moduleTitle": "Products and division",
+    "legacy": true
   },
   {
     "id": "division-remainders",
+    "title": "Keep the quotient and the remainder",
+    "summary": "Choose signed or unsigned division and inspect the remainder left by the same operation.",
     "module": "multiply",
-    "title": "Keep the quotient and the remainder"
+    "moduleTitle": "Products and division",
+    "legacy": true
   },
   {
     "id": "safe-scaling",
+    "title": "Scale before dividing",
+    "summary": "Calculate a consumption figure without discarding its fractional contribution or overflowing a narrow intermediate.",
     "module": "multiply",
-    "title": "Scale before dividing"
+    "moduleTitle": "Products and division",
+    "legacy": true
   },
   {
     "id": "calls-and-returns",
+    "title": "Call a helper and come back",
+    "summary": "Pass an argument to a helper, receive its result and resume the caller.",
     "module": "functions",
-    "title": "Call a helper and come back"
+    "moduleTitle": "Functions and the stack",
+    "legacy": true
   },
   {
     "id": "preserving-return-address",
+    "title": "Keep the return address across a call",
+    "summary": "Save a function’s incoming return address before it calls another helper.",
     "module": "functions",
-    "title": "Keep the return address across a call"
+    "moduleTitle": "Functions and the stack",
+    "legacy": true
   },
   {
     "id": "stack-frames",
+    "title": "Keep values in a stack frame",
+    "summary": "Inspect an active frame and preserve a saved register while a helper changes its argument registers.",
     "module": "functions",
-    "title": "Keep values in a stack frame"
+    "moduleTitle": "Functions and the stack",
+    "legacy": true
   },
   {
     "id": "recursive-progress",
+    "title": "Make progress towards the base case",
+    "summary": "Use a fading display to follow saved values and a decreasing argument through recursive calls.",
     "module": "functions",
-    "title": "Make progress towards the base case"
+    "moduleTitle": "Functions and the stack",
+    "legacy": true
   },
   {
     "id": "debug-loop-boundary",
+    "title": "Stop before the extra iteration",
+    "summary": "Use a breakpoint to find a loop that includes one reading beyond its count.",
     "module": "debugging",
-    "title": "Stop before the extra iteration"
+    "moduleTitle": "Debugging working code",
+    "legacy": true
   },
   {
     "id": "debug-load-width",
+    "title": "Find the wrong byte reading",
+    "summary": "Watch a loaded sensor byte before a later multiplication hides where its signed reading began.",
     "module": "debugging",
-    "title": "Find the wrong byte reading"
+    "moduleTitle": "Debugging working code",
+    "legacy": true
   },
   {
     "id": "debug-return-address",
+    "title": "Follow the saved return address",
+    "summary": "Inspect a helper’s stack slot and find why a nested call can return to the wrong instruction.",
     "module": "debugging",
-    "title": "Follow the saved return address"
+    "moduleTitle": "Debugging working code",
+    "legacy": true
   },
   {
     "id": "debug-memory-boundary",
+    "title": "Stop an access before it leaves the range",
+    "summary": "Separate a readable address from an element that belongs to the requested byte range.",
     "module": "debugging",
-    "title": "Stop an access before it leaves the range"
+    "moduleTitle": "Debugging working code",
+    "legacy": true
   },
   {
     "id": "c-return-values",
+    "title": "Follow a C return value",
+    "summary": "Compile a trip charge locally and follow its returned value into a0.",
     "module": "c",
-    "title": "Follow a C return value"
+    "moduleTitle": "C and real instructions",
+    "legacy": true
   },
   {
     "id": "c-decisions",
+    "title": "Choose a result in C",
+    "summary": "Compile a limit check and test both paths of the returned result.",
     "module": "c",
-    "title": "Choose a result in C"
+    "moduleTitle": "C and real instructions",
+    "legacy": true
   },
   {
     "id": "c-loops",
+    "title": "Compile a counted loop",
+    "summary": "Connect a C loop’s test, body and update to a returned total.",
     "module": "c",
-    "title": "Compile a counted loop"
+    "moduleTitle": "C and real instructions",
+    "legacy": true
   },
   {
     "id": "c-memory",
+    "title": "Use a local array in C",
+    "summary": "Compile array access and distinguish element offsets from byte offsets.",
     "module": "c",
-    "title": "Use a local array in C"
+    "moduleTitle": "C and real instructions",
+    "legacy": true
   },
   {
     "id": "c-integer-widths",
+    "title": "Keep a type’s width separate from a register’s width",
+    "summary": "Measure this C target’s integer sizes and test a defined narrowing conversion.",
     "module": "c-edges",
-    "title": "Keep a type’s width separate from a register’s width"
+    "moduleTitle": "C at the boundaries",
+    "legacy": true
   },
   {
     "id": "c-overflow-contracts",
+    "title": "Separate C overflow from machine wrapping",
+    "summary": "Run defined unsigned wrapping and protect a bounded increment before it wraps.",
     "module": "c-edges",
-    "title": "Separate C overflow from machine wrapping"
+    "moduleTitle": "C at the boundaries",
+    "legacy": true
   },
   {
     "id": "checked-addition",
+    "title": "Check a sum before using it",
+    "summary": "Turn a defined unsigned carry check into a saturating C addition.",
     "module": "c-edges",
-    "title": "Check a sum before using it"
+    "moduleTitle": "C at the boundaries",
+    "legacy": true
   },
   {
     "id": "system-calls",
+    "title": "Ask xv6 to write bytes",
+    "summary": "Pass a byte range to xv6 and inspect the system call’s returned count.",
     "module": "xv6",
-    "title": "Ask xv6 to write bytes"
+    "moduleTitle": "Working programs in xv6",
+    "legacy": true
   },
   {
     "id": "elf-entry",
+    "title": "Follow the executable’s entry contract",
+    "summary": "Connect a source fragment, a callable function and the complete ELF user program.",
     "module": "xv6",
-    "title": "Follow the executable’s entry contract"
+    "moduleTitle": "Working programs in xv6",
+    "legacy": true
   },
   {
     "id": "memory-protection",
+    "title": "Keep an access inside its permitted range",
+    "summary": "Separate an application’s byte bounds from xv6’s process memory protection.",
     "module": "xv6",
-    "title": "Keep an access inside its permitted range"
+    "moduleTitle": "Working programs in xv6",
+    "legacy": true
   },
   {
     "id": "complete-assembly-program",
+    "title": "Write and run a complete assembly program",
+    "summary": "Define the entry point, store your own data, call a helper, write to the console and exit.",
     "module": "xv6",
-    "title": "Write and run a complete assembly program"
+    "moduleTitle": "Working programs in xv6",
+    "legacy": true
   },
   {
     "id": "trip-computer",
+    "title": "Build a checked trip calculation",
+    "summary": "Combine bounded records, status masks, a loop and a helper call in one executed program.",
     "module": "xv6",
-    "title": "Build a checked trip calculation"
+    "moduleTitle": "Working programs in xv6",
+    "legacy": true
   },
   {
     "id": "boot-trip-computer",
+    "title": "Boot a bare-metal trip computer",
+    "summary": "Boot your own assembly image in the browser, then run the same ELF on QEMU’s RISC-V virtual board.",
     "module": "bare-metal",
-    "title": "Boot a bare-metal trip computer"
+    "moduleTitle": "Bare-metal boot",
+    "legacy": true
   },
   {
     "id": "twos-complement",
+    "title": "Derive fixed-width negation",
+    "summary": "Use complement and addition to negate a 64-bit bit pattern.",
     "module": "appendices",
-    "title": "Derive fixed-width negation"
+    "moduleTitle": "Further readings",
+    "legacy": true
   },
   {
     "id": "riscv-and-arm",
+    "title": "Moving from RISC-V to Arm",
+    "summary": "Translate a function’s register roles and width, then run its Arm version in the other lab.",
     "module": "appendices",
-    "title": "Moving from RISC-V to Arm"
+    "moduleTitle": "Further readings",
+    "legacy": true
   },
   {
     "id": "floating-point-bits",
+    "title": "Inspect a floating-point encoding as bits",
+    "summary": "Extract fields from stored binary32 bytes using integer loads and shifts.",
     "module": "appendices",
-    "title": "Inspect a floating-point encoding as bits"
+    "moduleTitle": "Further readings",
+    "legacy": true
   }
 ]

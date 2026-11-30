@@ -1,0 +1,27 @@
+body:not(.project-active) .machine-workbench:has(#independent-breakpoint) #debug,
+body:not(.project-active) .machine-workbench:has(#independent-breakpoint) #run {
+  display: inline-flex;
+}
+
+.independent-support {
+  padding: .65rem .85rem;
+  border-block: 1px solid var(--border);
+}
+
+.independent-support details + details {
+  margin-top: .45rem;
+}
+
+.independent-support pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+#independent-breakpoint-status {
+  margin-block: .45rem .7rem;
+  overflow-wrap: anywhere;
+}
+
+.project-active :is(#independent-cases, #independent-debug, #independent-hints, #independent-source-controls) {
+  display: none;
+}

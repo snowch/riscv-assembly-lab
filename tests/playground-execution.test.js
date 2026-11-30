@@ -127,3 +127,61 @@ test("the machine-state lesson observes genuine xv6 PCs and register transitions
     );
   }
 });
+
+test("source-to-machine observes actual pseudo-instruction expansion, bytes and register state", async () => {
+  const starter = await readFile(
+    new URL("../content/opening/source-to-machine.s", import.meta.url),
+    "utf8",
+  );
+  const lesson = { id: "source-to-machine", kind: "program", language: "asm" };
+  for (const [constant, count] of [[4097, 2], [31, 1], [2048, 2], [0, 1], [-1, 1], [2047, 1], [8193, 2]]) {
+    const source = starter.replace("4097", String(constant));
+    const built = await build(source, lesson);
+    assert.equal(built.program, source);
+    assert.equal(built.end, 0);
+    assert.ok(built.objectBytes > 0);
+    const elf = new DataView(built.elf.buffer, built.elf.byteOffset, built.elf.byteLength);
+    assert.deepEqual(built.elfMetadata, {
+      entry: Number(elf.getBigUint64(24, true)),
+      elfClass: elf.getUint8(4),
+      machine: elf.getUint16(18, true),
+    });
+    assert.equal(built.entry, built.elfMetadata.entry);
+    const expansion = built.disassembly.filter((instruction) => instruction.sourceLine === 5);
+    assert.equal(expansion.length, count);
+    if (constant === 4097) {
+      assert.deepEqual(expansion.map((i) => i.bytes), ["b7 12 00 00", "9b 82 12 00"]);
+    } else if (constant === 31) {
+      assert.equal(expansion[0].bytes, "93 02 f0 01");
+    }
+    for (const row of built.disassembly) {
+      const start = Number(elf.getBigUint64(32, true));
+      const stride = elf.getUint16(54, true);
+      const segment = Array.from({ length: elf.getUint16(56, true) }, (_, index) => start + index * stride)
+        .find((offset) => elf.getUint32(offset, true) === 1 &&
+          row.address >= Number(elf.getBigUint64(offset + 16, true)) &&
+          row.address < Number(elf.getBigUint64(offset + 16, true) + elf.getBigUint64(offset + 32, true)));
+      assert.notEqual(segment, undefined);
+      const fileOffset = Number(elf.getBigUint64(segment + 8, true)) +
+        row.address - Number(elf.getBigUint64(segment + 16, true));
+      const expectedBytes = [...built.elf.subarray(fileOffset, fileOffset + 4)]
+        .map((byte) => byte.toString(16).padStart(2, "0")).join(" ");
+      assert.equal(row.bytes, expectedBytes);
+    }
+    const paused = execute(built.elf, { debugEntry: built.entry });
+    const { vm } = paused;
+    try {
+      for (let i = 0; i < count + 2; i++) {
+        assert.equal(vm.read_pc(), BigInt(built.disassembly[i].address));
+        vm.run_cycles(1);
+        if (constant === 4097 && i === 0) assert.equal(vm.read_register(5), 4096n);
+        if (i === count - 1) assert.equal(BigInt.asIntN(64, vm.read_register(5)), BigInt(constant));
+      }
+      assert.equal(vm.read_pc(), BigInt(built.disassembly[count + 2].address));
+      assert.equal(BigInt.asIntN(64, vm.read_register(6)), BigInt(constant));
+      assert.equal(vm.read_register(7), BigInt(constant + 1));
+    } finally {
+      vm.free();
+    }
+  }
+});

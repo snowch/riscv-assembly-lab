@@ -1,6 +1,11 @@
 // Copyright © 2026 Christopher Snow
 import { registerIndex, hex } from "./model.js";
 
+export function linkedInstruction(build, name) {
+  const symbol = build?.symbols?.find(candidate => candidate.name === name);
+  return symbol && build.disassembly.find(row => row.address === symbol.address);
+}
+
 export function resolveBreakpoints(built, selection = {}) {
   const allowed = new Set(built.disassembly.map((i) => i.address));
   const addresses = new Set();
@@ -8,6 +13,10 @@ export function resolveBreakpoints(built, selection = {}) {
     const instruction = built.disassembly.find(
       (i) => i.sourceLine !== null && i.sourceLine - built.lineOffset === line,
     );
+    if (instruction) addresses.add(instruction.address);
+  }
+  for (const name of selection.symbols ?? []) {
+    const instruction = linkedInstruction(built, name);
     if (instruction) addresses.add(instruction.address);
   }
   for (const address of selection.addresses ?? []) {

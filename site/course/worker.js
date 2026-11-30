@@ -19,6 +19,7 @@ let vm,
   stopped = false,
   stepCount = 0,
   initialSp = null,
+  initialPc = null,
   inspection,
   breakpointSelection = {},
   selectedBreakpoints = [],
@@ -117,7 +118,8 @@ function snapshot(when, trace = null) {
     state: {
       registers,
       memory: { address: text(address), bytes },
-      initial: { sp: initialSp },
+      initial: { sp: initialSp, pc: initialPc },
+      ...(lesson.id === "program-structure" && Number.isSafeInteger(built.messageAddress) && Number.isSafeInteger(built.messageLength) && built.messageLength >= 0 ? { message: { address: text(built.messageAddress), length: built.messageLength, bytes: inspection.observedBytes(vm, BigInt(built.messageAddress), Math.min(built.messageLength, 64)) } } : {}),
       ...detail,
     },
     pc: text(vm.read_pc()),
@@ -143,6 +145,9 @@ function step() {
     const before = vm.read_pc();
     vm.disassemble_next_instruction();
     const instruction = drain().trim();
+    // Capture the service number before executing a real ecall. The return
+    // observation must not infer the requested service from post-call registers.
+    const syscall = /\becall\b/i.test(instruction) ? text(vm.read_register(17)) : null;
     vm.run_cycles(1);
     // A user ecall enters xv6. Returning to user text or completing exit can
     // take several chunks; neither is an execution fault or a new user step.
@@ -151,7 +156,7 @@ function step() {
       !insideText(vm.read_pc()) &&
       /\becall\b/i.test(instruction)
     ) {
-      pendingStep = { before, instruction };
+      pendingStep = { before, instruction, syscall };
       mode = "step-system-call";
       activeStarted = performance.now();
       send("phase", { phase: "running", message: "Executing system call…" });
@@ -163,12 +168,12 @@ function step() {
     consume();
     if (stopped) return;
     if (built.park !== undefined && vm.read_pc() === BigInt(built.park)) finish();
-    else observeStep(before, instruction);
+    else observeStep(before, instruction, syscall);
   } catch (error) {
     finish(error);
   }
 }
-function observeStep(before, instruction) {
+function observeStep(before, instruction, syscall = null) {
   const after = vm.read_pc();
   if (!insideText(after))
     throw new Error(
@@ -176,7 +181,7 @@ function observeStep(before, instruction) {
         ? "Execution left the user program before reaching another instruction. Inspect the serial log."
         : "Execution left the program’s code. Check the startup, addresses and jumps.",
     );
-  const trace = { from: text(before), to: text(after), instruction };
+  const trace = { from: text(before), to: text(after), instruction, ...(syscall !== null ? { syscall } : {}) };
   if (lesson.kind !== "program" && after === BigInt(built.end)) {
     snapshot("After the last lesson instruction", trace);
     mode = "fast";
@@ -208,9 +213,9 @@ function tick() {
       consume();
       if (stopped) return;
       if (found) {
-        const { before, instruction } = pendingStep;
+        const { before, instruction, syscall } = pendingStep;
         pendingStep = null;
-        observeStep(before, instruction);
+        observeStep(before, instruction, syscall);
         if (mode === "paused") return;
       }
     } else if (mode === "seek") {
@@ -226,6 +231,7 @@ function tick() {
           mode = "fast";
         } else {
           initialSp = text(vm.read_register(2));
+          initialPc = text(vm.read_pc());
           if (
             startAtBreakpoint &&
             selectedBreakpoints.length &&
@@ -427,13 +433,17 @@ onmessage = async ({ data }) => {
     );
     send("built", {
       bytes: built.elf.length,
-      ...(bareMetal ? { elf: built.elf } : {}),
+      ...(bareMetal || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
+      objectBytes: built.objectBytes,
+      elfMetadata: built.elfMetadata,
       diagnostics: built.diagnostics,
       program: built.program,
       disassembly: built.disassembly,
       segments: built.segments,
       entry: built.entry,
       lineOffset: built.lineOffset,
+      messageAddress: built.messageAddress,
+      messageLength: built.messageLength,
       allInstructions: built.allInstructions,
       symbols: built.symbols,
       end: built.end,

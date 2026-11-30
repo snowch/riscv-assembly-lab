@@ -1,6 +1,6 @@
 {
   "id": "meet-the-machine",
-  "module": "fundamentals",
+  "module": "chapter-1",
   "title": "Meet the machine",
   "summary": "Step through a complete program and see how each instruction changes the processor’s state.",
   "kind": "program",
@@ -35,5 +35,5 @@
     "Choose Start stepping, then Step instruction three times. At the pause after add, check that t2 holds 8 and the highlighted line is the first exit instruction.",
     "Choose Continue and check that the program finishes with no console output."
   ],
-  "firstRun": "Choose Start stepping. Read the PC and the actual register values before the first instruction. Choose Step instruction three times, comparing the PC and register values with the previous pause each time. The highlighted source line shows which instruction runs next."
+  "firstRun": "If you have edited the program before, choose Restore starter to return to this example. Undo restore brings back your draft. Choose Start stepping. Read the PC and the actual register values before the first instruction. Choose Step instruction three times, comparing the PC and register values with the previous pause each time. The highlighted source line shows which instruction runs next."
 }
