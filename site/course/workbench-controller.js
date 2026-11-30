@@ -68,6 +68,7 @@ export function createWorkbench(
     lastStep = null,
     pauseId = null;
   let stepInFlight = false;
+  let resultRun = false, resultReached = false;
   let session = null;
   const tabDrafts = new Map();
   const independentEditorStates = new Map();
@@ -267,6 +268,7 @@ export function createWorkbench(
     const controls = $("source-folding");
     if (!controls) return;
     controls.hidden = !supportsFolding();
+    $("focus-source").hidden = controls.hidden;
     if (controls.hidden) return;
     const regions = source.folds;
     const toggle = $("focus-source");
@@ -378,6 +380,15 @@ export function createWorkbench(
         button.disabled = button.dataset.batchDisabled === "true";
         delete button.dataset.batchDisabled;
       }
+    }
+    $("workbench").dataset.referencePaused=String(paused);
+    $("workbench").dataset.referenceActive=String(curriculum);
+    if($("workbench").dataset.referenceShell==="result")$("run").textContent=curriculum&&lesson.referenceShell==="result"?"Run to result":"Build & Run";
+    if(curriculum&&lesson.referenceShell==="step"){
+      const primary=paused||lesson.referenceStart==="step"?"step":"debug";
+      for(const id of ["run","debug","step"])$(id).classList.toggle("primary",id===primary);
+    } else if($("workbench").dataset.referenceShell){
+      for(const id of ["run","debug","step"])$(id).classList.toggle("primary",id==="run");
     }
     $("run").disabled = busy || batch;
     $("debug").disabled = busy || batch;
@@ -818,6 +829,10 @@ export function createWorkbench(
       currentPc = event.pc;
       pauseId = event.pauseId;
       lastStep = event.trace ?? null;
+      const target=resultRun?linkedInstruction(builtInfo,lesson.chapterResultLabel??resultLabel):null;
+      const atResult=Boolean(target&&BigInt(event.pc)===BigInt(target.address));
+      const firstResult=atResult&&!resultReached;
+      if(atResult)resultReached=true;
       if (event.complete) debugFinalState = event.state;
       showState(event.state, event.when);
       $("step-observations").hidden = false;
@@ -854,7 +869,7 @@ export function createWorkbench(
           : `Paused · PC ${event.pc} · ${instruction?.text ?? event.nextInstruction ?? ""}`;
       lineNumbers(activeLine);
       if (activeLine > 0)
-        source.scrollToLine(activeLine, { contained: !curriculum });
+        source.scrollToLine(activeLine, { contained: !curriculum || Boolean(lesson.referenceShell) });
       $("trace-list").replaceChildren(
         ...trace.map((item) => {
           const li = document.createElement("li");
@@ -863,7 +878,19 @@ export function createWorkbench(
         }),
       );
       stale();
+      if(atResult){status("Paused at inspect_result · actual current source result","Paused");}
       publishView();
+      // Reveal real feedback only after it has been rendered. A long observation
+      // panel must not pull the learner away from the adjacent Step action.
+      if (curriculum && (firstResult || lesson.referenceShell === "step") &&
+          matchMedia("(max-width: 950px)").matches) {
+        requestAnimationFrame(() => {
+          const target = lesson.id === "add-inside-processor"
+            ? $("add-after-t2")?.textContent !== "—" ? $("add-after-t2") : $("add-before-t2")
+            : document.querySelector("#number-observation [data-number-register]:last-child [data-read=hex]");
+          target?.scrollIntoView({ block: "nearest" });
+        });
+      }
     } else if (event.type === "done") {
       stepInFlight=false;
       busy = false;
@@ -909,7 +936,7 @@ export function createWorkbench(
         status(
           lesson.target === "bare-metal"
             ? "Reached park. Inspect the bytes your program sent to the UART."
-            : (messages.programFinished ??
+            : resultRun?(resultReached?(output.trim()?"Finished · console output available in Tools. Live register readings cleared.":"Finished · no console output. Live register readings cleared."):"Finished · result checkpoint not reached. No result observed."):(messages.programFinished ??
               "Program finished. Inspect Output, or start stepping to capture register observations."),
           "Finished",
         );
@@ -947,7 +974,8 @@ export function createWorkbench(
       predictionUnavailable();
       clearState("No completed register snapshot. Check the diagnostics.");
       diagnostics(event.message, true);
-      status(feedback.errorStatus, "Error", true);
+      status(resultRun && event.message.includes("No unique linked inspect_result")
+        ? event.message : feedback.errorStatus, "Error", true);
       publishView();
     } else if (event.type === "stopped") {
       stepInFlight=false;
@@ -967,9 +995,11 @@ export function createWorkbench(
   async function runOnce({
     debug = false,
     startAtBreakpoint = false,
+    requireResult = false,
     code = source.value,
     test = fixture(),
   } = {}) {
+    resultRun=requireResult;resultReached=false;
     previousRun = readingSnapshot();
     builtSource = code;
     builtFingerprint = fingerprint();
@@ -1009,7 +1039,8 @@ export function createWorkbench(
       fixture: test,
       debug,
       startAtBreakpoint,
-      breakpoints: selectedBreakpoints(),
+      requiredResult:requireResult,
+      breakpoints: requireResult?{symbols:[lesson.chapterResultLabel??resultLabel]}:selectedBreakpoints(),
       watches: debuggerPanel.getWatches(),
     });
     return captureRecord();
@@ -1069,13 +1100,13 @@ export function createWorkbench(
     );
     stale();
   }
-  function startRun(debug = false, startAtBreakpoint = false) {
+  function startRun(debug = false, startAtBreakpoint = false, requireResult = false) {
     if (batch) return;
     if (busy && !paused) return;
     cancelExecution();
-    runOnce({ debug, startAtBreakpoint }).catch(() => {});
+    runOnce({ debug, startAtBreakpoint, requireResult }).catch(() => {});
   }
-  $("run").addEventListener("click", () => startRun());
+  $("run").addEventListener("click", () => curriculum&&lesson.referenceShell==="result"?startRun(true,true,true):startRun());
   $("debug").addEventListener("click", () => {
     if (!isChapterDraft() && !["program-structure", "add-inside-processor", focusLessonId, independentProgramId].includes(lesson.id)) workbench.inspect("debugger");
     startRun(true, true);
@@ -1190,7 +1221,11 @@ export function createWorkbench(
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
       event.preventDefault();
-      $(["meet-the-machine", "source-to-machine", focusLessonId].includes(lesson.id) ? "step" : "run").click();
+      const referenceStep = curriculum && lesson.referenceShell === "step";
+      const action = referenceStep
+        ? paused || lesson.referenceStart === "step" ? "step" : "debug"
+        : ["meet-the-machine", "source-to-machine", focusLessonId].includes(lesson.id) ? "step" : "run";
+      $(action).click();
     }
   });
   if (curriculum && lesson.challenge) {

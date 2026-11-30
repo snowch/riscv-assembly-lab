@@ -2,6 +2,7 @@
 import { completion, setComplete, renderCompletion } from "./course/home.js";
 import { setupCourseNavigation } from "./course/navigation.js";
 import { mountWorkbench } from "./workbench.js";
+import { placeReferenceAction } from "./course/reference-layout.js";
 
 const lesson = "hello-world";
 const check = document.getElementById("opening-check-status");
@@ -13,6 +14,9 @@ function showCompletion(saved) {
     : "Practical check complete for this tab.";
 }
 
+const editorFooter = document.querySelector(".editor-footer");
+placeReferenceAction(document.getElementById("source-editor"), document.querySelector(".build-toolbar"));
+document.getElementById("workbench").after(editorFooter);
 setupCourseNavigation();
 renderCompletion();
 if (completed) showCompletion(true);

@@ -23,6 +23,8 @@ test("the course starts with a complete xv6 program and checks actual finished o
   await editor.focus();
   await editor.press("Escape");
   await editor.press("Tab");
+  await expect(page.getByRole("button", { name: "Build & Run", exact: true })).toBeFocused();
+  await page.getByRole("button", { name: "Restore starter" }).focus();
   await expect(page.getByRole("button", { name: "Restore starter" })).toBeFocused();
 
   const run = page.getByRole("button", { name: "Build & Run", exact: true });

@@ -123,7 +123,9 @@ export function renderNumberObservation(root, view, lesson) {
   const status=view.stale?"Source changed. Build and observe the current source again.":
     live?`Actual paused PC ${view.pc}${atResult?" · at inspect_result":""}.`:
     view.badge==="Finished"?"Program finished. The live readings are cleared; they are not exit register values.":
-    "Start stepping or debug at inspect_result to see genuine register values.";
+    view.badge==="Error"?"No actual result observed. Check the run status and diagnostics.":
+    view.badge==="Stopped"?"Stopped. Run or step again to observe new register values.":
+    lesson.referenceShell==="result"?"Choose Run to result to observe this source at inspect_result.":"Start stepping or debug at inspect_result to see genuine register values.";
   if(field.textContent!==status)field.textContent=status;
   for(const row of root.querySelectorAll("[data-number-register]")){
     const reading=live?registerReading(view.state.registers[row.dataset.numberRegister]):null;

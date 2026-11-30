@@ -5,7 +5,7 @@ import { setTheme } from "./theme-control.js";
 const field=(page,reg,kind)=>page.locator(`[data-number-register="${reg}"] [data-read="${kind}"]`);
 const source=page=>page.locator("#source");
 const debug=async page=>{
-  await page.locator("#debug").click();
+  await page.locator(page.url().includes("/read-bits/")?"#run":"#debug").click();
   await expect(page.locator("#number-observation-status")).toHaveText(/^Actual paused PC .*at inspect_result/, {timeout:45000});
 };
 const stop=async page=>{
