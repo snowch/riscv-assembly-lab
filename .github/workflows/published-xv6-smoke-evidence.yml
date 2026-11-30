@@ -1,0 +1,20 @@
+name: Published xv6 checkpoint smoke evidence
+on:
+  push:
+    branches: [review/published-xv6-checkpoint-611448d]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify evidence archive
+        working-directory: evidence/xv6-published
+        run: |
+          sha256sum -c SHA256SUMS
+          unzip -t xv6-published-smoke.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: published-xv6-smoke-611448d
+          path: evidence/xv6-published
