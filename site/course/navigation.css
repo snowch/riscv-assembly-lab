@@ -153,6 +153,10 @@
   border-radius: 12px;
   padding: 1rem;
   background: var(--surface);
+  color: var(--accent);
+  /* Change the paired theme colors together. The global link background
+     transition otherwise mixes a light surface with dark-theme text. */
+  transition: none;
   text-decoration: none;
   white-space: normal;
   overflow-wrap: anywhere;

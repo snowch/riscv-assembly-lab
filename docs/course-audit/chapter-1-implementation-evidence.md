@@ -38,3 +38,20 @@ Local checks for this candidate: 271-file release, 32 pinned assets, 72 Node tes
 The independent xv6 host test runs `npm run test:xv6-transfer` with native RISC-V GNU binutils and QEMU. It verifies the reference ELF build/disassembly and actual shell return only: t2 is verified in the browser, not in the host debugger. Record exact-head CI results in PR #63. The RV64GC assembler configuration does not by itself establish execution coverage for every extension. The functional emulator is not cycle-accurate. The optional non-W Pico 2 LED firmware is not build-qualified and has no Chapter I download; [#64](https://github.com/snowch/riscv-assembly-lab/issues/64) tracks the separate approved build and physical evidence. No board is needed.
 
 The architect retains the #55 independent source/learner/visual audit and exact-head merge decision, and post-deploy smoke check. Other three reference experience gates remain binding. Do not claim actual novice learning outcomes from these automated tests.
+
+## Final-review adjacent navigation contrast correction
+
+The blocking [architect finding](https://github.com/snowch/riscv-assembly-lab/pull/63#issuecomment-7266412624) was reproduced on the opening and transfer templates and legacy addition. The shared global link rule animated only background for 150 ms. When the learner switched themes, the actual accent and caption colors changed immediately while the background was still transitioning from the prior theme. For example, the new regression failed on the opening lesson's normal dark state at 2.54:1 title contrast against the interpolated RGB(121,135,132) background. The settled theme tokens were already correct.
+
+The narrow shared adjacent-navigation correction applies the existing surface/accent/muted tokens together without that link background animation. Other controls and course/focus/navigation behavior are unchanged. The computed-style regression in `tests/browser/navigation-contrast.spec.js` measures composited backgrounds and title/caption colors during actual theme changes, normal/hover/focus states, plus actual keyboard Tab/Shift+Tab and visible contrasting outline. It tests all eight chapter routes and legacy addition on desktop and phone, explicit light/dark and System under both OS preferences, including live OS preference changes. Separate packaged-release tests exercise the actual header theme controls on the 1.1 and 1.8 special templates and legacy addition.
+
+Observed minima across 774 source-page measurements (1,548 card observations):
+
+| Theme | Title contrast | Caption contrast | Keyboard focus outline against outside | Keyboard focus outline against card |
+| --- | ---: | ---: | ---: | ---: |
+| Explicit light | 6.38:1 | 5.46:1 | 6.05:1 | 6.38:1 |
+| Explicit dark | 9.68:1 | 7.85:1 | 11.00:1 | 9.68:1 |
+| System light | 6.38:1 | 5.46:1 | 6.05:1 | 6.38:1 |
+| System dark | 9.68:1 | 7.85:1 | 11.00:1 | 9.68:1 |
+
+All 20 new Chromium cases passed, including the packaged release on desktop and phone. [72 fresh actual bottom-navigation screenshots and 18 raw computed-style measurement files](../review-assets/pr-63/navigation-contrast/) cover all nine routes at 360/768/1024/1440 CSS px and light/dark. These new footer previews supersede the earlier chapter-acceptance screenshot footers. No runtime assertions were modified. Re-run full CI at the correction's exact head before final independent review.

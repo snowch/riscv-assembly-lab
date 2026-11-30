@@ -1,0 +1,2699 @@
+[
+  {
+    "trigger": "hello-world explicit light normal",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world explicit light hover",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world explicit light hover",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world explicit light keyboard focus",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world explicit light keyboard focus",
+    "theme": "light",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "theme-change",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "attribute-change",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world explicit dark normal",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world explicit dark hover",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world explicit dark hover",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world explicit dark keyboard focus",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world explicit dark keyboard focus",
+    "theme": "dark",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "theme-change",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "attribute-change",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world system light normal",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world system light hover",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world system light hover",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world system light keyboard focus",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world system light keyboard focus",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "system-change",
+    "theme": "system",
+    "systemDark": true,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world system dark normal",
+    "theme": "system",
+    "systemDark": true,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world system dark hover",
+    "theme": "system",
+    "systemDark": true,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world system dark hover",
+    "theme": "system",
+    "systemDark": true,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world system dark keyboard focus",
+    "theme": "system",
+    "systemDark": true,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world system dark keyboard focus",
+    "theme": "system",
+    "systemDark": true,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 9.678453241339378,
+          "color": [
+            166,
+            225,
+            203,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 7.850409642387048,
+          "color": [
+            175,
+            197,
+            191,
+            1
+          ],
+          "bg": [
+            22,
+            47,
+            41,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 9.678453241339378,
+          "againstOutside": 10.995422063747325
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "system-change",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world system light again normal",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world system light again hover",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world system light again hover",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world system light again keyboard focus",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  },
+  {
+    "trigger": "hello-world system light again keyboard focus",
+    "theme": "system",
+    "systemDark": false,
+    "cards": [
+      {
+        "title": "Course overviewChoose a lesson",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": true,
+        "outline": {
+          "style": "solid",
+          "width": 3,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      },
+      {
+        "title": "Next lesson →Meet the machine",
+        "link": {
+          "ratio": 6.38186161996675,
+          "color": [
+            23,
+            107,
+            91,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "caption": {
+          "ratio": 5.460203273151059,
+          "color": [
+            82,
+            110,
+            117,
+            1
+          ],
+          "bg": [
+            255,
+            255,
+            255,
+            1
+          ]
+        },
+        "focusVisible": false,
+        "outline": {
+          "style": "none",
+          "width": 0,
+          "againstCard": 6.38186161996675,
+          "againstOutside": 6.051281341276897
+        }
+      }
+    ]
+  }
+]
