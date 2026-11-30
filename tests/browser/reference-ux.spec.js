@@ -55,6 +55,10 @@ for(const ref of refs)test(`reference geometry and one primary action: ${ref.rou
     for(const theme of ['light','dark']){
       await setTheme(page,theme);
       await viewportEvidence(page,ref,`${width}-${theme}-initial`);
+      if(ref.route==='read-bits'){
+        await page.locator('#number-scratch').scrollIntoViewIfNeeded();
+        await page.screenshot({path:`.artifacts/ux76-read-bits-${width}-${theme}-scratch.png`});
+      }
     }
   }
 });
@@ -75,12 +79,21 @@ test('2.1 visible Run to result builds current source, clears stale readings, an
   }
   await runResult('0x000000000000002a','0x000000000000003a','starter-result');
   await resultMatrix(page,refs[0],'result');
+  for(const literal of ['42','0b00101010']){
+    await fillSource(page,source.replace('0x2a',literal));
+    await runResult('0x000000000000002a','0x000000000000003a',`notation-${literal}`);
+  }
   await fillSource(page,source.replace('0x2a','0x3b'));
   await expect(hex(page,'t2')).toHaveText('—');
   await page.screenshot({path:'.artifacts/ux76-read-bits-edited.png'});
   await runResult('0x000000000000003b','0x000000000000004b','edited-result');
   await page.locator('#continue').click();
   await expect(page.locator('#state-badge')).toHaveText('Finished',{timeout:45000});
+  await expect(hex(page,'t2')).toHaveText('—');
+  const earlyExit=source.replace('_start:','_start:\n    j early_exit').replace('    addi a0, x0, 0','    addi a0, x0, 0\nearly_exit:');
+  await fillSource(page,earlyExit);
+  await run.click();
+  await expect(page.locator('#run-status')).toContainText('result checkpoint not reached',{timeout:45000});
   await expect(hex(page,'t2')).toHaveText('—');
   await fillSource(page,source.replace('inspect_result:','not_the_result:'));
   await run.click();

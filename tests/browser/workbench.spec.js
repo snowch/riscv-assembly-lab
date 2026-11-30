@@ -30,7 +30,7 @@ test("real build, edited output, diagnostics, draft and recovery", async ({
   await expect(page.locator("#run")).toBeEnabled();
   // #75 deliberately places the single action after the complete editor.
   // Bringing the editor into view must also put its adjacent action within reach.
-  await page.locator("#source-editor").scrollIntoViewIfNeeded();
+  await page.locator("#source-editor").evaluate(el => el.scrollIntoView({ block: "center" }));
   await expect(page.locator("#run")).toBeInViewport();
   expect(await page.evaluate(() => Math.abs(document.querySelector(".build-toolbar").getBoundingClientRect().top - document.querySelector("#source-editor").getBoundingClientRect().bottom))).toBeLessThanOrEqual(16);
   const starter = await page.locator("#source").inputValue();
