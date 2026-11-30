@@ -144,6 +144,14 @@
     "unit": "2.10"
   },
   {
+    "id": "loop-sum",
+    "title": "Trace a loop that sums 1 through N",
+    "summary": "Follow the actual branch, counter and accumulator as a loop repeats and ends.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.11"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",

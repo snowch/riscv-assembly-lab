@@ -3,6 +3,7 @@ import { branchSourceLine } from "./branch-observation.js";
 import { chapterStartLine } from "./arithmetic-observation.js";
 // Copyright © 2026 Christopher Snow
 import { Session } from "./session.js";
+import { linkedInstruction } from "./debugging.js";
 import { DebuggerPanel } from "./debugger.js";
 import {
   REGISTERS,
@@ -64,7 +65,8 @@ export function createWorkbench(
     debugFinalState = null,
     currentPc = null,
     observationWhen = "",
-    lastStep = null;
+    lastStep = null,
+    pauseId = null;
   let stepInFlight = false;
   let session = null;
   const tabDrafts = new Map();
@@ -132,6 +134,8 @@ export function createWorkbench(
     if ((isIndependent() && $("independent-breakpoint").checked) || (isChapterDraft() && $("chapter-breakpoint").checked))
       return { ...selection, symbols: [lesson.chapterResultLabel??resultLabel] };
     if(isChapterDraft() && lesson.chapterStartBreakpoint && $("chapter-start-breakpoint")?.checked){
+      if (lesson.loopLabel)
+        return { ...selection, symbols: [lesson.loopLabel, lesson.chapterResultLabel] };
       const line=lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
       if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference?{symbols:[lesson.chapterResultLabel]}:{})};
     }
@@ -314,6 +318,7 @@ export function createWorkbench(
       pins: [...debuggerPanel.pins],
       state,
       lastStep,
+      pauseId,
       breakpoints: debuggerPanel.getBreakpoints(),
       effectiveBreakpoints: lesson.branchReference ? selectedBreakpoints() : undefined,
       observationWhen,
@@ -387,6 +392,13 @@ export function createWorkbench(
     $("step").textContent = paused || retainedStep ? "Step instruction" : "Start stepping";
     $("continue").hidden = curriculum && !paused;
     $("continue").disabled = !paused || batch;
+    if (lesson.loopLabel) {
+      const loop = linkedInstruction(builtInfo, lesson.loopLabel);
+      const done = linkedInstruction(builtInfo, lesson.chapterResultLabel);
+      const atDone = done && currentPc != null && BigInt(done.address) === BigInt(currentPc);
+      $("continue").textContent = paused && loop && done && !atDone &&
+        $("chapter-start-breakpoint")?.checked ? "Next iteration" : "Continue";
+    } else $("continue").textContent = "Continue";
     $("stop").disabled = !busy && !paused && !batch;
     source.readOnly = batch;
     if (isIndependent()) $("independent-breakpoint").disabled = busy || batch;
@@ -804,6 +816,7 @@ export function createWorkbench(
         lesson.kind === "program" ? output : learnerOutput(output, true);
     } else if (event.type === "snapshot") {
       currentPc = event.pc;
+      pauseId = event.pauseId;
       lastStep = event.trace ?? null;
       if (event.complete) debugFinalState = event.state;
       showState(event.state, event.when);
@@ -967,6 +980,7 @@ export function createWorkbench(
     debugFinalState = null;
     trace = [];
     lastStep = null;
+    pauseId = null;
     activeLine = null;
     paused = false;
     busy = true;

@@ -18,6 +18,7 @@ let vm,
   activeStarted = 0,
   stopped = false,
   stepCount = 0,
+  pauseId = 0,
   initialSp = null,
   initialPc = null,
   inspection,
@@ -123,6 +124,7 @@ function snapshot(when, trace = null) {
       ...detail,
     },
     pc: text(vm.read_pc()),
+    pauseId,
     when,
     trace,
     nextInstruction,
@@ -131,6 +133,7 @@ function snapshot(when, trace = null) {
 }
 function paused(when, trace = null) {
   mode = "paused";
+  pauseId++;
   snapshot(when, trace);
   send("phase", { phase: "paused", message: when });
 }

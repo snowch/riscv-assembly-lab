@@ -36,6 +36,16 @@
    changing the reference diagram or moving the full editable source. */
 .branch-operand dl{grid-template-columns:4.4rem minmax(0,1fr);align-items:start;gap:.2rem;}
 .branch-operand dd{margin:0;}
+.branch-operand dt:first-child,.branch-operand dd:nth-child(2){grid-column:1/-1;}
 #branch-diagram-heading{margin:.55rem 0 .3rem;}
 #branch-diagram>p{margin:.35rem 0 .5rem;font-size:.9rem;}
 .branch-node p{margin:.2rem 0;}
+
+#loop-history{margin:.35rem 0 .7rem;}
+#loop-history h3,#loop-history p{margin:.3rem 0;}
+.loop-readings,.loop-history-actions{display:flex;flex-wrap:wrap;gap:.45rem 1rem;}
+.loop-readings{margin:.4rem 0;}
+.loop-readings dd{margin:0;font-weight:650;}
+.loop-history-actions button{min-height:44px;}
+.loop-history-actions button[aria-disabled=true]{opacity:.65;cursor:default;}
+#loop-source-line:empty{display:none;}
