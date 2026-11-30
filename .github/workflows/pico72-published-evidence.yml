@@ -1,0 +1,20 @@
+name: Pico 2 published guide evidence
+on:
+  push:
+    branches: [review/pico72-published-2748908]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify published smoke archive
+        working-directory: evidence/pico2-published
+        run: |
+          sha256sum -c SHA256SUMS
+          unzip -t pico72-published.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pico72-published-2748908
+          path: evidence/pico2-published
