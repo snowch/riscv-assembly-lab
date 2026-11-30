@@ -1,0 +1,139 @@
+{
+  "id": "single-cycle-datapath",
+  "module": "chapter-3",
+  "title": "A single-cycle teaching datapath: select the path for ADD, LD and BEQ",
+  "summary": "Follow the operands, selected result and next PC through a conceptual single-cycle datapath, comparing real debugger observations.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "zero"
+  ],
+  "result": "t5",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "zero"
+  ],
+  "foldSource": true,
+  "chapterStartBreakpoint": {
+    "instruction": "add t3,t1,t2",
+    "label": "Before ADD",
+    "includeResult": true
+  },
+  "before": [
+    "This is a simplified teaching design for ADD, LD and BEQ/BNE, not a trace of physical wires. A denotes the actual linked address of lesson_data; P denotes the actual linked ADD PC. The visible second data word is 12 in this starter."
+  ],
+  "firstRun": "Pause before ADD. Use the labelled model stages to predict operands, operation and next PC. Model navigation changes explanation only. Step ADD, LD and BEQ in the actual debugger to compare selected register values and branch PC.",
+  "firstObservation": "With the starter ADD word 0x00730e33 writes t3=12 and moves to P+4. LD word 0x0082be83 then loads into t4; its address is A+8, the declared word is 12, and actual stepped t4=12, PC=P+8. BEQ word 0x01de0663 has offset +12 from P+8; taken target P+20, fall-through P+12. Step observes PC=P+20 without an integer-register change; t5 becomes 1 only after the selected assignment. At inspect_result (P+24), t0=A, t1=7, t2=5, t3=t4=12, t5=1, x0=0. Continue to genuine exit; stdout is normally empty.",
+  "explanation": [
+    "ADD selects two registers to read. A multiplexer (mux) chooses one of its inputs. The ALU second-operand mux selects the second register; the ALU adds the operands; the writeback mux selects the result; register write enable allows the destination to change. The next-PC mux selects PC+4.",
+    "LD selects a register and a signed immediate. The ALU calculates an address, not the value to write. Memory supplies a value, and the writeback mux selects that value. Show the visible initial data declaration separately from the observed destination value. The next PC is still PC+4.",
+    "BEQ compares register values. Our teaching model uses a separate equality comparator and branch-target adder. The next-PC mux selects either branch target or sequential PC. Register write is disabled, memory is not read and the main ALU is unused in this chosen model. These control selections describe the model, not ISA-mandated physical wires.",
+    "A single-cycle model describes one possible design in which an instruction completes in one idealized clock period. The period must accommodate its longest combinational path. Here instruction and data memories are assumed accessible during that period. The debugger does not measure these paths or cycles. Real implementations can use multi-cycle execution, caches and pipelines."
+  ],
+  "experiment": {
+    "task": "Change t2 from 5 to 4 and rebuild. At each selected instruction predict writeback and next-PC choice, then compare the actual step. t3=11, t4=12, BEQ falls through, t5=0 after the selected assignment.",
+    "hint": "Address calculation is not the loaded value; branch selection depends on equality."
+  },
+  "followups": [
+    {
+      "title": "Choose a different memory address",
+      "task": "Restore the starter; change LD offset to 16. Observe t4=19. Optional negative offset: change la t0,lesson_data to la t0,lesson_data+8 and load -8(t0); actual t4=23. Compare the current actual linked address and signed offset.",
+      "hint": "Use actual linked symbols after rebuilding. A data declaration alone is not a captured memory read."
+    },
+    {
+      "title": "Retrieve the model’s control decisions",
+      "task": "Which writeback input provides a memory value rather than an address? Why does BEQ not write rd? Can debugger stepping tell us which clock rate is faster?",
+      "hint": "Writeback, branch selection and clock period are separate ideas."
+    }
+  ],
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent datapath branch repair",
+      "sourceFile": "single-cycle-datapath-exercise.s",
+      "startAtBranch": true,
+      "task": "Choose the path that sets t5=1 when the sum differs from the loaded word. Change only BEQ to the appropriate conditional branch and use visible input/data edits for each test. At each ADD, LD and branch, identify active writeback/PC selection, step, and compare actual result.",
+      "hints": [
+        "Equality and inequality select different branch paths.",
+        "BNE word 0x01de1663 selects its target when the two actual operands differ. LD writes the loaded value, not its address."
+      ],
+      "caseColumns": [
+        "t1",
+        "t2",
+        "Second .dword",
+        "Expected t3",
+        "Expected t4",
+        "Expected t5"
+      ],
+      "cases": [
+        [
+          "7",
+          "5",
+          "12",
+          "12",
+          "12",
+          "0"
+        ],
+        [
+          "7",
+          "4",
+          "12",
+          "11",
+          "12",
+          "1"
+        ],
+        [
+          "-4",
+          "2",
+          "-2",
+          "-2",
+          "-2",
+          "0"
+        ],
+        [
+          "-4",
+          "2",
+          "-1",
+          "-2",
+          "-1",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "2047",
+          "1",
+          "2049",
+          "2048",
+          "2049",
+          "1"
+        ]
+      ],
+      "caseInstructions": "Compare actual linked next PC, t3/t4/t5 and unchanged t0/t1/t2, including x0. Wrong BEQ fails each fresh repaired-condition row. Finish each run."
+    }
+  }
+}

@@ -1,22 +1,8 @@
 // Copyright © 2026 Christopher Snow
-// Exact complete faulty program from the approved #70 unit 3.9 specification.
-export const starter = `.option norvc
-.text
-.globl _start
-_start:
-    addi t0,x0,3
-    addi t1,x0,4
-    addi t2,x0,0
-loop:
-    beq t0,x0,inspect_result
-    sub t2,t2,t1
-    addi t0,t0,-1
-    jal x0,loop
-inspect_result:
-    addi a0,x0,0
-    addi a7,x0,2
-    ecall
-`;
+// Runtime qualification reads the staged exact faulty #70 unit 3.9 program.
+import { readFile } from "node:fs/promises";
+const content = new URL("../../content/chapter-3/", import.meta.url);
+export const starter = await readFile(new URL("independent-loop-decode.s", content), "utf8");
 export const lesson = {
   id: "independent-loop-qualification",
   kind: "program",

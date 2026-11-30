@@ -1,0 +1,124 @@
+{
+  "id": "fetch-to-next-pc",
+  "module": "chapter-3",
+  "title": "From instruction fetch to the next PC",
+  "summary": "Identify the instruction at the actual PC, predict its register and PC effects, and compare genuine ADD and branch steps.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "zero"
+  ],
+  "result": "t4",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "zero"
+  ],
+  "foldSource": true,
+  "chapterStartBreakpoint": {
+    "instruction": "add t2,t0,t1",
+    "label": "Before ADD",
+    "includeResult": true
+  },
+  "before": [
+    "The initialized registers make the ADD and branch paths easy to compare. The debugger pauses at an architectural instruction boundary. These instructions are four bytes because .option norvc disables compressed instructions here."
+  ],
+  "firstRun": "Leave Before ADD selected. Choose Start debugging. Look at the actual PC, linked bytes, decoded source registers and their current values. Explore Fetch, Decode, Execute and Commit/next PC in the conceptual model without stepping the actual machine. Predict the changed destination and next PC. Then choose Step instruction.",
+  "firstObservation": "Let P be the actual linked ADD PC. ADD word 0x006283b3 (b3 83 62 00) writes t2=12 and selects P+4. BEQ word 0x01c38663 (63 86 c3 01) at P+4 compares t2=t3=12, with target P+16 and fall-through P+8. Step to observe target and no register change. Step matched ADDI; t4=1 at inspect_result (P+20), sources unchanged and x0=0. Continue to exit; stdout is normally empty.",
+  "explanation": [
+    "Fetch: use the current PC to identify the linked instruction bytes. Decode: read the operation and register numbers from those bits. Execute: for ADD, calculate the low 64 bits of the two register values. Commit/next PC: write the destination unless it is x0, and select the following PC. The calculated sum and PC are conceptual predictions, not observations until you step.",
+    "BEQ compares registers and selects the next PC. It has no integer destination register and does not set a condition flag. The displacement is relative to the branch’s own PC. For the starter, the calculated displacement is +12 from the BEQ at P+4.",
+    "A debugger step moves between architectural instruction boundaries. The four conceptual stages describe what an instruction must accomplish, not when a physical circuit performs each operation. Moving through the model does not advance the actual machine. We do not observe fetch/decode timing, pipeline registers, cache hits or elapsed cycles."
+  ],
+  "experiment": {
+    "task": "Change only the second input from 5 to 4, rebuild and pause before ADD. Predict and step both instructions: t2 becomes 11; the BEQ falls through to P+8. t4 remains 77 until ADDI writes zero; JAL x0 at P+12 selects inspect_result and discards its link. Compare the two paths using actual linked addresses.",
+    "hint": "The branch changes PC, not an integer destination."
+  },
+  "followups": [
+    {
+      "title": "Compare an unsupported instruction",
+      "task": "Step the selected assignment. The ADD/BEQ/BNE conceptual model is not a model of every instruction. Read the actual generic debugger at ADDI or JAL. Finish the program and rebuild after any edits.",
+      "hint": "The architectural observations are still meaningful if a particular model cannot describe that instruction."
+    }
+  ],
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent conditional-branch repair",
+      "sourceFile": "fetch-to-next-pc-exercise.s",
+      "startAtBranch": true,
+      "task": "Write t4=1 when the low 64 bits of t0+t1 differ from t3; otherwise write t4=0. Change only the conditional branch, leaving ADD, inputs, assignment paths and exit unchanged. Predict its next PC and step to verify it.",
+      "hints": [
+        "The branch chooses whether the assignment at matched runs.",
+        "BNE selects its target when the register values differ. Its word here is 0x01c39663; matched is just a label."
+      ],
+      "caseColumns": [
+        "t0",
+        "t1",
+        "t3",
+        "Expected t2",
+        "Expected t4"
+      ],
+      "cases": [
+        [
+          "7",
+          "5",
+          "12",
+          "12",
+          "0"
+        ],
+        [
+          "7",
+          "4",
+          "12",
+          "11",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "-4",
+          "2",
+          "-2",
+          "-2",
+          "0"
+        ],
+        [
+          "-4",
+          "2",
+          "-1",
+          "-2",
+          "1"
+        ],
+        [
+          "2047",
+          "1",
+          "-2048",
+          "2048",
+          "1"
+        ]
+      ],
+      "caseInstructions": "Edit the three input values for each row in the visible source. Compare actual sum, selected branch PC, t4 and preserved t0/t1/t3, including x0=0. Untouched BEQ fails every row. Optional modulo-64 wrap: use li for all ones, 1 and 0 (comparison); t2=0 and t4=0. Resolve new linked addresses after expansion. Finish each run."
+    }
+  }
+}

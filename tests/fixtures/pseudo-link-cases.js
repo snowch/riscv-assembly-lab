@@ -1,33 +1,9 @@
 // Copyright © 2026 Christopher Snow
-// Non-UI technical fixtures only. Exact architect-specified 3.5 program and
-// visible source edits; not a published lesson or an automatic learner grader.
-export const starter = `.option norvc
-.option norelax
-.option nopic
-.data
-.balign 8
-datum_a:
-    .dword 17
-datum_b:
-    .dword 29
-.text
-.globl _start
-_start:
-    li t0,2047
-    li t1,2048
-    la t2,datum_a
-    call add_one
-inspect_result:
-    addi a0,x0,0
-    addi a7,x0,2
-    ecall
-add_one:
-    addi t0,t0,1
-    ret
-add_two:
-    addi t0,t0,2
-    ret
-`;
+// Technical qualification reads the staged architect-specified 3.5 source
+// and visible edits; not a published lesson or automatic learner grader.
+import { readFile } from "node:fs/promises";
+const content = new URL("../../content/chapter-3/", import.meta.url);
+export const starter = await readFile(new URL("pseudo-instructions-and-linking.s", content), "utf8");
 export const lesson = { id: "pseudo-link-qualification", kind: "program", language: "asm", inspectObject: true };
 export const base = { first: 2047, second: 2048, datum: "datum_a", callee: "add_one" };
 export const worked = [base, ...[2048, -2048, -2049].map(first => ({ ...base, first })),

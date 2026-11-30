@@ -1,31 +1,8 @@
 // Copyright © 2026 Christopher Snow
-// Complete unit 3.7 source from #70, for runtime qualification.
-export const starter = `.option norvc
-.data
-.balign 8
-lesson_data:
-    .dword 23,12,19
-.text
-.globl _start
-_start:
-    addi t1,x0,7
-    addi t2,x0,5
-    addi t3,x0,99
-    addi t4,x0,88
-    addi t5,x0,77
-    la t0,lesson_data
-    add t3,t1,t2
-    ld t4,8(t0)
-    beq t3,t4,matched
-    addi t5,x0,0
-    jal x0,inspect_result
-matched:
-    addi t5,x0,1
-inspect_result:
-    addi a0,x0,0
-    addi a7,x0,2
-    ecall
-`;
+// Runtime qualification reads the staged complete #70 unit 3.7/3.8 sources.
+import { readFile } from "node:fs/promises";
+const content = new URL("../../content/chapter-3/", import.meta.url);
+export const starter = await readFile(new URL("single-cycle-datapath.s", content), "utf8");
 
 export const lesson = {
   id: "datapath-qualification",
@@ -59,8 +36,10 @@ export const multicycleFresh = [
   { a: 0, b: 0, data: 1, sum: 0, loaded: 1, result: 1 },
 ];
 
-export function sourceFor(input, branch = "beq") {
-  return starter.replace(".dword 23,12,19", `.dword 23,${input.data},19`)
+export const multicycleStarter = await readFile(new URL("multi-cycle-execution.s", content), "utf8");
+
+export function sourceFor(input, branch = "beq", source = starter) {
+  return source.replace(".dword 23,12,19", `.dword 23,${input.data},19`)
     .replace("addi t1,x0,7", `addi t1,x0,${input.a}`)
     .replace("addi t2,x0,5", `addi t2,x0,${input.b}`)
     .replace("la t0,lesson_data", input.base ? "la t0,lesson_data+8" : "la t0,lesson_data")

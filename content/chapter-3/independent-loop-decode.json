@@ -1,0 +1,140 @@
+{
+  "id": "independent-loop-decode",
+  "module": "chapter-3",
+  "title": "Independently decode and trace a loop",
+  "summary": "Predict, decode and trace actual linked R/I/B/J instructions, repair a repeated-increment loop, and verify independent cases.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "zero"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2",
+    "zero"
+  ],
+  "foldSource": true,
+  "chapterStartBreakpoint": {
+    "instruction": "beq t0,x0,inspect_result",
+    "label": "At loop and inspect_result",
+    "includeResult": true
+  },
+  "before": [
+    "The program should add the increment in t1 to t2 exactly t0 times, starting at zero. It supports counts 0 through 20 and signed increments from −2048 to 2047. It may consume t0, but must preserve t1. At inspect_result, t0 must be zero and t2 must hold the low 64 bits of the product. The current program has one incorrect arithmetic instruction. Do not replace the loop with multiplication."
+  ],
+  "firstRun": "Start debugging at loop. Before consulting the decoder, predict operation, format, register fields, signed immediate (if any), destination and next PC for each actual linked word. Step the faulty program and record actual register transitions and PCs in chronological order. Trace at least one complete iteration and the final branch. Repair only the arithmetic instruction, rebuild and repeat.",
+  "firstObservation": "Record the actual loop-head t0 and t2 before each branch, each observed change and the actual next PC. At inspect_result t0 must be zero, t1 unchanged and t2 must meet the product contract; compare the faulty and repaired runs. Continue to actual exit; stdout is normally empty.",
+  "explanation": [
+    "A trace records real steps and repeated PCs in order. The expected loop-region count is calculated as 4N+1, excluding startup and exit. For the default N=3 it is 13. If you Continue instead of stepping, the skipped intermediate instructions are unobserved; do not infer a captured trace or hardware cycle count from the formula.",
+    "An actual run with zero count or zero increment can pass even with defective SUB; multiple independent cases are needed. Compare exact linked words and each real final state. Explain why register readings are architectural observations, not hardware model cycles."
+  ],
+  "experiment": {
+    "task": "Test the repair with all fresh rows below. Change only the visible count and increment, then compare actual t2 at inspect_result, preserving t1, x0=0 and t0=0. For at least one nonzero row step the loop and compare predicted next PCs with observed next PCs. Use At inspect_result for large counts after inspecting the words.",
+    "hint": "Do not execute a negative count, which is outside the contract. Stop if needed."
+  },
+  "followups": [
+    {
+      "title": "Observe a real toolchain diagnostic",
+      "task": "Change the increment operand of the visible ADDI to 2048 (outside the signed 12-bit immediate range). Build and read the real assembler error. Undo, rebuild and retest a valid case. No prior result describes the invalid revision.",
+      "hint": "2047 and −2048 are the valid boundary immediate values."
+    },
+    {
+      "title": "Manual practical rubric",
+      "task": "Check the count and preservation contract; decode the actual R/I/B/J words including split immediate and sign extension; compare predicted and observed branch/jump PCs; pass all fresh cases; explain architectural state versus unmeasured model time. Download your complete edited source, and import and pause it in Playground to compare actual registers.",
+      "hint": "The download contains the visible entry, loop, result label and exit. Review before opening the reference solution."
+    }
+  ],
+  "chapterDrafts": {
+    "reference": {
+      "title": "Reference solution",
+      "buttonLabel": "Open separate reference draft",
+      "sourceFile": "independent-loop-decode-reference.s",
+      "startAtBranch": true,
+      "task": "After tracing and repairing your own program, open this complete editable reference separately. Compare its actual linked words and default trace with your attempt, preserving t1 and x0. Your original attempt remains separate."
+    },
+    "blank": {
+      "title": "Optional blank-program practice",
+      "buttonLabel": "Open blank practice draft",
+      "sourceFile": "independent-loop-decode-blank.s",
+      "task": "After your manual practical check, write the complete program from an empty editor, including entry, input, loop, inspect_result and exit. Follow the same count/increment domain and rubric."
+    }
+  },
+  "chapterExploreLabel": "Your loop repair",
+  "chapterReturnLabel": "Return to your loop repair",
+  "loopLabel": "loop",
+  "chapterResultLabel": "inspect_result",
+  "algorithmHints": [
+    "Compare the intended change of t2 with the actual first arithmetic update.",
+    "ADD and SUB have the same register fields but different funct7. Change the arithmetic mnemonic and compare the actual linked word."
+  ],
+  "workedCases": {
+    "columns": [
+      "Count t0",
+      "Increment t1 (preserve)",
+      "Expected t2",
+      "Calculated loop-region count"
+    ],
+    "rows": [
+      [
+        "0",
+        "9",
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "-8",
+        "-8",
+        "5"
+      ],
+      [
+        "4",
+        "5",
+        "20",
+        "17"
+      ],
+      [
+        "5",
+        "-3",
+        "-15",
+        "21"
+      ],
+      [
+        "3",
+        "0",
+        "0",
+        "13"
+      ],
+      [
+        "20",
+        "2047",
+        "40940",
+        "81"
+      ],
+      [
+        "20",
+        "-2048",
+        "-40960",
+        "81"
+      ]
+    ]
+  },
+  "afterAttemptEvidence": [
+    "With default inputs (3,4), actual faulty loop-head observations (t0,t2) are (3,0),(2,−4),(1,−8),(0,−12); repaired observations are (3,0),(2,4),(1,8),(0,12). Let P be the actual linked loop address: BEQ targets P+16 and falls through to P+4, JAL at P+12 targets P. At inspect_result t0=0, t1=4, t2=12 after repair, PC=P+16, x0=0.",
+    "Decode four actual linked instructions before checking the reference encoding. The BEQ word 0x00028863 (63 88 02 00) is B format with displacement +16; ADDI 0xfff28293 (93 82 f2 ff) is I format with −1 and rd=rs1=x5; JAL 0xff5ff06f (6f f0 5f ff) is J format, displacement −12 and rd=x0.",
+    "The faulty SUB word 0x406383b3 (b3 83 63 40) and repaired ADD 0x006383b3 (b3 83 63 00) share the R-format register fields rd=x7, rs1=x7, rs2=x6, funct3=0 and opcode=0x33. SUB has funct7=0x20; ADD has funct7=0. Compare the actual first arithmetic result with the intended change."
+  ]
+}

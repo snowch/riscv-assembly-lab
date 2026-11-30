@@ -9,7 +9,7 @@ import {
   decodeBJ, decodeIS, decodeRAdd, encodingSourceLine, linkedEncoding, pcRelative,
 } from "../site/course/encoding-observation.js";
 import {
-  addWord, branchWord, lesson, loadLine, loadWord, multicycleFresh, offsets, repaired,
+  addWord, branchWord, lesson, loadLine, loadWord, multicycleFresh, multicycleStarter, offsets, repaired,
   sourceFor, starter, unsigned, worked,
 } from "./fixtures/datapath-cases.js";
 
@@ -28,7 +28,7 @@ function instruction(built, elf, pc, expectedWord) {
 }
 
 async function observe(input, branch, result, qualifyModel = false) {
-  const source = sourceFor(input, branch);
+  const source = sourceFor(input, branch, qualifyModel ? multicycleStarter : starter);
   const built = await build(source, lesson);
   assert.equal(built.program, source);
   const elf = readElf(built.elf);
