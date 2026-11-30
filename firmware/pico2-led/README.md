@@ -16,7 +16,28 @@ The original RP2040 Pico is Arm-only, and this image is not qualified for Pico 2
 
 ### Optional physical check (not performed)
 
+These original simplified connection drawings are shared with the [Pico 2 USB guide](https://snowch.github.io/riscv-assembly-lab/pico2/). The board outline and component positions follow the [official non-wireless Pico 2 board layout](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html#layout_non-wireless); drawings are instructional, not hardware test photographs.
+
+![Non-wireless Pico 2: Micro-USB B, BOOTSEL, GP25 LED, RP2350](../../site/pico2/diagrams/board.svg)
+
+Use one USB data cable: a computer USB-A or USB-C port, or a supported mobile USB host via a direct USB-C-to-Micro-B cable or an OTG adapter. Mobile mass-storage support is conditional; if it is unavailable, use a computer.
+
+![Computer USB-A to Micro-B data cable](../../site/pico2/diagrams/computer-a.svg)
+![Computer USB-C to Micro-B data cable](../../site/pico2/diagrams/computer-c.svg)
+![Android USB-C direct data cable](../../site/pico2/diagrams/android-direct.svg)
+![Android USB-C OTG adapter with USB-A female socket and USB-A-to-Micro-B data cable](../../site/pico2/diagrams/android-otg.svg)
+![Conditional USB-C iPhone or iPad connection](../../site/pico2/diagrams/ios-direct.svg)
+
+
 Use a USB **data** cable. With the non-W Pico 2 disconnected, hold its BOOTSEL button while connecting it to your computer. Release the button when the RP2350 drive appears. Copying the UF2 **overwrites the previous firmware**. Copy `pico2_led.uf2` to that drive; the drive normally disappears while the board reboots. The intended observation is a steadily illuminated onboard LED. Observe and record the actual result; the build checks below do not prove it occurred. No connected physical board was available during qualification.
+
+![Hold BOOTSEL while connecting USB](../../site/pico2/diagrams/flash-connect.svg)
+![Copy pico2_led.uf2 to RP2350, replacing the existing firmware](../../site/pico2/diagrams/flash-copy-led.svg)
+![The RP2350 volume disappears; same cable remains connected](../../site/pico2/diagrams/flash-reboot.svg)
+![Expected steady onboard LED lit; no USB serial output](../../site/pico2/diagrams/led-result.svg)
+
+For this LED adapter, no USB serial output is expected. The LED illustration shows the intended result, not a recorded physical test.
+
 
 ## Reproducible build and inspection
 
