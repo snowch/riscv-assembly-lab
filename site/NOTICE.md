@@ -38,7 +38,11 @@ The CPU wrapper and WebAssembly binary are now **rebuilt from the same pinned ri
 
 ## xv6 boot checkpoint extension
 
-The current runtime adds a release-bound, typed checkpoint created by executing the real xv6 kernel to the entry of `fsinit`, before its first filesystem I/O. Every execution restores an independent machine and inserts the newly linked ELF into its own fresh disk image before resuming xv6. If the checkpoint is absent or mismatched, the runner cold-boots. No learner state is saved or shared. The earlier permission-corrected archive above is retained for provenance; the current [locked runtime source](sources/riscv-rust-checkpoint-source.tar.gz), [checkpoint patch](sources/riscv-rust-checkpoint.patch) and updated [dependency notices](vendor/runtime/THIRD_PARTY_NOTICES.txt) include the new serde/bincode dependencies and reproducible build steps.
+The current runtime adds a release-bound, typed checkpoint created by executing the real xv6 kernel to the entry of `fsinit`, before its first filesystem I/O. Every execution restores an independent machine and inserts the newly linked ELF into its own fresh disk image before resuming xv6. If the checkpoint is absent or mismatched, the runner cold-boots. No learner state is saved or shared. The earlier permission-corrected archive above is retained for provenance; the [checkpoint-extension source](sources/riscv-rust-checkpoint-source.tar.gz), [checkpoint patch](sources/riscv-rust-checkpoint.patch) and updated [dependency notices](vendor/runtime/THIRD_PARTY_NOTICES.txt) include the new serde/bincode dependencies and reproducible build steps.
+
+## JALR target correction
+
+The current runtime clears bit zero of the effective JALR target after adding the sign-extended immediate, as required by the RISC-V ISA. The correction was found by actually stepping the Chapter II odd-address experiment. Link writes and x0 behavior are unchanged. The [current locked source](sources/riscv-rust-jalr-source.tar.gz), [additional patch](sources/riscv-rust-jalr.patch) and original MIT licences retain the checkpoint and earlier permission corrections; the same Rust and wasm-bindgen versions reproduce the binaries. The checkpoint manifest binds to the corrected WASM. This is not a claim of general instruction alignment or complete ISA conformance.
 
 ## Browser C compiler and disassembler
 

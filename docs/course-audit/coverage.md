@@ -36,3 +36,11 @@ Study and cite the ratified [unprivileged architecture release 20240411](https:/
 | Devices and bare metal | Real UART output from packaged trip ELF | Minimal boot, initialization, MMIO and timer-driven program |
 | Shared memory and coherence | No verified multi-hart curriculum labs | Model interleavings versus observed executions, then coherence/consistency |
 | Physical machine | Built RV32 UF2 and SDK integration | Optional hardware only; board-specific transfer and reproducible physical validation |
+
+## Chapter II incremental qualification
+
+Unit 2.10 adds actual JAL/JALR linked PC and link-register observations in complete xv6 programs, including a separate four-case wrong/repaired link exercise, odd register target with bit-zero clearing, and discarded link in x0. The targeted runtime correction is independently checked by native actual instruction tests, actual guest steps and a separate Linux/QEMU assertion epilogue (not learner source or xv6 syscall validation). Scope: the specified non-compressed examples, not a claim of general alignment, C extension, or stack/ABI coverage. See [runtime correction](../runtime-jalr-correction.md).
+
+### Chapter II M-extension evidence (in draft)
+
+The specified RV64 M-extension multiplication and division catalogue is exercised in units 2.12–2.13. Actual xv6 and independent QEMU tests cover MUL, MULH, MULHU, MULHSU, MULW, DIV, REM, DIVU, REMU, DIVW, REMW, DIVUW and REMUW, including signed overflow, zero divisors and word extension. Unit 2.14 combines DIVU with an independently editable loop and full-range unsigned input. These are finite functional checks on the qualified runtime, with independent chapter acceptance pending. See the [runtime qualification entries](runtime.md#chapter-ii-multiplication-qualification).

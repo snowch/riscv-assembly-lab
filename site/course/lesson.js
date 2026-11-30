@@ -1,3 +1,4 @@
+import { mountBranchReference } from "./branch-observation.js";
 // Copyright © 2026 Christopher Snow
 import { createWorkbench } from "./workbench-controller.js";
 import { setupTheme, renderCompletion } from "./home.js";
@@ -12,11 +13,14 @@ import { mountAddReference } from "./add-reference.js";
 import { renderProgramStructure } from "./program-structure.js";
 import { renderMachineState } from "./machine-state.js";
 import { mountCounterWrap } from "./counter-wrap.js";
+import { mountNumberScratch, renderNumberObservation } from "./number-readings.js";
+import { createArithmeticObserver } from "./arithmetic-observation.js";
 setupTheme();
 renderCompletion();
 setupCourseNavigation();
 const lesson = JSON.parse(document.getElementById("lesson-data").textContent);
 mountCounterWrap(document.getElementById("counter-wrap"), lesson.id);
+mountNumberScratch(document.getElementById("number-scratch"), lesson.numberReadings);
 lesson.kind ??= lesson.language === "c" ? "c" : "asm";
 const requiredMemory = lesson.memory;
 lesson.memory ??= "data";
@@ -47,6 +51,8 @@ const independentProgram = lesson.id === independentProgramId;
 const instructionLesson = independentProgram || ["source-to-machine", "focus-on-instructions"].includes(lesson.id);
 const programStructure = lesson.id === "program-structure";
 const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
+const branchObserver = lesson.branchReference ? mountBranchReference(document.getElementById("number-observation"), lesson) : null;
+const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
 const controller = createWorkbench(lesson, {
   messages: independentProgram ? {
     ready: "Write your program in the editor. Select Pause at inspect_result, then choose Start debugging.",
@@ -59,6 +65,9 @@ const controller = createWorkbench(lesson, {
     if (instructionLesson) renderSourceInstructions(view, lesson.id);
     if (programStructure) renderProgramStructure(view);
     renderAdd?.(view);
+    if (branchObserver) branchObserver(view);
+    else if (arithmeticObserver) arithmeticObserver(view);
+    else if (lesson.numberReadings) renderNumberObservation(document.getElementById("number-observation"),view,lesson);
   },
   onDraft: (...args) => manager?.onDraft(...args),
   onPinsChange: (pins) => manager?.onPins(pins),

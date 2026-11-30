@@ -1,0 +1,131 @@
+{
+  "id": "change-selected-bits",
+  "module": "chapter-2",
+  "title": "Change selected bits with masks",
+  "summary": "Keep, set, clear and toggle selected bits in a register.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "zero"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "mask",
+  "arithmeticResults": [
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t6"
+  ],
+  "foldSource": true,
+  "chapterStartBreakpoint": {
+    "instruction": "andi t1,t0,0x20",
+    "label": "Before ANDI"
+  },
+  "before": [
+    "Treat the low eight bits of t0 as a status field in an ordinary 64-bit register, not an actual device status register. Bit 0 is the least significant bit."
+  ],
+  "firstRun": "Leave Before ANDI selected. Choose Start debugging. Predict whether bit 5 is set, step ANDI and inspect t1.",
+  "stepTeaching": "AND keeps selected bits. ANDI returns 0x20 when bit 5 is set here, a mask rather than boolean 1. OR sets bits; XOR toggles them. The displayed bit rows are the low eight bits of actual source, mask and observed result.",
+  "firstObservation": "Step ORI, ANDI and XORI, inspecting t2, t3 and t4. Step the mask load and final AND to see t6. AND of the complemented mask clears only the selected bits. Continue to finish; stdout is normally empty.",
+  "explanation": [
+    "All 64 bits are operated on; the low-byte view omits the upper 56 bits. The full patterns stay visible. −33 is a sign-extended 12-bit immediate giving 0xffffffffffffffdf, clearing only bit 5. 0xdf instead clears all upper bits as well. ANDI, ORI and XORI sign-extend their encoded signed 12-bit immediate.",
+    "The default actual t1=0x20, t2=0xb5, t3=0x95, t4=0x91 and t6=0x20. XOR toggles a bit, not necessarily setting it."
+  ],
+  "experiment": {
+    "task": "Edit t0 in the visible source to 0x12345678000000b4, select At inspect_result and debug. Compare upper bits before and after each operation; t0 is unchanged. Continue.",
+    "hint": "Compare the full actual hexadecimal patterns at inspect_result. The case table gives expected readings, not execution output."
+  },
+  "workedCases": {
+    "columns": [
+      "Input t0",
+      "ANDI t1",
+      "ORI t2",
+      "ANDI t3",
+      "XORI t4",
+      "AND t6"
+    ],
+    "rows": [
+      [
+        "0xb4",
+        "0x20",
+        "0xb5",
+        "0x95",
+        "0x91",
+        "0x20"
+      ],
+      [
+        "0x12345678000000b4",
+        "0x20",
+        "0x12345678000000b5",
+        "0x1234567800000095",
+        "0x1234567800000091",
+        "0x20"
+      ]
+    ]
+  },
+  "followups": [
+    {
+      "title": "Register masks",
+      "task": "Restore the starter. Replace ORI with li t5,1 followed by or t2,t0,t5. Replace XORI with li t5,4 followed by xor t4,t3,t5. Keep li t5,0x20 immediately before the final AND. Select At inspect_result, debug and compare the same results; repeat with high input bits set. Continue.",
+      "hint": "The register forms use all 64 mask bits; the explicit LI instructions supply the same masks."
+    }
+  ],
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent exercise",
+      "sourceFile": "change-selected-bits-exercise.s",
+      "task": "Set bit 0, clear bit 5 and toggle bit 2 while preserving EVERY other bit. Leave t0 unchanged.",
+      "hint": "Use ORI to set, ANDI with −33 to clear, XORI to toggle.",
+      "caseColumns": [
+        "Input t0",
+        "Expected t2"
+      ],
+      "caseInstructions": "Open the independent exercise, repair the visible instructions, and edit the visible li input operands for each case. Select At inspect_result, choose Start debugging and compare the actual registers with the expected results, including unchanged inputs and x0. Choose Continue to finish every run; stdout is normally empty.",
+      "cases": [
+        [
+          "0xb4",
+          "0x91"
+        ],
+        [
+          "0",
+          "0x05"
+        ],
+        [
+          "0xff",
+          "0xdb"
+        ],
+        [
+          "0x01",
+          "0x05"
+        ],
+        [
+          "0x04",
+          "0x01"
+        ],
+        [
+          "0x8000000000000024",
+          "0x8000000000000001"
+        ],
+        [
+          "0x12345678000000ff",
+          "0x12345678000000db"
+        ]
+      ]
+    }
+  }
+}

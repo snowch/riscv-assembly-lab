@@ -1,0 +1,61 @@
+--- a/src/cpu.rs
++++ b/src/cpu.rs
+@@ -2612,7 +2612,8 @@
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_i(word);
+ 			let tmp = cpu.sign_extend(cpu.pc as i64);
+-			cpu.pc = (cpu.x[f.rs1] as u64).wrapping_add(f.imm as u64);
++			// JALR clears bit zero of the effective target address.
++			cpu.pc = (cpu.x[f.rs1] as u64).wrapping_add(f.imm as u64) & !1u64;
+ 			cpu.x[f.rd] = tmp;
+ 			Ok(())
+ 		},
+@@ -3668,6 +3669,30 @@
+ 	}
+ 
+ 	#[test]
++	fn jalr_clears_bit_zero_and_preserves_link() {
++		// Actual 32-bit JALR instructions, with odd/even base, signed
++		// immediate, aliased destination/source, and discarded link.
++		for &(base, imm, rd, target) in &[
++			(17u64, 0i32, 6u8, 16u64),
++			(16, 1, 6, 16),
++			(19, -2, 5, 16),
++			(17, 0, 0, 16),
++			(18, 0, 6, 18),
++		] {
++			let mut cpu = create_cpu();
++			cpu.get_mut_mmu().init_memory(4);
++			cpu.update_pc(DRAM_BASE);
++			cpu.x[5] = (DRAM_BASE + base) as i64;
++			let word = ((imm as u32 & 0xfff) << 20) | (5 << 15) | ((rd as u32) << 7) | 0x67;
++			assert!(cpu.get_mut_mmu().store_word(DRAM_BASE, word).is_ok());
++			assert!(cpu.tick_operate().is_ok());
++			assert_eq!(DRAM_BASE + target, cpu.read_pc());
++			assert_eq!(if rd == 0 { 0 } else { (DRAM_BASE + 4) as i64 }, cpu.read_register(rd));
++			if rd != 5 { assert_eq!((DRAM_BASE + base) as i64, cpu.read_register(5)); }
++		}
++	}
++
++	#[test]
+ 	fn tick_operate() {
+ 		let mut cpu = create_cpu();
+ 		cpu.get_mut_mmu().init_memory(4);
+--- a/REBUILD.md
++++ b/REBUILD.md
+@@ -61,3 +61,15 @@
+ ```
+ 
+ Copy the two generated artifacts together into site/vendor/runtime. From the course repository run `node tools/generate-boot-checkpoint.mjs` to regenerate the release-bound checkpoint from the matching real kernel/disk/runtime.
++
++## JALR target-bit correction (#66 / unit 2.10)
++
++JALR previously retained bit zero of rs1 + sign-extended immediate. The
++instruction now clears bit zero after the wrapping addition, preserving the
++link calculation and reading rs1 before writing rd. Native actual instruction
++tests cover odd and even targets, positive/negative immediate, rd=rs1 and
++rd=x0. This is a specific instruction correction, not a wider alignment or
++privileged-ISA conformance claim. The original checkpoint patch is preserved;
++apply riscv-rust-jalr.patch to the earlier checkpoint archive to reproduce
++this source. The same locked versions and commands above apply; regenerate
++the boot checkpoint to bind its manifest to the new runtime hash.

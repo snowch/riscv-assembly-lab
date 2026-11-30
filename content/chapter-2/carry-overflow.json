@@ -1,0 +1,54 @@
+{
+  "id":"carry-overflow",
+  "module":"chapter-2",
+  "title":"Detect carry and signed overflow without flags",
+  "summary":"Compute unsigned carry and signed-range overflow as ordinary register values.",
+  "kind":"program",
+  "language":"asm",
+  "observe":["t0","t1","t2","t3","t4","t5","t6","zero"],
+  "result":"t2",
+  "references":["integer","rv64","assembler","xv6"],
+  "numberReadings":"arithmetic",
+  "arithmeticMode":"overflow",
+  "foldSource":true,
+  "chapterStartBreakpoint":{"instruction":"sltu t3,t2,t0","label":"After ADD (before SLTU)"},
+  "before":[
+    "The program adds two values, keeping the low 64 bits. It calculates carry in t3 and signed overflow in t4, not processor flags."
+  ],
+  "stepTeaching": "Inspect t0, t1 and the sum t2. ADD keeps the low 64 bits. An unsigned sum that wraps is smaller than the first input. SLTU writes 1 if the first source is smaller than the second when read unsigned, otherwise 0. The result in t3 is a register value, not a flag.",
+  "firstRun":"Leave After ADD (before SLTU) selected. Choose Start debugging. Predict carry, step SLTU and inspect t3.",
+  "firstObservation":"A signed addition overflows only if both inputs have the opposite sign to the stored result. SLT compares signed values; comparing with zero gives 1 for negative, 0 otherwise. XOR of two 0/1 values gives 1 when they differ; AND gives 1 only when both are 1. Step each check. t4 finally contains the signed-overflow indicator after AND. Until then it holds an intermediate value. Choose Continue to finish; stdout is normally empty.",
+  "explanation":[
+    "At inspect_result in the starter, t2 = 0, carry t3 = 1 and signed overflow t4 = 0. Both indicators are ordinary 0/1 values. The XORs compare each input sign with the sum sign; t5 holds the second mismatch and t6 holds the sum sign. AND requires both mismatches.",
+    "Unsigned carry and signed overflow answer different questions about the same low 64 bits. The actual machine keeps those bits even when the signed result is outside the signed range. Checking that result is not permission for signed overflow in C."
+  ],
+  "experiment":{
+    "task":"Select At inspect_result and edit the two visible li inputs for the cases below. Predict both indicators, start debugging and inspect t2, t3 and t4 at the pause. t0 and t1 must remain unchanged. Continue after each case.",
+    "hint":"Unsigned carry tests whether the unsigned sum is at least 2^64. Signed overflow tests whether the mathematical signed sum is outside −2^63 to 2^63−1. All four combinations are possible."
+  },
+  "workedCases":{
+    "columns":["Input t0","Input t1","Sum t2","Carry t3","Signed overflow t4"],
+    "rows":[["7","5","12","0","0"],["0xffffffffffffffff","1","0","1","0"],["0x7fffffffffffffff","1","0x8000000000000000","0","1"],["0x8000000000000000","0x8000000000000000","0","1","1"],["0x8000000000000000","0xffffffffffffffff","0x7fffffffffffffff","1","1"],["-5","2","0xfffffffffffffffd","0","0"],["0","0","0","0","0"]]
+  },
+  "chapterDrafts":{
+    "exercise":{
+      "title":"Independent exercise",
+      "sourceFile":"carry-overflow-exercise.s",
+      "task":"Repair the unsigned comparison and the final sign check. Leave inputs and sum unchanged. Check all four combinations of carry and signed overflow; a single passing case is not enough.",
+      "hint":"Use sltu t3,t2,t0 and and t4,t4,t5. SLTU compares unsigned sum to the first input. Both sign mismatches must be true.",
+      "caseColumns":["Input t0 (unchanged)","Input t1 (unchanged)","Sum t2","Carry t3","Signed overflow t4"],
+      "caseInstructions":"Open the exercise, repair both instructions, and edit the two visible li operands for each case. Select At inspect_result, start debugging and compare t0/t1, t2/t3/t4 and x0. Continue to finish every run; stdout is normally empty.",
+      "cases":[["3","4","7","0","0"],["0xffffffffffffffff","2","1","1","0"],["0x7ffffffffffffffe","2","0x8000000000000000","0","1"],["0x8000000000000000","0x8000000000000001","1","1","1"],["-2","-3","0xfffffffffffffffb","1","0"],["0","0","0","0","0"]]
+    },
+    "elapsed":{
+      "title":"Elapsed ticks (optional)",
+      "buttonLabel":"Open elapsed-ticks practice",
+      "sourceFile":"elapsed-ticks.s",
+      "task":"A 64-bit counter starts at 0xfffffffffffffffe and ends at 3. Subtract the start from the end; the low 64 bits give 5 elapsed ticks if fewer than 2^64 ticks elapsed. A pair of counter readings cannot tell you how many complete wraps occurred.",
+      "hint":"Use the existing SUB and keep the low 64 bits. Zero elapsed follows only under the same fewer-than-2^64-ticks bound.",
+      "caseColumns":["Start t0","End t1","Elapsed t2"],
+      "caseInstructions":"Open the separate complete practice draft. Edit both visible li operands, select At inspect_result, debug and read t2. Assume fewer than 2^64 ticks elapsed. Continue to finish each run.",
+      "cases":[["0xfffffffffffffffe","3","5"],["4","9","5"],["0xffffffffffffffff","0","1"],["0","0","0"]]
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "id": "compare-same-bits",
+  "module": "chapter-2",
+  "title": "Compare the same bits as signed and unsigned",
+  "summary": "Compare actual signed and unsigned operands and ordinary 0/1 results.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "zero"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "compare",
+  "arithmeticResults": [
+    "t2",
+    "t3",
+    "t4",
+    "t5"
+  ],
+  "foldSource": true,
+  "chapterStartBreakpoint": {
+    "instruction": "slt t2,t0,t1",
+    "label": "Before SLT"
+  },
+  "before": [
+    "The same register pattern can have a signed and an unsigned reading."
+  ],
+  "firstRun": "Leave Before SLT selected. Choose Start debugging. Predict which input is smaller signed. Step SLT and inspect t2.",
+  "stepTeaching": "SLT interprets operands as signed; SLTU interprets the same bits as unsigned. Each writes 1 for strictly less than and 0 otherwise. Neither changes the operands or a condition flag. Compare your prediction with the actual destination.",
+  "firstObservation": "Step SLTU, then SLTI and SLTIU. SLTIU first sign-extends its encoded immediate to XLEN, then compares unsigned. At inspect_result compare t2–t5. Continue to finish; stdout is normally empty.",
+  "explanation": [
+    "Default t2=1, t3=0, t4=1, t5=0. The last comparison is unsigned maximum < unsigned maximum, false. Equality is not strictly less than; both signed and unsigned comparisons return zero on equal inputs.",
+    "These comparisons write a boolean in a register. The next lesson uses a branch comparison to change the next PC rather than writing that boolean."
+  ],
+  "experiment": {
+    "task": "Edit t0 and t1 for each case, select At inspect_result and debug. Compare t2–t5 and unchanged inputs. Continue each run.",
+    "hint": "Compare the full actual hexadecimal patterns at inspect_result. The case table gives expected readings, not execution output."
+  },
+  "workedCases": {
+    "columns": [
+      "Input t0",
+      "Input t1",
+      "SLT t2",
+      "SLTU t3",
+      "SLTI t4",
+      "SLTIU t5"
+    ],
+    "rows": [
+      [
+        "-1",
+        "1",
+        "1",
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "1",
+        "-1",
+        "0",
+        "1",
+        "0",
+        "1"
+      ],
+      [
+        "5",
+        "5",
+        "0",
+        "0",
+        "0",
+        "1"
+      ],
+      [
+        "0x8000000000000000",
+        "0",
+        "1",
+        "0",
+        "1",
+        "1"
+      ]
+    ]
+  },
+  "followups": [
+    {
+      "title": "Compare an immediate",
+      "task": "Restore the starter. Change SLTIU to sltiu t5,t0,1. For t0=0, 1 and −1, select At inspect_result, debug and inspect t5, then Continue.",
+      "hint": "Unsigned 0 < 1 gives 1. Unsigned 1 < 1 and unsigned all ones < 1 both give 0."
+    }
+  ],
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent exercise",
+      "sourceFile": "compare-same-bits-exercise.s",
+      "task": "Write 1 in t2 exactly when signed t0 < t1, and 1 in t3 exactly when unsigned t0 < t1; otherwise write 0. Preserve inputs.",
+      "hint": "Choose SLT for signed and SLTU for unsigned.",
+      "caseColumns": [
+        "Input t0",
+        "Input t1",
+        "Expected t2",
+        "Expected t3"
+      ],
+      "caseInstructions": "Open the independent exercise, repair the visible instructions, and edit the visible li input operands for each case. Select At inspect_result, choose Start debugging and compare the actual registers with the expected results, including unchanged inputs and x0. Choose Continue to finish every run; stdout is normally empty.",
+      "cases": [
+        [
+          "-1",
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "-1",
+          "0",
+          "1"
+        ],
+        [
+          "5",
+          "5",
+          "0",
+          "0"
+        ],
+        [
+          "-7",
+          "-2",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0x8000000000000000",
+          "0",
+          "1"
+        ],
+        [
+          "0x7fffffffffffffff",
+          "0x8000000000000000",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "1"
+        ]
+      ]
+    }
+  }
+}

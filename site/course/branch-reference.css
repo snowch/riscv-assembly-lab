@@ -1,0 +1,51 @@
+/* Copyright © 2026 Christopher Snow */
+.branch-observation{container-type:inline-size;container-name:branch-panel;}
+.branch-observation p{overflow-wrap:anywhere;}
+.branch-observation code{overflow-wrap:anywhere;white-space:normal;}
+.branch-operands,.branch-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;}
+.branch-operand,.branch-node,.branch-path,.branch-next,#branch-result{border:1px solid var(--border);border-radius:.55rem;padding:.6rem;min-width:0;}
+.branch-operand h3,.branch-path h4{margin:.1rem 0 .4rem;}
+.branch-operand dl,.branch-current-registers dl{margin:0;display:grid;grid-template-columns:1fr;gap:.12rem;}
+.branch-operand dt,.branch-current-registers dt{font-weight:600;font-size:.78rem;}
+.branch-operand dd,.branch-current-registers dd{margin:0 0 .3rem;font-size:.84rem;}
+.branch-node{margin-top:.55rem;text-align:center;background:var(--surface);}
+.branch-node p,.branch-path p,.branch-next p{font-size:.85rem;margin:.35rem 0;}
+.branch-arrows{display:block;width:100%;height:3rem;overflow:visible;color:var(--muted);}
+.branch-arrows path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;}
+.branch-arrows[data-path="taken"] .branch-arrow-taken,.branch-arrows[data-path="fall-through"] .branch-arrow-fall{color:var(--accent);}
+.branch-arrows[data-path="taken"] .branch-arrow-taken path,.branch-arrows[data-path="fall-through"] .branch-arrow-fall path{stroke-width:4;}
+.branch-path{border-top:3px solid var(--border);font-size:.85rem;}
+.branch-path[data-observed]{border-color:var(--accent);background:var(--notice);}
+.branch-path strong{display:block;margin-top:.5rem;}
+.branch-next{margin-block:.5rem;background:var(--surface);}
+.branch-next p:last-child{font-weight:650;}
+.branch-current-registers summary{min-height:44px;cursor:pointer;}
+.branch-current-registers dl{grid-template-columns:3rem minmax(0,1fr);padding:.3rem;}
+#branch-result h3{margin:.25rem 0;}
+@media(max-width:420px){.branch-operands{grid-template-columns:1fr;}.branch-path{padding:.45rem;}.branch-path code{font-size:.78rem;}}
+
+#branch-path-detail>summary{min-height:44px;font-weight:650;cursor:pointer;padding:.35rem 0;}
+#branch-next-action:empty{display:none;}
+@container branch-panel (max-width:420px){
+  .branch-operands{grid-template-columns:1fr;}
+  .branch-operand dl{grid-template-columns:4.4rem minmax(0,1fr);align-items:start;gap:.2rem;}
+  .branch-operand dd{margin:0;}
+}
+
+/* Shorter desktop operand rows keep the actual condition/path in reach without
+   changing the reference diagram or moving the full editable source. */
+.branch-operand dl{grid-template-columns:4.4rem minmax(0,1fr);align-items:start;gap:.2rem;}
+.branch-operand dd{margin:0;}
+.branch-operand dt:first-child,.branch-operand dd:nth-child(2){grid-column:1/-1;}
+#branch-diagram-heading{margin:.55rem 0 .3rem;}
+#branch-diagram>p{margin:.35rem 0 .5rem;font-size:.9rem;}
+.branch-node p{margin:.2rem 0;}
+
+#loop-history{margin:.35rem 0 .7rem;}
+#loop-history h3,#loop-history p{margin:.3rem 0;}
+.loop-readings,.loop-history-actions{display:flex;flex-wrap:wrap;gap:.45rem 1rem;}
+.loop-readings{margin:.4rem 0;}
+.loop-readings dd{margin:0;font-weight:650;}
+.loop-history-actions button{min-height:44px;}
+.loop-history-actions button[aria-disabled=true]{opacity:.65;cursor:default;}
+#loop-source-line:empty{display:none;}

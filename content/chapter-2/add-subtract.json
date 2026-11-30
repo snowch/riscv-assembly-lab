@@ -1,0 +1,45 @@
+{
+  "id": "add-subtract",
+  "module": "chapter-2",
+  "title": "Add, subtract and keep the bits that fit",
+  "summary": "Observe register and immediate arithmetic, the effect of writing to x0 and fixed-width results.",
+  "kind": "program",
+  "language": "asm",
+  "observe": ["t0","t1","t2","t3","t4","zero"],
+  "result": "t2",
+  "references": ["integer","rv64","assembler","xv6"],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "add-subtract",
+  "foldSource": true,
+  "chapterStartBreakpoint": {"instruction":"add t2,t0,t1","label":"Before ADD"},
+  "before": [
+    "The first two instructions load 7 and 5 into t0 and t1. The program then adds and subtracts using those register values."
+  ],
+  "stepTeaching": "The machine pauses before ADD. Compare the actual source registers and old destination with the value observed after the step.",
+  "firstRun": "Leave Before ADD selected. Choose Start debugging. Predict t2 from the actual inputs and step ADD.",
+  "firstObservation": "Compare the observed value. Step the next three instructions. ADD reads two registers, ADDI reads one register and a signed number encoded in the instruction, and SUB subtracts its second source from its first. The last ADD names x0 as its destination: the write is discarded. Choose Continue to finish; there is normally no console output.",
+  "explanation": [
+    "At inspect_result in the starter, t2 = 12, t3 = 9, t4 = 4 and x0 = 0. The inputs t0 and t1 are still 7 and 5.",
+    "An RV64 integer register holds 64 bits. If an addition or subtraction needs more bits, only the low 64 bits are kept. This is arithmetic modulo 2^64. The bits have signed and unsigned readings, but ADD itself is the same operation.",
+    "ADDI's encoded immediate is a signed 12-bit number, from −2048 to 2047. This limits the immediate, not the value in a register. For larger constants use li; the assembler can expand it into several machine instructions. The machine result wraps; that does not make signed overflow in C defined."
+  ],
+  "experiment": {
+    "task": "Change the two li inputs to 0xffffffffffffffff and 1. Select At inspect_result and start debugging. Compare all three arithmetic results in full hexadecimal and both decimal readings. Repeat with 0x7fffffffffffffff and 1. Choose Continue to finish each run.",
+    "hint": "All ones + 1 gives t2 = 0, t3 = 0xfffffffffffffffd, t4 = 0xfffffffffffffffc. Maximum signed + 1 gives t2 = 0x8000000000000000, t3 = 0x7ffffffffffffffd, t4 = 0x7ffffffffffffffc."
+  },
+  "followups": [
+    {"title":"Try the immediate range","task":"Restore the starter inputs, change ADDI to addi t3,t2,2048, and choose Build & Run. Read the assembler diagnostic; no machine result was produced. Use Ctrl+Z (or Command+Z) in the editor to undo the edit and restore −3. Then try −2048 and 2047 in the same instruction. Select At inspect_result and debug each input. Compare the actual results modulo 2^64.","hint":"With the starter sum 12, −2048 gives t3 = −2036 and 2047 gives t3 = 2059. Neither changes t2."},
+    {"title":"Read before writing the same register (optional)","task":"Restore the starter, change ADDI to addi t2,t2,-3 and select Before ADD. Start debugging, step ADD, then step ADDI. Compare the actual old and new t2. The instruction reads the old value before writing the new one; later instructions see the new value. Restore the starter afterwards.","hint":"t2 changes from 12 to 9. No separate temporary register is needed for that update."}
+  ],
+  "chapterDrafts": {
+    "exercise": {
+      "title":"Independent exercise",
+      "sourceFile":"add-subtract-exercise.s",
+      "task":"Write (t0+t1)−3 into t2 using two arithmetic instructions. Leave t0 and t1 unchanged. The result is the low 64 bits. Pause at inspect_result and test these cases by editing the two visible li operands.",
+      "hint":"Repair +3 to −3. Equivalent arithmetic code is also correct.",
+      "caseColumns":["Input t0 (unchanged)","Input t1 (unchanged)","Expected t2"],
+      "caseInstructions":"Open the exercise draft. Edit both visible li operands for each case. Select At inspect_result and choose Start debugging. Compare t0 and t1 to the inputs, x0 to zero, and t2 to the expected full result. Choose Continue to finish; empty console output is normal.",
+      "cases":[["7","5","9"],["0","0","0xfffffffffffffffd"],["0xffffffffffffffff","1","0xfffffffffffffffd"],["0x7fffffffffffffff","1","0x7ffffffffffffffd"],["-4","2","0xfffffffffffffffb"],["15","6","18"]]
+    }
+  }
+}

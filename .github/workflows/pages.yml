@@ -36,6 +36,14 @@ jobs:
         run: npm run test:reference
       - name: Check both counter directions against xv6 and QEMU
         run: npm run test:counter
+      - name: Check JAL/JALR with independent QEMU
+        run: node tools/check-jump-reference.js
+      - name: Check multiplication with independent QEMU
+        run: node tools/check-multiply-reference.js
+      - name: Check division with independent QEMU
+        run: node tools/check-division-reference.js
+      - name: Check digit counter with independent QEMU
+        run: node tools/check-digit-counter-reference.js
       - name: Check every lesson and challenge corpus
         run: npm run test:course
       - run: npx playwright install --with-deps chromium

@@ -1,0 +1,95 @@
+{
+  "id": "jump-next-pc",
+  "module": "chapter-2",
+  "title": "Jump and choose the next instruction",
+  "summary": "Observe unconditional jumps, actual next PCs and optional link registers.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t2",
+    "zero"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "jump",
+  "arithmeticResults": [
+    "t2",
+    "t0",
+    "zero"
+  ],
+  "foldSource": true,
+  "chapterStartBreakpoint": {
+    "instruction": "jal t0,target",
+    "label": "Before JAL to target"
+  },
+  "before": [
+    "A conditional branch selects a next instruction based on its operands. JAL is an unconditional PC-relative jump: its encoded offset is added to the current PC. The link register optionally retains the address of the following instruction."
+  ],
+  "firstRun": "Leave Before JAL to target selected and choose Start debugging. Predict the next PC, then choose Step instruction. Compare the actual next PC with target and the new t0 with after_jump.",
+  "firstLinkNote": "Before this JAL, the program had not assigned t0. Its old value is not an input to JAL.",
+  "stepTeaching": "JAL changes the PC unconditionally. Its destination register gets the address of the following machine instruction, not the jump target. JALR adds a sign-extended immediate to its source register and then clears bit zero of the sum. Naming x0 discards the link.",
+  "firstObservation": "Step the target ADDI and inspect t2=7. Step JALR and observe the PC at after_jump and t0 unchanged. Step ADDI to observe t2=10, then JAL x0 to inspect_result. Check x0=0 and t2=10, then Continue to finish.",
+  "explanation": [
+    "The jump history labels decoded calculations and the next PC and link actually observed after each single step. The instructions here are four bytes because .option norvc disables compressed instructions; not all RISC-V instructions are four bytes. The first JAL saves its PC + 4 in t0; the JALR uses t0 to return to after_jump without saving another link. The last JAL jumps over the target instructions without saving a link."
+  ],
+  "experiment": {
+    "task": "Change the target ADDI constant 7 to −4 and the after_jump ADDI constant 3 to 2. Start debugging before JAL and step the same instructions. Predict and inspect t2=−2 at inspect_result, then Continue.",
+    "hint": "The target assignment executes first, followed by the addition at after_jump."
+  },
+  "followups": [
+    {
+      "title": "Observe bit zero clearing",
+      "task": "Restore the starter. Insert addi t0,t0,1 immediately before JALR. Debug before JAL and step to JALR. Inspect the odd value in t0, then step JALR to observe the even address after_jump. Continue stepping to inspect_result and finish.",
+      "hint": "JALR clears bit zero of the register-plus-immediate sum. This does not mean arbitrary unaligned targets are valid."
+    }
+  ],
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent link repair",
+      "sourceFile": "jump-next-pc-exercise.s",
+      "startAtBranch": true,
+      "task": "The starter deliberately initializes t0 with the address of inspect_result, then jumps with jal x0,target. Repair only the link destination register so both additions happen and t0 is the actual address after_jump.",
+      "hint": "The first JAL must save the following instruction address in t0 rather than discard it in x0.",
+      "caseColumns": [
+        "Target constant",
+        "Addend",
+        "Broken t2",
+        "Repaired t2"
+      ],
+      "caseInstructions": "Open the independent exercise. For each fresh pair edit the two visible ADDI constants. Debug the broken program before JAL, step JAL, the target ADDI and JALR; inspect t0, x0 and actual next PCs. The broken path reaches inspect_result without the second addition. Repair only the first JAL destination; repeat the steps including the second ADDI and final JAL. Compare the actual result and link with the expected case, then Continue to finish each run.",
+      "cases": [
+        [
+          "7",
+          "3",
+          "7",
+          "10"
+        ],
+        [
+          "-4",
+          "2",
+          "-4",
+          "-2"
+        ],
+        [
+          "0",
+          "9",
+          "0",
+          "9"
+        ],
+        [
+          "13",
+          "-8",
+          "13",
+          "5"
+        ]
+      ]
+    }
+  }
+}

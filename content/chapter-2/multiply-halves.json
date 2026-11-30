@@ -1,0 +1,186 @@
+{
+  "id": "multiply-halves",
+  "module": "chapter-2",
+  "title": "Multiply: low and high halves",
+  "summary": "Read the low 64 bits, compare three high halves and inspect the sign-extended word product.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "zero"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "multiply",
+  "arithmeticResults": [
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6"
+  ],
+  "foldSource": true,
+  "chapterStartBreakpoint": {
+    "instruction": "mul t2,t0,t1",
+    "label": "Before MUL"
+  },
+  "before": [
+    "A mathematical product of two 64-bit values can need up to 128 bits. Think of those bits as two halves, high and low. The RISC-V M extension supplies instructions that write one half to a 64-bit register."
+  ],
+  "firstRun": "Leave Before MUL selected and choose Start debugging. Predict the low half from t0 and t1. Step each multiply instruction and inspect t2 through t6.",
+  "stepTeaching": "The low 64 bits are the same for signed and unsigned multiplication. To read the high half, you must decide how to interpret each operand. MULW ignores the upper 32 bits of its inputs and sign-extends its low 32-bit product.",
+  "firstObservation": "Observe the low half after MUL. As you step each high-half instruction, compare its captured destination with the shared low half. Step MULW to inspect the actual sign-extended word, then choose Continue to finish.",
+  "explanation": [
+    "MULH treats both inputs as signed. MULHU treats both as unsigned. MULHSU treats the first input as signed and the second as unsigned. Each writes the high 64 bits for those interpretations. The 128-bit pair groups captured register values into a mathematical view.",
+    "MULW multiplies the low 32 bits of both inputs, keeps the low 32 bits of that product and copies bit 31 into the upper 32 bits of the destination. With t0 = −2 and t1 = 3, the low half is fffffffffffffffa. The signed and mixed high halves are ffffffffffffffff. The unsigned high half is 0000000000000002."
+  ],
+  "experiment": {
+    "task": "Set t0 to −2 and t1 to 0x8000000000000000 in the two LI instructions. Step the multiplies again and compare the halves with the expected results below. For each remaining case, edit both visible inputs and verify t2 through t6 at inspect_result. Choose Continue to finish each run.",
+    "hint": "For each interpretation, the low half comes from MUL. The high halves differ because each instruction interprets the same input bits differently."
+  },
+  "workedCases": {
+    "columns": [
+      "t0",
+      "t1",
+      "MUL t2",
+      "MULH t3",
+      "MULHU t4",
+      "MULHSU t5",
+      "MULW t6"
+    ],
+    "rows": [
+      [
+        "-2",
+        "3",
+        "-6",
+        "-1",
+        "2",
+        "-1",
+        "-6"
+      ],
+      [
+        "-2",
+        "0x8000000000000000",
+        "0",
+        "1",
+        "0x7fffffffffffffff",
+        "-1",
+        "0"
+      ],
+      [
+        "7",
+        "5",
+        "35",
+        "0",
+        "0",
+        "0",
+        "35"
+      ],
+      [
+        "-1",
+        "-1",
+        "1",
+        "0",
+        "0xfffffffffffffffe",
+        "-1",
+        "1"
+      ],
+      [
+        "0x100000000",
+        "0x100000000",
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "-1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0x7fffffffffffffff",
+        "2",
+        "-2",
+        "0",
+        "0",
+        "0",
+        "-2"
+      ]
+    ]
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Repair the high-half and word instructions",
+      "sourceFile": "multiply-halves-exercise.s",
+      "startAtBranch": true,
+      "task": "Repair t4 to hold the unsigned high half. Repair t6 to hold the sign-extended low word. Keep both inputs and the other result instructions.",
+      "hint": "Choose an unsigned high-half instruction for t4 and a word multiply for t6.",
+      "caseColumns": [
+        "t0",
+        "t1",
+        "MUL t2",
+        "MULH t3",
+        "MULHU t4",
+        "MULHSU t5",
+        "MULW t6"
+      ],
+      "caseInstructions": "Open the independent exercise. Repair the instructions, then edit the two visible LI operands for each fresh case. Select At inspect_result, start debugging and compare the actual registers with the expected results. Choose Continue to finish each run. Negative expected numbers describe 64-bit two’s-complement patterns.",
+      "cases": [
+        [
+          "-1",
+          "2",
+          "-2",
+          "-1",
+          "1",
+          "-1",
+          "-2"
+        ],
+        [
+          "0x100000001",
+          "3",
+          "0x300000003",
+          "0",
+          "0",
+          "0",
+          "3"
+        ],
+        [
+          "0x80000000",
+          "2",
+          "0x100000000",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "-1",
+          "-1",
+          "1",
+          "0",
+          "0xfffffffffffffffe",
+          "-1",
+          "1"
+        ]
+      ]
+    }
+  }
+}

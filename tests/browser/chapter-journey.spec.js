@@ -5,7 +5,7 @@ import { fillSource, openTools } from "./editor-helpers.js";
 
 const routeIds = ["hello-world", "meet-the-machine", "source-to-machine",
   "program-structure", "add-inside-processor", "focus-on-instructions",
-  "write-your-own-program", "take-program-outside","addition"];
+  "write-your-own-program", "take-program-outside","read-bits"];
 const reference = await readFile(new URL("../../content/opening/write-your-own-program-reference.s", import.meta.url), "utf8");
 const source = page => page.locator("#source");
 const badge = page => page.locator("#state-badge");

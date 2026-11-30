@@ -84,7 +84,26 @@ test("the machine lesson follows real instruction pauses and clears stale state"
 });
 
 test("an edit during real runner preparation cancels the old stepping session", async ({ page }) => {
-  await page.addInitScript(() => { window.SharedWorker = undefined; });
+  await page.addInitScript(() => {
+    window.SharedWorker = undefined;
+    // Keep the real worker and real fetch. Delay only delivery of its close
+    // notification to reproduce a retry racing a cancelled preparation.
+    const NativeWorker = window.Worker;
+    window.Worker = class extends NativeWorker {
+      constructor(url, ...options) {
+        super(url, ...options);
+        this.runnerHost = String(url).includes("runner-host.js");
+      }
+      set onmessage(handler) {
+        super.onmessage = event => {
+          if (this.runnerHost && event.data?.closed)
+            setTimeout(() => handler.call(this, event), 350);
+          else handler.call(this, event);
+        };
+      }
+      get onmessage() { return super.onmessage; }
+    };
+  });
   const requested = Promise.withResolvers();
   const release = Promise.withResolvers();
   await page.route("**/as-new.wasm", async (route) => {

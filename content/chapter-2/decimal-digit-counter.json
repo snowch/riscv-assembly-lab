@@ -1,0 +1,166 @@
+{
+  "id": "decimal-digit-counter",
+  "module": "chapter-2",
+  "title": "Write a decimal digit counter",
+  "summary": "Write and debug a complete program that counts decimal digits using unsigned division and a loop.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "zero"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "digit-counter",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2"
+  ],
+  "foldSource": true,
+  "chapterExploreLabel": "Your digit counter",
+  "chapterReturnLabel": "Return to your digit counter",
+  "chapterStartBreakpoint": {
+    "instruction": "bne t1,x0,count_digits",
+    "label": "At reference branch and inspect_result",
+    "startInExample": false,
+    "includeResult": true
+  },
+  "before": [
+    "Given a nonnegative integer in t0, write a program that counts its base-10 digits into t2. Zero has one digit. Preserve t0. Use integer division, not printing or strings. The input domain is 0 through 2⁶⁴−1."
+  ],
+  "firstRun": "The starter contains valid entry and exit instructions. It leaves the calculation for you to write. Initialize every algorithm register you use, including your digit counter. An untouched t2 contains incoming register state and may be nonzero. At inspect_result, predict and observe t2.",
+  "firstObservation": "Keep At inspect_result selected for your own program. Choose Start debugging, compare the actual t2 with your prediction and confirm t0 is unchanged. Choose Continue to finish. Empty console output provides no evidence that your calculation is correct.",
+  "stepTeaching": "The reference repeats an unsigned division and count increment before testing the working copy at its BNE instruction. At each actual branch pause, read t1 and t2. Continue reaches the next configured breakpoint.",
+  "explanation": [
+    "The starter provides the input and xv6 exit. You are responsible for the complete calculation between them. Test all the fresh cases manually by editing the visible input. Enter large values as full unsigned decimal or hexadecimal literals in the source.",
+    "After checking your own program, open the reference draft to compare its loop. The reference keeps the working copy in t1 and increments t2 once per division. The reference uses DIVU so a high-bit input is read as unsigned. Its BNE tests the working copy after each division."
+  ],
+  "algorithmHints": [
+    "Divide a working copy by 10 until it becomes 0.",
+    "Count each division, including one when the input is zero.",
+    "Use a loop that executes at least once. DIVU and BNE can implement it."
+  ],
+  "experiment": {
+    "task": "Test values immediately below and above powers of ten. Edit the LI instruction for each case, predict the count, and start debugging at inspect_result. Compare actual t2 with the expected count and actual t0 with the input. Continue to finish before the next case. Mark the lesson complete after your practical self-check.",
+    "hint": "An empty console can accompany either a correct or an incomplete program. Use the actual paused registers. Test zero and the full unsigned range."
+  },
+  "workedCases": {
+    "columns": [
+      "Input t0 (preserve)",
+      "Expected digit count t2"
+    ],
+    "rows": [
+      [
+        "0",
+        "1"
+      ],
+      [
+        "1",
+        "1"
+      ],
+      [
+        "9",
+        "1"
+      ],
+      [
+        "10",
+        "2"
+      ],
+      [
+        "11",
+        "2"
+      ],
+      [
+        "99",
+        "2"
+      ],
+      [
+        "100",
+        "3"
+      ],
+      [
+        "999",
+        "3"
+      ],
+      [
+        "1000",
+        "4"
+      ],
+      [
+        "9999999999999999999",
+        "19"
+      ],
+      [
+        "10000000000000000000",
+        "20"
+      ],
+      [
+        "0xffffffffffffffff",
+        "20"
+      ]
+    ]
+  },
+  "chapterDrafts": {
+    "reference": {
+      "title": "Reference solution",
+      "buttonLabel": "Open separate reference draft",
+      "sourceFile": "decimal-digit-counter-reference.s",
+      "startAtBranch": true,
+      "task": "After your attempt, open the reference in its own editable draft. Your original source is saved separately. With 100, start debugging at the reference branch and inspect_result. At each branch, read t1 and t2, then Continue to reach the next branch or the result. The expected pairs are (10, 1), (1, 2), (0, 3). At inspect_result compare t2 = 3 and t0 = 100. Continue to finish."
+    },
+    "exercise": {
+      "title": "Diagnose the zero boundary",
+      "buttonLabel": "Open broken digit counter draft",
+      "sourceFile": "decimal-digit-counter-exercise.s",
+      "task": "The broken program checks the working copy before entering the loop. Change t0 to 0 and debug at inspect_result. Predict the count, then compare actual t2 with your prediction. Repair the zero boundary while preserving t0.",
+      "caseColumns": [
+        "Input t0",
+        "Expected digit count t2"
+      ],
+      "caseInstructions": "Test 0, 10 and the maximum unsigned input in your repaired draft. Compare the actual checkpoint registers with the expected outcomes and finish each run.",
+      "hint": "Remove the precheck so the body runs once even for zero, or explicitly count the zero digit.",
+      "cases": [
+        [
+          "0",
+          "1"
+        ],
+        [
+          "10",
+          "2"
+        ],
+        [
+          "0xffffffffffffffff",
+          "20"
+        ]
+      ]
+    },
+    "blank": {
+      "title": "Optional blank-program practice",
+      "buttonLabel": "Open blank practice draft",
+      "sourceFile": "decimal-digit-counter-blank.s",
+      "task": "After completing the scaffold, try writing the whole program from an empty editor, including entry, input, calculation, inspect_result and exit. Use the same manual checks. Your earlier drafts stay separate."
+    }
+  },
+  "followups": [
+    {
+      "title": "Keep your complete program",
+      "task": "Return to your digit counter. Use Download code to save your exact assembly file. You can import it into the Playground and set a breakpoint at the first instruction under inspect_result. Check the same registers there.",
+      "hint": "The exported file contains your visible entry, input, algorithm and exit."
+    },
+    {
+      "title": "Next chapter",
+      "task": "You used the PC to repeat instructions. Next you will inspect how these instructions are encoded and how the processor selects its next PC.",
+      "hint": "Use the course contents to continue when the next chapter is available."
+    }
+  ]
+}
