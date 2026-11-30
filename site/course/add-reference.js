@@ -104,6 +104,8 @@ export function mountAddReference() {
   $("add-model-reset").addEventListener("click", () => moveStage(0));
   return view => {
     panel.hidden = view.context.id !== "add-inside-processor";
+    $("add-model-frame").hidden = panel.hidden;
+    $("add-encoding").hidden = panel.hidden;
     current = observation.update(view);
     if (panel.hidden) return;
     const { instruction, before, after, pc } = current;

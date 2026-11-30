@@ -30,7 +30,9 @@ async function finish(page) {
   await page.locator("#continue").click();
   await expect(badge(page)).toHaveText("Finished", { timeout: 45000 });
   await expect(page.locator("#instruction-output")).toContainText("No console output");
-  await expect(field(page, "t2")).toHaveText("—");
+  for(const name of ["pc","t0","t1","t2","t3"])
+    await expect(field(page,name)).toHaveText("—");
+  await expect(page.locator("#instruction-observation")).toHaveText("Program finished. Live register fields are cleared after termination. Empty console output does not prove the sum is correct.");
 }
 
 async function capture(page, moment) {
@@ -66,6 +68,11 @@ test("blank independent draft and broken sum use separate source, undo and genui
   const source = page.locator("#source");
   const openBroken = page.getByRole("button", { name: "Open the broken sum draft" });
   await expect(source).toHaveValue("");
+  const instructions=page.getByRole("region",{name:"Try it"});
+  await expect(instructions).toContainText("Select Pause at inspect_result, then choose Start debugging.");
+  await expect(instructions).toContainText("find the t2 field in Registers and machine instructions");
+  await expect(instructions).toContainText("The live fields clear after termination");
+  await expect(page.getByRole("heading",{name:"Registers and machine instructions"})).toBeVisible();
   await expect(badge(page)).toHaveText("Ready");
   await expect(openBroken).toBeDisabled();
   await expect(page.getByRole("button", { name: "Start debugging", exact: true })).toHaveCount(1);
@@ -96,8 +103,20 @@ test("blank independent draft and broken sum use separate source, undo and genui
   await expect(field(page, "t2")).toHaveText("16");
   if (info.project.name === "desktop") await capture(page, "broken");
   await finish(page);
-  await fillSource(page, reference);
+  // Repair the single wrong operand through the visible editor.
+  await expect(source).toHaveValue(broken);
+  await expect(page.locator("#broken-sum-task")).toContainText("Change only that instruction");
+  await editor.press("Control+Home");
+  for(let line=1;line<9;line++) await editor.press("ArrowDown");
+  await editor.press("End");
+  for(let character=0;character<4;character++) await editor.press("ArrowLeft");
+  await editor.press("Shift+ArrowLeft");
+  await page.keyboard.insertText("2");
+  await expect(source).toHaveValue(reference);
+  await expect(page.locator("#instruction-observation")).toHaveText("Source changed. Start debugging again to resolve inspect_result.");
   await pauseAtResult(page, 21);
+  for (const [name,value] of [["t0","7"],["t1","5"],["t3","9"]])
+    await expect(field(page,name)).toHaveText(value);
   if (info.project.name === "desktop") await capture(page, "corrected");
   await finish(page);
 

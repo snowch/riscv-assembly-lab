@@ -91,7 +91,7 @@ export function createWorkbench(
       onToggleBreakpoint(line) {
         if (busy || batch) return;
         debuggerPanel.toggleLine(line);
-        workbench.inspect("debugger");
+        if (lesson.id !== focusLessonId) workbench.inspect("debugger");
       },
     });
   const mountDebugger = () =>

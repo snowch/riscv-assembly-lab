@@ -12,7 +12,7 @@
     "Until now, the lab has shown you working programs. This time you will write a complete program yourself. You can open the hints if you get stuck."
   ],
   "firstRun": "Write a program that puts 7 in t0, 5 in t1 and 9 in t3, adds all three numbers and leaves the answer in t2. Give the instruction immediately after the calculation a label named inspect_result. End the program with xv6's exit system call. Your program does not need to print anything.",
-  "firstObservation": "Predict the sum. Select Pause at inspect_result, then choose Start debugging. At the breakpoint, find t2 in Registers. Continue to finish. Output stays empty because your program does not ask xv6 to write.",
+  "firstObservation": "Predict the sum. Select Pause at inspect_result, then choose Start debugging. At the breakpoint, find the t2 field in Registers and machine instructions. Compare it with your prediction. Continue to finish. The live fields clear after termination. Empty console output does not prove the sum is correct.",
   "fresh": "Try the other input sets below by changing the three input instructions. Predict the result before stepping to inspect_result again. A correct result for one set does not establish correctness for other inputs.",
   "hints": [
     "A complete program needs a text section, an exported _start label and instructions to exit. Look back at unit 1.4 if needed.",

@@ -42,12 +42,40 @@ async function checkModelGeometry(page){
     return group.bottom<=desc.top+1 && desc.bottom<=diagram.top+1 &&
       stage.bottom<=diagram.top+1 && group.width>0 &&
       document.querySelectorAll(".add-model-controls").length===1 &&
+      [...document.querySelectorAll(".add-model-controls button")].every(button=>{
+        const box=button.getBoundingClientRect();
+        const label=document.createRange();
+        label.selectNodeContents(button);
+        const bounds=label.getBoundingClientRect();
+        return label.getClientRects().length===1 && bounds.left>=box.left && bounds.right<=box.right &&
+          box.left>=group.left && box.right<=group.right;
+      }) &&
       document.documentElement.scrollWidth<=innerWidth &&
       [...document.querySelectorAll(".add-observed-table td code")].every(c=>c.getBoundingClientRect().width<=c.parentElement.getBoundingClientRect().width+1 && c.scrollWidth<=c.clientWidth+1);
   })).toBe(true);
   expect(await page.locator(".add-datapath").evaluate(el=>{
     const children=[...el.children];
-    return children.slice(1).every((child,i)=>child.getBoundingClientRect().top>=children[i].getBoundingClientRect().bottom-.5);
+    const horizontal=innerWidth>950;
+    return children.slice(1).every((child,i)=>{
+      const current=child.getBoundingClientRect(),previous=children[i].getBoundingClientRect();
+      return horizontal ? current.left>=previous.right-.5 : current.top>=previous.bottom-.5;
+    });
+  })).toBe(true);
+  expect(await page.evaluate(()=>{
+    if(innerWidth<=950)return true;
+    const editor=document.querySelector(".workspace > .editor-panel").getBoundingClientRect();
+    const observed=document.querySelector("#add-state").getBoundingClientRect();
+    const frame=document.querySelector("#add-model-frame").getBoundingClientRect();
+    const workspace=document.querySelector(".workspace").getBoundingClientRect();
+    const table=document.querySelector(".add-observed-table").getBoundingClientRect();
+    return Math.abs(editor.top-observed.top)<3 &&
+      observed.left>=editor.right &&
+      frame.top>=Math.max(editor.bottom,observed.bottom)-1 &&
+      frame.top<=Math.max(editor.bottom,observed.bottom)+24 &&
+      frame.width>=workspace.width-24 &&
+      frame.top-table.bottom<=320 &&
+      Math.abs(observed.bottom-editor.bottom)<=300 &&
+      frame.height<420;
   })).toBe(true);
   await expect(page.locator(".add-observed-table caption")).toContainText("actual debugger pauses");
   await expect(page.locator("#add-model-caption")).toContainText("not hardware timing");

@@ -6,7 +6,6 @@ export function addReferenceMarkup() {
   <fieldset class="add-breakpoint"><legend>Pause before ADD</legend>
     <label><input id="add-break-before" type="checkbox"> Before ADD <code id="add-address">—</code></label>
   </fieldset>
-  <p>Start debugging to build the visible program and pause at the selected source breakpoint. Step instruction executes one real instruction.</p>
   <p id="add-observation" role="status">Choose Start debugging to observe ADD.</p>
   <p>Current paused PC: <code id="add-current-pc">—</code></p>
   <table class="add-observed-table"><caption>Register file · actual debugger pauses</caption>
@@ -14,13 +13,10 @@ export function addReferenceMarkup() {
     <tbody>${[["pc","PC"],["t0","t0 (x5)"],["t1","t1 (x6)"],["t2","t2 (x7)"]].map(([id,label]) =>
       `<tr><th scope="row">${label}</th><td><code id="add-before-${id}">—</code>${id === "t2" ? '<small class="add-prior-label">Prior value</small>' : ""}</td><td><code id="add-after-${id}">—</code></td></tr>`).join("")}</tbody>
   </table>
-  <p>The starting program does not initialise t2 before ADD. Its prior value is a real observation, not necessarily zero. ADD overwrites it regardless of that value. After ADD stays blank until a real step has been observed. The last observed register values are not printed output.</p>
-  <div class="add-encoding">
-    <h3>Linked instruction</h3><dl><dt>Encoded word</dt><dd><code id="add-machine-word">—</code></dd><dt>Bytes in address order</dt><dd><code id="add-machine-bytes">—</code></dd></dl>
-    <p>Register operand fields (from the linked word):</p>
-    <div class="add-fields">${[["rs2","rs2 · source 2"],["rs1","rs1 · source 1"],["rd","rd · destination"]].map(([id,label]) => `<div><strong>${label}</strong><code id="add-field-${id}">—</code></div>`).join("")}</div>
-  </div>
-  <figure class="add-model-frame" aria-labelledby="add-model-caption">
+  <p>The starter does not initialise t2. The table shows its actual prior value, which ADD overwrites. After ADD appears after the real step. These are paused observations, not printed output.</p>
+  <p id="add-output" hidden></p>
+</section>
+  <figure id="add-model-frame" class="add-model-frame" aria-labelledby="add-model-caption">
     <figcaption id="add-model-caption"><strong>Illustration of this instruction, not hardware timing.</strong> Model controls do not execute or reverse the program.</figcaption>
     <p id="add-model-unavailable">Pause at a supported ADD to obtain the model's actual inputs.</p>
     <div id="add-model" hidden>
@@ -45,7 +41,13 @@ export function addReferenceMarkup() {
         <div class="add-model-node add-destination"><strong>Register file · t2 / x7</strong><span id="add-model-rd">Not written in model</span></div>
       </div>
     </div>
-  </figure>
-  <p id="add-output" hidden></p>
-</section>`;
+  </figure>`;
+}
+
+export function addEncodingMarkup() {
+  return `<section id="add-encoding" class="add-encoding" aria-label="Linked instruction encoding">
+    <h3>Linked instruction</h3><dl><dt>Encoded word</dt><dd><code id="add-machine-word">—</code></dd><dt>Bytes in address order</dt><dd><code id="add-machine-bytes">—</code></dd></dl>
+    <p>Register operand fields (from the linked word):</p>
+    <div class="add-fields">${[["rs2","rs2 · source 2"],["rs1","rs1 · source 1"],["rd","rd · destination"]].map(([id,label]) => `<div><strong>${label}</strong><code id="add-field-${id}">—</code></div>`).join("")}</div>
+  </section>`;
 }

@@ -38,8 +38,13 @@
   background: var(--notice);
   color: var(--ink);
   font-size: .875em;
+  line-height: 1.4;
+  vertical-align: middle;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+@container (max-width: 380px) {
+  .source-fold-placeholder { font-size: .72em; }
 }
 .machine-workbench:has(#source-folding:not([hidden])) #run,
 .machine-workbench:has(#source-folding:not([hidden])) #debug { display: inline-flex; }

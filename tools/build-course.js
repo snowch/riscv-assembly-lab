@@ -1,4 +1,4 @@
-import { addReferenceMarkup } from "./add-reference-markup.js";
+import { addReferenceMarkup, addEncodingMarkup } from "./add-reference-markup.js";
 // Copyright © 2026 Christopher Snow
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { loadLessons, MODULES, REFERENCES } from "./course-data.js";
@@ -243,7 +243,7 @@ ${opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-
     <p id="source-fold-unavailable" hidden>Folding is available when the source contains _start and inspect_result in order.</p>
     <p id="source-fold-status" role="status"></p>
    </section>` : independent ? independentSourceControls : "",
-   sourceNotes: independent ? independentProgramHelp(lesson) : programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
+   sourceNotes: addReference ? addEncodingMarkup() : independent ? independentProgramHelp(lesson) : programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
    overview: machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
     <h2 id="machine-state-heading">Processor and memory</h2>
     <p>This is a simplified machine model. The PC and register values come from the paused processor. Memory shows instruction addresses from the executable.</p>

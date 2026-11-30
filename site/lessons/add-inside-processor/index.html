@@ -31,7 +31,11 @@ _start:
 </textarea></div>
  <div class="editor-footer"><span id="save-state">Draft saves in this browser</span><div><button id="restore" class="text-button">Restore starter</button><button id="download" class="text-button">Download code</button><button id="download-elf" class="text-button" hidden disabled>Download ELF</button></div></div>
  <details class="lab-help"><summary>How this lab works</summary><div><p><span id="entry-copy">Your complete assembly program defines its entry, initialisation, data and exit.</span> <span class="complete-program-link">Open <a href="#complete-program">View complete program</a> to inspect the full source.</span></p><p>Start stepping pauses before the first machine instruction. Step instruction executes one machine instruction. A source line can expand into several machine instructions.</p><p>Tab indents. Press Escape, then Tab to leave the editor. Ctrl / ⌘ + F opens Find. Ctrl / ⌘ + Z undoes an edit. Ctrl / ⌘ + Enter builds and runs.</p><p>Resize using the lower-right corner, or choose Expand editor.</p><p><a href="../../using-the-workbench/" target="_blank" rel="noopener" aria-label="Using the workbench (opens in a new tab)">Using the workbench ↗</a> <span class="subtle">(new tab)</span></p></div></details>
- </section>
+ <section id="add-encoding" class="add-encoding" aria-label="Linked instruction encoding">
+    <h3>Linked instruction</h3><dl><dt>Encoded word</dt><dd><code id="add-machine-word">—</code></dd><dt>Bytes in address order</dt><dd><code id="add-machine-bytes">—</code></dd></dl>
+    <p>Register operand fields (from the linked word):</p>
+    <div class="add-fields"><div><strong>rs2 · source 2</strong><code id="add-field-rs2">—</code></div><div><strong>rs1 · source 1</strong><code id="add-field-rs1">—</code></div><div><strong>rd · destination</strong><code id="add-field-rd">—</code></div></div>
+  </section></section>
  <section class="panel run-panel" aria-labelledby="inspection-heading"><div class="panel-heading"><h2 id="inspection-heading">Inspect</h2><span id="state-badge" class="tag">Ready</span></div>
  <div class="inspection-tabs" role="tablist" aria-label="Inspect"><button id="tab-registers" role="tab" aria-selected="true" aria-controls="inspect-registers" tabindex="0">Registers</button><button id="tab-memory" role="tab" aria-selected="false" aria-controls="inspect-memory" tabindex="-1">Memory</button><button id="tab-stack" role="tab" aria-selected="false" aria-controls="inspect-stack" tabindex="-1">Stack</button><button id="tab-output" role="tab" aria-selected="false" aria-controls="inspect-output" tabindex="-1">Output</button><button id="tab-diagnostics" role="tab" aria-selected="false" aria-controls="inspect-diagnostics" tabindex="-1">Diagnostics</button><button id="tab-debugger" role="tab" aria-selected="false" aria-controls="inspect-debugger" tabindex="-1">Debugger</button></div>
  <section id="inspect-registers" class="inspection-view" role="tabpanel" aria-labelledby="tab-registers" tabindex="0"><div class="reading-select"><label>Decimal reading <select id="reading"><option value="signed">Signed</option><option value="unsigned">Unsigned</option></select></label></div><div id="registers" class="registers"></div><p id="register-note" class="panel-note">Run your code to capture the actual register values.</p></section>
@@ -63,20 +67,16 @@ _start:
   <fieldset class="add-breakpoint"><legend>Pause before ADD</legend>
     <label><input id="add-break-before" type="checkbox"> Before ADD <code id="add-address">—</code></label>
   </fieldset>
-  <p>Start debugging to build the visible program and pause at the selected source breakpoint. Step instruction executes one real instruction.</p>
   <p id="add-observation" role="status">Choose Start debugging to observe ADD.</p>
   <p>Current paused PC: <code id="add-current-pc">—</code></p>
   <table class="add-observed-table"><caption>Register file · actual debugger pauses</caption>
     <thead><tr><th scope="col">Register</th><th scope="col">Before ADD</th><th scope="col">After ADD</th></tr></thead>
     <tbody><tr><th scope="row">PC</th><td><code id="add-before-pc">—</code></td><td><code id="add-after-pc">—</code></td></tr><tr><th scope="row">t0 (x5)</th><td><code id="add-before-t0">—</code></td><td><code id="add-after-t0">—</code></td></tr><tr><th scope="row">t1 (x6)</th><td><code id="add-before-t1">—</code></td><td><code id="add-after-t1">—</code></td></tr><tr><th scope="row">t2 (x7)</th><td><code id="add-before-t2">—</code><small class="add-prior-label">Prior value</small></td><td><code id="add-after-t2">—</code></td></tr></tbody>
   </table>
-  <p>The starting program does not initialise t2 before ADD. Its prior value is a real observation, not necessarily zero. ADD overwrites it regardless of that value. After ADD stays blank until a real step has been observed. The last observed register values are not printed output.</p>
-  <div class="add-encoding">
-    <h3>Linked instruction</h3><dl><dt>Encoded word</dt><dd><code id="add-machine-word">—</code></dd><dt>Bytes in address order</dt><dd><code id="add-machine-bytes">—</code></dd></dl>
-    <p>Register operand fields (from the linked word):</p>
-    <div class="add-fields"><div><strong>rs2 · source 2</strong><code id="add-field-rs2">—</code></div><div><strong>rs1 · source 1</strong><code id="add-field-rs1">—</code></div><div><strong>rd · destination</strong><code id="add-field-rd">—</code></div></div>
-  </div>
-  <figure class="add-model-frame" aria-labelledby="add-model-caption">
+  <p>The starter does not initialise t2. The table shows its actual prior value, which ADD overwrites. After ADD appears after the real step. These are paused observations, not printed output.</p>
+  <p id="add-output" hidden></p>
+</section>
+  <figure id="add-model-frame" class="add-model-frame" aria-labelledby="add-model-caption">
     <figcaption id="add-model-caption"><strong>Illustration of this instruction, not hardware timing.</strong> Model controls do not execute or reverse the program.</figcaption>
     <p id="add-model-unavailable">Pause at a supported ADD to obtain the model's actual inputs.</p>
     <div id="add-model" hidden>
@@ -101,9 +101,7 @@ _start:
         <div class="add-model-node add-destination"><strong>Register file · t2 / x7</strong><span id="add-model-rd">Not written in model</span></div>
       </div>
     </div>
-  </figure>
-  <p id="add-output" hidden></p>
-</section></div>
+  </figure></div>
  </section>
  <details class="explanation" id="bit-view"><summary>Inspect the register bits</summary><div class="bit-controls"><label>Register <select id="bit-register"></select></label><button id="bits-high">High bits</button><button id="bits-low">Low bits</button></div><p id="bit-reading"></p><div id="bits-scroller" tabindex="0" aria-label="Register bits, highest on the left"><div id="bits"></div></div></details>
 
