@@ -9,9 +9,11 @@ import {
   decodeBJ, decodeIS, decodeRAdd, encodingSourceLine, linkedEncoding, pcRelative,
 } from "../site/course/encoding-observation.js";
 import {
-  addWord, branchWord, lesson, loadLine, loadWord, offsets, repaired,
+  addWord, branchWord, lesson, loadLine, loadWord, multicycleFresh, offsets, repaired,
   sourceFor, starter, unsigned, worked,
 } from "./fixtures/datapath-cases.js";
+
+import { instructionCycleSchedule } from "../site/course/multicycle-model.js";
 
 const registers = vm => Object.fromEntries(REGISTERS.map((name, i) => [name, vm.read_register(i)]));
 const wordFromBytes = bytes => bytes.reduce((word, byte, i) => word | (BigInt(byte) << BigInt(i * 8)), 0n);
@@ -25,7 +27,7 @@ function instruction(built, elf, pc, expectedWord) {
   return evidence;
 }
 
-async function observe(input, branch, result) {
+async function observe(input, branch, result, qualifyModel = false) {
   const source = sourceFor(input, branch);
   const built = await build(source, lesson);
   assert.equal(built.program, source);
@@ -67,26 +69,59 @@ async function observe(input, branch, result) {
       t0: base, t1: input.a, t2: input.b, t3: 99, t4: 88, t5: 77, zero: 0,
     })) assert.equal(before[name], unsigned(value), name);
 
+    const addModel = qualifyModel ? instructionCycleSchedule(add, Object.freeze(before)) : null;
+    if (addModel) {
+      assert.equal(addModel.length, 4);
+      assert.equal(addModel[2].latches.aluResult, unsigned(input.sum));
+      assert.equal(addModel[2].registerWrite, null);
+      assert.equal(vm.read_pc(), addPc);
+      assert.deepEqual(registers(vm), before);
+    }
     vm.run_cycles(1);
     assert.equal(vm.read_pc(), ldPc);
     const afterAdd = registers(vm);
     assert.deepEqual(afterAdd, { ...before, t3: unsigned(input.sum) });
     assert.equal(afterAdd.t3, unsigned(before.t1 + before.t2));
+    if (addModel) {
+      assert.equal(addModel[3].registerWrite.value, afterAdd.t3);
+      assert.equal(addModel[3].architecturalPc, vm.read_pc());
+    }
 
     assert.equal(unsigned(afterAdd.t0 + load.immediate), address);
     const dataBytes = observedBytes(vm, address, 8);
     assert.ok(dataBytes.every(byte => byte !== null), "read mapped guest data");
     const actualMemory = wordFromBytes(dataBytes);
     assert.equal(actualMemory, declared);
+    const loadModel = qualifyModel ? instructionCycleSchedule(load, Object.freeze(afterAdd), { address, value: declared }) : null;
+    if (loadModel) {
+      assert.equal(loadModel.length, 5);
+      assert.equal(loadModel[2].latches.aluResult, address);
+      assert.equal(loadModel[3].latches.memoryData, declared);
+      assert.equal(loadModel[3].registerWrite, null);
+      assert.equal(vm.read_pc(), ldPc);
+      assert.deepEqual(registers(vm), afterAdd);
+    }
     vm.run_cycles(1);
     assert.equal(vm.read_pc(), branchPc);
     const afterLoad = registers(vm);
     assert.deepEqual(afterLoad, { ...afterAdd, t4: unsigned(input.loaded) });
     assert.equal(afterLoad.t4, actualMemory);
+    if (loadModel) {
+      assert.equal(loadModel[4].registerWrite.value, afterLoad.t4);
+      assert.equal(loadModel[4].architecturalPc, vm.read_pc());
+    }
     assert.deepEqual(observedBytes(vm, address, 8), dataBytes);
 
+    const branchModel = qualifyModel ? instructionCycleSchedule(conditional, Object.freeze(afterLoad)) : null;
+    if (branchModel) {
+      assert.equal(branchModel.length, 3);
+      assert.equal(branchModel[2].registerWrite, null);
+      assert.equal(vm.read_pc(), branchPc);
+      assert.deepEqual(registers(vm), afterLoad);
+    }
     vm.run_cycles(1);
     const branchNext = vm.read_pc();
+    if (branchModel) assert.equal(branchModel[2].architecturalPc, branchNext);
     assert.equal(branchNext, result ? target : fallthrough);
     assert.deepEqual(registers(vm), afterLoad);
 
@@ -148,4 +183,12 @@ test("BNE repair succeeds on all fresh inputs and unchanged BEQ fails every case
 test("invalid load operand is rejected by the actual assembler", async () => {
   await assert.rejects(() => build(starter.replace("ld t4,8(t0)", "ld t4,4096(t0)"), lesson),
     /illegal operands|4096/i);
+});
+
+test("3.8 fresh model predictions agree with actual BNE and wrong BEQ instruction boundaries", async () => {
+  for (const input of worked) await observe(input, "beq", input.result, true);
+  for (const input of multicycleFresh) {
+    await observe(input, "bne", input.result, true);
+    assert.notEqual(await observe(input, "beq", 1 - input.result, true), input.result);
+  }
 });

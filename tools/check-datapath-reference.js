@@ -9,7 +9,7 @@ import { build } from "./course-runner.js";
 import { resolveBreakpoints } from "../site/course/debugging.js";
 import { encodingSourceLine, linkedEncoding } from "../site/course/encoding-observation.js";
 import {
-  addWord, branchWord, lesson, loadLine, loadWord, offsets, repaired, sourceFor, worked,
+  addWord, branchWord, lesson, loadLine, loadWord, multicycleFresh, offsets, repaired, sourceFor, worked,
 } from "../tests/fixtures/datapath-cases.js";
 
 const directory = await mkdtemp(join(tmpdir(), "riscv-datapath-"));
@@ -61,11 +61,11 @@ exit:
 
 try {
   for (const input of [...worked, ...offsets]) await check(input, "beq", 0);
-  for (const input of repaired) {
+  for (const input of [...repaired, ...multicycleFresh]) {
     await check(input, "bne", 0);
     await check(input, "beq", 1);
   }
-  console.log("Independent QEMU datapath fixtures:", count, "passed (6 expected wrong-path exits)");
+  console.log("Independent QEMU datapath fixtures:", count, "passed (10 expected wrong-path exits)");
 } finally {
   await rm(directory, { recursive: true, force: true });
 }

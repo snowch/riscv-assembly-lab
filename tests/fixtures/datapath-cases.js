@@ -50,6 +50,15 @@ export const repaired = [
   { a: 2047, b: 1, data: 2049, sum: 2048, loaded: 2049, result: 1 },
 ];
 
+
+// Unit 3.8 reuses the exact complete 3.7 source with distinct fresh inputs.
+export const multicycleFresh = [
+  { a: 3, b: 6, data: 9, sum: 9, loaded: 9, result: 0 },
+  { a: 3, b: 6, data: 8, sum: 9, loaded: 8, result: 1 },
+  { a: -7, b: 2, data: -5, sum: -5, loaded: -5, result: 0 },
+  { a: 0, b: 0, data: 1, sum: 0, loaded: 1, result: 1 },
+];
+
 export function sourceFor(input, branch = "beq") {
   return starter.replace(".dword 23,12,19", `.dword 23,${input.data},19`)
     .replace("addi t1,x0,7", `addi t1,x0,${input.a}`)
