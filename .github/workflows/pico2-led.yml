@@ -1,0 +1,44 @@
+name: Qualify optional Pico 2 LED firmware
+on:
+  pull_request:
+    paths:
+      - 'firmware/pico2-led/**'
+      - '.github/workflows/pico2-led.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  firmware:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned host CMake
+        run: python -m pip install cmake==3.31.10
+      - name: Acquire and verify upstream SDK and tools
+        run: firmware/pico2-led/acquire.sh "$RUNNER_TEMP/pico64-tools"
+      - name: Reject unsupported board and processor targets
+        run: |
+          if cmake -S firmware/pico2-led -B "$RUNNER_TEMP/pico64-reject-w" -DPICO_BOARD=pico2_w -DPICO_PLATFORM=rp2350-riscv; then exit 1; fi
+          if cmake -S firmware/pico2-led -B "$RUNNER_TEMP/pico64-reject-arm" -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350-arm-s; then exit 1; fi
+      - name: Build exact optional RISC-V firmware
+        run: |
+          firmware/pico2-led/build.sh "$RUNNER_TEMP/pico64-tools/pico-sdk" \
+            "$RUNNER_TEMP/pico64-tools/toolchain" "$RUNNER_TEMP/pico64-tools/picotool" \
+            "$RUNNER_TEMP/pico64-build"
+      - name: Verify exact downloadable bytes and image target
+        run: |
+          python -m unittest discover -s firmware/pico2-led -p 'test_*.py' -v
+          cmp firmware/pico2-led/artifacts/pico2_led.elf "$RUNNER_TEMP/pico64-build/pico2_led.elf"
+          cmp firmware/pico2-led/artifacts/pico2_led.uf2 "$RUNNER_TEMP/pico64-build/pico2_led.uf2"
+          python firmware/pico2-led/verify.py firmware/pico2-led/artifacts \
+            --toolchain "$RUNNER_TEMP/pico64-tools/toolchain" \
+            --picotool "$RUNNER_TEMP/pico64-tools/picotool/picotool" | tee "$RUNNER_TEMP/pico64-qualification.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pico2-led-build-qualification
+          path: |
+            firmware/pico2-led/artifacts/
+            ${{ runner.temp }}/pico64-qualification.txt
