@@ -63,3 +63,19 @@ test("3.6 packaged offline actual stage prediction and Step",async({page:p,conte
  const P=await pc(p);await id(p,"fetch-next").press("Enter");await id(p,"fetch-next").press("Enter");await expect(id(p,"fetch-stage-content")).toContainText("7 + 5");await step(p);expect(await pc(p)).toBe(P+4n);await expect(destination(p)).toContainText("Actual t2 = 12");await id(p,"stop").click();
  }finally{await context.setOffline(false);server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 });
+
+test("3.6 same-source folding and actual invalid/ambiguous selection never present stale model",async({page:p})=>{
+ test.setTimeout(120000);await p.goto(route);await start(p);
+ const text=await id(p,"fetch-current").textContent(), bp=await id(p,"chapter-start-breakpoint").isChecked(), location=await id(p,"step-location").textContent();
+ await id(p,"fetch-next").press("Enter");await id(p,"fetch-reset").press("Enter");
+ await expect(id(p,"fetch-current")).toHaveText(text);await expect(id(p,"step-location")).toHaveText(location);
+ expect(await id(p,"chapter-start-breakpoint").isChecked()).toBe(bp);
+ await id(p,"focus-source").click();await expect(id(p,"source")).toHaveValue(starter);await expect(id(p,"fetch-current")).toHaveText(text);await id(p,"focus-source").click();
+ await id(p,"stop").click();await expect(id(p,"fetch-live")).toBeHidden();
+ const ambiguous=starter.replace("    add t2,t0,t1","    add t2,t0,t1\n    add t2,t0,t1");await fillSource(p,ambiguous);await expect(id(p,"fetch-status")).toContainText("one uniquely identifiable ADD");
+ await fillSource(p,starter.replace("add t2,t0,t1","add t2,t0,invalid_register"));
+ await p.getByRole("button",{name:"Start debugging",exact:true}).click();await expect(id(p,"state-badge")).toHaveText("Error",{timeout:45000});
+ await expect(id(p,"fetch-live")).toBeHidden();await expect(id(p,"fetch-last")).toHaveText("");await expect(id(p,"chapter-live-step")).toBeHidden();
+ await p.locator(".cm-content").press("Control+z");await expect(id(p,"source")).toHaveValue(ambiguous);
+ await fillSource(p,starter);await start(p);await expect(id(p,"fetch-stage-title")).toHaveText("Fetch");await id(p,"stop").click();
+});
