@@ -1,0 +1,22 @@
+# Chapter II objective follow-ups: requested local correction
+
+Product draft #118 exact `e55b5826345e33a89b96248c5604504ea9ea5ea0`, addressing independent review 7319900532. The existing stack is on Chapter II `111bdd7126aaef109e06951dff2189d57db1956a`; newer #94 correction `879c936fd0e23abb2a577fbddca3543ede35a998` has green CI and final independent handoff, but final independent acceptance/incorporation remains a separate gate. No objective retirement, new lesson route, canonical source edits, or merge.
+
+The two branch follow-ups retain the ordinary result-first Run action and use the existing gutter/Tools Debugger/Step controls for optional actual branch inspection. The observer decodes current linked branch bytes, and only an adjacent worker pause ID and matching real from/to trace can produce a path. The compact view presents actual next PC, candidate addresses and current checkpoint results separately; the detailed reading retains the actual current run's branch history. Edits, errors, stop/finish and activity transitions clear it. The learner copy specifies unsigned input comparisons, candidate/actual PC checks and distinct branch/final result; the fault hints explain operand order, mask width, priority, signedness, accumulation, word sign extension and the zero-divisor policy. Minimum RV64 negation is explained modulo 2^64. Countdown's faulty edit remains technical-only.
+
+The wrong readings are explicit in the manifest and checked by actual browser and pinned xv6 observations, not merely “different from correct”. Independent GNU binutils 2.44 / QEMU user 10.0.13 ran 48 correct, 8 expected-failure, 8 exact wrong-result confirmations, and 8 repairs (the existing clearly separate assertion-only technical harness is not learner-facing). All complete learner and faulty assembly sources are unchanged.
+
+The first exact packaged test of 5b1e40a exposed two tablet branch feedback visibility assertions; see pre-scope-replay.log (17 passed/2 failed/1 duplicate skip). The correction is scoped to the two optional branch-DEBUG paths, using the existing feedback reveal helper after genuine pause without altering ordinary Run-to-result or other lessons. The source-only rerun passed both tablet branches. The subsequent exact product rebuild and final packaged replay use the same visibility assertions. The separate source-only default-config offline test starts its own ephemeral package server, compares the actual manifest to the build, downloads a ready release, disconnects the context, executes edited guarded scaling, downloads exact code, imports into a separate playground project and observes actual checkpoint and completion. No prestarted package server, timeout extension, or assertion waiver.
+
+**Exact committed product results:** 19 packaged Chromium tests passed, 1 existing duplicate offline skip; 48 actual correct/fault/repair result observations with zero gaps/overflow; 18 actual linked branch paths (nine per 360/768 layout), 32 direct branch/result viewport measurements with adjacent action, visible result and ≥48px editable source, zero action/feedback gaps and overflow. Includes real edit/error/recovery, no-trace ordinary Run, saved-draft return, actual input bytes and final completion. The separate clean source-config offline test passed 1/1. Native pinned groups 9/9 and independent QEMU exact wrong values all eight passed. Release contains 339 verified files, 46 asset pins and reproducible boot checkpoint. 94 exact viewport screenshots are included. Full hosted CI on this draft stack and final #94 integration remain pending.
+
+Replay from the product head: `npm ci && npm run build && npm run check:assets`. Copy the two provided config files to the repo root, then:
+
+```sh
+CHROMIUM_PATH=/usr/bin/chromium npx playwright test --config=playwright-packaged.config.js tests/browser/objective-followup.spec.js --workers=1 --reporter=line
+CHROMIUM_PATH=/usr/bin/chromium npx playwright test --config=playwright-source.config.js tests/browser/objective-followup.spec.js --grep 'saved release runs' --project=desktop --workers=1 --reporter=line
+node --test tests/followup-objectives.test.js
+python3 tests/fixtures/followup-objectives-qemu.py
+```
+
+For GNU/QEMU, set RISCV_NATIVE_PREFIX and RISCV_QEMU to equivalent installed executables if needed. All retained logs represent real execution; the additional observer contract check tests stale/adjacency logic independently of the actual browser paths.
