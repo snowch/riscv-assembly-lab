@@ -89,6 +89,8 @@ export function createWorkbench(
     lesson.kind === "program" && lesson.referenceShell === "output";
   const isIndependent = () => curriculum && lesson.id === independentProgramId;
   const isChapterDraft = () => curriculum && Boolean(lesson.chapterDrafts);
+  const activeObjective = () => isChapterDraft() && lesson.chapterDrafts[activity]?.objectiveFollowup;
+  const resultCheckpoint = () => activeObjective() ? resultLabel : lesson.chapterResultLabel??resultLabel;
   const supportsFolding = () => lesson.id === focusLessonId || (curriculum && lesson.foldSource);
   const draftLabel = () => activity === "challenge" ? "Exercise" :
     isIndependent() ? (activity === "broken-sum" ? "Debug a broken sum" : "Your program") : isChapterDraft() ? (lesson.chapterDrafts[activity]?.title ?? lesson.chapterExploreLabel ?? "Example") : "Example";
@@ -101,7 +103,7 @@ export function createWorkbench(
     createSourceEditor($("source"), {
       language: lesson.language,
       breakpoints: !isHelloOutput(),
-      foldRegions: supportsFolding() ? text=>focusRegions(text, lesson.chapterResultLabel) : undefined,
+      foldRegions: supportsFolding() ? text=>focusRegions(text, resultCheckpoint()) : undefined,
       onFoldsChanged() {
         renderFoldingControls();
         sizeEditor();
@@ -143,12 +145,12 @@ export function createWorkbench(
   const fingerprint = () => JSON.stringify([source.value, activity, caseIndex]);
   function selectedBreakpoints(selection = debuggerPanel.getBreakpoints()) {
     if ((isIndependent() && $("independent-breakpoint").checked) || (isChapterDraft() && $("chapter-breakpoint").checked))
-      return { ...selection, symbols: [lesson.chapterResultLabel??resultLabel] };
+      return { ...selection, symbols: [resultCheckpoint()] };
     if(isChapterDraft() && lesson.chapterStartBreakpoint && $("chapter-start-breakpoint")?.checked){
       if (lesson.loopLabel)
         return { ...selection, symbols: [lesson.loopLabel, lesson.chapterResultLabel] };
       const line=lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
-      if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference||lesson.chapterStartBreakpoint.includeResult?{symbols:[lesson.chapterResultLabel??resultLabel]}:{})};
+      if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference||lesson.chapterStartBreakpoint.includeResult?{symbols:[resultCheckpoint()]}:{})};
     }
     return selection;
   }
@@ -174,12 +176,16 @@ export function createWorkbench(
     if (!isChapterDraft()) return;
     const task = $("chapter-active-task");
     const draft = lesson.chapterDrafts[activity];
+    const startLabel=$("chapter-start-breakpoint")?.closest("label");
+    if(startLabel)startLabel.hidden=Boolean(activeObjective());
+    const manualLabel=$("chapter-breakpoint")?.closest("label")?.querySelector("code");
+    if(manualLabel)manualLabel.textContent=resultCheckpoint();
     task.hidden = !draft;
     task.textContent = draft?.task ?? "";
     const cases = $("chapter-active-cases");
     if (cases) {
-      cases.hidden = !draft?.cases;
-      cases.textContent = draft?.cases ? "Fresh cases (input t0 → expected t2): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case." : "";
+      cases.hidden = !draft?.cases || Boolean(activeObjective());
+      cases.textContent = draft?.cases && !activeObjective() ? "Fresh cases (input t0 → expected t2): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case." : "";
     }
     for (const button of document.querySelectorAll("[data-chapter-draft]"))
       button.disabled = button.dataset.chapterDraft === activity;
@@ -903,7 +909,7 @@ export function createWorkbench(
       currentPc = event.pc;
       pauseId = event.pauseId;
       lastStep = event.trace ?? null;
-      const target=resultRun?linkedInstruction(builtInfo,lesson.chapterResultLabel??resultLabel):null;
+      const target=resultRun?linkedInstruction(builtInfo,resultCheckpoint()):null;
       const atResult=Boolean(target&&BigInt(event.pc)===BigInt(target.address));
       if(atResult)resultReached=true;
       if (event.complete) debugFinalState = event.state;
@@ -1137,7 +1143,7 @@ export function createWorkbench(
       debug,
       startAtBreakpoint,
       requiredResult:requireResult,
-      breakpoints: requireResult?{symbols:[lesson.chapterResultLabel??resultLabel]}:selectedBreakpoints(),
+      breakpoints: requireResult?{symbols:[resultCheckpoint()]}:selectedBreakpoints(),
       watches: debuggerPanel.getWatches(),
     }, { showIntro: !isHelloOutput() });
     return captureRecord();
