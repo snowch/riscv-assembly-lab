@@ -44,6 +44,18 @@ try {
     const source = ramFixture.replace(".equ ACCESS,0", `.equ ACCESS,${access}`);
     projects.push(build("ram-boundary", source, { kind }));
   }
+  const spans = readFileSync(new URL("./reservation-spans.s", import.meta.url), "utf8");
+  for (const kind of [0, 1, 2, 3, 4]) {
+    projects.push(build("reservation-spans", spans.replace(".equ CASE,0", `.equ CASE,${kind}`), { kind }));
+  }
+  const atomicEdges = readFileSync(new URL("./atomic-edges.s", import.meta.url), "utf8");
+  for (const width of [4, 8]) {
+    for (const mode of [0, 1, 2, 3, 4, 5, 6, 7, 8]) {
+      const source = atomicEdges.replace(".equ WIDTH,8", `.equ WIDTH,${width}`)
+        .replace(".equ MODE,0", `.equ MODE,${mode}`);
+      projects.push(build("atomic-edges", source, { width, mode }));
+    }
+  }
   projects.push(build("independence", readFileSync(new URL("./hart-independence.s", import.meta.url))));
   for (const initial of [0, 7, -1]) {
     const original = sourceInput("two-harts-shared-word", "lesson.s").toString();
@@ -101,7 +113,7 @@ try {
           elfSHA256: project.elfSHA256, linearMemoryBytes: wasm.memory.buffer.byteLength });
         continue;
       }
-      const schedules = ["independence", "ram-boundary"].includes(project.id) ? [[0, 1]] : phases;
+      const schedules = ["independence", "ram-boundary", "reservation-spans", "atomic-edges"].includes(project.id) ? [[0, 1]] : phases;
       for (const order of schedules) {
         const machine = ChapterXHartPair.load(new Uint8Array(project.elf));
         try {
@@ -142,6 +154,66 @@ try {
             rows.push({ id: project.id, kind: project.kind, steps, mcause: hex(reg(observed, 18)),
               mepc: hex(reg(observed, 19)), mtval: hex(reg(observed, 20)), bss: hex(reg(observed, 31)),
               lastValidWord: hex(machine.read_ram(last)), resultPC: hex(BigInt(pc(0))) });
+          } else if (project.id === "reservation-spans") {
+            const kind = project.kind;
+            const base = BigInt(syms.counter);
+            expect(base % 4096n === 4088n && BigInt(syms.guard) === base + 8n, "cross-page fixture placement");
+            const before = memory("counter");
+            const beforeGuard = memory("guard");
+            until(0, syms.hart0_lr);
+            step(0);
+            const lr = snapshot(0);
+            expect(lr[4] === 1n && lr[5] === base && pc(0) === syms.hart0_sc, "real reservation");
+            expect(reg(lr, 7) === (kind === 3 ? 0xffffffff80000000n : before), "actual LR value");
+            until(1, syms.peer_write);
+            const peerPC = pc(1);
+            step(1, kind !== 2);
+            const after = memory("counter"), afterGuard = memory("guard");
+            const expected = [0xaa22334480000000n, before, before, 0x8081828384858687n, before + 1n];
+            const expectedGuard = [0x0102030405060799n, beforeGuard, 0x8081828384858687n, beforeGuard, beforeGuard];
+            expect(after === expected[kind] && afterGuard === expectedGuard[kind], "exact committed peer bytes");
+            expect(snapshot(0)[4] === (kind === 2 ? 1n : 0n), "overlapping reservation invalidation");
+            step(0);
+            const sc = snapshot(0), status = reg(sc, 29);
+            expect(pc(0) === syms.inspect_result && sc[4] === 0n, "actual SC completion and cleared reservation");
+            expect(kind === 2 ? status === 0n : status !== 0n, "actual SC outcome");
+            expect(memory("counter") === (kind === 2 ? 0x5566778890000001n : after) &&
+              memory("guard") === afterGuard, "SC exact final memory");
+            rows.push({ id: project.id, kind, steps, address: hex(base), lrPC: hex(BigInt(syms.hart0_lr)),
+              peerPC: hex(BigInt(peerPC)), scPC: hex(BigInt(syms.hart0_sc)), lrValue: hex(reg(lr, 7)),
+              before: hex(before), beforeGuard: hex(beforeGuard), after: hex(after), afterGuard: hex(afterGuard),
+              scStatus: hex(status), final: hex(memory("counter")), guard: hex(memory("guard")) });
+          } else if (project.id === "atomic-edges") {
+            const { width, mode } = project;
+            const base = BigInt(syms.counter);
+            const before = memory("counter"), guard = memory("guard");
+            const sentinel = 0xffffffffffffffffn;
+            const trap = mode >= 3;
+            until(0, trap ? syms.inspect_trap : syms.inspect_result);
+            const o = snapshot(0);
+            if (trap) {
+              const cause = mode === 5 ? 4n : [3, 4, 8].includes(mode) ? 7n : 6n;
+              const address = [3, 4, 8].includes(mode) ? 0x80400000n : base + BigInt(width / 2);
+              const faultPC = BigInt(mode === 5 ? syms.try_lr : syms.try_atomic);
+              expect(reg(o, 20) === cause && reg(o, 21) === faultPC && reg(o, 22) === address,
+                "actual atomic trap cause, PC and address");
+              expect(reg(o, 29) === sentinel && reg(o, 30) === sentinel && reg(o, 31) === sentinel,
+                "trapping atomic preserved destination registers");
+              expect(memory("counter") === before && memory("guard") === guard && o[4] === 0n, "atomic trap preserved bytes and SC attempts consumed reservation");
+            } else {
+              expect(reg(o, 7) === (width === 4 ? 0xffffffff80000000n : before), "LR width and sign extension");
+              expect(mode === 0 ? reg(o, 29) === 0n : reg(o, 29) !== 0n, "first SC status");
+              expect(reg(o, 30) !== 0n && o[4] === 0n, "second SC fails without fresh LR and consuming reservation");
+              const expected = width === 4 ? 0x1122334490000001n : 0x5566778890000001n;
+              expect(memory("counter") === (mode === 0 ? expected : before) &&
+                memory("guard") === guard, "SC exact width and guard");
+            }
+            rows.push({ id: project.id, width, mode, steps, trap, pc: hex(o[0]), lrPC: hex(BigInt(syms.try_lr)),
+              atomicPC: hex(BigInt(syms.try_atomic)), address: hex(base), before: hex(before), guardBefore: hex(guard),
+              cause: trap ? hex(reg(o, 20)) : null, mepc: trap ? hex(reg(o, 21)) : null,
+              mtval: trap ? hex(reg(o, 22)) : null, lrValue: hex(reg(o, 7)), status: hex(reg(o, 29)),
+              secondStatus: hex(reg(o, 30)), amoRD: hex(reg(o, 31)), final: hex(memory("counter")),
+              guard: hex(memory("guard")), reservation: hex(o[4]) });
           } else if (project.id === "independence") {
             const initial = memory("shared");
             expect(initial === 0x1122334455667788n, "initialized shared data");

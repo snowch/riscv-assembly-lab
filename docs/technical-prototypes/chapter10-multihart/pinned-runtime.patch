@@ -1,9 +1,9 @@
 diff --git a/src/chapter_x.rs b/src/chapter_x.rs
 new file mode 100644
-index 0000000..13b71e3
+index 0000000..c948c41
 --- /dev/null
 +++ b/src/chapter_x.rs
-@@ -0,0 +1,65 @@
+@@ -0,0 +1,69 @@
 +// Technical RAM-only feasibility build. Chapter X is not a guest/checkpoint target.
 +use cpu::Cpu;
 +use default_terminal::DefaultTerminal;
@@ -43,20 +43,24 @@ index 0000000..13b71e3
 +
 +    pub fn step(&mut self, hart: usize) -> bool {
 +        let [primary, peer] = &mut self.harts;
-+        let write = match hart {
++        let writes = match hart {
 +            0 => primary.chapter_x_tick(),
 +            1 => {
 +                // Transfer the allocation, not its bytes. Its only owner between
 +                // steps is hart 0; the executing hart has exclusive access.
 +                primary.get_mut_mmu().chapter_x_swap_ram(peer.get_mut_mmu());
-+                let write = peer.chapter_x_tick();
++                let writes = peer.chapter_x_tick();
 +                primary.get_mut_mmu().chapter_x_swap_ram(peer.get_mut_mmu());
-+                write
++                writes
 +            }
 +            _ => return false,
 +        };
-+        if let Some((address, width)) = write {
-+            self.harts[1 - hart].chapter_x_invalidate(address, width);
++        for (address, width) in writes {
++            // The selected instruction has already committed every recorded span.
++            // No hart executes between those writes and reservation invalidation.
++            for context in &mut self.harts {
++                context.chapter_x_invalidate(address, width);
++            }
 +        }
 +        true
 +    }
@@ -70,7 +74,7 @@ index 0000000..13b71e3
 +    }
 +}
 diff --git a/src/cpu.rs b/src/cpu.rs
-index f6a37cd..cb0c731 100644
+index f6a37cd..2574ce7 100644
 --- a/src/cpu.rs
 +++ b/src/cpu.rs
 @@ -139,0 +140,4 @@ pub struct Cpu {
@@ -78,14 +82,14 @@ index f6a37cd..cb0c731 100644
 +    chapter_x_enabled: bool,
 +    #[serde(skip)]
 +    chapter_x_reservation_width: u64,
-@@ -282,0 +287,58 @@ impl Cpu {
+@@ -282,0 +287,66 @@ impl Cpu {
 +    pub(crate) fn chapter_x_enable(&mut self, id: u64) {
 +        self.chapter_x_enabled = true;
 +        self.mmu.chapter_x_bound_ram();
 +        self.write_csr_raw(_CSR_MHARTID_ADDRESS, id);
 +    }
 +
-+    pub(crate) fn chapter_x_tick(&mut self) -> Option<(u64, u64)> {
++    pub(crate) fn chapter_x_tick(&mut self) -> Vec<(u64, u64)> {
 +        self.mmu.chapter_x_begin_step();
 +        self.tick();
 +        self.mmu.chapter_x_end_step()
@@ -109,13 +113,21 @@ index f6a37cd..cb0c731 100644
 +        Ok(())
 +    }
 +
++    fn chapter_x_atomic_address(&self, address: u64, width: u64) -> Result<(), Trap> {
++        if self.chapter_x_enabled {
++            if address % width != 0 {
++                return Err(Trap { trap_type: TrapType::StoreAddressMisaligned, value: address });
++            }
++            self.mmu.chapter_x_check_ram(address, width, TrapType::StoreAccessFault)?;
++        }
++        Ok(())
++    }
++
 +    fn chapter_x_sc(&mut self, address: u64, value: u64, width: u64) -> Result<i64, Trap> {
 +        let valid = self.is_reservation_set && self.reservation == address
 +            && self.chapter_x_reservation_width == width;
 +        self.is_reservation_set = false;
-+        if address % width != 0 {
-+            return Err(Trap { trap_type: TrapType::StoreAddressMisaligned, value: address });
-+        }
++        self.chapter_x_atomic_address(address, width)?;
 +        if !valid {
 +            return Ok(1);
 +        }
@@ -137,23 +149,43 @@ index f6a37cd..cb0c731 100644
 +        result
 +    }
 +
-@@ -299,0 +362,2 @@ impl Cpu {
+@@ -299,0 +370,2 @@ impl Cpu {
 +            chapter_x_enabled: false,
 +            chapter_x_reservation_width: 0,
-@@ -2822,0 +2887 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+@@ -1827,0 +1900 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 8)?;
+@@ -1846,0 +1920 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 4)?;
+@@ -1865,0 +1940 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 8)?;
+@@ -1884,0 +1960 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 4)?;
+@@ -1903,0 +1980 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 8)?;
+@@ -1926,0 +2004 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 4)?;
+@@ -1949,0 +2028 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 8)?;
+@@ -1968,0 +2048 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 4)?;
+@@ -1987,0 +2068 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 8)?;
+@@ -2006,0 +2088 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 4)?;
+@@ -2822,0 +2905 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
 +            cpu.chapter_x_lr_alignment(cpu.x[f.rs1] as u64, 8)?;
-@@ -2826,0 +2892 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+@@ -2826,0 +2910 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
 +                    if cpu.chapter_x_enabled { cpu.chapter_x_reservation_width = 8; }
-@@ -2841,0 +2908 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+@@ -2841,0 +2926 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
 +            cpu.chapter_x_lr_alignment(cpu.x[f.rs1] as u64, 4)?;
-@@ -2845,0 +2913 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+@@ -2845,0 +2931 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
 +                    if cpu.chapter_x_enabled { cpu.chapter_x_reservation_width = 4; }
-@@ -3108,0 +3177,4 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+@@ -3108,0 +3195,4 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
 +            if cpu.chapter_x_enabled {
 +                cpu.x[f.rd] = cpu.chapter_x_sc(cpu.x[f.rs1] as u64, cpu.x[f.rs2] as u64, 8)?;
 +                return Ok(());
 +            }
-@@ -3129,0 +3202,4 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+@@ -3129,0 +3220,4 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
 +            if cpu.chapter_x_enabled {
 +                cpu.x[f.rd] = cpu.chapter_x_sc(cpu.x[f.rs1] as u64, cpu.x[f.rs2] as u64, 4)?;
 +                return Ok(());
@@ -235,7 +267,7 @@ index 691b629..3d833bb 100644
 +    }
 +
 diff --git a/src/mmu.rs b/src/mmu.rs
-index 0ed030b..177cd22 100644
+index 0ed030b..ed9461b 100644
 --- a/src/mmu.rs
 +++ b/src/mmu.rs
 @@ -11,0 +12 @@ use memory::Memory;
@@ -246,20 +278,20 @@ index 0ed030b..177cd22 100644
 +    #[serde(skip)]
 +    chapter_x_bounded: bool,
 +    #[serde(skip)]
-+    chapter_x_write: Option<(u64, u64)>,
++    chapter_x_writes: Vec<(u64, u64)>,
 @@ -82,0 +90,44 @@ impl Mmu {
 +    pub(crate) fn chapter_x_begin_step(&mut self) {
 +        self.chapter_x_tracking = true;
 +    }
 +
-+    pub(crate) fn chapter_x_end_step(&mut self) -> Option<(u64, u64)> {
++    pub(crate) fn chapter_x_end_step(&mut self) -> Vec<(u64, u64)> {
 +        self.chapter_x_tracking = false;
-+        self.chapter_x_write.take()
++        std::mem::take(&mut self.chapter_x_writes)
 +    }
 +
 +    fn chapter_x_record_write(&mut self, address: u64, width: u64) {
 +        if self.chapter_x_tracking {
-+            self.chapter_x_write = Some((address, width));
++            self.chapter_x_writes.push((address, width));
 +        }
 +    }
 +
@@ -282,7 +314,7 @@ index 0ed030b..177cd22 100644
 +        None
 +    }
 +
-+    fn chapter_x_check_ram(&self, address: u64, width: u64, trap_type: TrapType) -> Result<(), Trap> {
++    pub(crate) fn chapter_x_check_ram(&self, address: u64, width: u64, trap_type: TrapType) -> Result<(), Trap> {
 +        if self.chapter_x_bounded {
 +            let flat = matches!(self.privilege_mode, PrivilegeMode::Machine) && (self.mstatus & (1 << 17)) == 0;
 +            if !flat || !contains_ram(address, width) {
@@ -295,7 +327,7 @@ index 0ed030b..177cd22 100644
 @@ -106,0 +158,3 @@ impl Mmu {
 +            chapter_x_tracking: false,
 +            chapter_x_bounded: false,
-+            chapter_x_write: None,
++            chapter_x_writes: Vec::new(),
 @@ -251,0 +306 @@ impl Mmu {
 +        self.chapter_x_check_ram(v_address, 4, TrapType::InstructionAccessFault)?;
 @@ -286,0 +342 @@ impl Mmu {
@@ -330,6 +362,32 @@ index 0ed030b..177cd22 100644
 +                self.memory.write_doubleword(effective_address, value);
 +                self.chapter_x_record_write(effective_address, 8);
 +            },
+@@ -970,0 +1042,25 @@ mod permission_tests {
++    #[test]
++    fn chapter_x_reports_each_committed_range_across_a_page() {
++        let mut mmu = Mmu::new(Xlen::Bit64, Box::new(DummyTerminal::new()));
++        mmu.chapter_x_allocate_ram();
++        mmu.chapter_x_bound_ram();
++        let page_end = DRAM_BASE + 4095;
++        mmu.chapter_x_begin_step();
++        mmu.store_halfword(page_end, 0x0801).unwrap_or_else(|_| panic!("valid cross-page SH"));
++        assert_eq!(mmu.chapter_x_end_step(), vec![(page_end, 1), (page_end + 1, 1)]);
++        mmu.chapter_x_begin_step();
++        mmu.store_halfword(page_end, 0x0801).unwrap_or_else(|_| panic!("valid equal-value SH"));
++        assert_eq!(mmu.chapter_x_end_step(), vec![(page_end, 1), (page_end + 1, 1)]);
++        assert_eq!(mmu.chapter_x_read_ram(page_end - 7), Some(0x0100000000000000));
++        assert_eq!(mmu.chapter_x_read_ram(page_end + 1), Some(8));
++
++        let window_end = DRAM_BASE + RAM_BYTES;
++        mmu.chapter_x_begin_step();
++        match mmu.store_halfword(window_end - 1, 0xaaaa) {
++            Err(Trap { trap_type: TrapType::StoreAccessFault, value }) => assert_eq!(value, window_end - 1),
++            _ => panic!("expected whole-width access fault"),
++        }
++        assert!(mmu.chapter_x_end_step().is_empty());
++        assert_eq!(mmu.chapter_x_read_ram(window_end - 8), Some(0));
++    }
++
 diff --git a/wasm/src/lib.rs b/wasm/src/lib.rs
 index 19bdce2..1a0560b 100644
 --- a/wasm/src/lib.rs
