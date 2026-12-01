@@ -55,7 +55,7 @@ for(const [name,input,op,output,flags] of [
  ['widen_snan',box(0x7f812345),'fcvt.d.s ft2,ft0',0x7ff8000000000000n,16],
 ])append(name,`li t4, ${hex(input)}\nfmv.d.x ft0,t4\n${op}\nfmv.x.d t1,ft2\nfsd ft2,8(t0)\nld t2,8(t0)\ncsrr t3,fflags\ncsrr t5,frm`,[output,output,flags,0],{offset:8,width:8,bits:output});
 const prelude='# Complete runtime qualification program (not learner source).\n.option norvc\n.text\n.globl _start\n_start:\n    la t0, lesson_data\n';
-const sourceBody=checks=>cases.map((c,i)=>`\n# ${c.name}\n    csrw fflags, zero\n    csrw frm, zero\n    ${c.body.replaceAll('\n','\n    ')}\ncase_${i}:\n${checks?c.regs.map((v,j)=>`    li t4, ${hex(v)}\n    bne ${['t1','t2','t3','t5'][j]}, t4, failed\n`).join(''):'    nop\n'}`).join('');
+const sourceBody=checks=>cases.map((c,i)=>`\n# ${c.name}\n    csrw fflags, zero\n    csrw frm, zero\n    ${c.body.replaceAll('\n','\n    ')}\ncase_${i}:\n${checks?c.regs.map((v,j)=>`    li t4, ${hex(v)}\n    bne ${['t1','t2','t3','t5'][j]}, t4, failed\n`).join('')+rawBytes(c.memory.bits,c.memory.width).map((v,j)=>`    lbu t6, ${c.memory.offset+j}(t0)\n    li t4, ${v}\n    bne t6, t4, failed\n`).join(''):'    nop\n'}`).join('');
 const data='.data\n.align 3\nlesson_data:\n    .dword 0, 0\n';
 const guest=prelude+sourceBody(false)+'\n    li a0, 0\n    li a7, 2\n    ecall\n'+data;
 if(process.argv.includes('--write-fixture'))await writeFile(fixturePath,guest);
@@ -81,6 +81,8 @@ try{
   }
   assert.match(serial,/workbench; echo __COURSE_DONE__\n__COURSE_DONE__/);
 }finally{vm.free();}
+const guestOnly=process.argv.includes('--guest-only');
+if(!guestOnly){
 const qemu=process.env.RISCV_QEMU??'qemu-riscv64';
 const version=spawnSync(qemu,['--version'],{encoding:'utf8'});if(version.error)throw version.error;assert.equal(version.status,0);
 const linux=prelude+sourceBody(true)+'\n    li a0,0\n    j exit\nfailed:\n    li a0,1\nexit:\n    li a7,93\n    ecall\n'+data;
@@ -90,4 +92,5 @@ try{const file=join(dir,'program.elf');await writeFile(file,linuxBuilt.elf);awai
   const result=spawnSync(qemu,[file],{encoding:'utf8',timeout:10000});if(result.error)throw result.error;assert.equal(result.status,0,result.stderr);
   console.log('QEMU',version.stdout.split('\n')[0],digest(linuxBuilt.elf));
 }finally{await rm(dir,{recursive:true,force:true});}
-console.log('SUMMARY',JSON.stringify({vectors:cases.length,guestPassed:cases.length,independentQemuAssertions:cases.length,actualGuestReturn:true}));
+}
+console.log('SUMMARY',JSON.stringify({vectors:cases.length,guestPassed:cases.length,independentQemuAssertions:guestOnly?null:cases.length,independentQemuMemoryBytes:guestOnly?null:cases.reduce((n,c)=>n+c.memory.width,0),actualGuestReturn:true}));
