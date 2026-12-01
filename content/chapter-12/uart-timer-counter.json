@@ -1,0 +1,125 @@
+{
+  "id": "uart-timer-counter",
+  "module": "chapter-12",
+  "title": "Independent UART timer event counter",
+  "summary": "The handler counts actual timer interrupts; main catches up printing each count. The handler modifies shared s0, restores scratch registers, does not touch ra or a0, and acknowledges by reprogramming compare or disarming.",
+  "before": [
+    "The handler counts actual timer interrupts; main catches up printing each count. The handler modifies shared s0, restores scratch registers, does not touch ra or a0, and acknowledges by reprogramming compare or disarming.",
+    "Compare is scheduled from current mtime, not phase-locked. No hard real-time guarantee. No UART inside the interrupt."
+  ],
+  "experiment": {
+    "task": "Repair the missing counter increment exercise. Verify actual serial output and handler count for COUNT0/1/5/9 and bounded positive DELTA; use bounded timeout for the broken version and recover.",
+    "hint": "COUNT 0..9; COUNT10 is outside supported exercise contract. Observe saved/restored stack, compare, IRQ timeline and actual export/reproduction."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "observe": [
+    "s0",
+    "s1",
+    "s2",
+    "sp"
+  ],
+  "result": "s1",
+  "firstRun": "Inspect actual qualified counter, next compare, serial bytes and timestamps (timer samples only).",
+  "firstObservation": "Expected COUNT3 -> 1 newline 2 newline 3 newline, s0=s1=3, actual IRQ entries 3, no extra IRQ after disarm.",
+  "projects": {
+    "starter": {
+      "folder": "uart-timer-counter",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 1,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "--no-relax -T lab.ld",
+        "command": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic",
+        "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
+        "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
+      },
+      "gate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit."
+    },
+    "repair-exercise": {
+      "folder": "uart-timer-counter",
+      "entry": "lesson-repair-exercise.s",
+      "files": [
+        "lesson-repair-exercise.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson-repair-exercise.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 1,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "--no-relax -T lab.ld",
+        "command": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic",
+        "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
+        "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
+      },
+      "gate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit."
+    }
+  },
+  "integrationGate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit.",
+  "cases": [
+    [
+      0,
+      0,
+      ""
+    ],
+    [
+      1,
+      1,
+      "1\n"
+    ],
+    [
+      3,
+      3,
+      "1\n2\n3\n"
+    ],
+    [
+      5,
+      5,
+      "1\n2\n3\n4\n5\n"
+    ],
+    [
+      9,
+      9,
+      "1\n2\n3\n4\n5\n6\n7\n8\n9\n"
+    ]
+  ],
+  "caseColumns": [
+    "COUNT",
+    "Expected IRQ entries",
+    "Expected serial"
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V privileged architecture",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "QEMU RISC-V virt platform",
+      "url": "https://www.qemu.org/docs/master/system/riscv/virt.html"
+    }
+  ],
+  "bounds": "COUNT integer 0..9, DELTA positive bounded <=100000 and no wrap, bounded host timeout.",
+  "rubric": [
+    "actual serial output and count/handler trace",
+    "scratch save/restore and timer acknowledge",
+    "exact exported ELF and independent QEMU reproduction"
+  ]
+}

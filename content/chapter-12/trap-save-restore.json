@@ -1,0 +1,157 @@
+{
+  "id": "trap-save-restore",
+  "module": "chapter-12",
+  "title": "Trap setup and save/restore",
+  "summary": "Configure mtvec, timer compare and individual/global machine interrupt enables explicitly. The timer handler disarms its source and saves/restores scratch registers.",
+  "before": [
+    "Configure mtvec, timer compare and individual/global machine interrupt enables explicitly. The timer handler disarms its source and saves/restores scratch registers.",
+    "s0\u2013s2 are deliberate shared handler outputs, not a general ABI-preserving handler. The high bit of mcause identifies an interrupt; actual mepc depends on interrupted position."
+  ],
+  "experiment": {
+    "task": "Edit sentinels 7/9, -1/0, 0x55/0xaa and DELTA 1000/10000/100000. Omit t0 restore, observe actual corruption, repair.",
+    "hint": "Inspect actual saved stack words, handler entry, mret/resumed PC and restored stack; no nesting or synthetic trace."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "observe": [
+    "s0",
+    "s1",
+    "s2",
+    "t0",
+    "t1",
+    "t2",
+    "sp"
+  ],
+  "result": "s1",
+  "firstRun": "Qualified target only; actual interrupt and return evidence required.",
+  "firstObservation": "Expected machine timer cause 0x8000000000000007, s0=1, t0=0x1234, t1=0x5678, t2=8, sp=stack_top. Record actual mepc.",
+  "projects": {
+    "starter": {
+      "folder": "trap-save-restore",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 1,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "--no-relax -T lab.ld",
+        "command": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic",
+        "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
+        "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
+      },
+      "gate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit."
+    },
+    "omit-restore": {
+      "folder": "trap-save-restore",
+      "entry": "lesson-omit-restore.s",
+      "files": [
+        "lesson-omit-restore.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson-omit-restore.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 1,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "--no-relax -T lab.ld",
+        "command": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic",
+        "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
+        "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
+      },
+      "gate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit."
+    }
+  },
+  "integrationGate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit.",
+  "cases": [
+    [
+      "0x1234",
+      "0x5678",
+      1000
+    ],
+    [
+      "0x1234",
+      "0x5678",
+      10000
+    ],
+    [
+      "0x1234",
+      "0x5678",
+      100000
+    ],
+    [
+      "7",
+      "9",
+      1000
+    ],
+    [
+      "7",
+      "9",
+      10000
+    ],
+    [
+      "7",
+      "9",
+      100000
+    ],
+    [
+      "-1",
+      "0",
+      1000
+    ],
+    [
+      "-1",
+      "0",
+      10000
+    ],
+    [
+      "-1",
+      "0",
+      100000
+    ],
+    [
+      "0x55",
+      "0xaa",
+      1000
+    ],
+    [
+      "0x55",
+      "0xaa",
+      10000
+    ],
+    [
+      "0x55",
+      "0xaa",
+      100000
+    ]
+  ],
+  "caseColumns": [
+    "Sentinel t0",
+    "Sentinel t1",
+    "DELTA"
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V privileged architecture",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "QEMU RISC-V virt platform",
+      "url": "https://www.qemu.org/docs/master/system/riscv/virt.html"
+    }
+  ]
+}

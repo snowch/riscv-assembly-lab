@@ -1,0 +1,117 @@
+{
+  "id": "linker-placement",
+  "module": "chapter-12",
+  "title": "Linker placement",
+  "summary": "A linker places sections, defines addresses and produces the actual ELF entry and load segments.",
+  "before": [
+    "A linker places sections, defines addresses and produces the actual ELF entry and load segments.",
+    "A change in alignment may not change a symbol already aligned. Distinguish relative RAM ranges, actual file/memory sizes and conceptual load versus run addresses."
+  ],
+  "experiment": {
+    "task": "Insert . = ALIGN(64); within .data before inputs and independently within .bss. Try 8/32/64/256 and marker 0/-1. Set LENGTH=16 for real link error and restore.",
+    "hint": "Inspect actual PT_LOAD flags, nonoverlap, section/symbol addresses modulo alignment and file/memory sizes."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3"
+  ],
+  "result": "t3",
+  "firstRun": "Inspect actual linked sections and loaded data; actual memory only on qualified target.",
+  "firstObservation": "Expected t0=marker, t1=scratch, t2=t3=marker value.",
+  "projects": {
+    "starter": {
+      "folder": "linker-placement",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 1,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "--no-relax -T lab.ld",
+        "command": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic",
+        "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
+        "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
+      },
+      "gate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit."
+    }
+  },
+  "integrationGate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit.",
+  "cases": [
+    [
+      8,
+      "0x123456789abcdef0"
+    ],
+    [
+      8,
+      "0"
+    ],
+    [
+      8,
+      "-1"
+    ],
+    [
+      32,
+      "0x123456789abcdef0"
+    ],
+    [
+      32,
+      "0"
+    ],
+    [
+      32,
+      "-1"
+    ],
+    [
+      64,
+      "0x123456789abcdef0"
+    ],
+    [
+      64,
+      "0"
+    ],
+    [
+      64,
+      "-1"
+    ],
+    [
+      256,
+      "0x123456789abcdef0"
+    ],
+    [
+      256,
+      "0"
+    ],
+    [
+      256,
+      "-1"
+    ]
+  ],
+  "caseColumns": [
+    "Alignment",
+    "Marker"
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V privileged architecture",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "QEMU RISC-V virt platform",
+      "url": "https://www.qemu.org/docs/master/system/riscv/virt.html"
+    }
+  ]
+}

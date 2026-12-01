@@ -1,0 +1,119 @@
+{
+  "id": "startup-storage",
+  "module": "chapter-12",
+  "title": "Startup: stack, initialized data and zeroed storage",
+  "summary": "QEMU ELF loader may already initialize or zero segments. This explicit example copies a distinct source image into RAM and zeros storage; it is not evidence that the boot ROM or loader failed.",
+  "before": [
+    "QEMU ELF loader may already initialize or zero segments. This explicit example copies a distinct source image into RAM and zeros storage; it is not evidence that the boot ROM or loader failed.",
+    "Distinguish the .rodata load image from true ELF-loaded .data."
+  ],
+  "experiment": {
+    "task": "Edit init_image and inspect actual little-endian bytes before/after named load/store; in the diagnostic remove the zero store, observe s1=-1, then restore.",
+    "hint": "Compare actual addresses and values, not invented ROM addresses."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "observe": [
+    "s0",
+    "s1",
+    "s2",
+    "sp"
+  ],
+  "result": "s0",
+  "firstRun": "Inspect actual source and memory only in qualified target.",
+  "firstObservation": "Expected s0=0x1122334455667788, s1=0, s2=0.",
+  "projects": {
+    "starter": {
+      "folder": "startup-storage",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 1,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "--no-relax -T lab.ld",
+        "command": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic",
+        "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
+        "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
+      },
+      "gate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit."
+    },
+    "diagnostic": {
+      "folder": "startup-storage",
+      "entry": "lesson-diagnostic.s",
+      "files": [
+        "lesson-diagnostic.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson-diagnostic.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 1,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "--no-relax -T lab.ld",
+        "command": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic",
+        "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
+        "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
+      },
+      "gate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit."
+    }
+  },
+  "integrationGate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit.",
+  "cases": [
+    [
+      "0x1122334455667788",
+      0,
+      0
+    ],
+    [
+      "0",
+      0,
+      0
+    ],
+    [
+      "-1",
+      0,
+      0
+    ],
+    [
+      "0x0102030405060708",
+      0,
+      0
+    ],
+    [
+      "0x8000000000000000",
+      0,
+      0
+    ]
+  ],
+  "caseColumns": [
+    "Image",
+    "Zero data",
+    "Alignment remainder"
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V privileged architecture",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "QEMU RISC-V virt platform",
+      "url": "https://www.qemu.org/docs/master/system/riscv/virt.html"
+    }
+  ]
+}
