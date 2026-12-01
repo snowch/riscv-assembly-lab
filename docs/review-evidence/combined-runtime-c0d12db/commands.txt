@@ -1,0 +1,14 @@
+Base main c0d12db6cd4d50792afec82a07ee68488d0087e6; FP parent 097a9ad81abf84b6dd8f87707ca1ead5ab89b71e; LD parent dd754e41fc71c494bf538da43ddcf83ca0cf6b41.
+Local integration only: both exact parent source histories preserved; no GitHub PR merge. Extract stage2 source archive, apply exact #88 src/memory.rs hunk, retain and compare entire source tree with persistent checker. Rebuild locked Rust1.85.1/bindgen0.2.100. No earlier binary selected.
+sh tools/check-combined-runtime-source.sh
+cargo test --locked -p riscv_emu_rust --lib; locked WASM release and wasm-bindgen --target web --no-typescript
+Independent clean extraction rebuild and cmp both artifacts byte-for-byte.
+node tools/generate-boot-checkpoint.mjs; npm run check:assets
+RISCV_QEMU=/tmp/riscv-qemu.qvV4FR/usr/bin/qemu-riscv64 node tools/check-fp-representation.js
+RISCV_QEMU=/tmp/riscv-qemu.qvV4FR/usr/bin/qemu-riscv64 node tools/check-fp-division.js
+RISCV_QEMU=/tmp/riscv-qemu.qvV4FR/usr/bin/qemu-riscv64 node tools/check-misaligned-ld.js
+node tools/check-fp-production-browser.js (production worker, both exact full fixtures and all 190 actual snapshots, real checkpoint restore and shell return; no UI rollout)
+node tools/check-misaligned-ld-browser.js (existing exact checker)
+Original #86 alignment qualification script/helper/source extracted unchanged from cb9c256315bac856ed70324631ec53cc279a8cd5 into isolated scratch, linked combined tools/site, no edits to B branch.
+npm run build
+node --test tests/fp-representation.test.js tests/misaligned-ld.test.js tests/debugging.test.js tests/add-reference.test.js tests/jump-observation.test.js tests/xv6-checkpoint.test.js tests/course-model.test.js tests/playground-execution.test.js tests/multiply-halves.test.js tests/offline-release.test.js

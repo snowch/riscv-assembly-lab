@@ -1,0 +1,23 @@
+# Misaligned doubleword load repair (#87)
+
+Workstream C, base `c0d12db6cd4d50792afec82a07ee68488d0087e6`. Separate from FP #84/#85 and Chapter IV #73/#86. This is a bounded functional CPU correction for the visible 4.4 data-load experiment, not a change to teaching content, workbench, catalogue, guest kernel or runtime target policy.
+
+## Reproduction and repair
+
+The checked-in technical source `tests/fixtures/runtime-misaligned-ld/program.s` is byte-for-byte the complete #86 4.4 target program at `cb9c256315bac856ed70324631ec53cc279a8cd5`. Change the explicit offset literal, build with the existing GNU WASM pipeline, pause at linked `inspect_address`, inspect t2 sentinel, address and actual bytes, execute one real LD and inspect at linked `inspect_result`. Continue to actual guest return. The baseline returned a wrong completed value at offsets 4 and 12; other offsets from 0–16 were correct. Independent QEMU 10.0.13 passed all 17. Native memory tests reproduce the mismatch without the guest.
+
+The pinned memory implementation's path for an eight-byte read at an address divisible by four but not eight gave the upper word the wrong bit position. Correct that position in the raw memory implementation only. Byte composition for other offsets, aligned paths, writes and translation/fault logic are unchanged. Native tests independently verify read values and neighboring byte preservation for all 17 offsets; the test input also includes high-bit and mixed sentinel bytes.
+
+The unchanged #86 documented guard fault fixture remains a regression only. This does not claim broad misaligned, MMIO, boundary, atomic, physical or complete ISA behavior. Teaching content must continue to distinguish actual qualified target behavior from universal ISA guarantees.
+
+## Evidence and commands
+
+- `RISCV_QEMU=/path/to/qemu-riscv64 node tools/check-misaligned-ld.js`: 17/17 actual WASM+xv6 source cases and 17/17 independent Linux QEMU explicit comparisons. The Linux test uses the same load body with a disclosed assertion and Linux exit epilogue; no inference of xv6 ABI from Linux. Guest observations include PC, address, exact raw bytes, unchanged memory, genuine process return. Offset 4 actual `0x0c0b0a0908070605`; offset 12 actual `0x14131211100f0e0d`. Existing guard fault behavior remains as documented by B's test. The original B standalone qualification script (unaltered, extracted into isolated scratch; using the repaired runtime) passes all four offsets 1,4,7,8.
+- `node --test tests/misaligned-ld.test.js`: strict real guest smoke in the existing CI Node suite (offsets 0,4,8,12,16; no external QEMU dependency).
+- `node tools/check-misaligned-ld-browser.js`: actual locally served production `site/course/worker.js`, pinned binaries, exact complete source identity, real checkpoint restore, breakpoint, instruction Step, register/memory/PC snapshot, Continue and actual Done: all five selected offsets 1,4,7,8,12 pass in Chromium 141.0.7390.37. Technical only, not UI/geometry or deployed smoke review.
+- Native Rust 1.85.1 suite: 32 passed, 11 inherited ignored. Existing targeted Node integration: 27 passed across ADD, jump, debugging, course model, multiply, playground, and real restored/cold xv6 checkpoint tests. Archive extraction independently rebuilt the WebAssembly and JS byte-identically. No dependency/lock/licence changes. Incremental source patch relative to pinned JALR archive applies cleanly. Earlier archive retained for provenance.
+- `npm run check:assets`: 40 pinned assets verified and regenerated xv6 boot checkpoint reproducible. The checkpoint data is unchanged because this repair does not alter its actual boot state, but new metadata correctly binds the new runtime hash. Release build emitted 82 existing lesson routes in 18 modules and 333 verified files (54.8 MB); offline-release hash/isolation tests: 2/2 pass.
+
+Evidence and exact commands/versions are in [review-evidence/misaligned-ld-c0d12db](review-evidence/misaligned-ld-c0d12db/). WASM SHA256 `a567da2925dcd1d45cab6e871e0465268552477b6058930c45d624518a3e7617`, boot-checkpoint binary SHA256 `41def4bb3ddeebc6c435510bcd4435837fd7ba393324c538e7ef8f6d05bc3048`. The pinned xv6 kernel/disk and existing wasm JS wrapper are unchanged.
+
+Independent exact-head architect review and full hosted CI are required. #85 and this branch were intentionally independently scoped from main: on integration, rebuild from the combined source, regenerate checkpoint/manifest, and replay both qualification suites; never choose one binary and silently discard the other correction. Chapter IV #44 UX reference approval, integrated exact-head review and released smoke remain separate gates. No learner-facing rollout; no self-merge.
