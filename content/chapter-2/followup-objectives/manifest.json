@@ -37,7 +37,8 @@
           "sourceFile": "direct-negation-wrong-order.s",
           "inputs": [
             "9"
-          ]
+          ],
+          "editHint": "With t0 = 9, swap the SUB operands to sub t2,t0,zero. Compare the result with \u22129. Restore the original operand order."
         }
       ],
       "oldCaseDisposition": "All 3 old cases retained; x0 unchanged."
@@ -98,7 +99,8 @@
           "inputs": [
             "0x80000000000000ff",
             "2"
-          ]
+          ],
+          "editHint": "With t0 = 0x80000000000000ff and t1 = 2, try andi t3,t0,0x8f. Compare the high bit with the input. Restore the mask -113 to keep that bit."
         }
       ],
       "oldCaseDisposition": "All 3 old cases retained, upper/unselected bits preserved."
@@ -179,7 +181,8 @@
           "inputs": [
             "0",
             "7"
-          ]
+          ],
+          "editHint": "With t0 = 0 and t1 = 7, move bltu t0,t1,below above beqz t0,is_zero. Check which result is chosen, then put the zero check first again."
         }
       ],
       "oldCaseDisposition": "All 4 old input pairs retained with architect-approved result remap old empty=2\u21920, below=1 unchanged, otherwise=0\u21922."
@@ -245,7 +248,8 @@
           "inputs": [
             "0x8000000000000000",
             "7"
-          ]
+          ],
+          "editHint": "With t0 = 0x8000000000000000 and t1 = 7, change bgeu to bge. Compare the selected value with the two inputs read as unsigned. Restore bgeu."
         }
       ],
       "oldCaseDisposition": "All 3 old cases retained."
@@ -323,7 +327,8 @@
             "7",
             "5",
             "10"
-          ]
+          ],
+          "editHint": "With t0 = 7, t1 = 5 and the initial t2 = 10, replace the MUL and ADD with mul t2,t0,t1. Compare with 45, then restore both instructions."
         }
       ],
       "oldCaseDisposition": "All 3 old cases retained; t3 product and t2 total modulo XLEN."
@@ -386,14 +391,16 @@
           "inputs": [
             "4294967295",
             "1000"
-          ]
+          ],
+          "editHint": "With t0 = 4294967295 and t1 = 1000, try mulw in place of mul. Observe the changed intermediate t3 and result t2, then restore mul."
         },
         {
           "sourceFile": "guarded-scaling-wrong-zero-policy.s",
           "inputs": [
             "17",
             "0"
-          ]
+          ],
+          "editHint": "With t0 = 17 and t1 = 0, remove beqz t1,inspect_result. Observe the product and the DIVU result, then restore the branch and compare with the application\u2019s return value of 0."
         }
       ],
       "oldCaseDisposition": "All 4 old cases retained. t3 is not observed in zero divisor case.",

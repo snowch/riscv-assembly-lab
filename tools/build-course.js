@@ -73,11 +73,12 @@ const chapterTwo = await Promise.all(["read-bits", "one-pattern-two-readings", "
   const lesson = JSON.parse(await readFile(new URL(id+".json",directory),"utf8"));
   lesson.starter = await readFile(new URL(id+".s",directory),"utf8");
   for(const f of objectiveFollowups.filter(f=>objectiveRoute[f.unit]===id)){
+    const editHints = f.faults.filter(fault => fault.editHint && !fault.technicalOnly).map(fault => fault.editHint);
     lesson.chapterDrafts[f.id]={title:objectiveTitle[f.id],sourceFile:"followup-objectives/"+f.sourceFile,
       task:f.copy+(f.contract?" "+f.contract:""),
       caseColumns:[...f.inputs.map(r=>"Input "+r),...f.results.map(r=>"Expected "+r)],
       caseInstructions:"Open the complete follow-up program. Edit the visible LI inputs for each case. Choose Run to result and compare the actual register readings. Choose Continue to finish before the next case.",
-      cases:f.cases,hint:"Keep the complete source and inspect_result label; compare actual values with the case expectations. Use Restore starter to recover the original program.",
+      cases:f.cases,hint:[...editHints,"Use Restore starter to recover the original program."].join(" "),
       objectiveFollowup:{inputs:f.inputs,results:f.results,id:f.id}};
   }
   for(const draft of Object.values(lesson.chapterDrafts))

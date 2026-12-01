@@ -5,6 +5,11 @@
 import { linkedInstruction } from "./debugging.js";
 import { registerReading } from "./number-readings.js";
 import { renderLiveStepSummary } from "./live-step-summary.js";
+
+// Recognize only the shipped guarded path and edits to its two visible inputs.
+// Other executable edits retain the generic actual register observation.
+const scalingShape = source => source.replace(/^    li (t[01]),(?:0[xX][0-9a-fA-F]+|[0-9]+)$/gm, "    li $1,<input>");
+
 export function mountObjectiveFollowup(root,lesson){
  const detail=root?.querySelector("#objective-followup-readings");
  if(!detail)return ()=>false;
@@ -22,7 +27,8 @@ export function mountObjectiveFollowup(root,lesson){
   prior=null;
  }
  return view=>{
-  const draft=lesson.chapterDrafts?.[view.activity]?.objectiveFollowup;
+  const activeDraft=lesson.chapterDrafts?.[view.activity];
+  const draft=activeDraft?.objectiveFollowup;
   if(!draft||view.context.id!==lesson.id){leave();return false;}
   if(!prior){
    prior=new Map([...root.children].filter(node=>node!==detail).map(node=>[node,node.hidden]));
@@ -40,8 +46,10 @@ export function mountObjectiveFollowup(root,lesson){
     view.stale?"Source changed. Run again to observe current source.":view.badge==="Finished"?"Program finished. Live readings cleared.":"Choose Run to result to observe the current program.";
   rows.replaceChildren();
   const registers=view.state?.registers;
+  const skippedProduct=Boolean(atResult&&draft.id==="guarded-scaling"&&view.buildSource&&
+    registers?.t1!=null&&BigInt(registers.t1)===0n&&scalingShape(view.buildSource)===scalingShape(activeDraft.starter));
   const wanted=[...new Set([...draft.inputs,...draft.results,"zero"])];
-  const observed=reg=>live&&registers?.[reg]!=null&&!(draft.id==="guarded-scaling"&&reg==="t3"&&BigInt(registers.t1)===0n);
+  const observed=reg=>live&&registers?.[reg]!=null&&!(skippedProduct&&reg==="t3");
   for(const reg of wanted){
    const row=document.createElement("tr"),heading=document.createElement("th"),cell=document.createElement("td");
    row.dataset.objectiveRegister=reg;heading.scope="row";heading.textContent=reg==="zero"?"x0":reg;
@@ -49,6 +57,11 @@ export function mountObjectiveFollowup(root,lesson){
    const code=document.createElement("code");code.textContent=read?.hex??"—";cell.append(code);
    if(read)for(const [label,key] of [["Unsigned","unsigned"],["Signed","signed"]]){
     const line=document.createElement("div");line.textContent=label+" "+read[key];cell.append(line);
+   }
+   if(skippedProduct&&reg==="t3"){
+    const explanation=document.createElement("div");
+    explanation.textContent="The zero-divisor branch skips the instructions that write t3. No product was computed on this path.";
+    cell.append(explanation);
    }
    row.append(heading,cell);rows.append(row);
   }
