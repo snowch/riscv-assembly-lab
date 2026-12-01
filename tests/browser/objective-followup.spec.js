@@ -167,6 +167,13 @@ for(const id of ["priority-conditions","unsigned-maximum"])test("optional actual
     return Math.abs(a.top-e.bottom)<=16&&Math.abs(r.top-a.bottom)<=16&&document.documentElement.scrollWidth<=innerWidth&&
       d.top>=0&&d.bottom<=innerHeight&&action.top>=0&&action.bottom<=innerHeight&&Math.min(e.bottom,innerHeight)-Math.max(e.top,0)>=48;
   })).toBe(true);
+  console.log("OBJECTIVE_BRANCH_GEOMETRY",JSON.stringify(await page.evaluate(()=>{
+    const rect=selector=>document.querySelector(selector).getBoundingClientRect();
+    const e=rect("#source-editor"),a=rect(".build-toolbar"),r=rect("#chapter-live-step"),d=rect('[data-live-step="destination"]'),action=rect("#continue");
+    return {width:innerWidth,height:innerHeight,sourceActionGap:a.top-e.bottom,feedbackGap:r.top-a.bottom,
+      overflow:document.documentElement.scrollWidth-innerWidth,editorVisiblePixels:Math.min(e.bottom,innerHeight)-Math.max(e.top,0),
+      resultTop:d.top,resultBottom:d.bottom,actionTop:action.top,actionBottom:action.bottom};
+  })));
  }
  for(const [index,[a,b,paths,result,signed]] of cases.entries()){
   const program=edit(signed?starter.replace("bgeu","bge"):starter,f.inputs,[a,b]);

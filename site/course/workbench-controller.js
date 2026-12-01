@@ -865,7 +865,11 @@ export function createWorkbench(
       publishView();
       // The worker sends its snapshot before the paused phase. Only reveal
       // after the latter has rendered real live values, not placeholder rows.
-      if (paused && curriculum && ($("workbench").dataset.referenceShell === "step" ||
+      // Optional branch inspection is a real Debug/Step path within a
+      // result-first follow-up. Keep its actual next-PC feedback adjacent
+      // without changing the ordinary Run-to-result or other lesson routes.
+      const objectiveBranchStep = !resultRun && ["priority-conditions","unsigned-maximum"].includes(activeObjective()?.id);
+      if (paused && curriculum && ($("workbench").dataset.referenceShell === "step" || objectiveBranchStep ||
           (resultRun && resultReached && !resultRevealed))) {
         resultRevealed = resultReached;
         requestAnimationFrame(() => {
@@ -877,7 +881,7 @@ export function createWorkbench(
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=destination]:not([hidden])")
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=current]")
               ?? $("number-observation");
-          revealReferenceFeedback(document.querySelector(".build-toolbar .primary"), target, $("source-editor"));
+          revealReferenceFeedback(objectiveBranchStep ? $("step") : document.querySelector(".build-toolbar .primary"), target, $("source-editor"));
         });
       }
     } else if (event.type === "built") {
