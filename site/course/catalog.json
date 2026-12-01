@@ -224,6 +224,14 @@
     "unit": "3.6"
   },
   {
+    "id": "single-cycle-datapath",
+    "title": "A single-cycle teaching datapath: select the path for ADD, LD and BEQ",
+    "summary": "Follow the operands, selected result and next PC through a conceptual single-cycle datapath, comparing real debugger observations.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.7"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",

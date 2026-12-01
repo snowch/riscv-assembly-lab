@@ -39,9 +39,9 @@
     "includeResult": true
   },
   "before": [
-    "This is a simplified teaching design for ADD, LD and BEQ/BNE, not a trace of physical wires. A denotes the actual linked address of lesson_data; P denotes the actual linked ADD PC. The visible second data word is 12 in this starter."
+    "This simplified teaching design shows ADD, LD and BEQ/BNE. A denotes the actual linked address of lesson_data. P denotes the linked ADD PC."
   ],
-  "firstRun": "Pause before ADD. Use the labelled model stages to predict operands, operation and next PC. Model navigation changes explanation only. Step ADD, LD and BEQ in the actual debugger to compare selected register values and branch PC.",
+  "firstRun": "Choose Start debugging to pause before ADD. Open Detailed actual observations and choose a path stage. Predict writeback and the next PC, then return to Step instruction to check them.",
   "firstObservation": "With the starter ADD word 0x00730e33 writes t3=12 and moves to P+4. LD word 0x0082be83 then loads into t4; its address is A+8, the declared word is 12, and actual stepped t4=12, PC=P+8. BEQ word 0x01de0663 has offset +12 from P+8; taken target P+20, fall-through P+12. Step observes PC=P+20 without an integer-register change; t5 becomes 1 only after the selected assignment. At inspect_result (P+24), t0=A, t1=7, t2=5, t3=t4=12, t5=1, x0=0. Continue to genuine exit; stdout is normally empty.",
   "explanation": [
     "ADD selects two registers to read. A multiplexer (mux) chooses one of its inputs. The ALU second-operand mux selects the second register; the ALU adds the operands; the writeback mux selects the result; register write enable allows the destination to change. The next-PC mux selects PC+4.",
@@ -135,5 +135,7 @@
       ],
       "caseInstructions": "Compare actual linked next PC, t3/t4/t5 and unchanged t0/t1/t2, including x0. Wrong BEQ fails each fresh repaired-condition row. Finish each run."
     }
-  }
+  },
+  "fetchModel": true,
+  "datapathModel": true
 }

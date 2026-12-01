@@ -1,0 +1,91 @@
+/* Local 3.7 datapath composition. All controls and words retain their text equivalents. */
+.datapath-stages {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.datapath-stages li {
+  padding: 0;
+  border: 0;
+}
+.datapath-stages button {
+  width: 100%;
+  min-height: 44px;
+  padding: 5px 7px;
+  font-size: .78rem;
+}
+.datapath-stages button[aria-current="step"] {
+  border: 2px solid var(--accent);
+  font-weight: 700;
+}
+#datapath-diagram {
+  margin-block: 10px;
+  max-width: 900px;
+}
+#datapath-route {
+  font-weight: 700;
+}
+.datapath-wide {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.datapath-wide [data-datapath-wire] {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.4px;
+  stroke-dasharray: 4 4;
+}
+.datapath-wide .selected-wire {
+  stroke: var(--accent);
+  stroke-width: 2.8px;
+  stroke-dasharray: none;
+}
+.datapath-node rect {
+  fill: var(--soft);
+  stroke: var(--border);
+  stroke-width: 1.4px;
+}
+.datapath-wide text {
+  fill: var(--ink);
+  font-size: 15px;
+}
+.datapath-wide .datapath-lane {
+  font-size: 14px;
+}
+.datapath-narrow {
+  display: none;
+  padding: 0;
+  list-style: none;
+  margin: 8px 0;
+}
+.datapath-narrow li {
+  border-inline-start: 3px dotted var(--border);
+  padding: 3px 8px;
+  font-size: .86rem;
+}
+.datapath-narrow .selected-block {
+  border-inline-start-style: solid;
+  border-inline-start-color: var(--accent);
+}
+.datapath-narrow strong {
+  display: block;
+}
+.datapath-controls {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.5fr);
+  margin: 0;
+  gap: 4px 10px;
+  font-size: .86rem;
+}
+.datapath-controls dd {
+  margin: 0;
+}
+@media (min-width: 951px) {
+  .machine-workbench.unified-workbench .workspace > #number-observation:has(#datapath-diagram) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+@container (max-width: 620px) {
+  .datapath-wide { display: none; }
+  .datapath-narrow { display: grid; gap: 4px; }
+}

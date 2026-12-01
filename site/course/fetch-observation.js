@@ -4,6 +4,7 @@
 import { REGISTERS } from "./model.js";
 import { linkedEncoding, decodeRAdd, decodeBJ, pcRelative } from "./encoding-observation.js";
 import { renderLiveStepSummary } from "./live-step-summary.js";
+import { datapathPrediction, datapathStages, datapathText, renderDatapath } from "./datapath-observation.js";
 const u = n => BigInt.asUintN(64, BigInt(n));
 const address = n => "0x" + u(n).toString(16);
 const word = n => "0x" + n.toString(16).padStart(8, "0");
@@ -45,34 +46,42 @@ function actualStep(previous, current, trace) {
 }
 export function mountFetchModel(root,lesson) {
   const $=id=>root.querySelector("#"+id), write=(id,text)=>{$(id).textContent=text;};
+  const datapath=lesson.datapathModel;
+  const titles=datapath?datapathStages:stages;
+  const finalStage=titles.length-1;
   let build=null, previous=null,last=null,current=null,stage=0;
   function clear(){
     current=previous=last=null;stage=0;
     $("fetch-live").hidden=true;$("fetch-model").hidden=true;$("fetch-return-step").hidden=true;
     for(const id of ["fetch-current","fetch-operands","fetch-last","fetch-stage-title","fetch-stage-content","fetch-stage-count","fetch-registers","fetch-unavailable"])write(id,"");
+    if(datapath)renderDatapath(root,null);
     renderLiveStepSummary();
   }
   function renderStage(){
     const prediction=current?.prediction;
     $("fetch-model").hidden=!prediction;
-    $("fetch-return-step").hidden=!prediction||stage!==3;
-    write("fetch-unavailable",prediction?"":"This conceptual model is available for linked ADD, BEQ and BNE only. Use the actual debugger and observed step above.");
+    $("fetch-return-step").hidden=!prediction||stage!==finalStage;
+    const instructions=datapath?"ADD, LD, BEQ and BNE":"ADD, BEQ and BNE";
+    write("fetch-unavailable",prediction?"":"This conceptual model is available for linked "+instructions+" only. Use the actual debugger and observed step above.");
+    if(datapath)renderDatapath(root,prediction);
     if(!prediction)return;
     const {decoded,left,right}=prediction, add=decoded.operation==="ADD", d=decoded;
-    const text=[
+    const text=datapath?datapathText(prediction).stages:[
       "Use the actual current PC "+address(d.pc)+" to identify linked bytes "+d.bytes.join(" ")+" (word "+word(d.word)+"). This describes fetch, not a measured bus transaction.",
       "Operation "+d.operation+" · "+d.format+" format. Opcode "+d.fields.find(x=>x.id==="opcode").bits+", funct3 "+d.fields.find(x=>x.id==="funct3").bits+". Sources "+name(d.rs1)+" (x"+REGISTERS.indexOf(d.rs1)+") and "+name(d.rs2)+" (x"+REGISTERS.indexOf(d.rs2)+"). "+(add?"Destination "+name(d.rd)+" (x"+REGISTERS.indexOf(d.rd)+").":"No integer destination; decoded displacement "+d.immediate+" bytes from this branch PC."),
       add?"Conceptual prediction: "+signed(left)+" + "+signed(right)+" → low 64 bits "+display(prediction.sum)+".":"Conceptual prediction: "+name(d.rs1)+" "+(prediction.equal?"equals":"differs from")+" "+name(d.rs2)+"; "+d.operation+" selects "+(prediction.taken?"target":"fall-through")+". Target "+address(prediction.target)+"; fall-through "+address(prediction.fallthrough)+".",
       "Conceptual prediction: "+(add?(d.rd==="zero"?"discard the write to x0":name(d.rd)+" = "+display(prediction.sum)):"no integer destination or condition flag")+"; next PC "+address(prediction.next)+"."
     ];
-    write("fetch-stage-title",stages[stage]);write("fetch-stage-count","Stage "+(stage+1)+" of 4");
+    write("fetch-stage-title",titles[stage]);write("fetch-stage-count","Stage "+(stage+1)+" of "+titles.length);
     write("fetch-stage-content",text[stage]);
-    $("fetch-prev").disabled=stage===0;$("fetch-next").disabled=stage===3;
+    $("fetch-prev").disabled=stage===0;$("fetch-next").disabled=stage===finalStage;
     for(const [i,el] of [...root.querySelectorAll("[data-fetch-stage]")].entries())
       if(i===stage)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current");
   }
   $("fetch-prev").addEventListener("click",()=>{if(stage>0){stage--;renderStage();}});
-  $("fetch-next").addEventListener("click",()=>{if(stage<3){stage++;renderStage();}});
+  $("fetch-next").addEventListener("click",()=>{if(stage<finalStage){stage++;renderStage();}});
+  if(datapath)for(const [index,button] of [...root.querySelectorAll("[data-fetch-stage]")].entries())
+    button.addEventListener("click",()=>{stage=index;renderStage();});
   $("fetch-reset").addEventListener("click",()=>{stage=0;renderStage();});
   // Presentation navigation only: focus the existing real action, never invoke it.
   $("fetch-return-step").addEventListener("click",event=>{
@@ -96,7 +105,7 @@ export function mountFetchModel(root,lesson) {
       $("fetch-live").hidden=true;renderLiveStepSummary();return;
     }
     const pc=BigInt(view.pc),evidence=linkedEncoding(build,pc),regs={...view.state.registers};
-    const prediction=fetchPrediction(evidence,regs);
+    const prediction=datapath?datapathPrediction(evidence,regs,build):fetchPrediction(evidence,regs);
     const next={pc,evidence,regs,prediction,pauseId:view.pauseId};
     if(!previous||previous.pauseId!==next.pauseId){
       last=actualStep(previous,next,view.lastStep);
@@ -106,7 +115,7 @@ export function mountFetchModel(root,lesson) {
     write("fetch-status",view.chapterStart&&fetchStartLine(view.source??"")===null?"Before ADD has no unique source match; select an actual debugger breakpoint in Tools.":"");
     const instruction=evidence?.row.text.split("#")[0].trim()??"Linked instruction unavailable";
     const currentText="Next instruction at PC "+address(pc)+" · "+instruction+(evidence?.word!=null?" · word "+word(evidence.word)+" · bytes "+evidence.bytes.join(" "):"");
-    const operands=prediction?"Actual inputs: "+name(prediction.decoded.rs1)+" = "+display(prediction.left)+" · "+name(prediction.decoded.rs2)+" = "+display(prediction.right):"";
+    const operands=prediction?"Actual inputs: "+name(prediction.decoded.rs1)+" = "+display(prediction.left)+(prediction.decoded.rs2?" · "+name(prediction.decoded.rs2)+" = "+display(prediction.right):" · linked signed offset "+prediction.decoded.immediate):"";
     const latest=last?"Last observed step · pause "+last.pauseId+" · "+address(last.from)+" → "+address(last.to)+" · "+last.instruction+". "+last.branch+last.destination:"No actual single-step observation captured at this pause.";
     write("fetch-current","Actual pause "+view.pauseId+" · PC "+address(pc));
     write("fetch-operands",operands);
@@ -116,9 +125,10 @@ export function mountFetchModel(root,lesson) {
     renderStage();
     const checkpoint=build.symbols?.find(s=>s.name==="inspect_result");
     const atResult=checkpoint&&BigInt(checkpoint.address)===pc;
-    const result=atResult&&value(regs,"t4")!==null?"Actual t4 = "+signed(value(regs,"t4")):"";
-    const repeatedT4=result&&last?.changedRegisters.length===1&&last.changedRegisters[0]==="t4";
-    const detail=last?[last.branch+(repeatedT4?"":last.destination),"actual next PC "+address(last.to)].filter(Boolean).join(" · "):"";
+    const resultRegister=lesson.result;
+    const result=atResult&&value(regs,resultRegister)!==null?"Actual "+resultRegister+" = "+signed(value(regs,resultRegister)):"";
+    const repeatedResult=result&&last?.changedRegisters.length===1&&last.changedRegisters[0]===resultRegister;
+    const detail=last?[last.branch+(repeatedResult?"":last.destination),"actual next PC "+address(last.to)].filter(Boolean).join(" · "):"";
     renderLiveStepSummary({current:currentText,inputs:operands,last:last?"Executed: "+last.instruction+" at "+address(last.from):"",
       destination:[result,detail].filter(Boolean).join(" · "),
       interpretation:prediction?"Conceptual stages below; Step observes.":"Conceptual model unavailable for this instruction; actual observations still apply."});

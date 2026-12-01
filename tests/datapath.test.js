@@ -13,6 +13,7 @@ import {
   sourceFor, starter, unsigned, worked,
 } from "./fixtures/datapath-cases.js";
 
+import { datapathPrediction, datapathText } from "../site/course/datapath-observation.js";
 import { instructionCycleSchedule } from "../site/course/multicycle-model.js";
 
 const registers = vm => Object.fromEntries(REGISTERS.map((name, i) => [name, vm.read_register(i)]));
@@ -69,6 +70,9 @@ async function observe(input, branch, result, qualifyModel = false) {
       t0: base, t1: input.a, t2: input.b, t3: 99, t4: 88, t5: 77, zero: 0,
     })) assert.equal(before[name], unsigned(value), name);
 
+    const addPrediction=datapathPrediction(linkedEncoding(built,addPc),before,built);
+    assert.equal(addPrediction.sum,unsigned(input.sum));
+    assert.equal(datapathText(addPrediction).controls[3],"ALU result");
     const addModel = qualifyModel ? instructionCycleSchedule(add, Object.freeze(before)) : null;
     if (addModel) {
       assert.equal(addModel.length, 4);
@@ -92,6 +96,10 @@ async function observe(input, branch, result, qualifyModel = false) {
     assert.ok(dataBytes.every(byte => byte !== null), "read mapped guest data");
     const actualMemory = wordFromBytes(dataBytes);
     assert.equal(actualMemory, declared);
+    const loadPrediction=datapathPrediction(linkedEncoding(built,ldPc),afterAdd,built);
+    assert.equal(loadPrediction.address,address);
+    assert.equal(loadPrediction.initial,declared);
+    assert.equal(datapathText(loadPrediction).controls[3],"Memory value");
     const loadModel = qualifyModel ? instructionCycleSchedule(load, Object.freeze(afterAdd), { address, value: declared }) : null;
     if (loadModel) {
       assert.equal(loadModel.length, 5);
@@ -112,6 +120,9 @@ async function observe(input, branch, result, qualifyModel = false) {
     }
     assert.deepEqual(observedBytes(vm, address, 8), dataBytes);
 
+    const branchPrediction=datapathPrediction(linkedEncoding(built,branchPc),afterLoad,built);
+    assert.equal(branchPrediction.next,result?target:fallthrough);
+    assert.equal(datapathText(branchPrediction).controls[4],"Off");
     const branchModel = qualifyModel ? instructionCycleSchedule(conditional, Object.freeze(afterLoad)) : null;
     if (branchModel) {
       assert.equal(branchModel.length, 3);
@@ -190,5 +201,30 @@ test("3.8 fresh model predictions agree with actual BNE and wrong BEQ instructio
   for (const input of multicycleFresh) {
     await observe(input, "bne", input.result, true);
     assert.notEqual(await observe(input, "beq", 1 - input.result, true), input.result);
+  }
+});
+
+test("datapath linked initial word requires the supported file-backed data section",async()=>{
+  for (const section of [".bss",".text"]) {
+    let source=starter.replace(".data\n",section+"\n");
+    if (section===".bss") source=source.replace(".dword 23,12,19",".zero 24");
+    const built=await build(source,lesson);
+    const data=BigInt(readElf(built.elf).symbols.get("lesson_data").value);
+    const [load]=resolveBreakpoints(built,{lines:[loadLine(source)]});
+    const linked=linkedEncoding(built,load);
+    const prediction=datapathPrediction(linked,{t0:data},built);
+    assert.equal(prediction.address,data+8n);
+    assert.equal(prediction.initial,null);
+    assert.match(datapathText(prediction).stages[1],/No initial word/);
+    if (section===".bss") {
+      const {vm,paused}=execute(built.elf,{debugEntry:load});
+      assert.ok(paused);
+      try {
+        assert.equal(vm.read_register(29),88n);
+        vm.run_cycles(1);
+        assert.equal(vm.read_register(29),0n);
+        assert.equal(vm.read_pc(),load+4n);
+      } finally {vm.free();}
+    }
   }
 });
