@@ -1,0 +1,20 @@
+
+Running 3 tests using 1 worker
+
+(node:861625) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:861625) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+LEAF {"a":7,"b":5,"beforePC":"0x0000000000010008","entryPC":"0x000000000001001c","returnPC":"0x000000000001000c","actualRA":"0x000000000001000c","actualSP":"0x0000000000012fe0","result":"0x000000000000000c"}
+LEAF {"a":3,"b":8,"beforePC":"0x0000000000010008","entryPC":"0x000000000001001c","returnPC":"0x000000000001000c","actualRA":"0x000000000001000c","actualSP":"0x0000000000012fe0","result":"0x000000000000000b"}
+LEAF {"a":-4,"b":2,"beforePC":"0x000000000001000c","entryPC":"0x0000000000010024","returnPC":"0x0000000000010010","actualRA":"0x0000000000010010","actualSP":"0x0000000000012fe0","result":"0xfffffffffffffffe"}
+  ✓  1 [desktop] › tests/browser/chapter5-call-stack-worker.spec.js:145:1 › 5.1 and 5.2 production worker binds real leaf calls and caller return (25.0s)
+NESTED {"index":-1,"a":7,"b":5,"outer":"10024","inner":"1001c","outerReturn":"0x000000000001000c","innerReturn":"10030","initialSP":"0x0000000000012fe0","beforeSave":{"id":"saved-return","address":"0x0000000000012fd8","bytes":[0,0,0,0,0,0,0,0]},"saved":{"id":"saved-return","address":"0x0000000000012fd8","bytes":[12,0,1,0,0,0,0,0]},"liveSlot":{"id":"saved-return","address":"0x0000000000012fe8","bytes":[0,0,0,0,0,0,0,0]},"observed":"0x0000000000000018"}
+NESTED {"index":0,"a":0,"b":9,"outer":"1002c","inner":"10024","outerReturn":"0x0000000000010010","innerReturn":"10038","initialSP":"0x0000000000012fe0","beforeSave":{"id":"saved-return","address":"0x0000000000012fd8","bytes":[0,0,0,0,0,0,0,0]},"saved":{"id":"saved-return","address":"0x0000000000012fd8","bytes":[16,0,1,0,0,0,0,0]},"liveSlot":{"id":"saved-return","address":"0x0000000000012fe8","bytes":[0,0,0,0,0,0,0,0]},"observed":"0x0000000000000012"}
+NESTED {"index":1,"a":-4,"b":2,"outer":"10030","inner":"10028","outerReturn":"0x0000000000010014","innerReturn":"1003c","initialSP":"0x0000000000012fe0","beforeSave":{"id":"saved-return","address":"0x0000000000012fd8","bytes":[0,0,0,0,0,0,0,0]},"saved":{"id":"saved-return","address":"0x0000000000012fd8","bytes":[20,0,1,0,0,0,0,0]},"liveSlot":{"id":"saved-return","address":"0x0000000000012fe8","bytes":[0,0,0,0,0,0,0,0]},"observed":"0xfffffffffffffffc"}
+NESTED {"index":2,"a":13,"b":13,"outer":"10034","inner":"1002c","outerReturn":"0x0000000000010018","innerReturn":"10040","initialSP":"0x0000000000012fe0","beforeSave":{"id":"saved-return","address":"0x0000000000012fd8","bytes":[0,0,0,0,0,0,0,0]},"saved":{"id":"saved-return","address":"0x0000000000012fd8","bytes":[24,0,1,0,0,0,0,0]},"liveSlot":{"id":"saved-return","address":"0x0000000000012fe8","bytes":[0,0,0,0,0,0,0,0]},"observed":"0x0000000000000034"}
+  ✓  2 [desktop] › tests/browser/chapter5-call-stack-worker.spec.js:209:1 › 5.3 and 5.4 production worker observes reserved stack and authentic repaired returns (39.4s)
+OMITTED_SAVE {"pcs":["0x0000000000010008","0x0000000000010024","0x0000000000010028","0x000000000001002c","0x000000000001001c","0x0000000000010020","0x0000000000010030","0x0000000000010034","0x0000000000010038","0x000000000001003c"],"expectedCaller":"1000c","outcome":"unreachable"}
+  ✓  3 [desktop] › tests/browser/chapter5-call-stack-worker.spec.js:352:1 › 5.4 production worker bounds the omitted-save failure without a false return (9.5s)
+
+  3 passed (1.3m)

@@ -1,0 +1,83 @@
+{
+  "id": "nested-call-repair",
+  "module": "chapter-5",
+  "title": "Repair a nested call",
+  "summary": "Repair a missing saved return address and verify actual independent callers.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "ra",
+    "sp",
+    "a0",
+    "a1",
+    "t2",
+    "s0"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "ra",
+    "sp",
+    "a0",
+    "a1",
+    "t2",
+    "s0"
+  ],
+  "foldSource": true,
+  "before": [
+    "The outer function calls add_pair, which replaces ra. This complete program deliberately has a nop instead of the save. It still tries to restore the original return address."
+  ],
+  "firstRun": "Start debugging before the missing save and inspect actual sp and ra. Step carefully with a bounded investigation: it may loop or fault, so do not assume the caller is reached. Repair the missing instruction, rebuild and trace both calls and returns.",
+  "firstObservation": "The repaired starter returns to actual after_call, restores original sp, and copies 24 into t2. Before repair there is no promised final result or prescribed fault address.",
+  "explanation": [
+    "The save and restore must use the same actual stack slot. The function's original ra must be saved before making another call.",
+    "Use distinct visible caller sites for fresh cases; initialize s0=99 and copy it to t3 after return if using the sentinel check. Confirm sp and s0 are preserved."
+  ],
+  "experiment": {
+    "task": "Replace the nop with the missing save. For each fresh input pair make a distinct visible caller call site (insert zero, one, or two nop instructions before the JAL), set s0=99 before the call and record it in t3 after return. Verify actual return PC and stack balance.",
+    "hint": "Allocate first, save ra at 8(sp), then call the leaf."
+  },
+  "chapterDrafts": {
+    "reference": {
+      "title": "Reference after attempt",
+      "sourceFile": "nested-call-repair-reference.s",
+      "task": "Deliberately reveal the repaired complete program after attempting the repair."
+    }
+  },
+  "chapterStartBreakpoint": {
+    "instruction": "nop",
+    "label": "Before missing save",
+    "includeResult": false
+  },
+  "workedCases": {
+    "columns": [
+      "a0",
+      "a1",
+      "t2 after repair"
+    ],
+    "rows": [
+      [
+        "0",
+        "9",
+        "18"
+      ],
+      [
+        "-4",
+        "2",
+        "-4"
+      ],
+      [
+        "13",
+        "13",
+        "52"
+      ]
+    ]
+  }
+}
