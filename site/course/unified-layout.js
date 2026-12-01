@@ -1,8 +1,10 @@
 // Copyright © 2026 Christopher Snow
 // One editor and a compact observation remain mounted while optional tools change.
+import { placeReferenceAction } from "./reference-layout.js";
 export function createUnifiedDock(root, { program, inspector, copy }) {
   const $ = (id) => document.getElementById(id);
   root.classList.add("unified-workbench");
+  const outputOnly = root.dataset.referenceShell === "output";
   const tools = document.createElement("button");
   tools.id = "workspace-tools-toggle";
   tools.type = "button";
@@ -58,7 +60,81 @@ export function createUnifiedDock(root, { program, inspector, copy }) {
   const observation = root.querySelector(".phone-observation");
   root.querySelector(".workspace").append(observation);
   root.querySelector(".workspace-view-tabs").hidden = true;
+  // #76 opt-in only: move the existing controls, never duplicate them.
+  // DOM order follows the learner's task: source → action → observation.
+  if(root.dataset.referenceShell){
+    root.classList.add("reference-workbench");
+    const editor=$("source-editor"),header=root.querySelector(".editor-panel .panel-heading"),
+      toolbar=root.querySelector(".build-toolbar"),workspace=root.querySelector(".workspace"),
+      footer=root.querySelector(".editor-footer"),setup=$("inspect-setup");
+    header.querySelector(".tag")?.setAttribute("hidden","");
+    const focus=$("focus-source");
+    if(focus)header.append(focus);
+    header.append(tools);
+    if (outputOnly) tools.hidden = true;
+    setup.prepend($("expand-editor"),$("fullscreen-workspace"));
+    placeReferenceAction(editor,toolbar);
+    const liveSummary = $("chapter-live-step");
+    if (liveSummary) toolbar.after(liveSummary);
+    workspace.after(footer);
+    const context=root.querySelector(".workbench-context");
+    if(context)footer.prepend(context);
+    const bar=root.querySelector(".workbench-bar");
+    bar.hidden=true;
+    const folding=$("source-folding");
+    if(folding)setup.append(folding);
+    const draft=$("chapter-draft-controls");
+    if(draft){
+      if(root.dataset.referenceShell==="result"||$("chapter-manual-breakpoint")){
+        workspace.before(draft);
+        const manual=$("chapter-manual-breakpoint");
+        if(manual)$("inspect-debugger").prepend(manual);
+      }else footer.after(draft);
+    }
+    const independent=$("independent-source-controls");
+    if(independent){
+      const manual=independent.querySelector('[aria-label="Result breakpoint"]');
+      if(manual)$("inspect-debugger").prepend(manual);
+      workspace.before(independent);
+    }
+    const help=root.querySelector(".lab-help");
+    if(help)setup.append(help);
+    const note=$("snapshot-note");
+    toolbar.append(note);
+    const encoding=$("add-encoding");
+    if(encoding)workspace.after(encoding);
+    if (outputOnly) {
+      // Keep the common output/status/diagnostic nodes in the workspace,
+      // rather than duplicating an inspector or hiding stdout behind Tools.
+      const result = document.createElement("section");
+      result.className = "panel run-panel reference-output-observation";
+      result.setAttribute("aria-labelledby", "inspection-heading");
+      inspector.classList.remove("run-panel");
+      const heading = inspector.querySelector(".panel-heading");
+      $("inspection-heading").textContent = "Output";
+      const output = $("inspect-output"), diagnostics = $("inspect-diagnostics");
+      for (const panel of [output, diagnostics]) {
+        panel.hidden = false;
+        panel.removeAttribute("role");
+        panel.removeAttribute("aria-labelledby");
+        panel.removeAttribute("tabindex");
+      }
+      const check = document.createElement("p");
+      check.id = "opening-check-status";
+      check.setAttribute("role", "status");
+      const next = document.createElement("p");
+      next.id = "hello-next-edit";
+      next.hidden = true;
+      next.textContent = "Change the message on the .ascii line to Hello, assembly! (keep the quotes and \\n), then run again.";
+      const serial = $("serial-log");
+      result.append(heading, output, check, next, diagnostics, serial);
+      workspace.append(result);
+      $("diagnostics").open = false;
+    }
+  }
+
   function open(value) {
+    if (outputOnly) value = false;
     dock.hidden = !value;
     tools.setAttribute("aria-expanded", String(value));
     root.dataset.toolsOpen = String(value);
@@ -67,7 +143,7 @@ export function createUnifiedDock(root, { program, inspector, copy }) {
     window.dispatchEvent(new Event("resize"));
   }
   function select(name, focus = false) {
-    if (name === "code") return;
+    if (name === "code" || outputOnly) return;
     open(true);
     const id = name === "inspect" ? "registers" : name;
     const tab = $("tab-" + id);

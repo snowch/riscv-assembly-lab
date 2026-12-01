@@ -1,11 +1,12 @@
 // Copyright © 2026 Christopher Snow
+import {startChapterActivity,chooseChapterBreakpoint} from "./chapter2-actions.js";
 import {test,expect} from '@playwright/test';
 import {fillSource} from './editor-helpers.js';
 import {setTheme} from './theme-control.js';
 const el=(page,id)=>page.locator('#'+id),rows=page=>el(page,'arithmetic-step-rows').locator('tr');
 const badge=page=>el(page,'state-badge');
 const pause=page=>expect(badge(page)).toHaveText('Paused',{timeout:45000});
-const debug=async page=>{await el(page,'debug').press('Enter');await pause(page);};
+const debug=async page=>{await startChapterActivity(page);await pause(page);};
 const step=async page=>{await el(page,'step').press('Enter');await pause(page);await expect(el(page,'step')).toBeFocused();};
 const finish=async page=>{await el(page,'continue').press('Enter');await expect(badge(page)).toHaveText('Finished',{timeout:45000});await expect(rows(page)).toHaveCount(0);};
 const reg=(page,r)=>page.locator('[data-number-register="'+r+'"] [data-read="signed"]');
@@ -23,7 +24,7 @@ async function capture(page, name, info) {
         const state = bounds("#number-observation");
         const history = bounds("#jump-history");
         const toolbar = bounds(".build-toolbar");
-        const summary = bounds("#chapter-live-step-heading");
+        const summary = bounds("#chapter-live-step");
         const note = bounds("#jump-first-link-note");
         const firstLink = bounds("#jump-active-values");
         const valuesFit = [...document.querySelectorAll("#jump-step-table td code")].every(code => {
@@ -51,7 +52,7 @@ async function capture(page, name, info) {
       if (width <= 768 && name !== "result") {
         expect(layout.liveGap).not.toBeNull();
         expect(layout.liveGap).toBeGreaterThanOrEqual(0);
-        expect(layout.liveGap).toBeLessThanOrEqual(180);
+        expect(layout.liveGap).toBeLessThanOrEqual(16);
       }
       if (name === "before" || name === "jal") {
         expect(layout.noteGap).not.toBeNull();
@@ -90,7 +91,7 @@ test('actual JAL/JALR PC and link, odd base, edited constants, clearing and resp
   // Exercise explicit Stop separately on a fresh actual step.
   await debug(page);await step(page);await expect(rows(page)).toHaveCount(1);
   await el(page,'stop').click();await expect(badge(page)).toHaveText('Stopped',{timeout:45000});await expect(rows(page)).toHaveCount(0);await expect(el(page,'chapter-live-step')).toBeHidden();
-  await el(page,'chapter-breakpoint').check();await debug(page);await expect(page.locator('[data-result-register="t2"] [data-read="signed"]')).toHaveText('10');await expect(rows(page)).toHaveCount(0);await finish(page);
+  await chooseChapterBreakpoint(page,"chapter-breakpoint");await debug(page);await expect(page.locator('[data-result-register="t2"] [data-read="signed"]')).toHaveText('10');await expect(rows(page)).toHaveCount(0);await finish(page);
 });
 test('actual broken and repaired link in separate complete exercise drafts',async({page})=>{
   await page.goto('/lessons/jump-next-pc/');const starter=await el(page,'source').inputValue();

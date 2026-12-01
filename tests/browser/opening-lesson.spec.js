@@ -18,11 +18,16 @@ test("the course starts with a complete xv6 program and checks actual finished o
     "Run your first RISC-V program",
   );
   await expect(page.locator("#source")).toHaveValue(starter);
+  await expect(page.locator("#run")).toBeEnabled();
   const editor = page.getByRole("textbox", { name: "Assembly source: hello.s" });
   await expect(editor).toHaveAttribute("tabindex", "0");
   await editor.focus();
   await editor.press("Escape");
   await editor.press("Tab");
+  await expect(page.getByRole("button", { name: "Build & Run", exact: true })).toBeFocused();
+  for (let i = 0; i < 15 && !(await page.getByRole("button", { name: "Restore starter" }).evaluate(el => el === document.activeElement)); i++) {
+    await page.keyboard.press("Tab");
+  }
   await expect(page.getByRole("button", { name: "Restore starter" })).toBeFocused();
 
   const run = page.getByRole("button", { name: "Build & Run", exact: true });
@@ -64,11 +69,11 @@ test("the course starts with a complete xv6 program and checks actual finished o
   await page.locator(".cm-content").press("Control+z");
   await expect(page.locator("#source")).toHaveValue(correct);
   await runAndRead("Assembly works!");
-  await expect(status).toHaveText("Practical check complete. Saved in this browser.");
+  await expect(status).toHaveText("Practical check complete for this run · saved in this browser");
 
   await page.reload();
   await expect(page.locator("#source")).toHaveValue(correct);
-  await expect(status).toContainText("Practical check complete");
+  await expect(status).toHaveText("Previously completed · saved in this browser");
   await page.goto("/");
   await page.locator("#course-contents > summary").click();
   await page.locator("#chapter-1 > summary").click();

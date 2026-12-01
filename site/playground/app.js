@@ -105,9 +105,19 @@ export function mountProjects(
       document.querySelector(".intro h1").textContent = inLesson
         ? lesson.title
         : project.name;
-      document.querySelector(".intro > p").textContent = inLesson
-        ? lesson.summary
-        : type.description;
+      const intro = document.querySelector(".intro");
+      let description = intro.querySelector(":scope > p");
+      // Composed reference lessons explain the task beside the editor rather
+      // than duplicating the lesson summary under its title. Project mode
+      // still needs its own description; preserve both views on return.
+      if (!description) {
+        description = document.createElement("p");
+        description.className = "project-intro-description";
+        intro.append(description);
+      }
+      description.textContent = inLesson ? lesson.summary : type.description;
+      if (description.classList.contains("project-intro-description"))
+        description.hidden = inLesson;
     }
     $("lesson-setup-note").hidden = !inLesson;
     $("delete-project").disabled = inLesson;

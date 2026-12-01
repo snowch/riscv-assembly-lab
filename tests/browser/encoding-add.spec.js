@@ -12,7 +12,7 @@ const fields=page=>page.locator("[data-encoding-field]");
 const badge=page=>el(page,"state-badge");
 const pause=page=>expect(badge(page)).toHaveText("Paused",{timeout:45000});
 async function debug(page){await el(page,"debug").press("Enter");await pause(page);}
-async function step(page){await el(page,"step").press("Enter");await pause(page);}
+async function step(page){const before=await el(page,"encoding-current").textContent();await el(page,"step").press("Enter");await pause(page);await expect(el(page,"encoding-current")).not.toHaveText(before);}
 async function finish(page){await el(page,"continue").press("Enter");await expect(badge(page)).toHaveText("Finished",{timeout:45000});await expect(el(page,"encoding-word")).toHaveText("—");await expect(el(page,"encoding-live")).toBeHidden();}
 async function capture(page,moment,info){
   if(info.project.name!=="desktop")return;

@@ -183,12 +183,14 @@ export function createArithmeticObserver(root,lesson) {
     if(atResult!==resultVisible){
       resultVisible=atResult;
       root.toggleAttribute("data-at-result",atResult);
-      $("arithmetic-details").open=!atResult&&!digitCounter;
-      const editor=root.parentElement.querySelector(".editor-panel");
-      // Match visual and reading order at the result boundary. The actual
-      // source remains unfolded and accessible; the same observer moves.
-      if(atResult)root.parentElement.insertBefore(root,editor);
-      else editor.after(root);
+      if (!lesson.referenceShell) {
+        $("arithmetic-details").open=!atResult&&!digitCounter;
+        const editor=root.parentElement.querySelector(".editor-panel");
+        if(atResult)root.parentElement.insertBefore(root,editor);
+        else editor.after(root);
+      } else if (atResult) $("arithmetic-details").open=false;
+      // A composed reference always keeps source → action → live result in
+      // the same DOM order, including at the linked checkpoint.
     }
     set($("number-observation-status"),view.stale?"Source changed. Build and observe the current source again.":
       live?"Actual paused PC "+view.pc+(atResult?" · at inspect_result":"")+". "+(current?.text??"No linked instruction at this address."):
@@ -285,14 +287,19 @@ export function createArithmeticObserver(root,lesson) {
       destination: lastJump ? "Actual next PC " + jumpRowValues(lastJump)[2] + " · " + jumpRowValues(lastJump)[3] : "",
       interpretation: jumpNote || (jump.pending ? "Actual next PC is observed after Step instruction." : ""),
     };
-    renderLiveStepSummary(live && (!atResult || productVisible || divisionVisible) ? (isJump ? jumpSummary : {
-      current: atResult ? "Paused at inspect_result" : "Current: " + (current?.text ?? ("PC " + view.pc)),
-      inputs:digitReadings ? "Actual registers (unsigned): " + digitReadings
+    const actualResult = atResult && lesson.referenceShell
+      ? (digitCounter ? ["t0","t2"] : lesson.arithmeticMode==="overflow" ? ["t2","t3","t4"] : ["t2"])
+          .map(reg=>reg+" = "+registerReading(view.state.registers[reg])[digitCounter||reg==="t3"||reg==="t4"?"unsigned":"hex"]).join(" · ")
+      : "";
+    if (actualResult && isJump) jumpSummary.destination = "Actual "+actualResult;
+    renderLiveStepSummary(live && (lesson.referenceShell || !atResult || productVisible || divisionVisible) ? (isJump ? jumpSummary : {
+      current: atResult ? "Paused at inspect_result · PC "+view.pc : "Current PC " + view.pc + " · " + (current?.text ?? "No mapped instruction"),
+      inputs:atResult && actualResult ? "" : digitReadings ? "Actual registers (unsigned): " + digitReadings
         : pairInputs ? "Actual inputs: " + pairInputs
-        : pending ? "Actual inputs: "+operands(pending)+" · old "+labelRegister(pending.destination)+" = "+pending.before
+        : pending ? "Actual inputs: "+operands(pending)+(lesson.referenceShell?"":" · old "+labelRegister(pending.destination)+" = "+pending.before)
         : "No mapped arithmetic operands at this pause; use Tools → Debugger.",
       last:completed?"Last actual step: "+completed.instruction:"",
-      destination:completed?labelRegister(completed.destination)+": "+completed.before+" → "+completed.after:"",
+      destination:actualResult?"Actual "+actualResult:completed?labelRegister(completed.destination)+": "+completed.before+" → "+completed.after:"",
       interpretation,
       product: productVisible,
       division: divisionVisible,

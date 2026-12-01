@@ -11,7 +11,7 @@ const field=(p,id)=>p.locator('[data-encoding-field="'+id+'"]:visible');
 const badge=p=>el(p,"state-badge");
 async function pause(p){await expect(badge(p)).toHaveText("Paused",{timeout:45000});}
 async function debug(p){await el(p,"debug").press("Enter");await pause(p);}
-async function step(p){await el(p,"step").press("Enter");await pause(p);}
+async function step(p){const before=await el(p,"encoding-current").textContent();await el(p,"step").press("Enter");await pause(p);await expect(el(p,"encoding-current")).not.toHaveText(before);}
 async function finishResult(p,n){await el(p,"chapter-breakpoint").check();await el(p,"continue").press("Enter");await pause(p);await expect(reg(p,"t1")).toHaveText(hex(n));await expect(reg(p,"t0")).toHaveText(hex(0));}
 async function finish(p){await el(p,"continue").press("Enter");await expect(badge(p)).toHaveText("Finished",{timeout:45000});await expect(el(p,"encoding-word")).toHaveText("—");}
 async function capture(p,moment,info){

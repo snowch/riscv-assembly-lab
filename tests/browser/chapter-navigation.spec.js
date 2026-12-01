@@ -165,7 +165,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     }
     await expect(page).toHaveURL(/\/lessons\/read-bits\/$/);
     await expect(page.locator("#scratch-hex")).toHaveText("0x2A");
-    await page.locator("#debug").click();
+    await page.locator("#run").click();
     await expect(page.locator("#runner-intro")).toBeVisible();
     await page.locator("#runner-intro [data-continue]").click();
     await expect(page.locator('[data-number-register="t2"] [data-read="hex"]')).toHaveText("0x000000000000003a",{timeout:45000});

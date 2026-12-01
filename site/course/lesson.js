@@ -15,13 +15,14 @@ import { renderProgramStructure } from "./program-structure.js";
 import { renderMachineState } from "./machine-state.js";
 import { mountCounterWrap } from "./counter-wrap.js";
 import { mountNumberScratch, renderNumberObservation } from "./number-readings.js";
+import { createOpeningStepObserver } from "./live-step-summary.js";
 import { createArithmeticObserver } from "./arithmetic-observation.js";
 setupTheme();
 renderCompletion();
 setupCourseNavigation();
 const lesson = JSON.parse(document.getElementById("lesson-data").textContent);
 mountCounterWrap(document.getElementById("counter-wrap"), lesson.id);
-mountNumberScratch(document.getElementById("number-scratch"), lesson.numberReadings);
+mountNumberScratch(document.getElementById("number-scratch"), lesson.numberReadings, document.getElementById("number-scratch-practice"));
 lesson.kind ??= lesson.language === "c" ? "c" : "asm";
 const requiredMemory = lesson.memory;
 lesson.memory ??= "data";
@@ -55,9 +56,10 @@ const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : n
 const branchObserver = lesson.branchReference ? mountBranchReference(document.getElementById("number-observation"), lesson) : null;
 const encodingObserver = lesson.encodingMode ? mountEncoding(document.getElementById("number-observation"),lesson) : null;
 const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference && !lesson.encodingMode ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
+const openingStep = lesson.referenceComposition && (machineLesson || instructionLesson || programStructure) ? createOpeningStepObserver(lesson.id) : null;
 const controller = createWorkbench(lesson, {
   messages: independentProgram ? {
-    ready: "Write your program in the editor. Select Pause at inspect_result, then choose Start debugging.",
+    ready: "Write your program in the editor, then choose Run to result to pause at inspect_result.",
   } : machineLesson || instructionLesson ? {
     ready: "Choose Start stepping to pause at the first instruction.",
   } : undefined,
@@ -66,6 +68,7 @@ const controller = createWorkbench(lesson, {
     if (machineLesson) renderMachineState(view);
     if (instructionLesson) renderSourceInstructions(view, lesson.id);
     if (programStructure) renderProgramStructure(view);
+    openingStep?.(view);
     renderAdd?.(view);
     if (encodingObserver) encodingObserver(view);
     else if (branchObserver) branchObserver(view);
