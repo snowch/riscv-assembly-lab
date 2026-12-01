@@ -1,0 +1,2 @@
+# Chapter II stacked correction checkpoint
+Exact application head 119d4713a706138678fbe5533f69cafb1f2f1c15. The Chapter I first-use correction was integrated once. These are targeted actual Chromium/xv6 desktop and phone initial/observation screenshots and structured geometry/text (12 Chapter II route cases and 2 first-use route cases per project; exercise and explicit initialization separately). Prior full Chapter II viewport matrix remains linked from PR #94. Exact integrated full CI and independent review are not waived.
