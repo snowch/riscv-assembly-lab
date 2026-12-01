@@ -1,0 +1,243 @@
+diff --git a/src/chapter_x.rs b/src/chapter_x.rs
+new file mode 100644
+index 0000000..32c4284
+--- /dev/null
++++ b/src/chapter_x.rs
+@@ -0,0 +1,49 @@
++// Technical RAM-only feasibility build. Chapter X is not a guest/checkpoint target.
++use super::Emulator;
++use cpu::Cpu;
++use default_terminal::DefaultTerminal;
++
++pub struct HartPair {
++    harts: [Cpu; 2],
++}
++
++impl HartPair {
++    pub fn load(elf: Vec<u8>) -> Self {
++        // The existing loader allocates and initializes one RAM image.
++        let mut loader = Emulator::new(Box::new(DefaultTerminal::new()));
++        loader.setup_program(elf);
++        let mut hart1 = Cpu::new(Box::new(DefaultTerminal::new()));
++        hart1.update_pc(loader.cpu.read_pc());
++        loader.cpu.chapter_x_enable(0);
++        hart1.chapter_x_enable(1);
++        Self { harts: [loader.cpu, hart1] }
++    }
++
++    pub fn step(&mut self, hart: usize) -> bool {
++        let [primary, peer] = &mut self.harts;
++        let write = match hart {
++            0 => primary.chapter_x_tick(),
++            1 => {
++                // Transfer the allocation, not its bytes. Its only owner between
++                // steps is hart 0; the executing hart has exclusive access.
++                primary.get_mut_mmu().chapter_x_swap_ram(peer.get_mut_mmu());
++                let write = peer.chapter_x_tick();
++                primary.get_mut_mmu().chapter_x_swap_ram(peer.get_mut_mmu());
++                write
++            }
++            _ => return false,
++        };
++        if let Some((address, width)) = write {
++            self.harts[1 - hart].chapter_x_invalidate(address, width);
++        }
++        true
++    }
++
++    pub fn snapshot(&self, hart: usize) -> Vec<u64> {
++        self.harts.get(hart).map(Cpu::chapter_x_snapshot).unwrap_or_default()
++    }
++
++    pub fn read_ram(&mut self, address: u64) -> Option<u64> {
++        self.harts[0].get_mut_mmu().chapter_x_read_ram(address)
++    }
++}
+diff --git a/src/cpu.rs b/src/cpu.rs
+index f6a37cd..7be8591 100644
+--- a/src/cpu.rs
++++ b/src/cpu.rs
+@@ -139,0 +140,4 @@ pub struct Cpu {
++    #[serde(skip)]
++    chapter_x_enabled: bool,
++    #[serde(skip)]
++    chapter_x_reservation_width: u64,
+@@ -282,0 +287,57 @@ impl Cpu {
++    pub(crate) fn chapter_x_enable(&mut self, id: u64) {
++        self.chapter_x_enabled = true;
++        self.write_csr_raw(_CSR_MHARTID_ADDRESS, id);
++    }
++
++    pub(crate) fn chapter_x_tick(&mut self) -> Option<(u64, u64)> {
++        self.mmu.chapter_x_begin_step();
++        self.tick();
++        self.mmu.chapter_x_end_step()
++    }
++
++    pub(crate) fn chapter_x_invalidate(&mut self, address: u64, width: u64) {
++        // The prototype accepts native RAM exercises using flat M-mode addresses.
++        // Invalidate for any overlapping write, even if all bytes are identical.
++        if self.is_reservation_set
++            && self.reservation < address + width
++            && address < self.reservation + self.chapter_x_reservation_width
++        {
++            self.is_reservation_set = false;
++        }
++    }
++
++    fn chapter_x_lr_alignment(&self, address: u64, width: u64) -> Result<(), Trap> {
++        if self.chapter_x_enabled && address % width != 0 {
++            return Err(Trap { trap_type: TrapType::LoadAddressMisaligned, value: address });
++        }
++        Ok(())
++    }
++
++    fn chapter_x_sc(&mut self, address: u64, value: u64, width: u64) -> Result<i64, Trap> {
++        let valid = self.is_reservation_set && self.reservation == address
++            && self.chapter_x_reservation_width == width;
++        self.is_reservation_set = false;
++        if address % width != 0 {
++            return Err(Trap { trap_type: TrapType::StoreAddressMisaligned, value: address });
++        }
++        if !valid {
++            return Ok(1);
++        }
++        match width {
++            4 => self.mmu.store_word(address, value as u32)?,
++            8 => self.mmu.store_doubleword(address, value)?,
++            _ => unreachable!(),
++        }
++        Ok(0)
++    }
++
++    pub(crate) fn chapter_x_snapshot(&self) -> Vec<u64> {
++        let mut result = vec![
++            self.pc, self.read_csr_raw(_CSR_MHARTID_ADDRESS),
++            self.read_csr_raw(_CSR_MSCRATCH_ADDRESS), self.clock,
++            u64::from(self.is_reservation_set), self.reservation,
++        ];
++        result.extend((0..32).map(|r| self.read_register(r) as u64));
++        result
++    }
++
+@@ -299,0 +361,2 @@ impl Cpu {
++            chapter_x_enabled: false,
++            chapter_x_reservation_width: 0,
+@@ -2822,0 +2886 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++            cpu.chapter_x_lr_alignment(cpu.x[f.rs1] as u64, 8)?;
+@@ -2826,0 +2891 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++                    if cpu.chapter_x_enabled { cpu.chapter_x_reservation_width = 8; }
+@@ -2841,0 +2907 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++            cpu.chapter_x_lr_alignment(cpu.x[f.rs1] as u64, 4)?;
+@@ -2845,0 +2912 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++                    if cpu.chapter_x_enabled { cpu.chapter_x_reservation_width = 4; }
+@@ -3108,0 +3176,4 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++            if cpu.chapter_x_enabled {
++                cpu.x[f.rd] = cpu.chapter_x_sc(cpu.x[f.rs1] as u64, cpu.x[f.rs2] as u64, 8)?;
++                return Ok(());
++            }
+@@ -3129,0 +3201,4 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
++            if cpu.chapter_x_enabled {
++                cpu.x[f.rd] = cpu.chapter_x_sc(cpu.x[f.rs1] as u64, cpu.x[f.rs2] as u64, 4)?;
++                return Ok(());
++            }
+diff --git a/src/lib.rs b/src/lib.rs
+index 48875a6..377c7b3 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -21,0 +22 @@ pub mod device;
++pub mod chapter_x;
+diff --git a/src/mmu.rs b/src/mmu.rs
+index 0ed030b..42ca3ff 100644
+--- a/src/mmu.rs
++++ b/src/mmu.rs
+@@ -30,0 +31,4 @@ pub struct Mmu {
++    #[serde(skip)]
++    chapter_x_tracking: bool,
++    #[serde(skip)]
++    chapter_x_write: Option<(u64, u64)>,
+@@ -82,0 +87,27 @@ impl Mmu {
++    pub(crate) fn chapter_x_begin_step(&mut self) {
++        self.chapter_x_tracking = true;
++    }
++
++    pub(crate) fn chapter_x_end_step(&mut self) -> Option<(u64, u64)> {
++        self.chapter_x_tracking = false;
++        self.chapter_x_write.take()
++    }
++
++    fn chapter_x_record_write(&mut self, address: u64, width: u64) {
++        if self.chapter_x_tracking {
++            self.chapter_x_write = Some((address, width));
++        }
++    }
++
++    pub(crate) fn chapter_x_swap_ram(&mut self, peer: &mut Self) {
++        std::mem::swap(&mut self.memory, &mut peer.memory);
++    }
++
++    pub(crate) fn chapter_x_read_ram(&mut self, address: u64) -> Option<u64> {
++        let last = address.checked_add(7)?;
++        if address < DRAM_BASE || !self.memory.validate_address(last) {
++            return None;
++        }
++        Some(self.memory.read_doubleword(address))
++    }
++
+@@ -106,0 +138,2 @@ impl Mmu {
++            chapter_x_tracking: false,
++            chapter_x_write: None,
+@@ -559 +592,4 @@ impl Mmu {
+-			true => self.memory.write_byte(effective_address, value),
++			true => {
++                self.memory.write_byte(effective_address, value);
++                self.chapter_x_record_write(effective_address, 1);
++            },
+@@ -580 +616,4 @@ impl Mmu {
+-			true => self.memory.write_halfword(effective_address, value),
++			true => {
++                self.memory.write_halfword(effective_address, value);
++                self.chapter_x_record_write(effective_address, 2);
++            },
+@@ -599 +638,4 @@ impl Mmu {
+-			true => self.memory.write_word(effective_address, value),
++			true => {
++                self.memory.write_word(effective_address, value);
++                self.chapter_x_record_write(effective_address, 4);
++            },
+@@ -618 +660,4 @@ impl Mmu {
+-			true => self.memory.write_doubleword(effective_address, value),
++			true => {
++                self.memory.write_doubleword(effective_address, value);
++                self.chapter_x_record_write(effective_address, 8);
++            },
+diff --git a/wasm/src/lib.rs b/wasm/src/lib.rs
+index 19bdce2..ba6f25e 100644
+--- a/wasm/src/lib.rs
++++ b/wasm/src/lib.rs
+@@ -290 +290,23 @@ impl WasmRiscv {
+-}
+\ No newline at end of file
++}
++// Separate technical handle. Existing WasmRiscv API is untouched.
++#[wasm_bindgen]
++pub struct ChapterXHartPair(riscv_emu_rust::chapter_x::HartPair);
++
++#[wasm_bindgen]
++impl ChapterXHartPair {
++    pub fn load(elf: Vec<u8>) -> Self {
++        Self(riscv_emu_rust::chapter_x::HartPair::load(elf))
++    }
++
++    pub fn step(&mut self, hart: usize) -> bool {
++        self.0.step(hart)
++    }
++
++    pub fn snapshot(&self, hart: usize) -> Vec<u64> {
++        self.0.snapshot(hart)
++    }
++
++    pub fn read_ram(&mut self, address: u64) -> Option<u64> {
++        self.0.read_ram(address)
++    }
++}

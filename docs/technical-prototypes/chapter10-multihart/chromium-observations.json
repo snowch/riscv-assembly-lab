@@ -1,0 +1,1452 @@
+{
+  "authoredHead": "495ec7625f23d7ffa9988ab7e4b6ff2d1445b4f4",
+  "chromium": "156.0.8078.79",
+  "glueSHA256": "fb8bc06d9c8756ded54b026987c512758807097340b41091e5921392dd2eccf1",
+  "linearMemoryBytes": 270336000,
+  "linkerSHA256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+  "offlineContext": true,
+  "rows": [
+    {
+      "elfSHA256": "912b9fb9b121e0ef17dc0f72a315492b464ec82d51702a6e345fe8ec97b30470",
+      "hart0Read": "0x63",
+      "hart1Read": "0x65",
+      "harts": [
+        {
+          "mhartid": "0x0",
+          "mscratch": "0x10",
+          "pc": "0x80000024",
+          "ticks": 9
+        },
+        {
+          "mhartid": "0x1",
+          "mscratch": "0x11",
+          "pc": "0x80000034",
+          "ticks": 9
+        }
+      ],
+      "id": "independence",
+      "initial": "0x1122334455667788",
+      "linearMemoryBytes": 270336000,
+      "sourceSHA256": "0e3d1a5de983133125ac39ecfd93a70aa8e9c33ae2deb31d438b91c4b91c7e82",
+      "steps": 18
+    },
+    {
+      "elfSHA256": "3606212242d972d6ed956748ff7a3e54936b7f1338d4b60300664c10f171ce18",
+      "final": "0x1",
+      "id": "lost-update",
+      "initial": 0,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "counter": "0x0",
+          "hart": 0,
+          "op": "ld",
+          "pc": "0x80000054",
+          "t2": "0x0",
+          "word": "0004b383"
+        },
+        {
+          "counter": "0x0",
+          "hart": 1,
+          "op": "ld",
+          "pc": "0x80000054",
+          "t2": "0x0",
+          "word": "0004b383"
+        },
+        {
+          "counter": "0x1",
+          "hart": 0,
+          "op": "sd",
+          "pc": "0x80000070",
+          "t2": "0x1",
+          "word": "0074b023"
+        },
+        {
+          "counter": "0x1",
+          "hart": 1,
+          "op": "sd",
+          "pc": "0x80000070",
+          "t2": "0x1",
+          "word": "0074b023"
+        }
+      ],
+      "order": [
+        0,
+        1
+      ],
+      "resultPC": "0x80000098",
+      "sourceSHA256": "b9367e89ac22fe9619db7a6ade38f300966ce9dbb7c4c43df2b6865669757e80",
+      "steps": 75
+    },
+    {
+      "elfSHA256": "3606212242d972d6ed956748ff7a3e54936b7f1338d4b60300664c10f171ce18",
+      "final": "0x1",
+      "id": "lost-update",
+      "initial": 0,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "counter": "0x0",
+          "hart": 1,
+          "op": "ld",
+          "pc": "0x80000054",
+          "t2": "0x0",
+          "word": "0004b383"
+        },
+        {
+          "counter": "0x0",
+          "hart": 0,
+          "op": "ld",
+          "pc": "0x80000054",
+          "t2": "0x0",
+          "word": "0004b383"
+        },
+        {
+          "counter": "0x1",
+          "hart": 1,
+          "op": "sd",
+          "pc": "0x80000070",
+          "t2": "0x1",
+          "word": "0074b023"
+        },
+        {
+          "counter": "0x1",
+          "hart": 0,
+          "op": "sd",
+          "pc": "0x80000070",
+          "t2": "0x1",
+          "word": "0074b023"
+        }
+      ],
+      "order": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "resultPC": "0x80000098",
+      "sourceSHA256": "b9367e89ac22fe9619db7a6ade38f300966ce9dbb7c4c43df2b6865669757e80",
+      "steps": 152
+    },
+    {
+      "elfSHA256": "3aacdb3b6159ede5b5c6d910b29028c6566ffa0d0eb5ab476c59cc3f0362c0a9",
+      "final": "0x8",
+      "id": "lost-update",
+      "initial": 7,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "counter": "0x7",
+          "hart": 0,
+          "op": "ld",
+          "pc": "0x80000054",
+          "t2": "0x7",
+          "word": "0004b383"
+        },
+        {
+          "counter": "0x7",
+          "hart": 1,
+          "op": "ld",
+          "pc": "0x80000054",
+          "t2": "0x7",
+          "word": "0004b383"
+        },
+        {
+          "counter": "0x8",
+          "hart": 0,
+          "op": "sd",
+          "pc": "0x80000070",
+          "t2": "0x8",
+          "word": "0074b023"
+        },
+        {
+          "counter": "0x8",
+          "hart": 1,
+          "op": "sd",
+          "pc": "0x80000070",
+          "t2": "0x8",
+          "word": "0074b023"
+        }
+      ],
+      "order": [
+        0,
+        1
+      ],
+      "resultPC": "0x80000098",
+      "sourceSHA256": "50e70b874d798609e9b936cb759535543337d7edca47e76accaccc7108b01ff8",
+      "steps": 75
+    },
+    {
+      "elfSHA256": "3aacdb3b6159ede5b5c6d910b29028c6566ffa0d0eb5ab476c59cc3f0362c0a9",
+      "final": "0x8",
+      "id": "lost-update",
+      "initial": 7,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "counter": "0x7",
+          "hart": 1,
+          "op": "ld",
+          "pc": "0x80000054",
+          "t2": "0x7",
+          "word": "0004b383"
+        },
+        {
+          "counter": "0x7",
+          "hart": 0,
+          "op": "ld",
+          "pc": "0x80000054",
+          "t2": "0x7",
+          "word": "0004b383"
+        },
+        {
+          "counter": "0x8",
+          "hart": 1,
+          "op": "sd",
+          "pc": "0x80000070",
+          "t2": "0x8",
+          "word": "0074b023"
+        },
+        {
+          "counter": "0x8",
+          "hart": 0,
+          "op": "sd",
+          "pc": "0x80000070",
+          "t2": "0x8",
+          "word": "0074b023"
+        }
+      ],
+      "order": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "resultPC": "0x80000098",
+      "sourceSHA256": "50e70b874d798609e9b936cb759535543337d7edca47e76accaccc7108b01ff8",
+      "steps": 152
+    },
+    {
+      "elfSHA256": "069cab1d9a1b389a9e213c192c71069cc03536d21d82f927f0db5616e03bd9df",
+      "final": "0x0",
+      "id": "lost-update",
+      "initial": -1,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "counter": "0xffffffffffffffff",
+          "hart": 0,
+          "op": "ld",
+          "pc": "0x80000054",
+          "t2": "0xffffffffffffffff",
+          "word": "0004b383"
+        },
+        {
+          "counter": "0xffffffffffffffff",
+          "hart": 1,
+          "op": "ld",
+          "pc": "0x80000054",
+          "t2": "0xffffffffffffffff",
+          "word": "0004b383"
+        },
+        {
+          "counter": "0x0",
+          "hart": 0,
+          "op": "sd",
+          "pc": "0x80000070",
+          "t2": "0x0",
+          "word": "0074b023"
+        },
+        {
+          "counter": "0x0",
+          "hart": 1,
+          "op": "sd",
+          "pc": "0x80000070",
+          "t2": "0x0",
+          "word": "0074b023"
+        }
+      ],
+      "order": [
+        0,
+        1
+      ],
+      "resultPC": "0x80000098",
+      "sourceSHA256": "4ae1da8389666764b7c0955e7abbae76b63377d8bd7f9f5596dabe0aceaf8156",
+      "steps": 75
+    },
+    {
+      "elfSHA256": "069cab1d9a1b389a9e213c192c71069cc03536d21d82f927f0db5616e03bd9df",
+      "final": "0x0",
+      "id": "lost-update",
+      "initial": -1,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "counter": "0xffffffffffffffff",
+          "hart": 1,
+          "op": "ld",
+          "pc": "0x80000054",
+          "t2": "0xffffffffffffffff",
+          "word": "0004b383"
+        },
+        {
+          "counter": "0xffffffffffffffff",
+          "hart": 0,
+          "op": "ld",
+          "pc": "0x80000054",
+          "t2": "0xffffffffffffffff",
+          "word": "0004b383"
+        },
+        {
+          "counter": "0x0",
+          "hart": 1,
+          "op": "sd",
+          "pc": "0x80000070",
+          "t2": "0x0",
+          "word": "0074b023"
+        },
+        {
+          "counter": "0x0",
+          "hart": 0,
+          "op": "sd",
+          "pc": "0x80000070",
+          "t2": "0x0",
+          "word": "0074b023"
+        }
+      ],
+      "order": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "resultPC": "0x80000098",
+      "sourceSHA256": "4ae1da8389666764b7c0955e7abbae76b63377d8bd7f9f5596dabe0aceaf8156",
+      "steps": 152
+    },
+    {
+      "count": 0,
+      "elfSHA256": "e8517423ec30454efe1feece8dad0eba3cb3eb0305625a55a31e0d4a066004e9",
+      "final": "0x0",
+      "id": "atomic-add",
+      "initial": 0,
+      "linearMemoryBytes": 270336000,
+      "observations": [],
+      "order": [
+        0,
+        1
+      ],
+      "resultPC": "0x80000088",
+      "sourceSHA256": "756bba20ee939ef4f0eaaaa7952cc5c5501e8f9ca24217691b6f41ca9dc03ce2",
+      "steps": 61
+    },
+    {
+      "count": 0,
+      "elfSHA256": "e8517423ec30454efe1feece8dad0eba3cb3eb0305625a55a31e0d4a066004e9",
+      "final": "0x0",
+      "id": "atomic-add",
+      "initial": 0,
+      "linearMemoryBytes": 270336000,
+      "observations": [],
+      "order": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "resultPC": "0x80000088",
+      "sourceSHA256": "756bba20ee939ef4f0eaaaa7952cc5c5501e8f9ca24217691b6f41ca9dc03ce2",
+      "steps": 124
+    },
+    {
+      "count": 1,
+      "elfSHA256": "46fcc8896c2be0f2d7f43fe63812e48e6531313fcdd5200762dd5f28450c7207",
+      "final": "0x2",
+      "id": "atomic-add",
+      "initial": 0,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "after": "0x1",
+          "hart": 0,
+          "old": "0x0",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x2",
+          "hart": 1,
+          "old": "0x1",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        }
+      ],
+      "order": [
+        0,
+        1
+      ],
+      "resultPC": "0x80000088",
+      "sourceSHA256": "7f891bee2fcf235293045461b0b016da25f3e4b551f66d217d35bc825a4d2eb4",
+      "steps": 69
+    },
+    {
+      "count": 1,
+      "elfSHA256": "46fcc8896c2be0f2d7f43fe63812e48e6531313fcdd5200762dd5f28450c7207",
+      "final": "0x2",
+      "id": "atomic-add",
+      "initial": 0,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "after": "0x1",
+          "hart": 1,
+          "old": "0x0",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x2",
+          "hart": 0,
+          "old": "0x1",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        }
+      ],
+      "order": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "resultPC": "0x80000088",
+      "sourceSHA256": "7f891bee2fcf235293045461b0b016da25f3e4b551f66d217d35bc825a4d2eb4",
+      "steps": 140
+    },
+    {
+      "count": 5,
+      "elfSHA256": "1f42f39fc68507e71593444f382a969c4283de7c00538c0f904af6d139454cc6",
+      "final": "0xa",
+      "id": "atomic-add",
+      "initial": 0,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "after": "0x1",
+          "hart": 0,
+          "old": "0x0",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x2",
+          "hart": 1,
+          "old": "0x1",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x3",
+          "hart": 0,
+          "old": "0x2",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x4",
+          "hart": 1,
+          "old": "0x3",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x5",
+          "hart": 0,
+          "old": "0x4",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x6",
+          "hart": 1,
+          "old": "0x5",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x7",
+          "hart": 0,
+          "old": "0x6",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x8",
+          "hart": 1,
+          "old": "0x7",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x9",
+          "hart": 0,
+          "old": "0x8",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xa",
+          "hart": 1,
+          "old": "0x9",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        }
+      ],
+      "order": [
+        0,
+        1
+      ],
+      "resultPC": "0x80000088",
+      "sourceSHA256": "1bcdf55cca2e5c73d3811eb9a9b9b18503af650a7baadbbd7e029b7e9169c331",
+      "steps": 101
+    },
+    {
+      "count": 5,
+      "elfSHA256": "1f42f39fc68507e71593444f382a969c4283de7c00538c0f904af6d139454cc6",
+      "final": "0xa",
+      "id": "atomic-add",
+      "initial": 0,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "after": "0x1",
+          "hart": 1,
+          "old": "0x0",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x2",
+          "hart": 1,
+          "old": "0x1",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x3",
+          "hart": 1,
+          "old": "0x2",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x4",
+          "hart": 1,
+          "old": "0x3",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x5",
+          "hart": 1,
+          "old": "0x4",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x6",
+          "hart": 0,
+          "old": "0x5",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x7",
+          "hart": 0,
+          "old": "0x6",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x8",
+          "hart": 0,
+          "old": "0x7",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x9",
+          "hart": 0,
+          "old": "0x8",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xa",
+          "hart": 0,
+          "old": "0x9",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        }
+      ],
+      "order": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "resultPC": "0x80000088",
+      "sourceSHA256": "1bcdf55cca2e5c73d3811eb9a9b9b18503af650a7baadbbd7e029b7e9169c331",
+      "steps": 204
+    },
+    {
+      "count": 17,
+      "elfSHA256": "44ff40e4325c908ca38caf2f33f23f2a5a2ffc5b82cc0df17f4c2dd8d9ec9999",
+      "final": "0x22",
+      "id": "atomic-add",
+      "initial": 0,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "after": "0x1",
+          "hart": 0,
+          "old": "0x0",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x2",
+          "hart": 1,
+          "old": "0x1",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x3",
+          "hart": 0,
+          "old": "0x2",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x4",
+          "hart": 1,
+          "old": "0x3",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x5",
+          "hart": 0,
+          "old": "0x4",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x6",
+          "hart": 1,
+          "old": "0x5",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x7",
+          "hart": 0,
+          "old": "0x6",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x8",
+          "hart": 1,
+          "old": "0x7",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x9",
+          "hart": 0,
+          "old": "0x8",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xa",
+          "hart": 1,
+          "old": "0x9",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xb",
+          "hart": 0,
+          "old": "0xa",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xc",
+          "hart": 1,
+          "old": "0xb",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xd",
+          "hart": 0,
+          "old": "0xc",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xe",
+          "hart": 1,
+          "old": "0xd",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xf",
+          "hart": 0,
+          "old": "0xe",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x10",
+          "hart": 1,
+          "old": "0xf",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x11",
+          "hart": 0,
+          "old": "0x10",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x12",
+          "hart": 1,
+          "old": "0x11",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x13",
+          "hart": 0,
+          "old": "0x12",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x14",
+          "hart": 1,
+          "old": "0x13",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x15",
+          "hart": 0,
+          "old": "0x14",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x16",
+          "hart": 1,
+          "old": "0x15",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x17",
+          "hart": 0,
+          "old": "0x16",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x18",
+          "hart": 1,
+          "old": "0x17",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x19",
+          "hart": 0,
+          "old": "0x18",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x1a",
+          "hart": 1,
+          "old": "0x19",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x1b",
+          "hart": 0,
+          "old": "0x1a",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x1c",
+          "hart": 1,
+          "old": "0x1b",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x1d",
+          "hart": 0,
+          "old": "0x1c",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x1e",
+          "hart": 1,
+          "old": "0x1d",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x1f",
+          "hart": 0,
+          "old": "0x1e",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x20",
+          "hart": 1,
+          "old": "0x1f",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x21",
+          "hart": 0,
+          "old": "0x20",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x22",
+          "hart": 1,
+          "old": "0x21",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        }
+      ],
+      "order": [
+        0,
+        1
+      ],
+      "resultPC": "0x80000088",
+      "sourceSHA256": "ba2ccf14a5c2bf9dc6cf621d2421f5918ba2e3e79515a4bd8bb37ba18ff15488",
+      "steps": 197
+    },
+    {
+      "count": 17,
+      "elfSHA256": "44ff40e4325c908ca38caf2f33f23f2a5a2ffc5b82cc0df17f4c2dd8d9ec9999",
+      "final": "0x22",
+      "id": "atomic-add",
+      "initial": 0,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "after": "0x1",
+          "hart": 1,
+          "old": "0x0",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x2",
+          "hart": 1,
+          "old": "0x1",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x3",
+          "hart": 1,
+          "old": "0x2",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x4",
+          "hart": 1,
+          "old": "0x3",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x5",
+          "hart": 1,
+          "old": "0x4",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x6",
+          "hart": 1,
+          "old": "0x5",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x7",
+          "hart": 1,
+          "old": "0x6",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x8",
+          "hart": 1,
+          "old": "0x7",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x9",
+          "hart": 1,
+          "old": "0x8",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xa",
+          "hart": 1,
+          "old": "0x9",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xb",
+          "hart": 1,
+          "old": "0xa",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xc",
+          "hart": 1,
+          "old": "0xb",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xd",
+          "hart": 0,
+          "old": "0xc",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xe",
+          "hart": 1,
+          "old": "0xd",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xf",
+          "hart": 1,
+          "old": "0xe",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x10",
+          "hart": 1,
+          "old": "0xf",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x11",
+          "hart": 0,
+          "old": "0x10",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x12",
+          "hart": 1,
+          "old": "0x11",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x13",
+          "hart": 1,
+          "old": "0x12",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x14",
+          "hart": 0,
+          "old": "0x13",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x15",
+          "hart": 0,
+          "old": "0x14",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x16",
+          "hart": 0,
+          "old": "0x15",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x17",
+          "hart": 0,
+          "old": "0x16",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x18",
+          "hart": 0,
+          "old": "0x17",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x19",
+          "hart": 0,
+          "old": "0x18",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x1a",
+          "hart": 0,
+          "old": "0x19",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x1b",
+          "hart": 0,
+          "old": "0x1a",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x1c",
+          "hart": 0,
+          "old": "0x1b",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x1d",
+          "hart": 0,
+          "old": "0x1c",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x1e",
+          "hart": 0,
+          "old": "0x1d",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x1f",
+          "hart": 0,
+          "old": "0x1e",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x20",
+          "hart": 0,
+          "old": "0x1f",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x21",
+          "hart": 0,
+          "old": "0x20",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x22",
+          "hart": 0,
+          "old": "0x21",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        }
+      ],
+      "order": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "resultPC": "0x80000088",
+      "sourceSHA256": "ba2ccf14a5c2bf9dc6cf621d2421f5918ba2e3e79515a4bd8bb37ba18ff15488",
+      "steps": 396
+    },
+    {
+      "count": 3,
+      "elfSHA256": "e440357ea04c4bec12e89068a465fa69fc87d03c2fb281c42cdbb7ec604dee05",
+      "final": "0xd",
+      "id": "atomic-add",
+      "initial": 7,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "after": "0x8",
+          "hart": 0,
+          "old": "0x7",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x9",
+          "hart": 1,
+          "old": "0x8",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xa",
+          "hart": 0,
+          "old": "0x9",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xb",
+          "hart": 1,
+          "old": "0xa",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xc",
+          "hart": 0,
+          "old": "0xb",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xd",
+          "hart": 1,
+          "old": "0xc",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        }
+      ],
+      "order": [
+        0,
+        1
+      ],
+      "resultPC": "0x80000088",
+      "sourceSHA256": "cb67eacf681855780da97b286accb4c03fa375cb858bc64ccb711ad14b8ab3d8",
+      "steps": 85
+    },
+    {
+      "count": 3,
+      "elfSHA256": "e440357ea04c4bec12e89068a465fa69fc87d03c2fb281c42cdbb7ec604dee05",
+      "final": "0xd",
+      "id": "atomic-add",
+      "initial": 7,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "after": "0x8",
+          "hart": 1,
+          "old": "0x7",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x9",
+          "hart": 1,
+          "old": "0x8",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xa",
+          "hart": 1,
+          "old": "0x9",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xb",
+          "hart": 0,
+          "old": "0xa",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xc",
+          "hart": 0,
+          "old": "0xb",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0xd",
+          "hart": 0,
+          "old": "0xc",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        }
+      ],
+      "order": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "resultPC": "0x80000088",
+      "sourceSHA256": "cb67eacf681855780da97b286accb4c03fa375cb858bc64ccb711ad14b8ab3d8",
+      "steps": 172
+    },
+    {
+      "count": 1,
+      "elfSHA256": "cb018f7434e1eea8429639335a32854b2186e7f932c24e005385858e1d1eea3e",
+      "final": "0x1",
+      "id": "atomic-add",
+      "initial": -1,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "after": "0x0",
+          "hart": 0,
+          "old": "0xffffffffffffffff",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x1",
+          "hart": 1,
+          "old": "0x0",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        }
+      ],
+      "order": [
+        0,
+        1
+      ],
+      "resultPC": "0x80000088",
+      "sourceSHA256": "2c225e159eef26d6d4325270663f92fb8c91752d8983f06977677e9e68eadebc",
+      "steps": 69
+    },
+    {
+      "count": 1,
+      "elfSHA256": "cb018f7434e1eea8429639335a32854b2186e7f932c24e005385858e1d1eea3e",
+      "final": "0x1",
+      "id": "atomic-add",
+      "initial": -1,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "after": "0x0",
+          "hart": 1,
+          "old": "0xffffffffffffffff",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        },
+        {
+          "after": "0x1",
+          "hart": 0,
+          "old": "0x0",
+          "pc": "0x80000058",
+          "word": "07f4b3af"
+        }
+      ],
+      "order": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "resultPC": "0x80000088",
+      "sourceSHA256": "2c225e159eef26d6d4325270663f92fb8c91752d8983f06977677e9e68eadebc",
+      "steps": 140
+    },
+    {
+      "elfSHA256": "e3000cfd36008f4b76b65c0f040da409b375d4ab4eda110bab1f07477ec80c08",
+      "final": "0x2a",
+      "id": "reservation-invalidation",
+      "initial": 0,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "hart": 0,
+          "old": "0x0",
+          "op": "lr.d.aq",
+          "pc": "0x80000020",
+          "reserved": "0x80000098"
+        },
+        {
+          "after": "0x2a",
+          "before": "0x0",
+          "hart": 1,
+          "op": "sd",
+          "pc": "0x8000007c"
+        },
+        {
+          "after": "0x2a",
+          "hart": 0,
+          "op": "sc.d.rl",
+          "pc": "0x80000040",
+          "status": "0x1"
+        }
+      ],
+      "order": [
+        0,
+        1
+      ],
+      "resultPC": "0x80000048",
+      "sourceSHA256": "e4f96d2b0d75bd5d95460236ee69694322bcc1f13cdf33e170eca29fd8cacb5e",
+      "steps": 51
+    },
+    {
+      "elfSHA256": "e3000cfd36008f4b76b65c0f040da409b375d4ab4eda110bab1f07477ec80c08",
+      "final": "0x2a",
+      "id": "reservation-invalidation",
+      "initial": 0,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "hart": 0,
+          "old": "0x0",
+          "op": "lr.d.aq",
+          "pc": "0x80000020",
+          "reserved": "0x80000098"
+        },
+        {
+          "after": "0x2a",
+          "before": "0x0",
+          "hart": 1,
+          "op": "sd",
+          "pc": "0x8000007c"
+        },
+        {
+          "after": "0x2a",
+          "hart": 0,
+          "op": "sc.d.rl",
+          "pc": "0x80000040",
+          "status": "0x1"
+        }
+      ],
+      "order": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "resultPC": "0x80000048",
+      "sourceSHA256": "e4f96d2b0d75bd5d95460236ee69694322bcc1f13cdf33e170eca29fd8cacb5e",
+      "steps": 80
+    },
+    {
+      "elfSHA256": "a634f9e7962871ba2d2d6a64fcabfeb5673fb2a0e5398ea26305d0fb317073f3",
+      "final": "0x2a",
+      "id": "reservation-invalidation",
+      "initial": 42,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "hart": 0,
+          "old": "0x2a",
+          "op": "lr.d.aq",
+          "pc": "0x80000020",
+          "reserved": "0x80000098"
+        },
+        {
+          "after": "0x2a",
+          "before": "0x2a",
+          "hart": 1,
+          "op": "sd",
+          "pc": "0x8000007c"
+        },
+        {
+          "after": "0x2a",
+          "hart": 0,
+          "op": "sc.d.rl",
+          "pc": "0x80000040",
+          "status": "0x1"
+        }
+      ],
+      "order": [
+        0,
+        1
+      ],
+      "resultPC": "0x80000048",
+      "sourceSHA256": "71a3c3a51550a9f748bc5575f5ee96be4ea30f0f624fca9184d5c05f73f573a8",
+      "steps": 51
+    },
+    {
+      "elfSHA256": "a634f9e7962871ba2d2d6a64fcabfeb5673fb2a0e5398ea26305d0fb317073f3",
+      "final": "0x2a",
+      "id": "reservation-invalidation",
+      "initial": 42,
+      "linearMemoryBytes": 270336000,
+      "observations": [
+        {
+          "hart": 0,
+          "old": "0x2a",
+          "op": "lr.d.aq",
+          "pc": "0x80000020",
+          "reserved": "0x80000098"
+        },
+        {
+          "after": "0x2a",
+          "before": "0x2a",
+          "hart": 1,
+          "op": "sd",
+          "pc": "0x8000007c"
+        },
+        {
+          "after": "0x2a",
+          "hart": 0,
+          "op": "sc.d.rl",
+          "pc": "0x80000040",
+          "status": "0x1"
+        }
+      ],
+      "order": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "resultPC": "0x80000048",
+      "sourceSHA256": "71a3c3a51550a9f748bc5575f5ee96be4ea30f0f624fca9184d5c05f73f573a8",
+      "steps": 80
+    }
+  ],
+  "wasmBytes": 293470,
+  "wasmSHA256": "485387bca9bf26dcc2928d1a3a730f51caa6ee9d60cc7b603821a5ae013f3f03"
+}

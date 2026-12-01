@@ -1,0 +1,220 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { chromium } from "playwright";
+
+const authoredHead = "495ec7625f23d7ffa9988ab7e4b6ff2d1445b4f4";
+const web = process.argv[2];
+assert.ok(web, "Pass the prototype wasm-bindgen output directory");
+const gnu = process.env.RISCV_GNU_PREFIX ?? "riscv64-linux-gnu-";
+const run = (tool, ...args) => execFileSync(tool, args);
+const sourceInput = (unit, filename) =>
+  run("git", "show", `${authoredHead}:content/chapter-10/${unit}/${filename}`);
+const hash = (data) => createHash("sha256").update(data).digest("hex");
+const wasm = readFileSync(join(web, "riscv_emu_rust_wasm_bg.wasm"));
+const glue = readFileSync(join(web, "riscv_emu_rust_wasm.js"));
+const linker = sourceInput("two-harts-shared-word", "lab.ld");
+const folder = mkdtempSync(join(tmpdir(), "chapter-x-elf-"));
+
+function build(id, source, extra = {}) {
+  const path = (name) => join(folder, name);
+  writeFileSync(path("lesson.s"), source);
+  writeFileSync(path("lab.ld"), linker);
+  run(gnu + "as", "-march=rv64ima_zicsr_zifencei", "-mabi=lp64", "-mno-relax",
+    "-o", path("lab.o"), path("lesson.s"));
+  run(gnu + "ld", "--no-relax", "-T", path("lab.ld"), "-o", path("lab.elf"), path("lab.o"));
+  const elf = readFileSync(path("lab.elf"));
+  const symbols = Object.fromEntries(run(gnu + "nm", "-n", path("lab.elf")).toString()
+    .split("\n").map((line) => line.match(/^([0-9a-f]+)\s+\w\s+(\S+)$/))
+    .filter(Boolean).map(([, addr, name]) => [name, Number.parseInt(addr, 16)]));
+  const disassembly = run(gnu + "objdump", "-d", "-M", "no-aliases", path("lab.elf")).toString();
+  const ops = [...disassembly.matchAll(/^\s*([0-9a-f]+):\s+([0-9a-f]{8})\s+(\S+)\s+([^\n]*)$/gm)]
+    .map(([, pc, word, op, operands]) => ({ pc: Number.parseInt(pc, 16), word, op, operands }));
+  return { id, symbols, ops, elf: [...elf], elfSHA256: hash(elf), sourceSHA256: hash(source), ...extra };
+}
+
+const projects = [];
+try {
+  projects.push(build("independence", readFileSync(new URL("./hart-independence.s", import.meta.url))));
+  for (const initial of [0, 7, -1]) {
+    const original = sourceInput("two-harts-shared-word", "lesson.s").toString();
+    projects.push(build("lost-update", original.replace("counter: .dword 0", `counter: .dword ${initial}`),
+      { initial }));
+  }
+  for (const [initial, count] of [[0, 0], [0, 1], [0, 5], [0, 17], [7, 3], [-1, 1]]) {
+    const original = sourceInput("atomic-add", "lesson.s").toString();
+    const source = original.replace("counter: .dword 0", `counter: .dword ${initial}`)
+      .replace(".equ COUNT,1", `.equ COUNT,${count}`);
+    projects.push(build("atomic-add", source, { initial, count }));
+  }
+  for (const initial of [0, 42]) {
+    const original = sourceInput("reservation-retry", "lesson-failure-diagnostic.s").toString();
+    const source = original.replace("counter: .dword 0", `counter: .dword ${initial}`);
+    projects.push(build("reservation-invalidation", source, { initial }));
+  }
+
+} finally {
+  rmSync(folder, { recursive: true, force: true });
+}
+
+const browser = await chromium.launch({
+  headless: true,
+  executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
+});
+try {
+  const context = await browser.newContext({ offline: true });
+  const page = await context.newPage();
+  const rows = await page.evaluate(async ({ glue, bytes, projects }) => {
+    const { default: init, ChapterXHartPair } = await import(glue);
+    const wasm = await init({ module_or_path: new Uint8Array(bytes) });
+    const expect = (condition, message) => { if (!condition) throw new Error(message); };
+    const hex = (value) => `0x${value.toString(16)}`;
+    const reg = (state, number) => state[6 + number];
+    const rows = [];
+    const phases = [[0, 1], [1, 1, 1, 0]];
+
+    for (const project of projects) {
+      const syms = project.symbols;
+      for (const order of project.id === "independence" ? [[0, 1]] : phases) {
+        const machine = ChapterXHartPair.load(new Uint8Array(project.elf));
+        try {
+          const snapshot = (hart) => machine.snapshot(hart);
+          const memory = (label) => machine.read_ram(BigInt(syms[label]));
+          const pc = (hart) => Number(snapshot(hart)[0]);
+          let steps = 0;
+          const step = (hart, invalidates = false) => {
+            const unchanged = snapshot(1 - hart);
+            expect(machine.step(hart), "step accepted");
+            steps++;
+            const peer = snapshot(1 - hart);
+            expect(peer.every((v, i) => i === 4 && invalidates ? v === 0n && unchanged[i] === 1n
+              : unchanged[i] === v), "unexpected peer state change on selected step");
+          };
+          const until = (hart, addr) => {
+            for (let n = 0; pc(hart) !== addr && n < 100; n++) step(hart);
+            expect(pc(hart) === addr, `hart ${hart} did not reach ${addr.toString(16)}`);
+          };
+          expect(pc(0) === syms._start && pc(1) === syms._start, "both PCs start at linked entry");
+          expect(!machine.step(2), "invalid hart accepted");
+          if (project.id === "independence") {
+            const initial = memory("shared");
+            expect(initial === 0x1122334455667788n, "initialized shared data");
+            until(0, syms.hart0_read);
+            until(1, syms.hart1_read);
+            const h0 = snapshot(0), h1 = snapshot(1);
+            expect(reg(h0, 8) === 0n && reg(h1, 8) === 1n, "actual CSRR mhartid");
+            expect(h0[2] === 16n && h1[2] === 17n, "independent actual CSRW mscratch");
+            expect(memory("shared") === 99n, "hart 1 wrote actual shared RAM");
+            until(0, syms.hart0_done);
+            const hart0Read = reg(snapshot(0), 5);
+            expect(hart0Read === 99n && memory("shared") === 101n, "hart 0 read and wrote same RAM");
+            until(1, syms.hart1_done);
+            const hart1Read = reg(snapshot(1), 5);
+            expect(hart1Read === 101n, "hart 1 read hart 0 write");
+            rows.push({
+              id: project.id, steps, initial: hex(initial), hart0Read: hex(hart0Read), hart1Read: hex(hart1Read),
+              harts: [0, 1].map((hart) => {
+                const s = snapshot(hart);
+                return { pc: hex(s[0]), mhartid: hex(reg(s, 8)), mscratch: hex(s[2]), ticks: Number(s[3]) };
+              }),
+            });
+          } else if (project.id === "reservation-invalidation") {
+            const initial = BigInt(project.initial);
+            const lr = project.ops.find(({ op }) => op === "lr.d.aq");
+            const sc = project.ops.find(({ op }) => op === "sc.d.rl");
+            const store = project.ops.find(({ op, operands }) => op === "sd" && operands === "t5,0(s1)");
+            expect(memory("counter") === initial, "loaded reset counter");
+            const observations = [];
+            while (pc(0) !== syms.inspect_result && steps < 1000) {
+              const hart = order[steps % order.length];
+              const here = pc(hart);
+              const before = memory("counter");
+              const isStore = here === store.pc;
+              step(hart, isStore);
+              if (here === lr.pc) {
+                const s = snapshot(hart);
+                expect(hart === 0 && s[4] === 1n && reg(s, 7) === initial, "architectural LR");
+                observations.push({ hart, op: lr.op, pc: hex(s[0] - 4n), old: hex(reg(s, 7)), reserved: hex(s[5]) });
+              }
+              if (isStore) {
+                expect(hart === 1 && memory("counter") === 42n && snapshot(0)[4] === 0n, "peer store invalidated reservation");
+                observations.push({ hart, op: store.op, pc: hex(BigInt(here)), before: hex(before), after: hex(memory("counter")) });
+              }
+              if (here === sc.pc) {
+                const s = snapshot(hart);
+                expect(hart === 0 && reg(s, 29) !== 0n && memory("counter") === before && before === 42n, "failed SC preserved data");
+                observations.push({ hart, op: sc.op, pc: hex(BigInt(here)), status: hex(reg(s, 29)), after: hex(memory("counter")) });
+              }
+            }
+            expect(pc(0) === syms.inspect_result && reg(snapshot(0), 30) === 42n, "invalidation linked result");
+            expect(observations.map(x => x.op).join(",") === "lr.d.aq,sd,sc.d.rl", "invalidation exact order");
+            rows.push({ id: project.id, initial: project.initial, order, steps,
+              resultPC: hex(BigInt(pc(0))), final: hex(memory("counter")), observations });
+          } else if (project.id === "atomic-add") {
+            const initial = BigInt.asUintN(64, BigInt(project.initial));
+            const amo = project.ops.find(({ op }) => op === "amoadd.d.aqrl");
+            const observations = [];
+            expect(memory("counter") === initial, "atomic reset counter");
+            while (pc(0) !== syms.inspect_result && steps < 5000) {
+              const hart = order[steps % order.length];
+              const here = pc(hart);
+              if (here === amo.pc) {
+                const before = memory("counter");
+                step(hart);
+                const old = reg(snapshot(hart), 7), after = memory("counter");
+                expect(old === before && after === BigInt.asUintN(64, before + 1n), "indivisible AMO read/write");
+                observations.push({ hart, pc: hex(BigInt(here)), word: amo.word, old: hex(old), after: hex(after) });
+              } else {
+                step(hart);
+              }
+            }
+            const final = BigInt.asUintN(64, initial + BigInt(2 * project.count));
+            expect(pc(0) === syms.inspect_result && memory("counter") === final, "atomic linked result");
+            expect([0, 1].every(hart => observations.filter(x => x.hart === hart).length === project.count), "AMO operation count");
+            expect(new Set(observations.map(x => x.old)).size === 2 * project.count, "AMO unique old values");
+            rows.push({ id: project.id, initial: project.initial, count: project.count, order, steps,
+              resultPC: hex(BigInt(pc(0))), final: hex(final), observations });
+          } else {
+            const initial = BigInt.asUintN(64, BigInt(project.initial));
+            expect(memory("counter") === initial, "initialized counter on reset");
+            const load = project.ops.find(({ op, operands }) => op === "ld" && operands === "t2,0(s1)");
+            const store = project.ops.find(({ op, operands }) => op === "sd" && operands === "t2,0(s1)");
+            const observations = [];
+            while (pc(0) !== syms.inspect_result && steps < 1000) {
+              const hart = order[steps % order.length];
+              const before = pc(hart);
+              step(hart);
+              if (before === load.pc || before === store.pc) {
+                const op = before === load.pc ? load : store;
+                observations.push({
+                  hart, op: op.op, word: op.word, pc: hex(BigInt(before)),
+                  t2: hex(reg(snapshot(hart), 7)), counter: hex(memory("counter")),
+                });
+              }
+            }
+            const final = BigInt.asUintN(64, initial + 1n);
+            expect(pc(0) === syms.inspect_result && memory("counter") === final, "reached actual linked result");
+            expect(observations.map(({ op }) => op).join(",") === "ld,ld,sd,sd", "both actual LD before SD");
+            expect(observations[0].t2 === hex(initial) && observations[1].t2 === hex(initial), "same loaded old word");
+            expect(reg(snapshot(0), 8) === 0n && reg(snapshot(1), 8) === 1n, "actual independent hart IDs");
+            rows.push({ id: project.id, initial: project.initial, order, steps,
+              resultPC: hex(BigInt(pc(0))), final: hex(final), observations });
+          }
+          rows.at(-1).elfSHA256 = project.elfSHA256;
+          rows.at(-1).sourceSHA256 = project.sourceSHA256;
+          rows.at(-1).linearMemoryBytes = wasm.memory.buffer.byteLength;
+        } finally {
+          machine.free();
+        }
+      }
+    }
+    return { rows, linearMemoryBytes: wasm.memory.buffer.byteLength };
+  }, { glue: "data:text/javascript;base64," + glue.toString("base64"), bytes: [...wasm], projects });
+  console.log(JSON.stringify({ chromium: browser.version(), offlineContext: true, authoredHead, linkerSHA256: hash(linker),
+    glueSHA256: hash(glue), wasmSHA256: hash(wasm), wasmBytes: wasm.length, ...rows }));
+} finally {
+  await browser.close();
+}
