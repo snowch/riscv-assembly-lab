@@ -1,0 +1,72 @@
+{
+  "id": "load-store-eight-bytes",
+  "module": "chapter-4",
+  "title": "Load and store eight bytes",
+  "summary": "Follow one real load and store at linked addresses.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1"
+  ],
+  "result": "t1",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1"
+  ],
+  "foldSource": true,
+  "before": [
+    "t0 holds an address, not the value stored there. The processor adds the offset (in bytes) to the address. LD copies eight bytes from memory into t1; SD copies eight bytes from t1 to memory. Neither operation clears its source."
+  ],
+  "firstRun": "Start debugging before LD. Inspect the eight bytes at A+8 and eight zero bytes at A+16. Step LD and inspect t1; step SD and inspect the actual destination bytes.",
+  "firstObservation": "t1=0x1122334455667788. At A+8 and A+16, bytes in increasing address order are 88 77 66 55 44 33 22 11; the first eight guard bytes and source remain unchanged.",
+  "explanation": [
+    "The least-significant byte occupies the lowest address on this little-endian target.",
+    "An address offset is signed and counts bytes, not doublewords. The source remains unchanged by both operations."
+  ],
+  "experiment": {
+    "task": "Change LD offset 8 to 0 and rebuild; predict 0x0102030405060708 and copied destination bytes.",
+    "hint": "The offset identifies the start of an eight-byte access."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent repair",
+      "sourceFile": "load-store-eight-bytes-exercise.s",
+      "task": "Insert addi t0,t0,8 to change the base to A+8, then use load offset 0 and store offset 8. Make all three edits before running. Edit the second .dword for all cases, preserving guard and destination initialization.",
+      "hints": [
+        "Offsets are relative to the current base register."
+      ],
+      "caseColumns": [
+        "Second .dword",
+        "t1 and stored doubleword"
+      ],
+      "cases": [
+        [
+          "0x00000000000000ff",
+          "0x00000000000000ff"
+        ],
+        [
+          "0x8000000000000001",
+          "0x8000000000000001"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    }
+  },
+  "chapterStartBreakpoint": {
+    "instruction": "ld t1, 8(t0)",
+    "label": "Before LD",
+    "includeResult": false
+  }
+}

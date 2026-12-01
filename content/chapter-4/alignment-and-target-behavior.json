@@ -1,0 +1,114 @@
+{
+  "id": "alignment-and-target-behavior",
+  "module": "chapter-4",
+  "title": "Natural alignment and actual target behavior",
+  "summary": "Distinguish alignment, bounds and execution-environment behavior.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "foldSource": true,
+  "before": [
+    "An address is naturally aligned for an N-byte access when it is a multiple of N. LD reads eight bytes; LW four; LH two; LB one. An address can be aligned for one instruction but not another."
+  ],
+  "firstRun": "Run to result for the safe aligned baseline. Inspect the actual address t4, remainder t3 and loaded t2.",
+  "firstObservation": "Offset 8: t3=0 and t2=0x100f0e0d0c0b0a09. No console output is expected.",
+  "explanation": [
+    "The alignment calculation is not a measurement of timing. An aligned address can still be outside an object or inaccessible.",
+    "The execution environment determines what happens to a misaligned access. Some complete it; some raise an exception. Use the explicit target experiment, not an assumption."
+  ],
+  "experiment": {
+    "task": "Change offset 8 to 0, then 16. Run to result and compare t2.",
+    "hint": "Eight-byte alignment requires low three address bits zero."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent repair",
+      "sourceFile": "alignment-and-target-behavior-exercise.s",
+      "task": "Repair only the ANDI immediate. Debug at the guard before allowing the potentially misaligned faulty load. After repair use Run to result and fresh offsets.",
+      "hints": [
+        "LD needs three low address bits zero.",
+        "Mask 3 tests only two bits.",
+        "The separate unsigned bounds check rejects aligned offset 24."
+      ],
+      "caseColumns": [
+        "Offset",
+        "t3",
+        "t2"
+      ],
+      "cases": [
+        [
+          "0",
+          "1",
+          "0x0807060504030201"
+        ],
+        [
+          "8",
+          "1",
+          "0x100f0e0d0c0b0a09"
+        ],
+        [
+          "16",
+          "1",
+          "0x1817161514131211"
+        ],
+        [
+          "4",
+          "0",
+          "0xffffffffffffffff"
+        ],
+        [
+          "12",
+          "0",
+          "0xffffffffffffffff"
+        ],
+        [
+          "1",
+          "0",
+          "0xffffffffffffffff"
+        ],
+        [
+          "-8",
+          "0",
+          "0xffffffffffffffff"
+        ],
+        [
+          "24",
+          "0",
+          "0xffffffffffffffff"
+        ]
+      ]
+    },
+    "target": {
+      "title": "Explicit target experiment",
+      "sourceFile": "alignment-and-target-behavior-target.s",
+      "task": "Edit offset to 1, start debugging at inspect_address, predict natural alignment, step once and read actual outcome. If it completes, expect 0x0908070605040302. If not, read the actual diagnostic without claiming inspect_result reached. Repeat 4 and 7, then restore 8."
+    },
+    "guard": {
+      "title": "Inaccessible guest guard experiment",
+      "sourceFile": "alignment-and-target-behavior-guard.s",
+      "task": "Inspect the actual linked lesson_data address and its 64-byte extent. The documented xv6 layout places a stack guard after the mapped data. Debug before the load and read the actual outcome. An aligned address can be inaccessible; this is not a universal misalignment diagnostic."
+    }
+  }
+}

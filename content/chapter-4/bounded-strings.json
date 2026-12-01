@@ -1,0 +1,119 @@
+{
+  "id": "bounded-strings",
+  "module": "chapter-4",
+  "title": "Bounded NUL string length and copy",
+  "summary": "Find a terminator within capacity before copying it and the bytes before it.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t2",
+    "t3",
+    "t4",
+    "t6"
+  ],
+  "result": "t6",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t2",
+    "t3",
+    "t4",
+    "t6"
+  ],
+  "foldSource": true,
+  "before": [
+    "A NUL byte has value zero. It terminates a C-style string; it is not the character '0'. Length excludes NUL. A destination needs length + 1 bytes. Scan at most the source capacity; copy only after confirming a NUL and enough destination space."
+  ],
+  "firstRun": "Run to result; read the actual source and destination bytes, length/count, status and guard.",
+  "firstObservation": "Length 2, status 0, destination [72,105,0,170,170,170,170,170], guard 204.",
+  "explanation": [
+    "Status 1: no NUL in bounds; t4 is number scanned, not string length. Status 2: insufficient destination capacity. Both failures leave the destination untouched.",
+    "Do not display an unterminated sequence as a valid string. Capacity inputs are constrained to 0..8."
+  ],
+  "experiment": {
+    "task": "Set destination capacity to 2: status 2, all destination bytes untouched.",
+    "hint": "Copy the terminator as well as the characters."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent repair",
+      "sourceFile": "bounded-strings-exercise.s",
+      "task": "Repair the a5 calculation before the capacity check. Edit source bytes and capacities for each case.",
+      "hints": [
+        "The copy count includes NUL."
+      ],
+      "caseColumns": [
+        "Source",
+        "Source capacity",
+        "Destination capacity",
+        "Length or scanned",
+        "Status",
+        "Destination"
+      ],
+      "cases": [
+        [
+          "0, 1, 2, 3, 4, 5, 6, 7",
+          "8",
+          "1",
+          "0",
+          "0",
+          "0, 170, 170, 170, 170, 170, 170, 170"
+        ],
+        [
+          "65, 0, 1, 2, 3, 4, 5, 6",
+          "8",
+          "2",
+          "1",
+          "0",
+          "65, 0, 170, 170, 170, 170, 170, 170"
+        ],
+        [
+          "65, 0, 1, 2, 3, 4, 5, 6",
+          "8",
+          "1",
+          "1",
+          "2",
+          "170, 170, 170, 170, 170, 170, 170, 170"
+        ],
+        [
+          "1, 2, 3, 4, 5, 6, 7, 8",
+          "8",
+          "8",
+          "8",
+          "1",
+          "170, 170, 170, 170, 170, 170, 170, 170"
+        ],
+        [
+          "1, 2, 0, 4, 5, 6, 7, 8",
+          "2",
+          "8",
+          "2",
+          "1",
+          "170, 170, 170, 170, 170, 170, 170, 170"
+        ],
+        [
+          "1, 2, 3, 4, 5, 6, 7, 0",
+          "8",
+          "8",
+          "7",
+          "0",
+          "1, 2, 3, 4, 5, 6, 7, 0"
+        ],
+        [
+          "1, 2, 3, 4, 5, 6, 7, 0",
+          "0",
+          "8",
+          "0",
+          "1",
+          "170, 170, 170, 170, 170, 170, 170, 170"
+        ]
+      ]
+    }
+  }
+}
