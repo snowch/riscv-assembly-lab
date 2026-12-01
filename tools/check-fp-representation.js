@@ -60,6 +60,12 @@ const data='.data\n.align 3\nlesson_data:\n    .dword 0, 0\n';
 const guest=prelude+sourceBody(false)+'\n    li a0, 0\n    li a7, 2\n    ecall\n'+data;
 if(process.argv.includes('--write-fixture'))await writeFile(fixturePath,guest);
 assert.equal(await readFile(fixturePath,'utf8'),guest);
+// Browser replay shares only the static expected vectors, not runtime results.
+if(process.argv.includes('--expectations-only')){
+ console.log(JSON.stringify(cases.map((c,i)=>({name:c.name,symbol:'case_'+i,regs:c.regs.map(hex),offset:c.memory.offset,bytes:rawBytes(c.memory.bits,c.memory.width)}))));
+ process.exit(0);
+}
+
 const lesson={id:'source-to-machine',kind:'program',language:'asm'};
 const built=await build(guest,lesson);assert.equal(built.program,guest);
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');

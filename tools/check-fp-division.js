@@ -101,6 +101,12 @@ if(process.argv.includes('--qemu-diagnostic')){
 const guest=guestProgram(cases);
 if(process.argv.includes('--write-fixture'))await writeFile(fixture,guest);
 assert.equal(await readFile(fixture,'utf8'),guest);
+// Browser replay shares only the static expected vectors, not runtime results.
+if(process.argv.includes('--expectations-only')){
+ console.log(JSON.stringify(cases.map((c,i)=>({name:c.name,symbol:'case_'+i,regs:c.expected.map(hex),offset:8,bytes:c.memory}))));
+ process.exit(0);
+}
+
 const b=await build(guest,lesson);assert.equal(b.program,guest);console.log('GUEST_ELF_SHA256',hash(b.elf));
 const r=execute(b.elf,{debugEntry:b.entry});assert.ok(r.paused);
 try{

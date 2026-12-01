@@ -11,8 +11,8 @@
   },
   "riscvRust": {
     "commit": "8ee69d7a5dc7ef6d8b2bda96bf86d2923f2cf176",
-    "changes": "User/Supervisor page permissions, SUM/MXR, MPRV and translation-cache invalidation; Rust1.85.1, wasm-bindgen0.2.100; typed pre-filesystem xv6 boot checkpoint; JALR target bit-zero clearing; scoped raw FLEN=64/NaN-boxing and deterministic FADD.S/D and FCVT.S.D/D.S stage 1 (#84); scoped deterministic FDIV.S/D and exception boundaries (#84 stage 2)",
-    "source": "site/sources/riscv-rust-fp-stage2-division-source.tar.gz"
+    "changes": "User/Supervisor page permissions, SUM/MXR, MPRV and translation-cache invalidation; Rust1.85.1, wasm-bindgen0.2.100; typed pre-filesystem xv6 boot checkpoint; JALR target bit-zero clearing; scoped raw FLEN=64/NaN-boxing and deterministic FADD.S/D and FCVT.S.D/D.S stage 1 (#84); scoped deterministic FDIV.S/D and exception boundaries (#84 stage 2); corrected main-memory misaligned doubleword little-endian assembly (#87); combined exact FP/LD source rebuild (#96)",
+    "source": "site/sources/riscv-rust-combined-runtime-source.tar.gz"
   },
   "sha256": {
     "site/images/fs.img": "90397a946f1a5d458361df39e54056512f083b2a3fb3ecf750889a4eed6d0d4b",
@@ -30,7 +30,7 @@
     "site/vendor/runtime/LICENSE-riscv-rust": "8acf4083ad9a498e4a10554ea52814a414e5f4401a3f9cf6db59b9aa6640a95b",
     "site/vendor/runtime/LICENSE-xv6": "677302f30c9882c1f81b9be8ceda6efd4edff5576b9e02963b6114cf70c3162c",
     "site/vendor/runtime/riscv_emu_rust_wasm.js": "16907bd03561b33a7f06f8e846f6fc9edaf214c65e7514b880ceec653800d31c",
-    "site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm": "533aef6e7794e6241650e3d7c1cf0485c4e7c04c3e4fa9279ab831e1805dba9d",
+    "site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm": "cd7b6dea1a60592e8d50905b72ec791f72730fd7d33de926b8be2981b1db3976",
     "site/sources/riscv-rust-permissions-source.tar.gz": "5559f947b5483a6e85d02acd5141551e56a9dd3c21cf3e6aaac97c899e1df226",
     "site/sources/riscv-rust-permissions.patch": "1da2839b6458e4a6453daedbdd14299f7802174b7e55132de30fc41b268a3709",
     "site/sources/tcc-source.tar.gz": "abff0af6154eecc427c0ea1d17ea3614f42390f55d9be2c10eb99d100eea6603",
@@ -50,13 +50,17 @@
     "site/sources/riscv-rust-checkpoint-source.tar.gz": "6fa593b173c46552abefaa85bc96f6ecb4cdc494b22b3234f0481b5e73215312",
     "site/sources/riscv-rust-checkpoint.patch": "82e8839beab049a78ae9c1e1dc9dce91f39a30c6cbd7de9fbf6b81e3d87a6c8a",
     "site/images/boot-checkpoint.bin": "c551d7b8c54691d16d095fb7029a1686e544e36016ba8e9458022043a0de9b86",
-    "site/images/boot-checkpoint.json": "ed247dd72f15f67a889fe6b31e8d4b931b5a68361b5be8d238044a94f14ab9f5",
+    "site/images/boot-checkpoint.json": "0b80455e94ff658606d1544323025c0e116954fb897ce8eaeaa2b742484394c7",
     "site/sources/riscv-rust-jalr-source.tar.gz": "03f76b829db733d4493083af2ca345d60d34f78265be9182c1b2b273efd3043e",
     "site/sources/riscv-rust-jalr.patch": "29e7f7cce344adf924641b1a86d01fa872913488f9c970a3bc887172531a204c",
     "site/sources/riscv-rust-fp-stage1-source.tar.gz": "ea011a2a96e56941f8a686eb89bd4279fe8945ee15e0358c733f006725b86080",
     "site/sources/riscv-rust-fp-stage1.patch": "34cda49575354ef332ae2a8c1f86bcfcc09b510ca7b8f4d01f35b6aa86de2b2e",
     "site/sources/riscv-rust-fp-stage2-division-source.tar.gz": "8023d3f5883a0c777df023eb32096af6971f1527f6ed56686debef8c9b817465",
-    "site/sources/riscv-rust-fp-stage2-division.patch": "6acccc1bd2213ae03ec8e79fdc4d0a1a3ee3fd9c429b2a8979c79ca1a9ee97a8"
+    "site/sources/riscv-rust-fp-stage2-division.patch": "6acccc1bd2213ae03ec8e79fdc4d0a1a3ee3fd9c429b2a8979c79ca1a9ee97a8",
+    "site/sources/riscv-rust-misaligned-ld-source.tar.gz": "c28ddb00c0af12838025b483eb20eb93ab6e793fd69d702f9c3b9e72214725a8",
+    "site/sources/riscv-rust-misaligned-ld.patch": "8d086f107126a10ae11e58ed33e9e957a6639ba225ff29d4016147ba7bd27f28",
+    "site/sources/riscv-rust-combined-runtime.patch": "73ea2e43f4cd39f0bf4c4195f40606513934e8359074236abfdcec1e93b4a2d5",
+    "site/sources/riscv-rust-combined-runtime-source.tar.gz": "cb14d54173e32f4c5e7f485bda3efc096e3c3e64122b594a23c3c93d0fd0448a"
   },
   "compiler": {
     "upstream": "lupyuen/tcc-riscv32-wasm",

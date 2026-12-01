@@ -1,0 +1,88 @@
+--- a/src/memory.rs
++++ b/src/memory.rs
+@@ -72,7 +72,8 @@
+ 			let index = (address >> 3) as usize;
+ 			self.data[index]
+ 		} else if (address % 4) == 0 {
+-			(self.read_word(address) as u64) | ((self.read_word(address.wrapping_add(4)) as u64) << 4)
++			// The next word contributes bytes 4–7 (bits 32–63).
++			(self.read_word(address) as u64) | ((self.read_word(address.wrapping_add(4)) as u64) << 32)
+ 		} else {
+ 			self.read_bytes(address, 8)
+ 		}
+@@ -203,3 +204,47 @@
+         Ok(words)
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::Memory;
++
++    #[test]
++    fn doubleword_reads_match_little_endian_bytes_at_all_offsets() {
++        let mut memory = Memory::new();
++        let bytes: [u8; 24] = [
++            0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
++            0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10,
++            0x80, 0xff, 0x00, 0x7f, 0x12, 0x34, 0x56, 0x78,
++        ];
++        memory.init(bytes.len() as u64);
++        for (i, byte) in bytes.iter().enumerate() {
++            memory.write_byte(i as u64, *byte);
++        }
++        for offset in 0..=16 {
++            let mut expected = [0u8; 8];
++            expected.copy_from_slice(&bytes[offset..offset + 8]);
++            assert_eq!(
++                memory.read_doubleword(offset as u64),
++                u64::from_le_bytes(expected),
++                "doubleword at byte offset {}", offset
++            );
++        }
++    }
++
++    #[test]
++    fn doubleword_writes_preserve_neighbor_bytes_at_all_offsets() {
++        let value: u64 = 0x8877665544332211;
++        for offset in 0..=16 {
++            let mut memory = Memory::new();
++            memory.init(24);
++            for i in 0..24 { memory.write_byte(i, 0xcd); }
++            memory.write_doubleword(offset as u64, value);
++            let mut expected = [0xcd; 24];
++            expected[offset..offset + 8].copy_from_slice(&value.to_le_bytes());
++            for (i, byte) in expected.iter().enumerate() {
++                assert_eq!(memory.read_byte(i as u64), *byte, "offset {}, byte {}", offset, i);
++            }
++        }
++    }
++}
+--- a/REBUILD.md
++++ b/REBUILD.md
+@@ -73,3 +73,25 @@
+ apply riscv-rust-jalr.patch to the earlier checkpoint archive to reproduce
+ this source. The same locked versions and commands above apply; regenerate
+ the boot checkpoint to bind its manifest to the new runtime hash.
++
++## Misaligned LD functional correction (#87)
++
++The pinned implementation's main-memory little-endian doubleword path for
++addresses divisible by four but not eight combined the second 32-bit word
++with an incorrect shift. This patch corrects that shift; the aligned and
++byte-by-byte paths and existing MMU permissions/fault behavior are unchanged.
++Native tests check all read and write offsets 0–16 within a 24-byte fixture;
++the lab verifies the visible #73/#86 runtime data fixture with independent
++QEMU and real browser-distributed WASM/xv6 execution. No broad misaligned
++access, atomicity or physical-target claim is implied.
++
++This incremental patch is relative to the JALR archive; no dependency,
++lockfile, or licence changes. Build with the same Rust 1.85.1 and
++wasm-bindgen 0.2.100:
++```sh
++cargo +1.85.1 test --locked -p riscv_emu_rust --lib
++cargo +1.85.1 build --locked --release --target wasm32-unknown-unknown -p riscv_emu_rust_wasm
++wasm-bindgen --target web --no-typescript --out-dir web-final target/wasm32-unknown-unknown/release/riscv_emu_rust_wasm.wasm
++```
++Regenerate the actual release checkpoint with the lab's
++`node tools/generate-boot-checkpoint.mjs`.
