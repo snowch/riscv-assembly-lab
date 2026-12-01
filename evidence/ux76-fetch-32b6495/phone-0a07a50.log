@@ -1,0 +1,5 @@
+FETCH {"viewport":null,"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · Actual changed registers: t4: 77 → 1 · actual next PC 0x10028"}
+  ✓  1 [phone] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence (6.0s)
+  ✓  2 [phone] › tests/browser/fetch-reference.spec.js:45:1 › 3.6 actual edited fall-through and independent BNE repair (10.5s)
+  1 skipped
+  2 passed (18.3s)

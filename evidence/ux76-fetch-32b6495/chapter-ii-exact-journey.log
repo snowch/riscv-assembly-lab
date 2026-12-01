@@ -1,0 +1,39 @@
+[2m[WebServer] [22m127.0.0.1 - - [01/Dec/2026 03:48:23] "GET / HTTP/1.1" 200 -
+
+Running 1 test using 1 worker
+
+(node:728759) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:728759) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+OFFLINE_JOURNEY downloaded and disconnected
+OFFLINE_JOURNEY opening hello-world
+OFFLINE_JOURNEY opening meet-the-machine
+OFFLINE_JOURNEY opening source-to-machine
+OFFLINE_JOURNEY opening program-structure
+OFFLINE_JOURNEY opening add-inside-processor
+OFFLINE_JOURNEY opening focus-on-instructions
+OFFLINE_JOURNEY opening write-your-own-program
+OFFLINE_JOURNEY opening take-program-outside
+OFFLINE_JOURNEY read-bits
+OFFLINE_JOURNEY one-pattern-two-readings
+OFFLINE_JOURNEY add-subtract
+OFFLINE_JOURNEY selected result breakpoint [33mtrue[39m
+OFFLINE_JOURNEY clicked start Ready
+OFFLINE_JOURNEY carry-overflow
+OFFLINE_JOURNEY selected result breakpoint [33mtrue[39m
+OFFLINE_JOURNEY clicked start Ready
+OFFLINE_JOURNEY word-results
+OFFLINE_JOURNEY change-selected-bits
+OFFLINE_JOURNEY shift-and-sign
+OFFLINE_JOURNEY compare-same-bits
+OFFLINE_JOURNEY branch-next-pc
+OFFLINE_JOURNEY jump-next-pc
+OFFLINE_JOURNEY loop-sum
+OFFLINE_JOURNEY multiply-halves
+OFFLINE_JOURNEY divide-and-remainder
+OFFLINE_JOURNEY decimal-digit-counter
+OFFLINE_JOURNEY addition
+  ✓  1 [desktop] › tests/browser/chapter-navigation.spec.js:136:1 › the saved release keeps the canonical chapter, navigation, and catalogue available offline (1.4m)
+
+  1 passed (1.5m)

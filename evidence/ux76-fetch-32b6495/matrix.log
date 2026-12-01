@@ -1,0 +1,17 @@
+FETCH {"viewport":{"width":360,"height":800,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · Actual changed registers: t4: 77 → 1 · actual next PC 0x10028"}
+  ✓  1 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 360 light (5.9s)
+FETCH {"viewport":{"width":360,"height":800,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · Actual changed registers: t4: 77 → 1 · actual next PC 0x10028"}
+  ✓  2 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 360 dark (5.7s)
+FETCH {"viewport":{"width":768,"height":1024,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · Actual changed registers: t4: 77 → 1 · actual next PC 0x10028"}
+  ✓  3 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 768 light (5.9s)
+FETCH {"viewport":{"width":768,"height":1024,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · Actual changed registers: t4: 77 → 1 · actual next PC 0x10028"}
+  ✓  4 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 768 dark (6.0s)
+FETCH {"viewport":{"width":1024,"height":900,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · Actual changed registers: t4: 77 → 1 · actual next PC 0x10028"}
+  ✓  5 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 1024 light (5.9s)
+FETCH {"viewport":{"width":1024,"height":900,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · Actual changed registers: t4: 77 → 1 · actual next PC 0x10028"}
+  ✓  6 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 1024 dark (5.9s)
+FETCH {"viewport":{"width":1440,"height":1000,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · Actual changed registers: t4: 77 → 1 · actual next PC 0x10028"}
+  ✓  7 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 1440 light (5.8s)
+FETCH {"viewport":{"width":1440,"height":1000,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · Actual changed registers: t4: 77 → 1 · actual next PC 0x10028"}
+  ✓  8 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 1440 dark (6.1s)
+  8 passed (48.4s)
