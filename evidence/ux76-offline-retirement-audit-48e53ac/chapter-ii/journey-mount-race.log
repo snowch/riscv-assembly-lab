@@ -1,0 +1,21 @@
+OFFLINE_JOURNEY downloaded and disconnected
+OFFLINE_JOURNEY opening hello-world
+OFFLINE_JOURNEY opening meet-the-machine
+OFFLINE_JOURNEY opening source-to-machine
+OFFLINE_JOURNEY opening program-structure
+OFFLINE_JOURNEY opening add-inside-processor
+OFFLINE_JOURNEY opening focus-on-instructions
+OFFLINE_JOURNEY opening write-your-own-program
+OFFLINE_JOURNEY opening take-program-outside
+OFFLINE_JOURNEY read-bits
+OFFLINE_JOURNEY one-pattern-two-readings
+OFFLINE_JOURNEY add-subtract
+OFFLINE_JOURNEY selected result breakpoint [33mtrue[39m
+OFFLINE_JOURNEY clicked start Ready
+OFFLINE_JOURNEY carry-overflow
+  ✘  1 [desktop] › tests/browser/chapter-navigation.spec.js:136:1 › the saved release keeps the canonical chapter, navigation, and catalogue available offline (38.7s)
+    TimeoutError: locator.check: Timeout 15000ms exceeded.
+    [2m    - element is not visible[22m
+    [2m      - element is not visible[22m
+    [2m       - element is not visible[22m
+  1 failed
