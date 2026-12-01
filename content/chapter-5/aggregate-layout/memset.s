@@ -1,5 +1,3 @@
-# Technical-only support object for diagnosing pinned compiler's implicit memset.
-# This is not an approved learner project part. Never insert automatically.
 .option norvc
 .text
 .globl memset

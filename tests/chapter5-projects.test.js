@@ -1,6 +1,9 @@
 // Copyright © 2026 Christopher Snow
 import assert from "node:assert/strict";
-import {readFile} from "node:fs/promises";
+import {readFile,mkdtemp,rm,writeFile} from "node:fs/promises";
+import {createHash} from "node:crypto";
+import {tmpdir} from "node:os";
+import {join} from "node:path";
 import {test} from "node:test";
 import {execute} from "../tools/course-runner.js";
 import {readElf} from "../site/course/elf.js";
@@ -46,31 +49,71 @@ test("5.6 actual separate GNU/TinyCC objects, call boundaries and result in both
  const b=await files("interop-asm-calls-c",["start.s","add.c"]);
  await assert.rejects(objectProject({...b,"start.s":b["start.s"].replace("call c_add","call c_missing")}),/undefined reference.*c_missing/);
 });
-test("5.7 exact unmodified project reports real missing compiler-generated support symbol",async()=>{
+test("5.7 historical two-file omission is a real technical link diagnostic",async()=>{
  const p=await files("aggregate-layout",["start.s","record.c"]);
- // On the current pinned artifacts, compiling succeeds and link fails. This
- // bounded qualification evidence does not qualify the lesson. A repaired tool
- // or architect-approved explicit project needs a new successful ABI gate.
+ // Retain the historical two-file omission diagnostic, not a required learner failure.
+ // The approved worked and exercise projects include explicit memset.s.
  await assert.rejects(objectProject(p),/undefined reference.*memset/);
 });
 const aggregateInputs=(s,tag,reading,total,x,y)=>s.replace(".byte 7",".byte "+tag).replace(".word -12",".word "+reading).replace(".dword 100",".dword "+total).replace("li a0,3","li a0,"+x).replace("li a1,9","li a1,"+y);
-test("5.7 technical-only explicit memset object isolates actual aggregate ABI from missing-symbol blocker",async()=>{
- const original=await files("aggregate-layout",["start.s","record.c"]),support=await fixture("chapter5-memset-qualification.s");
+test("5.7 exact approved three visible objects and genuine layout/aggregate call boundaries",async()=>{
+ const original=await files("aggregate-layout",["start.s","record.c","memset.s"]);
  for(const [tag,reading,total,x,y,score,nx,ny] of [[7,-12,100,3,9,95,4,8],...cases.aggregate]){
-  const p={...original,"start.s":aggregateInputs(original["start.s"],tag,reading,total,x,y),"memset.s":support};
+  const p={...original,"start.s":aggregateInputs(original["start.s"],tag,reading,total,x,y)};
   await observeProject(p,(vm,b)=>{
-   const S=r(vm,"sp"),R=sym(b,"record"),F=sym(b,"record_score"),L=sym(b,"record_layout"),P=sym(b,"pair_shift"),end=sym(b,"inspect_result"),resultRegisters=new Map(),seen=new Set();
+   assert.deepEqual(Object.keys(b.objects),["start.o","record.o","memset.o"]);
+   assert.equal(readElf(b.objects["record.o"]).symbols.get("memset").section,0);
+   assert.ok(readElf(b.objects["memset.o"]).symbols.get("memset").section);
+   const S=r(vm,"sp"),R=sym(b,"record"),F=sym(b,"record_score"),L=sym(b,"record_layout"),P=sym(b,"pair_shift"),M=sym(b,"memset"),end=sym(b,"inspect_result"),resultRegisters=new Map(),seen=new Set();let supportEntry=null;
    trace(vm,end,pc=>{
     if(pc===F){regs(vm,{a0:R,sp:S});memory(vm,R,[tag,0,0,0,...bytes(reading).slice(0,4),...bytes(total)]);resultRegisters.set(r(vm,"ra"),{a0:score});seen.add("score");}
     if(pc===L){regs(vm,{sp:S});resultRegisters.set(r(vm,"ra"),{a0:160408});seen.add("layout");}
     if(pc===P){regs(vm,{a0:x,a1:y,sp:S});resultRegisters.set(r(vm,"ra"),{a0:nx,a1:ny});seen.add("pair");}
+    if(pc===M){assert.equal(r(vm,"sp")%16n,0n);supportEntry={pointer:r(vm,"a0"),ra:r(vm,"ra"),sp:r(vm,"sp")};seen.add("memset");}
+    if(supportEntry&&pc===supportEntry.ra){regs(vm,{a0:supportEntry.pointer,sp:supportEntry.sp});supportEntry=null;}
     if(resultRegisters.has(pc)){regs(vm,{...resultRegisters.get(pc),sp:S});resultRegisters.delete(pc);}
    });
-   assert.equal(seen.size,3);assert.equal(resultRegisters.size,0);regs(vm,{s1:score,s2:160408,s3:nx,s4:ny,sp:S});memory(vm,R,[tag,0,0,0,...bytes(reading).slice(0,4),...bytes(total)]);
+   assert.equal(seen.size,4);assert.equal(supportEntry,null);assert.equal(resultRegisters.size,0);regs(vm,{s1:score,s2:160408,s3:nx,s4:ny,sp:S});memory(vm,R,[tag,0,0,0,...bytes(reading).slice(0,4),...bytes(total)]);
   });
  }
- const bad={...original,"record.c":await file("aggregate-layout","record-exercise.c"),"memset.s":support};
+ const bad={...original,"record.c":await file("aggregate-layout","record-exercise.c")};
  await observeProject(bad,(vm)=>regs(vm,{s1:119,s2:160408,s3:4,s4:10}),"inspect_result");
+});
+test("5.7 approved support ABI: count 0,1,3, low byte, guards, return pointer and all saved registers",async()=>{
+ const start=await fixture("chapter5-memset-abi-caller.s"),support=await file("aggregate-layout","memset.s");
+ const sentinels=Object.fromEntries(Array.from({length:12},(_,i)=>["s"+i,90+i]));
+ for(const count of [0,1,3]){
+  const p={"start.s":start.replace("li a2,3","li a2,"+count),"memset.s":support};
+  await observeProject(p,(vm,b)=>{
+   const S=r(vm,"sp"),A=sym(b,"buffer"),M=sym(b,"memset"),R=sym(b,"return_here"),loop=sym(b,"memset_loop");const writes=[];
+   trace(vm,R,pc=>{
+    if(pc===M){regs(vm,{a0:A,a1:0x1a5,a2:count,ra:R,sp:S,...sentinels});memory(vm,A,[0x11,0x22,0x33]);}
+    if(pc===loop){writes.push(r(vm,"t0"));regs(vm,{a1:0x1a5,sp:S,...sentinels});}
+   });
+   assert.deepEqual(writes,Array.from({length:count},(_,i)=>A+BigInt(i)));
+   regs(vm,{a0:A,sp:S,...sentinels});memory(vm,A,[...Array(count).fill(0xa5),...[0x11,0x22,0x33].slice(count)]);
+   memory(vm,sym(b,"guard_left"),[0xcc]);memory(vm,sym(b,"guard_right"),[0xcc]);
+  });
+ }
+});
+test("5.7 explicit authored export/import file manifest keeps the support source in worked and exercise",async()=>{
+ const directory=await mkdtemp(join(tmpdir(),"riscv5-export-"));
+ const config=JSON.parse(await readFile(new URL("../content/chapter-5/aggregate-layout-abi.json",import.meta.url),"utf8")).projects.a;
+ const sha=s=>createHash("sha256").update(s).digest("hex");
+ try{
+  for(const exercise of [false,true]){
+   const project=Object.fromEntries(await Promise.all(config.files.map(async name=>[name,await file(config.folder,exercise?(config.exerciseReplacements[name]??name):name)])));
+   const manifest=Object.fromEntries(config.exportFiles.map(name=>[name,sha(project[name])]));
+   for(const name of config.exportFiles)await writeFile(join(directory,name),project[name]);
+   await writeFile(join(directory,"manifest.json"),JSON.stringify(manifest));
+   const imported=Object.fromEntries(await Promise.all(Object.keys(JSON.parse(await readFile(join(directory,"manifest.json"),"utf8"))).map(async name=>[name,await readFile(join(directory,name),"utf8")])));
+   assert.deepEqual(Object.keys(imported),config.files);
+   assert.deepEqual(Object.fromEntries(Object.entries(imported).map(([name,source])=>[name,sha(source)])),manifest);
+   assert.equal(imported["memset.s"],await file(config.folder,"memset.s"));
+   const expected=exercise?{s1:119,s2:160408,s3:4,s4:10}:{s1:95,s2:160408,s3:4,s4:8};
+   await observeProject(imported,(vm,b)=>{assert.deepEqual(b.files,imported);regs(vm,expected);},"inspect_result");
+  }
+ }finally{await rm(directory,{recursive:true,force:true});}
 });
 const statsInputs=(s,a,n1,n2)=>s.replace("array: .dword 7,-3,12,0","array: .dword "+a.join(",")).replace("li a1,4\n    la a2,out1","li a1,"+n1+"\n    la a2,out1").replace("li a1,1\n    la a2,out2","li a1,"+n2+"\n    la a2,out2");
 test("5.8 actual linked separate stats object, two distinct caller returns and fresh cases",async()=>{

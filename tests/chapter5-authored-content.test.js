@@ -39,5 +39,5 @@ test("preserve #45 approved leaf and nested source and #81 explicit project/repa
  const rec=await content("stack-arguments-recursion.s");assert.match(rec,/sub s3,sp,s0\ninspect_result:/);
  const todo=await content("stats-library/stats.s"),refer=await content("stats-library/stats-reference.s");
  assert.match(todo,/# TODO/);assert.doesNotMatch(todo,/loop:/);assert.match(refer,/loop:/);
- const aggregate=await config("aggregate-layout-abi");assert.match(aggregate.integrationGate,/BLOCKED/);assert.deepEqual(aggregate.projects.a.files,["start.s","record.c"]);assert.doesNotMatch(JSON.stringify(aggregate.projects),/memset\.s/);
+ const aggregate=await config("aggregate-layout-abi");assert.match(aggregate.integrationGate,/browser multi-file/);assert.deepEqual(aggregate.projects.a.files,["start.s","record.c","memset.s"]);assert.deepEqual(aggregate.projects.a.exportFiles,aggregate.projects.a.files);assert.match(aggregate.before.join(" "),/third file supplies/);assert.match(await content("aggregate-layout/memset.s"),/^\.option norvc\n\.text\n\.globl memset\nmemset:/);
 });
