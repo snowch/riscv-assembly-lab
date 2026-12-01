@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
-import { fillSource } from "./editor-helpers.js";
+import { fillSource, openTools } from "./editor-helpers.js";
 import { setTheme } from "./theme-control.js";
 
 const reference = await readFile(new URL("../../content/opening/write-your-own-program-reference.s", import.meta.url), "utf8");
@@ -13,6 +13,8 @@ const field = (page, name) => page.locator(`[data-instruction-register="${name}"
 const badge = page => page.locator("#state-badge");
 
 async function pauseAtResult(page, value) {
+  // The broken-sum draft uses the step action; its optional result run is in Tools.
+  if (!(await page.locator("#run").isVisible())) await openTools(page,"debugger");
   await page.getByRole("button", { name: "Run to result", exact: true }).click();
   await expect(page.locator("#instruction-observation")).toContainText("Paused at inspect_result", { timeout: 45000 });
   await expect(field(page, "t2")).toHaveText(String(value));

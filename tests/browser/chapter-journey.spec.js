@@ -16,6 +16,7 @@ const stepInstruction = async (page, field, value) => {
   await expect(field).toHaveText(String(value));
 };
 const openResult = async (page, value) => {
+  if (!(await page.locator("#run").isVisible())) await openTools(page,"debugger");
   await page.locator("#run").click();
   await expect(page.locator("#instruction-observation")).toContainText("Paused at inspect_result", {timeout:45000});
   await expect(register(page,"t2")).toHaveText(String(value));
