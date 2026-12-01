@@ -78,7 +78,8 @@ export function mountPseudoLink(root,lesson){
   const linked=symbols.length===1?symbols[0]:null;
   write("pseudo-calculation",pair?"Calculated "+(group.id==="la"?"address":"target")+" (not observed): P "+address(pair.pc)+" + ("+pair.high+") + ("+pair.lower+") = "+address(pair.target)+(pair.link===null?"":" · calculated link "+address(pair.link)):"");
   write("pseudo-symbol",linked?"Actual linked symbol "+linked.name+" = "+address(linked.address)+(pair?" · "+(pair.target===linked.address?"matches calculated target":"differs from calculated target"):""):"");
-  write("pseudo-observed",observed.get(group.id)??"Awaiting actual final instruction observation for this statement.");
+  const reading=observed.get(group.id);
+  write("pseudo-observed",reading ? "Last observed after this statement · pause "+reading.pauseId+" / PC "+address(reading.pc)+" — "+reading.text : "Awaiting actual final instruction observation for this statement.");
  }
  buttons.forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.pseudoSelect;selectedRows();}));
  return next=>{
@@ -99,14 +100,14 @@ export function mountPseudoLink(root,lesson){
     const destination=reading!==null&&reading!==false&&rd?"Actual "+rd+" = "+reading:"Actual next PC "+address(pc);
     last={text:(prior?.text??address(previous.pc)).split("#")[0].trim()+(linkedWord(prior)!==null?" · word "+word(linkedWord(prior)):""),destination};
     const group=groups.find(g=>BigInt(g.rows.at(-1).linked.address)===previous.pc);
-    if(group)observed.set(group.id,group.id==="la"?"Actual t2 after pair = "+address(view.state.registers.t2):group.id==="call"?"Actual ra = "+address(view.state.registers.ra)+" · actual next PC "+address(pc):destination);
+    if(group)observed.set(group.id,{pauseId:view.pauseId,pc,text:group.id==="la"?"Actual t2 after pair = "+address(view.state.registers.t2):group.id==="call"?"Actual ra = "+address(view.state.registers.ra)+" · actual next PC "+address(pc):destination});
    }
    previous={pc,row,pauseId:view.pauseId};
   }
   $("pseudo-live").hidden=false;
   write("pseudo-status",info?.correspondence?.applicable?"Same successful build: ELF64 object (ET_REL) and linked executable.":info?.correspondence?.reason??build.objectInspectionError??"Object correspondence unavailable; generic linked state only.");
   write("pseudo-section",info?.type==="ET_REL"?".text section offsets; object size "+build.objectBytes+" bytes.":"Object metadata unavailable.");
-  write("pseudo-current",row?"Actual next PC "+address(pc)+" · "+row.text+" · linked bytes "+(row.bytes??"unavailable"):"Actual PC "+address(pc));
+  write("pseudo-current","Actual paused state · pause "+view.pauseId+" · "+(row?"Actual next PC "+address(pc)+" · "+row.text+" · linked bytes "+(row.bytes??"unavailable"):"Actual PC "+address(pc)));
   fillTable("pseudo-registers",lesson.observe.map(reg=>[reg==="zero"?"x0":reg,signed(view.state,reg)??"—",view.state.registers[reg]!=null?address(u64(BigInt(view.state.registers[reg]))):"—"]));
   selectedRows();
   const checkpoint=build.symbols?.find(s=>s.name==="inspect_result");

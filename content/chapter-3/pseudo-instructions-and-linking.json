@@ -35,7 +35,7 @@
     "includeResult": true
   },
   "before": [
-    "The assembler conveniences LI, LA and CALL may emit several machine instructions. This program disables compressed instructions, relaxation and PIC/GOT expansion so the relevant instruction pairs remain visible."
+    "LI, LA and CALL are assembler shortcuts. One source line can become several machine instructions. For this example we ask the assembler and linker to keep those instruction pairs visible. Chapter VI explains why they may change."
   ],
   "firstRun": "Choose Start debugging before the first LI. Step each linked machine instruction, not one source line per step. Compare the selected source statement with actual linked bytes; select Object before link to inspect the actual object from this same build.",
   "firstObservation": "With the starter, the first LI writes 2047 and the second finishes at 2048. After both LA instructions t2 contains the actual linked address of datum_a, not 17. CALL writes the actual inspect_result address to ra and jumps to add_one. Step ADDI and RET; t0=2048, t1=2048, t2=address of datum_a, ra=inspect_result, x0=0. Continue to actual exit; stdout is normally empty.",
@@ -44,7 +44,7 @@
     "The assembler puts machine instructions and symbols in an object file. When an address is not yet final, it leaves a relocation record: information the linker uses to adjust specified instruction bits after deciding where sections and symbols belong. An object offset is relative to its section, not the final address where the CPU executes. Object bytes are not the running executable.",
     "LA constructs an address. Here the assembler emits AUIPC and ADDI that work together. The high relocation refers to the data symbol; the low relocation refers to the location of the paired AUIPC so the linker can find the matching high relocation. Step both linked instructions. Their contributions are the actual AUIPC PC plus the sign-extended high value and the signed low value, modulo XLEN.",
     "CALL is an assembler convenience for jumping to a routine and retaining a return address in ra. Here the assembler emits AUIPC and JALR. The linker resolves their offset to add_one. RET is shorthand for JALR x0,0(ra). Observe the actual next PC and saved link. The return address is the address after JALR, not after the first instruction of the pair. We will learn the calling convention and stack later.",
-    "The source text does not execute directly. The CPU fetches linked instruction bytes. The assembler and linker have already done their work. Other builds may produce shorter equivalent encodings; here relaxation and compressed instructions are disabled."
+    "The source text does not execute directly. The CPU fetches linked instruction bytes. The assembler and linker have already done their work. Other builds may choose shorter equivalent instructions; Chapter VI explains why."
   ],
   "experiment": {
     "task": "Change only the first LI to 2048, −2048 and −2049. Build and inspect its actual emitted rows; step through the entire sequence. Compare the final constant and linked locations: the pinned toolchain emits 2, 1 and 2 instructions respectively. Later addresses may move; do not reuse an old build’s addresses.",

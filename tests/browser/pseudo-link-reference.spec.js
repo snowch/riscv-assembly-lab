@@ -32,9 +32,14 @@ for(const viewport of sizes)test("3.5 actual linked LI LA CALL and object select
  await expect(id(p,"pseudo-linked-rows")).toContainText("0x7ff00293");
  await expect(p.locator(".build-toolbar button.primary:visible")).toHaveText("Step instruction");
  const pc=await current(p).textContent();
+ const link=p.getByRole("link",{name:"Detailed actual observations",exact:true});
+ await expect(link).toHaveAttribute("href","#number-observation");
+ await link.click();await expect(id(p,"number-observation")).toBeFocused();
+ await link.press("Enter");await expect(id(p,"number-observation")).toBeFocused();
+ await expect(id(p,"number-observation").getByRole("group",{name:"Select a source statement"})).toBeVisible();
  await choose(p,"second");await expect(id(p,"pseudo-linked-rows").locator("tr")).toHaveCount(2);
  await expect(id(p,"pseudo-linked-rows")).toContainText("0x00001337");await expect(id(p,"pseudo-linked-rows")).toContainText("0x8003031b");
- await id(p,"pseudo-object").locator("summary").click();
+ await id(p,"pseudo-object").locator(":scope > summary").click();
  await expect(id(p,"pseudo-object-rows")).toContainText("None");await expect(id(p,"pseudo-section")).toContainText("object size");
  await choose(p,"la");await expect(id(p,"pseudo-object-rows")).toContainText("R_RISCV_PCREL_HI20");await expect(id(p,"pseudo-object-rows")).toContainText("datum_a");await expect(id(p,"pseudo-object-rows")).toContainText("R_RISCV_PCREL_LO12_I");
  await expect(id(p,"pseudo-object-rows")).toContainText("0x00000397");await expect(id(p,"pseudo-calculation")).toContainText("Calculated address (not observed)");await expect(id(p,"pseudo-symbol")).toContainText("Actual linked symbol datum_a = 0x");await expect(id(p,"pseudo-symbol")).toContainText("matches calculated target");await expect(id(p,"pseudo-observed")).toContainText("Awaiting actual");
@@ -44,20 +49,45 @@ for(const viewport of sizes)test("3.5 actual linked LI LA CALL and object select
  await id(p,"focus-source").click();await expect(id(p,"source")).toHaveValue(starter);await expect(id(p,"pseudo-object-rows")).toContainText("add_one");await id(p,"focus-source").click();
  await step(p);await expect(destination(p)).toContainText("Actual t0 = 2047");
  await step(p);await step(p);await expect(destination(p)).toContainText("Actual t1 = 2048");
- await choose(p,"la");await step(p);await step(p);await expect(id(p,"pseudo-observed")).toContainText("Actual t2 after pair = 0x");await capture("la-result");
+ await choose(p,"la");await step(p);await step(p);await expect(id(p,"pseudo-observed")).toContainText("Actual t2 after pair = 0x");
+ const laReading=await id(p,"pseudo-observed").textContent();
+ expect(laReading).toMatch(/^Last observed after this statement · pause \d+ \/ PC 0x[0-9a-f]+/);
+ await capture("la-result");
  await choose(p,"call");await step(p);await step(p);await expect(id(p,"pseudo-observed")).toContainText("Actual ra = 0x");await expect(id(p,"pseudo-observed")).toContainText("actual next PC");await expect(current(p)).toContainText("addi");
  await step(p);await step(p);await expect(destination(p)).toContainText("Actual t0 = 2048 · t1 = 2048");
  await expect.poll(()=>p.evaluate(()=>{const a=document.querySelector(".build-toolbar .primary").getBoundingClientRect(),e=document.querySelector("#source-editor").getBoundingClientRect(),r=document.querySelector('[data-live-step="destination"]').getBoundingClientRect();return a.top>=0&&a.bottom<=innerHeight&&r.top>=0&&r.bottom<=innerHeight&&Math.min(e.bottom,innerHeight)-Math.max(e.top,0)>=60;})).toBe(true);
  const geometry=await p.evaluate(()=>{const e=document.querySelector("#source-editor").getBoundingClientRect(),a=document.querySelector(".build-toolbar").getBoundingClientRect(),r=document.querySelector("#chapter-live-step").getBoundingClientRect();return {sourceActionGap:a.top-e.bottom,feedbackGap:r.top-a.bottom,overflow:document.documentElement.scrollWidth-innerWidth};});
  expect(Math.abs(geometry.sourceActionGap)).toBeLessThanOrEqual(16);expect(Math.abs(geometry.feedbackGap)).toBeLessThanOrEqual(16);expect(geometry.overflow).toBeLessThanOrEqual(0);
  console.log("PSEUDO",JSON.stringify({viewport,geometry,actual:await destination(p).textContent(),call:await id(p,"pseudo-observed").textContent()}));
- await capture("result");await id(p,"continue").click();await expect(badge(p)).toHaveText("Finished",{timeout:45000});await expect(id(p,"pseudo-live")).toBeHidden();await expect(id(p,"pseudo-linked-rows").locator("tr")).toHaveCount(0);
+ await capture("result");
+ await choose(p,"la");await expect(id(p,"pseudo-observed")).toHaveText(laReading);
+ const liveText=await id(p,"pseudo-current").textContent();
+ expect(Number(liveText.match(/Actual paused state · pause (\d+)/)[1])).toBeGreaterThan(Number(laReading.match(/pause (\d+)/)[1]));
+ await id(p,"pseudo-observed").scrollIntoViewIfNeeded();await capture("history");
+ await id(p,"continue").click();await expect(badge(p)).toHaveText("Finished",{timeout:45000});await expect(id(p,"pseudo-live")).toBeHidden();await expect(id(p,"pseudo-linked-rows").locator("tr")).toHaveCount(0);
+});
+test("3.5 repeated linked LA PC records a new actual pause identity",async({page:p})=>{
+ test.setTimeout(120000);await p.goto(route);
+ const edited=starter.replace("_start:\n","_start:\n    addi t3,x0,2\n")
+  .replace("    la t2,datum_a","again:\n    la t2,datum_a")
+  .replace("inspect_result:","    addi t3,t3,-1\n    bne t3,x0,again\ninspect_result:");
+ await fillSource(p,edited);await debug(p);
+ await step(p);await step(p);await step(p);await choose(p,"la");
+ await step(p);await step(p);
+ const reading=await id(p,"pseudo-observed").textContent();
+ const first=reading.match(/pause (\d+) \/ PC (0x[0-9a-f]+)/);
+ expect(first).toBeTruthy();
+ for(let i=0;i<8;i++)await step(p);
+ const secondReading=await id(p,"pseudo-observed").textContent();
+ const second=secondReading.match(/pause (\d+) \/ PC (0x[0-9a-f]+)/);
+ expect(second).toBeTruthy();expect(second[2]).toBe(first[2]);expect(Number(second[1])).toBeGreaterThan(Number(first[1]));
+ await id(p,"stop").click();await expect(id(p,"pseudo-observed")).toHaveText("");
 });
 test("3.5 edited actual build, independent result, linker error and stale clearing",async({page:p})=>{
  test.setTimeout(150000);await p.goto(route);
  const edited=sourceFor(fresh[0]),example=sourceFor({...fresh[0],second:2048});await fillSource(p,example);await debug(p);
  await expect(id(p,"pseudo-linked-rows").locator("tr")).toHaveCount(2);
- await choose(p,"la");await id(p,"pseudo-object").locator("summary").click();await expect(id(p,"pseudo-object-rows")).toContainText("datum_b");
+ await choose(p,"la");await id(p,"pseudo-object").locator(":scope > summary").click();await expect(id(p,"pseudo-object-rows")).toContainText("datum_b");
  await choose(p,"call");await expect(id(p,"pseudo-object-rows")).toContainText("add_two");await id(p,"stop").click();await expect(id(p,"pseudo-live")).toBeHidden();
  await p.locator('[data-chapter-draft="exercise"]').first().click();await fillSource(p,edited);
  await expect(p.getByRole("button",{name:"Run to result",exact:true})).toBeVisible();await p.getByRole("button",{name:"Run to result",exact:true}).click();await pause(p);
@@ -83,6 +113,6 @@ test("3.5 saved release inspects actual object and linked words offline",async({
  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));const base="http://127.0.0.1:"+server.address().port;
  try{
   await p.goto(base+"/");await id(p,"app-status-open").click();await id(p,"download-update").click();await expect(id(p,"version-status")).toContainText("Downloaded and ready",{timeout:120000});await context.setOffline(true);
-  await p.goto(base+route);await p.getByRole("button",{name:"Start debugging",exact:true}).click();await expect(id(p,"runner-intro")).toBeVisible();await id(p,"runner-intro").locator("[data-continue]").click();await pause(p);await choose(p,"la");await id(p,"pseudo-object").locator("summary").click();await expect(id(p,"pseudo-object-rows")).toContainText("R_RISCV_PCREL_HI20");await expect(id(p,"pseudo-symbol")).toContainText("datum_a");await step(p);await expect(destination(p)).toContainText("Actual t0 = 2047");await id(p,"stop").click();
+  await p.goto(base+route);await p.getByRole("button",{name:"Start debugging",exact:true}).click();await expect(id(p,"runner-intro")).toBeVisible();await id(p,"runner-intro").locator("[data-continue]").click();await pause(p);await choose(p,"la");await id(p,"pseudo-object").locator(":scope > summary").click();await expect(id(p,"pseudo-object-rows")).toContainText("R_RISCV_PCREL_HI20");await expect(id(p,"pseudo-symbol")).toContainText("datum_a");await step(p);await expect(destination(p)).toContainText("Actual t0 = 2047");await id(p,"stop").click();
  }finally{await context.setOffline(false);server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 });
