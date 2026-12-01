@@ -1,0 +1,123 @@
+{
+  "id": "stack-arguments-recursion",
+  "module": "chapter-5",
+  "title": "Stack arguments and bounded recursion",
+  "summary": "Follow the ninth integer argument and actual recursively allocated stack frames.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "sp",
+    "ra",
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "a0"
+  ],
+  "result": "s2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "sp",
+    "ra",
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "a0"
+  ],
+  "foldSource": true,
+  "before": [
+    "The integer ABI uses a0–a7 for the first eight simple integer arguments. Additional XLEN-sized arguments start at the caller's stack pointer at the call boundary. Keep sp 16-byte aligned. Each recursive invocation needs its own saved return address and local state. The base case returns without another call."
+  ],
+  "firstRun": "Trace the first call to ninth_plus_first, observing the caller's allocated 16 bytes and actual ninth argument at sp+0. Then trace factorial through each allocation, saved n/ra, base, unwind and result.",
+  "firstObservation": "The starter gives s1=16, s2=120, s3=0 at inspect_result after subtraction. n=5 gives five allocated frames, deepest sp=S-80; the base case allocates none. Observe actual returns and restore sp=S.",
+  "explanation": [
+    "The ninth argument occupies the first eight bytes of the caller’s 16-byte area; the second slot is unspecified.",
+    "Each positive n saves its own n and ra before recursively calling factorial. On unwind, load the saved n, multiply, restore ra and deallocate. n is constrained to 0..12; no stack overflow experiment."
+  ],
+  "experiment": {
+    "task": "Change n to a fresh bounded input and trace actual frame depth, initial and final sp and returned product.",
+    "hint": "The n=0 base case returns one without allocating a frame."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Repair two independent faults",
+      "sourceFile": "stack-arguments-recursion-exercise.s",
+      "task": "Repair ninth_plus_first to use the loaded ninth argument and the factorial base value. Edit visible first/ninth/n inputs for each row and compare actual s1/s2/s3, returns and stack balance.",
+      "hints": [
+        "The ninth argument was loaded into t0.",
+        "0! is 1."
+      ],
+      "caseColumns": [
+        "First",
+        "Ninth",
+        "n",
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "cases": [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "-5",
+          "9",
+          "1",
+          "4",
+          "1",
+          "0"
+        ],
+        [
+          "3",
+          "-8",
+          "2",
+          "-5",
+          "2",
+          "0"
+        ],
+        [
+          "15",
+          "11",
+          "6",
+          "26",
+          "720",
+          "0"
+        ],
+        [
+          "-1",
+          "-7",
+          "10",
+          "-8",
+          "3628800",
+          "0"
+        ],
+        [
+          "2",
+          "100",
+          "12",
+          "102",
+          "479001600",
+          "0"
+        ]
+      ]
+    }
+  },
+  "chapterStartBreakpoint": {
+    "instruction": "jal ra,ninth_plus_first",
+    "label": "Before ninth-argument call",
+    "includeResult": true
+  }
+}

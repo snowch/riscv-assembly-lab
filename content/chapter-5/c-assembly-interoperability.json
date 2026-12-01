@@ -1,0 +1,113 @@
+{
+  "id": "c-assembly-interoperability",
+  "module": "chapter-5",
+  "title": "Call assembly from C, and C from assembly",
+  "summary": "Build two complete multi-file projects and observe the actual integer ABI.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "a0",
+    "a1",
+    "sp",
+    "ra",
+    "s1"
+  ],
+  "result": "s1",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "a0",
+    "a1",
+    "sp",
+    "ra",
+    "s1"
+  ],
+  "foldSource": true,
+  "before": [
+    "An object file contains code and symbols. The linker connects the caller to the named function. The integer ABI lets independently compiled C and assembly agree about arguments, return values and preserved registers. The compiler chooses its instruction sequence; inspect what this actual build emitted."
+  ],
+  "firstRun": "Build each complete project, trace actual a0/a1 at the entry of the linked function, and observe the real return value and s1. Compare the actual emitted instructions, not an assumed C prologue.",
+  "firstObservation": "Each starter gives s1=24. At the linked call boundaries a0=7, a1=5; the assembly or C add returns 12 and the caller's calculation doubles it.",
+  "explanation": [
+    "Project A has start.s, calculate.c and add.s. Project B has start.s and add.c. All files are editable and must be explicitly included in the link.",
+    "The source is standard small integer C without signed overflow and no stdlib. Do not invent C source line mapping. Show exact assembler/compiler/link invocation and actual objects/symbols."
+  ],
+  "experiment": {
+    "task": "In project B change c_add call to c_missing; inspect the real linker diagnostic, then repair. In both exercises repair the faulty subtract and test the fresh inputs.",
+    "hint": "Names connect independently compiled functions."
+  },
+  "chapterDrafts": {},
+  "projects": {
+    "a": {
+      "title": "C calls assembly",
+      "folder": "interop-c-calls-asm",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "calculate.c",
+        "add.s"
+      ],
+      "exerciseReplacements": {
+        "add.s": "add-exercise.s"
+      }
+    },
+    "b": {
+      "title": "Assembly calls C",
+      "folder": "interop-asm-calls-c",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "add.c"
+      ],
+      "exerciseReplacements": {
+        "add.c": "add-exercise.c"
+      }
+    }
+  },
+  "projectCases": {
+    "columns": [
+      "a",
+      "b",
+      "Expected s1"
+    ],
+    "rows": [
+      [
+        "0",
+        "9",
+        "18"
+      ],
+      [
+        "-4",
+        "2",
+        "-4"
+      ],
+      [
+        "13",
+        "13",
+        "52"
+      ],
+      [
+        "-100",
+        "-20",
+        "-240"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "123456",
+        "654321",
+        "1555554"
+      ]
+    ]
+  },
+  "integrationGate": "Pinned multi-object technical tests only; visible project editor and actual browser build/link/export capability required before activation."
+}
