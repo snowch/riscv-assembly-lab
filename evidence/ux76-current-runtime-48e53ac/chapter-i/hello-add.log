@@ -1,0 +1,4 @@
+  ✓  1 [phone] › tests/browser/add-reference.spec.js:138:1 › complete ADD, real state and separately controlled conceptual model (31.6s)
+  ✓  2 [phone] › tests/browser/hello-output-controller.spec.js:40:1 › common output-only configuration runs the exact complete source, automatically completes only on fresh finished stdout (13.3s)
+  ✓  3 [phone] › tests/browser/hello-output-controller.spec.js:127:1 › current Hello reading snapshot restores genuine earlier output, latest draft and undo without a new completion (11.6s)
+  3 passed (57.7s)

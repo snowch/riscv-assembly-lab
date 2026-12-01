@@ -1,0 +1,3 @@
+  ✓  1 [phone] › tests/browser/number-readings.spec.js:49:1 › 2.1 scratch notation toggles do not change the genuine program; separate exercise draft (13.5s)
+  ✓  2 [phone] › tests/browser/number-readings.spec.js:94:1 › 2.2 model stages, actual 64-bit signed readings, comparison and independent exercise (23.8s)
+  2 passed (38.7s)

@@ -1,0 +1,19 @@
+CH3 {"route":"read-add-bits","viewport":null,"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":14},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":483},"actual":"Live machine step\n\nNext instruction at PC 0x10018 · addi a0,zero,0 · word 0x00000513\n\nExecuted: ADD at 0x10014 · word 0x006283b3\n\nActual t2 = 16\n\nThe current PC is now at ADDI. The captured ADD's bytes remain below.\n\nDetailed actual observations"}
+  ✓   1 [phone] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-add-bits (5.3s)
+CH3 {"route":"read-immediate-offsets","viewport":null,"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":14},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":483},"actual":"Live machine step\n\nNext instruction at PC 0x10010 · ld t2,-8(t0) · word 0xff82b383\n\nExecuted: ADDI at 0x1000c · word 0xffc00313\n\nActual t1 = -4\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   2 [phone] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-immediate-offsets (5.5s)
+CH3 {"route":"read-pc-relative-offsets","viewport":null,"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":12},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":507},"actual":"Live machine step\n\nNext instruction at PC 0x10020 · jal t2,10028 <inspect_result> · word 0x008003ef\n\nExecuted: BEQ at 0x10010 · word 0x00028863\n\nNo destination register; actual next PC 0x10020 (matches decoded target)\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   3 [phone] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-pc-relative-offsets (6.6s)
+CH3 {"route":"read-upper-immediates","viewport":null,"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":13},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":506},"actual":"Live machine step\n\nNext instruction at PC 0x10014 · auipc t1,0x1 · word 0x00001317\n\nExecuted: LUI at 0x10010 · word 0x123462b7\n\nActual t0 = 305422336\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   4 [phone] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-upper-immediates (5.6s)
+  ✓   5 [phone] › tests/browser/chapter3-reference.spec.js:137:1 › Editing current source clears both actual executed and next words (5.0s)
+  ✓   6 [phone] › tests/browser/encoding-add.spec.js:38:1 › actual linked R-format fields, keyboard selection, genuine step and unsupported SUB (19.4s)
+  ✓   7 [phone] › tests/browser/encoding-add.spec.js:72:1 › changed destination, fresh independent draft, exact export/import and persistence (15.9s)
+  ✓   9 [phone] › tests/browser/encoding-bj.spec.js:35:1 › actual B and J scattered words, next PCs, links and error recovery (19.0s)
+  ✓  10 [phone] › tests/browser/encoding-bj.spec.js:49:1 › independent draft exact export/import and same-source folding (10.0s)
+  ✓  12 [phone] › tests/browser/encoding-is.spec.js:33:1 › actual I and S linked bytes, signed fragments, observed readbacks and source recovery (23.2s)
+  ✓  13 [phone] › tests/browser/encoding-is.spec.js:59:1 › independent draft isolates edits and exports exact complete source for actual Playground run (6.0s)
+  ✓  15 [phone] › tests/browser/encoding-u.spec.js:35:1 › actual U fields, sign bit, each destination, shifted PC and diagnostic recovery (22.6s)
+  ✓  16 [phone] › tests/browser/encoding-u.spec.js:48:1 › fresh repair source, exact export/import and same-source folding (6.3s)
+  4 skipped
+  13 passed (2.5m)
