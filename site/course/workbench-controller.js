@@ -858,6 +858,7 @@ export function createWorkbench(
           const target = lesson.id === "add-inside-processor"
             ? $("add-immediate")?.hidden ? $("add-observation") : $("add-immediate")
             : document.querySelector("#number-step-summary:not([hidden])")
+              ?? document.querySelector("#chapter-live-step[data-opening-summary]:not([hidden]) [data-live-step=current]:not([hidden])")
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=destination]:not([hidden])")
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=current]")
               ?? $("number-observation");

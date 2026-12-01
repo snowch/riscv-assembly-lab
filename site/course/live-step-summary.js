@@ -23,13 +23,48 @@ export function renderLiveStepSummary(data=null){
 }
 export function liveStepSummaryMarkup(mode){
   const jump=mode==="jump";
+  const opening=["machine","instruction","independent","program"].includes(mode);
   const target = ({machine:"#machine-state",instruction:"#instruction-state",independent:"#instruction-state",program:"#program-state"})[mode] ?? (jump?"#jump-history":"#number-observation");
-  return `<section id="chapter-live-step" hidden aria-labelledby="chapter-live-step-heading">
-    <h3 id="chapter-live-step-heading">${["machine","instruction","independent","program"].includes(mode)?"Live machine observation":"Live machine step"}</h3>
-    <div class="live-step-current"><p data-live-step="current"></p><p data-live-step="inputs"></p></div>
-    <div class="live-step-last" aria-live="polite" aria-atomic="true"><p data-live-step="last"></p><p data-live-step="destination"></p></div>
+  const current='<div class="live-step-current"><p data-live-step="current"></p><p data-live-step="inputs"></p></div>';
+  const result='<div class="live-step-last" aria-live="polite" aria-atomic="true"><p data-live-step="last"></p><p data-live-step="destination"></p></div>';
+  return `<section id="chapter-live-step" hidden aria-labelledby="chapter-live-step-heading"${opening?' data-opening-summary':""}>
+    <h3 id="chapter-live-step-heading">${opening?"Live machine observation":"Live machine step"}</h3>
+    ${opening?result+"\n    "+current:current+"\n    "+result}
     <p data-live-step="interpretation"></p><a href="${target}">${jump ? "Jump history" : "Detailed actual observations"}</a>${mode==="multiply"?'<a href="#multiply-evidence" hidden>View product halves</a>':mode==="division"?'<a href="#division-evidence" hidden>View quotient and remainder pairs</a>':""}
   </section>`;
+}
+
+// A disclosure in the existing detailed observation, not a second inspector.
+// Only the real consecutive paused snapshots confirmed by the worker trace
+// can supply previous/current readings.
+export function openingStepDetailMarkup(){
+  return `<details id="opening-step-detail" hidden><summary>Previous and current observed register values</summary>
+    <p id="opening-step-detail-instruction"></p>
+    <p>Previous contents are what was held before this instruction, not necessarily initialized values or inputs. Values are shown as signed decimal.</p>
+    <table><thead><tr><th scope="col">Register</th><th scope="col">Previous</th><th scope="col">Current</th></tr></thead><tbody id="opening-step-detail-rows"></tbody></table>
+    <p id="opening-step-detail-unchanged" hidden>No displayed register changed during this single step.</p>
+  </details>`;
+}
+function renderOpeningStepDetail(data=null){
+  const detail=document.getElementById("opening-step-detail");
+  if(!detail)return;
+  detail.hidden=!data;
+  detail.querySelector("#opening-step-detail-instruction").textContent=data?.instruction??"";
+  const rows=detail.querySelector("#opening-step-detail-rows");
+  rows.replaceChildren(...(data?.rows??[]).map(([name,before,after])=>{
+    const row=document.createElement("tr");
+    row.dataset.register=name;
+    const heading=document.createElement("th");
+    heading.scope="row";heading.textContent=name;
+    row.append(heading);
+    for(const [kind,value] of [["previous",before],["current",after]]){
+      const cell=document.createElement("td"),code=document.createElement("code");
+      code.dataset.stepReading=kind;code.textContent=value;cell.append(code);row.append(cell);
+    }
+    return row;
+  }));
+  detail.querySelector("table").hidden=!data||data.rows.length===0;
+  detail.querySelector("#opening-step-detail-unchanged").hidden=!data||data.rows.length>0;
 }
 
 // Opening lessons reuse the compact live observation, using consecutive
@@ -49,6 +84,7 @@ export function createOpeningStepObserver(lessonId) {
     }
     if (!build || view.busy || !view.paused || !view.state || view.pc == null) {
       if (!view.busy) previous = last = null;
+      renderOpeningStepDetail();
       renderLiveStepSummary(valid && lessonId === "program-structure" && view.badge === "Finished" && view.output
         ? {current:"Program finished", destination:"Actual output: " + view.output.trimEnd()} : null);
       return;
@@ -65,19 +101,30 @@ export function createOpeningStepObserver(lessonId) {
     const sourceLine = instruction?.sourceLine;
     const mapped = sourceLine && view.buildSource?.split("\n")[sourceLine-1]?.trim();
     const machine = lessonId === "meet-the-machine";
-    const input = registers.filter(name=>!machine||!last||name!=="zero").map(name=> (name==="zero"?"x0":name)+" = "+read(view.state,name)).join(" · ");
+    // Incoming temporary contents belong in the detailed register display,
+    // not ahead of the beginner's actual observed result. Syscall parameters
+    // and the independent sum's current input registers remain meaningful.
+    const relevantCurrent = lessonId==="program-structure" || lessonId==="write-your-own-program";
+    const currentNames=registers.filter(name=>!last?.changed.includes(name)&&!(lessonId==="write-your-own-program"&&name==="t2"));
+    const input = relevantCurrent && currentNames.length
+      ? "Current registers: "+currentNames.map(name=>name+" = "+read(view.state,name)).join(" · ")
+      : machine&&!last ? "x0 = "+read(view.state,"zero") : "";
     const previousInstruction = last && build.disassembly?.find(item=>BigInt(item.address)===last.before.pc);
     const checkpoint = lessonId === "write-your-own-program" && linkedInstruction(build,"inspect_result");
     const result = checkpoint && BigInt(checkpoint.address) === pc;
     let destination = result ? "Actual t2 = " + read(view.state,"t2") : last?.changed.length
-      ? last.changed.map(name=>name+" "+read(last.before.state,name)+" → "+read(view.state,name)).join(" · ")
+      ? "Actual "+last.changed.map(name=>(name==="zero"?"x0":name)+" = "+read(view.state,name)).join(" · ")
       : last ? "No displayed register changed." : "";
     if (machine && last) destination += " · x0 = " + read(view.state,"zero");
     if (lessonId === "program-structure" && view.output)
       destination += (destination ? "\n" : "") + "Actual output: " + view.output.trimEnd();
+    renderOpeningStepDetail(last?{
+      instruction:"Executed: "+(previousInstruction?.text??address(last.before.pc)),
+      rows:last.changed.map(name=>[name==="zero"?"x0":name,read(last.before.state,name),read(view.state,name)]),
+    }:null);
     renderLiveStepSummary({
-      current: "PC " + address(pc) + " · " + (instruction?.text ?? "See linked instructions"),
-      inputs: mapped && lessonId !== "meet-the-machine" ? "Source line " + sourceLine + ": " + mapped + (instruction.bytes ? " · bytes " + instruction.bytes : "") : "",
+      current: "Next instruction at PC " + address(pc) + " · " + (instruction?.text ?? "See linked instructions"),
+      inputs: mapped && lessonId !== "meet-the-machine" ? "Next source line " + sourceLine + ": " + mapped + (instruction.bytes ? " · linked bytes " + instruction.bytes : "") : "",
       last: last ? "Executed: " + (previousInstruction?.text ?? address(last.before.pc)) : "",
       destination,
       interpretation: input,
