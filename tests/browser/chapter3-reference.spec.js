@@ -70,3 +70,19 @@ for(const [route,from,to,word,field,result] of cases)for(const viewport of viewp
  console.log("CH3",JSON.stringify({route,viewport,initial,geometry,actual:await summary.innerText()}));
  await capture("result");await page.locator("#stop").click();await expect(summary).toBeHidden();await expect(page.locator("#encoding-word")).toHaveText("—");await expect(current).toHaveText("");await expect(executed).toHaveText("");
 });
+
+test("Editing current source clears both actual executed and next words",async({page},info)=>{
+ test.skip(matrix&&info.project.name!=="desktop","One explicit matrix project");
+ test.setTimeout(120000);
+ await page.goto("/lessons/read-add-bits/");
+ const source=await page.locator("#source").inputValue();
+ const summary=page.locator("#chapter-live-step"),current=summary.locator('[data-live-step="current"]'),executed=summary.locator('[data-live-step="last"]');
+ const badge=page.locator("#state-badge");
+ await page.getByRole("button",{name:"Start debugging",exact:true}).click();await expect(badge).toHaveText("Paused",{timeout:45000});
+ await expect(current).toContainText("word 0x006283b3");
+ await page.getByRole("button",{name:"Step instruction",exact:true}).click();
+ await expect(badge).toHaveText("Paused",{timeout:45000});
+ await expect(executed).toContainText("word 0x006283b3");await expect(current).toContainText("word 0x00000513");
+ await fillSource(page,source.replace("addi t1, x0, 5","addi t1, x0, 9"));
+ await expect(summary).toBeHidden();await expect(current).toHaveText("");await expect(executed).toHaveText("");await expect(page.locator("#encoding-word")).toHaveText("—");
+});
