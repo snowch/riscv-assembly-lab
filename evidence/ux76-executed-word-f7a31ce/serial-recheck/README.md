@@ -1,0 +1,1 @@
+Exact head f7a31cee61033fe5c161f22f851f4679f7052afb; one worker, all four previously watchdog-failed upper-immediate viewport cases passed without source, assertion or watchdog changes. Combined 32/32 distinct matrix cases across prior run and serial recheck; full CI and independent review still required.

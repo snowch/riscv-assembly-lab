@@ -1,0 +1,5 @@
+  ✓  1 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-upper-immediates 360 light (5.6s)
+  ✓  2 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-upper-immediates 360 dark (5.2s)
+  ✓  3 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-upper-immediates 768 light (5.2s)
+  ✓  4 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-upper-immediates 768 dark (5.3s)
+  4 passed (22.3s)
