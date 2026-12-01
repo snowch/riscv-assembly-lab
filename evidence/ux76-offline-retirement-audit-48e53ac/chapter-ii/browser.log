@@ -1,0 +1,11 @@
+  ✘  1 [desktop] › tests/browser/navigation-contrast.spec.js:162:1 › Chapter II source and debugger controls keep contrast during actual theme changes (2.0m)
+  ✓  2 [desktop] › tests/browser/navigation-contrast.spec.js:192:1 › packaged release theme controls keep special-template navigation contrast (5.0s)
+  ✓  3 [desktop] › tests/browser/source-folding.spec.js:276:1 › offline release opens the unvisited lesson and steps the complete folded source (12.8s)
+    [31mTest timeout of 120000ms exceeded.[39m
+    Error: locator.click: Test timeout of 120000ms exceeded.
+    [2m  - waiting for locator('#debug')[22m
+    [2m      - element is not visible[22m
+    [2m      - element is not visible[22m
+    [2m        - element is not visible[22m
+  1 failed
+  2 passed (2.3m)

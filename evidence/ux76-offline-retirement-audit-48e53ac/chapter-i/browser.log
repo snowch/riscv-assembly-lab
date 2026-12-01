@@ -1,0 +1,16 @@
+  ✓  1 [desktop] › tests/browser/navigation-contrast.spec.js:192:1 › packaged release theme controls keep special-template navigation contrast (5.1s)
+  ✓  2 [desktop] › tests/browser/program-transfer.spec.js:82:1 › transfer the actual lesson file, observe the project and persist a separate edited copy (24.4s)
+  ✓  3 [desktop] › tests/browser/program-transfer.spec.js:158:1 › import dismissal restores focus without interrupting a new source edit (2.0s)
+  ✓  4 [desktop] › tests/browser/program-transfer.spec.js:223:1 › transfer and independent source execution work from the saved offline release (12.2s)
+  ✓  5 [desktop] › tests/browser/program-transfer.spec.js:266:1 › optional Pico 2 scope is truthful, accessible and fits every review width (2.7s)
+TRANSFER_GEOMETRY {"width":360,"height":800,"headerHeight":115.875,"action":[571.421875,627.515625],"overflow":0,"referenceHeader":115.875,"theme":"light","sourceExact":true}
+TRANSFER_GEOMETRY {"width":360,"height":800,"headerHeight":115.875,"action":[571.421875,627.515625],"overflow":0,"referenceHeader":115.875,"theme":"dark","sourceExact":true}
+TRANSFER_GEOMETRY {"width":768,"height":1024,"headerHeight":122.375,"action":[397.75,425.796875],"overflow":0,"referenceHeader":122.375,"theme":"light","sourceExact":true}
+TRANSFER_GEOMETRY {"width":768,"height":1024,"headerHeight":122.375,"action":[397.75,425.796875],"overflow":0,"referenceHeader":122.375,"theme":"dark","sourceExact":true}
+TRANSFER_GEOMETRY {"width":1024,"height":900,"headerHeight":70.375,"action":[349.015625,377.0625],"overflow":0,"referenceHeader":70.375,"theme":"light","sourceExact":true}
+TRANSFER_GEOMETRY {"width":1024,"height":900,"headerHeight":70.375,"action":[349.015625,377.0625],"overflow":0,"referenceHeader":70.375,"theme":"dark","sourceExact":true}
+TRANSFER_GEOMETRY {"width":1440,"height":1000,"headerHeight":70.375,"action":[355.34375,383.390625],"overflow":0,"referenceHeader":70.375,"theme":"light","sourceExact":true}
+TRANSFER_GEOMETRY {"width":1440,"height":1000,"headerHeight":70.375,"action":[355.34375,383.390625],"overflow":0,"referenceHeader":70.375,"theme":"dark","sourceExact":true}
+  ✓  6 [desktop] › tests/browser/program-transfer.spec.js:281:1 › transfer uses compact course navigation and downloads the actual complete source at each viewport (4.4s)
+  ✓  7 [desktop] › tests/browser/source-folding.spec.js:276:1 › offline release opens the unvisited lesson and steps the complete folded source (13.0s)
+  7 passed (1.1m)
