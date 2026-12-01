@@ -439,6 +439,7 @@ onmessage = async ({ data }) => {
       bytes: built.elf.length,
       ...(bareMetal || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
       objectBytes: built.objectBytes,
+      ...(lesson.inspectObject ? {objectInspection:built.objectInspection,objectInspectionError:built.objectInspectionError,elf:built.elf} : {}),
       elfMetadata: built.elfMetadata,
       diagnostics: built.diagnostics,
       program: built.program,

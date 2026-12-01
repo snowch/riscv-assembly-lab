@@ -48,9 +48,11 @@ export async function buildLesson(
   const linked = await disassemble(
     built.elf, program.source, fragment, factories.objdump, assets.objdump, lesson, elf,
   );
-  const objectInspection = lesson.inspectObject === true
-    ? await inspectObjectBuild(built.object, program.source, linked.disassembly, elf, factories.objdump, assets.objdump)
-    : undefined;
+  let objectInspection, objectInspectionError;
+  if(lesson.inspectObject===true){
+    try { objectInspection=await inspectObjectBuild(built.object,program.source,linked.disassembly,elf,factories.objdump,assets.objdump); }
+    catch(error){objectInspectionError=String(error.message??error);}
+  }
   return {
     park,
     ...built,
@@ -88,6 +90,7 @@ export async function buildLesson(
     segments: readSegments(built.elf),
     ...linked,
     ...(objectInspection ? { objectInspection } : {}),
+    ...(objectInspectionError ? { objectInspectionError } : {}),
   };
 }
 function readSegments(bytes) {

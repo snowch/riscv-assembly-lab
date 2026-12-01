@@ -1,0 +1,32 @@
+/* #70 3.5 local reference, same approved shared workbench. */
+.pseudo-observation {min-width:0;overflow-wrap:anywhere;container-type:inline-size;}
+.pseudo-select {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:8px 0;}
+.pseudo-select button {min-width:0;min-height:40px;font-size:.8rem;text-align:left;padding:6px;overflow-wrap:anywhere;}
+.pseudo-select button[aria-pressed=true] {border:2px solid var(--accent);font-weight:700;}
+.pseudo-select button[aria-pressed=true]::before {content:"Selected: ";}
+.pseudo-rows {width:100%;table-layout:fixed;border-collapse:collapse;font-size:.78rem;}
+.pseudo-rows :is(th,td) {text-align:start;padding:5px 3px;vertical-align:top;border-bottom:1px solid var(--border);overflow-wrap:anywhere;}
+.pseudo-observation details {margin:8px 0;}
+.pseudo-observation summary {cursor:pointer;min-height:40px;font-weight:650;}
+.pseudo-observation p:empty {display:none;}
+@container(max-width:420px){
+ .pseudo-rows th,.pseudo-rows td {font-size:.75rem;}
+ .pseudo-select {grid-template-columns:1fr;}
+}
+.reference-workbench:has(.pseudo-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-start="debug"]:not([data-reference-paused="true"]):not([data-tools-open="true"]) #step{display:none!important;}
+.reference-workbench:has(.pseudo-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-paused="true"]:not([data-tools-open="true"]) #debug{display:none!important;}
+.reference-workbench:has(.pseudo-observation):has(#chapter-live-step:not([hidden])) :is(#sticky-operation,#step-location){display:none!important;}
+@container(max-width:420px){
+ .pseudo-rows,.pseudo-rows tbody,.pseudo-rows tr,.pseudo-rows td {display:block;}
+ .pseudo-rows thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+ .pseudo-rows tr {border:1px solid var(--border);border-radius:5px;margin-block:5px;padding:4px;}
+ .pseudo-rows td {display:grid;grid-template-columns:minmax(0,35%) minmax(0,1fr);gap:4px;border:0;}
+ .pseudo-rows td::before {content:attr(data-label);font-weight:650;}
+}
+@container(min-width:421px){
+ #number-observation .pseudo-rows th:first-child{width:19%;}
+ #number-observation .pseudo-rows th:nth-child(2){width:19%;}
+ #number-observation .pseudo-rows th:nth-child(3){width:42%;}
+}
+#pseudo-linked-rows tr:has(td:last-child:not(:empty)){background:var(--notice);}
+#pseudo-linked-rows td:last-child{font-weight:650;}

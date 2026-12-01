@@ -27,7 +27,7 @@ async function menu(page,id) {
   await expect(panel.locator(".course-menu-legacy")).toHaveJSProperty("open",false);
   await expect(panel.locator('.chapter-menu-group[data-course-module="chapter-1"] a')).toHaveCount(8);
   await expect(panel.locator('a[aria-current="page"]')).toHaveAttribute("href",`../${id}/`);
-  await expect(marks(page)).toHaveCount(86);
+  await expect(marks(page)).toHaveCount(87);
   return toggle;
 }
 async function capture(page,moment,selector) {
@@ -48,7 +48,7 @@ async function capture(page,moment,selector) {
 test("Start follows all eight opening lessons, with the same compact menu and completion state",async({page},info)=>{
   test.setTimeout(140000);
   await page.goto("/");
-  await expect(page.locator("#course-progress")).toHaveText("86 lessons · 0 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("87 lessons · 0 marked complete in this browser.");
   await page.locator("#course-contents > summary").click();
   await page.locator("#chapter-1 > summary").click();
   await expect(page.locator("#chapter-1 li")).toHaveCount(8);
@@ -95,22 +95,22 @@ test("Start follows all eight opening lessons, with the same compact menu and co
   await expect(page).toHaveURL(/\/#chapter-1$/);
   await expect(page.locator("#course-contents")).toHaveJSProperty("open",true);
   await expect(page.locator("#chapter-1")).toHaveJSProperty("open",true);
-  await expect(page.locator("#course-progress")).toHaveText("86 lessons · 2 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("87 lessons · 2 marked complete in this browser.");
 });
 test("progress counts only catalogue IDs and refreshes across tabs",async({page,context})=>{
   await page.goto("/");
   await page.evaluate(()=>localStorage.setItem("riscv-assembly-lab:complete:v1",JSON.stringify(["addition","retired-route"])));
   await page.reload();
-  await expect(page.locator("#course-progress")).toHaveText("86 lessons · 1 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("87 lessons · 1 marked complete in this browser.");
   const tab=await context.newPage();
   await tab.goto("/lessons/take-program-outside/");
   await tab.locator("#lesson-complete").check();
-  await expect(page.locator("#course-progress")).toHaveText("86 lessons · 2 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("87 lessons · 2 marked complete in this browser.");
   const toggle=await menu(tab,"take-program-outside");
   await expect(tab.locator('#course-navigation [data-completion="take-program-outside"]')).toBeVisible();
   await toggle.press("Escape");
   await tab.locator("#lesson-complete").uncheck();
-  await expect(page.locator("#course-progress")).toHaveText("86 lessons · 1 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("87 lessons · 1 marked complete in this browser.");
   expect(await tab.evaluate(()=>JSON.parse(localStorage.getItem("riscv-assembly-lab:complete:v1")))).toContain("retired-route");
   await tab.close();
 });
@@ -156,7 +156,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await page.goto(base+"/");
     const catalogue=await page.evaluate(()=>fetch("./course/catalog.json").then(r=>r.json()));
     expect(catalogue.slice(0,8).map(x=>x.id)).toEqual(sequence);
-    expect(catalogue.length).toBe(86);
+    expect(catalogue.length).toBe(87);
     await page.getByRole("link",{name:/Start the course/}).click();
     for(const id of sequence){
       await expect(page).toHaveURL(new RegExp(`/lessons/${id}/$`));
@@ -277,6 +277,8 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await expect(page).toHaveURL(/\/lessons\/read-pc-relative-offsets\/$/);
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/read-upper-immediates\/$/);
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/pseudo-instructions-and-linking\/$/);
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/addition\/$/);
   }finally{

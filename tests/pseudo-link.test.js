@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { build, execute, assets, factories } from "../tools/course-runner.js";
+import { pseudoGroups,pseudoPairCalculation } from "../site/course/pseudo-link-observation.js";
 import { readRelocatable, correlateObjectInstructions } from "../site/course/object-inspection.js";
 import { readElf } from "../site/course/elf.js";
 import { REGISTERS } from "../site/course/model.js";
@@ -80,6 +81,11 @@ async function evidence(c) {
   assert.equal(callRel.symbol.sectionName,".text"); assert.equal(callRel.addend,0n);
   assert.deepEqual(call[0].object.relocations,[callRel]); assert.equal(call[1].object.relocations.length,0);
   const A = symbol(inspection,c.datum), C = symbol(inspection,c.callee), result = symbol(inspection,"inspect_result");
+  const groups=pseudoGroups(built,source);
+  assert.deepEqual(groups.map(g=>g.rows.length),[first.length,second.length,la.length,call.length]);
+  assert.equal(pseudoPairCalculation(groups.find(g=>g.id==="la")).target,A);
+  const callCalc=pseudoPairCalculation(groups.find(g=>g.id==="call"));
+  assert.equal(callCalc.target,C);assert.equal(callCalc.link,result);
   assert.equal(symbol(inspection,"datum_b")-symbol(inspection,"datum_a"),8n);
   const pw = la[0].linked.word, lw = la[1].linked.word, cw = call[0].linked.word, jw = call[1].linked.word;
   assert.equal(bits(pw,0,7),0x17n); assert.equal(bits(lw,0,7),0x13n);
