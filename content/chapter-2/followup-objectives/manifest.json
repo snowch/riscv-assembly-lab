@@ -1,0 +1,462 @@
+{
+  "status": "authored only; no route activation",
+  "spec": "https://github.com/snowch/riscv-assembly-lab/issues/76#issuecomment-7301037872",
+  "followups": [
+    {
+      "id": "direct-negation",
+      "unit": "2.3",
+      "legacyObjective": "zero-register",
+      "copy": "SUB subtracts its second input from its first. Because x0 always reads zero, subtracting a number from x0 negates its 64-bit pattern.",
+      "sourceFile": "direct-negation.s",
+      "inputs": [
+        "t0"
+      ],
+      "cases": [
+        [
+          "9",
+          "-9"
+        ],
+        [
+          "-7",
+          "7"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "0x8000000000000000",
+          "0x8000000000000000"
+        ]
+      ],
+      "results": [
+        "t2"
+      ],
+      "faults": [
+        {
+          "sourceFile": "direct-negation-wrong-order.s",
+          "inputs": [
+            "9"
+          ]
+        }
+      ],
+      "oldCaseDisposition": "All 3 old cases retained; x0 unchanged."
+    },
+    {
+      "id": "packed-field",
+      "unit": "2.7",
+      "legacyObjective": "logical-shifts",
+      "copy": "Replace bits 4\u20136 with the low three bits of t1. Clear only the old field, shift the new field into position, then combine. Keep every other bit, including upper bits.",
+      "sourceFile": "packed-field.s",
+      "inputs": [
+        "t0",
+        "t1"
+      ],
+      "cases": [
+        [
+          "0xb4",
+          "5",
+          "0xd4"
+        ],
+        [
+          "0xff",
+          "0",
+          "0x8f"
+        ],
+        [
+          "0",
+          "15",
+          "0x70"
+        ],
+        [
+          "0x80000000000000ff",
+          "2",
+          "0x80000000000000af"
+        ],
+        [
+          "0xffffffffffffffff",
+          "8",
+          "0xffffffffffffff8f"
+        ],
+        [
+          "0x2a",
+          "5",
+          "0x5a"
+        ],
+        [
+          "0x8000000000000003",
+          "9",
+          "0x8000000000000013"
+        ]
+      ],
+      "results": [
+        "t2"
+      ],
+      "faults": [
+        {
+          "sourceFile": "packed-field-wrong-clear-mask.s",
+          "inputs": [
+            "0x80000000000000ff",
+            "2"
+          ]
+        }
+      ],
+      "oldCaseDisposition": "All 3 old cases retained, upper/unselected bits preserved."
+    },
+    {
+      "id": "priority-conditions",
+      "unit": "2.9",
+      "legacyObjective": "branch-paths",
+      "copy": "Zero is also below a positive limit. Test the special case first; exactly one path chooses the result (0 zero, 1 below, 2 otherwise).",
+      "sourceFile": "priority-conditions.s",
+      "inputs": [
+        "t0",
+        "t1"
+      ],
+      "cases": [
+        [
+          "0",
+          "7",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "7",
+          "1"
+        ],
+        [
+          "7",
+          "7",
+          "2"
+        ],
+        [
+          "8",
+          "7",
+          "2"
+        ],
+        [
+          "0x8000000000000000",
+          "7",
+          "2"
+        ],
+        [
+          "7",
+          "0x8000000000000000",
+          "1"
+        ],
+        [
+          "0",
+          "10",
+          "0"
+        ],
+        [
+          "6",
+          "10",
+          "1"
+        ],
+        [
+          "10",
+          "10",
+          "2"
+        ],
+        [
+          "0x8000000000000000",
+          "10",
+          "2"
+        ]
+      ],
+      "results": [
+        "t2"
+      ],
+      "faults": [
+        {
+          "sourceFile": "priority-conditions-wrong-priority.s",
+          "inputs": [
+            "0",
+            "7"
+          ]
+        }
+      ],
+      "oldCaseDisposition": "All 4 old input pairs retained with architect-approved result remap old empty=2\u21920, below=1 unchanged, otherwise=0\u21922."
+    },
+    {
+      "id": "unsigned-maximum",
+      "unit": "2.9",
+      "legacyObjective": "choosing-maximum",
+      "copy": "Select the larger unsigned operand; equality may take either path. Preserve both inputs.",
+      "sourceFile": "unsigned-maximum.s",
+      "inputs": [
+        "t0",
+        "t1"
+      ],
+      "cases": [
+        [
+          "7",
+          "9",
+          "9"
+        ],
+        [
+          "9",
+          "7",
+          "9"
+        ],
+        [
+          "7",
+          "7",
+          "7"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0x8000000000000000",
+          "7",
+          "0x8000000000000000"
+        ],
+        [
+          "7",
+          "-1",
+          "0xffffffffffffffff"
+        ],
+        [
+          "3",
+          "11",
+          "11"
+        ],
+        [
+          "9",
+          "9",
+          "9"
+        ]
+      ],
+      "results": [
+        "t2"
+      ],
+      "faults": [
+        {
+          "sourceFile": "unsigned-maximum-wrong-signed.s",
+          "inputs": [
+            "0x8000000000000000",
+            "7"
+          ]
+        }
+      ],
+      "oldCaseDisposition": "All 3 old cases retained."
+    },
+    {
+      "id": "product-accumulation",
+      "unit": "2.12",
+      "legacyObjective": "products",
+      "copy": "An accumulated total already exists. Multiply the new quantity, then add that contribution to the previous total; overwriting the total with the product loses prior work.",
+      "sourceFile": "product-accumulation.s",
+      "inputs": [
+        "t0",
+        "t1",
+        "t2"
+      ],
+      "cases": [
+        [
+          "7",
+          "5",
+          "10",
+          "45",
+          "35"
+        ],
+        [
+          "0",
+          "9",
+          "17",
+          "17",
+          "0"
+        ],
+        [
+          "-1",
+          "2",
+          "3",
+          "1",
+          "-2"
+        ],
+        [
+          "0xffffffffffffffff",
+          "2",
+          "5",
+          "3",
+          "-2"
+        ],
+        [
+          "0x8000000000000000",
+          "2",
+          "9",
+          "9",
+          "0"
+        ],
+        [
+          "7",
+          "6",
+          "10",
+          "52",
+          "42"
+        ],
+        [
+          "0",
+          "9",
+          "7",
+          "7",
+          "0"
+        ]
+      ],
+      "results": [
+        "t2",
+        "t3"
+      ],
+      "faults": [
+        {
+          "sourceFile": "product-accumulation-wrong-overwrite.s",
+          "inputs": [
+            "7",
+            "5",
+            "10"
+          ]
+        }
+      ],
+      "oldCaseDisposition": "All 3 old cases retained; t3 product and t2 total modulo XLEN."
+    },
+    {
+      "id": "guarded-scaling",
+      "unit": "2.13",
+      "legacyObjective": "safe-scaling",
+      "copy": "For unsigned 32-bit input quantities, multiply by 100 in a 64-bit register before dividing. This retains the wider intermediate. The application's zero-divisor policy is return 0; this is not the ISA's DIVU-by-zero result.",
+      "sourceFile": "guarded-scaling.s",
+      "inputs": [
+        "t0",
+        "t1"
+      ],
+      "cases": [
+        [
+          "1",
+          "3",
+          "33",
+          "100"
+        ],
+        [
+          "4294967295",
+          "1000",
+          "429496729",
+          "429496729500"
+        ],
+        [
+          "17",
+          "0",
+          "0",
+          "unobserved"
+        ],
+        [
+          "0",
+          "9",
+          "0",
+          "0"
+        ],
+        [
+          "4294967295",
+          "1",
+          "429496729500",
+          "429496729500"
+        ],
+        [
+          "100",
+          "3",
+          "3333",
+          "10000"
+        ]
+      ],
+      "results": [
+        "t2",
+        "t3"
+      ],
+      "faults": [
+        {
+          "sourceFile": "guarded-scaling-wrong-width.s",
+          "inputs": [
+            "4294967295",
+            "1000"
+          ]
+        },
+        {
+          "sourceFile": "guarded-scaling-wrong-zero-policy.s",
+          "inputs": [
+            "17",
+            "0"
+          ]
+        }
+      ],
+      "oldCaseDisposition": "All 4 old cases retained. t3 is not observed in zero divisor case.",
+      "contract": "Both inputs unsigned 0..UINT32_MAX."
+    },
+    {
+      "id": "countdown-halving",
+      "unit": "2.11",
+      "legacyObjective": "counting-down",
+      "copy": "Use the remaining-work count and protect zero-count entry. Shift right once per tick.",
+      "sourceFile": "countdown-halving.s",
+      "inputs": [
+        "t0",
+        "t1"
+      ],
+      "cases": [
+        [
+          "128",
+          "3",
+          "16",
+          "0"
+        ],
+        [
+          "128",
+          "0",
+          "128",
+          "0"
+        ],
+        [
+          "5",
+          "1",
+          "2",
+          "0"
+        ],
+        [
+          "0",
+          "8",
+          "0",
+          "0"
+        ],
+        [
+          "0xffffffffffffffff",
+          "64",
+          "0",
+          "0"
+        ]
+      ],
+      "results": [
+        "t2",
+        "t3"
+      ],
+      "faults": [
+        {
+          "sourceFile": "countdown-halving-wrong-zero-check.s",
+          "inputs": [
+            "128",
+            "3"
+          ],
+          "technicalOnly": true
+        }
+      ],
+      "oldCaseDisposition": "All 4 old input pairs retained, approved remaining counter moved from t1 to t3; t0/t1 preserved, t3=0.",
+      "contract": "Tick count 0..64; unsigned value."
+    }
+  ]
+}
