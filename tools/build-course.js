@@ -1,4 +1,5 @@
 import { fetchModelMarkup } from "./fetch-markup.js";
+import { loopDecodeMarkup, loopTraceLiveMarkup } from "./loop-decode-markup.js";
 import { pseudoLinkMarkup } from "./pseudo-link-markup.js";
 import { encodingMarkup } from "./encoding-markup.js";
 import { liveStepSummaryMarkup, openingStepDetailMarkup } from "../site/course/live-step-summary.js";
@@ -74,7 +75,7 @@ const chapterTwo = await Promise.all(["read-bits", "one-pattern-two-readings", "
     draft.starter = await readFile(new URL(draft.sourceFile,directory),"utf8");
   return lesson;
 }));
-const chapterThree = await Promise.all(["read-add-bits","read-immediate-offsets","read-pc-relative-offsets","read-upper-immediates","pseudo-instructions-and-linking","fetch-to-next-pc","single-cycle-datapath"].map(async id => {
+const chapterThree = await Promise.all(["read-add-bits","read-immediate-offsets","read-pc-relative-offsets","read-upper-immediates","pseudo-instructions-and-linking","fetch-to-next-pc","single-cycle-datapath","multi-cycle-execution","independent-loop-decode"].map(async id => {
   const directory = new URL("../content/chapter-3/", import.meta.url);
   const lesson = JSON.parse(await readFile(new URL(id+".json",directory),"utf8"));
   lesson.starter = await readFile(new URL(id+".s",directory),"utf8");
@@ -259,7 +260,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
   <p>${inline(lesson.firstRun)}</p>${independent || lesson.algorithmHints || (numberReadings && !lesson.arithmeticMode) ? `<p>${inline(lesson.firstObservation)}</p>` : ""}${lesson.algorithmHints ? `<ol class="algorithm-hints" role="list">${lesson.algorithmHints.map((hint,i)=>`<li><details><summary>Hint ${i+1}</summary><p>${escape(hint)}</p></details></li>`).join("")}</ol>` : ""}
  </section>\n` : ""} ${workbenchMarkup(lesson, {
    identity: toolCopy.identity,
-   liveSummary: lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : openingReference ? liveStepSummaryMarkup(openingReference) : "",
+   liveSummary: lesson.loopTrace ? loopTraceLiveMarkup() : lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : openingReference ? liveStepSummaryMarkup(openingReference) : "",
    feedback: toolCopy.lessonFeedback,
    sourceControls: (focus || numberReadings ? `<section id="source-folding" aria-label="Source folding">
     <button type="button" id="focus-source" aria-pressed="false" aria-controls="source-editor">Focus on instructions</button>
@@ -272,7 +273,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
     <p id="source-fold-status" role="status"></p>
    </section>` : independent ? independentSourceControls : "") + (numberReadings ? chapterSourceControls(lesson) : ""),
    sourceNotes: addReference ? addEncodingMarkup() : independent ? independentProgramHelp(lesson) : programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
-   overview: lesson.fetchModel ? fetchModelMarkup(lesson.datapathModel) : lesson.inspectObject ? pseudoLinkMarkup() : lesson.encodingMode ? encodingMarkup(lesson) : lesson.branchReference ? branchReferenceMarkup(lesson) : numberReadings ? numberObservationMarkup(lesson) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
+   overview: lesson.loopTrace ? loopDecodeMarkup(lesson) : lesson.fetchModel ? fetchModelMarkup(lesson.datapathModel,lesson.multicycleModel) : lesson.inspectObject ? pseudoLinkMarkup() : lesson.encodingMode ? encodingMarkup(lesson) : lesson.branchReference ? branchReferenceMarkup(lesson) : numberReadings ? numberObservationMarkup(lesson) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
     <h2 id="machine-state-heading">Processor and memory</h2>
     <p>This is a simplified machine model. The PC and register values come from the paused processor. Memory shows instruction addresses from the executable.</p>
     <div class="machine-state-grid">
@@ -363,7 +364,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
     document(lesson.title, body, {
       composition,
       styles:
-        numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[]), ...(lesson.encodingMode?["../../course/encoding.css"]:[]), ...(lesson.inspectObject?["../../course/pseudo-link.css"]:[]), ...(lesson.fetchModel?["../../course/fetch-observation.css"]:[]), ...(lesson.datapathModel?["../../course/datapath-observation.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css", "../../course/reference-workbench.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css", "../../course/reference-workbench.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css", "../../course/reference-workbench.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/reference-workbench.css"] : machine ? ["../../course/machine-state.css", "../../course/reference-workbench.css"] : lesson.id === "addition-wraps"
+        numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[]), ...(lesson.encodingMode?["../../course/encoding.css"]:[]), ...(lesson.inspectObject?["../../course/pseudo-link.css"]:[]), ...(lesson.fetchModel?["../../course/fetch-observation.css"]:[]), ...(lesson.datapathModel?["../../course/datapath-observation.css"]:[]), ...(lesson.multicycleModel?["../../course/multicycle-observation.css"]:[]), ...(lesson.loopTrace?["../../course/loop-decode-observation.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css", "../../course/reference-workbench.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css", "../../course/reference-workbench.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css", "../../course/reference-workbench.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/reference-workbench.css"] : machine ? ["../../course/machine-state.css", "../../course/reference-workbench.css"] : lesson.id === "addition-wraps"
           ? ["../../course/counter-wrap.css"]
           : lesson.id === "riscv-and-arm"
             ? ["../../course/transfer-guide.css"]

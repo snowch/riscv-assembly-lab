@@ -40,3 +40,8 @@ Retain the approved adjacent action and actual live result. The selected LI/LA/C
 
 ## Chapter III local model gate (3.6)
 After independently accepted 3.5, the 3.6 candidate retains the approved adjacent shared shell and full editable source. Model-only stage navigation uses actual linked bytes and current paused operands, clearly labelled prediction. The actual worker Step trace and consecutive pause identity alone permit reporting an observed instruction change/next PC. Unsupported words and stale/finished state cannot show a live prediction. Independent local model approval is still required; no broader propagation is implied.
+
+
+### Chapter III 3.8–3.9 scoped candidate checkpoint
+
+The 3.7 local model was independently accepted in [#71](https://github.com/snowch/riscv-assembly-lab/pull/71#issuecomment-7328314141). Reuse its linked-word prediction and actual paused observation, not physical timing semantics. 3.8's model-only period selection and labelled conceptual latches never execute or alter source; real Step remains separate. Unknown operands/data remain unknown. 3.9 starts with unfilled learner predictions; explicit answer reveal decodes actual linked words, not source regex. Actual chronological rows require consecutive captured paused steps and preserve repeated PCs; any unseen interval is marked unobserved, never reconstructed. Current source remains complete; stale model/trace clears and completed historical trace is labelled. These specified local candidates do not constitute independent acceptance or permission for wider propagation.

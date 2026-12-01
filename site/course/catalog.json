@@ -232,6 +232,22 @@
     "unit": "3.7"
   },
   {
+    "id": "multi-cycle-execution",
+    "title": "One instruction, several model clock periods",
+    "summary": "Compare one specific non-overlapped multi-cycle design with a single-cycle design, without confusing model periods with actual debugger steps.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.8"
+  },
+  {
+    "id": "independent-loop-decode",
+    "title": "Independently decode and trace a loop",
+    "summary": "Predict, decode and trace actual linked R/I/B/J instructions, repair a repeated-increment loop, and verify independent cases.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.9"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",
