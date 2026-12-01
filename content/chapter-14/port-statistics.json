@@ -1,0 +1,404 @@
+{
+  "id": "port-statistics",
+  "module": "chapter-14",
+  "language": "asm",
+  "kind": "program",
+  "foldSource": true,
+  "title": "Port array statistics to bare metal",
+  "summary": "Port the same guarded RV64 routine to the Chapter XII bare-metal startup and UART pattern.",
+  "before": [
+    "The two labels mark the start of the array and the first byte after it. Subtract their addresses to get the array size in bytes. Each element occupies eight bytes, so shifting the byte count right by three gives the number of elements. For the empty case, pass zero elements and a null pointer explicitly.",
+    "A null pointer means address zero. The address difference is nonnegative and a multiple of eight because these labels surround only the contiguous array.",
+    "The routine receives the same pointers and count. Bare-metal startup initializes sp from the visible linker file. The exit path parks the hart. UART sends 0 followed by newline as a progress marker. Inspect s0, s1, s2 and the guards to verify the result.",
+    "An optional Pico 2 adaptation uses RV32 signed words, lw/sw, four-byte increments and modulo 2^32 sum. Restrict inputs to that separate contract.",
+    "Read the three output dwords in both 64-bit hexadecimal and signed decimal."
+  ],
+  "experiment": {
+    "task": "Build your full port and inspect the real source and ELF in the qualified target. At inspect_result record actual s0, s1, s2, the output bytes, guards and UART. Repeat the fresh cases using the same routine as the xv6 program.",
+    "hint": "The linker and UART code are visible. The UART text only marks progress. Use the debugger and memory evidence for correctness."
+  },
+  "projects": {
+    "blank": {
+      "folder": "port-statistics-blank",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "revealOnly": false,
+      "target": "bare-metal"
+    },
+    "starter": {
+      "folder": "port-statistics-starter",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "revealOnly": true,
+      "target": "bare-metal"
+    },
+    "empty": {
+      "folder": "port-statistics-empty",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "revealOnly": true,
+      "target": "bare-metal"
+    },
+    "one": {
+      "folder": "port-statistics-one",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "revealOnly": true,
+      "target": "bare-metal"
+    },
+    "negative": {
+      "folder": "port-statistics-negative",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "revealOnly": true,
+      "target": "bare-metal"
+    },
+    "positive": {
+      "folder": "port-statistics-positive",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "revealOnly": true,
+      "target": "bare-metal"
+    },
+    "zeros": {
+      "folder": "port-statistics-zeros",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "revealOnly": true,
+      "target": "bare-metal"
+    },
+    "extrema": {
+      "folder": "port-statistics-extrema",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "revealOnly": true,
+      "target": "bare-metal"
+    },
+    "max-wrap": {
+      "folder": "port-statistics-max-wrap",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "revealOnly": true,
+      "target": "bare-metal"
+    },
+    "min-wrap": {
+      "folder": "port-statistics-min-wrap",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "revealOnly": true,
+      "target": "bare-metal"
+    },
+    "alternating": {
+      "folder": "port-statistics-alternating",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "revealOnly": true,
+      "target": "bare-metal"
+    },
+    "64-ones": {
+      "folder": "port-statistics-64-ones",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "revealOnly": true,
+      "target": "bare-metal"
+    }
+  },
+  "caseTable": [
+    {
+      "id": "starter",
+      "input": [
+        "-3",
+        "7",
+        "2",
+        "-5",
+        "4"
+      ],
+      "expected": [
+        "-5",
+        "7",
+        "5"
+      ]
+    },
+    {
+      "id": "empty",
+      "input": [],
+      "expected": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "one",
+      "input": [
+        "9"
+      ],
+      "expected": [
+        "9",
+        "9",
+        "9"
+      ]
+    },
+    {
+      "id": "negative",
+      "input": [
+        "-9",
+        "-2",
+        "-11"
+      ],
+      "expected": [
+        "-11",
+        "-2",
+        "-22"
+      ]
+    },
+    {
+      "id": "positive",
+      "input": [
+        "8",
+        "3",
+        "12"
+      ],
+      "expected": [
+        "3",
+        "12",
+        "23"
+      ]
+    },
+    {
+      "id": "zeros",
+      "input": [
+        "0",
+        "0",
+        "0"
+      ],
+      "expected": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "extrema",
+      "input": [
+        "-9223372036854775808",
+        "9223372036854775807",
+        "1"
+      ],
+      "expected": [
+        "-9223372036854775808",
+        "9223372036854775807",
+        "0"
+      ]
+    },
+    {
+      "id": "max-wrap",
+      "input": [
+        "9223372036854775807",
+        "1"
+      ],
+      "expected": [
+        "1",
+        "9223372036854775807",
+        "-9223372036854775808"
+      ]
+    },
+    {
+      "id": "min-wrap",
+      "input": [
+        "-9223372036854775808",
+        "-1"
+      ],
+      "expected": [
+        "-9223372036854775808",
+        "-1",
+        "9223372036854775807"
+      ]
+    },
+    {
+      "id": "alternating",
+      "input": [
+        "4",
+        "-4",
+        "4",
+        "-4"
+      ],
+      "expected": [
+        "-4",
+        "4",
+        "0"
+      ]
+    },
+    {
+      "id": "64-ones",
+      "input": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "expected": [
+        "1",
+        "1",
+        "64"
+      ]
+    }
+  ],
+  "observe": [
+    "s0",
+    "s1",
+    "s2"
+  ],
+  "result": "s2",
+  "rubric": [
+    "Explain the target and portable routine contract",
+    "Inspect actual results, guards and serial",
+    "Reproduce the exact external QEMU source and ELF",
+    "Explain RV32 limits for optional transfer"
+  ],
+  "integrationGate": "BLOCKED until C qualifies the production browser bare-metal target and A integrates and verifies the assessment chapter. The external QEMU observation applies to the specified native virt target."
+}

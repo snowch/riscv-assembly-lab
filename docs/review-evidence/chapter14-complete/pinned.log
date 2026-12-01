@@ -1,0 +1,130 @@
+14.2 C starter loads 11028,11028,11030,11038,11040,11048 result -5,7,5 ELF 551b98791f87b62e3c0119ee8add9bf17bcf758bd1b0634065b89ae89e428453
+14.2 C empty loads  result 0,0,0 ELF 055eecd9eb0d808c300f61b8b8a1296707494c76432681daa13af7c1f53c522a
+14.2 C one loads 11030,11030 result 9,9,9 ELF dc2520801a5a524e2ab29c792d5f3444146f5667e11ef293fd44e0faf4d85aad
+14.2 C negative loads 11030,11030,11038,11040 result -11,-2,-22 ELF 195102723f14e39dff68c306ca4199804ea81d45ad22ff7b55ae9eb38f547c0c
+14.2 C positive loads 11030,11030,11038,11040 result 3,12,23 ELF 9fc6a484f21c1eb2512be8e2237558f7281d7080e94869332d78783080c8f327
+14.2 C zeros loads 11030,11030,11038,11040 result 0,0,0 ELF 8865e594a96d31cb6ce405c21aa3acc88a7f88d9b461ff4722f38fcedf9e820d
+14.2 C extrema loads 11030,11030,11038,11040 result -9223372036854775808,9223372036854775807,0 ELF cb2834d1b9c7d53beaa1a89b78c154899915a5683226e09a2e6b65dd5c5312cd
+14.2 C max-wrap loads 11030,11030,11038 result 1,9223372036854775807,-9223372036854775808 ELF 1f39ec0c8c1b2301d0cf6710e878a5f660856ff26b978d996d4610d5689c895a
+14.2 C min-wrap loads 11030,11030,11038 result -9223372036854775808,-1,9223372036854775807 ELF 26c8db9718b6495be48aa63642ac787be30bab61a55be804dcf5fc9cb37ca7c0
+14.2 C alternating loads 11030,11030,11038,11040,11048 result -4,4,0 ELF 1d9d0ed2f3061eb9c2c1faaef2bb55a58c547ba3dbef934a63606b58b6b3a770
+14.2 C 64-ones loads 11030,11030,11038,11040,11048,11050,11058,11060,11068,11070,11078,11080,11088,11090,11098,110a0,110a8,110b0,110b8,110c0,110c8,110d0,110d8,110e0,110e8,110f0,110f8,11100,11108,11110,11118,11120,11128,11130,11138,11140,11148,11150,11158,11160,11168,11170,11178,11180,11188,11190,11198,111a0,111a8,111b0,111b8,111c0,111c8,111d0,111d8,111e0,111e8,111f0,111f8,11200,11208,11210,11218,11220,11228 result 1,1,64 ELF 2fb04eb5f772b4081fd00f164a8bff7df8fa249962f3302c55b35af1f3848ba5
+✔ 14.2 actual separate objects, each C caller contract and exact result bytes (28624.114202ms)
+14.2 ABI starter count 5 loads 6 sp 13fe0 ELF 4211a00d7ea9a735fe4466feee6b1024eeb4e1d69eb244270b1848842d12633f
+14.2 ABI empty count 0 loads 0 sp 13fe0 ELF ab6d03d9dcef4f868eed78a8438c8237db2614ffceea012fcae81cfad38b00cb
+14.2 ABI one count 1 loads 2 sp 13fe0 ELF dd3118db4980a58646c20a801136df5f9570fe60a6b6292de85e506634fd9b7e
+14.2 ABI negative count 3 loads 4 sp 13fe0 ELF 324b293399cd7a27c596c72b12062bb346e1f144bd747f6361f2d8f610f36b0f
+14.2 ABI positive count 3 loads 4 sp 13fe0 ELF ad01c2307fa165e27e42f2f8c743d57845501e59411daa465057287959251fe0
+14.2 ABI zeros count 3 loads 4 sp 13fe0 ELF 17a7aa9be034078bdf00663dffcb77b13033aadc766cb53b49b341673667bdc2
+14.2 ABI extrema count 3 loads 4 sp 13fe0 ELF 45bed63b8ed3f2035d24a383cb2676ee0beb2a93c2be9557064cb140956f6dd5
+14.2 ABI max-wrap count 2 loads 3 sp 13fe0 ELF 1eba4abcf8aa56930ac045e7d6bbf4b2d9f6bf4807333ae736b1d8d713d0786d
+14.2 ABI min-wrap count 2 loads 3 sp 13fe0 ELF 63d9fc7ba617048008407695db8886f7e698a951936b38c5f4e04213319101d3
+14.2 ABI alternating count 4 loads 5 sp 13fe0 ELF 1bfca2e488a662846e7cc0f7ff902e0a6cddf87cbc5bbe3eaf590cb1e30a4d4d
+14.2 ABI 64-ones count 64 loads 65 sp 13fe0 ELF 9ac86816b6e73572309dec20d397bd94109d2bd68fd14919df2e46f9831d5dc8
+✔ 14.2 explicit ABI callers preserve all s registers, SP, RA and both guard regions (27216.796834ms)
+✔ 14.2 actual unresolved/blank and unsigned wrong solution fail; repaired complete files pass (5076.550453ms)
+14.4/5 actual starter linked 10010 A 11000 count 15 addresses 11000,11008,11010 sum 7,5,10 remaining 2,1,0 branches TTN
+14.4/5 actual zero linked 10010 A 11000 count 15 addresses 11000,11008,11010 sum 0,1,0 remaining 2,1,0 branches TTN
+14.4/5 actual negative linked 10010 A 11000 count 15 addresses 11000,11008,11010 sum -3,-7,-12 remaining 2,1,0 branches TTN
+14.4/5 actual positive linked 10010 A 11000 count 15 addresses 11000,11008,11010 sum 10,30,60 remaining 2,1,0 branches TTN
+14.4/5 actual one linked 10010 A 11000 count 5 addresses 11000 sum -7 remaining 0 branches N
+14.4/5 actual four linked 10010 A 11000 count 20 addresses 11000,11008,11010,11018 sum -2,3,0,4 remaining 3,2,1,0 branches TTTN
+14.4/5 actual destination linked 10010 A 11000 count 15 addresses 11000,11008,11010 sum 0,0,0 remaining 2,1,0 branches TTN
+✔ 14.4/5 real linked words, field arithmetic, exact per-iteration CPU states and fresh trace lengths (16181.880192ms)
+✔ 14.4 actual linked LD, ADD and branch words (81.716822ms)
+✔ 14.4 actual data-only edits leave all linked instruction bytes unchanged (158.2541ms)
+✔ XIV independent scoped content has explicit current-source projects, blank practice and separate reveal (156.268176ms)
+✔ 14.1, 14.3 and 14.6 keep complete standalone sources, blanks and repair reveals (28.270933ms)
+conceptual only 1 true {
+  actualInstructionInput: 5,
+  base: 9,
+  raw: 1,
+  branch: 0,
+  additiveModelCycles: 10
+}
+conceptual only 1 false {
+  actualInstructionInput: 5,
+  base: 9,
+  raw: 4,
+  branch: 0,
+  additiveModelCycles: 13
+}
+conceptual only 3 true {
+  actualInstructionInput: 15,
+  base: 19,
+  raw: 3,
+  branch: 4,
+  additiveModelCycles: 26
+}
+conceptual only 3 false {
+  actualInstructionInput: 15,
+  base: 19,
+  raw: 12,
+  branch: 4,
+  additiveModelCycles: 35
+}
+conceptual only 4 true {
+  actualInstructionInput: 20,
+  base: 24,
+  raw: 4,
+  branch: 6,
+  additiveModelCycles: 34
+}
+conceptual only 4 false {
+  actualInstructionInput: 20,
+  base: 24,
+  raw: 16,
+  branch: 6,
+  additiveModelCycles: 46
+}
+✔ 14.5 conceptual hand schedule agrees exactly with VII model, no measured timing (5.390286ms)
+✔ 14.5 conceptual normalized cache model, cold and stated alignment (0.745677ms)
+{"unit":"14.1","variant":"reference","case":"starter","byteCount":"40","count":5,"readAddresses":["0x11008","0x11008","0x11010","0x11018","0x11020","0x11028"],"outputPointer":"0x11040","callerReturn":"0x10024","result":["-5","7","5"],"source":"7bc7637b2269f86f9dad285c5747249a8985aa8288911fc8ce6520cfafce2abe","elf":"9ea5e774ce980e157a7ed41a1e95f0dccff21ecc6c95f8bdd7927d19d0028dba"}
+{"unit":"14.1","variant":"reference","case":"empty","byteCount":null,"count":0,"readAddresses":[],"outputPointer":"0x11018","callerReturn":"0x10014","result":["0","0","0"],"source":"5634fa3de9f9f8354e9fd32013219426528867050b19e420189e37dbc09333e2","elf":"7ae88f6829b7784b405a11efef8a9b906638257a32ae22a3fec13fa0b21a827a"}
+{"unit":"14.1","variant":"reference","case":"one","byteCount":"8","count":1,"readAddresses":["0x11008","0x11008"],"outputPointer":"0x11020","callerReturn":"0x10024","result":["9","9","9"],"source":"a2308a2e22a5e7b070accefe9d42f71b34303ab6f854a336af3c325d2b47db99","elf":"2f270d91287c085650dad742cbffd358995cd120dd8eb0bc645186569cff8bda"}
+{"unit":"14.1","variant":"reference","case":"negative","byteCount":"24","count":3,"readAddresses":["0x11008","0x11008","0x11010","0x11018"],"outputPointer":"0x11030","callerReturn":"0x10024","result":["-11","-2","-22"],"source":"7f7efa33aa8aac9c8e49ef39cc78cf4af42f7dcb2874a860af6d31c4e5c06151","elf":"9ac4e95e09a31c8d51471c0ec7fdcf1573fe39c70e255253619b866891a13f75"}
+{"unit":"14.1","variant":"reference","case":"positive","byteCount":"24","count":3,"readAddresses":["0x11008","0x11008","0x11010","0x11018"],"outputPointer":"0x11030","callerReturn":"0x10024","result":["3","12","23"],"source":"39e26d7df62a8cbb36da8c97c3dd7f045e47333cd80e24d3fa0bdb3b9eaa81ed","elf":"e93fee6bf0429fb32066a74fd949b991407fd78328ac9861aa537f1085d7e9f9"}
+{"unit":"14.1","variant":"reference","case":"zeros","byteCount":"24","count":3,"readAddresses":["0x11008","0x11008","0x11010","0x11018"],"outputPointer":"0x11030","callerReturn":"0x10024","result":["0","0","0"],"source":"fae0977e47e6f5425e2194b74d38c675da0ba9435f9073437353ce729a490dba","elf":"58046af30bcd94331bd90bdc893cfa0d74221ca03db5dab2e0f4bad8cb3dcb00"}
+{"unit":"14.1","variant":"reference","case":"extrema","byteCount":"24","count":3,"readAddresses":["0x11008","0x11008","0x11010","0x11018"],"outputPointer":"0x11030","callerReturn":"0x10024","result":["-9223372036854775808","9223372036854775807","0"],"source":"90c5554ab95153e63a5a132a7c147c34d6b58c8a58fa3d63839cc2589daca2e4","elf":"67d71f6fb64d7f178c8da560fb41d54099c9784ae0851731625ee69278c6c306"}
+{"unit":"14.1","variant":"reference","case":"max-wrap","byteCount":"16","count":2,"readAddresses":["0x11008","0x11008","0x11010"],"outputPointer":"0x11028","callerReturn":"0x10024","result":["1","9223372036854775807","-9223372036854775808"],"source":"7322a4d59b3d6cb16fcece6d7ecad8746c50558ac20f81a07326a3e83ab7f4f1","elf":"e4166737c431e79010e3042c825253db000e3c7a543258a60e4c0b0acfe05eae"}
+{"unit":"14.1","variant":"reference","case":"min-wrap","byteCount":"16","count":2,"readAddresses":["0x11008","0x11008","0x11010"],"outputPointer":"0x11028","callerReturn":"0x10024","result":["-9223372036854775808","-1","9223372036854775807"],"source":"e5775a858c83801e0cd223e57fe575d1fa858a80391e7da670ded58d9f4f3021","elf":"64775777f7369a8613fc4a31d77133f9d4d29918b6257bc7ca1a6da5c8e4e1e1"}
+{"unit":"14.1","variant":"reference","case":"alternating","byteCount":"32","count":4,"readAddresses":["0x11008","0x11008","0x11010","0x11018","0x11020"],"outputPointer":"0x11038","callerReturn":"0x10024","result":["-4","4","0"],"source":"0a291b045fd09a20403c37d7035d09da325eebe33e75b1651eb40830efe13a98","elf":"082d48a26e50a0bb4cf3ecc2cb703313729d9cc27f6941453ba2acc609edb028"}
+{"unit":"14.1","variant":"reference","case":"64-ones","byteCount":"512","count":64,"readAddresses":["0x11008","0x11008","0x11010","0x11018","0x11020","0x11028","0x11030","0x11038","0x11040","0x11048","0x11050","0x11058","0x11060","0x11068","0x11070","0x11078","0x11080","0x11088","0x11090","0x11098","0x110a0","0x110a8","0x110b0","0x110b8","0x110c0","0x110c8","0x110d0","0x110d8","0x110e0","0x110e8","0x110f0","0x110f8","0x11100","0x11108","0x11110","0x11118","0x11120","0x11128","0x11130","0x11138","0x11140","0x11148","0x11150","0x11158","0x11160","0x11168","0x11170","0x11178","0x11180","0x11188","0x11190","0x11198","0x111a0","0x111a8","0x111b0","0x111b8","0x111c0","0x111c8","0x111d0","0x111d8","0x111e0","0x111e8","0x111f0","0x111f8","0x11200"],"outputPointer":"0x11218","callerReturn":"0x10024","result":["1","1","64"],"source":"d05b6fc7d5be8733f40975522cf277db537fbf843292498d9921968473483409","elf":"686f8453b096e3f9bcddcb12822aaef1ad38301139818251288ac4cc469a2c84"}
+✔ 14.1 blank draft and eleven real guarded xv6 reference runs (27672.477577ms)
+{"unit":"14.3","variant":"count","case":"starter","byteCount":"40","count":5,"readAddresses":["0x11008","0x11008","0x11010","0x11018","0x11020","0x11028","0x11030"],"outputPointer":"0x11040","callerReturn":"0x10024","result":["-5","8603657889541918976","8603657889541918981"],"source":"351df1fd8b3cecf9897238ec614a3e74a97068a7ed2804b19873088c436755da","elf":"15c4f5d594521a1122462c2d18a44e33b714cb32e12148de638aa41fd2cdeb21"}
+{"unit":"14.3","variant":"return","case":"starter","readAddresses":["0x11008","0x11008","0x11010","0x11018","0x11020","0x11028"],"ra":"0x10084","repeatedPC":"0x10084","boundedInstructions":96,"result":["-5","7","5"],"source":"70a362bb04216598bd900565cdea871c202b7763dd7aec1c80f2fb359cb3fc81","elf":"21980cdd0984f1e49a241945015a2425fdbb45ab0c0b411a347ecd002f518f40"}
+{"unit":"14.3","variant":"combined","case":"starter","readAddresses":["0x11008","0x11008","0x11010","0x11018","0x11020","0x11028","0x11030"],"ra":"0x10084","repeatedPC":"0x10084","boundedInstructions":96,"result":["-5","8603657889541918976","8603657889541918981"],"source":"a116351eb82858d0e624afe97b735504369b50b5efb3dff5087fbdec137cde03","elf":"3793096c6b692c681af323ef6f61f6929349e8aa8960f092ddfd95ffb3b43d5d"}
+{"unit":"14.3","variant":"repaired","case":"starter","byteCount":"40","count":5,"readAddresses":["0x11008","0x11008","0x11010","0x11018","0x11020","0x11028"],"outputPointer":"0x11040","callerReturn":"0x10024","result":["-5","7","5"],"source":"4403fb7fa0822e5c495cd36465e183e20d54cfca783c554d7c3dc67ae1748d87","elf":"c9054c236c4eb2f895e7724c82faa8ecc1613c1d884bec203e733e5cf4e297d0"}
+{"unit":"14.3","variant":"count","case":"empty","byteCount":null,"count":0,"readAddresses":[],"outputPointer":"0x11018","callerReturn":"0x10014","result":["0","0","0"],"source":"ec0d256e177332a9471cf81977ebc53cb37a1696497a7a063515c26eafc0dc11","elf":"0cc19c232f863b26395814ba7a15b75937ee2fa0a45ecea0fd102da858907557"}
+{"unit":"14.3","variant":"return","case":"empty","readAddresses":[],"ra":"0x10074","repeatedPC":"0x10074","boundedInstructions":96,"result":["0","0","0"],"source":"4804f8347feaee5be5255ab806551ddd28f69545ea9660ab4b9b9455a8909715","elf":"459d772f1875b6aca783b7ce4d20a374eab29a991a1558403c40ad18d035c677"}
+{"unit":"14.3","variant":"combined","case":"empty","readAddresses":[],"ra":"0x10074","repeatedPC":"0x10074","boundedInstructions":96,"result":["0","0","0"],"source":"7ad8202f6c2e50afbfc7f5b2b1c46b6420bec9ad38f33015bc679f06b3d9120b","elf":"1c3e51b56bac227d27c53105c369abd0bce229819f426601c4b05781b07a3f7f"}
+{"unit":"14.3","variant":"repaired","case":"empty","byteCount":null,"count":0,"readAddresses":[],"outputPointer":"0x11018","callerReturn":"0x10014","result":["0","0","0"],"source":"87f2fdd8a4ef6c1dd9805c45508b7f3c2864ca03f354ce5b9799b07b457278a5","elf":"f926212c626ac6c508027a888b26bc7acd2bcf8c9a7027e93b0e14a5587ceb27"}
+{"unit":"14.3","variant":"count","case":"one","byteCount":"8","count":1,"readAddresses":["0x11008","0x11008","0x11010"],"outputPointer":"0x11020","callerReturn":"0x10024","result":["9","8603657889541918976","8603657889541918985"],"source":"c1504d2fff3f07b95bdf4f0030874d05f577b77f9d0d59a393c8bbabe6c42aad","elf":"1391fb065f69777c7222dacdbef671eee222a9a0b36d8a0bb8be6ce8b6ade145"}
+{"unit":"14.3","variant":"return","case":"one","readAddresses":["0x11008","0x11008"],"ra":"0x10084","repeatedPC":"0x10084","boundedInstructions":96,"result":["9","9","9"],"source":"2dad3722228d4bf51a4391227cdd55c9dc6efe665d1d92f33f997b60c99e3f18","elf":"715797b8bfcf9643df123164d2ed12afdacbb05428f4344c73710602fc7549d0"}
+{"unit":"14.3","variant":"combined","case":"one","readAddresses":["0x11008","0x11008","0x11010"],"ra":"0x10084","repeatedPC":"0x10084","boundedInstructions":96,"result":["9","8603657889541918976","8603657889541918985"],"source":"d0bf7b8568335a358a9cebf2f24d095624ff8ee7c297597bff50e81fd04a0ec8","elf":"3430ad59e568194e0bf236bc1e4c6885ac1d39ebdffc2803183756b07debdd1f"}
+{"unit":"14.3","variant":"repaired","case":"one","byteCount":"8","count":1,"readAddresses":["0x11008","0x11008"],"outputPointer":"0x11020","callerReturn":"0x10024","result":["9","9","9"],"source":"abf5f9190959ccca3e53521fbc2a1a008d698329ab2d7f344c40393a2630a4ac","elf":"3b7620468f754f4a7e25b31fcd0422ff00e48310b874bbd886555a7086d4fbab"}
+{"unit":"14.3","variant":"count","case":"negative","byteCount":"24","count":3,"readAddresses":["0x11008","0x11008","0x11010","0x11018","0x11020"],"outputPointer":"0x11030","callerReturn":"0x10024","result":["-11","8603657889541918976","8603657889541918954"],"source":"8a065a8fb01b125927dd74abcda92883951e5c974ddc90a50437f14c37efaa31","elf":"72c35d2e309a75a6ceddd6748a3f571c37d0c8df6ccc57a576d4334223f5b8cc"}
+{"unit":"14.3","variant":"return","case":"negative","readAddresses":["0x11008","0x11008","0x11010","0x11018"],"ra":"0x10084","repeatedPC":"0x10084","boundedInstructions":96,"result":["-11","-2","-22"],"source":"1ec34b846689ba7cbc05b9124409ede6410c8316d8c0f1961380b574d7e602bc","elf":"f1d340cb599e1b76f2ce8f04b01df4bdcbaa337e5960f35412997aed0fcdb186"}
+{"unit":"14.3","variant":"combined","case":"negative","readAddresses":["0x11008","0x11008","0x11010","0x11018","0x11020"],"ra":"0x10084","repeatedPC":"0x10084","boundedInstructions":96,"result":["-11","8603657889541918976","8603657889541918954"],"source":"9ced308c322d0b23475b94e18871fa7d6db4f69f9354beb47366efbf996104a0","elf":"15aca7aa314550724167b43132ef19ce6ec361382d85fdb51486a302c36fca6a"}
+{"unit":"14.3","variant":"repaired","case":"negative","byteCount":"24","count":3,"readAddresses":["0x11008","0x11008","0x11010","0x11018"],"outputPointer":"0x11030","callerReturn":"0x10024","result":["-11","-2","-22"],"source":"4594c94f684da0eb47ad7945cca21245b37829f16aaa402267d6cb43b020bc83","elf":"16d11493cff0e3869a2356fcd55b1526773638e3681364d5ede587878239faa2"}
+✔ 14.3 real count and return failures and separate repaired drafts (37957.347928ms)
+{"unit":"14.6","case":"starter","entry":"0x80000000","inspect":"0x80000050","source":"98b230ed894fa69e8b455c0f470ef97a5eebef645a7bb51f3bd405f4596e7849","linker":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107","elf":"c5fd72313bac0f1b6204d8b8e6cb635a5533f3a87bac73e5cb3626245d556ec2"}
+{"unit":"14.6","case":"empty","entry":"0x80000000","inspect":"0x80000040","source":"31a35db896f8222e3f019659e57eec94a5422571cccdc8fd04f92b4e7f9b3bc4","linker":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107","elf":"f64bb6b0a0010330fcfa71e7d6d707fa7f18e4e5349b3d61d29a6fed3aa005e4"}
+{"unit":"14.6","case":"one","entry":"0x80000000","inspect":"0x80000050","source":"b94c19fb6152fddf850c105510a98083513b9d14256199a303cc589ed22d5946","linker":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107","elf":"6178b2b7391736a2ea0820756fae49fcb4ce363cb728f78504ab9d03d43d764e"}
+{"unit":"14.6","case":"negative","entry":"0x80000000","inspect":"0x80000050","source":"59f077b8a5f7f6467321405fc9c6f1499032cdce8426411ccfcfcf8c979c617b","linker":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107","elf":"fc1d76ca6ad071f74d897899b43595ad68a2b9b71fb99bdc61470b9d67128ba1"}
+{"unit":"14.6","case":"positive","entry":"0x80000000","inspect":"0x80000050","source":"8999188879370935393bfbbdde9c299d6e9338a428c0b92a42d27c6d97082de9","linker":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107","elf":"54e082d28e21f286b44ee6484d92b5fc2db67294fc49cbd15264b66cdb87b5de"}
+{"unit":"14.6","case":"zeros","entry":"0x80000000","inspect":"0x80000050","source":"a14f86d852ce574ce59b2d23f5adcb138ab050ed109bc938e5d11f26d9501501","linker":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107","elf":"2224c84b2cda942f5d82d2ed950013db4c4d2f96116d46f0ddc9aae77b381f03"}
+{"unit":"14.6","case":"extrema","entry":"0x80000000","inspect":"0x80000050","source":"2e1803cbc618c898d2b4a940d1e6e969ac21fc63792481a57a8ec3fb632274a7","linker":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107","elf":"5bf97d7b49039abb49cb6273544108e77e2c63b6ba1bd562b24b4cf253f75f7a"}
+{"unit":"14.6","case":"max-wrap","entry":"0x80000000","inspect":"0x80000050","source":"45f907c15ff4aeab998dec2e0bb561a0d65e2c851ecc23b06e23d7e5bf8d38eb","linker":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107","elf":"8dbee48002a0cf721a1522a00a889e6a3b6216cd2f0922b80c3fa0d931c53a88"}
+{"unit":"14.6","case":"min-wrap","entry":"0x80000000","inspect":"0x80000050","source":"3bfc5d47922894e191ef6d97d39abc381697d3663e2615e7f8e9d57c326f82ea","linker":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107","elf":"de33c9491f7622386bc849814c075a15a25957926367792ec74a65777abb1bd6"}
+{"unit":"14.6","case":"alternating","entry":"0x80000000","inspect":"0x80000050","source":"fd7831e83a7d992248e43003d3f5e316ecbefb319d3aa2d9351c83cdf7d7f57a","linker":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107","elf":"d36343affa9035133d9f725913edffb53ed49a387b613e1efa5d9f88096a07e5"}
+{"unit":"14.6","case":"64-ones","entry":"0x80000000","inspect":"0x80000050","source":"286785a9a5884c4a117e8fba1ea3db85ecb17a084c5e302d3a578a07a2273b17","linker":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107","elf":"1bcd4d0676e796a53808c8d47752d17a662813d4b19fd860f569ec8f49e605ed"}
+✔ 14.6 eleven complete visible ports build with pinned bare-metal GNU flags and exact shared routine (265.239081ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 144028.669573

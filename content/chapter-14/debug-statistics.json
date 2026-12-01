@@ -1,0 +1,280 @@
+{
+  "id": "debug-statistics",
+  "module": "chapter-14",
+  "language": "asm",
+  "kind": "program",
+  "foldSource": true,
+  "title": "Debug two planted faults",
+  "summary": "Use actual array reads, return addresses and bounded execution to reproduce and repair two independent faults.",
+  "before": [
+    "The two labels mark the start of the array and the first byte after it. Subtract their addresses to get the array size in bytes. Each element occupies eight bytes, so shifting the byte count right by three gives the number of elements. For the empty case, pass zero elements and a null pointer explicitly.",
+    "A null pointer means address zero. The address difference is nonnegative and a multiple of eight because these labels surround only the contiguous array.",
+    "Use the linked address trace and the actual return path to locate the two faults. Start with each separate draft, then use the combined draft."
+  ],
+  "experiment": {
+    "task": "Find the first incorrect instruction in each separate fault, then diagnose the combined file. Record actual addresses, output, PC and ra. Repair both, rerun empty, one and negative-only cases, and explain what you changed.",
+    "hint": "An empty input still has to return to the caller. Keep the run bounded while tracing execution and reveal the repair only after recording your explanation."
+  },
+  "projects": {
+    "count-starter": {
+      "folder": "debug-statistics-count-starter",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "target": "xv6"
+    },
+    "return-starter": {
+      "folder": "debug-statistics-return-starter",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "target": "xv6"
+    },
+    "combined-starter": {
+      "folder": "debug-statistics-combined-starter",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "target": "xv6"
+    },
+    "repaired-starter": {
+      "folder": "debug-statistics-repaired-starter",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "count-empty": {
+      "folder": "debug-statistics-count-empty",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "target": "xv6"
+    },
+    "return-empty": {
+      "folder": "debug-statistics-return-empty",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "target": "xv6"
+    },
+    "combined-empty": {
+      "folder": "debug-statistics-combined-empty",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "target": "xv6"
+    },
+    "repaired-empty": {
+      "folder": "debug-statistics-repaired-empty",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "count-one": {
+      "folder": "debug-statistics-count-one",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "target": "xv6"
+    },
+    "return-one": {
+      "folder": "debug-statistics-return-one",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "target": "xv6"
+    },
+    "combined-one": {
+      "folder": "debug-statistics-combined-one",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "target": "xv6"
+    },
+    "repaired-one": {
+      "folder": "debug-statistics-repaired-one",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "count-negative": {
+      "folder": "debug-statistics-count-negative",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "target": "xv6"
+    },
+    "return-negative": {
+      "folder": "debug-statistics-return-negative",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "target": "xv6"
+    },
+    "combined-negative": {
+      "folder": "debug-statistics-combined-negative",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "target": "xv6"
+    },
+    "repaired-negative": {
+      "folder": "debug-statistics-repaired-negative",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    }
+  },
+  "caseTable": [
+    {
+      "id": "starter",
+      "input": [
+        "-3",
+        "7",
+        "2",
+        "-5",
+        "4"
+      ],
+      "expected": [
+        "-5",
+        "7",
+        "5"
+      ]
+    },
+    {
+      "id": "empty",
+      "input": [],
+      "expected": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "one",
+      "input": [
+        "9"
+      ],
+      "expected": [
+        "9",
+        "9",
+        "9"
+      ]
+    },
+    {
+      "id": "negative",
+      "input": [
+        "-9",
+        "-2",
+        "-11"
+      ],
+      "expected": [
+        "-11",
+        "-2",
+        "-22"
+      ]
+    }
+  ],
+  "observe": [
+    "s0",
+    "s1",
+    "s2",
+    "ra",
+    "sp"
+  ],
+  "result": "s2",
+  "rubric": [
+    "Reproduce each fault and record real PC, registers and memory",
+    "Explain the first incorrect instruction and chosen repair",
+    "Check actual complete fresh cases and normal return"
+  ],
+  "integrationGate": "BLOCKED until A integrates the approved assessment and reveal controls, real actions and source exports, then independently verifies the complete chapter.",
+  "referenceReveal": {
+    "count": "The nonnegative branch after decrement reads the after guard on nonempty input. The corrected loop stops when the remaining count reaches zero.",
+    "return": "The call to identity overwrites ra even when the array is empty. The repair saves the caller return address in a 16-byte aligned frame and restores it on the common return path. This exact identity only returns, so it leaves the scratch result registers intact."
+  }
+}

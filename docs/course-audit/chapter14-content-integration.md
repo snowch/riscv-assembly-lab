@@ -1,6 +1,14 @@
 # Chapter XIV independent mastery staged checkpoint
 
-#109 / #39 / #79, B authored scope only. **14.2/14.4/14.5** independently staged and checked; **14.1/14.3/14.6** require the architect-approved label-difference operand correction before authored executable work. No A catalogue/UI or C runtime changes, no activation and no final readiness. Separate current drafts, optional answer reveal, real observation and exact export are mandatory. Do not use tests to claim learner effectiveness.
+#109 / #39 / #79. The six Chapter XIV units now have complete authored projects and technical checks. Product integration must present independent current drafts, explicit solution reveals and observations from each actual run.
+
+## 14.1 guarded array statistics and 14.3 fault repair
+
+The Chapter XIV count decision approves visible address subtraction. Each nonempty source loads both labels, subtracts the base and shifts the aligned byte count right by three. Empty inputs explicitly set a0 and a1 to zero. The assembler objection is resolved by the approved source edit. [Architect decision](https://github.com/snowch/riscv-assembly-lab/issues/109#issuecomment-7302129244)
+
+The 14.1 blank opens with an empty source file. All eleven complete references are separate reveal projects, covering the starter and ten fresh vectors up to 64 elements. Actual pinned GNU and xv6 stepping checked pre-call a0, t0, a1, a2, emitted SUB and SRLI words, output stores, signed output dwords, guard bytes, preserved s0–s11 and SP at return, and normal exit. Observed byte counts include 40, 8 and 512. The reference initializes extrema from the first element, then visits that element again in the loop. Zero uses a null pointer and executes no array loads.
+
+14.3 has separate count, return and combined faulty projects plus repaired reveals for the starter, empty, one and negative-only vectors. The inclusive count fault reaches the after guard on nonempty inputs. The empty-input branch skips that fault and still exercises the separate return failure. Real starter max and sum become 0x7766554433221100 and 0x7766554433221105. The nested call makes ra point to the repeated store path, including when n is zero. The host-side trace stops after 96 instructions and releases the guest. The repaired source stops at the correct count, uses a 16-byte frame to preserve the original ra and reaches the actual caller and exit.
 
 ## 14.2 actual separate caller/library
 
@@ -20,8 +28,27 @@ Exact starter learner source and complete fresh visible data/count edits plus on
 
 14.5 reuses the **same source/project identity** for starter; conceptual model is separately labelled, not inferred performance. The exact Chapter VII test-side pipeline/cache functions at #95 8c3541af are copied in temporary scoped fixture only; one canonical production model at integration. Independent hand-derived 15-row IF/ID/EX/MEM/WB schedules agree exactly with Chapter VII model. Under its explicitly additive trace model (no overlap/no cache latency for pipeline schedule): 15 instructions +4 fill/drain, forwarding RAW stalls 3 (one LD-use each iteration), no-forwarding RAW stalls 12 (LD-use and ADDI count→BNE); taken branches TTN add 4 cycles (two each). Conceptual totals 26/35 only within stated model. Fresh input 5/20 actual instruction trace, separate model 10/13 and 34/46. These are **model cycles, not observed timing**. A normalized 32-byte aligned model base (not asserted physical address), 4 sets direct mapped cold read-only: offsets 0,8,16 => MHH; 0,32,64 => MMM; 0,128,0 => MMM; same aligned addresses 2-way LRU with 4 sets => MMH. Fresh one/four accesses M/MHHH. No emulator timing claim. Independent hand rows and answer reveal are staged in config, require architect UI integration review. Learner derives first, reveals only by choice; no duplicate learner model or alternate canonical route.
 
+## 14.6 real bare-metal port
+
+Eleven complete bare-metal projects share the exact 14.1 statistics routine and Chapter XII visible lab.ld and UART routines. The separate blank project exposes the linker file. Pinned GNU WASM as/ld used the Chapter XII RV64 LP64 flags and linked each complete port at the expected RAM entry and aligned stack.
+
+Independent native GNU 2.44 and system QEMU 10.0.13 virt M-mode ran all eleven exact exported sources and linker files. The debugger checked actual pre-call pointers and count, ABI preservation at return, s0–s2 and both guarded memory regions at inspect_result. The actual serial stream was 30 0a in every case. Those bytes mark progress to inspection. The result registers and memory verify the calculation. The port parks after inspect_result. Production browser bare-metal qualification remains a separate gate. [Chapter XII qualification](https://github.com/snowch/riscv-assembly-lab/issues/108)
+
 ## Evidence and remaining
 
-Portable checks (5/5 groups): `node --test tests/chapter14-authored.test.js tests/chapter14-artifacts.test.js tests/chapter14-model.test.js`; actual guest (4/4 groups): `node --test tests/chapter14-actual.test.js`. Native optional independent optimized comparison: `RISCV_GCC=... RISCV_GNU_PREFIX=... node tests/fixtures/chapter14-native-optimized.js`. Actual sources, flags, object and ELF identity checked; bounded traces release guest VM. Exact raw evidence under docs/review-evidence/chapter14-scoped.
+Run the portable, pinned guest and artifact checks with:
 
-#109 SPEC_REQUIRED [assembler finding](https://github.com/snowch/riscv-assembly-lab/issues/109#issuecomment-7301104824): native GNU2.44 and actual pinned GNU WASM reject `li a1,(end_values-values)/8` (including .equ intermediate); no unapproved replacement. This gates exact reference/blank/fault/coherent 14.1/3/6 source and tests; independent browser bare-metal qualification additionally required for 14.6. Remaining canonical independent assessment UX, learner-style fresh complete draft/reveal, genuine error/cancel/rebuild/current source export/import/offline, accessibility and integrated visual/review/CI/published smoke. Do not activate or merge merely because technical fixtures pass.
+```sh
+node --test --test-concurrency=1 tests/chapter14-*.test.js
+```
+
+Independent native QEMU verification:
+
+```sh
+RISCV_GNU_PREFIX=riscv64-linux-gnu- RISCV_QEMU_USER=qemu-riscv64 \
+  RISCV_QEMU_SYSTEM=qemu-system-riscv64 python3 tests/fixtures/chapter14-qemu.py
+```
+
+The native comparison uses the same xv6-source ELF with a Linux-user debugger paused at the linked result before the xv6 exit call. It independently checked 27 user-mode sources, including extra guard reads and repeated return addresses. The pinned xv6 runs cover actual guest completion. The 11 system-QEMU port runs independently cover real UART and result memory. Raw source and ELF hashes, count and output measurements are in [the consolidated pinned log](../review-evidence/chapter14-complete/pinned.log) and [the native QEMU log](../review-evidence/chapter14-complete/qemu.log). Prior C, ABI, decode and model evidence is in [the scoped evidence directory](../review-evidence/chapter14-scoped).
+
+A still owns canonical assessment integration and independent UX review across the complete chapter. Acceptance needs learner-style blank and fresh practice, reveal, genuine run and cancel, rebuild, current-source export/import, offline behavior, accessibility, viewport checks and published smoke. Hosted CI for this draft and independent architecture review remain required.

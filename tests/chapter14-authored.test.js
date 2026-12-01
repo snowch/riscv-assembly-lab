@@ -21,3 +21,30 @@ test("XIV independent scoped content has explicit current-source projects, blank
  }
  const y=await c("performance-explanation"),z=await c("decode-trace");assert.deepEqual(y.projects.starter,z.projects.starter);assert.equal(y.conceptualModel.pipeline.referenceReveal.withForwarding.length,15);
 });
+
+test("14.1, 14.3 and 14.6 keep complete standalone sources, blanks and repair reveals",async()=>{
+ for(const id of ["array-statistics","debug-statistics","port-statistics"]){
+  const unit=await c(id);
+  assert.equal(unit.module,"chapter-14");
+  assert.match(unit.integrationGate,/BLOCKED/);
+  for (const [label,project] of Object.entries(unit.projects)) {
+   assert.deepEqual(project.files,project.exportFiles);
+   const source=await src(project.folder+"/"+project.entry);
+   assert.doesNotMatch(source,/RVLAB_STATE|__COURSE_(?:DONE|STATE)__|\.include|\.incbin/);
+   if (label==="blank") {
+    assert.equal(source,"");
+    assert.equal(project.revealOnly,false);
+    continue;
+   }
+   assert.match(source,/^_start:\n/m);
+   assert.match(source,/^inspect_result:\n/m);
+   assert.doesNotMatch(source,/li a1,\(end_values-values\)/);
+   if (label.endsWith("empty")) {
+    assert.match(source,/li a0,0\n    li a1,0\n    la a2,out/);
+   } else {
+    assert.match(source,/la a0,values\n    la t0,end_values\n    sub t0,t0,a0\n    srli a1,t0,3\n    la a2,out/);
+   }
+   assert.equal(project.revealOnly,id!=="debug-statistics"||label.startsWith("repaired-"));
+  }
+ }
+});

@@ -1,0 +1,381 @@
+{
+  "id": "array-statistics",
+  "module": "chapter-14",
+  "language": "asm",
+  "kind": "program",
+  "foldSource": true,
+  "title": "Blank-file array statistics",
+  "summary": "Implement a complete signed RV64 array statistics program and verify its results and memory bounds.",
+  "before": [
+    "Write the complete program yourself. First handle an empty array; then read exactly n elements. Keep a signed minimum, maximum and wrapping sum. Stop at inspect_result and inspect the three results. Use the cases to find bugs, not just to confirm one successful run.",
+    "The two labels mark the start of the array and the first byte after it. Subtract their addresses to get the array size in bytes. Each element occupies eight bytes, so shifting the byte count right by three gives the number of elements. For the empty case, pass zero elements and a null pointer explicitly.",
+    "A null pointer means address zero. The address difference is nonnegative and a multiple of eight because these labels surround only the contiguous array.",
+    "For n=0 the API returns min=max=sum=0. For nonempty input the pointer is valid and eight-byte aligned. Use a separate aligned 24-byte output and preserve sp and s0–s11 in the subroutine. The caller may copy results into s0–s2 after the call.",
+    "Read the three output dwords in both 64-bit hexadecimal and signed decimal."
+  ],
+  "experiment": {
+    "task": "Write your source in the blank draft. Compare actual s0, s1 and s2 with the three output dwords and inspect the surrounding guards. Repeat the fresh cases.",
+    "hint": "Use signed comparisons and modulo 2^64 sum. The complete reference projects are available by explicit reveal."
+  },
+  "projects": {
+    "blank": {
+      "folder": "array-statistics-blank",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "target": "xv6"
+    },
+    "starter": {
+      "folder": "array-statistics-starter",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "empty": {
+      "folder": "array-statistics-empty",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "one": {
+      "folder": "array-statistics-one",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "negative": {
+      "folder": "array-statistics-negative",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "positive": {
+      "folder": "array-statistics-positive",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "zeros": {
+      "folder": "array-statistics-zeros",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "extrema": {
+      "folder": "array-statistics-extrema",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "max-wrap": {
+      "folder": "array-statistics-max-wrap",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "min-wrap": {
+      "folder": "array-statistics-min-wrap",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "alternating": {
+      "folder": "array-statistics-alternating",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "64-ones": {
+      "folder": "array-statistics-64-ones",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    }
+  },
+  "caseTable": [
+    {
+      "id": "starter",
+      "input": [
+        "-3",
+        "7",
+        "2",
+        "-5",
+        "4"
+      ],
+      "expected": [
+        "-5",
+        "7",
+        "5"
+      ]
+    },
+    {
+      "id": "empty",
+      "input": [],
+      "expected": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "one",
+      "input": [
+        "9"
+      ],
+      "expected": [
+        "9",
+        "9",
+        "9"
+      ]
+    },
+    {
+      "id": "negative",
+      "input": [
+        "-9",
+        "-2",
+        "-11"
+      ],
+      "expected": [
+        "-11",
+        "-2",
+        "-22"
+      ]
+    },
+    {
+      "id": "positive",
+      "input": [
+        "8",
+        "3",
+        "12"
+      ],
+      "expected": [
+        "3",
+        "12",
+        "23"
+      ]
+    },
+    {
+      "id": "zeros",
+      "input": [
+        "0",
+        "0",
+        "0"
+      ],
+      "expected": [
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "extrema",
+      "input": [
+        "-9223372036854775808",
+        "9223372036854775807",
+        "1"
+      ],
+      "expected": [
+        "-9223372036854775808",
+        "9223372036854775807",
+        "0"
+      ]
+    },
+    {
+      "id": "max-wrap",
+      "input": [
+        "9223372036854775807",
+        "1"
+      ],
+      "expected": [
+        "1",
+        "9223372036854775807",
+        "-9223372036854775808"
+      ]
+    },
+    {
+      "id": "min-wrap",
+      "input": [
+        "-9223372036854775808",
+        "-1"
+      ],
+      "expected": [
+        "-9223372036854775808",
+        "-1",
+        "9223372036854775807"
+      ]
+    },
+    {
+      "id": "alternating",
+      "input": [
+        "4",
+        "-4",
+        "4",
+        "-4"
+      ],
+      "expected": [
+        "-4",
+        "4",
+        "0"
+      ]
+    },
+    {
+      "id": "64-ones",
+      "input": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "expected": [
+        "1",
+        "1",
+        "64"
+      ]
+    }
+  ],
+  "observe": [
+    "s0",
+    "s1",
+    "s2"
+  ],
+  "result": "s2",
+  "rubric": [
+    "30% actual results",
+    "20% signed and zero-element contract",
+    "20% unchanged guard bytes and no illegal reads",
+    "15% source and debug clarity",
+    "15% fresh-case explanation"
+  ],
+  "integrationGate": "BLOCKED until A integrates the approved assessment and reveal controls, real actions and source exports, then independently verifies the complete chapter."
+}
