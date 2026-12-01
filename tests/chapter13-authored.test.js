@@ -38,3 +38,25 @@ test("13.8 explicitly conceptual accepted-event time policy, not IRQ/device obse
  const times=[0,10000,50000,51000,150000];assert.deepEqual(model(times,50000),{accepted:[0,50000,150000],events:3,enabled:1});
  assert.deepEqual(model(times,100000),{accepted:[0,150000],events:2,enabled:0});assert.deepEqual(model([],50000),{accepted:[],events:0,enabled:0});
 });
+test("13.2 optional decimal follow-up uses complete visible exact sum routine and separate CPU-only diagnostic",async()=>{
+ const c=JSON.parse(await load("rv32-sum.json")),f=c.followUp;
+ assert.equal(f.withinUnit,"13.2; no new route or controller");
+ const sum=await load("rv32-sum/lab.S"),reference=await load("rv32-sum-decimal/lab.S");
+ assert.ok(reference.startsWith(sum));
+ assert.match(reference,/\.globl u32_decimal/);assert.match(reference,/remu t3,t0,t2\n    divu t0,t0,t2/);
+ assert.match(reference,/sb zero,0\(t1\)/);assert.match(reference,/bnez t0,decimal_loop/);
+ assert.doesNotMatch(reference,/beqz t0,decimal_finish/);
+ const proposed=[["6","6",9],["0","0",9],["9","9",9],["10","10",8],["100","100",7],["2147483648","2147483648",0],["4294967295","4294967295",0]];
+ assert.deepEqual(f.cases,proposed);
+ for(const [i,p] of Object.values(f.projects).entries()){
+  assert.deepEqual(p.files,p.exportFiles);assert.equal(p.physicalEvidence,"NOT TESTED");assert.equal(p.expectedSerial,"sum="+proposed[i][1]+"\n");
+  assert.deepEqual(p.files,["main.c","lab.S","CMakeLists.txt","build.sh","acquire.sh"]);
+  const main=await load(p.folder+"/main.c");
+  assert.match(main,/char digits\[11\]/);assert.match(main,/char \*first=u32_decimal\(r,digits\)/);assert.match(main,/printf\("sum=%s\\n",first\)/);assert.doesNotMatch(main,/printf\("sum=.*%[duix]/);
+  assert.equal(await load(p.folder+"/lab.S"),reference);
+  for(const f of ["CMakeLists.txt","build.sh","acquire.sh"])assert.equal(await load(p.folder+"/"+f),await load("rv32-sum/"+f));
+ }
+ const fault=await readFile(new URL("./fixtures/chapter13/rv32-decimal-zero-fault.S",import.meta.url),"utf8");
+ assert.equal(fault,reference.replace("    li t2,10\ndecimal_loop:","    li t2,10\n    beqz t0,decimal_finish\ndecimal_loop:").replace("    mv a0,t1\n    ret\n","decimal_finish:\n    mv a0,t1\n    ret\n"));
+ assert.match(f.cpuDiagnostic.purpose,/never linked into or flashed/);
+});

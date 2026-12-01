@@ -1,0 +1,14 @@
+riscv32-pico-elf-gcc (g40a0c160a) 16.1.0
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/b-xiii-decimal-qemu-exact/reference.elf has a LOAD segment with RWX permissions
+acf06b7ad3aa1ee0012579f4cc4d659c7a019d2dc89bc34880066467302de7b5  /tmp/b-xiii-decimal-qemu-exact/reference.elf
+Actual reference: all seven values plus independent null,count0 / explicit zero variants: pointer/byte/NUL/guard/ABI checks PASS
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/b-xiii-decimal-qemu-exact/wrong.elf has a LOAD segment with RWX permissions
+0a369b7002badda33b38cf4294170c8eacbd0c684048018beace7782d4b5ef8d  /tmp/b-xiii-decimal-qemu-exact/wrong.elf
+Actual wrong zero-loop correctly fails positive checks (status 1)
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/b-xiii-decimal-qemu-exact/fault-observation.elf has a LOAD segment with RWX permissions
+d5780edeae0ec22529d467a34a2bcba262174ebf95ee0c10338f973f76e4a96e  /tmp/b-xiii-decimal-qemu-exact/fault-observation.elf
+Actual fault observation: zero returns out+10 pointing to empty string; six other values and both zero entry paths checked, guards/ABI preserved
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/b-xiii-decimal-qemu-exact/repair.elf has a LOAD segment with RWX permissions
+12082976ed384bf814dd0d25158e512c121f5f305e9d168bab7d5b01483aa7a1  /tmp/b-xiii-decimal-qemu-exact/repair.elf
+Actual complete repair: all seven positive values plus both zero entry paths PASS
