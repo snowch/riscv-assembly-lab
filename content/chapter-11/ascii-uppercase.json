@@ -1,10 +1,10 @@
 {
   "id": "ascii-uppercase",
   "module": "chapter-11",
-  "title": "Independent output utility — ASCII uppercase",
+  "title": "Independent output utility \u2014 ASCII uppercase",
   "summary": "Implement and verify exact byte processing and real xv6 output result.",
   "before": [
-    "Write a utility that turns ASCII a–z into A–Z and copies every other byte unchanged. Process exactly the input length, write the output with xv6 write, and inspect the returned byte count. No interactive keyboard input is needed."
+    "Write a utility that turns ASCII a\u2013z into A\u2013Z and copies every other byte unchanged. Process exactly the input length, write the output with xv6 write, and inspect the returned byte count. No interactive keyboard input is needed."
   ],
   "referenceVersions": [
     {
@@ -17,7 +17,7 @@
     }
   ],
   "experiment": {
-    "task": "Repair TODO loop, compare wrong upper bound123 and fresh visible byte inputs (empty, abc, XYZ, z{a@, NUL/ff, length32/33). Actual output bytes and count, no fake grading.",
+    "task": "Repair the TODO loop. Compare both actual output bytes and returned count for the starter and visible empty, abc, XYZ, z{a@, 00 ff, length32 and invalid33 inputs. For z{a@ the wrong bound 123 writes 5a 5b 41 40 (Z[A@), count 4. The repaired bound 122 writes 5a 7b 41 40 (Z{A@), count 4. Use actual current source and observations; reveal the reference only deliberately.",
     "hint": "The approved explicit la/sub length fallback is used because assembler rejected li label difference."
   },
   "kind": "program",
@@ -30,8 +30,8 @@
     "s0"
   ],
   "result": "s0",
-  "firstRun": "Attempt visible TODO and inspect genuine current result; deliberate reference after attempt.",
-  "firstObservation": "Expected repaired starter AZ09! newline count6, no invented stdout. Invalid >32 exits without write.",
+  "firstRun": "Run the unfinished program. The count tells you how many bytes write accepted, not whether your conversion is correct. Inspect the six bytes at output. Complete the TODO so they become 41 5a 30 39 21 0a.",
+  "firstObservation": "Compare the actual bytes at output with the expected bytes and the returned count s0 together. The unfinished starter can return 6 while its six output bytes are 00 00 00 00 00 00. After repair the actual bytes are 41 5a 30 39 21 0a with count 6. An empty terminal alone does not establish whether any bytes were written.",
   "chapterDrafts": {
     "reference": {
       "sourceFile": "ascii-uppercase-reference.s",
@@ -39,7 +39,7 @@
     },
     "wrong": {
       "sourceFile": "ascii-uppercase-wrong.s",
-      "task": "Repair upper bound123 to122."
+      "task": "Repair upper bound123 to122, compare actual bytes 5a 5b 41 40 versus repaired 5a 7b 41 40 on z{a@. Both return count 4."
     },
     "blank": {
       "sourceFile": "ascii-uppercase-blank.s",
@@ -70,18 +70,34 @@
     ],
     [
       "0x00 0xff",
-      "unchanged",
+      "00 ff in actual output memory; raw terminal unverified",
       2
     ],
     [
-      "32 bytes",
-      "32 processed",
+      "a repeated 32 times",
+      "41 repeated 32 times",
       32
     ],
     [
-      "33 bytes",
-      "invalid exit",
+      "a repeated 33 times",
+      "Exit request a0=1; completion observed",
       "no write"
     ]
-  ]
+  ],
+  "outputObservation": {
+    "symbol": "output",
+    "capacity": 32,
+    "lengthRegister": "t2",
+    "countRegister": "s0",
+    "checkpoint": "inspect_result",
+    "primary": [
+      "actual output bytes",
+      "returned byte count"
+    ],
+    "rawLimitation": "Show actual paused output memory and returned count together. For bytes 00 ff observe 00 ff and count 2; the current runtime cannot faithfully expose that raw terminal stream. Show printable preview only when supported.",
+    "invalidLength": "At input length 33, observe the real path to the invalid exit, no output store or write service, and actual exit request a0=1. Only label a process exit status when exposed by the target.",
+    "watchBaseRegister": "t1",
+    "watchWidth": 8,
+    "binding": "Resolve output from the current linked artifact, require the actual t1 to agree with that symbol, and observe only bytes inside its 32-byte capacity at the current pause. Do not substitute generic segment fallback or inferred output."
+  }
 }

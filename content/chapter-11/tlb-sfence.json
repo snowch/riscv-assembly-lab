@@ -4,7 +4,8 @@
   "title": "TLB and SFENCE.VMA",
   "summary": "Step a separate deterministic illustrative translation cache.",
   "before": [
-    "SFENCE.VMA orders prior page-table stores with subsequent implicit translation accesses on the local hart; it is not a general data-cache flush. Architectural invalidation may be broader than a selected address/ASID."
+    "SFENCE.VMA orders prior page-table stores with subsequent implicit translation accesses on the local hart; it is not a general data-cache flush. Architectural invalidation may be broader than a selected address/ASID.",
+    "In our conceptual model, invalidation removes an entry only when it matches every supplied selector. An ASID-only selection covers all its virtual pages, a VPN-only selection covers that virtual page in every ASID, and supplying neither removes all entries. The architecture permits broader invalidation; these hit and miss counters belong to the model alone."
   ],
   "referenceVersions": [
     {
@@ -17,7 +18,7 @@
     }
   ],
   "experiment": {
-    "task": "Step miss/hit, edit leaf PPN, observe conceptual stale hit, scoped invalidate then miss; compare ASID and global flush. Actual privileged kernel instruction requires separate C evidence.",
+    "task": "Step the worked miss/hit, edit the leaf PPN, observe the conceptual stale hit, and apply a VPN+ASID invalidation. Compare ASID-only, VPN-only and global invalidation using the fresh mapped pages. Fill both cache entries, reaccess one to make it most recently used, then access a third page. Use Back and Reset to reconstruct the earlier model states.",
     "hint": "No measured hardware TLB hit/miss."
   },
   "kind": "conceptual-model",
@@ -45,6 +46,63 @@
         "miss",
         "0xdef568"
       ]
+    ],
+    "implementation": "tlb-model.js",
+    "mappings": [
+      {
+        "vpn": "0x41234",
+        "asid": 0,
+        "ppn": "0xabc"
+      },
+      {
+        "vpn": "0x41234",
+        "asid": 1,
+        "ppn": "0x123"
+      },
+      {
+        "vpn": "0x41235",
+        "asid": 0,
+        "ppn": "0x456"
+      }
+    ],
+    "actions": [
+      {
+        "type": "read",
+        "va": "0x41234567",
+        "asid": 0
+      },
+      {
+        "type": "read",
+        "va": "0x41234568",
+        "asid": 0
+      },
+      {
+        "type": "edit",
+        "vpn": "0x41234",
+        "asid": 0,
+        "ppn": "0xdef"
+      },
+      {
+        "type": "read",
+        "va": "0x41234568",
+        "asid": 0
+      },
+      {
+        "type": "flush",
+        "vpn": "0x41234",
+        "asid": 0
+      },
+      {
+        "type": "read",
+        "va": "0x41234568",
+        "asid": 0
+      }
+    ],
+    "selectorCases": [
+      "With both ASIDs holding VPN 0x41234, invalidate ASID 0 only. The next ASID 1 access hits and ASID 0 misses.",
+      "With both ASIDs holding VPN 0x41234, invalidate that VPN only. Both entries are removed. Repeat with VPN 0x41235 resident alongside 0x41234; the other VPN stays resident.",
+      "With both entries occupied, invalidate with neither selector. Both entries are removed.",
+      "Access ASID 0 at 0x41234, then ASID 1 at 0x41234, then ASID 0 at 0x41234 again. Access VPN 0x41235 in ASID 0 and observe which least-recently-used entry was evicted. Back returns to the earlier state and Reset clears the cache and counters."
     ]
   },
   "actualDiagnostic": {
