@@ -1,0 +1,19 @@
+✔ the canonical course catalogue contains all eight ordered opening routes and every legacy lesson (109.106028ms)
+✔ pseudo-instructions-and-linking ships a complete source, scoped observation and separate editable drafts (15.593681ms)
+✔ fetch-to-next-pc ships a complete source, scoped observation and separate editable drafts (4.136498ms)
+✔ single-cycle-datapath ships a complete source, scoped observation and separate editable drafts (1.64191ms)
+✔ multi-cycle-execution ships a complete source, scoped observation and separate editable drafts (3.682485ms)
+✔ independent-loop-decode ships a complete source, scoped observation and separate editable drafts (3.756983ms)
+✔ 3.5 actual object-inspection starter and all four fresh tuples match authored exercise (4.378532ms)
+✔ 3.6 conditional-branch cases match tested fresh tuples, including optional wrap as separate case (1.694859ms)
+✔ single-cycle-datapath cases match executed inputs and both complete starter copies (1.10105ms)
+✔ multi-cycle-execution cases match executed inputs and both complete starter copies (1.466104ms)
+✔ 3.9 faulty starter, separate repaired reference and blank practice match qualified trace/case contract (2.317278ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 213.623112

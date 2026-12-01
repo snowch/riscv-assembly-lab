@@ -1,0 +1,12 @@
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":12,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10030 inspect_result 10034 t3 12 t4 12 t5 1
+xv6 {"a":7,"b":4,"data":12,"sum":11,"loaded":12,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10028 inspect_result 10034 t3 11 t4 12 t5 0
+✔ specified datapath worked programs observe ADD, LD and both BEQ paths (5372.597061ms)
+✔ datapath linked initial word requires the supported file-backed data section (2880.791123ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8480.508477

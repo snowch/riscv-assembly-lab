@@ -1,0 +1,2 @@
+light labels on blocks 10.61:1 solid wires on surface 6.38:1 dashed wires on surface 5.46:1
+dark labels on blocks 9.71:1 solid wires on surface 9.68:1 dashed wires on surface 7.85:1
