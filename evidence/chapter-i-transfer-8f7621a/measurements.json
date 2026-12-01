@@ -1,0 +1,106 @@
+[
+  {
+    "width": 360,
+    "height": 800,
+    "headerHeight": 115.875,
+    "action": [
+      571.421875,
+      627.515625
+    ],
+    "overflow": 0,
+    "referenceHeader": 115.875,
+    "theme": "light",
+    "sourceExact": true
+  },
+  {
+    "width": 360,
+    "height": 800,
+    "headerHeight": 115.875,
+    "action": [
+      571.421875,
+      627.515625
+    ],
+    "overflow": 0,
+    "referenceHeader": 115.875,
+    "theme": "dark",
+    "sourceExact": true
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "headerHeight": 122.375,
+    "action": [
+      397.75,
+      425.796875
+    ],
+    "overflow": 0,
+    "referenceHeader": 122.375,
+    "theme": "light",
+    "sourceExact": true
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "headerHeight": 122.375,
+    "action": [
+      397.75,
+      425.796875
+    ],
+    "overflow": 0,
+    "referenceHeader": 122.375,
+    "theme": "dark",
+    "sourceExact": true
+  },
+  {
+    "width": 1024,
+    "height": 900,
+    "headerHeight": 70.375,
+    "action": [
+      349.015625,
+      377.0625
+    ],
+    "overflow": 0,
+    "referenceHeader": 70.375,
+    "theme": "light",
+    "sourceExact": true
+  },
+  {
+    "width": 1024,
+    "height": 900,
+    "headerHeight": 70.375,
+    "action": [
+      349.015625,
+      377.0625
+    ],
+    "overflow": 0,
+    "referenceHeader": 70.375,
+    "theme": "dark",
+    "sourceExact": true
+  },
+  {
+    "width": 1440,
+    "height": 1000,
+    "headerHeight": 70.375,
+    "action": [
+      355.34375,
+      383.390625
+    ],
+    "overflow": 0,
+    "referenceHeader": 70.375,
+    "theme": "light",
+    "sourceExact": true
+  },
+  {
+    "width": 1440,
+    "height": 1000,
+    "headerHeight": 70.375,
+    "action": [
+      355.34375,
+      383.390625
+    ],
+    "overflow": 0,
+    "referenceHeader": 70.375,
+    "theme": "dark",
+    "sourceExact": true
+  }
+]
