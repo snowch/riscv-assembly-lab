@@ -179,6 +179,7 @@
 }
 .playground-workbench.playground-reference .panel-heading {
   gap: 4px;
+  padding: 4px 8px;
 }
 .playground-workbench.playground-reference .panel-heading .workspace-tools {
   margin-left: auto;
