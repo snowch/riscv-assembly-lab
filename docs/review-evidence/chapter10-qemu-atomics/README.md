@@ -1,6 +1,6 @@
-# Chapter X dual-hart qualification for 10.1, 10.3 and 10.4
+# Chapter X QEMU qualification for 10.1–10.4
 
-The QEMU tests execute the exact three complete projects in draft #106 at
+The QEMU tests execute complete projects in draft #106 at
 `495ec7625f23d7ffa9988ab7e4b6ff2d1445b4f4`. They read the visible source
 and linker files from that commit. Fresh variants edit the `COUNT` constant,
 the initialized counter or the lock-protected increment. The replay records
@@ -41,6 +41,44 @@ All 16 cases reached hart 0's linked result with both done flags and
 lock 0. The raw log includes actual checkpoint PCs, assembled instruction
 words, recorded registers, memory bytes and the hart identities.
 
+## 10.2 reservation success, invalidation and width
+
+The replay uses the exact `lesson-single-hart.s`, `lesson.s` and
+`lesson-failure-diagnostic.s` from the same #106 commit. QEMU passed 9/9
+authored cases. Single-hart initial 0, 7 and −1 became 1, 8 and 0. The
+dual-hart count 0, 1, 5 and 17 cases from 0 ended at 0, 2, 10 and 34.
+Initial 7 with count 3 ended at 13. Each hart completed the prescribed
+number of successful SCs. The trace captures each actual LR and SC
+register and shared bytes, the actual instruction address and word, and
+the other hart's PC. A fresh LR preceded every retry. The traced schedule
+included failed SCs for all positive dual-hart counts. Retry counts are
+specific to the observed debugger schedule.
+
+In the authored deterministic invalidation case, actual hart 0's
+`lr.d.aq` at `0x80000020` read 0 from `0x80000098`. Actual hart 1's
+`sd` at `0x8000007c` wrote 42 there. Hart 0's `sc.d.rl` at
+`0x80000040` attempted to write 1. Its actual status was nonzero and the
+shared bytes remained `2a00000000000000`. Hart 0 reached its linked
+result with 42. The observed status was 1 on this QEMU build. The lesson
+only needs the architectural zero versus nonzero distinction.
+
+A separate complete technical fixture, `lrsc-width-alignment.s`, includes
+a visible machine-mode trap handler. Its 6/6 QEMU controls showed:
+
+| Control | Actual result |
+| --- | --- |
+| Aligned LR.W/SC.W | LR sign-extended `0x80000000` to `0xffffffff80000000`. SC returned 0 and stored low bits `0x90000001`, preserving upper bits `0x11223344`. |
+| Aligned LR.D/SC.D | LR read all 64 bits, `0x1122334480000000`. SC returned 0 and stored `0x5566778890000001` across all eight bytes. |
+| Misaligned LR.W and LR.D | With offsets +2 and +4 respectively, actual `mcause` was 4 and `mepc` pointed to the linked LR. |
+| Misaligned SC.W and SC.D | Following an aligned LR, SC at +2 and +4 trapped with actual `mcause` 6 and `mepc` at the linked SC. The destination register retained its sentinel. |
+
+All four traps recorded the actual misaligned address in `mtval` and
+preserved the initialized word and adjacent guard. Both aligned stores
+preserved the same adjacent guard. Raw execution and SHA-256 values are
+in `qemu-lrsc.log`. These cases establish the measured QEMU behavior for
+normal RAM, the specified distinct-value write and the tested widths
+and offsets.
+
 ## Pinned browser runtime blocker
 
 Chromium 156.0.8078.79 directly instantiated main's browser WASM
@@ -64,8 +102,8 @@ decision for actual Chapter X multi-hart execution. Browser activation
 requires an engine with separate hart state, shared memory and verified
 synchronization, or a revised target specification from the architect.
 
-10.2 LR/SC cross-hart invalidation and alignment, 10.4 missing-release
-timeout, 10.5/10.6 model comparison, 10.7 FENCE.I and 10.8 full integrated
+10.4 missing-release timeout, 10.5/10.6 model comparison, 10.7 FENCE.I
+and 10.8 full integrated
 acceptance remain separate work. The replay establishes the actual
 selected aq/rl instruction behavior in these QEMU cases, with no claim
 about the full RVWMO model.
@@ -78,6 +116,7 @@ Fetch the chapter branch if your clone lacks the authored commit.
 ```sh
 git fetch origin feat/103-chapter-x
 python3 docs/review-evidence/chapter10-qemu-atomics/check-qemu.py
+python3 docs/review-evidence/chapter10-qemu-atomics/check-lrsc.py
 python3 docs/review-evidence/chapter10-qemu-atomics/check-qemu.py --wasm
 ```
 

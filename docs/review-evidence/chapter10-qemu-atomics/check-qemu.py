@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run the exact Chapter X projects in a bounded local dual-hart QEMU VM."""
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -86,7 +87,10 @@ def build(directory, unit, count, initial, increment=1):
         prior = b"        addi t2,t2,1"
         assert source.count(prior) == 1
         source = source.replace(prior, f"        addi t2,t2,{increment}".encode())
-    linker = authored(unit, "lab.ld")
+    return assemble(directory, original, source, authored(unit, "lab.ld"))
+
+
+def assemble(directory, original, source, linker):
     assembly = directory / "lesson.s"
     link_script = directory / "lab.ld"
     obj = directory / "lab.o"
@@ -132,13 +136,18 @@ def values(debug, symbols):
     }
 
 
-def execute(debug, unit, count, initial, increment, symbols, instructions):
+def debugger_harts(debug, count):
     harts = []
     reply = debug.call("qfThreadInfo")
     while reply.startswith("m"):
         harts.extend(reply[1:].split(","))
         reply = debug.call("qsThreadInfo")
-    assert len(harts) == 2 and reply == "l", (harts, reply)
+    assert len(harts) == count and reply == "l", (harts, reply)
+    return harts
+
+
+def execute(debug, unit, count, initial, increment, symbols, instructions):
+    harts = debugger_harts(debug, 2)
     reset = [debug.regs(hart)[32] for hart in harts]
     assert reset == [0x1000, 0x1000]
     before = values(debug, symbols)
@@ -265,23 +274,29 @@ def connect(port, process):
     raise TimeoutError("QEMU debugger did not open")
 
 
+@contextmanager
+def machine(elf, harts):
+    with socket.socket() as choose:
+        choose.bind(("127.0.0.1", 0))
+        port = choose.getsockname()[1]
+    args = [QEMU, "-machine", "virt", "-accel", "tcg,thread=single", "-smp", str(harts),
+            "-m", "128M", "-bios", "none", "-kernel", str(elf), "-display", "none",
+            "-serial", "none", "-monitor", "none", "-S", "-gdb", f"tcp:127.0.0.1:{port}"]
+    with subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE) as vm:
+        try:
+            with connect(port, vm) as connection:
+                debug = Debugger(connection)
+                assert debug.call("?").startswith("T")
+                yield debug
+        finally:
+            vm.kill()
+
+
 def case(unit, count, initial, increment=1):
     with tempfile.TemporaryDirectory(prefix="chapter10-qemu-") as folder:
         elf, symbols, instructions, evidence = build(Path(folder), unit, count, initial, increment)
-        with socket.socket() as choose:
-            choose.bind(("127.0.0.1", 0))
-            port = choose.getsockname()[1]
-        args = [QEMU, "-machine", "virt", "-accel", "tcg,thread=single", "-smp", "2",
-                "-m", "128M", "-bios", "none", "-kernel", str(elf), "-display", "none",
-                "-serial", "none", "-monitor", "none", "-S", "-gdb", f"tcp:127.0.0.1:{port}"]
-        with subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE) as vm:
-            try:
-                with connect(port, vm) as connection:
-                    debug = Debugger(connection)
-                    assert debug.call("?").startswith("T")
-                    evidence.update(execute(debug, unit, count, initial, increment, symbols, instructions))
-            finally:
-                vm.kill()
+        with machine(elf, 2) as debug:
+            evidence.update(execute(debug, unit, count, initial, increment, symbols, instructions))
         print(json.dumps(dict(unit=unit, count=count, initial=initial, increment=increment, **evidence)), flush=True)
 
 
