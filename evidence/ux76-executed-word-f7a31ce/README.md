@@ -1,0 +1,1 @@
+Exact app 4b3bb6e; head f7a31ce test-only stale assertion. Successful actual viewport cases only; remaining broad matrix hit CPU watchdog and needs reduced-concurrency recheck. Phone direct 10/10 includes all four routes and edit clearing.
