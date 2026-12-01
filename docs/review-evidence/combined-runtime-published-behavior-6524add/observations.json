@@ -1,0 +1,85 @@
+{
+  "commit": "6524addde99b0098876df803287ec0cf4dd1af27",
+  "release": "b4e7706ffd97799c9f5442bf48e24f6ac177d3e1325263df12da36fecbf67cf8",
+  "pins": {
+    "vendor/runtime/riscv_emu_rust_wasm_bg.wasm": "cd7b6dea1a60592e8d50905b72ec791f72730fd7d33de926b8be2981b1db3976",
+    "vendor/runtime/riscv_emu_rust_wasm.js": "16907bd03561b33a7f06f8e846f6fc9edaf214c65e7514b880ceec653800d31c",
+    "images/boot-checkpoint.json": "0b80455e94ff658606d1544323025c0e116954fb897ce8eaeaa2b742484394c7",
+    "images/boot-checkpoint.bin": "c551d7b8c54691d16d095fb7029a1686e544e36016ba8e9458022043a0de9b86",
+    "images/kernel": "4a0a1555faa8160bf5e445cbb95af73d6cff28f1a45257db98e30417dc4507af",
+    "images/fs.img": "90397a946f1a5d458361df39e54056512f083b2a3fb3ecf750889a4eed6d0d4b",
+    "course/worker.js": "97ebbbfd22dc03813ec0c5729a7bae3d974073c6d6ddb75c30493e492705d62c",
+    "vendor/binutils/as-new.wasm": "42153e6788cfb8bd93353bd3d86a18ad7e7a9565e259784f42949a321963a2fb",
+    "vendor/binutils/ld-new.wasm": "6f6931033fdbb4d4c19274e138d88fa7b89a3f65f5febd9e4597037385dc20fc",
+    "vendor/binutils/objdump.wasm": "194b8229f7ca602626c35873107de001db1501d77eb46a42afc9ea8947f7d4cd"
+  },
+  "chromium": "156.0.8078.79",
+  "observations": [
+    {
+      "mode": "online",
+      "file": "fp-add.s",
+      "source": ".option norvc\n.text\n.globl _start\n_start:\n    la t0, lesson_data\n    csrw fflags, zero\n    csrw frm, zero\n    li t4, 0xffffffff3fc00000\n    fmv.d.x ft0, t4\n    li t4, 0xffffffff40100000\n    fmv.d.x ft1, t4\n    fadd.s ft2, ft0, ft1, rne\n    fmv.x.d t1, ft2\n    fsw ft2, 8(t0)\n    lw t2, 8(t0)\n    csrr t3, fflags\n    csrr t5, frm\ninspect_result:\n    li a0, 0\n    li a7, 2\n    ecall\n.data\n.balign 8\nlesson_data:\n    .zero 16\n",
+      "sourceSha256": "811fb02033e42270fcf591112160122f264adc2ac6e3f07daf31f7dcfc46a04c",
+      "pc": "0x0000000000010044",
+      "target": 19,
+      "linked": "PC0x10044li\ta0,0Project source line 19",
+      "registers": {
+        "t1": "0xffffffff40700000",
+        "t2": "0x0000000040700000",
+        "t3": "0x0000000000000000",
+        "t5": "0x0000000000000000"
+      },
+      "serial": "init: starting sh\n$ workbench; echo __COURSE_bb383e23cc814ab08073c89c3de00a9e__\n__COURSE_bb383e23cc814ab08073c89c3de00a9e__\n",
+      "finish": "Finished"
+    },
+    {
+      "mode": "online",
+      "file": "ld-offset4.s",
+      "source": ".option norvc\n.data\n.balign 8\nbytes:\n    .byte 1,2,3,4,5,6,7,8\n    .byte 9,10,11,12,13,14,15,16\n    .byte 17,18,19,20,21,22,23,24\n.text\n.globl _start\n_start:\n    la t0, bytes\n    li t1, 4\n    add t4, t0, t1\n    li t2, -1\n    andi t3, t4, 7\ninspect_address:\n    ld t2, 0(t4)\ninspect_result:\n    li a0, 0\n    li a7, 2\n    ecall\n",
+      "sourceSha256": "aa01dcb3e55b843421588c30eaa507b679d2fc6171209fc9cc010c9cd8efbe93",
+      "pc": "0x000000000001001c",
+      "target": 19,
+      "linked": "PC0x1001cli\ta0,0Project source line 19",
+      "registers": {
+        "t2": "0x0c0b0a0908070605",
+        "t3": "0x0000000000000004"
+      },
+      "serial": "init: starting sh\n$ workbench; echo __COURSE_882c9002c6d04f5a9b54432421ae1b68__\n__COURSE_882c9002c6d04f5a9b54432421ae1b68__\n",
+      "finish": "Finished"
+    },
+    {
+      "mode": "offline",
+      "file": "fp-add.s",
+      "source": ".option norvc\n.text\n.globl _start\n_start:\n    la t0, lesson_data\n    csrw fflags, zero\n    csrw frm, zero\n    li t4, 0xffffffff3fc00000\n    fmv.d.x ft0, t4\n    li t4, 0xffffffff40100000\n    fmv.d.x ft1, t4\n    fadd.s ft2, ft0, ft1, rne\n    fmv.x.d t1, ft2\n    fsw ft2, 8(t0)\n    lw t2, 8(t0)\n    csrr t3, fflags\n    csrr t5, frm\ninspect_result:\n    li a0, 0\n    li a7, 2\n    ecall\n.data\n.balign 8\nlesson_data:\n    .zero 16\n",
+      "sourceSha256": "811fb02033e42270fcf591112160122f264adc2ac6e3f07daf31f7dcfc46a04c",
+      "pc": "0x0000000000010044",
+      "target": 19,
+      "linked": "PC0x10044li\ta0,0Project source line 19",
+      "registers": {
+        "t1": "0xffffffff40700000",
+        "t2": "0x0000000040700000",
+        "t3": "0x0000000000000000",
+        "t5": "0x0000000000000000"
+      },
+      "serial": "init: starting sh\n$ workbench; echo __COURSE_f0d87496f111463e8d2652d7cc0b4ffb__\n__COURSE_f0d87496f111463e8d2652d7cc0b4ffb__\n",
+      "finish": "Finished"
+    },
+    {
+      "mode": "offline",
+      "file": "ld-offset4.s",
+      "source": ".option norvc\n.data\n.balign 8\nbytes:\n    .byte 1,2,3,4,5,6,7,8\n    .byte 9,10,11,12,13,14,15,16\n    .byte 17,18,19,20,21,22,23,24\n.text\n.globl _start\n_start:\n    la t0, bytes\n    li t1, 4\n    add t4, t0, t1\n    li t2, -1\n    andi t3, t4, 7\ninspect_address:\n    ld t2, 0(t4)\ninspect_result:\n    li a0, 0\n    li a7, 2\n    ecall\n",
+      "sourceSha256": "aa01dcb3e55b843421588c30eaa507b679d2fc6171209fc9cc010c9cd8efbe93",
+      "pc": "0x000000000001001c",
+      "target": 19,
+      "linked": "PC0x1001cli\ta0,0Project source line 19",
+      "registers": {
+        "t2": "0x0c0b0a0908070605",
+        "t3": "0x0000000000000004"
+      },
+      "serial": "init: starting sh\n$ workbench; echo __COURSE_0155eaf5181a415f86b40f029fdedcb5__\n__COURSE_0155eaf5181a415f86b40f029fdedcb5__\n",
+      "finish": "Finished"
+    }
+  ],
+  "status": "PASS",
+  "download": "Up to date. Downloaded and ready to use offline."
+}
