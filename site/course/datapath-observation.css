@@ -39,10 +39,13 @@
   stroke-width: 2.8px;
   stroke-dasharray: none;
 }
-.datapath-node rect {
+.datapath-node rect, .datapath-mux {
   fill: var(--soft);
   stroke: var(--border);
   stroke-width: 1.4px;
+}
+.datapath-junction {
+  fill: var(--ink);
 }
 .datapath-wide text {
   fill: var(--ink);
@@ -61,13 +64,11 @@
   border-inline-start: 3px dotted var(--border);
   padding: 3px 8px;
   font-size: .86rem;
+  line-height: 1.4;
 }
 .datapath-narrow .selected-block {
   border-inline-start-style: solid;
   border-inline-start-color: var(--accent);
-}
-.datapath-narrow strong {
-  display: block;
 }
 .datapath-controls {
   display: grid;

@@ -42,6 +42,45 @@ async function workerState(page) {
   })};
 }
 
+async function branchModel(page, branchPC, left, taken, capture) {
+  const before = await workerState(page);
+  const snapshot = await page.evaluate(()=>window.riscvWorkbench.readingSnapshot());
+  await detail(page);
+  await expect(id(page,"fetch-stage-content")).toContainText("Linked word 0x01de0663");
+  await page.getByRole("button",{name:"2. Select and compute",exact:true}).press("Enter");
+  const hex = value => "0x"+value.toString(16);
+  await expect(id(page,"fetch-stage-content")).toContainText("t3 = "+left+" and t4 = 12");
+  await expect(id(page,"fetch-stage-content")).toContainText("current PC "+hex(branchPC)+" and signed branch offset 12 to form "+hex(branchPC+12n));
+  await expect(id(page,"fetch-stage-content")).toContainText("PC + 4 forms "+hex(branchPC+4n));
+  for (const signal of ["branch-pc-input","branch-offset-input","branch-operands","branch-control","pc-four-input","pc-output"])
+    await expect(page.locator(`[data-signal="${signal}"]`)).toHaveClass(/selected-wire/);
+  for (const suffix of ["candidate","selected"]) {
+    await expect(page.locator(`[data-signal="${taken?"target":"sequential"}-${suffix}"]`)).toHaveClass(/selected-wire/);
+    await expect(page.locator(`[data-signal="${taken?"sequential":"target"}-${suffix}"]`)).not.toHaveClass(/selected-wire/);
+  }
+  await expect(page.locator(".datapath-narrow")).toContainText("Current PC + signed branch offset");
+  await expect(page.locator(".datapath-narrow")).toContainText("Register file rs1 and rs2 → equality comparator → condition controls next-PC mux");
+  await expect(page.locator("[data-datapath-next]")).toHaveText(taken?"Branch target":"PC + 4");
+  await capture(taken?"branch-taken-compute":"branch-fallthrough-compute");
+  await id(page,"fetch-next").press("Enter");
+  await expect(id(page,"fetch-stage-content")).toContainText("Next PC selects "+(taken?"branch target":"PC + 4"));
+  await id(page,"fetch-return-step").press("Enter");
+  await expect(id(page,"step")).toBeFocused();
+  const after = await workerState(page);
+  expect(after.worker).toBe(before.worker);
+  expect(after.reading).toEqual(before.reading);
+  expect(await page.evaluate(()=>window.riscvWorkbench.readingSnapshot())).toEqual(snapshot);
+  console.log("BRANCH_CANDIDATES",JSON.stringify({taken,pc:hex(branchPC),offset:12,target:hex(branchPC+12n),sequential:hex(branchPC+4n),
+    beforePause:before.reading.pauseId,afterModel:after.reading.pauseId}));
+}
+
+async function openHistory(page) {
+  const details=page.locator("#fetch-live > details");
+  if(!(await details.evaluate(el=>el.open))) await details.locator("summary").click();
+  await expect(id(page,"fetch-last")).toBeVisible();
+  await expect(id(page,"fetch-registers")).toBeVisible();
+}
+
 const matrix = process.env.DATAPATH_VIEWPORT_MATRIX === "1";
 const viewports = matrix
   ? [[360,800],[768,1024],[1024,900],[1440,1000]].flatMap(([width,height])=>["light","dark"].map(theme=>({width,height,theme})))
@@ -52,8 +91,10 @@ for (const viewport of viewports) {
     test.skip(matrix&&info.project.name!=="desktop","Explicit viewport matrix");
     test.setTimeout(120000);
     if(viewport) await page.setViewportSize({width:viewport.width,height:viewport.height});
-    await mkdir(".artifacts/datapath",{recursive:true});
-    const capture=name=>page.screenshot({path:".artifacts/datapath/"+label.replaceAll(" ","-")+"-"+info.project.name+"-"+name+".png"});
+    const captureDir=".artifacts/datapath-review";
+    await mkdir(captureDir,{recursive:true});
+    const capture=name=>page.screenshot({path:captureDir+"/"+label.replaceAll(" ","-")+"-"+info.project.name+"-"+name+".png"});
+    const crop=(name,locator=page.locator(".datapath-wide:visible,.datapath-narrow:visible"))=>locator.screenshot({path:captureDir+"/"+label.replaceAll(" ","-")+"-"+info.project.name+"-"+name+".png"});
     await page.goto(route);
     if(viewport) await setTheme(page,viewport.theme);
     await expect(id(page,"source")).toHaveValue(starter);
@@ -68,6 +109,7 @@ for (const viewport of viewports) {
     await expect(current(page)).toContainText("0x00730e33");
     await detail(page);
     await expect(id(page,"fetch-stage-count")).toHaveText("Stage 1 of 3");
+    await expect(id(page,"fetch-stage-content")).toContainText("Linked word 0x00730e33");
     await expect(id(page,"datapath-diagram")).toHaveAttribute("data-path","add");
     await id(page,"fetch-next").press("Enter");
     await expect(id(page,"fetch-stage-content")).toContainText("Predicted low 64 bits 12");
@@ -81,8 +123,19 @@ for (const viewport of viewports) {
     await expect(diagram).toHaveCount(1);
     const presentation=await page.locator(".datapath-wide").isVisible()?"wide":"stacked";
     if(viewport) expect(presentation).toBe(viewport.width===360?"stacked":"wide");
+    if(presentation==="wide") {
+      const overlaps=await diagram.evaluate(svg=>{
+        const labels=[...svg.querySelectorAll("text")].map(text=>({name:text.textContent,box:text.getBBox()}));
+        return labels.flatMap(({name,box:a},i)=>labels.slice(i+1).filter(({box:b})=>
+          Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x)>1 &&
+          Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y)>1).map(other=>[name,other.name]));
+      });
+      expect(overlaps).toEqual([]);
+    }
+    for(const signal of ["alu-rs1","alu-rs2","alu-mux","alu-out","alu-value","writeback","sequential-candidate"])
+      await expect(page.locator(`[data-signal="${signal}"]`)).toHaveClass(/selected-wire/);
     await capture("add-prediction");
-    await diagram.screenshot({path:".artifacts/datapath/"+label.replaceAll(" ","-")+"-"+info.project.name+"-diagram.png"});
+    await crop("add-diagram",diagram);
     if(viewport?.theme==="dark") await id(page,"fetch-return-step").press("Enter");
     else {
       await expect(id(page,"fetch-return-step")).toBeInViewport();
@@ -104,11 +157,16 @@ for (const viewport of viewports) {
     expect(loadPause.reading.pauseId).toBe(before.reading.pauseId+1);
     await capture("actual-add");
     await detail(page);
+    await expect(id(page,"fetch-stage-content")).toContainText("Linked word 0x0082be83");
     await page.getByRole("button",{name:"2. Select and compute",exact:true}).press("Enter");
     await expect(id(page,"fetch-stage-content")).toContainText("computes address");
     await expect(id(page,"fetch-stage-content")).toContainText("Linked initial data word 12");
     await expect(id(page,"datapath-route")).toContainText("data memory → writeback");
+    for(const signal of ["alu-rs1","alu-offset","alu-mux","alu-out","load-address","load-value","writeback"])
+      await expect(page.locator(`[data-signal="${signal}"]`)).toHaveClass(/selected-wire/);
+    await expect(page.locator('[data-signal="alu-value"]')).not.toHaveClass(/selected-wire/);
     await capture("load-model");
+    await crop("load-diagram");
     await id(page,"fetch-next").press("Enter");
     await id(page,"fetch-return-step").press("Enter");
     await step(page);
@@ -117,14 +175,29 @@ for (const viewport of viewports) {
     await expect(id(page,"datapath-diagram")).toHaveAttribute("data-path","branch");
     await expect(id(page,"datapath-diagram")).toHaveAttribute("data-pc-path","target");
     await capture("actual-load");
+    await branchModel(page,P+8n,12,true,async name=>{
+      await capture(name);
+      await crop(name+"-diagram");
+    });
     await step(page);
     expect(await pc(page)).toBe(P+20n);
     await expect(effect(page)).toContainText("No integer register changed");
     await expect(id(page,"fetch-model")).toBeHidden();
     await expect(id(page,"fetch-unavailable")).toContainText("ADD, LD, BEQ and BNE only");
     await capture("taken");
+    await detail(page);
+    await openHistory(page);
+    await expect(id(page,"fetch-last")).toContainText("Last observed step");
+    await expect(id(page,"fetch-last")).toContainText("beq");
+    await crop("taken-history",id(page,"fetch-live"));
     await step(page);
     await expect(effect(page)).toContainText("Actual t5 = 1");
+    expect(await pc(page)).toBe(P+24n);
+    await detail(page);
+    await openHistory(page);
+    for(const value of ["t1 = 7","t2 = 5","t3 = 12","t4 = 12","t5 = 1"])
+      await expect(id(page,"fetch-registers")).toContainText(value);
+    await crop("result-registers",id(page,"fetch-live"));
     await id(page,"continue").click();
     await expect(id(page,"state-badge")).toHaveText("Finished",{timeout:45000});
     await expect(id(page,"fetch-live")).toBeHidden();
@@ -137,10 +210,20 @@ for (const viewport of viewports) {
     await expect(effect(page)).toContainText("Actual t3 = 11");
     await step(page);
     await expect(id(page,"datapath-diagram")).toHaveAttribute("data-pc-path","sequential");
+    await branchModel(page,newPC+8n,11,false,async name=>{
+      await capture(name);
+      await crop(name+"-diagram");
+    });
     await step(page);
     expect(await pc(page)).toBe(newPC+12n);
     await expect(effect(page)).toContainText("No integer register changed");
     await capture("fallthrough");
+    await detail(page);
+    await openHistory(page);
+    await expect(id(page,"fetch-model")).toBeHidden();
+    await expect(id(page,"fetch-last")).toContainText("Last observed step");
+    await expect(id(page,"fetch-last")).toContainText("beq");
+    await crop("fallthrough-history",id(page,"fetch-live"));
     const geometry=await page.evaluate(()=>{
       const rect=s=>document.querySelector(s).getBoundingClientRect();
       return {sourceActionGap:rect(".build-toolbar").top-rect("#source-editor").bottom,

@@ -54,13 +54,15 @@ export function datapathText(prediction) {
     : "Linked initial data word " + signed(prediction.initial) + " (" + hex(prediction.initial) + ").";
   const read = decoded.operation + " uses " + regName(decoded.rs1) + " = " + signed(left)
     + (decoded.rs2 ? " and " + regName(decoded.rs2) + " = " + signed(right)
-      : " and sign-extended offset " + decoded.immediate) + ".";
+      : " and sign-extended offset " + decoded.immediate) + ". Linked word " + "0x" + decoded.word.toString(16).padStart(8,"0") + ".";
   const compute = path === "add"
     ? "The ALU adds the register values. Predicted low 64 bits " + signed(prediction.sum) + "."
     : path === "load"
       ? "The ALU computes address " + hex(prediction.address) + ". " + initial
-      : "The equality comparator finds " + (prediction.equal ? "equal" : "different")
-        + " operands. Target " + hex(prediction.target) + " · PC + 4 " + hex(prediction.fallthrough) + ".";
+      : "The equality comparator reads " + regName(decoded.rs1) + " = " + signed(left)
+        + " and " + regName(decoded.rs2) + " = " + signed(right) + " (" + (prediction.equal ? "equal" : "different")
+        + "). The target adder adds current PC " + hex(decoded.pc) + " and signed branch offset " + decoded.immediate
+        + " to form " + hex(prediction.target) + ". PC + 4 forms " + hex(prediction.fallthrough) + ".";
   const effect = path === "branch" ? "No integer register write. "
     : decoded.rd === "zero" ? "x0 discards the destination write. "
     : path === "add" ? destination + " receives the ALU result " + signed(prediction.sum) + ". "
@@ -75,7 +77,7 @@ export function datapathText(prediction) {
       writeEnabled,
       nextPath + " → " + hex(next),
     ],
-    active: path === "branch" ? "Equality comparator → next-PC mux"
+    active: path === "branch" ? "PC + signed branch offset forms the target. Equality comparator controls next-PC selection: " + nextPath + "."
       : path === "load" ? "Base + immediate → data memory → writeback" : "Register operands → ALU → writeback",
     initial,
   };
@@ -92,6 +94,7 @@ export function renderDatapath(root, prediction) {
   diagram.dataset.path = prediction.path;
   diagram.dataset.pcPath = prediction.taken ? "target" : "sequential";
   diagram.querySelector("#datapath-route").textContent = detail.active;
+  diagram.querySelector("[data-datapath-next]").textContent = prediction.taken ? "Branch target" : "PC + 4";
   [...diagram.querySelectorAll("[data-datapath-control]")].forEach((el, i) => { el.textContent = detail.controls[i]; });
   diagram.querySelectorAll("[data-datapath-block]").forEach(el => {
     const modes = el.dataset.datapathBlock.split(" ");
