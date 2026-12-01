@@ -83,8 +83,7 @@ test("transfer the actual lesson file, observe the project and persist a separat
   test.setTimeout(180000);
   await page.goto("/lessons/write-your-own-program/");
   await fillSource(page,reference);
-  await page.locator("#independent-breakpoint").check();
-  await page.locator("#debug").click();
+  await page.locator("#run").click();
   await expect(page.locator("#instruction-observation")).toContainText("Paused at inspect_result",{timeout:45000});
   await expect(page.locator('[data-instruction-register="t2"]')).toHaveText("21");
   await page.locator("#continue").click();
@@ -153,6 +152,50 @@ test("transfer the actual lesson file, observe the project and persist a separat
   await page.reload();
   await expect(page.locator("#lesson-complete")).toBeChecked();
   await page.goto("/lessons/write-your-own-program/");
+  await expect(page.locator("#source")).toHaveValue(reference);
+});
+
+test("import dismissal restores focus without interrupting a new source edit", async ({page}) => {
+  await page.goto("/playground/");
+  const original = await page.locator("#source").inputValue();
+  const editor = page.locator(".source-code-editor .cm-content");
+  const dialog = page.locator("#import-project-dialog");
+  const opener = page.locator(".project-actions > summary");
+  await importFile(page, "sum.s", Buffer.from(reference));
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", {name: "Cancel"}).click();
+  await expect(opener).toBeFocused();
+  await expect(page.locator("#source")).toHaveValue(original);
+
+  await importFile(page, "sum.s", Buffer.from(reference));
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(opener).toBeFocused();
+
+  await importFile(page, "sum.s", Buffer.from(reference));
+  await expect(dialog).toBeVisible();
+  // The native close event is queued; emulate the next focus action before
+  // that event is delivered, rather than relying on intermittent CI timing.
+  const focusAfterClose = await page.evaluate(() => new Promise(resolve => {
+    const dialog = document.getElementById("import-project-dialog");
+    const editor = document.querySelector(".source-code-editor .cm-content");
+    dialog.addEventListener("close", () => resolve(document.activeElement === editor), {once: true});
+    dialog.querySelector("[data-close-dialog]").click();
+    editor.focus();
+  }));
+  expect(focusAfterClose).toBe(true);
+  await expect(editor).toBeFocused();
+  await page.keyboard.press("Control+a");
+  await page.keyboard.insertText(edited);
+  await expect(page.locator("#source")).toHaveValue(edited);
+  await page.reload();
+  await expect(page.locator("#source")).toHaveValue(edited);
+
+  await importFile(page, "sum.s", Buffer.from(reference));
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", {name: "Open imported project"}).click();
+  await expect(opener).toBeFocused();
   await expect(page.locator("#source")).toHaveValue(reference);
 });
 
@@ -233,4 +276,36 @@ test("optional Pico 2 scope is truthful, accessible and fits every review width"
   await capture(page,"hardware-scope","details.transfer-optional:last-of-type");
   await disclosure.press("Enter");
   await expect(hardware).toHaveJSProperty("open",false);
+});
+
+test("transfer uses compact course navigation and downloads the actual complete source at each viewport",async({page},info)=>{
+  test.skip(info.project.name!=="desktop","Explicit viewport matrix");
+  for(const [width,height] of [[360,800],[768,1024],[1024,900],[1440,1000]]){
+    await page.setViewportSize({width,height});
+    for(const theme of ["light","dark"]){
+      await page.goto("/lessons/meet-the-machine/");
+      await setTheme(page,theme);
+      await page.evaluate(()=>document.fonts.ready);
+      const referenceHeader=await page.locator("body>header").evaluate(node=>node.getBoundingClientRect().height);
+      await page.goto(route);
+      await setTheme(page,theme);
+      await page.evaluate(()=>document.fonts.ready);
+      await page.evaluate(()=>window.scrollTo(0,0));
+      const geometry=await page.evaluate(()=>{
+        const header=document.querySelector("body>header").getBoundingClientRect();
+        const link=document.querySelector(".transfer-steps .transfer-action").getBoundingClientRect();
+        return {width:innerWidth,height:innerHeight,headerHeight:header.height,action:[link.top,link.bottom],overflow:document.documentElement.scrollWidth-innerWidth};
+      });
+      expect(geometry.overflow).toBeLessThanOrEqual(0);
+      expect(Math.abs(geometry.headerHeight-referenceHeader)).toBeLessThanOrEqual(1);
+      await expect(page.getByRole("link",{name:"Return to your program and Download source"})).toBeInViewport();
+      await expect(page.locator("#source-editor")).toHaveCount(0);
+      await page.screenshot({path:`.artifacts/ch1-transfer-${width}-${theme}-initial.png`});
+      const download=page.waitForEvent("download");
+      await page.getByRole("link",{name:"Download the reference source",exact:true}).click();
+      expect(await readFile(await (await download).path(),"utf8")).toBe(reference);
+      await page.screenshot({path:`.artifacts/ch1-transfer-${width}-${theme}-download.png`});
+      console.log("TRANSFER_GEOMETRY",JSON.stringify({...geometry,referenceHeader,theme,sourceExact:true}));
+    }
+  }
 });

@@ -16,8 +16,8 @@
   margin: .25rem 0;
 }
 
-.machine-workbench:has(.workspace-identity[data-context="lesson"]) #run,
-.machine-workbench:has(.workspace-identity[data-context="lesson"]) #debug,
+.machine-workbench:not(.reference-workbench):has(.workspace-identity[data-context="lesson"]) #run,
+.machine-workbench:not(.reference-workbench):has(.workspace-identity[data-context="lesson"]) #debug,
 .machine-workbench:has(.workspace-identity[data-context="lesson"]) .phone-observation {
   display: none;
 }
