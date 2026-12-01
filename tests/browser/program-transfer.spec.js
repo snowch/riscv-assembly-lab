@@ -441,39 +441,43 @@ test("Playground reference labels stale state and exposes current build errors w
   await expect(page.locator("#workspace-tools-dock")).toBeHidden();
 });
 
-test("Playground reference cancels preparation and previews only current complete-program stdout", async ({page}, info) => {
-  test.skip(info.project.name !== "desktop", "The same cancellation path serves both layouts");
-  test.setTimeout(90000);
-  await page.addInitScript(() => { window.SharedWorker = undefined; });
-  const request = Promise.withResolvers(), release = Promise.withResolvers();
-  await page.route("**/as-new.wasm", async route => {
-    request.resolve();
-    await release.promise;
-    await route.continue().catch(() => {});
-  });
-  await page.goto("/playground/");
-  const hello = await readFile(new URL("../../site/hello.s", import.meta.url), "utf8");
-  await importFile(page, "hello.s", Buffer.from(hello));
-  await page.getByRole("button", {name: "Open imported project"}).click();
-  if (await page.locator(toolsToggle).getAttribute("aria-expanded") === "true")
-    await page.locator(toolsToggle).click();
-  await page.locator("#run").click();
-  try {
-    await request.promise;
-    await page.locator("#stop").click();
-    await expect(page.locator("#state-badge")).toHaveText("Stopped");
+test.describe("Playground preparation cancellation", () => {
+  // Route the real assembler download through Playwright, outside offline-cache handling.
+  test.use({serviceWorkers: "block"});
+  test("Playground reference cancels preparation and previews only current complete-program stdout", async ({page, context}, info) => {
+    test.skip(info.project.name !== "desktop", "The same cancellation path serves both layouts");
+    test.setTimeout(90000);
+    await page.addInitScript(() => { window.SharedWorker = undefined; });
+    const request = Promise.withResolvers(), release = Promise.withResolvers();
+    await context.route("**/as-new.wasm", async route => {
+      request.resolve();
+      await release.promise;
+      await route.continue().catch(() => {});
+    });
+    await page.goto("/playground/");
+    const hello = await readFile(new URL("../../site/hello.s", import.meta.url), "utf8");
+    await importFile(page, "hello.s", Buffer.from(hello));
+    await page.getByRole("button", {name: "Open imported project"}).click();
+    if (await page.locator(toolsToggle).getAttribute("aria-expanded") === "true")
+      await page.locator(toolsToggle).click();
+    await page.locator("#run").click();
+    try {
+      await request.promise;
+      await page.locator("#stop").click();
+      await expect(page.locator("#state-badge")).toHaveText("Stopped");
+      await expect(page.locator("#playground-output-preview")).toBeHidden();
+      await expect(page.locator("#source")).toHaveValue(hello);
+    } finally {
+      release.resolve();
+    }
+    await page.locator("#run").click();
+    await expect(page.locator("#state-badge")).toHaveText("Finished", {timeout: 45000});
+    await expect(page.locator("#playground-output-preview")).toHaveJSProperty("textContent", "Hello, RISC-V!\n");
+    await expect(page.locator("#workspace-tools-dock")).toBeHidden();
+    await fillSource(page, hello.replace("Hello, RISC-V!", "New playground output"));
     await expect(page.locator("#playground-output-preview")).toBeHidden();
-    await expect(page.locator("#source")).toHaveValue(hello);
-  } finally {
-    release.resolve();
-  }
-  await page.locator("#run").click();
-  await expect(page.locator("#state-badge")).toHaveText("Finished", {timeout: 45000});
-  await expect(page.locator("#playground-output-preview")).toHaveJSProperty("textContent", "Hello, RISC-V!\n");
-  await expect(page.locator("#workspace-tools-dock")).toBeHidden();
-  await fillSource(page, hello.replace("Hello, RISC-V!", "New playground output"));
-  await expect(page.locator("#playground-output-preview")).toBeHidden();
-  await page.locator("#run").click();
-  await expect(page.locator("#state-badge")).toHaveText("Finished", {timeout: 45000});
-  await expect(page.locator("#playground-output-preview")).toHaveJSProperty("textContent", "New playground output\n");
+    await page.locator("#run").click();
+    await expect(page.locator("#state-badge")).toHaveText("Finished", {timeout: 45000});
+    await expect(page.locator("#playground-output-preview")).toHaveJSProperty("textContent", "New playground output\n");
+  });
 });
