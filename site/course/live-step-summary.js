@@ -25,7 +25,7 @@ export function liveStepSummaryMarkup(mode){
   const jump=mode==="jump";
   const target = ({machine:"#machine-state",instruction:"#instruction-state",independent:"#instruction-state",program:"#program-state"})[mode] ?? (jump?"#jump-history":"#number-observation");
   return `<section id="chapter-live-step" hidden aria-labelledby="chapter-live-step-heading">
-    <h3 id="chapter-live-step-heading">Live machine step</h3>
+    <h3 id="chapter-live-step-heading">${["machine","instruction","independent","program"].includes(mode)?"Live machine observation":"Live machine step"}</h3>
     <div class="live-step-current"><p data-live-step="current"></p><p data-live-step="inputs"></p></div>
     <div class="live-step-last" aria-live="polite" aria-atomic="true"><p data-live-step="last"></p><p data-live-step="destination"></p></div>
     <p data-live-step="interpretation"></p><a href="${target}">${jump ? "Jump history" : "Detailed actual observations"}</a>${mode==="multiply"?'<a href="#multiply-evidence" hidden>View product halves</a>':mode==="division"?'<a href="#division-evidence" hidden>View quotient and remainder pairs</a>':""}
@@ -64,16 +64,23 @@ export function createOpeningStepObserver(lessonId) {
     }
     const sourceLine = instruction?.sourceLine;
     const mapped = sourceLine && view.buildSource?.split("\n")[sourceLine-1]?.trim();
-    const input = registers.map(name=> (name==="zero"?"x0":name)+" = "+read(view.state,name)).join(" · ");
+    const machine = lessonId === "meet-the-machine";
+    const input = registers.filter(name=>!machine||!last||name!=="zero").map(name=> (name==="zero"?"x0":name)+" = "+read(view.state,name)).join(" · ");
     const previousInstruction = last && build.disassembly?.find(item=>BigInt(item.address)===last.before.pc);
     const checkpoint = lessonId === "write-your-own-program" && linkedInstruction(build,"inspect_result");
     const result = checkpoint && BigInt(checkpoint.address) === pc;
+    let destination = result ? "Actual t2 = " + read(view.state,"t2") : last?.changed.length
+      ? last.changed.map(name=>name+" "+read(last.before.state,name)+" → "+read(view.state,name)).join(" · ")
+      : last ? "No displayed register changed." : "";
+    if (machine && last) destination += " · x0 = " + read(view.state,"zero");
+    if (lessonId === "program-structure" && view.output)
+      destination += (destination ? "\n" : "") + "Actual output: " + view.output.trimEnd();
     renderLiveStepSummary({
       current: "PC " + address(pc) + " · " + (instruction?.text ?? "See linked instructions"),
       inputs: mapped && lessonId !== "meet-the-machine" ? "Source line " + sourceLine + ": " + mapped + (instruction.bytes ? " · bytes " + instruction.bytes : "") : "",
       last: last ? "Executed: " + (previousInstruction?.text ?? address(last.before.pc)) : "",
-      destination: result ? "Actual t2 = " + read(view.state,"t2") : last?.changed.length ? last.changed.map(name=>name+" "+read(last.before.state,name)+" → "+read(view.state,name)).join(" · ") : last ? "No displayed register changed." : "",
-      interpretation: input + (lessonId === "program-structure" && view.output ? "\nActual output: " + view.output.trimEnd() : ""),
+      destination,
+      interpretation: input,
     });
   };
 }

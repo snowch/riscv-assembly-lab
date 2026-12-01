@@ -162,10 +162,15 @@
 .reference-workbench .machine-state-box {padding:8px;border:0;border-top:1px solid var(--border);border-radius:0;}
 .reference-workbench :is(.machine-state-box dl,.instruction-registers) {margin:4px 0;gap:4px 8px;}
 .reference-workbench #machine-memory li {padding:2px 0;}
-.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)):has(#chapter-live-step:not([hidden])) #step-location {display:none!important;}
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)):has(#chapter-live-step:not([hidden])) :is(#step-location,#sticky-operation) {display:none!important;}
 .reference-workbench:has(#program-state) #program-regions {margin:6px 8px;}
 .reference-workbench:has(#program-state)[data-reference-paused="true"]:not([data-tools-open="true"]) #debug {display:none;}
 .reference-composition #independent-cases {margin:4px 0 8px;max-width:80ch;}
 .reference-composition #independent-cases summary {font-size:.9rem;min-height:36px;display:list-item;padding-block:6px;}
 
 .machine-lesson .reference-workbench[data-reference-active="true"] .workspace .editor:not(.expanded) {height:var(--editor-fixed-height,clamp(220px,var(--editor-content-height,240px),360px));min-height:220px;}
+
+/* Same current-state emphasis on stacked viewports; no duplicate status line. */
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step .live-step-last:has([data-live-step="destination"]:not([hidden])) {
+  border-inline-start:3px solid var(--accent);padding-inline-start:.45rem;margin:.35rem 0;
+}

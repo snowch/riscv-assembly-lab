@@ -32,7 +32,7 @@ body.reference-composition main .intro > p:not(.eyebrow) { font-size: 1rem; marg
 body.reference-composition .unified-workbench { margin-top: 0; }
 .reference-composition .chapter-draft-buttons button:disabled { display: none; }
 .reference-scratch-practice,.reference-followup { margin-block: 12px; max-width: 78ch; }
-.project-active .reference-introduction,.project-active .reference-scratch-practice,.project-active .reference-first-action { display: none; }
+.project-active .reference-introduction,.project-active .reference-scratch-practice,.project-active .reference-first-action,.project-active main > section[aria-label="Try it"] { display: none; }
 @media(min-width:768px) {
   .reference-introduction-model { display: grid; align-items: center; grid-template-columns: minmax(0,1fr) minmax(0,360px); gap: clamp(16px,3vw,40px); }
 }

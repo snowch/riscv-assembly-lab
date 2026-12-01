@@ -236,12 +236,15 @@ test("full-source lesson hides duplicate conversion resources but preserves proj
   await page.locator("#new-project").click();
   await page.locator("#new-project-kind").selectOption("asm");
   await page.locator("#new-project-form button[type=submit]").click();
+  await expect(page.locator("#new-project-dialog")).toBeHidden();
+  await expect(page.locator(".project-intro-description")).toBeVisible();
   await expect(page.locator("#return-lesson")).toBeVisible();
   await expect(page.locator("#complete-program")).toBeVisible();
   await expect(page.locator("#complete-program-guide")).toBeVisible();
   await expect(page.locator("#program-state")).toBeHidden();
   await expect(page.locator("#program-boundary")).toBeHidden();
   await page.locator("#return-lesson").click();
+  await expect(page.locator(".project-intro-description")).toBeHidden();
   await expect(page.locator("#source")).toHaveValue(starter);
   await expect(page.locator("#program-state")).toBeVisible();
   await expect(page.locator("#complete-program")).toBeHidden();

@@ -34,9 +34,10 @@ for(const [route,action,steps,register,starterValue] of routes) for(const viewpo
       const lines=[...document.querySelectorAll(".cm-content .cm-line")].filter(line=>{
         const r=line.getBoundingClientRect(); return line.textContent.trim() && r.top>=0 && r.bottom<=innerHeight && r.bottom<=e.bottom;
       }).length;
-      return { gap:a.top-e.bottom, overflow:document.documentElement.scrollWidth-innerWidth, actionTop:a.top,editorHeight:e.height,headerBottom:header.bottom,lines };
+      return { gap:a.top-e.bottom,headerHeight:header.height, overflow:document.documentElement.scrollWidth-innerWidth, actionTop:a.top,editorHeight:e.height,headerBottom:header.bottom,lines };
     });
-    expect(geometry.gap).toBeLessThanOrEqual(12);
+    expect(Math.abs(geometry.gap)).toBeLessThanOrEqual(12);
+    expect(geometry.headerHeight).toBeLessThanOrEqual(56);
     expect(geometry.overflow).toBeLessThanOrEqual(0);
     if(viewport){
       expect(geometry.editorHeight).toBeLessThanOrEqual(361);
@@ -58,13 +59,19 @@ for(const [route,action,steps,register,starterValue] of routes) for(const viewpo
       expect(original).toContain(from);
       await fillSource(page,original.replace(from,to));
     }
+    if(viewport)await page.screenshot({path:".artifacts/ch1-"+route+"-"+suffix+"-edit.png"});
+    const beforeAction=await page.evaluate(()=>scrollY);
     await page.locator(action).click();
     await expect(summary).toBeVisible({timeout:45000});
     await expect(summary).toContainText("PC 0x");
+    const stepScroll=[];
     for(let i=0;i<steps;i++){
       const prior=await summary.locator('[data-live-step="current"]').textContent();
+      const before=await page.evaluate(()=>scrollY);
       await page.locator("#step").click();
       await expect(summary.locator('[data-live-step="current"]')).not.toHaveText(prior,{timeout:45000});
+      await expect(page.locator("#state-badge")).toHaveText("Paused");
+      stepScroll.push({before,after:await page.evaluate(()=>scrollY)});
     }
     await expect(summary).toContainText(register+" = "+value);
     if(route==="program-structure")await expect(summary).toContainText(viewport?"Actual output: Assembly works!":"Actual output: Hello, RISC-V!");
@@ -76,16 +83,21 @@ for(const [route,action,steps,register,starterValue] of routes) for(const viewpo
       const e=document.querySelector("#source-editor").getBoundingClientRect();
       const a=document.querySelector(".build-toolbar .primary").getBoundingClientRect();
       const r=document.querySelector("#chapter-live-step [data-live-step=destination]:not([hidden])")?.getBoundingClientRect()??document.querySelector("#chapter-live-step [data-live-step=current]").getBoundingClientRect();
-      return {width:innerWidth,height:innerHeight,action:[a.top,a.bottom],result:[r.top,r.bottom],sourceBottom:e.bottom,overflow:document.documentElement.scrollWidth-innerWidth};
+      const toolbar=document.querySelector(".build-toolbar").getBoundingClientRect();
+      const summary=document.querySelector("#chapter-live-step").getBoundingClientRect();
+      return {width:innerWidth,height:innerHeight,action:[a.top,a.bottom],result:[r.top,r.bottom],sourceBottom:e.bottom,sourceVisible:Math.max(0,Math.min(e.bottom,innerHeight)-Math.max(e.top,0)),feedbackGap:summary.top-toolbar.bottom,sourceActionGap:toolbar.top-e.bottom,scrollY,overflow:document.documentElement.scrollWidth-innerWidth};
     });
-    console.log(JSON.stringify({route,project:info.project.name,viewport,geometry,measured,observed}));
+    console.log(JSON.stringify({route,project:info.project.name,viewport,geometry,measured,beforeAction,stepScroll,observed}));
     expect(measured.overflow).toBeLessThanOrEqual(0);
+    expect(Math.abs(measured.feedbackGap)).toBeLessThanOrEqual(16);
+    expect(Math.abs(measured.sourceActionGap)).toBeLessThanOrEqual(16);
     // The action and latest actual reading remain in the viewport after a step.
     await expect.poll(async()=>page.evaluate(()=>{
       const a=document.querySelector(".build-toolbar .primary").getBoundingClientRect();
       const target=document.querySelector("#chapter-live-step [data-live-step=destination]:not([hidden])")??document.querySelector("#chapter-live-step [data-live-step=current]");
       const r=target.getBoundingClientRect();
-      return a.top>=0&&a.bottom<=innerHeight&&r.top>=0&&r.bottom<=innerHeight;
+      const e=document.querySelector("#source-editor").getBoundingClientRect();
+      return a.top>=0&&a.bottom<=innerHeight&&r.top>=0&&r.bottom<=innerHeight&&Math.min(e.bottom,innerHeight)-Math.max(e.top,0)>=60;
     })).toBe(true);
     await page.screenshot({path:".artifacts/ch1-"+route+"-"+suffix+"-result.png"});
     if(!viewport){
