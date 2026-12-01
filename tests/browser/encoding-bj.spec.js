@@ -4,6 +4,7 @@ import {readFile} from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
 import {fillSource,openTools} from "./editor-helpers.js";
+import {chooseChapterBreakpoint} from "./chapter2-actions.js";
 import {setTheme} from "./theme-control.js";
 import {starter,exercise,comparison,fresh,sourceFor} from "../fixtures/encoding-bj-cases.js";
 const el=(p,id)=>p.locator("#"+id),reg=(p,r)=>p.locator('[data-encoding-register="'+r+'"] [data-hex]'),hex=n=>"0x"+BigInt.asUintN(64,BigInt(n)).toString(16).padStart(16,"0");
@@ -12,7 +13,7 @@ const badge=p=>el(p,"state-badge");
 async function pause(p){await expect(badge(p)).toHaveText("Paused",{timeout:45000});}
 async function debug(p){await el(p,"debug").press("Enter");await pause(p);}
 async function step(p){const before=await el(p,"encoding-current").textContent();await el(p,"step").press("Enter");await pause(p);await expect(el(p,"encoding-current")).not.toHaveText(before);}
-async function finishResult(p,n){await el(p,"chapter-breakpoint").check();await el(p,"continue").press("Enter");await pause(p);await expect(reg(p,"t1")).toHaveText(hex(n));await expect(reg(p,"t0")).toHaveText(hex(0));}
+async function finishResult(p,n){await chooseChapterBreakpoint(p,"chapter-breakpoint");await el(p,"continue").press("Enter");await pause(p);await expect(reg(p,"t1")).toHaveText(hex(n));await expect(reg(p,"t0")).toHaveText(hex(0));}
 async function finish(p){await el(p,"continue").press("Enter");await expect(badge(p)).toHaveText("Finished",{timeout:45000});await expect(el(p,"encoding-word")).toHaveText("—");}
 async function capture(p,moment,info){
   if(info.project.name!=="desktop")return;
@@ -49,7 +50,7 @@ test("independent draft exact export/import and same-source folding",async({page
   test.setTimeout(150000);await p.goto("/lessons/read-pc-relative-offsets/");await p.locator('[data-chapter-draft="exercise"]').first().click();await expect(el(p,"source")).toHaveValue(exercise);
   const corrected=sourceFor(fresh[2],exercise);await fillSource(p,corrected);await debug(p);await expect(el(p,"encoding-word")).toHaveText("0x00028863");
   await el(p,"focus-source").click();await expect(el(p,"source")).toHaveValue(corrected);await el(p,"focus-source").click();
-  await el(p,"stop").click();await expect(badge(p)).toHaveText("Stopped",{timeout:45000});await el(p,"chapter-breakpoint").check();await debug(p);await expect(reg(p,"t1")).toHaveText(hex(3));await expect(reg(p,"t2")).toHaveText(hex(99));await finish(p);
+  await el(p,"stop").click();await expect(badge(p)).toHaveText("Stopped",{timeout:45000});await chooseChapterBreakpoint(p,"chapter-breakpoint");await debug(p);await expect(reg(p,"t1")).toHaveText(hex(3));await expect(reg(p,"t2")).toHaveText(hex(99));await finish(p);
   const pending=p.waitForEvent("download");await p.getByRole("button",{name:"Download code",exact:true}).click();const exported=await readFile(await (await pending).path());expect(exported.toString()).toBe(corrected);
   await p.locator('[data-chapter-draft="explore"]').first().click();await expect(el(p,"source")).toHaveValue(starter);await p.reload();await p.locator('[data-chapter-draft="exercise"]').first().click();await expect(el(p,"source")).toHaveValue(corrected);
   if(info.project.name==="desktop"){
