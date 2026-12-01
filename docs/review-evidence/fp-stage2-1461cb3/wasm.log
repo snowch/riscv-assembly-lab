@@ -1,0 +1,8 @@
+warning: /workspace/scratch/riscv84-stage2-source/wasm/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+warning: /workspace/scratch/riscv84-stage2-source/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+warning: /workspace/scratch/riscv84-stage2-source/cli/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+   Compiling riscv_emu_rust v0.2.0 (/workspace/scratch/riscv84-stage2-source)
+   Compiling riscv_emu_rust_wasm v0.1.0 (/workspace/scratch/riscv84-stage2-source/wasm)
+    Finished `release` profile [optimized] target(s) in 7.60s
+16907bd03561b33a7f06f8e846f6fc9edaf214c65e7514b880ceec653800d31c  web-final/riscv_emu_rust_wasm.js
+533aef6e7794e6241650e3d7c1cf0485c4e7c04c3e4fa9279ab831e1805dba9d  web-final/riscv_emu_rust_wasm_bg.wasm
