@@ -1,0 +1,1978 @@
+[
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 672.9375,
+      "editorHeight": 278,
+      "headerBottom": 394.9375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        681.9375,
+        721.9375
+      ],
+      "result": [
+        856.53125,
+        880.375
+      ],
+      "sourceBottom": 672.9375,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12 \u00b7 x0 = 0\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12\n\nDetailed actual observations"
+  },
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 672.9375,
+      "editorHeight": 278,
+      "headerBottom": 394.9375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        681.9375,
+        721.9375
+      ],
+      "result": [
+        856.53125,
+        880.375
+      ],
+      "sourceBottom": 672.9375,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12 \u00b7 x0 = 0\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12\n\nDetailed actual observations"
+  },
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 703.78125,
+      "editorHeight": 278,
+      "headerBottom": 425.78125,
+      "lines": 10
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        593.78125,
+        633.78125
+      ],
+      "result": [
+        768.375,
+        792.21875
+      ],
+      "sourceBottom": 584.78125,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 119,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 63,
+        "after": 119
+      },
+      {
+        "before": 119,
+        "after": 119
+      },
+      {
+        "before": 119,
+        "after": 119
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12 \u00b7 x0 = 0\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12\n\nDetailed actual observations"
+  },
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 703.78125,
+      "editorHeight": 278,
+      "headerBottom": 425.78125,
+      "lines": 10
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        593.78125,
+        633.78125
+      ],
+      "result": [
+        768.375,
+        792.21875
+      ],
+      "sourceBottom": 584.78125,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 119,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 63,
+        "after": 119
+      },
+      {
+        "before": 119,
+        "after": 119
+      },
+      {
+        "before": 119,
+        "after": 119
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12 \u00b7 x0 = 0\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12\n\nDetailed actual observations"
+  },
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 624.203125,
+      "editorHeight": 278,
+      "headerBottom": 346.203125,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        633.203125,
+        673.203125
+      ],
+      "result": [
+        807.796875,
+        831.640625
+      ],
+      "sourceBottom": 624.203125,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12 \u00b7 x0 = 0\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12\n\nDetailed actual observations"
+  },
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 630.53125,
+      "editorHeight": 278,
+      "headerBottom": 352.53125,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        639.53125,
+        679.53125
+      ],
+      "result": [
+        814.125,
+        837.96875
+      ],
+      "sourceBottom": 630.53125,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12 \u00b7 x0 = 0\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12\n\nDetailed actual observations"
+  },
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 624.203125,
+      "editorHeight": 278,
+      "headerBottom": 346.203125,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        633.203125,
+        673.203125
+      ],
+      "result": [
+        807.796875,
+        831.640625
+      ],
+      "sourceBottom": 624.203125,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12 \u00b7 x0 = 0\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12\n\nDetailed actual observations"
+  },
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 630.53125,
+      "editorHeight": 278,
+      "headerBottom": 352.53125,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        639.53125,
+        679.53125
+      ],
+      "result": [
+        814.125,
+        837.96875
+      ],
+      "sourceBottom": 630.53125,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12 \u00b7 x0 = 0\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 712.734375,
+      "editorHeight": 278,
+      "headerBottom": 434.734375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        542.734375,
+        582.734375
+      ],
+      "result": [
+        744.21875,
+        768.0625
+      ],
+      "sourceBottom": 533.734375,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 179,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 72,
+        "after": 179
+      },
+      {
+        "before": 179,
+        "after": 179
+      },
+      {
+        "before": 179,
+        "after": 179
+      },
+      {
+        "before": 179,
+        "after": 179
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 712.734375,
+      "editorHeight": 278,
+      "headerBottom": 434.734375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        542.734375,
+        582.734375
+      ],
+      "result": [
+        744.21875,
+        768.0625
+      ],
+      "sourceBottom": 533.734375,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 179,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 72,
+        "after": 179
+      },
+      {
+        "before": 179,
+        "after": 179
+      },
+      {
+        "before": 179,
+        "after": 179
+      },
+      {
+        "before": 179,
+        "after": 179
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 646.59375,
+      "editorHeight": 278,
+      "headerBottom": 368.59375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        655.59375,
+        695.59375
+      ],
+      "result": [
+        857.078125,
+        880.921875
+      ],
+      "sourceBottom": 646.59375,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 646.59375,
+      "editorHeight": 278,
+      "headerBottom": 368.59375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        655.59375,
+        695.59375
+      ],
+      "result": [
+        857.078125,
+        880.921875
+      ],
+      "sourceBottom": 646.59375,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 597.859375,
+      "editorHeight": 278,
+      "headerBottom": 319.859375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        606.859375,
+        646.859375
+      ],
+      "result": [
+        808.34375,
+        832.1875
+      ],
+      "sourceBottom": 597.859375,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 597.859375,
+      "editorHeight": 278,
+      "headerBottom": 319.859375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        606.859375,
+        646.859375
+      ],
+      "result": [
+        808.34375,
+        832.1875
+      ],
+      "sourceBottom": 597.859375,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 604.1875,
+      "editorHeight": 278,
+      "headerBottom": 326.1875,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        613.1875,
+        653.1875
+      ],
+      "result": [
+        814.671875,
+        838.515625
+      ],
+      "sourceBottom": 604.1875,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 604.1875,
+      "editorHeight": 278,
+      "headerBottom": 326.1875,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        613.1875,
+        653.1875
+      ],
+      "result": [
+        814.671875,
+        838.515625
+      ],
+      "sourceBottom": 604.1875,
+      "sourceVisible": 278,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 818.53125,
+      "editorHeight": 360,
+      "headerBottom": 458.53125,
+      "lines": 13
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        379.53125,
+        419.53125
+      ],
+      "result": [
+        581.015625,
+        628.703125
+      ],
+      "sourceBottom": 370.53125,
+      "sourceVisible": 360,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 448,
+      "overflow": 0
+    },
+    "beforeAction": 18,
+    "stepScroll": [
+      {
+        "before": 448,
+        "after": 448
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\nActual output: Assembly works!\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 818.53125,
+      "editorHeight": 360,
+      "headerBottom": 458.53125,
+      "lines": 13
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        379.53125,
+        419.53125
+      ],
+      "result": [
+        581.015625,
+        628.703125
+      ],
+      "sourceBottom": 370.53125,
+      "sourceVisible": 360,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 448,
+      "overflow": 0
+    },
+    "beforeAction": 18,
+    "stepScroll": [
+      {
+        "before": 448,
+        "after": 448
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\nActual output: Assembly works!\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 728.59375,
+      "editorHeight": 360,
+      "headerBottom": 368.59375,
+      "lines": 14
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        737.59375,
+        777.59375
+      ],
+      "result": [
+        939.078125,
+        986.765625
+      ],
+      "sourceBottom": 728.59375,
+      "sourceVisible": 360,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\nActual output: Assembly works!\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 728.59375,
+      "editorHeight": 360,
+      "headerBottom": 368.59375,
+      "lines": 14
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        737.59375,
+        777.59375
+      ],
+      "result": [
+        939.078125,
+        986.765625
+      ],
+      "sourceBottom": 728.59375,
+      "sourceVisible": 360,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\nActual output: Assembly works!\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 679.859375,
+      "editorHeight": 360,
+      "headerBottom": 319.859375,
+      "lines": 14
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        642.859375,
+        682.859375
+      ],
+      "result": [
+        844.34375,
+        892.03125
+      ],
+      "sourceBottom": 633.859375,
+      "sourceVisible": 360,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 46,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 46
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\nActual output: Assembly works!\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 679.859375,
+      "editorHeight": 360,
+      "headerBottom": 319.859375,
+      "lines": 14
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        642.859375,
+        682.859375
+      ],
+      "result": [
+        844.34375,
+        892.03125
+      ],
+      "sourceBottom": 633.859375,
+      "sourceVisible": 360,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 46,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 46
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\nActual output: Assembly works!\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 686.1875,
+      "editorHeight": 360,
+      "headerBottom": 326.1875,
+      "lines": 14
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        695.1875,
+        735.1875
+      ],
+      "result": [
+        896.671875,
+        944.359375
+      ],
+      "sourceBottom": 686.1875,
+      "sourceVisible": 360,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\nActual output: Assembly works!\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 686.1875,
+      "editorHeight": 360,
+      "headerBottom": 326.1875,
+      "lines": 14
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        695.1875,
+        735.1875
+      ],
+      "result": [
+        896.671875,
+        944.359375
+      ],
+      "sourceBottom": 686.1875,
+      "sourceVisible": 360,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\nActual output: Assembly works!\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 768.328125,
+      "editorHeight": 300,
+      "headerBottom": 468.328125,
+      "lines": 11
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        542.328125,
+        582.328125
+      ],
+      "result": [
+        743.8125,
+        767.65625
+      ],
+      "sourceBottom": 533.328125,
+      "sourceVisible": 300,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 235,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 127,
+        "after": 235
+      },
+      {
+        "before": 235,
+        "after": 235
+      },
+      {
+        "before": 235,
+        "after": 235
+      },
+      {
+        "before": 235,
+        "after": 235
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 668.59375,
+      "editorHeight": 300,
+      "headerBottom": 368.59375,
+      "lines": 11
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        677.59375,
+        717.59375
+      ],
+      "result": [
+        879.078125,
+        902.921875
+      ],
+      "sourceBottom": 668.59375,
+      "sourceVisible": 300,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 768.328125,
+      "editorHeight": 300,
+      "headerBottom": 468.328125,
+      "lines": 11
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        542.328125,
+        582.328125
+      ],
+      "result": [
+        743.8125,
+        767.65625
+      ],
+      "sourceBottom": 533.328125,
+      "sourceVisible": 300,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 235,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 127,
+        "after": 235
+      },
+      {
+        "before": 235,
+        "after": 235
+      },
+      {
+        "before": 235,
+        "after": 235
+      },
+      {
+        "before": 235,
+        "after": 235
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 668.59375,
+      "editorHeight": 300,
+      "headerBottom": 368.59375,
+      "lines": 11
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        677.59375,
+        717.59375
+      ],
+      "result": [
+        879.078125,
+        902.921875
+      ],
+      "sourceBottom": 668.59375,
+      "sourceVisible": 300,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 595.21875,
+      "editorHeight": 300,
+      "headerBottom": 295.21875,
+      "lines": 11
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        604.21875,
+        644.21875
+      ],
+      "result": [
+        805.703125,
+        829.546875
+      ],
+      "sourceBottom": 595.21875,
+      "sourceVisible": 300,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 595.21875,
+      "editorHeight": 300,
+      "headerBottom": 295.21875,
+      "lines": 11
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        604.21875,
+        644.21875
+      ],
+      "result": [
+        805.703125,
+        829.546875
+      ],
+      "sourceBottom": 595.21875,
+      "sourceVisible": 300,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 601.546875,
+      "editorHeight": 300,
+      "headerBottom": 301.546875,
+      "lines": 11
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        610.546875,
+        650.546875
+      ],
+      "result": [
+        812.03125,
+        835.875
+      ],
+      "sourceBottom": 601.546875,
+      "sourceVisible": 300,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 601.546875,
+      "editorHeight": 300,
+      "headerBottom": 301.546875,
+      "lines": 11
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        610.546875,
+        650.546875
+      ],
+      "result": [
+        812.03125,
+        835.875
+      ],
+      "sourceBottom": 601.546875,
+      "sourceVisible": 300,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      },
+      {
+        "before": 0,
+        "after": 0
+      }
+    ],
+    "observed": "Live machine observation\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 765.546875,
+      "editorHeight": 220,
+      "headerBottom": 545.546875,
+      "lines": 0
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        379.546875,
+        419.546875
+      ],
+      "result": [
+        598.140625,
+        621.984375
+      ],
+      "sourceBottom": 370.546875,
+      "sourceVisible": 344,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 519,
+      "overflow": 0
+    },
+    "beforeAction": 75,
+    "stepScroll": [],
+    "observed": "Live machine observation\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 765.546875,
+      "editorHeight": 220,
+      "headerBottom": 545.546875,
+      "lines": 0
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        379.546875,
+        419.546875
+      ],
+      "result": [
+        598.140625,
+        621.984375
+      ],
+      "sourceBottom": 370.546875,
+      "sourceVisible": 344,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 519,
+      "overflow": 0
+    },
+    "beforeAction": 75,
+    "stepScroll": [],
+    "observed": "Live machine observation\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 675.609375,
+      "editorHeight": 220,
+      "headerBottom": 455.609375,
+      "lines": 0
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        808.609375,
+        848.609375
+      ],
+      "result": [
+        983.203125,
+        1007.046875
+      ],
+      "sourceBottom": 799.609375,
+      "sourceVisible": 344,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [],
+    "observed": "Live machine observation\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 675.609375,
+      "editorHeight": 220,
+      "headerBottom": 455.609375,
+      "lines": 0
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        808.609375,
+        848.609375
+      ],
+      "result": [
+        983.203125,
+        1007.046875
+      ],
+      "sourceBottom": 799.609375,
+      "sourceVisible": 344,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [],
+    "observed": "Live machine observation\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 626.875,
+      "editorHeight": 220,
+      "headerBottom": 406.875,
+      "lines": 0
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        693.875,
+        733.875
+      ],
+      "result": [
+        868.46875,
+        892.3125
+      ],
+      "sourceBottom": 684.875,
+      "sourceVisible": 344,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 66,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [],
+    "observed": "Live machine observation\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 633.203125,
+      "editorHeight": 220,
+      "headerBottom": 413.203125,
+      "lines": 0
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        766.203125,
+        806.203125
+      ],
+      "result": [
+        940.796875,
+        964.640625
+      ],
+      "sourceBottom": 757.203125,
+      "sourceVisible": 344,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [],
+    "observed": "Live machine observation\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 626.875,
+      "editorHeight": 220,
+      "headerBottom": 406.875,
+      "lines": 0
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        693.875,
+        733.875
+      ],
+      "result": [
+        868.46875,
+        892.3125
+      ],
+      "sourceBottom": 684.875,
+      "sourceVisible": 344,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 66,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [],
+    "observed": "Live machine observation\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "headerHeight": 41,
+      "overflow": 0,
+      "actionTop": 633.203125,
+      "editorHeight": 220,
+      "headerBottom": 413.203125,
+      "lines": 0
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        766.203125,
+        806.203125
+      ],
+      "result": [
+        940.796875,
+        964.640625
+      ],
+      "sourceBottom": 757.203125,
+      "sourceVisible": 344,
+      "feedbackGap": 0,
+      "sourceActionGap": 0,
+      "scrollY": 0,
+      "overflow": 0
+    },
+    "beforeAction": 0,
+    "stepScroll": [],
+    "observed": "Live machine observation\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  }
+]
