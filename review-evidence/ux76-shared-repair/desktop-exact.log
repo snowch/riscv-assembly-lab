@@ -1,0 +1,28 @@
+  ✓   1 [desktop] › tests/browser/chapter-journey.spec.js:61:1 › first-time Chapter I journey runs complete programs, repairs source and transfers its own actual file (1.3m)
+FETCH {"viewport":{"width":360,"height":800,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+  ✓   2 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 360 light (6.4s)
+FETCH {"viewport":{"width":360,"height":800,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+  ✓   3 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 360 dark (6.0s)
+FETCH {"viewport":{"width":768,"height":1024,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+  ✓   4 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 768 light (6.1s)
+FETCH {"viewport":{"width":768,"height":1024,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+  ✓   5 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 768 dark (6.1s)
+FETCH {"viewport":{"width":1024,"height":900,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+  ✓   6 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 1024 light (7.1s)
+FETCH {"viewport":{"width":1024,"height":900,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+  ✓   7 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 1024 dark (6.2s)
+FETCH {"viewport":{"width":1440,"height":1000,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+  ✓   8 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 1440 light (6.4s)
+FETCH {"viewport":{"width":1440,"height":1000,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+  ✓   9 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 1440 dark (6.6s)
+  ✓  10 [desktop] › tests/browser/fetch-reference.spec.js:57:1 › 3.6 packaged offline actual stage prediction and Step (15.2s)
+FETCH_RETURN {"width":360,"height":800,"theme":"light","keyboard":false,"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"pauseBefore":1,"pauseReturned":1,"pauseAfter":2,"pcAfter":"65560"}
+  ✓  11 [desktop] › tests/browser/fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 360 light (6.8s)
+FETCH_RETURN {"width":360,"height":800,"theme":"dark","keyboard":true,"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"pauseBefore":1,"pauseReturned":1,"pauseAfter":2,"pcAfter":"65560"}
+  ✓  12 [desktop] › tests/browser/fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 360 dark (7.3s)
+FETCH_RETURN {"width":768,"height":1024,"theme":"light","keyboard":false,"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"pauseBefore":1,"pauseReturned":1,"pauseAfter":2,"pcAfter":"65560"}
+  ✓  13 [desktop] › tests/browser/fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 768 light (7.0s)
+FETCH_RETURN {"width":768,"height":1024,"theme":"dark","keyboard":true,"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"pauseBefore":1,"pauseReturned":1,"pauseAfter":2,"pcAfter":"65560"}
+  ✓  14 [desktop] › tests/browser/fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 768 dark (5.7s)
+  ✓  15 [desktop] › tests/browser/independent-program.spec.js:62:1 › blank independent draft and broken sum use separate source, undo and genuine execution (30.5s)
+  15 passed (3.4m)
