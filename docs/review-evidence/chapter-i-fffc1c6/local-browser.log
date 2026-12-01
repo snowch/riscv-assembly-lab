@@ -1,0 +1,46 @@
+
+Running 4 tests using 2 workers
+
+(node:805440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:805441) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:805441) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:805440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+CHAPTER_I_RELEASE {"commit":"fffc1c617f7de00968538db6e8e81111dfeb3fe3","id":"199c878db4c7436c9e81ea9b08008c590960711d8c49c6ce0dd71a9d023ab5c1","files":338}
+CHAPTER_I_RELEASE {"commit":"fffc1c617f7de00968538db6e8e81111dfeb3fe3","id":"199c878db4c7436c9e81ea9b08008c590960711d8c49c6ce0dd71a9d023ab5c1","files":338}
+CHAPTER_I_VIEW {"project":"desktop","checkpoint":"1.1-output","width":1440,"height":1000,"overflow":0,"toolbar":{"top":677,"bottom":758,"width":687,"height":81},"editor":{"top":317,"bottom":677,"width":687,"height":360},"toolbarToEditor":-441}
+CHAPTER_I_VIEW {"project":"phone","checkpoint":"1.1-output","width":390,"height":844,"overflow":0,"toolbar":{"top":794,"bottom":875,"width":360,"height":81},"editor":{"top":434,"bottom":794,"width":360,"height":360},"toolbarToEditor":-441}
+CHAPTER_I_VIEW {"project":"phone","checkpoint":"1.1-genuine-error","width":390,"height":844,"overflow":0,"toolbar":{"top":794,"bottom":875,"width":360,"height":81},"editor":{"top":434,"bottom":794,"width":360,"height":360},"toolbarToEditor":-441}
+CHAPTER_I_VIEW {"project":"desktop","checkpoint":"1.1-genuine-error","width":1440,"height":1000,"overflow":0,"toolbar":{"top":677,"bottom":758,"width":687,"height":81},"editor":{"top":317,"bottom":677,"width":687,"height":360},"toolbarToEditor":-441}
+CHAPTER_I_VIEW {"project":"phone","checkpoint":"1.2-registers","width":390,"height":844,"overflow":0,"toolbar":{"top":750,"bottom":831,"width":360,"height":81},"editor":{"top":472,"bottom":750,"width":360,"height":278},"toolbarToEditor":-359}
+CHAPTER_I_VIEW {"project":"desktop","checkpoint":"1.2-registers","width":1440,"height":1000,"overflow":0,"toolbar":{"top":655,"bottom":736,"width":677,"height":81},"editor":{"top":377,"bottom":655,"width":677,"height":278},"toolbarToEditor":-359}
+CHAPTER_I_VIEW {"project":"phone","checkpoint":"1.3-linked-instructions","width":390,"height":844,"overflow":0,"toolbar":{"top":735,"bottom":815,"width":360,"height":81},"editor":{"top":457,"bottom":735,"width":360,"height":278},"toolbarToEditor":-358}
+CHAPTER_I_VIEW {"project":"desktop","checkpoint":"1.3-linked-instructions","width":1440,"height":1000,"overflow":0,"toolbar":{"top":629,"bottom":709,"width":677,"height":81},"editor":{"top":351,"bottom":629,"width":677,"height":278},"toolbarToEditor":-358}
+CHAPTER_I_VIEW {"project":"phone","checkpoint":"1.4-write-return","width":390,"height":844,"overflow":0,"toolbar":{"top":792,"bottom":873,"width":360,"height":81},"editor":{"top":432,"bottom":792,"width":360,"height":360},"toolbarToEditor":-441}
+CHAPTER_I_VIEW {"project":"desktop","checkpoint":"1.4-write-return","width":1440,"height":1000,"overflow":0,"toolbar":{"top":684,"bottom":765,"width":677,"height":81},"editor":{"top":324,"bottom":684,"width":677,"height":360},"toolbarToEditor":-441}
+CHAPTER_I_VIEW {"project":"phone","checkpoint":"1.5-actual-and-model","width":390,"height":844,"overflow":0,"toolbar":{"top":735,"bottom":904,"width":360,"height":170},"editor":{"top":457,"bottom":735,"width":360,"height":278},"toolbarToEditor":-447}
+CHAPTER_I_VIEW {"project":"desktop","checkpoint":"1.5-actual-and-model","width":1440,"height":1000,"overflow":0,"toolbar":{"top":604,"bottom":709,"width":677,"height":105},"editor":{"top":326,"bottom":604,"width":677,"height":278},"toolbarToEditor":-383}
+CHAPTER_I_VIEW {"project":"phone","checkpoint":"1.6-folded-observation","width":390,"height":844,"overflow":0,"toolbar":{"top":732,"bottom":813,"width":360,"height":81},"editor":{"top":432,"bottom":732,"width":360,"height":300},"toolbarToEditor":-381}
+CHAPTER_I_VIEW {"project":"desktop","checkpoint":"1.6-folded-observation","width":1440,"height":1000,"overflow":0,"toolbar":{"top":600,"bottom":680,"width":677,"height":81},"editor":{"top":300,"bottom":600,"width":677,"height":300},"toolbarToEditor":-380}
+CHAPTER_I_VIEW {"project":"phone","checkpoint":"1.7-broken-sum","width":390,"height":844,"overflow":0,"toolbar":{"top":1319,"bottom":1400,"width":360,"height":81},"editor":{"top":975,"bottom":1319,"width":360,"height":344},"toolbarToEditor":-425}
+CHAPTER_I_VIEW {"project":"desktop","checkpoint":"1.7-broken-sum","width":1440,"height":1000,"overflow":0,"toolbar":{"top":1075,"bottom":1156,"width":677,"height":81},"editor":{"top":731,"bottom":1075,"width":677,"height":344},"toolbarToEditor":-425}
+CHAPTER_I_VIEW {"project":"phone","checkpoint":"1.7-repaired-sum","width":390,"height":844,"overflow":0,"toolbar":{"top":1319,"bottom":1444,"width":360,"height":125},"editor":{"top":975,"bottom":1319,"width":360,"height":344},"toolbarToEditor":-469}
+CHAPTER_I_VIEW {"project":"desktop","checkpoint":"1.7-repaired-sum","width":1440,"height":1000,"overflow":0,"toolbar":{"top":1075,"bottom":1156,"width":677,"height":81},"editor":{"top":731,"bottom":1075,"width":677,"height":344},"toolbarToEditor":-425}
+CHAPTER_I_VIEW {"project":"phone","checkpoint":"1.7-alternative-result","width":390,"height":844,"overflow":0,"toolbar":{"top":887,"bottom":1012,"width":360,"height":125},"editor":{"top":543,"bottom":887,"width":360,"height":344},"toolbarToEditor":-469}
+CHAPTER_I_VIEW {"project":"phone","checkpoint":"1.8-hardware-scope","width":390,"height":844,"overflow":0,"toolbar":null,"editor":null,"toolbarToEditor":null}
+CHAPTER_I_VIEW {"project":"desktop","checkpoint":"1.7-alternative-result","width":1440,"height":1000,"overflow":0,"toolbar":{"top":755,"bottom":836,"width":677,"height":81},"editor":{"top":411,"bottom":755,"width":677,"height":344},"toolbarToEditor":-425}
+CHAPTER_I_VIEW {"project":"desktop","checkpoint":"1.8-hardware-scope","width":1440,"height":1000,"overflow":0,"toolbar":null,"editor":null,"toolbarToEditor":null}
+CHAPTER_I_VIEW {"project":"phone","checkpoint":"1.8-imported-result","width":390,"height":844,"overflow":0,"toolbar":{"top":336,"bottom":569,"width":368,"height":233},"editor":{"top":611,"bottom":971,"width":368,"height":360},"toolbarToEditor":42}
+  ✓  1 [phone] › tests/browser/published-chapter-I-smoke.spec.js:92:1 › first-time Chapter I journey runs complete programs, repairs source and transfers its own actual file (1.4m)
+CHAPTER_I_RELEASE {"commit":"fffc1c617f7de00968538db6e8e81111dfeb3fe3","id":"199c878db4c7436c9e81ea9b08008c590960711d8c49c6ce0dd71a9d023ab5c1","files":338}
+  -  3 [phone] › tests/browser/published-chapter-I-smoke.spec.js:404:1 › published saved release runs edited Hello and the independent sum with the browser offline
+CHAPTER_I_VIEW {"project":"desktop","checkpoint":"1.8-imported-result","width":1440,"height":1000,"overflow":0,"toolbar":{"top":210,"bottom":358,"width":1404,"height":148},"editor":{"top":400,"bottom":760,"width":771,"height":360},"toolbarToEditor":42}
+  ✓  2 [desktop] › tests/browser/published-chapter-I-smoke.spec.js:92:1 › first-time Chapter I journey runs complete programs, repairs source and transfers its own actual file (1.5m)
+CHAPTER_I_RELEASE {"commit":"fffc1c617f7de00968538db6e8e81111dfeb3fe3","id":"199c878db4c7436c9e81ea9b08008c590960711d8c49c6ce0dd71a9d023ab5c1","files":338}
+  ✓  4 [desktop] › tests/browser/published-chapter-I-smoke.spec.js:404:1 › published saved release runs edited Hello and the independent sum with the browser offline (17.3s)
+
+  1 skipped
+  3 passed (1.8m)
