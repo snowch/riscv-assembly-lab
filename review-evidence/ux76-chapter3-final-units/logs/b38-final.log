@@ -1,0 +1,34 @@
+
+Running 13 tests using 1 worker
+
+(node:935055) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:935055) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FINAL_UNITS_OFFLINE {"multicycleAdd":12,"faultyLoopFirst":-4,"repairedLoop":12}
+  ✓   1 [desktop] › tests/browser/chapter3-final-units.spec.js:24:1 › 3.8 and 3.9 actual saved release offline model and trace (24.7s)
+FINAL_UNIT_CANCEL /lessons/multi-cycle-execution/
+  ✓   2 [desktop] › tests/browser/chapter3-final-units.spec.js:66:3 › final units cancellation, folding and undo › cancel actual preparation and restart /lessons/multi-cycle-execution/ (11.2s)
+FINAL_UNIT_CANCEL /lessons/independent-loop-decode/
+  ✓   3 [desktop] › tests/browser/chapter3-final-units.spec.js:66:3 › final units cancellation, folding and undo › cancel actual preparation and restart /lessons/independent-loop-decode/ (10.8s)
+IMPORTED_LOOP {"count":0,"increment":5,"result":20}
+  ✓   4 [desktop] › tests/browser/chapter3-final-units.spec.js:93:1 › 3.9 complete edited source download and actual imported Playground result (6.4s)
+MULTICYCLE {"label":"360-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓   5 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 360-light (13.3s)
+MULTICYCLE {"label":"360-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓   6 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 360-dark (13.0s)
+MULTICYCLE {"label":"768-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓   7 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 768-light (13.4s)
+MULTICYCLE {"label":"768-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓   8 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 768-dark (12.4s)
+MULTICYCLE {"label":"1024-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓   9 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 1024-light (12.3s)
+MULTICYCLE {"label":"1024-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓  10 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 1024-dark (12.6s)
+MULTICYCLE {"label":"1440-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓  11 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 1440-light (12.7s)
+MULTICYCLE {"label":"1440-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓  12 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 1440-dark (13.8s)
+  ✓  13 [desktop] › tests/browser/multicycle-reference.spec.js:214:1 › 3.8 unknown edited memory, actual BNE drafts and source recovery (19.1s)
+
+  13 passed (3.0m)

@@ -1,0 +1,13 @@
+
+Running 1 test using 1 worker
+
+(node:940370) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:940370) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+BRANCH_CANDIDATES {"taken":true,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+BRANCH_CANDIDATES {"taken":false,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+DATAPATH {"label":"standard","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"wide","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓  1 [desktop] › tests/browser/datapath-reference.spec.js:90:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step standard (13.7s)
+
+  1 passed (15.5s)

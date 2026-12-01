@@ -1,0 +1,26 @@
+
+Running 9 tests using 1 worker
+
+(node:931911) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:931911) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+LOOP {"label":"360-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓  1 [desktop] › tests/browser/independent-loop-reference.spec.js:54:2 › 3.9 actual faulty and repaired 13-step traces 360-light (16.7s)
+LOOP {"label":"360-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓  2 [desktop] › tests/browser/independent-loop-reference.spec.js:54:2 › 3.9 actual faulty and repaired 13-step traces 360-dark (15.6s)
+LOOP {"label":"768-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓  3 [desktop] › tests/browser/independent-loop-reference.spec.js:54:2 › 3.9 actual faulty and repaired 13-step traces 768-light (14.2s)
+LOOP {"label":"768-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓  4 [desktop] › tests/browser/independent-loop-reference.spec.js:54:2 › 3.9 actual faulty and repaired 13-step traces 768-dark (14.0s)
+LOOP {"label":"1024-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓  5 [desktop] › tests/browser/independent-loop-reference.spec.js:54:2 › 3.9 actual faulty and repaired 13-step traces 1024-light (15.1s)
+LOOP {"label":"1024-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓  6 [desktop] › tests/browser/independent-loop-reference.spec.js:54:2 › 3.9 actual faulty and repaired 13-step traces 1024-dark (14.1s)
+LOOP {"label":"1440-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓  7 [desktop] › tests/browser/independent-loop-reference.spec.js:54:2 › 3.9 actual faulty and repaired 13-step traces 1440-light (15.0s)
+LOOP {"label":"1440-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓  8 [desktop] › tests/browser/independent-loop-reference.spec.js:54:2 › 3.9 actual faulty and repaired 13-step traces 1440-dark (14.9s)
+  ✓  9 [desktop] › tests/browser/independent-loop-reference.spec.js:142:1 › 3.9 actual Continue gaps, fresh results, diagnostics and independent drafts (50.4s)
+
+  9 passed (2.9m)

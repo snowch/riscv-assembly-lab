@@ -1,0 +1,11 @@
+
+Running 1 test using 1 worker
+
+(node:939553) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:939553) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FETCH_INVARIANCE {"elf":"deddad2714b1921c07d09b9862d3eeefd0a4b10bd1f2dd8d1e16c62ed6783fc8","pause":1,"afterModel":1,"afterStep":2,"breakpoints":["65556","65576"]}
+  ✓  1 [desktop] › tests/browser/fetch-reference.spec.js:97:1 › 3.6 model navigation leaves actual worker ELF, run revision, PC, registers and breakpoints unchanged (6.9s)
+
+  1 passed (8.1s)
