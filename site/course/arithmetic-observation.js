@@ -112,6 +112,30 @@ function setJumpValue(element, value) {
   element.replaceChildren(...children);
 }
 
+// The authored activity determines which current readings answer its task.
+// Do not infer results from arbitrary edited instructions or list uninitialized
+// example-only temporaries for a shorter independent exercise.
+export function checkpointRegisters(lesson,activity) {
+  if(lesson.arithmeticMode==="digit-counter")return ["t0","t2"];
+  if(activity==="elapsed")return ["t2"];
+  if(lesson.arithmeticMode==="division")return divisionPairs[activity==="exercise"?"exercise":"explore"]
+    .flatMap(pair=>[pair.quotient[1],pair.remainder[1]]);
+  if(activity==="exercise"){
+    const exerciseTargets={
+      "add-subtract":["t2"],word:["t2"],mask:["t2"],shift:["t2","t3"],
+      compare:["t2","t3"],overflow:["t2","t3","t4"],
+    };
+    if(exerciseTargets[lesson.arithmeticMode])return exerciseTargets[lesson.arithmeticMode];
+  }
+  if(lesson.arithmeticMode==="overflow")return ["t2","t3","t4"];
+  return lesson.arithmeticResults??["t2","t3","t4","zero"];
+}
+export function compactArithmeticResult(step) {
+  if(!step||step.after==null)return "";
+  if(step.destination==="zero")return "Write discarded: x0 remains "+step.after+".";
+  return "Actual "+step.destination+" = "+step.after+(step.before===step.after?" (unchanged)":"");
+}
+
 export function createArithmeticObserver(root,lesson) {
   let build=null, before=null, completed=null, resultVisible=false;
   const isJump=lesson.arithmeticMode==="jump",jumpTracker=isJump?createJumpTracker():null;
@@ -162,14 +186,14 @@ export function createArithmeticObserver(root,lesson) {
     const pc=live?BigInt(view.pc):null;
     const current=live?build.disassembly.find(i=>BigInt(i.address)===pc):null;
     if(live){
-      if(before&&before.pc!==pc){
+      if(before&&before.pauseId!==view.pauseId){
         const trace=view.lastStep;
         const actualStep = trace && BigInt(trace.from) === before.pc && BigInt(trace.to) === pc;
-        const adjacentPause = !(productTracker || divisionTracker) || view.pauseId === before.pauseId + 1;
+        const adjacentPause = view.pauseId === before.pauseId + 1;
         completed=actualStep && adjacentPause
           ?actualArithmeticStep(before.instruction??{},before.state,view.state):null;
       }
-      if(!before||before.pc!==pc||before.state!==view.state)before={pc,state:view.state,instruction:current,pauseId:view.pauseId};
+      if(!before||before.pauseId!==view.pauseId||before.state!==view.state)before={pc,state:view.state,instruction:current,pauseId:view.pauseId};
     }
     const checkpoint=linkedInstruction(view.stale?null:view.build,"inspect_result");
     const atResult=Boolean(live&&checkpoint&&pc===BigInt(checkpoint.address));
@@ -288,10 +312,16 @@ export function createArithmeticObserver(root,lesson) {
       interpretation: jumpNote || (jump.pending ? "Actual next PC is observed after Step instruction." : ""),
     };
     const actualResult = atResult && lesson.referenceShell
-      ? (digitCounter ? ["t0","t2"] : lesson.arithmeticMode==="overflow" ? ["t2","t3","t4"] : ["t2"])
-          .map(reg=>reg+" = "+registerReading(view.state.registers[reg])[digitCounter||reg==="t3"||reg==="t4"?"unsigned":"hex"]).join(" · ")
+      ? checkpointRegisters(lesson,view.activity)
+          .filter(reg=>view.state.registers[reg]!==undefined)
+          .map(reg=>labelRegister(reg)+" = "+registerReading(view.state.registers[reg])[
+            digitCounter||(lesson.arithmeticMode==="overflow"&&(reg==="t3"||reg==="t4"))?"unsigned":"hex"]).join(" · ")
       : "";
-    if (actualResult && isJump) jumpSummary.destination = "Actual "+actualResult;
+    const stepResult=compactArithmeticResult(completed);
+    if (actualResult && isJump) {
+      if(lastJump)jumpSummary.last += " · "+jumpSummary.destination;
+      jumpSummary.destination = "Checkpoint readings: Actual "+actualResult;
+    }
     renderLiveStepSummary(live && (lesson.referenceShell || !atResult || productVisible || divisionVisible) ? (isJump ? jumpSummary : {
       current: atResult ? "Paused at inspect_result · PC "+view.pc : "Current PC " + view.pc + " · " + (current?.text ?? "No mapped instruction"),
       // Product/remainder interpretation still needs the actual original operands at the result.
@@ -299,8 +329,8 @@ export function createArithmeticObserver(root,lesson) {
         : atResult && actualResult ? "" : digitReadings ? "Actual registers (unsigned): " + digitReadings
         : pending ? "Actual inputs: "+operands(pending)+(lesson.referenceShell?"":" · old "+labelRegister(pending.destination)+" = "+pending.before)
         : "No mapped arithmetic operands at this pause; use Tools → Debugger.",
-      last:completed?"Last actual step: "+completed.instruction:"",
-      destination:actualResult?"Actual "+actualResult:completed?labelRegister(completed.destination)+": "+completed.before+" → "+completed.after:"",
+      last:completed?"Last actual step: "+completed.instruction+(actualResult?" · "+stepResult:""):"",
+      destination:actualResult?"Checkpoint readings: Actual "+actualResult:completed?stepResult:"",
       interpretation,
       product: productVisible,
       division: divisionVisible,
