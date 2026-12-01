@@ -42,12 +42,12 @@ for(const viewport of sizes)test("3.6 actual ADD and taken BEQ, conceptual stage
  console.log("FETCH",JSON.stringify({viewport,geometry,result:await destination(p).textContent()}));await capture("result");
  await id(p,"continue").click();await expect(id(p,"state-badge")).toHaveText("Finished",{timeout:45000});await expect(id(p,"fetch-live")).toBeHidden();await expect(id(p,"fetch-last")).toHaveText("");
 });
-test("3.6 actual edited fall-through and independent BNE repair",async({page:p})=>{
+test("3.6 actual edited fall-through and independent BNE repair",async({page:p},info)=>{
  test.setTimeout(150000);await p.goto(route);const edited=starter.replace("addi t1,x0,5","addi t1,x0,4");await fillSource(p,edited);await start(p);
  const P=await pc(p);await step(p);await expect(destination(p)).toContainText("Actual t2 = 11");await id(p,"fetch-next").press("Enter");await id(p,"fetch-next").press("Enter");await expect(id(p,"fetch-stage-content")).toContainText("fall-through");
- await step(p);expect(await pc(p)).toBe(P+8n);await expect(destination(p)).toContainText("No integer register changed");await step(p);await expect(destination(p)).toContainText("t4: 77 → 0");await step(p);await expect(destination(p)).toContainText("Actual t4 = 0");
+ await step(p);expect(await pc(p)).toBe(P+8n);await expect(destination(p)).toContainText("No integer register changed");await p.screenshot({path:".artifacts/ch36-"+info.project.name+"-fallthrough.png"});await step(p);await expect(destination(p)).toContainText("t4: 77 → 0");await step(p);await expect(destination(p)).toContainText("Actual t4 = 0");
  await id(p,"stop").click();await expect(id(p,"fetch-live")).toBeHidden();
- await p.locator('[data-chapter-draft="exercise"]').first().click();const exercise=sourceFor(repaired[0]);await fillSource(p,exercise);await start(p);const E=await pc(p);await step(p);await expect(current(p)).toContainText("0x01c39663");await step(p);expect(await pc(p)).toBe(E+8n);await step(p);await step(p);await expect(destination(p)).toContainText("Actual t4 = 0");
+ await p.locator('[data-chapter-draft="exercise"]').first().click();const exercise=sourceFor(repaired[0]);await fillSource(p,exercise);await start(p);const E=await pc(p);await step(p);await expect(current(p)).toContainText("0x01c39663");await step(p);expect(await pc(p)).toBe(E+8n);await step(p);await step(p);await expect(destination(p)).toContainText("Actual t4 = 0");await p.screenshot({path:".artifacts/ch36-"+info.project.name+"-independent-repair.png"});
  const download=p.waitForEvent("download");await p.getByRole("button",{name:"Download code",exact:true}).click();expect(await readFile(await (await download).path(),"utf8")).toBe(exercise);
  await fillSource(p,exercise.replace("add t2,t0,t1","sub t2,t0,t1"));await expect(id(p,"fetch-live")).toBeHidden();await expect(id(p,"fetch-last")).toHaveText("");await expect(id(p,"chapter-live-step")).toBeHidden();
  await p.locator('[data-chapter-draft="explore"]').first().click();await expect(id(p,"source")).toHaveValue(edited);
@@ -78,4 +78,85 @@ test("3.6 same-source folding and actual invalid/ambiguous selection never prese
  await expect(id(p,"fetch-live")).toBeHidden();await expect(id(p,"fetch-last")).toHaveText("");await expect(id(p,"chapter-live-step")).toBeHidden();
  await p.locator(".cm-content").press("Control+z");await expect(id(p,"source")).toHaveValue(ambiguous);
  await fillSource(p,starter);await start(p);await expect(id(p,"fetch-stage-title")).toHaveText("Fetch");await id(p,"stop").click();
+});
+
+// Read-only inspection of the actual execution worker for test evidence. This
+// does not replace a worker message, source, program, register or PC.
+async function actualWorkerState(p){
+ const workers=p.workers().filter(w=>new URL(w.url()).pathname.endsWith("/course/worker.js"));
+ expect(workers).toHaveLength(1);
+ const w=workers[0];
+ return {worker:w,raw:await w.evaluate(async()=>{
+   const digest=await crypto.subtle.digest("SHA-256",built.elf);
+   const elf=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
+   return {elf,program:built.program,pc:vm.read_pc().toString(),registers:Array.from({length:32},(_,i)=>vm.read_register(i).toString()),pauseId,stepCount,token,mode,breakpoints:selectedBreakpoints.map(String)};
+ })};
+}
+
+test("3.6 model navigation leaves actual worker ELF, run revision, PC, registers and breakpoints unchanged",async({page:p})=>{
+ test.setTimeout(90000);await p.goto(route);await start(p);
+ const before=await actualWorkerState(p), reading=await p.evaluate(()=>window.riscvWorkbench.readingSnapshot());
+ await id(p,"fetch-next").press("Enter");await id(p,"fetch-next").press("Enter");await id(p,"fetch-next").press("Enter");
+ await expect(id(p,"fetch-stage-content")).toContainText("Conceptual prediction: t2 = 12");
+ await id(p,"fetch-prev").press("Enter");await id(p,"fetch-reset").press("Enter");
+ const after=await actualWorkerState(p);
+ expect(after.worker).toBe(before.worker);expect(after.raw).toEqual(before.raw);
+ expect(await p.evaluate(()=>window.riscvWorkbench.readingSnapshot())).toEqual(reading);
+ await expect(id(p,"source")).toHaveValue(starter);
+ await step(p);const stepped=await actualWorkerState(p);
+ expect(stepped.worker).toBe(before.worker);expect(stepped.raw.elf).toBe(before.raw.elf);
+ expect(stepped.raw.pauseId).toBe(before.raw.pauseId+1);expect(stepped.raw.stepCount).toBe(before.raw.stepCount+1);
+ expect(BigInt(stepped.raw.pc)).toBe(BigInt(before.raw.pc)+4n);
+ expect(BigInt(stepped.raw.registers[7])).toBe(12n);
+ console.log("FETCH_INVARIANCE",JSON.stringify({elf:before.raw.elf,pause:before.raw.pauseId,afterModel:after.raw.pauseId,afterStep:stepped.raw.pauseId,breakpoints:before.raw.breakpoints}));
+ await id(p,"stop").click();await expect(id(p,"fetch-live")).toBeHidden();
+});
+
+test("3.6 all fresh independent BNE and unchanged BEQ variants execute actual register and PC paths",async({page:p})=>{
+ test.setTimeout(240000);await p.goto(route);await p.locator('[data-chapter-draft="exercise"]').first().click();
+ for(const [branch,cases] of [["bne",repaired],["beq",repaired.filter(c=>!c.wrap)]]){
+  for(const item of cases){
+   const src=sourceFor(item,branch);await fillSource(p,src);await start(p);
+   const initial=(await actualWorkerState(p)).raw,P=BigInt(initial.pc);
+   expect(initial.program).toBe(src);
+   const result=branch==="bne"?item.result:1-item.result;
+   for(const [reg,n] of [[5,item.a],[6,item.b],[7,99],[28,item.compare],[29,77],[0,0]])
+     expect(BigInt(initial.registers[reg])).toBe(BigInt.asUintN(64,BigInt(n)));
+   await step(p);const added=(await actualWorkerState(p)).raw;
+   expect(BigInt(added.pc)).toBe(P+4n);expect(BigInt(added.registers[7])).toBe(BigInt.asUintN(64,BigInt(item.sum)));
+   expect(added.registers).toEqual(initial.registers.map((r,i)=>i===7?added.registers[7]:r));
+   await id(p,"fetch-next").press("Enter");await id(p,"fetch-next").press("Enter");
+   await expect(id(p,"fetch-stage-content")).toContainText(result?"selects target":"selects fall-through");
+   await step(p);const branched=(await actualWorkerState(p)).raw;
+   expect(BigInt(branched.pc)).toBe(P+(result?16n:8n));expect(branched.registers).toEqual(added.registers);
+   await expect(destination(p)).toContainText("No integer register changed");
+   await step(p);if(!result)await step(p);
+   const final=(await actualWorkerState(p)).raw;
+   expect(BigInt(final.pc)).toBe(P+20n);expect(BigInt(final.registers[29])).toBe(BigInt(result));
+   expect(final.registers).toEqual(added.registers.map((r,i)=>i===29?String(result):r));
+   await expect(destination(p)).toContainText("Actual t4 = "+result);
+   console.log("FETCH_FRESH",JSON.stringify({branch,input:[item.a,item.b,item.compare],sum:item.sum,t4:result,addPC:P.toString(16),branchPC:BigInt(branched.pc).toString(16),resultPC:BigInt(final.pc).toString(16),elf:initial.elf}));
+   await id(p,"continue").click();await expect(id(p,"state-badge")).toHaveText("Finished",{timeout:45000});
+   await expect(id(p,"fetch-live")).toBeHidden();
+  }
+ }
+});
+
+test.describe("3.6 fresh preparation cancellation",()=>{
+ test.use({serviceWorkers:"block"});
+ test("Stop retires actual preparation, preserves newest complete source and fresh restart",async({page:p})=>{
+  test.setTimeout(120000);await p.addInitScript(()=>{window.SharedWorker=undefined;});
+  const requested=Promise.withResolvers(),release=Promise.withResolvers();
+  await p.route("**/as-new.wasm",async r=>{requested.resolve();await release.promise;await r.continue().catch(()=>{});});
+  const executions=[];p.on("worker",w=>{if(new URL(w.url()).pathname.endsWith("/course/worker.js"))executions.push(w);});
+  await p.goto(route);await p.getByRole("button",{name:"Start debugging",exact:true}).click();
+  try{
+   await requested.promise;const edit=starter.replace("addi t1,x0,5","addi t1,x0,4");await fillSource(p,edit);
+   await id(p,"stop").click();await expect(id(p,"state-badge")).toHaveText("Stopped");await expect(id(p,"source")).toHaveValue(edit);
+   await expect(id(p,"fetch-live")).toBeHidden();await expect(id(p,"chapter-live-step")).toBeHidden();
+  }finally{release.resolve();}
+  expect(executions).toHaveLength(0);
+  await start(p);await step(p);await expect(destination(p)).toContainText("Actual t2 = 11");expect(executions).toHaveLength(1);
+  await id(p,"stop").click();await expect(id(p,"fetch-live")).toBeHidden();
+ });
 });
