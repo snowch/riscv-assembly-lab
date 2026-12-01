@@ -44,6 +44,10 @@ The current runtime adds a release-bound, typed checkpoint created by executing 
 
 The current runtime clears bit zero of the effective JALR target after adding the sign-extended immediate, as required by the RISC-V ISA. The correction was found by actually stepping the Chapter II odd-address experiment. Link writes and x0 behavior are unchanged. The [current locked source](sources/riscv-rust-jalr-source.tar.gz), [additional patch](sources/riscv-rust-jalr.patch) and original MIT licences retain the checkpoint and earlier permission corrections; the same Rust and wasm-bindgen versions reproduce the binaries. The checkpoint manifest binds to the corrected WASM. This is not a claim of general instruction alignment or complete ISA conformance.
 
+## Misaligned doubleword read correction
+
+The main-memory doubleword path for addresses divisible by four but not eight now positions the upper 32-bit word correctly. The [current locked source](sources/riscv-rust-misaligned-ld-source.tar.gz) and [incremental patch](sources/riscv-rust-misaligned-ld.patch) retain the JALR, boot-checkpoint and permissions corrections, dependency lock and licences. The actual checkpoint is regenerated for the rebuilt WASM. Scoped functional data-load results are qualified against independent QEMU; this is not a claim about misaligned access atomicity, every target or all boundary cases.
+
 ## Browser C compiler and disassembler
 
 C lessons use the unchanged RV64 TinyCC WebAssembly binary from [lupyuen/tcc-riscv32-wasm](https://github.com/lupyuen/tcc-riscv32-wasm/tree/8cffa69ed303d80206b7cb6e6e3737506243777c), commit `8cffa69ed303d80206b7cb6e6e3737506243777c`. Despite its repository name, it targets 64-bit RISC-V. TinyCC is LGPL-2.1-or-later: [licence](vendor/compiler/COPYING-LGPL-2.1.txt), [complete corresponding source](sources/tcc-source.tar.gz). Its MIT-licensed adapter is reused from xv6-lab.
