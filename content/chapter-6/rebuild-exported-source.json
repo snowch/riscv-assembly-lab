@@ -1,0 +1,99 @@
+{
+  "id": "rebuild-exported-source",
+  "module": "chapter-6",
+  "title": "Rebuild exported source and inspect with GNU tools",
+  "summary": "Reproduce exact files/options, inspect real objects and compare behavior across qualified environments.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "s1",
+    "a0",
+    "a1",
+    "ra",
+    "sp"
+  ],
+  "result": "s1",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "s1",
+    "a0",
+    "a1",
+    "ra",
+    "sp"
+  ],
+  "foldSource": true,
+  "before": [
+    "Export the exact files and build manifest. Rebuild the project with compatible tools. Inspect objects and executable independently. Equivalent behavior does not require byte-identical binaries from different compiler versions. The program uses xv6 syscall numbers; Linux qemu-user cannot execute its exit convention unchanged."
+  ],
+  "firstRun": "Build the exact three-file project. Export source, actual options, tool versions/hashes, explicit link script, objects and ELF; independently inspect/rebuild with compatible GNU tools. Replay the same exact files in current browser guest once that integration is qualified.",
+  "firstObservation": "Starter s1=15. Edited C +5 and inputs 9,4 expect 18. Show actual source identities and actual independent artifact inspection, not claimed byte-identical outputs across tool versions.",
+  "explanation": [
+    "Use assembler/compiler -c separately, actual compatible link options, objdump -dr for objects, -d for ELF and readelf -h -S -l -s -r. Native C GCC and pinned TinyCC output need not match byte for byte.",
+    "An independent Linux QEMU comparison uses a separate fully disclosed Linux-specific test epilogue and exit number. Never present the unchanged xv6 executable as a Linux program."
+  ],
+  "experiment": {
+    "task": "Use complete exercise files (inputs 9,4 and +5), compare fresh cases, introduce and repair one actual unresolved-symbol diagnostic. Export the repaired exact files/options and verify identity to assembled inputs; replay current offline release after integration.",
+    "hint": "Check the source-to-object-to-relocation-to-linked-ELF-to-loader-to-result story."
+  },
+  "projects": {
+    "a": {
+      "folder": "rebuild-exported-source",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "calculate.c",
+        "add.s"
+      ],
+      "drafts": {
+        "exercise": {
+          "start.s": "start-exercise.s",
+          "calculate.c": "calculate-exercise.c"
+        }
+      },
+      "options": {
+        "march": "rv64gc",
+        "mabi": "lp64d",
+        "assemblerRelax": false,
+        "linkerRelax": false,
+        "linkerScript": "user.ld (current explicit build support file, expose exact text and export)"
+      }
+    }
+  },
+  "projectCases": {
+    "columns": [
+      "a",
+      "b",
+      "Expected s1"
+    ],
+    "rows": [
+      [
+        "9",
+        "4",
+        "18"
+      ],
+      [
+        "0",
+        "0",
+        "5"
+      ],
+      [
+        "-3",
+        "2",
+        "4"
+      ],
+      [
+        "11",
+        "12",
+        "28"
+      ]
+    ]
+  },
+  "integrationGate": "Technical fixtures only; explicit real project/artifact inspector and browser multi-file worker/edit/import/export/cancel qualification required; no route activation before local reference acceptance."
+}

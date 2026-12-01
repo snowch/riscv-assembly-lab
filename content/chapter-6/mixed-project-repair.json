@@ -1,0 +1,111 @@
+{
+  "id": "mixed-project-repair",
+  "module": "chapter-6",
+  "title": "Mixed C/assembly multi-object repair",
+  "summary": "Separate link-time symbol failure from a successful build with wrong result.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "a0",
+    "a1",
+    "ra",
+    "sp",
+    "s1"
+  ],
+  "result": "s1",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "a0",
+    "a1",
+    "ra",
+    "sp",
+    "s1"
+  ],
+  "foldSource": true,
+  "before": [
+    "Compile C and assemble assembly separately. The linker resolves symbols across all objects. C's function signature and assembly's register contract must agree. A build error is different from a correct build with a wrong result."
+  ],
+  "firstRun": "Build start.s, calculate.c and add.s as three real objects; inspect actual symbols and compiler output. Trace actual calls and return values.",
+  "firstObservation": "Starter s1=15. With wrong missing C external name there is no executable; with wrong SUB the link succeeds and the result differs.",
+  "explanation": [
+    "C arithmetic here stays within the signed range. Do not generalize machine modular overflow to signed C.",
+    "The linked C and assembly call boundaries must preserve the stack and ABI; do not assume a compiler emits a specific prologue."
+  ],
+  "experiment": {
+    "task": "Repair the independent malformed external name in calculate.c, then semantic SUB defect in add.s. Test all visible fresh pairs and actual calls/return/sp.",
+    "hint": "The external function name and global definition must match; then verify arithmetic independently."
+  },
+  "projects": {
+    "a": {
+      "folder": "mixed-project-repair",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "calculate.c",
+        "add.s"
+      ],
+      "drafts": {
+        "linkError": {
+          "calculate.c": "calculate-exercise.c"
+        },
+        "wrongResult": {
+          "add.s": "add-exercise.s"
+        }
+      },
+      "options": {
+        "march": "rv64gc",
+        "mabi": "lp64d",
+        "assemblerRelax": false,
+        "linkerRelax": false,
+        "linkerScript": "user.ld (current explicit build support file, expose exact text and export)"
+      }
+    }
+  },
+  "projectCases": {
+    "columns": [
+      "a",
+      "b",
+      "Expected s1"
+    ],
+    "rows": [
+      [
+        "0",
+        "0",
+        "3"
+      ],
+      [
+        "-4",
+        "2",
+        "1"
+      ],
+      [
+        "13",
+        "13",
+        "29"
+      ],
+      [
+        "100",
+        "-5",
+        "98"
+      ],
+      [
+        "-100",
+        "-20",
+        "-117"
+      ],
+      [
+        "123456",
+        "654321",
+        "777780"
+      ]
+    ]
+  },
+  "integrationGate": "Technical fixtures only; explicit real project/artifact inspector and browser multi-file worker/edit/import/export/cancel qualification required; no route activation before local reference acceptance."
+}

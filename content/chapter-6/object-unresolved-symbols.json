@@ -1,0 +1,110 @@
+{
+  "id": "object-unresolved-symbols",
+  "module": "chapter-6",
+  "title": "Object files and unresolved symbols",
+  "summary": "Observe an actual unresolved symbol in an object and a real linker error.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "a0",
+    "s1",
+    "ra"
+  ],
+  "result": "s1",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "a0",
+    "s1",
+    "ra"
+  ],
+  "foldSource": true,
+  "before": [
+    "The assembler does not need to know where every external symbol will end up. An object can contain a reference whose definition is still undefined. The linker must resolve it before an executable is produced."
+  ],
+  "firstRun": "Build the two files. In the object detail inspect actual ET_REL, binding, section and call relocation. After a successful link, run to result. Change the call to double_missing and build again; assembly succeeds but link fails.",
+  "firstObservation": "Reference result s1=42. After the missing-symbol link error there is no new executable or output; earlier build observations are historical.",
+  "explanation": [
+    "An undefined symbol is not an actual executable address or current PC. Actual linker diagnostics may vary by tool version.",
+    "Duplicate definitions and local-only matching labels are distinct failure cases. A working renamed global function is valid, not a source pattern."
+  ],
+  "experiment": {
+    "task": "Repair the separate missing-name, multiply_value call and local-definition drafts. Also build the visible triple_value pair; test fresh inputs.",
+    "hint": "Both files must agree on the same globally defined function name."
+  },
+  "projects": {
+    "a": {
+      "folder": "object-unresolved-symbols",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "double.s"
+      ],
+      "drafts": {
+        "missing": {
+          "start.s": "start-missing.s"
+        },
+        "exercise": {
+          "start.s": "start-exercise.s"
+        },
+        "local": {
+          "double.s": "double-local.s"
+        }
+      },
+      "options": {
+        "march": "rv64gc",
+        "mabi": "lp64d",
+        "assemblerRelax": false,
+        "linkerRelax": false,
+        "linkerScript": "user.ld (current explicit build support file, expose exact text and export)"
+      }
+    },
+    "triple": {
+      "folder": "object-unresolved-symbols",
+      "entry": "start-triple.s",
+      "files": [
+        "start-triple.s",
+        "triple.s"
+      ],
+      "drafts": {},
+      "options": {
+        "march": "rv64gc",
+        "mabi": "lp64d",
+        "assemblerRelax": false,
+        "linkerRelax": false,
+        "linkerScript": "user.ld (current explicit build support file, expose exact text and export)"
+      }
+    }
+  },
+  "projectCases": {
+    "columns": [
+      "Input",
+      "Triple s1"
+    ],
+    "rows": [
+      [
+        "5",
+        "15"
+      ],
+      [
+        "-2",
+        "-6"
+      ],
+      [
+        "0",
+        "0"
+      ],
+      [
+        "9",
+        "27"
+      ]
+    ]
+  },
+  "integrationGate": "Technical fixtures only; explicit real project/artifact inspector and browser multi-file worker/edit/import/export/cancel qualification required; no route activation before local reference acceptance."
+}

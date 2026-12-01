@@ -1,0 +1,84 @@
+{
+  "id": "linker-scripts-placement",
+  "module": "chapter-6",
+  "title": "Linker scripts and memory placement",
+  "summary": "Link an explicit script, inspect load addresses and observe actual relocated data pointers.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "s1"
+  ],
+  "result": "s1",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "s1"
+  ],
+  "foldSource": true,
+  "before": [
+    "A linker script selects virtual addresses, entry and output sections. Segment flags describe intended load permissions. Actual enforcement depends on the loader and environment. Align sections and segments so the target can load them. The stack is provided by xv6 in this user program; this is not bare-metal startup."
+  ],
+  "firstRun": "Build with the visible layout.ld and inspect actual code/data PT_LOAD rows, addresses and entry. Debug before store and observe actual buffer bytes, t0 and t1; then step and compare.",
+  "firstObservation": "Expected _start=0x10000, value=0x12000, buffer=0x12008, entry=_start. s1=19 and buffer [19,0] after store. These addresses are actual fixture/link script outcomes, not generic assumed layout.",
+  "explanation": [
+    "RX/RW are intended segment flags, not by themselves proof of actual protection enforcement. Inspect actual filesz/memsz and alignment.",
+    "An overlapping invalid script must not be run. Report actual linker diagnostic."
+  ],
+  "experiment": {
+    "task": "Use visible exercise layout.ld with data moved to 0x14000. Test the qualified fresh data bases and values; compare actual pointers, result and untouched second buffer cell.",
+    "hint": "The code loads linked addresses; it does not hardcode data bases."
+  },
+  "projects": {
+    "a": {
+      "folder": "linker-scripts-placement",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "layout.ld"
+      ],
+      "drafts": {
+        "exercise": {
+          "layout.ld": "layout-exercise.ld"
+        }
+      },
+      "options": {
+        "march": "rv64gc",
+        "mabi": "lp64d",
+        "assemblerRelax": false,
+        "linkerRelax": false,
+        "linkerScript": "layout.ld"
+      }
+    }
+  },
+  "projectCases": {
+    "columns": [
+      "Data base",
+      "Value / expected s1"
+    ],
+    "rows": [
+      [
+        "0x12000",
+        "-1"
+      ],
+      [
+        "0x14000",
+        "0"
+      ],
+      [
+        "0x16000",
+        "99"
+      ]
+    ]
+  },
+  "integrationGate": "Technical fixtures only; explicit real project/artifact inspector and browser multi-file worker/edit/import/export/cancel qualification required; no route activation before local reference acceptance."
+}
