@@ -44,6 +44,10 @@ The current runtime adds a release-bound, typed checkpoint created by executing 
 
 The current runtime clears bit zero of the effective JALR target after adding the sign-extended immediate, as required by the RISC-V ISA. The correction was found by actually stepping the Chapter II odd-address experiment. Link writes and x0 behavior are unchanged. The [current locked source](sources/riscv-rust-jalr-source.tar.gz), [additional patch](sources/riscv-rust-jalr.patch) and original MIT licences retain the checkpoint and earlier permission corrections; the same Rust and wasm-bindgen versions reproduce the binaries. The checkpoint manifest binds to the corrected WASM. This is not a claim of general instruction alignment or complete ISA conformance.
 
+## Scoped FP representation and addition repair (stage 1)
+
+The [stage 1 locked source](sources/riscv-rust-fp-stage1-source.tar.gz), [patch relative to the JALR archive](sources/riscv-rust-fp-stage1.patch) and [updated dependency notices](vendor/runtime/THIRD_PARTY_NOTICES.txt) include raw 64-bit floating-point register representation, binary32 NaN boxing, and software FADD.S/D and FCVT.S.D/D.S with rounding modes and accrued flags. The implementation uses locked rustc_apfloat (Apache-2.0 with LLVM exception), bitflags and smallvec (MIT or Apache-2.0). The actual xv6 boot checkpoint is regenerated for the binary. This scoped repair is not qualification of other FP instructions, guest FP context, hard-float ABI or an FP debugger, and does not enable FP curriculum activities.
+
 ## Browser C compiler and disassembler
 
 C lessons use the unchanged RV64 TinyCC WebAssembly binary from [lupyuen/tcc-riscv32-wasm](https://github.com/lupyuen/tcc-riscv32-wasm/tree/8cffa69ed303d80206b7cb6e6e3737506243777c), commit `8cffa69ed303d80206b7cb6e6e3737506243777c`. Despite its repository name, it targets 64-bit RISC-V. TinyCC is LGPL-2.1-or-later: [licence](vendor/compiler/COPYING-LGPL-2.1.txt), [complete corresponding source](sources/tcc-source.tar.gz). Its MIT-licensed adapter is reused from xv6-lab.

@@ -2,9 +2,9 @@
   "schema": 1,
   "point": "fsinit",
   "pc": "0x80004d5e",
-  "runtime": "01dfd10632027eefd1ba7c41eba80fb93402ad4b35ea5eba321725c1cabd5ea3",
+  "runtime": "8493478d4002c2472ba96eb5eff7edb101eeb9c9ba81a7a7b83253cac9ec4b00",
   "kernel": "4a0a1555faa8160bf5e445cbb95af73d6cff28f1a45257db98e30417dc4507af",
   "disk": "90397a946f1a5d458361df39e54056512f083b2a3fb3ecf750889a4eed6d0d4b",
-  "checkpoint": "41def4bb3ddeebc6c435510bcd4435837fd7ba393324c538e7ef8f6d05bc3048",
+  "checkpoint": "857d7d52f8c5225cd05ac776620d77c6e59af13dd4b52d01ceb56ae795ce9b29",
   "bytes": 419708
 }

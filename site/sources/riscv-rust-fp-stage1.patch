@@ -1,0 +1,1315 @@
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -23,4 +23,5 @@
+ fnv = "1.0.7"
+ serde = { version = "=1.0.219", features = ["derive"] }
+ bincode = "=1.3.3"
+-serde-big-array = "=0.5.1"
+\ No newline at end of file
++serde-big-array = "=0.5.1"
++rustc_apfloat = "=0.2.3"
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -12,6 +12,12 @@
+ ]
+ 
+ [[package]]
++name = "bitflags"
++version = "2.13.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
++
++[[package]]
+ name = "bumpalo"
+ version = "3.20.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -136,6 +142,7 @@
+ dependencies = [
+  "bincode",
+  "fnv",
++ "rustc_apfloat",
+  "serde",
+  "serde-big-array",
+ ]
+@@ -158,6 +165,16 @@
+ ]
+ 
+ [[package]]
++name = "rustc_apfloat"
++version = "0.2.3+llvm-462a31f5a5ab"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "486c2179b4796f65bfe2ee33679acf0927ac83ecf583ad6c91c3b4570911b9ad"
++dependencies = [
++ "bitflags",
++ "smallvec",
++]
++
++[[package]]
+ name = "rustversion"
+ version = "1.0.23"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+@@ -199,6 +216,12 @@
+ checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
+ 
+ [[package]]
++name = "smallvec"
++version = "1.16.6"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59"
++
++[[package]]
+ name = "syn"
+ version = "2.0.119"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+--- a/src/cpu.rs
++++ b/src/cpu.rs
+@@ -4,6 +4,24 @@
+ 
+ use mmu::{AddressingMode, Mmu};
+ use terminal::Terminal;
++use rustc_apfloat::{Float, FloatConvert, Round, Status};
++use rustc_apfloat::ieee::{Single, Double};
++
++const BOX32: u64 = 0xffffffff00000000;
++const CANONICAL_NAN32: u32 = 0x7fc00000;
++const CANONICAL_NAN64: u64 = 0x7ff8000000000000;
++
++fn boxed32(bits: u32) -> u64 { BOX32 | bits as u64 }
++fn narrow32(raw: u64) -> u32 {
++	if raw & BOX32 == BOX32 { raw as u32 } else { CANONICAL_NAN32 }
++}
++fn canonical32(value: Single) -> u32 {
++	if value.is_nan() { CANONICAL_NAN32 } else { value.to_bits() as u32 }
++}
++fn canonical64(value: Double) -> u64 {
++	if value.is_nan() { CANONICAL_NAN64 } else { value.to_bits() as u64 }
++}
++
+ 
+ const CSR_CAPACITY: usize = 4096;
+ 
+@@ -66,7 +84,8 @@
+ 	// using only lower 32bits of x, pc, and csr registers
+ 	// for 32-bit mode
+ 	x: [i64; 32],
+-	f: [f64; 32],
++	// FLEN=64 raw architectural bits; no host floating conversion for moves.
++	f: [u64; 32],
+ 	pc: u64,
+ 	#[serde(with = "serde_big_array::BigArray")]
+ 	csr: [u64; CSR_CAPACITY],
+@@ -227,7 +246,7 @@
+ 			privilege_mode: PrivilegeMode::Machine,
+ 			wfi: false,
+ 			x: [0; 32],
+-			f: [0.0; 32],
++			f: [0; 32],
+ 			pc: 0,
+ 			csr: [0; CSR_CAPACITY],
+ 			mmu: Mmu::new(Xlen::Bit64, terminal),
+@@ -755,6 +774,29 @@
+ 		};
+ 	}
+ 
++	// Resolve explicit rounding or dynamic frm for the scoped software FP ops.
++	fn fp_round(&self, word: u32) -> Result<Round, Trap> {
++		let rm = (word >> 12) & 7;
++		let mode = if rm == 7 { self.read_csr_raw(CSR_FRM_ADDRESS) as u32 } else { rm };
++		match mode {
++			0 => Ok(Round::NearestTiesToEven),
++			1 => Ok(Round::TowardZero),
++			2 => Ok(Round::TowardNegative),
++			3 => Ok(Round::TowardPositive),
++			4 => Ok(Round::NearestTiesToAway),
++			_ => Err(Trap { trap_type: TrapType::IllegalInstruction, value: word as u64 }),
++		}
++	}
++
++	fn accrue_fp_flags(&mut self, status: Status) {
++		let flags = ((status.contains(Status::INVALID_OP) as u64) << 4)
++			| ((status.contains(Status::DIV_BY_ZERO) as u64) << 3)
++			| ((status.contains(Status::OVERFLOW) as u64) << 2)
++			| ((status.contains(Status::UNDERFLOW) as u64) << 1)
++			| (status.contains(Status::INEXACT) as u64);
++		self.csr[CSR_FCSR_ADDRESS as usize] |= flags;
++	}
++
+ 	fn _set_fcsr_nv(&mut self) {
+ 		self.csr[CSR_FCSR_ADDRESS as usize] |= 0x10;
+ 	}
+@@ -1688,7 +1730,7 @@
+ 	}
+ }
+ 
+-const INSTRUCTION_NUM: usize = 116;
++const INSTRUCTION_NUM: usize = 117;
+ 
+ // @TODO: Reorder in often used order as 
+ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+@@ -2268,7 +2310,24 @@
+ 		name: "FADD.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			cpu.f[f.rd] = cpu.f[f.rs1] + cpu.f[f.rs2];
++			let round = cpu.fp_round(word)?;
++			let result = Double::from_bits(cpu.f[f.rs1] as u128).add_r(Double::from_bits(cpu.f[f.rs2] as u128), round);
++			cpu.f[f.rd] = canonical64(result.value);
++			cpu.accrue_fp_flags(result.status);
++			Ok(())
++		},
++		disassemble: dump_format_r
++	},
++	Instruction {
++		mask: 0xfe00007f,
++		data: 0x00000053,
++		name: "FADD.S",
++		operation: |cpu, word, _address| {
++			let f = parse_format_r(word);
++			let round = cpu.fp_round(word)?;
++			let result = Single::from_bits(narrow32(cpu.f[f.rs1]) as u128).add_r(Single::from_bits(narrow32(cpu.f[f.rs2]) as u128), round);
++			cpu.f[f.rd] = boxed32(canonical32(result.value));
++			cpu.accrue_fp_flags(result.status);
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2279,7 +2338,7 @@
+ 		name: "FCVT.D.L",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			cpu.f[f.rd] = cpu.x[f.rs1] as f64;
++			cpu.f[f.rd] = (cpu.x[f.rs1] as f64).to_bits();
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2290,8 +2349,11 @@
+ 		name: "FCVT.D.S",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			// Is this implementation correct?
+-			cpu.f[f.rd] = f32::from_bits(cpu.f[f.rs1].to_bits() as u32) as f64;
++			let mut loses_info = false;
++			let round = cpu.fp_round(word)?;
++			let result = Single::from_bits(narrow32(cpu.f[f.rs1]) as u128).convert_r(round, &mut loses_info);
++			cpu.f[f.rd] = canonical64(result.value);
++			cpu.accrue_fp_flags(result.status);
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2302,7 +2364,7 @@
+ 		name: "FCVT.D.W",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			cpu.f[f.rd] = cpu.x[f.rs1] as i32 as f64;
++			cpu.f[f.rd] = (cpu.x[f.rs1] as i32 as f64).to_bits();
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2313,7 +2375,7 @@
+ 		name: "FCVT.D.WU",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			cpu.f[f.rd] = cpu.x[f.rs1] as u32 as f64;
++			cpu.f[f.rd] = (cpu.x[f.rs1] as u32 as f64).to_bits();
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2324,8 +2386,11 @@
+ 		name: "FCVT.S.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			// Is this implementation correct?
+-			cpu.f[f.rd] = cpu.f[f.rs1] as f32 as f64;
++			let mut loses_info = false;
++			let round = cpu.fp_round(word)?;
++			let result = Double::from_bits(cpu.f[f.rs1] as u128).convert_r(round, &mut loses_info);
++			cpu.f[f.rd] = boxed32(canonical32(result.value));
++			cpu.accrue_fp_flags(result.status);
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2337,7 +2402,7 @@
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+ 			// Is this implementation correct?
+-			cpu.x[f.rd] = cpu.f[f.rs1] as u32 as i32 as i64;
++			cpu.x[f.rd] = f64::from_bits(cpu.f[f.rs1]) as u32 as i32 as i64;
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2348,17 +2413,17 @@
+ 		name: "FDIV.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			let dividend = cpu.f[f.rs1];
+-			let divisor = cpu.f[f.rs2];
++			let dividend = f64::from_bits(cpu.f[f.rs1]);
++			let divisor = f64::from_bits(cpu.f[f.rs2]);
+ 			// Is this implementation correct?
+ 			if divisor == 0.0 {
+-				cpu.f[f.rd] = std::f64::INFINITY;
++				cpu.f[f.rd] = std::f64::INFINITY.to_bits();
+ 				cpu.set_fcsr_dz();
+ 			} else if divisor == -0.0 {
+-				cpu.f[f.rd] = std::f64::NEG_INFINITY;
++				cpu.f[f.rd] = std::f64::NEG_INFINITY.to_bits();
+ 				cpu.set_fcsr_dz();
+ 			} else {
+-				cpu.f[f.rd] = dividend / divisor;
++				cpu.f[f.rd] = (dividend / divisor).to_bits();
+ 			}
+ 			Ok(())
+ 		},
+@@ -2390,7 +2455,7 @@
+ 		name: "FEQ.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			cpu.x[f.rd] = match cpu.f[f.rs1] == cpu.f[f.rs2] {
++			cpu.x[f.rd] = match f64::from_bits(cpu.f[f.rs1]) == f64::from_bits(cpu.f[f.rs2]) {
+ 				true => 1,
+ 				false => 0
+ 			};
+@@ -2405,7 +2470,7 @@
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_i(word);
+ 			cpu.f[f.rd] = match cpu.mmu.load_doubleword(cpu.x[f.rs1].wrapping_add(f.imm) as u64) {
+-				Ok(data) => f64::from_bits(data),
++				Ok(data) => data,
+ 				Err(e) => return Err(e)
+ 			};
+ 			Ok(())
+@@ -2418,7 +2483,7 @@
+ 		name: "FLE.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			cpu.x[f.rd] = match cpu.f[f.rs1] <= cpu.f[f.rs2] {
++			cpu.x[f.rd] = match f64::from_bits(cpu.f[f.rs1]) <= f64::from_bits(cpu.f[f.rs2]) {
+ 				true => 1,
+ 				false => 0
+ 			};
+@@ -2432,7 +2497,7 @@
+ 		name: "FLT.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			cpu.x[f.rd] = match cpu.f[f.rs1] < cpu.f[f.rs2] {
++			cpu.x[f.rd] = match f64::from_bits(cpu.f[f.rs1]) < f64::from_bits(cpu.f[f.rs2]) {
+ 				true => 1,
+ 				false => 0
+ 			};
+@@ -2447,7 +2512,7 @@
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_i(word);
+ 			cpu.f[f.rd] = match cpu.mmu.load_word(cpu.x[f.rs1].wrapping_add(f.imm) as u64) {
+-				Ok(data) => f64::from_bits(data as i32 as i64 as u64),
++				Ok(data) => boxed32(data),
+ 				Err(e) => return Err(e)
+ 			};
+ 			Ok(())
+@@ -2461,7 +2526,7 @@
+ 		operation: |cpu, word, _address| {
+ 			// @TODO: Update fcsr if needed?
+ 			let f = parse_format_r2(word);
+-			cpu.f[f.rd] = cpu.f[f.rs1] * cpu.f[f.rs2] + cpu.f[f.rs3];
++			cpu.f[f.rd] = (f64::from_bits(cpu.f[f.rs1]) * f64::from_bits(cpu.f[f.rs2]) + f64::from_bits(cpu.f[f.rs3])).to_bits();
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r2
+@@ -2473,7 +2538,7 @@
+ 		operation: |cpu, word, _address| {
+ 			// @TODO: Update fcsr if needed?
+ 			let f = parse_format_r(word);
+-			cpu.f[f.rd] = cpu.f[f.rs1] * cpu.f[f.rs2];
++			cpu.f[f.rd] = (f64::from_bits(cpu.f[f.rs1]) * f64::from_bits(cpu.f[f.rs2])).to_bits();
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2484,7 +2549,7 @@
+ 		name: "FMV.D.X",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			cpu.f[f.rd] = f64::from_bits(cpu.x[f.rs1] as u64);
++			cpu.f[f.rd] = cpu.x[f.rs1] as u64;
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2495,7 +2560,7 @@
+ 		name: "FMV.X.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			cpu.x[f.rd] = cpu.f[f.rs1].to_bits() as i64;
++			cpu.x[f.rd] = cpu.f[f.rs1] as i64;
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2506,7 +2571,7 @@
+ 		name: "FMV.X.W",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			cpu.x[f.rd] = cpu.f[f.rs1].to_bits() as i32 as i64;
++			cpu.x[f.rd] = cpu.f[f.rs1] as i32 as i64;
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2517,7 +2582,7 @@
+ 		name: "FMV.W.X",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			cpu.f[f.rd] = f64::from_bits(cpu.x[f.rs1] as u32 as u64);
++			cpu.f[f.rd] = boxed32(cpu.x[f.rs1] as u32);
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2528,7 +2593,7 @@
+ 		name: "FNMSUB.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r2(word);
+-			cpu.f[f.rd] = -(cpu.f[f.rs1] * cpu.f[f.rs2]) + cpu.f[f.rs3];
++			cpu.f[f.rd] = (-(f64::from_bits(cpu.f[f.rs1]) * f64::from_bits(cpu.f[f.rs2])) + f64::from_bits(cpu.f[f.rs3])).to_bits();
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r2
+@@ -2539,7 +2604,7 @@
+ 		name: "FSD",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_s(word);
+-			cpu.mmu.store_doubleword(cpu.x[f.rs1].wrapping_add(f.imm) as u64, cpu.f[f.rs2].to_bits())
++			cpu.mmu.store_doubleword(cpu.x[f.rs1].wrapping_add(f.imm) as u64, cpu.f[f.rs2])
+ 		},
+ 		disassemble: dump_format_s
+ 	},
+@@ -2549,10 +2614,10 @@
+ 		name: "FSGNJ.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			let rs1_bits = cpu.f[f.rs1].to_bits();
+-			let rs2_bits = cpu.f[f.rs2].to_bits();
++			let rs1_bits = cpu.f[f.rs1];
++			let rs2_bits = cpu.f[f.rs2];
+ 			let sign_bit = rs2_bits & 0x8000000000000000;
+-			cpu.f[f.rd] = f64::from_bits(sign_bit | (rs1_bits & 0x7fffffffffffffff));
++			cpu.f[f.rd] = sign_bit | (rs1_bits & 0x7fffffffffffffff);
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2563,10 +2628,10 @@
+ 		name: "FSGNJX.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			let rs1_bits = cpu.f[f.rs1].to_bits();
+-			let rs2_bits = cpu.f[f.rs2].to_bits();
++			let rs1_bits = cpu.f[f.rs1];
++			let rs2_bits = cpu.f[f.rs2];
+ 			let sign_bit = (rs1_bits ^ rs2_bits) & 0x8000000000000000;
+-			cpu.f[f.rd] = f64::from_bits(sign_bit | (rs1_bits & 0x7fffffffffffffff));
++			cpu.f[f.rd] = sign_bit | (rs1_bits & 0x7fffffffffffffff);
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2578,7 +2643,7 @@
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+ 			// @TODO: Update fcsr if needed?
+-			cpu.f[f.rd] = cpu.f[f.rs1] - cpu.f[f.rs2];
++			cpu.f[f.rd] = (f64::from_bits(cpu.f[f.rs1]) - f64::from_bits(cpu.f[f.rs2])).to_bits();
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2589,7 +2654,7 @@
+ 		name: "FSW",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_s(word);
+-			cpu.mmu.store_word(cpu.x[f.rs1].wrapping_add(f.imm) as u64, cpu.f[f.rs2].to_bits() as u32)
++			cpu.mmu.store_word(cpu.x[f.rs1].wrapping_add(f.imm) as u64, cpu.f[f.rs2] as u32)
+ 		},
+ 		disassemble: dump_format_s
+ 	},
+@@ -3668,6 +3733,77 @@
+ 		assert_eq!(8, cpu.read_register(8));
+ 	}
+ 
++	fn execute_test_word(cpu: &mut Cpu, word: u32) {
++		cpu.update_pc(DRAM_BASE);
++		cpu.get_mut_mmu().store_word(DRAM_BASE, word).ok().expect("write instruction");
++		cpu.tick();
++		assert_eq!(DRAM_BASE + 4, cpu.read_pc());
++	}
++
++	#[test]
++	fn fp_raw_moves_keep_payload_and_box_single() {
++		for bits in [0u32,0x80000000,0x3fc00000,0xbfc00000,1,0x007fffff,
++			0x7f800000,0xff800000,0x7fc12345,0x7f812345] {
++			let mut cpu=create_cpu();cpu.get_mut_mmu().init_memory(64);
++			cpu.x[5]=(DRAM_BASE+32) as i64;
++			cpu.get_mut_mmu().store_word(DRAM_BASE+32,bits).ok().unwrap();
++			execute_test_word(&mut cpu,0x0002a007); // flw f0,0(x5)
++			assert_eq!(boxed32(bits),cpu.f[0]);
++			execute_test_word(&mut cpu,0x0002a227); // fsw f0,4(x5)
++			assert_eq!(bits,cpu.get_mut_mmu().load_word(DRAM_BASE+36).ok().unwrap());
++			execute_test_word(&mut cpu,0xe0000353); // fmv.x.w x6,f0
++			assert_eq!(bits as i32 as i64,cpu.x[6]);
++			execute_test_word(&mut cpu,0xe20003d3); // fmv.x.d x7,f0
++			assert_eq!(boxed32(bits),cpu.x[7] as u64);
++			cpu.x[5]=bits as i32 as i64;
++			execute_test_word(&mut cpu,0xf0028053); // fmv.w.x f0,x5
++			assert_eq!(boxed32(bits),cpu.f[0]);
++			assert_eq!(0,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++		}
++	}
++
++	#[test]
++	fn fp_add_single_results_and_flags() {
++		let cases=[
++			(boxed32(0x3fc00000),boxed32(0x40100000),0,0x40700000,0),
++			(boxed32(0x80000000),boxed32(0x80000000),0,0x80000000,0),
++			(boxed32(0),boxed32(0x80000000),0,0,0),
++			(boxed32(0),boxed32(0x80000000),2,0x80000000,0),
++			(boxed32(1),boxed32(1),0,2,0),
++			(boxed32(0x007fffff),boxed32(1),0,0x00800000,0),
++			(boxed32(0x7f7fffff),boxed32(0x7f7fffff),0,0x7f800000,5),
++			(boxed32(0x7f800000),boxed32(0xff800000),0,CANONICAL_NAN32,16),
++			(boxed32(0x7fc12345),boxed32(0x3fc00000),0,CANONICAL_NAN32,0),
++			(boxed32(0x7f812345),boxed32(0x3fc00000),0,CANONICAL_NAN32,16),
++			(0x000000003fc00000,boxed32(0x3fc00000),0,CANONICAL_NAN32,0),
++		];
++		for (a,b,rm,expected,flags) in cases.iter().cloned() {
++			let mut cpu=create_cpu();cpu.get_mut_mmu().init_memory(4);cpu.f[0]=a;cpu.f[1]=b;
++			execute_test_word(&mut cpu,0x00100153 | (rm<<12)); // fadd.s f2,f0,f1
++			assert_eq!(boxed32(expected),cpu.f[2]);
++			assert_eq!(flags,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++		}
++	}
++
++	#[test]
++	fn fp_add_double_all_round_modes_and_sticky_flags() {
++		for (sign,a,b) in [(false,0x3ff0000000000000,0x3ca0000000000000),(true,0xbff0000000000000,0xbca0000000000000)] {
++			for rm in 0..=4 {
++				for encoded in [rm,7] {
++					let mut cpu=create_cpu();cpu.get_mut_mmu().init_memory(4);cpu.f[0]=a;cpu.f[1]=b;
++					cpu.write_csr_raw(CSR_FRM_ADDRESS,rm as u64);cpu.write_csr_raw(CSR_FFLAGS_ADDRESS,16);
++					execute_test_word(&mut cpu,0x02100153 | (encoded<<12));
++					let increment=if sign {rm==2 || rm==4} else {rm==3 || rm==4};
++					assert_eq!(a+increment as u64,cpu.f[2]);
++					assert_eq!(17,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++					cpu.write_csr_raw(CSR_FFLAGS_ADDRESS,0);
++					cpu.f[1]=0;execute_test_word(&mut cpu,0x02100153);
++					assert_eq!(a,cpu.f[2]);assert_eq!(0,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++				}
++			}
++		}
++	}
++
+ 	#[test]
+ 	fn jalr_clears_bit_zero_and_preserves_link() {
+ 		// Actual 32-bit JALR instructions, with odd/even base, signed
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -7,6 +7,7 @@
+ extern crate serde;
+ extern crate bincode;
+ extern crate serde_big_array;
++extern crate rustc_apfloat;
+ use bincode::Options;
+ 
+ use self::fnv::FnvHashMap;
+--- a/REBUILD.md
++++ b/REBUILD.md
+@@ -73,3 +73,16 @@
+ apply riscv-rust-jalr.patch to the earlier checkpoint archive to reproduce
+ this source. The same locked versions and commands above apply; regenerate
+ the boot checkpoint to bind its manifest to the new runtime hash.
++
++## FP representation and addition stage 1 (#84)
++
++This additional patch is relative to the JALR source archive. It stores raw FLEN=64 bits, implements binary32 NaN boxing and raw transfer semantics, and routes FADD.S/D and FCVT.S.D/D.S through software arithmetic with explicit/dynamic rounding and accrued exception flags. Other FP operations, guest FP context, ABI and FPR debugger observation remain unqualified; this is not general F/D support.
++
++Build from this archive with Rust 1.85.1 and wasm-bindgen 0.2.100:
++```sh
++cargo +1.85.1 test --locked -p riscv_emu_rust --lib
++cargo +1.85.1 build --locked --release --target wasm32-unknown-unknown -p riscv_emu_rust_wasm
++wasm-bindgen --target web --no-typescript --out-dir web-final target/wasm32-unknown-unknown/release/riscv_emu_rust_wasm.wasm
++```
++
++New locked dependencies: rustc_apfloat 0.2.3+llvm-462a31f5a5ab (LLVM APFloat port; Apache-2.0 with LLVM exception), bitflags 2.13.2 and smallvec 1.16.6 (MIT or Apache-2.0). Their crate checksums are locked in Cargo.lock, and their licences are in THIRD_PARTY_NOTICES.txt. The release checkpoint must be regenerated against the new WASM with the lab's tools/generate-boot-checkpoint.mjs, not reused from the earlier binary.
+--- a/THIRD_PARTY_NOTICES.txt
++++ b/THIRD_PARTY_NOTICES.txt
+@@ -1838,3 +1838,781 @@
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
++
++========================================================================
++rustc_apfloat-0.2.3+llvm-462a31f5a5ab
++========================================================================
++
++LICENSE-DETAILS.md
++# Detailed Licensing Information
++
++This crate started as a port of LLVM's APFloat and (parts of) APInt code (revision [`f3598e8fca83ccfb11f58ec7957c229e349765e3`](https://github.com/llvm/llvm-project/commit/f3598e8fca83ccfb11f58ec7957c229e349765e3)).
++At that time, LLVM was licensed under the [University of Illinois/NCSA Open Source License](https://spdx.org/licenses/NCSA.html).
++LLVM has since worked to [relicense](https://foundation.llvm.org/docs/relicensing/) their project under the [Apache 2](https://spdx.org/licenses/Apache-2.0.html) with [LLVM Exception](https://spdx.org/licenses/LLVM-exception.html) license.
++
++Reviewing the history of the APFloat/APInt code in LLVM, of the 795 commits which modify the code, only the following 7 have yet to be relicensed:
++
++- [`cb4029110040c3655a66b5f423d328c749ba6a49`](https://github.com/llvm/llvm-project/commit/cb4029110040c3655a66b5f423d328c749ba6a49)
++- [`f907b891da1641034f0603b0c6bc00b7aa4d1f4a`](https://github.com/llvm/llvm-project/commit/f907b891da1641034f0603b0c6bc00b7aa4d1f4a)
++- [`bf19e0a5561593d3d25924693a20a9bbe7771a3f`](https://github.com/llvm/llvm-project/commit/bf19e0a5561593d3d25924693a20a9bbe7771a3f)
++- [`49c758b769b9a787d415a9c2ce0e40fa0e482412`](https://github.com/llvm/llvm-project/commit/49c758b769b9a787d415a9c2ce0e40fa0e482412)
++- [`4e69e29a72a1ffcbf755f13ed909b51cfbcafd60`](https://github.com/llvm/llvm-project/commit/4e69e29a72a1ffcbf755f13ed909b51cfbcafd60)
++- [`8710d9831b1a78e3ecb1f49da24447ee27f73096`](https://github.com/llvm/llvm-project/commit/8710d9831b1a78e3ecb1f49da24447ee27f73096)
++- [`1c419ff50d35c4cab442f5a1c8f5e82812921633`](https://github.com/llvm/llvm-project/commit/1c419ff50d35c4cab442f5a1c8f5e82812921633)
++
++However, as the [LLVM blog mentions](https://blog.llvm.org/posts/2022-08-14-relicensing-update/):
++
++> Some pieces of code are not covered by copyright law.
++> For example, copyright law contains a concept called [“Threshold of originality”](https://en.wikipedia.org/wiki/Threshold_of_originality).
++> It means that a work needs to be “sufficiently original” for it to be considered to be covered by copyright.
++> There could be a lot of different interpretations into what it means for a code contribution to be sufficiently original for it to be covered by copyright.
++> A threshold that is often used in open source projects that use [contributor license agreements (CLA)](https://en.wikipedia.org/wiki/Contributor_License_Agreement) is to assume that any contribution that’s 10 lines of code or less does not meet the threshold of originality and therefore copyright does not apply.
++> In [their May 2022](https://discourse.llvm.org/t/board-meeting-minutes-may-2022/63628) board meeting, the LLVM Foundation decided to make the same assumption for the relicensing project: contributions of 10 lines of code or less are assumed to not be covered by copyright.
++> Therefore, we don’t need relicensing agreements for those.
++>
++> Furthermore, there are a few commits that don’t seem to meet the “threshold-of-originality” even though they’re changing/adding more than 10 lines.
++> We also consider those to not needing a relicensing agreement.
++> One example is [this commit](https://github.com/llvm/llvm-project/commit/cd13ef01a21e), which only removes the full stop at the end of a few sentences.
++
++With that in mind, a review of the commits in question shows:
++
++### [`cb4029110040c3655a66b5f423d328c749ba6a49`](https://github.com/llvm/llvm-project/commit/cb4029110040c3655a66b5f423d328c749ba6a49)
++
++This commit is the result of running a spellchecker on the code base.
++While it is larger than 10 lines of code, it is very similar to the example commit mentioned above which mechanically removed the full stop from the end of various sentences in the codebase.
++As such, it does not seem "sufficiently original" to be copyrightable.
++
++### [`f907b891da1641034f0603b0c6bc00b7aa4d1f4a`](https://github.com/llvm/llvm-project/commit/f907b891da1641034f0603b0c6bc00b7aa4d1f4a)
++
++This commit fixes hyphenation of words mostly in code comments or documentation.
++Again, while it is larger than 10 lines of code, it is very similar to the example commit mentioned above and does not seem "sufficiently original" to be copyrightable.
++
++### [`bf19e0a5561593d3d25924693a20a9bbe7771a3f`](https://github.com/llvm/llvm-project/commit/bf19e0a5561593d3d25924693a20a9bbe7771a3f)
++
++This commit fixes a comparison to work properly with the MSVC compiler.
++As the total diff is only 4 lines, it does not meet the established threshold of originality.
++
++### [`49c758b769b9a787d415a9c2ce0e40fa0e482412`](https://github.com/llvm/llvm-project/commit/49c758b769b9a787d415a9c2ce0e40fa0e482412)
++
++This commit changes some uses of raw pointers to use `unique_ptr`.
++While the commit is larger than 10 lines of code, it is reverted in the next commit which landed the following day.
++As such, the combination of this commit and the following commit are zero lines of code changed in the codebase.
++
++### [`4e69e29a72a1ffcbf755f13ed909b51cfbcafd60`](https://github.com/llvm/llvm-project/commit/4e69e29a72a1ffcbf755f13ed909b51cfbcafd60)
++
++This commit is a mechanical revert of the prior commit.
++
++### [`8710d9831b1a78e3ecb1f49da24447ee27f73096`](https://github.com/llvm/llvm-project/commit/8710d9831b1a78e3ecb1f49da24447ee27f73096)
++
++This commit changes a `struct` definition to be a `class`.
++As the total diff is only 2 lines, it does not meet the established threshold of originality.
++
++### [`1c419ff50d35c4cab442f5a1c8f5e82812921633`](https://github.com/llvm/llvm-project/commit/1c419ff50d35c4cab442f5a1c8f5e82812921633)
++
++This commit fixes an assertion in the code which had not been correctly updated in a prior change.
++As the total diff is only 6 lines of code (excluding changes to APInt unit tests which we did not port to Rust), it does not meet the established threshold of originality.
++
++# Conclusion
++
++The original LLVM code appears to be available as Apache 2 with LLVM Exception and so our port of this code is licensed as such.
++
++A few additional patches (code cleanups and performance improvements) have been made on top of the initial port.
++The authors of these patches have also agreed to allow their code to be used under the Apache 2 with LLVM Exception license.
++
++Subsequent work on this crate has advanced the state of the port from the original commit.
++Reviewing the set of upstream LLVM changes after revision `f3598e8fca83ccfb11f58ec7957c229e349765e3` and before the relicensing on 2019-01-19 reveals 41 changes all of which LLVM has relicensing agreements with their authors.
++As such, these changes and all changes made to LLVM after the relicensing data are available under the Apache 2 with LLVM Exception license.
++
++Therefore, the whole of this crate is Apache 2 with LLVM Exception licensed.
++
++LICENSE.txt
++==============================================================================
++This project is under the Apache License v2.0 with LLVM Exceptions:
++==============================================================================
++
++                                 Apache License
++                           Version 2.0, January 2004
++                        http://www.apache.org/licenses/
++
++    TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
++
++    1. Definitions.
++
++      "License" shall mean the terms and conditions for use, reproduction,
++      and distribution as defined by Sections 1 through 9 of this document.
++
++      "Licensor" shall mean the copyright owner or entity authorized by
++      the copyright owner that is granting the License.
++
++      "Legal Entity" shall mean the union of the acting entity and all
++      other entities that control, are controlled by, or are under common
++      control with that entity. For the purposes of this definition,
++      "control" means (i) the power, direct or indirect, to cause the
++      direction or management of such entity, whether by contract or
++      otherwise, or (ii) ownership of fifty percent (50%) or more of the
++      outstanding shares, or (iii) beneficial ownership of such entity.
++
++      "You" (or "Your") shall mean an individual or Legal Entity
++      exercising permissions granted by this License.
++
++      "Source" form shall mean the preferred form for making modifications,
++      including but not limited to software source code, documentation
++      source, and configuration files.
++
++      "Object" form shall mean any form resulting from mechanical
++      transformation or translation of a Source form, including but
++      not limited to compiled object code, generated documentation,
++      and conversions to other media types.
++
++      "Work" shall mean the work of authorship, whether in Source or
++      Object form, made available under the License, as indicated by a
++      copyright notice that is included in or attached to the work
++      (an example is provided in the Appendix below).
++
++      "Derivative Works" shall mean any work, whether in Source or Object
++      form, that is based on (or derived from) the Work and for which the
++      editorial revisions, annotations, elaborations, or other modifications
++      represent, as a whole, an original work of authorship. For the purposes
++      of this License, Derivative Works shall not include works that remain
++      separable from, or merely link (or bind by name) to the interfaces of,
++      the Work and Derivative Works thereof.
++
++      "Contribution" shall mean any work of authorship, including
++      the original version of the Work and any modifications or additions
++      to that Work or Derivative Works thereof, that is intentionally
++      submitted to Licensor for inclusion in the Work by the copyright owner
++      or by an individual or Legal Entity authorized to submit on behalf of
++      the copyright owner. For the purposes of this definition, "submitted"
++      means any form of electronic, verbal, or written communication sent
++      to the Licensor or its representatives, including but not limited to
++      communication on electronic mailing lists, source code control systems,
++      and issue tracking systems that are managed by, or on behalf of, the
++      Licensor for the purpose of discussing and improving the Work, but
++      excluding communication that is conspicuously marked or otherwise
++      designated in writing by the copyright owner as "Not a Contribution."
++
++      "Contributor" shall mean Licensor and any individual or Legal Entity
++      on behalf of whom a Contribution has been received by Licensor and
++      subsequently incorporated within the Work.
++
++    2. Grant of Copyright License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      copyright license to reproduce, prepare Derivative Works of,
++      publicly display, publicly perform, sublicense, and distribute the
++      Work and such Derivative Works in Source or Object form.
++
++    3. Grant of Patent License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      (except as stated in this section) patent license to make, have made,
++      use, offer to sell, sell, import, and otherwise transfer the Work,
++      where such license applies only to those patent claims licensable
++      by such Contributor that are necessarily infringed by their
++      Contribution(s) alone or by combination of their Contribution(s)
++      with the Work to which such Contribution(s) was submitted. If You
++      institute patent litigation against any entity (including a
++      cross-claim or counterclaim in a lawsuit) alleging that the Work
++      or a Contribution incorporated within the Work constitutes direct
++      or contributory patent infringement, then any patent licenses
++      granted to You under this License for that Work shall terminate
++      as of the date such litigation is filed.
++
++    4. Redistribution. You may reproduce and distribute copies of the
++      Work or Derivative Works thereof in any medium, with or without
++      modifications, and in Source or Object form, provided that You
++      meet the following conditions:
++
++      (a) You must give any other recipients of the Work or
++          Derivative Works a copy of this License; and
++
++      (b) You must cause any modified files to carry prominent notices
++          stating that You changed the files; and
++
++      (c) You must retain, in the Source form of any Derivative Works
++          that You distribute, all copyright, patent, trademark, and
++          attribution notices from the Source form of the Work,
++          excluding those notices that do not pertain to any part of
++          the Derivative Works; and
++
++      (d) If the Work includes a "NOTICE" text file as part of its
++          distribution, then any Derivative Works that You distribute must
++          include a readable copy of the attribution notices contained
++          within such NOTICE file, excluding those notices that do not
++          pertain to any part of the Derivative Works, in at least one
++          of the following places: within a NOTICE text file distributed
++          as part of the Derivative Works; within the Source form or
++          documentation, if provided along with the Derivative Works; or,
++          within a display generated by the Derivative Works, if and
++          wherever such third-party notices normally appear. The contents
++          of the NOTICE file are for informational purposes only and
++          do not modify the License. You may add Your own attribution
++          notices within Derivative Works that You distribute, alongside
++          or as an addendum to the NOTICE text from the Work, provided
++          that such additional attribution notices cannot be construed
++          as modifying the License.
++
++      You may add Your own copyright statement to Your modifications and
++      may provide additional or different license terms and conditions
++      for use, reproduction, or distribution of Your modifications, or
++      for any such Derivative Works as a whole, provided Your use,
++      reproduction, and distribution of the Work otherwise complies with
++      the conditions stated in this License.
++
++    5. Submission of Contributions. Unless You explicitly state otherwise,
++      any Contribution intentionally submitted for inclusion in the Work
++      by You to the Licensor shall be under the terms and conditions of
++      this License, without any additional terms or conditions.
++      Notwithstanding the above, nothing herein shall supersede or modify
++      the terms of any separate license agreement you may have executed
++      with Licensor regarding such Contributions.
++
++    6. Trademarks. This License does not grant permission to use the trade
++      names, trademarks, service marks, or product names of the Licensor,
++      except as required for reasonable and customary use in describing the
++      origin of the Work and reproducing the content of the NOTICE file.
++
++    7. Disclaimer of Warranty. Unless required by applicable law or
++      agreed to in writing, Licensor provides the Work (and each
++      Contributor provides its Contributions) on an "AS IS" BASIS,
++      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
++      implied, including, without limitation, any warranties or conditions
++      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
++      PARTICULAR PURPOSE. You are solely responsible for determining the
++      appropriateness of using or redistributing the Work and assume any
++      risks associated with Your exercise of permissions under this License.
++
++    8. Limitation of Liability. In no event and under no legal theory,
++      whether in tort (including negligence), contract, or otherwise,
++      unless required by applicable law (such as deliberate and grossly
++      negligent acts) or agreed to in writing, shall any Contributor be
++      liable to You for damages, including any direct, indirect, special,
++      incidental, or consequential damages of any character arising as a
++      result of this License or out of the use or inability to use the
++      Work (including but not limited to damages for loss of goodwill,
++      work stoppage, computer failure or malfunction, or any and all
++      other commercial damages or losses), even if such Contributor
++      has been advised of the possibility of such damages.
++
++    9. Accepting Warranty or Additional Liability. While redistributing
++      the Work or Derivative Works thereof, You may choose to offer,
++      and charge a fee for, acceptance of support, warranty, indemnity,
++      or other liability obligations and/or rights consistent with this
++      License. However, in accepting such obligations, You may act only
++      on Your own behalf and on Your sole responsibility, not on behalf
++      of any other Contributor, and only if You agree to indemnify,
++      defend, and hold each Contributor harmless for any liability
++      incurred by, or claims asserted against, such Contributor by reason
++      of your accepting any such warranty or additional liability.
++
++    END OF TERMS AND CONDITIONS
++
++    APPENDIX: How to apply the Apache License to your work.
++
++      To apply the Apache License to your work, attach the following
++      boilerplate notice, with the fields enclosed by brackets "[]"
++      replaced with your own identifying information. (Don't include
++      the brackets!)  The text should be enclosed in the appropriate
++      comment syntax for the file format. We also recommend that a
++      file or class name and description of purpose be included on the
++      same "printed page" as the copyright notice for easier
++      identification within third-party archives.
++
++    Copyright [yyyy] [name of copyright owner]
++
++    Licensed under the Apache License, Version 2.0 (the "License");
++    you may not use this file except in compliance with the License.
++    You may obtain a copy of the License at
++
++       http://www.apache.org/licenses/LICENSE-2.0
++
++    Unless required by applicable law or agreed to in writing, software
++    distributed under the License is distributed on an "AS IS" BASIS,
++    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++    See the License for the specific language governing permissions and
++    limitations under the License.
++
++
++---- LLVM Exceptions to the Apache 2.0 License ----
++
++As an exception, if, as a result of your compiling your source code, portions
++of this Software are embedded into an Object form of such source code, you
++may redistribute such embedded portions in such Object form without complying
++with the conditions of Sections 4(a), 4(b) and 4(d) of the License.
++
++In addition, if you combine or link compiled forms of this Software with
++software that is licensed under the GPLv2 ("Combined Software") and if a
++court of competent jurisdiction determines that the patent provision (Section
++3), the indemnity provision (Section 9) or other Section of the License
++conflicts with the conditions of the GPLv2, you may retroactively and
++prospectively choose to deem waived or otherwise exclude such Section(s) of
++the License, but only in their entirety and only with respect to the Combined
++Software.
++
++========================================================================
++bitflags-2.13.2
++========================================================================
++
++LICENSE-APACHE
++                              Apache License
++                        Version 2.0, January 2004
++                     http://www.apache.org/licenses/
++
++TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
++
++1. Definitions.
++
++   "License" shall mean the terms and conditions for use, reproduction,
++   and distribution as defined by Sections 1 through 9 of this document.
++
++   "Licensor" shall mean the copyright owner or entity authorized by
++   the copyright owner that is granting the License.
++
++   "Legal Entity" shall mean the union of the acting entity and all
++   other entities that control, are controlled by, or are under common
++   control with that entity. For the purposes of this definition,
++   "control" means (i) the power, direct or indirect, to cause the
++   direction or management of such entity, whether by contract or
++   otherwise, or (ii) ownership of fifty percent (50%) or more of the
++   outstanding shares, or (iii) beneficial ownership of such entity.
++
++   "You" (or "Your") shall mean an individual or Legal Entity
++   exercising permissions granted by this License.
++
++   "Source" form shall mean the preferred form for making modifications,
++   including but not limited to software source code, documentation
++   source, and configuration files.
++
++   "Object" form shall mean any form resulting from mechanical
++   transformation or translation of a Source form, including but
++   not limited to compiled object code, generated documentation,
++   and conversions to other media types.
++
++   "Work" shall mean the work of authorship, whether in Source or
++   Object form, made available under the License, as indicated by a
++   copyright notice that is included in or attached to the work
++   (an example is provided in the Appendix below).
++
++   "Derivative Works" shall mean any work, whether in Source or Object
++   form, that is based on (or derived from) the Work and for which the
++   editorial revisions, annotations, elaborations, or other modifications
++   represent, as a whole, an original work of authorship. For the purposes
++   of this License, Derivative Works shall not include works that remain
++   separable from, or merely link (or bind by name) to the interfaces of,
++   the Work and Derivative Works thereof.
++
++   "Contribution" shall mean any work of authorship, including
++   the original version of the Work and any modifications or additions
++   to that Work or Derivative Works thereof, that is intentionally
++   submitted to Licensor for inclusion in the Work by the copyright owner
++   or by an individual or Legal Entity authorized to submit on behalf of
++   the copyright owner. For the purposes of this definition, "submitted"
++   means any form of electronic, verbal, or written communication sent
++   to the Licensor or its representatives, including but not limited to
++   communication on electronic mailing lists, source code control systems,
++   and issue tracking systems that are managed by, or on behalf of, the
++   Licensor for the purpose of discussing and improving the Work, but
++   excluding communication that is conspicuously marked or otherwise
++   designated in writing by the copyright owner as "Not a Contribution."
++
++   "Contributor" shall mean Licensor and any individual or Legal Entity
++   on behalf of whom a Contribution has been received by Licensor and
++   subsequently incorporated within the Work.
++
++2. Grant of Copyright License. Subject to the terms and conditions of
++   this License, each Contributor hereby grants to You a perpetual,
++   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++   copyright license to reproduce, prepare Derivative Works of,
++   publicly display, publicly perform, sublicense, and distribute the
++   Work and such Derivative Works in Source or Object form.
++
++3. Grant of Patent License. Subject to the terms and conditions of
++   this License, each Contributor hereby grants to You a perpetual,
++   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++   (except as stated in this section) patent license to make, have made,
++   use, offer to sell, sell, import, and otherwise transfer the Work,
++   where such license applies only to those patent claims licensable
++   by such Contributor that are necessarily infringed by their
++   Contribution(s) alone or by combination of their Contribution(s)
++   with the Work to which such Contribution(s) was submitted. If You
++   institute patent litigation against any entity (including a
++   cross-claim or counterclaim in a lawsuit) alleging that the Work
++   or a Contribution incorporated within the Work constitutes direct
++   or contributory patent infringement, then any patent licenses
++   granted to You under this License for that Work shall terminate
++   as of the date such litigation is filed.
++
++4. Redistribution. You may reproduce and distribute copies of the
++   Work or Derivative Works thereof in any medium, with or without
++   modifications, and in Source or Object form, provided that You
++   meet the following conditions:
++
++   (a) You must give any other recipients of the Work or
++       Derivative Works a copy of this License; and
++
++   (b) You must cause any modified files to carry prominent notices
++       stating that You changed the files; and
++
++   (c) You must retain, in the Source form of any Derivative Works
++       that You distribute, all copyright, patent, trademark, and
++       attribution notices from the Source form of the Work,
++       excluding those notices that do not pertain to any part of
++       the Derivative Works; and
++
++   (d) If the Work includes a "NOTICE" text file as part of its
++       distribution, then any Derivative Works that You distribute must
++       include a readable copy of the attribution notices contained
++       within such NOTICE file, excluding those notices that do not
++       pertain to any part of the Derivative Works, in at least one
++       of the following places: within a NOTICE text file distributed
++       as part of the Derivative Works; within the Source form or
++       documentation, if provided along with the Derivative Works; or,
++       within a display generated by the Derivative Works, if and
++       wherever such third-party notices normally appear. The contents
++       of the NOTICE file are for informational purposes only and
++       do not modify the License. You may add Your own attribution
++       notices within Derivative Works that You distribute, alongside
++       or as an addendum to the NOTICE text from the Work, provided
++       that such additional attribution notices cannot be construed
++       as modifying the License.
++
++   You may add Your own copyright statement to Your modifications and
++   may provide additional or different license terms and conditions
++   for use, reproduction, or distribution of Your modifications, or
++   for any such Derivative Works as a whole, provided Your use,
++   reproduction, and distribution of the Work otherwise complies with
++   the conditions stated in this License.
++
++5. Submission of Contributions. Unless You explicitly state otherwise,
++   any Contribution intentionally submitted for inclusion in the Work
++   by You to the Licensor shall be under the terms and conditions of
++   this License, without any additional terms or conditions.
++   Notwithstanding the above, nothing herein shall supersede or modify
++   the terms of any separate license agreement you may have executed
++   with Licensor regarding such Contributions.
++
++6. Trademarks. This License does not grant permission to use the trade
++   names, trademarks, service marks, or product names of the Licensor,
++   except as required for reasonable and customary use in describing the
++   origin of the Work and reproducing the content of the NOTICE file.
++
++7. Disclaimer of Warranty. Unless required by applicable law or
++   agreed to in writing, Licensor provides the Work (and each
++   Contributor provides its Contributions) on an "AS IS" BASIS,
++   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
++   implied, including, without limitation, any warranties or conditions
++   of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
++   PARTICULAR PURPOSE. You are solely responsible for determining the
++   appropriateness of using or redistributing the Work and assume any
++   risks associated with Your exercise of permissions under this License.
++
++8. Limitation of Liability. In no event and under no legal theory,
++   whether in tort (including negligence), contract, or otherwise,
++   unless required by applicable law (such as deliberate and grossly
++   negligent acts) or agreed to in writing, shall any Contributor be
++   liable to You for damages, including any direct, indirect, special,
++   incidental, or consequential damages of any character arising as a
++   result of this License or out of the use or inability to use the
++   Work (including but not limited to damages for loss of goodwill,
++   work stoppage, computer failure or malfunction, or any and all
++   other commercial damages or losses), even if such Contributor
++   has been advised of the possibility of such damages.
++
++9. Accepting Warranty or Additional Liability. While redistributing
++   the Work or Derivative Works thereof, You may choose to offer,
++   and charge a fee for, acceptance of support, warranty, indemnity,
++   or other liability obligations and/or rights consistent with this
++   License. However, in accepting such obligations, You may act only
++   on Your own behalf and on Your sole responsibility, not on behalf
++   of any other Contributor, and only if You agree to indemnify,
++   defend, and hold each Contributor harmless for any liability
++   incurred by, or claims asserted against, such Contributor by reason
++   of your accepting any such warranty or additional liability.
++
++END OF TERMS AND CONDITIONS
++
++APPENDIX: How to apply the Apache License to your work.
++
++   To apply the Apache License to your work, attach the following
++   boilerplate notice, with the fields enclosed by brackets "[]"
++   replaced with your own identifying information. (Don't include
++   the brackets!)  The text should be enclosed in the appropriate
++   comment syntax for the file format. We also recommend that a
++   file or class name and description of purpose be included on the
++   same "printed page" as the copyright notice for easier
++   identification within third-party archives.
++
++Copyright [yyyy] [name of copyright owner]
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++	http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++
++LICENSE-MIT
++Copyright (c) 2014 The Rust Project Developers
++
++Permission is hereby granted, free of charge, to any
++person obtaining a copy of this software and associated
++documentation files (the "Software"), to deal in the
++Software without restriction, including without
++limitation the rights to use, copy, modify, merge,
++publish, distribute, sublicense, and/or sell copies of
++the Software, and to permit persons to whom the Software
++is furnished to do so, subject to the following
++conditions:
++
++The above copyright notice and this permission notice
++shall be included in all copies or substantial portions
++of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
++ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
++TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
++PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
++SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
++CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
++OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
++IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
++DEALINGS IN THE SOFTWARE.
++
++========================================================================
++smallvec-1.16.6
++========================================================================
++
++LICENSE-APACHE
++                              Apache License
++                        Version 2.0, January 2004
++                     http://www.apache.org/licenses/
++
++TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
++
++1. Definitions.
++
++   "License" shall mean the terms and conditions for use, reproduction,
++   and distribution as defined by Sections 1 through 9 of this document.
++
++   "Licensor" shall mean the copyright owner or entity authorized by
++   the copyright owner that is granting the License.
++
++   "Legal Entity" shall mean the union of the acting entity and all
++   other entities that control, are controlled by, or are under common
++   control with that entity. For the purposes of this definition,
++   "control" means (i) the power, direct or indirect, to cause the
++   direction or management of such entity, whether by contract or
++   otherwise, or (ii) ownership of fifty percent (50%) or more of the
++   outstanding shares, or (iii) beneficial ownership of such entity.
++
++   "You" (or "Your") shall mean an individual or Legal Entity
++   exercising permissions granted by this License.
++
++   "Source" form shall mean the preferred form for making modifications,
++   including but not limited to software source code, documentation
++   source, and configuration files.
++
++   "Object" form shall mean any form resulting from mechanical
++   transformation or translation of a Source form, including but
++   not limited to compiled object code, generated documentation,
++   and conversions to other media types.
++
++   "Work" shall mean the work of authorship, whether in Source or
++   Object form, made available under the License, as indicated by a
++   copyright notice that is included in or attached to the work
++   (an example is provided in the Appendix below).
++
++   "Derivative Works" shall mean any work, whether in Source or Object
++   form, that is based on (or derived from) the Work and for which the
++   editorial revisions, annotations, elaborations, or other modifications
++   represent, as a whole, an original work of authorship. For the purposes
++   of this License, Derivative Works shall not include works that remain
++   separable from, or merely link (or bind by name) to the interfaces of,
++   the Work and Derivative Works thereof.
++
++   "Contribution" shall mean any work of authorship, including
++   the original version of the Work and any modifications or additions
++   to that Work or Derivative Works thereof, that is intentionally
++   submitted to Licensor for inclusion in the Work by the copyright owner
++   or by an individual or Legal Entity authorized to submit on behalf of
++   the copyright owner. For the purposes of this definition, "submitted"
++   means any form of electronic, verbal, or written communication sent
++   to the Licensor or its representatives, including but not limited to
++   communication on electronic mailing lists, source code control systems,
++   and issue tracking systems that are managed by, or on behalf of, the
++   Licensor for the purpose of discussing and improving the Work, but
++   excluding communication that is conspicuously marked or otherwise
++   designated in writing by the copyright owner as "Not a Contribution."
++
++   "Contributor" shall mean Licensor and any individual or Legal Entity
++   on behalf of whom a Contribution has been received by Licensor and
++   subsequently incorporated within the Work.
++
++2. Grant of Copyright License. Subject to the terms and conditions of
++   this License, each Contributor hereby grants to You a perpetual,
++   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++   copyright license to reproduce, prepare Derivative Works of,
++   publicly display, publicly perform, sublicense, and distribute the
++   Work and such Derivative Works in Source or Object form.
++
++3. Grant of Patent License. Subject to the terms and conditions of
++   this License, each Contributor hereby grants to You a perpetual,
++   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++   (except as stated in this section) patent license to make, have made,
++   use, offer to sell, sell, import, and otherwise transfer the Work,
++   where such license applies only to those patent claims licensable
++   by such Contributor that are necessarily infringed by their
++   Contribution(s) alone or by combination of their Contribution(s)
++   with the Work to which such Contribution(s) was submitted. If You
++   institute patent litigation against any entity (including a
++   cross-claim or counterclaim in a lawsuit) alleging that the Work
++   or a Contribution incorporated within the Work constitutes direct
++   or contributory patent infringement, then any patent licenses
++   granted to You under this License for that Work shall terminate
++   as of the date such litigation is filed.
++
++4. Redistribution. You may reproduce and distribute copies of the
++   Work or Derivative Works thereof in any medium, with or without
++   modifications, and in Source or Object form, provided that You
++   meet the following conditions:
++
++   (a) You must give any other recipients of the Work or
++       Derivative Works a copy of this License; and
++
++   (b) You must cause any modified files to carry prominent notices
++       stating that You changed the files; and
++
++   (c) You must retain, in the Source form of any Derivative Works
++       that You distribute, all copyright, patent, trademark, and
++       attribution notices from the Source form of the Work,
++       excluding those notices that do not pertain to any part of
++       the Derivative Works; and
++
++   (d) If the Work includes a "NOTICE" text file as part of its
++       distribution, then any Derivative Works that You distribute must
++       include a readable copy of the attribution notices contained
++       within such NOTICE file, excluding those notices that do not
++       pertain to any part of the Derivative Works, in at least one
++       of the following places: within a NOTICE text file distributed
++       as part of the Derivative Works; within the Source form or
++       documentation, if provided along with the Derivative Works; or,
++       within a display generated by the Derivative Works, if and
++       wherever such third-party notices normally appear. The contents
++       of the NOTICE file are for informational purposes only and
++       do not modify the License. You may add Your own attribution
++       notices within Derivative Works that You distribute, alongside
++       or as an addendum to the NOTICE text from the Work, provided
++       that such additional attribution notices cannot be construed
++       as modifying the License.
++
++   You may add Your own copyright statement to Your modifications and
++   may provide additional or different license terms and conditions
++   for use, reproduction, or distribution of Your modifications, or
++   for any such Derivative Works as a whole, provided Your use,
++   reproduction, and distribution of the Work otherwise complies with
++   the conditions stated in this License.
++
++5. Submission of Contributions. Unless You explicitly state otherwise,
++   any Contribution intentionally submitted for inclusion in the Work
++   by You to the Licensor shall be under the terms and conditions of
++   this License, without any additional terms or conditions.
++   Notwithstanding the above, nothing herein shall supersede or modify
++   the terms of any separate license agreement you may have executed
++   with Licensor regarding such Contributions.
++
++6. Trademarks. This License does not grant permission to use the trade
++   names, trademarks, service marks, or product names of the Licensor,
++   except as required for reasonable and customary use in describing the
++   origin of the Work and reproducing the content of the NOTICE file.
++
++7. Disclaimer of Warranty. Unless required by applicable law or
++   agreed to in writing, Licensor provides the Work (and each
++   Contributor provides its Contributions) on an "AS IS" BASIS,
++   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
++   implied, including, without limitation, any warranties or conditions
++   of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
++   PARTICULAR PURPOSE. You are solely responsible for determining the
++   appropriateness of using or redistributing the Work and assume any
++   risks associated with Your exercise of permissions under this License.
++
++8. Limitation of Liability. In no event and under no legal theory,
++   whether in tort (including negligence), contract, or otherwise,
++   unless required by applicable law (such as deliberate and grossly
++   negligent acts) or agreed to in writing, shall any Contributor be
++   liable to You for damages, including any direct, indirect, special,
++   incidental, or consequential damages of any character arising as a
++   result of this License or out of the use or inability to use the
++   Work (including but not limited to damages for loss of goodwill,
++   work stoppage, computer failure or malfunction, or any and all
++   other commercial damages or losses), even if such Contributor
++   has been advised of the possibility of such damages.
++
++9. Accepting Warranty or Additional Liability. While redistributing
++   the Work or Derivative Works thereof, You may choose to offer,
++   and charge a fee for, acceptance of support, warranty, indemnity,
++   or other liability obligations and/or rights consistent with this
++   License. However, in accepting such obligations, You may act only
++   on Your own behalf and on Your sole responsibility, not on behalf
++   of any other Contributor, and only if You agree to indemnify,
++   defend, and hold each Contributor harmless for any liability
++   incurred by, or claims asserted against, such Contributor by reason
++   of your accepting any such warranty or additional liability.
++
++END OF TERMS AND CONDITIONS
++
++APPENDIX: How to apply the Apache License to your work.
++
++   To apply the Apache License to your work, attach the following
++   boilerplate notice, with the fields enclosed by brackets "[]"
++   replaced with your own identifying information. (Don't include
++   the brackets!)  The text should be enclosed in the appropriate
++   comment syntax for the file format. We also recommend that a
++   file or class name and description of purpose be included on the
++   same "printed page" as the copyright notice for easier
++   identification within third-party archives.
++
++Copyright [yyyy] [name of copyright owner]
++
++Licensed under the Apache License, Version 2.0 (the "License");
++you may not use this file except in compliance with the License.
++You may obtain a copy of the License at
++
++	http://www.apache.org/licenses/LICENSE-2.0
++
++Unless required by applicable law or agreed to in writing, software
++distributed under the License is distributed on an "AS IS" BASIS,
++WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++See the License for the specific language governing permissions and
++limitations under the License.
++
++LICENSE-MIT
++Copyright (c) 2018 The Servo Project Developers
++
++Permission is hereby granted, free of charge, to any
++person obtaining a copy of this software and associated
++documentation files (the "Software"), to deal in the
++Software without restriction, including without
++limitation the rights to use, copy, modify, merge,
++publish, distribute, sublicense, and/or sell copies of
++the Software, and to permit persons to whom the Software
++is furnished to do so, subject to the following
++conditions:
++
++The above copyright notice and this permission notice
++shall be included in all copies or substantial portions
++of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
++ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
++TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
++PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
++SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
++CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
++OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
++IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
++DEALINGS IN THE SOFTWARE.
