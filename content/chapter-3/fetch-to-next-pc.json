@@ -40,7 +40,7 @@
   "before": [
     "The initialized registers make the ADD and branch paths easy to compare. The debugger pauses at an architectural instruction boundary. These instructions are four bytes because .option norvc disables compressed instructions here."
   ],
-  "firstRun": "Leave Before ADD selected. Choose Start debugging. Look at the actual PC, linked bytes, decoded source registers and their current values. Explore Fetch, Decode, Execute and Commit/next PC in the conceptual model without stepping the actual machine. Predict the changed destination and next PC. Then choose Step instruction.",
+  "firstRun": "Choose Start debugging. Open Detailed actual observations to explore the four conceptual stages without moving the machine. Predict the result, then return to Step instruction to check it.",
   "firstObservation": "Let P be the actual linked ADD PC. ADD word 0x006283b3 (b3 83 62 00) writes t2=12 and selects P+4. BEQ word 0x01c38663 (63 86 c3 01) at P+4 compares t2=t3=12, with target P+16 and fall-through P+8. Step to observe target and no register change. Step matched ADDI; t4=1 at inspect_result (P+20), sources unchanged and x0=0. Continue to exit; stdout is normally empty.",
   "explanation": [
     "Fetch: use the current PC to identify the linked instruction bytes. Decode: read the operation and register numbers from those bits. Execute: for ADD, calculate the low 64 bits of the two register values. Commit/next PC: write the destination unless it is x0, and select the following PC. The calculated sum and PC are conceptual predictions, not observations until you step.",

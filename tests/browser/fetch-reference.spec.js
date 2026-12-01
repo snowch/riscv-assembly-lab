@@ -36,6 +36,7 @@ for(const viewport of sizes)test("3.6 actual ADD and taken BEQ, conceptual stage
  await step(p);expect(await pc(p)).toBe(P+16n);await expect(destination(p)).toContainText("Branch has no integer destination");await expect(destination(p)).toContainText("No integer register changed");
  await expect(id(p,"fetch-model")).toBeHidden();await expect(id(p,"fetch-unavailable")).toContainText("ADD, BEQ and BNE only");await capture("branch");
  await step(p);expect(await pc(p)).toBe(P+20n);await expect(destination(p)).toContainText("Actual t4 = 1");
+ await expect(destination(p)).not.toContainText("Actual changed registers: t4");await expect(id(p,"fetch-last")).toContainText("t4: 77 → 1");
  await expect.poll(()=>p.evaluate(()=>{const e=document.querySelector("#source-editor").getBoundingClientRect(),a=document.querySelector(".build-toolbar .primary").getBoundingClientRect(),r=document.querySelector('[data-live-step="destination"]').getBoundingClientRect();return a.top>=0&&a.bottom<=innerHeight&&r.top>=0&&r.bottom<=innerHeight&&Math.min(e.bottom,innerHeight)-Math.max(e.top,0)>=60;})).toBe(true);
  const geometry=await p.evaluate(()=>{const e=document.querySelector("#source-editor").getBoundingClientRect(),a=document.querySelector(".build-toolbar").getBoundingClientRect(),r=document.querySelector("#chapter-live-step").getBoundingClientRect();return {sourceActionGap:a.top-e.bottom,feedbackGap:r.top-a.bottom,overflow:document.documentElement.scrollWidth-innerWidth};});
  expect(Math.abs(geometry.sourceActionGap)).toBeLessThanOrEqual(16);expect(Math.abs(geometry.feedbackGap)).toBeLessThanOrEqual(16);expect(geometry.overflow).toBeLessThanOrEqual(0);
@@ -160,3 +161,75 @@ test.describe("3.6 fresh preparation cancellation",()=>{
   await id(p,"stop").click();await expect(id(p,"fetch-live")).toBeHidden();
  });
 });
+
+// The coordinate click below deliberately avoids Playwright locator auto-scroll.
+// The prediction link must actually be in the learner's viewport and return
+// focus to the one existing execution action without advancing the worker.
+for(const [width,height,theme,keyboard] of [[360,800,"light",false],[360,800,"dark",true],[768,1024,"light",false],[768,1024,"dark",true]]) {
+ test("3.6 direct model-to-Step round trip "+width+" "+theme,async({page:p},info)=>{
+  test.skip(info.project.name!=="desktop","Explicit viewport/navigation evidence");
+  test.setTimeout(120000);
+  await p.setViewportSize({width,height});await p.goto(route);await setTheme(p,theme);
+  await expect(p.getByText("Choose Start debugging. Open Detailed actual observations to explore the four conceptual stages without moving the machine. Predict the result, then return to Step instruction to check it.",{exact:true})).toBeVisible();
+  await start(p);const before=await actualWorkerState(p);
+  const detail=p.getByRole("link",{name:"Detailed actual observations",exact:true});
+  const modelReturn=p.getByRole("link",{name:"Return to Step instruction",exact:true});
+  const capture=n=>p.screenshot({path:".artifacts/ch36-return-"+width+"-"+theme+"-"+n+".png"});
+  await detail.press("Enter");await expect(id(p,"number-observation")).toBeFocused();
+  await expect(modelReturn).toBeHidden();
+  for(let i=0;i<3;i++)await id(p,"fetch-next").press("Enter");
+  await expect(id(p,"fetch-stage-title")).toHaveText("Commit / next PC");
+  await expect(modelReturn).toBeVisible();
+  // The visible box is checked before any input that could scroll it.
+  const visible=async locator=>locator.evaluate(el=>{
+   const r=el.getBoundingClientRect();
+   return r.top>=0&&r.left>=0&&r.bottom<=innerHeight&&r.right<=innerWidth;
+  });
+  await expect.poll(()=>visible(modelReturn)).toBe(true);
+  await capture("commit");
+  if(keyboard){
+   // Reset remains a genuine, visible stage control; Tab naturally reaches
+   // the return link, which is next in DOM order.
+   await expect.poll(()=>visible(id(p,"fetch-reset"))).toBe(true);
+   await id(p,"fetch-reset").focus();await p.keyboard.press("Tab");
+   await expect(modelReturn).toBeFocused();await p.keyboard.press("Enter");
+  }else{
+   const box=await modelReturn.boundingBox();
+   await p.mouse.click(box.x+box.width/2,box.y+box.height/2);
+  }
+  const stepButton=p.getByRole("button",{name:"Step instruction",exact:true});
+  await expect(stepButton).toHaveCount(1);await expect(stepButton).toBeFocused();
+  await expect.poll(()=>visible(stepButton)).toBe(true);
+  const afterReturn=await actualWorkerState(p);
+  expect(afterReturn.worker).toBe(before.worker);expect(afterReturn.raw).toEqual(before.raw);
+  await capture("returned");
+  await p.keyboard.press("Enter");await pause(p);
+  await expect(destination(p)).toContainText("Actual t2 = 12 (previous 99)");
+  await expect(stepButton).toBeFocused();
+  const stepped=(await actualWorkerState(p)).raw;
+  expect(stepped.pauseId).toBe(before.raw.pauseId+1);expect(stepped.stepCount).toBe(before.raw.stepCount+1);
+  expect(BigInt(stepped.pc)).toBe(BigInt(before.raw.pc)+4n);
+  await expect.poll(()=>visible(stepButton)).toBe(true);
+  await expect.poll(()=>visible(destination(p))).toBe(true);
+  await capture("actual-result");
+  const geometry=await p.evaluate(()=>{
+   const e=document.querySelector("#source-editor").getBoundingClientRect(),a=document.querySelector(".build-toolbar").getBoundingClientRect(),r=document.querySelector("#chapter-live-step").getBoundingClientRect();
+   return {sourceActionGap:a.top-e.bottom,feedbackGap:r.top-a.bottom,overflow:document.documentElement.scrollWidth-innerWidth};
+  });
+  expect(Math.abs(geometry.sourceActionGap)).toBeLessThanOrEqual(16);expect(Math.abs(geometry.feedbackGap)).toBeLessThanOrEqual(16);expect(geometry.overflow).toBeLessThanOrEqual(0);
+  // Real Detailed link returns to the new BEQ model, not the prior prediction.
+  await expect.poll(()=>visible(detail)).toBe(true);
+  if(keyboard){
+   for(let i=0;i<12&&!await detail.evaluate(el=>el===document.activeElement);i++)await p.keyboard.press("Tab");
+   await expect(detail).toBeFocused();await p.keyboard.press("Enter");
+  }else{
+   const box=await detail.boundingBox();await p.mouse.click(box.x+box.width/2,box.y+box.height/2);
+  }
+  await expect(id(p,"number-observation")).toBeFocused();
+  await expect(id(p,"fetch-stage-title")).toHaveText("Fetch");await expect(id(p,"fetch-operands")).toContainText("t2 = 12");
+  await expect(modelReturn).toBeHidden();expect((await actualWorkerState(p)).raw).toEqual(stepped);
+  await capture("next-model");
+  console.log("FETCH_RETURN",JSON.stringify({width,height,theme,keyboard,geometry,pauseBefore:before.raw.pauseId,pauseReturned:afterReturn.raw.pauseId,pauseAfter:stepped.pauseId,pcAfter:stepped.pc}));
+  await id(p,"stop").click();await expect(modelReturn).toBeHidden();
+ });
+}

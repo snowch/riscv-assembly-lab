@@ -8,6 +8,7 @@
 .fetch-stage-detail :is(p,h4) {margin:3px 0;}
 .fetch-model-actions {display:flex;flex-wrap:wrap;gap:4px;}
 .fetch-model-actions button {min-height:40px;font-size:.8rem;padding:5px 8px;}
+.fetch-observation #fetch-return-step:not([hidden]) {display:inline-flex;align-items:center;min-height:40px;font-size:.84rem;margin-top:4px;}
 .fetch-last {border-inline-start:3px solid var(--accent);padding-inline-start:8px;}
 @container(max-width:420px){.fetch-stages {grid-template-columns:repeat(2,minmax(0,1fr));}}
 .reference-workbench:has(.fetch-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-start="debug"]:not([data-reference-paused="true"]):not([data-tools-open="true"]) #step{display:none!important;}

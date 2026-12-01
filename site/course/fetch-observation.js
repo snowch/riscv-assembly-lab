@@ -31,8 +31,8 @@ export function fetchPrediction(evidence, regs) {
 function actualStep(previous, current, trace) {
   if (!previous || current.pauseId!==previous.pauseId+1 || trace?.from==null || trace?.to==null ||
     BigInt(trace.from)!==previous.pc || BigInt(trace.to)!==current.pc) return null;
-  const changes=REGISTERS.filter(reg=>value(previous.regs,reg)!==null&&value(current.regs,reg)!==null&&value(previous.regs,reg)!==value(current.regs,reg))
-    .map(reg=>name(reg)+": "+signed(value(previous.regs,reg))+" → "+signed(value(current.regs,reg)));
+  const changedRegisters=REGISTERS.filter(reg=>value(previous.regs,reg)!==null&&value(current.regs,reg)!==null&&value(previous.regs,reg)!==value(current.regs,reg));
+  const changes=changedRegisters.map(reg=>name(reg)+": "+signed(value(previous.regs,reg))+" → "+signed(value(current.regs,reg)));
   const complete=REGISTERS.every(reg=>value(previous.regs,reg)!==null&&value(current.regs,reg)!==null);
   const prediction=previous.prediction, rd=prediction?.decoded.rd,
     prev=rd?value(previous.regs,rd):null, after=rd?value(current.regs,rd):null;
@@ -40,7 +40,7 @@ function actualStep(previous, current, trace) {
     "Actual "+name(rd)+" = "+signed(after)+" (previous "+signed(prev)+")"+(rd==="zero"?" · x0 discards writes":"") :
     changes.length?"Actual changed registers: "+changes.join("; "):complete?"No integer register changed":"No complete register comparison available";
   return {instruction:previous.evidence?.row.text.split("#")[0].trim()??"Instruction at "+address(previous.pc),
-    from:previous.pc,to:current.pc,pauseId:current.pauseId,destination,
+    from:previous.pc,to:current.pc,pauseId:current.pauseId,destination,changedRegisters,
     branch:prediction?.decoded.format==="B"?"Branch has no integer destination register. ":""};
 }
 export function mountFetchModel(root,lesson) {
@@ -48,13 +48,14 @@ export function mountFetchModel(root,lesson) {
   let build=null, previous=null,last=null,current=null,stage=0;
   function clear(){
     current=previous=last=null;stage=0;
-    $("fetch-live").hidden=true;$("fetch-model").hidden=true;
+    $("fetch-live").hidden=true;$("fetch-model").hidden=true;$("fetch-return-step").hidden=true;
     for(const id of ["fetch-current","fetch-operands","fetch-last","fetch-stage-title","fetch-stage-content","fetch-stage-count","fetch-registers","fetch-unavailable"])write(id,"");
     renderLiveStepSummary();
   }
   function renderStage(){
     const prediction=current?.prediction;
     $("fetch-model").hidden=!prediction;
+    $("fetch-return-step").hidden=!prediction||stage!==3;
     write("fetch-unavailable",prediction?"":"This conceptual model is available for linked ADD, BEQ and BNE only. Use the actual debugger and observed step above.");
     if(!prediction)return;
     const {decoded,left,right}=prediction, add=decoded.operation==="ADD", d=decoded;
@@ -62,7 +63,7 @@ export function mountFetchModel(root,lesson) {
       "Use the actual current PC "+address(d.pc)+" to identify linked bytes "+d.bytes.join(" ")+" (word "+word(d.word)+"). This describes fetch, not a measured bus transaction.",
       "Operation "+d.operation+" · "+d.format+" format. Opcode "+d.fields.find(x=>x.id==="opcode").bits+", funct3 "+d.fields.find(x=>x.id==="funct3").bits+". Sources "+name(d.rs1)+" (x"+REGISTERS.indexOf(d.rs1)+") and "+name(d.rs2)+" (x"+REGISTERS.indexOf(d.rs2)+"). "+(add?"Destination "+name(d.rd)+" (x"+REGISTERS.indexOf(d.rd)+").":"No integer destination; decoded displacement "+d.immediate+" bytes from this branch PC."),
       add?"Conceptual prediction: "+signed(left)+" + "+signed(right)+" → low 64 bits "+display(prediction.sum)+".":"Conceptual prediction: "+name(d.rs1)+" "+(prediction.equal?"equals":"differs from")+" "+name(d.rs2)+"; "+d.operation+" selects "+(prediction.taken?"target":"fall-through")+". Target "+address(prediction.target)+"; fall-through "+address(prediction.fallthrough)+".",
-      "Conceptual prediction: "+(add?(d.rd==="zero"?"discard the write to x0":name(d.rd)+" = "+display(prediction.sum)):"no integer destination or condition flag")+"; next PC "+address(prediction.next)+". Choose the actual Step instruction to observe the result."
+      "Conceptual prediction: "+(add?(d.rd==="zero"?"discard the write to x0":name(d.rd)+" = "+display(prediction.sum)):"no integer destination or condition flag")+"; next PC "+address(prediction.next)+"."
     ];
     write("fetch-stage-title",stages[stage]);write("fetch-stage-count","Stage "+(stage+1)+" of 4");
     write("fetch-stage-content",text[stage]);
@@ -73,6 +74,14 @@ export function mountFetchModel(root,lesson) {
   $("fetch-prev").addEventListener("click",()=>{if(stage>0){stage--;renderStage();}});
   $("fetch-next").addEventListener("click",()=>{if(stage<3){stage++;renderStage();}});
   $("fetch-reset").addEventListener("click",()=>{stage=0;renderStage();});
+  // Presentation navigation only: focus the existing real action, never invoke it.
+  $("fetch-return-step").addEventListener("click",event=>{
+    event.preventDefault();
+    const step=document.getElementById("step");
+    if(!step||step.disabled||!step.getClientRects().length)return;
+    step.focus({preventScroll:true});
+    step.scrollIntoView({block:"center",behavior:"instant"});
+  });
   return view=>{
     root.hidden=view.context?.id!==lesson.id;
     const unavailable=root.hidden||view.stale||!view.build||["Stopped","Error","Finished","Could not start","Earlier result"].includes(view.badge);
@@ -94,12 +103,12 @@ export function mountFetchModel(root,lesson) {
       previous=next;stage=0;
     }
     current=next;$("fetch-live").hidden=false;
-    write("fetch-status",(view.chapterStart&&fetchStartLine(view.source??"")===null?"Before ADD has no unique source match; select an actual debugger breakpoint in Tools. ":"")+"Actual instruction boundary; the model is a conceptual explanation, not physical cycles.");
+    write("fetch-status",view.chapterStart&&fetchStartLine(view.source??"")===null?"Before ADD has no unique source match; select an actual debugger breakpoint in Tools.":"");
     const instruction=evidence?.row.text.split("#")[0].trim()??"Linked instruction unavailable";
     const currentText="Next instruction at PC "+address(pc)+" · "+instruction+(evidence?.word!=null?" · word "+word(evidence.word)+" · bytes "+evidence.bytes.join(" "):"");
     const operands=prediction?"Actual inputs: "+name(prediction.decoded.rs1)+" = "+display(prediction.left)+" · "+name(prediction.decoded.rs2)+" = "+display(prediction.right):"";
     const latest=last?"Last observed step · pause "+last.pauseId+" · "+address(last.from)+" → "+address(last.to)+" · "+last.instruction+". "+last.branch+last.destination:"No actual single-step observation captured at this pause.";
-    write("fetch-current","Actual paused state · pause "+view.pauseId+" · "+currentText);
+    write("fetch-current","Actual pause "+view.pauseId+" · PC "+address(pc));
     write("fetch-operands",operands);
     write("fetch-last",latest);
     const readings=lesson.observe.map(r=>name(r)+" = "+(value(regs,r)===null?"—":display(value(regs,r)))).join(" · ");
@@ -107,8 +116,11 @@ export function mountFetchModel(root,lesson) {
     renderStage();
     const checkpoint=build.symbols?.find(s=>s.name==="inspect_result");
     const atResult=checkpoint&&BigInt(checkpoint.address)===pc;
+    const result=atResult&&value(regs,"t4")!==null?"Actual t4 = "+signed(value(regs,"t4")):"";
+    const repeatedT4=result&&last?.changedRegisters.length===1&&last.changedRegisters[0]==="t4";
+    const detail=last?[last.branch+(repeatedT4?"":last.destination),"actual next PC "+address(last.to)].filter(Boolean).join(" · "):"";
     renderLiveStepSummary({current:currentText,inputs:operands,last:last?"Executed: "+last.instruction+" at "+address(last.from):"",
-      destination:(atResult&&value(regs,"t4")!==null?"Actual t4 = "+signed(value(regs,"t4"))+" · ":"")+(last?last.branch+last.destination+" · actual next PC "+address(last.to):""),
-      interpretation:prediction?"Explore conceptual stages under Detailed actual observations; Step observes the real next state.":"Conceptual model unavailable for this instruction; actual observations still apply."});
+      destination:[result,detail].filter(Boolean).join(" · "),
+      interpretation:prediction?"Conceptual stages below; Step observes.":"Conceptual model unavailable for this instruction; actual observations still apply."});
   };
 }
