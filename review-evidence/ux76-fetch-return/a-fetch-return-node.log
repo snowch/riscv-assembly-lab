@@ -1,0 +1,38 @@
+✔ pseudo-instructions-and-linking ships a complete source, scoped observation and separate editable drafts (11.017273ms)
+✔ fetch-to-next-pc ships a complete source, scoped observation and separate editable drafts (3.13463ms)
+✔ single-cycle-datapath ships a complete source, scoped observation and separate editable drafts (2.96616ms)
+✔ multi-cycle-execution ships a complete source, scoped observation and separate editable drafts (5.295672ms)
+✔ independent-loop-decode ships a complete source, scoped observation and separate editable drafts (9.017359ms)
+✔ 3.5 actual object-inspection starter and all four fresh tuples match authored exercise (4.277327ms)
+✔ 3.6 conditional-branch cases match tested fresh tuples, including optional wrap as separate case (3.56177ms)
+✔ single-cycle-datapath cases match executed inputs and both complete starter copies (1.493486ms)
+✔ multi-cycle-execution cases match executed inputs and both complete starter copies (1.845957ms)
+✔ 3.9 faulty starter, separate repaired reference and blank practice match qualified trace/case contract (3.584625ms)
+xv6 7 5 12 beq ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 12 t4 1
+xv6 7 4 12 beq ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 11 t4 0
+✔ worked starter and edit execute actual ADD and both BEQ next-PC paths (5158.760817ms)
+xv6 7 5 12 bne ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 12 t4 0
+xv6 7 4 12 bne ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 11 t4 1
+xv6 0 0 0 bne ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 0 t4 0
+xv6 -4 2 -2 bne ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 -2 t4 0
+xv6 -4 2 -1 bne ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 -2 t4 1
+xv6 2047 1 -2048 bne ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 2048 t4 1
+xv6 -1 1 0 bne ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 0 t4 0
+✔ repaired BNE reaches the correct path for all fresh inputs and modulo-64 wrap (19692.662652ms)
+xv6 7 5 12 beq ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 12 t4 1
+xv6 7 4 12 beq ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 11 t4 0
+xv6 0 0 0 beq ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 0 t4 1
+xv6 -4 2 -2 beq ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 -2 t4 1
+xv6 -4 2 -1 beq ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 -2 t4 0
+xv6 2047 1 -2048 beq ADD PC 10014 branch next PC 1001c inspect_result 10028 t2 2048 t4 0
+xv6 -1 1 0 beq ADD PC 10014 branch next PC 10024 inspect_result 10028 t2 0 t4 1
+✔ unchanged exercise BEQ reaches the wrong path on every fresh input (25464.020036ms)
+✔ actual malformed branch is rejected by the assembler (19.464609ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50620.632412
