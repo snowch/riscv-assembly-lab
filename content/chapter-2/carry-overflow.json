@@ -37,7 +37,7 @@
       "task":"Repair the unsigned comparison and the final sign check. Leave inputs and sum unchanged. Check all four combinations of carry and signed overflow; a single passing case is not enough.",
       "hint":"Use sltu t3,t2,t0 and and t4,t4,t5. SLTU compares unsigned sum to the first input. Both sign mismatches must be true.",
       "caseColumns":["Input t0 (unchanged)","Input t1 (unchanged)","Sum t2","Carry t3","Signed overflow t4"],
-      "caseInstructions":"Open the exercise, repair both instructions, and edit the two visible li operands for each case. Select At inspect_result, start debugging and compare t0/t1, t2/t3/t4 and x0. Continue to finish every run; stdout is normally empty.",
+      "caseInstructions":"Open the exercise, repair both instructions, and edit the two visible li operands for each case. Choose Run to result and compare t0/t1, t2/t3/t4 and x0. Continue to finish every run; stdout is normally empty.",
       "cases":[["3","4","7","0","0"],["0xffffffffffffffff","2","1","1","0"],["0x7ffffffffffffffe","2","0x8000000000000000","0","1"],["0x8000000000000000","0x8000000000000001","1","1","1"],["-2","-3","0xfffffffffffffffb","1","0"],["0","0","0","0","0"]]
     },
     "elapsed":{
@@ -47,7 +47,7 @@
       "task":"A 64-bit counter starts at 0xfffffffffffffffe and ends at 3. Subtract the start from the end; the low 64 bits give 5 elapsed ticks if fewer than 2^64 ticks elapsed. A pair of counter readings cannot tell you how many complete wraps occurred.",
       "hint":"Use the existing SUB and keep the low 64 bits. Zero elapsed follows only under the same fewer-than-2^64-ticks bound.",
       "caseColumns":["Start t0","End t1","Elapsed t2"],
-      "caseInstructions":"Open the separate complete practice draft. Edit both visible li operands, select At inspect_result, debug and read t2. Assume fewer than 2^64 ticks elapsed. Continue to finish each run.",
+      "caseInstructions":"Open the separate complete practice draft. Edit both visible li operands, choose Run to result and read t2. Assume fewer than 2^64 ticks elapsed. Continue to finish each run.",
       "cases":[["0xfffffffffffffffe","3","5"],["4","9","5"],["0xffffffffffffffff","0","1"],["0","0","0"]]
     }
   }

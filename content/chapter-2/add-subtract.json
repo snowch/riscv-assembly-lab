@@ -38,7 +38,7 @@
       "task":"Write (t0+t1)−3 into t2 using two arithmetic instructions. Leave t0 and t1 unchanged. The result is the low 64 bits. Pause at inspect_result and test these cases by editing the two visible li operands.",
       "hint":"Repair +3 to −3. Equivalent arithmetic code is also correct.",
       "caseColumns":["Input t0 (unchanged)","Input t1 (unchanged)","Expected t2"],
-      "caseInstructions":"Open the exercise draft. Edit both visible li operands for each case. Select At inspect_result and choose Start debugging. Compare t0 and t1 to the inputs, x0 to zero, and t2 to the expected full result. Choose Continue to finish; empty console output is normal.",
+      "caseInstructions":"Open the exercise draft. Edit both visible li operands for each case. Choose Run to result. Compare t0 and t1 to the inputs, x0 to zero, and t2 to the expected full result. Choose Continue to finish; empty console output is normal.",
       "cases":[["7","5","9"],["0","0","0xfffffffffffffffd"],["0xffffffffffffffff","1","0xfffffffffffffffd"],["0x7fffffffffffffff","1","0x7ffffffffffffffd"],["-4","2","0xfffffffffffffffb"],["15","6","18"]]
     }
   }
