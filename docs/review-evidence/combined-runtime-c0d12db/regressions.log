@@ -1,0 +1,43 @@
+✔ complete canonical ADD executes real before/after snapshots on all six input pairs (66967.641659ms)
+✔ unsupported operand changes, unrelated operation and ambiguous source cannot use the canonical model (926.827696ms)
+✔ real ADD overwrites a separately initialized destination and leaves both sources unchanged (24075.435562ms)
+✔ complete catalogue has stable unique routes, exercises and provenance (10.99778ms)
+✔ general snapshot captures registers, word wrap, memory and stack preservation (72671.383206ms)
+✔ real C compilation, aggregate initialisers and disassembly are executable (14618.110188ms)
+✔ breakpoint and stepping read actual CPU state before and after each instruction (13266.546827ms)
+✔ guard checks reject read-before-check and writes while allowing the reference (32127.977973ms)
+✔ fragment diagnostics map correctly and partial or duplicate reports have no observation (7.820069ms)
+✔ owned state-report filtering keeps learner output and incomplete reports (16052.740513ms)
+✔ line breakpoints resolve exact emitted instructions and repeated loop hits advance on the CPU (11504.601208ms)
+✔ memory watches and stack slots read actual bytes and mark inaccessible addresses (8787.817707ms)
+✔ adjacent breakpoints and the final checkpoint never skip an instruction boundary (10364.867679ms)
+✔ actual FP WASM guest regression: check-fp-representation.js (15847.460563ms)
+✔ actual FP WASM guest regression: check-fp-division.js (15297.21708ms)
+✔ 2.10 actual three jumps, edited constants and bit-zero clearing (31435.519561ms)
+✔ all four independent link repairs discriminate actual wrong and correct results (85688.03753ms)
+✔ jump selection handles wrong starter and rejects missing/ambiguous target; unmapped op not fabricated (130.208239ms)
+✔ actual xv6 doubleword load composes both words at offsets 4 and 12 (72460.384992ms)
+✔ actual XV6 single steps qualify all five multiply instructions for the seven specified vectors (82176.303702ms)
+✔ the repaired complete exercise passes four fresh cases and each wrong opcode fails independently (50478.219186ms)
+✔ product evidence retains only captured destinations for one build and one operand pair (21.505607ms)
+✔ nested lesson assets pin to one release and every recorded byte hash matches (309.398888ms)
+✔ initial publication keeps even unchanged older lazy assets; later publication verifies their exact bytes (247.385273ms)
+✔ complete assembly projects execute their own entry and exit without instrumentation (12107.422507ms)
+✔ full-program debugger pauses at the real entry before executing user instructions (12429.430772ms)
+✔ a saved bare-metal project boots edited source directly and prints its total (2084.510038ms)
+✔ the machine-state lesson observes genuine xv6 PCs and register transitions (87876.91222ms)
+✔ source-to-machine observes actual pseudo-instruction expansion, bytes and register state (31127.271118ms)
+cold-to-shell ms 8627
+checkpoint-to-shell ms 5010
+checkpoint-to-shell ms 3855
+✔ restored and cold xv6 execute edited complete ELFs and isolate disk writes (66803.254689ms)
+✔ restored machines produce the same real instruction checkpoint as cold boot (11078.381965ms)
+✔ missing or incompatible snapshot falls back to a pristine cold machine (1096.829807ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 312953.002796

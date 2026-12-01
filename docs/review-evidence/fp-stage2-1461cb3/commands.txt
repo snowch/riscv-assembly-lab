@@ -1,0 +1,9 @@
+Baseline actual stage-1 WASM: node tools/check-fp-division.js --baseline (incorrect double results and single trap; trapped instance cleanup also threw).
+Native: cargo test --locked -p riscv_emu_rust --lib; locked Rust 1.85.1 WASM release and bindgen0.2.100.
+Initial APFloat run exposed directed overflow OF omission, then independent QEMU identified normal-encoding tininess exception mismatch.
+Raw QEMU diagnostic: RISCV_QEMU=/tmp/riscv-qemu.qvV4FR/usr/bin/qemu-riscv64 node tools/check-fp-division.js --qemu-diagnostic
+Final strict division: RISCV_QEMU=/tmp/riscv-qemu.qvV4FR/usr/bin/qemu-riscv64 node tools/check-fp-division.js --write-fixture (full checked-in source).
+Final strict stage1: RISCV_QEMU=/tmp/riscv-qemu.qvV4FR/usr/bin/qemu-riscv64 node tools/check-fp-representation.js
+npm run check:assets
+Node regression: node --test tests/fp-representation.test.js tests/debugging.test.js tests/add-reference.test.js tests/jump-observation.test.js tests/xv6-checkpoint.test.js tests/course-model.test.js tests/offline-release.test.js
+Independent extraction of stage2 locked archive rebuilt both exact binary artifacts; see rebuild.log.

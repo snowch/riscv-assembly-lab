@@ -1,0 +1,2 @@
+patching file src/memory.rs
+All combined source files except REBUILD provenance are exactly FP stage 2 plus reviewed LD memory patch.
