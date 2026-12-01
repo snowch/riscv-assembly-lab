@@ -1,0 +1,2210 @@
+[
+  {
+    "route": "add-subtract",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 459.375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 448
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 addi t3,t2,-3\n\nActual inputs: t2 = 0x0000000000000010; Encoded immediate = -3\n\nLast actual step: add t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000010\n\nDetailed actual observations"
+  },
+  {
+    "route": "add-subtract",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 394.9375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 addi t3,t2,-3\n\nActual inputs: t2 = 0x0000000000000010; Encoded immediate = -3\n\nLast actual step: add t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000010\n\nDetailed actual observations"
+  },
+  {
+    "route": "add-subtract",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 394.9375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 addi t3,t2,-3\n\nActual inputs: t2 = 0x0000000000000010; Encoded immediate = -3\n\nLast actual step: add t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000010\n\nDetailed actual observations"
+  },
+  {
+    "route": "add-subtract",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 459.375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 448
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 addi t3,t2,-3\n\nActual inputs: t2 = 0x0000000000000010; Encoded immediate = -3\n\nLast actual step: add t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000010\n\nDetailed actual observations"
+  },
+  {
+    "route": "add-subtract",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 321.5625,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 48
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 addi t3,t2,-3\n\nActual inputs: t2 = 0x0000000000000010; Encoded immediate = -3\n\nLast actual step: add t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000010\n\nDetailed actual observations"
+  },
+  {
+    "route": "add-subtract",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 321.5625,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 48
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 addi t3,t2,-3\n\nActual inputs: t2 = 0x0000000000000010; Encoded immediate = -3\n\nLast actual step: add t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000010\n\nDetailed actual observations"
+  },
+  {
+    "route": "add-subtract",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 327.890625,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 addi t3,t2,-3\n\nActual inputs: t2 = 0x0000000000000010; Encoded immediate = -3\n\nLast actual step: add t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000010\n\nDetailed actual observations"
+  },
+  {
+    "route": "add-subtract",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 327.890625,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 addi t3,t2,-3\n\nActual inputs: t2 = 0x0000000000000010; Encoded immediate = -3\n\nLast actual step: add t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000010\n\nDetailed actual observations"
+  },
+  {
+    "route": "carry-overflow",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 459.375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 448
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 slt t4,t0,zero\n\nActual inputs: t0 = 0xffffffffffffffff; x0 = 0x0000000000000000\n\nLast actual step: sltu t3,t2,t0\n\nt3: 0x0505050505050505 \u2192 0x0000000000000001\n\nUnsigned comparison; destination is an ordinary register, not a flag.\n\nDetailed actual observations"
+  },
+  {
+    "route": "carry-overflow",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 394.9375,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 slt t4,t0,zero\n\nActual inputs: t0 = 0xffffffffffffffff; x0 = 0x0000000000000000\n\nLast actual step: sltu t3,t2,t0\n\nt3: 0x0505050505050505 \u2192 0x0000000000000001\n\nUnsigned comparison; destination is an ordinary register, not a flag.\n\nDetailed actual observations"
+  },
+  {
+    "route": "carry-overflow",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 459.375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 448
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 slt t4,t0,zero\n\nActual inputs: t0 = 0xffffffffffffffff; x0 = 0x0000000000000000\n\nLast actual step: sltu t3,t2,t0\n\nt3: 0x0505050505050505 \u2192 0x0000000000000001\n\nUnsigned comparison; destination is an ordinary register, not a flag.\n\nDetailed actual observations"
+  },
+  {
+    "route": "carry-overflow",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 394.9375,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 slt t4,t0,zero\n\nActual inputs: t0 = 0xffffffffffffffff; x0 = 0x0000000000000000\n\nLast actual step: sltu t3,t2,t0\n\nt3: 0x0505050505050505 \u2192 0x0000000000000001\n\nUnsigned comparison; destination is an ordinary register, not a flag.\n\nDetailed actual observations"
+  },
+  {
+    "route": "carry-overflow",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 346.203125,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 72
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 slt t4,t0,zero\n\nActual inputs: t0 = 0xffffffffffffffff; x0 = 0x0000000000000000\n\nLast actual step: sltu t3,t2,t0\n\nt3: 0x0505050505050505 \u2192 0x0000000000000001\n\nUnsigned comparison; destination is an ordinary register, not a flag.\n\nDetailed actual observations"
+  },
+  {
+    "route": "carry-overflow",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 346.203125,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 72
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 slt t4,t0,zero\n\nActual inputs: t0 = 0xffffffffffffffff; x0 = 0x0000000000000000\n\nLast actual step: sltu t3,t2,t0\n\nt3: 0x0505050505050505 \u2192 0x0000000000000001\n\nUnsigned comparison; destination is an ordinary register, not a flag.\n\nDetailed actual observations"
+  },
+  {
+    "route": "carry-overflow",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 352.53125,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 slt t4,t0,zero\n\nActual inputs: t0 = 0xffffffffffffffff; x0 = 0x0000000000000000\n\nLast actual step: sltu t3,t2,t0\n\nt3: 0x0505050505050505 \u2192 0x0000000000000001\n\nUnsigned comparison; destination is an ordinary register, not a flag.\n\nDetailed actual observations"
+  },
+  {
+    "route": "carry-overflow",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 352.53125,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 slt t4,t0,zero\n\nActual inputs: t0 = 0xffffffffffffffff; x0 = 0x0000000000000000\n\nLast actual step: sltu t3,t2,t0\n\nt3: 0x0505050505050505 \u2192 0x0000000000000001\n\nUnsigned comparison; destination is an ordinary register, not a flag.\n\nDetailed actual observations"
+  },
+  {
+    "route": "word-results",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 459.375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 448
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 add t3,t0,t1\n\nActual inputs: t0 = 0x000000007fffffff; t1 = 0x0000000000000002\n\nLast actual step: addw t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xffffffff80000001\n\nObserved high word ffffffff \u00b7 low word 80000001 \u00b7 bit 31 = 1.\n\nDetailed actual observations"
+  },
+  {
+    "route": "word-results",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 459.375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 448
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 add t3,t0,t1\n\nActual inputs: t0 = 0x000000007fffffff; t1 = 0x0000000000000002\n\nLast actual step: addw t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xffffffff80000001\n\nObserved high word ffffffff \u00b7 low word 80000001 \u00b7 bit 31 = 1.\n\nDetailed actual observations"
+  },
+  {
+    "route": "word-results",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 368.59375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 add t3,t0,t1\n\nActual inputs: t0 = 0x000000007fffffff; t1 = 0x0000000000000002\n\nLast actual step: addw t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xffffffff80000001\n\nObserved high word ffffffff \u00b7 low word 80000001 \u00b7 bit 31 = 1.\n\nDetailed actual observations"
+  },
+  {
+    "route": "word-results",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 319.859375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 46
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 add t3,t0,t1\n\nActual inputs: t0 = 0x000000007fffffff; t1 = 0x0000000000000002\n\nLast actual step: addw t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xffffffff80000001\n\nObserved high word ffffffff \u00b7 low word 80000001 \u00b7 bit 31 = 1.\n\nDetailed actual observations"
+  },
+  {
+    "route": "word-results",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 368.59375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 add t3,t0,t1\n\nActual inputs: t0 = 0x000000007fffffff; t1 = 0x0000000000000002\n\nLast actual step: addw t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xffffffff80000001\n\nObserved high word ffffffff \u00b7 low word 80000001 \u00b7 bit 31 = 1.\n\nDetailed actual observations"
+  },
+  {
+    "route": "word-results",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 319.859375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 46
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 add t3,t0,t1\n\nActual inputs: t0 = 0x000000007fffffff; t1 = 0x0000000000000002\n\nLast actual step: addw t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xffffffff80000001\n\nObserved high word ffffffff \u00b7 low word 80000001 \u00b7 bit 31 = 1.\n\nDetailed actual observations"
+  },
+  {
+    "route": "word-results",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 326.1875,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 add t3,t0,t1\n\nActual inputs: t0 = 0x000000007fffffff; t1 = 0x0000000000000002\n\nLast actual step: addw t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xffffffff80000001\n\nObserved high word ffffffff \u00b7 low word 80000001 \u00b7 bit 31 = 1.\n\nDetailed actual observations"
+  },
+  {
+    "route": "word-results",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 326.1875,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 add t3,t0,t1\n\nActual inputs: t0 = 0x000000007fffffff; t1 = 0x0000000000000002\n\nLast actual step: addw t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xffffffff80000001\n\nObserved high word ffffffff \u00b7 low word 80000001 \u00b7 bit 31 = 1.\n\nDetailed actual observations"
+  },
+  {
+    "route": "change-selected-bits",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 484.015625,
+      "lines": 13,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 473
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010008 \u00b7 ori t2,t0,1\n\nActual inputs: t0 = 0x0000000000000094; Encoded immediate = 1\n\nLast actual step: andi t1,t0,32\n\nt1: 0x0000000000000000 \u2192 0x0000000000000000\n\nActual mask 0x0000000000000020; observed low eight bits 00000000.\n\nDetailed actual observations"
+  },
+  {
+    "route": "change-selected-bits",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 484.015625,
+      "lines": 13,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 473
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010008 \u00b7 ori t2,t0,1\n\nActual inputs: t0 = 0x0000000000000094; Encoded immediate = 1\n\nLast actual step: andi t1,t0,32\n\nt1: 0x0000000000000000 \u2192 0x0000000000000000\n\nActual mask 0x0000000000000020; observed low eight bits 00000000.\n\nDetailed actual observations"
+  },
+  {
+    "route": "change-selected-bits",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 394.9375,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010008 \u00b7 ori t2,t0,1\n\nActual inputs: t0 = 0x0000000000000094; Encoded immediate = 1\n\nLast actual step: andi t1,t0,32\n\nt1: 0x0000000000000000 \u2192 0x0000000000000000\n\nActual mask 0x0000000000000020; observed low eight bits 00000000.\n\nDetailed actual observations"
+  },
+  {
+    "route": "change-selected-bits",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 394.9375,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010008 \u00b7 ori t2,t0,1\n\nActual inputs: t0 = 0x0000000000000094; Encoded immediate = 1\n\nLast actual step: andi t1,t0,32\n\nt1: 0x0000000000000000 \u2192 0x0000000000000000\n\nActual mask 0x0000000000000020; observed low eight bits 00000000.\n\nDetailed actual observations"
+  },
+  {
+    "route": "change-selected-bits",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 346.203125,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 72
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010008 \u00b7 ori t2,t0,1\n\nActual inputs: t0 = 0x0000000000000094; Encoded immediate = 1\n\nLast actual step: andi t1,t0,32\n\nt1: 0x0000000000000000 \u2192 0x0000000000000000\n\nActual mask 0x0000000000000020; observed low eight bits 00000000.\n\nDetailed actual observations"
+  },
+  {
+    "route": "change-selected-bits",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 346.203125,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 72
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010008 \u00b7 ori t2,t0,1\n\nActual inputs: t0 = 0x0000000000000094; Encoded immediate = 1\n\nLast actual step: andi t1,t0,32\n\nt1: 0x0000000000000000 \u2192 0x0000000000000000\n\nActual mask 0x0000000000000020; observed low eight bits 00000000.\n\nDetailed actual observations"
+  },
+  {
+    "route": "change-selected-bits",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 352.53125,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010008 \u00b7 ori t2,t0,1\n\nActual inputs: t0 = 0x0000000000000094; Encoded immediate = 1\n\nLast actual step: andi t1,t0,32\n\nt1: 0x0000000000000000 \u2192 0x0000000000000000\n\nActual mask 0x0000000000000020; observed low eight bits 00000000.\n\nDetailed actual observations"
+  },
+  {
+    "route": "shift-and-sign",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 434.734375,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 424
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 srl t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff8; t1 = 0x0000000000000001\n\nLast actual step: sll t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff0\n\nDerived from captured operands: count 1, 1 \u00d7 0 at low end.\n\nDetailed actual observations"
+  },
+  {
+    "route": "change-selected-bits",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 352.53125,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010008 \u00b7 ori t2,t0,1\n\nActual inputs: t0 = 0x0000000000000094; Encoded immediate = 1\n\nLast actual step: andi t1,t0,32\n\nt1: 0x0000000000000000 \u2192 0x0000000000000000\n\nActual mask 0x0000000000000020; observed low eight bits 00000000.\n\nDetailed actual observations"
+  },
+  {
+    "route": "shift-and-sign",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 368.59375,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 srl t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff8; t1 = 0x0000000000000001\n\nLast actual step: sll t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff0\n\nDerived from captured operands: count 1, 1 \u00d7 0 at low end.\n\nDetailed actual observations"
+  },
+  {
+    "route": "shift-and-sign",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 434.734375,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 424
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 srl t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff8; t1 = 0x0000000000000001\n\nLast actual step: sll t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff0\n\nDerived from captured operands: count 1, 1 \u00d7 0 at low end.\n\nDetailed actual observations"
+  },
+  {
+    "route": "shift-and-sign",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 368.59375,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 srl t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff8; t1 = 0x0000000000000001\n\nLast actual step: sll t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff0\n\nDerived from captured operands: count 1, 1 \u00d7 0 at low end.\n\nDetailed actual observations"
+  },
+  {
+    "route": "shift-and-sign",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 295.21875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 21
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 srl t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff8; t1 = 0x0000000000000001\n\nLast actual step: sll t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff0\n\nDerived from captured operands: count 1, 1 \u00d7 0 at low end.\n\nDetailed actual observations"
+  },
+  {
+    "route": "shift-and-sign",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 301.546875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 srl t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff8; t1 = 0x0000000000000001\n\nLast actual step: sll t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff0\n\nDerived from captured operands: count 1, 1 \u00d7 0 at low end.\n\nDetailed actual observations"
+  },
+  {
+    "route": "shift-and-sign",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 295.21875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 21
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 srl t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff8; t1 = 0x0000000000000001\n\nLast actual step: sll t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff0\n\nDerived from captured operands: count 1, 1 \u00d7 0 at low end.\n\nDetailed actual observations"
+  },
+  {
+    "route": "shift-and-sign",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 301.546875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 srl t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff8; t1 = 0x0000000000000001\n\nLast actual step: sll t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff0\n\nDerived from captured operands: count 1, 1 \u00d7 0 at low end.\n\nDetailed actual observations"
+  },
+  {
+    "route": "compare-same-bits",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 434.734375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 424
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 sltu t3,t0,t1\n\nActual inputs: t0 = 0x0000000000000002; t1 = 0x0000000000000001\n\nLast actual step: slt t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000000\n\nSigned comparison; destination is an ordinary register.\n\nDetailed actual observations"
+  },
+  {
+    "route": "compare-same-bits",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 434.734375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 424
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 sltu t3,t0,t1\n\nActual inputs: t0 = 0x0000000000000002; t1 = 0x0000000000000001\n\nLast actual step: slt t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000000\n\nSigned comparison; destination is an ordinary register.\n\nDetailed actual observations"
+  },
+  {
+    "route": "compare-same-bits",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 368.59375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 sltu t3,t0,t1\n\nActual inputs: t0 = 0x0000000000000002; t1 = 0x0000000000000001\n\nLast actual step: slt t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000000\n\nSigned comparison; destination is an ordinary register.\n\nDetailed actual observations"
+  },
+  {
+    "route": "compare-same-bits",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 368.59375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 sltu t3,t0,t1\n\nActual inputs: t0 = 0x0000000000000002; t1 = 0x0000000000000001\n\nLast actual step: slt t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000000\n\nSigned comparison; destination is an ordinary register.\n\nDetailed actual observations"
+  },
+  {
+    "route": "compare-same-bits",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 319.859375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 46
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 sltu t3,t0,t1\n\nActual inputs: t0 = 0x0000000000000002; t1 = 0x0000000000000001\n\nLast actual step: slt t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000000\n\nSigned comparison; destination is an ordinary register.\n\nDetailed actual observations"
+  },
+  {
+    "route": "compare-same-bits",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 319.859375,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 46
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 sltu t3,t0,t1\n\nActual inputs: t0 = 0x0000000000000002; t1 = 0x0000000000000001\n\nLast actual step: slt t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000000\n\nSigned comparison; destination is an ordinary register.\n\nDetailed actual observations"
+  },
+  {
+    "route": "compare-same-bits",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 326.1875,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 sltu t3,t0,t1\n\nActual inputs: t0 = 0x0000000000000002; t1 = 0x0000000000000001\n\nLast actual step: slt t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000000\n\nSigned comparison; destination is an ordinary register.\n\nDetailed actual observations"
+  },
+  {
+    "route": "compare-same-bits",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 326.1875,
+      "lines": 14,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 sltu t3,t0,t1\n\nActual inputs: t0 = 0x0000000000000002; t1 = 0x0000000000000001\n\nLast actual step: slt t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0x0000000000000000\n\nSigned comparison; destination is an ordinary register.\n\nDetailed actual observations"
+  },
+  {
+    "route": "branch-next-pc",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 532.453125,
+      "lines": 11,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 521
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10014 \u00b7 addi t2,t0,0\n\nDecoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 3; t1 = 5.\n\nLast captured branch: blt t0,t1,10014 <choose_first>\n\nActual next PC 0x10014 \u00b7 taken\n\nDecoded target 0x10014. Fall-through 0x1000c. Continue toward the configured done breakpoint. Execution may finish or stop elsewhere.\n\nDetailed actual observations"
+  },
+  {
+    "route": "branch-next-pc",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 532.453125,
+      "lines": 11,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 521
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10014 \u00b7 addi t2,t0,0\n\nDecoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 3; t1 = 5.\n\nLast captured branch: blt t0,t1,10014 <choose_first>\n\nActual next PC 0x10014 \u00b7 taken\n\nDecoded target 0x10014. Fall-through 0x1000c. Continue toward the configured done breakpoint. Execution may finish or stop elsewhere.\n\nDetailed actual observations"
+  },
+  {
+    "route": "branch-next-pc",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 421.28125,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 23
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10014 \u00b7 addi t2,t0,0\n\nDecoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 3; t1 = 5.\n\nLast captured branch: blt t0,t1,10014 <choose_first>\n\nActual next PC 0x10014 \u00b7 taken\n\nDecoded target 0x10014. Fall-through 0x1000c. Continue toward the configured done breakpoint. Execution may finish or stop elsewhere.\n\nDetailed actual observations"
+  },
+  {
+    "route": "branch-next-pc",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 421.28125,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 23
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10014 \u00b7 addi t2,t0,0\n\nDecoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 3; t1 = 5.\n\nLast captured branch: blt t0,t1,10014 <choose_first>\n\nActual next PC 0x10014 \u00b7 taken\n\nDecoded target 0x10014. Fall-through 0x1000c. Continue toward the configured done breakpoint. Execution may finish or stop elsewhere.\n\nDetailed actual observations"
+  },
+  {
+    "route": "branch-next-pc",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 372.546875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 99
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10014 \u00b7 addi t2,t0,0\n\nDecoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 3; t1 = 5.\n\nLast captured branch: blt t0,t1,10014 <choose_first>\n\nActual next PC 0x10014 \u00b7 taken\n\nDecoded target 0x10014. Fall-through 0x1000c. Continue toward the configured done breakpoint. Execution may finish or stop elsewhere.\n\nDetailed actual observations"
+  },
+  {
+    "route": "branch-next-pc",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 372.546875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 99
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10014 \u00b7 addi t2,t0,0\n\nDecoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 3; t1 = 5.\n\nLast captured branch: blt t0,t1,10014 <choose_first>\n\nActual next PC 0x10014 \u00b7 taken\n\nDecoded target 0x10014. Fall-through 0x1000c. Continue toward the configured done breakpoint. Execution may finish or stop elsewhere.\n\nDetailed actual observations"
+  },
+  {
+    "route": "branch-next-pc",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 378.875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 5
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10014 \u00b7 addi t2,t0,0\n\nDecoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 3; t1 = 5.\n\nLast captured branch: blt t0,t1,10014 <choose_first>\n\nActual next PC 0x10014 \u00b7 taken\n\nDecoded target 0x10014. Fall-through 0x1000c. Continue toward the configured done breakpoint. Execution may finish or stop elsewhere.\n\nDetailed actual observations"
+  },
+  {
+    "route": "branch-next-pc",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 378.875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 5
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10014 \u00b7 addi t2,t0,0\n\nDecoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 3; t1 = 5.\n\nLast captured branch: blt t0,t1,10014 <choose_first>\n\nActual next PC 0x10014 \u00b7 taken\n\nDecoded target 0x10014. Fall-through 0x1000c. Continue toward the configured done breakpoint. Execution may finish or stop elsewhere.\n\nDetailed actual observations"
+  },
+  {
+    "route": "jump-next-pc",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 580.890625,
+      "lines": 9,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 570
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010014 \u00b7 jalr zero,0(t0)\n\nActual t2 = 8 \u00b7 t0 = 0x0000000000010008 \u00b7 x0 = 0. Decoded \u00b7 (t0 0x10008 + (0)) & ~1 = 0x10008. Link discarded (x0).\n\nLast captured jump: jal t0,10010 <target>\n\nActual next PC 0x10010 \u00b7 t0: 0x505050505050505 \u2192 0x10008\n\nActual next PC is observed after Step instruction.\n\nJump history"
+  },
+  {
+    "route": "jump-next-pc",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 580.890625,
+      "lines": 9,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 570
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010014 \u00b7 jalr zero,0(t0)\n\nActual t2 = 8 \u00b7 t0 = 0x0000000000010008 \u00b7 x0 = 0. Decoded \u00b7 (t0 0x10008 + (0)) & ~1 = 0x10008. Link discarded (x0).\n\nLast captured jump: jal t0,10010 <target>\n\nActual next PC 0x10010 \u00b7 t0: 0x505050505050505 \u2192 0x10008\n\nActual next PC is observed after Step instruction.\n\nJump history"
+  },
+  {
+    "route": "jump-next-pc",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 445.921875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 48
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010014 \u00b7 jalr zero,0(t0)\n\nActual t2 = 8 \u00b7 t0 = 0x0000000000010008 \u00b7 x0 = 0. Decoded \u00b7 (t0 0x10008 + (0)) & ~1 = 0x10008. Link discarded (x0).\n\nLast captured jump: jal t0,10010 <target>\n\nActual next PC 0x10010 \u00b7 t0: 0x505050505050505 \u2192 0x10008\n\nActual next PC is observed after Step instruction.\n\nJump history"
+  },
+  {
+    "route": "jump-next-pc",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 445.921875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 48
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010014 \u00b7 jalr zero,0(t0)\n\nActual t2 = 8 \u00b7 t0 = 0x0000000000010008 \u00b7 x0 = 0. Decoded \u00b7 (t0 0x10008 + (0)) & ~1 = 0x10008. Link discarded (x0).\n\nLast captured jump: jal t0,10010 <target>\n\nActual next PC 0x10010 \u00b7 t0: 0x505050505050505 \u2192 0x10008\n\nActual next PC is observed after Step instruction.\n\nJump history"
+  },
+  {
+    "route": "jump-next-pc",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 372.546875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 99
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010014 \u00b7 jalr zero,0(t0)\n\nActual t2 = 8 \u00b7 t0 = 0x0000000000010008 \u00b7 x0 = 0. Decoded \u00b7 (t0 0x10008 + (0)) & ~1 = 0x10008. Link discarded (x0).\n\nLast captured jump: jal t0,10010 <target>\n\nActual next PC 0x10010 \u00b7 t0: 0x505050505050505 \u2192 0x10008\n\nActual next PC is observed after Step instruction.\n\nJump history"
+  },
+  {
+    "route": "jump-next-pc",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 372.546875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 99
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010014 \u00b7 jalr zero,0(t0)\n\nActual t2 = 8 \u00b7 t0 = 0x0000000000010008 \u00b7 x0 = 0. Decoded \u00b7 (t0 0x10008 + (0)) & ~1 = 0x10008. Link discarded (x0).\n\nLast captured jump: jal t0,10010 <target>\n\nActual next PC 0x10010 \u00b7 t0: 0x505050505050505 \u2192 0x10008\n\nActual next PC is observed after Step instruction.\n\nJump history"
+  },
+  {
+    "route": "jump-next-pc",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 378.875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 5
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010014 \u00b7 jalr zero,0(t0)\n\nActual t2 = 8 \u00b7 t0 = 0x0000000000010008 \u00b7 x0 = 0. Decoded \u00b7 (t0 0x10008 + (0)) & ~1 = 0x10008. Link discarded (x0).\n\nLast captured jump: jal t0,10010 <target>\n\nActual next PC 0x10010 \u00b7 t0: 0x505050505050505 \u2192 0x10008\n\nActual next PC is observed after Step instruction.\n\nJump history"
+  },
+  {
+    "route": "jump-next-pc",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 378.875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 5
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x0000000000010014 \u00b7 jalr zero,0(t0)\n\nActual t2 = 8 \u00b7 t0 = 0x0000000000010008 \u00b7 x0 = 0. Decoded \u00b7 (t0 0x10008 + (0)) & ~1 = 0x10008. Link discarded (x0).\n\nLast captured jump: jal t0,10010 <target>\n\nActual next PC 0x10010 \u00b7 t0: 0x505050505050505 \u2192 0x10008\n\nActual next PC is observed after Step instruction.\n\nJump history"
+  },
+  {
+    "route": "loop-sum",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 580.046875,
+      "lines": 9,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 569
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10010 \u00b7 add t2,t2,t1\n\nVisit 1 \u00b7 counter t1 = 1 \u00b7 accumulator t2 = 0. Decoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 2; t1 = 1.\n\nLast captured branch: blt t0,t1,1001c <done>\n\nActual next PC 0x10010 \u00b7 fall-through\n\nDecoded target 0x1001c. Fall-through 0x10010. Next iteration resumes execution toward the loop and done breakpoints. Another breakpoint may pause first.\n\nDetailed actual observations"
+  },
+  {
+    "route": "loop-sum",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 419.578125,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 22
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10010 \u00b7 add t2,t2,t1\n\nVisit 1 \u00b7 counter t1 = 1 \u00b7 accumulator t2 = 0. Decoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 2; t1 = 1.\n\nLast captured branch: blt t0,t1,1001c <done>\n\nActual next PC 0x10010 \u00b7 fall-through\n\nDecoded target 0x1001c. Fall-through 0x10010. Next iteration resumes execution toward the loop and done breakpoints. Another breakpoint may pause first.\n\nDetailed actual observations"
+  },
+  {
+    "route": "loop-sum",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 580.046875,
+      "lines": 9,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 569
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10010 \u00b7 add t2,t2,t1\n\nVisit 1 \u00b7 counter t1 = 1 \u00b7 accumulator t2 = 0. Decoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 2; t1 = 1.\n\nLast captured branch: blt t0,t1,1001c <done>\n\nActual next PC 0x10010 \u00b7 fall-through\n\nDecoded target 0x1001c. Fall-through 0x10010. Next iteration resumes execution toward the loop and done breakpoints. Another breakpoint may pause first.\n\nDetailed actual observations"
+  },
+  {
+    "route": "loop-sum",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 419.578125,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 22
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10010 \u00b7 add t2,t2,t1\n\nVisit 1 \u00b7 counter t1 = 1 \u00b7 accumulator t2 = 0. Decoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 2; t1 = 1.\n\nLast captured branch: blt t0,t1,1001c <done>\n\nActual next PC 0x10010 \u00b7 fall-through\n\nDecoded target 0x1001c. Fall-through 0x10010. Next iteration resumes execution toward the loop and done breakpoints. Another breakpoint may pause first.\n\nDetailed actual observations"
+  },
+  {
+    "route": "loop-sum",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 370.84375,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 121
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10010 \u00b7 add t2,t2,t1\n\nVisit 1 \u00b7 counter t1 = 1 \u00b7 accumulator t2 = 0. Decoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 2; t1 = 1.\n\nLast captured branch: blt t0,t1,1001c <done>\n\nActual next PC 0x10010 \u00b7 fall-through\n\nDecoded target 0x1001c. Fall-through 0x10010. Next iteration resumes execution toward the loop and done breakpoints. Another breakpoint may pause first.\n\nDetailed actual observations"
+  },
+  {
+    "route": "loop-sum",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 377.171875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 3
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10010 \u00b7 add t2,t2,t1\n\nVisit 1 \u00b7 counter t1 = 1 \u00b7 accumulator t2 = 0. Decoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 2; t1 = 1.\n\nLast captured branch: blt t0,t1,1001c <done>\n\nActual next PC 0x10010 \u00b7 fall-through\n\nDecoded target 0x1001c. Fall-through 0x10010. Next iteration resumes execution toward the loop and done breakpoints. Another breakpoint may pause first.\n\nDetailed actual observations"
+  },
+  {
+    "route": "loop-sum",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 370.84375,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 121
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10010 \u00b7 add t2,t2,t1\n\nVisit 1 \u00b7 counter t1 = 1 \u00b7 accumulator t2 = 0. Decoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 2; t1 = 1.\n\nLast captured branch: blt t0,t1,1001c <done>\n\nActual next PC 0x10010 \u00b7 fall-through\n\nDecoded target 0x1001c. Fall-through 0x10010. Next iteration resumes execution toward the loop and done breakpoints. Another breakpoint may pause first.\n\nDetailed actual observations"
+  },
+  {
+    "route": "multiply-halves",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 532.453125,
+      "lines": 11,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 521
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 mulh t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffffe \u00b7 t1 = 0x0000000000000004\n\nLast actual step: mul t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff8\n\nCaptured low 64 bits of the product.\n\nView product halves"
+  },
+  {
+    "route": "loop-sum",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 377.171875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 3
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x10010 \u00b7 add t2,t2,t1\n\nVisit 1 \u00b7 counter t1 = 1 \u00b7 accumulator t2 = 0. Decoded BLT \u00b7 signed less than. Actual branch operands (signed): t0 = 2; t1 = 1.\n\nLast captured branch: blt t0,t1,1001c <done>\n\nActual next PC 0x10010 \u00b7 fall-through\n\nDecoded target 0x1001c. Fall-through 0x10010. Next iteration resumes execution toward the loop and done breakpoints. Another breakpoint may pause first.\n\nDetailed actual observations"
+  },
+  {
+    "route": "multiply-halves",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 532.453125,
+      "lines": 11,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 521
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 mulh t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffffe \u00b7 t1 = 0x0000000000000004\n\nLast actual step: mul t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff8\n\nCaptured low 64 bits of the product.\n\nView product halves"
+  },
+  {
+    "route": "multiply-halves",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 421.28125,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 mulh t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffffe \u00b7 t1 = 0x0000000000000004\n\nLast actual step: mul t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff8\n\nCaptured low 64 bits of the product.\n\nView product halves"
+  },
+  {
+    "route": "multiply-halves",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 421.28125,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 mulh t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffffe \u00b7 t1 = 0x0000000000000004\n\nLast actual step: mul t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff8\n\nCaptured low 64 bits of the product.\n\nView product halves"
+  },
+  {
+    "route": "multiply-halves",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 372.546875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 99
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 mulh t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffffe \u00b7 t1 = 0x0000000000000004\n\nLast actual step: mul t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff8\n\nCaptured low 64 bits of the product.\n\nView product halves"
+  },
+  {
+    "route": "multiply-halves",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 372.546875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 99
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 mulh t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffffe \u00b7 t1 = 0x0000000000000004\n\nLast actual step: mul t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff8\n\nCaptured low 64 bits of the product.\n\nView product halves"
+  },
+  {
+    "route": "multiply-halves",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 378.875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 mulh t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffffe \u00b7 t1 = 0x0000000000000004\n\nLast actual step: mul t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff8\n\nCaptured low 64 bits of the product.\n\nView product halves"
+  },
+  {
+    "route": "multiply-halves",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 378.875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 mulh t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffffe \u00b7 t1 = 0x0000000000000004\n\nLast actual step: mul t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffff8\n\nCaptured low 64 bits of the product.\n\nView product halves"
+  },
+  {
+    "route": "divide-and-remainder",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 605.53125,
+      "lines": 8,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 595
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 rem t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff9 \u00b7 t1 = 0x0000000000000002\n\nLast actual step: div t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffffd\n\nView quotient and remainder pairs"
+  },
+  {
+    "route": "divide-and-remainder",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 605.53125,
+      "lines": 8,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 595
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 rem t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff9 \u00b7 t1 = 0x0000000000000002\n\nLast actual step: div t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffffd\n\nView quotient and remainder pairs"
+  },
+  {
+    "route": "divide-and-remainder",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 445.921875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 24
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 rem t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff9 \u00b7 t1 = 0x0000000000000002\n\nLast actual step: div t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffffd\n\nView quotient and remainder pairs"
+  },
+  {
+    "route": "divide-and-remainder",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 445.921875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 24
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 rem t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff9 \u00b7 t1 = 0x0000000000000002\n\nLast actual step: div t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffffd\n\nView quotient and remainder pairs"
+  },
+  {
+    "route": "divide-and-remainder",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 372.546875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 99
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 rem t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff9 \u00b7 t1 = 0x0000000000000002\n\nLast actual step: div t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffffd\n\nView quotient and remainder pairs"
+  },
+  {
+    "route": "divide-and-remainder",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 372.546875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 99
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 rem t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff9 \u00b7 t1 = 0x0000000000000002\n\nLast actual step: div t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffffd\n\nView quotient and remainder pairs"
+  },
+  {
+    "route": "divide-and-remainder",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 378.875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 rem t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff9 \u00b7 t1 = 0x0000000000000002\n\nLast actual step: div t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffffd\n\nView quotient and remainder pairs"
+  },
+  {
+    "route": "divide-and-remainder",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 360,
+      "headerBottom": 378.875,
+      "lines": 15,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nCurrent PC 0x000000000001000c \u00b7 rem t3,t0,t1\n\nActual inputs: t0 = 0xfffffffffffffff9 \u00b7 t1 = 0x0000000000000002\n\nLast actual step: div t2,t0,t1\n\nt2: 0x0505050505050505 \u2192 0xfffffffffffffffd\n\nView quotient and remainder pairs"
+  },
+  {
+    "route": "decimal-digit-counter",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 278,
+      "headerBottom": 556.25,
+      "lines": 10,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 545
+    },
+    "actual": "Live machine step\n\nPaused at inspect_result \u00b7 PC 0x000000000001001c\n\nActual t0 = 1000 \u00b7 t2 = 4\n\nDetailed actual observations"
+  },
+  {
+    "route": "decimal-digit-counter",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 278,
+      "headerBottom": 556.25,
+      "lines": 10,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 545
+    },
+    "actual": "Live machine step\n\nPaused at inspect_result \u00b7 PC 0x000000000001001c\n\nActual t0 = 1000 \u00b7 t2 = 4\n\nDetailed actual observations"
+  },
+  {
+    "route": "decimal-digit-counter",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 278,
+      "headerBottom": 421.28125,
+      "lines": 10,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nPaused at inspect_result \u00b7 PC 0x000000000001001c\n\nActual t0 = 1000 \u00b7 t2 = 4\n\nDetailed actual observations"
+  },
+  {
+    "route": "decimal-digit-counter",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 278,
+      "headerBottom": 421.28125,
+      "lines": 10,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nPaused at inspect_result \u00b7 PC 0x000000000001001c\n\nActual t0 = 1000 \u00b7 t2 = 4\n\nDetailed actual observations"
+  },
+  {
+    "route": "decimal-digit-counter",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 278,
+      "headerBottom": 372.546875,
+      "lines": 10,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 18
+    },
+    "actual": "Live machine step\n\nPaused at inspect_result \u00b7 PC 0x000000000001001c\n\nActual t0 = 1000 \u00b7 t2 = 4\n\nDetailed actual observations"
+  },
+  {
+    "route": "decimal-digit-counter",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 278,
+      "headerBottom": 372.546875,
+      "lines": 10,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 18
+    },
+    "actual": "Live machine step\n\nPaused at inspect_result \u00b7 PC 0x000000000001001c\n\nActual t0 = 1000 \u00b7 t2 = 4\n\nDetailed actual observations"
+  },
+  {
+    "route": "decimal-digit-counter",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 278,
+      "headerBottom": 378.875,
+      "lines": 10,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nPaused at inspect_result \u00b7 PC 0x000000000001001c\n\nActual t0 = 1000 \u00b7 t2 = 4\n\nDetailed actual observations"
+  },
+  {
+    "route": "decimal-digit-counter",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "initial": {
+      "gap": 0,
+      "headerHeight": 41,
+      "editorHeight": 278,
+      "headerBottom": 378.875,
+      "lines": 10,
+      "overflow": 0
+    },
+    "geometry": {
+      "sourceActionGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "scrollY": 0
+    },
+    "actual": "Live machine step\n\nPaused at inspect_result \u00b7 PC 0x000000000001001c\n\nActual t0 = 1000 \u00b7 t2 = 4\n\nDetailed actual observations"
+  }
+]
