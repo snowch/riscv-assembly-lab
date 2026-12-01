@@ -1,0 +1,16 @@
+
+Running 1 test using 1 worker
+
+(node:877860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:877860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x004189374bc6a7ef · t3 = 0xffffffffffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0xffffffffffffffff · t3 = 0x00000000000006a4"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+  ✓  1 [360-dark] › tests/browser/objective-guidance-detail.spec.js:11:44 › approved complete follow-up guarded-scaling (47.4s)
+
+  1 passed (49.7s)

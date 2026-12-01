@@ -1,0 +1,94 @@
+
+Running 16 tests using 3 workers
+
+(node:869950) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:869949) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:869952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:869949) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:869950) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:869952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+OBJECTIVE {"id":"packed-field","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x80000000000000af"}
+OBJECTIVE {"id":"priority-conditions","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"direct-negation","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0xfffffffffffffff7"}
+OBJECTIVE {"id":"packed-field","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x00000000000000af"}
+OBJECTIVE {"id":"priority-conditions","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000001"}
+OBJECTIVE {"id":"direct-negation","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000009"}
+OBJECTIVE {"id":"packed-field","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x80000000000000af"}
+  ✓   1 [desktop] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up packed-field (43.8s)
+OBJECTIVE {"id":"priority-conditions","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"direct-negation","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0xfffffffffffffff7"}
+  ✓   3 [desktop] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up priority-conditions (44.8s)
+  ✓   2 [desktop] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up direct-negation (46.4s)
+OBJECTIVE {"id":"unsigned-maximum","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x8000000000000000"}
+OBJECTIVE {"id":"product-accumulation","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x000000000000002d · t3 = 0x0000000000000023"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"unsigned-maximum","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000007"}
+OBJECTIVE {"id":"product-accumulation","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000023 · t3 = 0x0505050505050505"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x004189374bc6a7ef · t3 = 0xffffffffffffff9c"}
+OBJECTIVE {"id":"unsigned-maximum","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x8000000000000000"}
+  ✓   4 [desktop] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up unsigned-maximum (33.8s)
+OBJECTIVE {"id":"product-accumulation","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x000000000000002d · t3 = 0x0000000000000023"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+  ✓   5 [desktop] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up product-accumulation (34.0s)
+OBJECTIVE {"id":"countdown-halving","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000010 · t3 = 0x0000000000000000"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0xffffffffffffffff · t3 = 0x00000000000006a4"}
+OBJECTIVE {"id":"countdown-halving","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000080 · t3 = 0x0000000000000003"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+  ✓   6 [desktop] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up guarded-scaling (1.2m)
+(node:874860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+OBJECTIVE {"id":"countdown-halving","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000010 · t3 = 0x0000000000000000"}
+(node:874860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [desktop] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up countdown-halving (47.5s)
+(node:875037) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:875037) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [desktop] › tests/browser/objective-followup.spec.js:81:1 › the saved release runs and transfers the edited guarded scaling source offline (51.3s)
+(node:875569) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:875569) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+OBJECTIVE {"id":"direct-negation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0xfffffffffffffff7"}
+OBJECTIVE {"id":"packed-field","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x80000000000000af"}
+OBJECTIVE {"id":"priority-conditions","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"direct-negation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000009"}
+OBJECTIVE {"id":"packed-field","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x00000000000000af"}
+OBJECTIVE {"id":"priority-conditions","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000001"}
+OBJECTIVE {"id":"direct-negation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0xfffffffffffffff7"}
+  ✓   9 [phone] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up direct-negation (25.5s)
+OBJECTIVE {"id":"packed-field","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x80000000000000af"}
+  ✓  10 [phone] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up packed-field (23.6s)
+OBJECTIVE {"id":"priority-conditions","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+  ✓  11 [phone] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up priority-conditions (22.0s)
+OBJECTIVE {"id":"unsigned-maximum","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x8000000000000000"}
+OBJECTIVE {"id":"product-accumulation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x000000000000002d · t3 = 0x0000000000000023"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"unsigned-maximum","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000007"}
+OBJECTIVE {"id":"product-accumulation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000023 · t3 = 0x0505050505050505"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x004189374bc6a7ef · t3 = 0xffffffffffffff9c"}
+OBJECTIVE {"id":"unsigned-maximum","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x8000000000000000"}
+  ✓  12 [phone] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up unsigned-maximum (24.0s)
+OBJECTIVE {"id":"product-accumulation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x000000000000002d · t3 = 0x0000000000000023"}
+  ✓  13 [phone] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up product-accumulation (24.0s)
+  -  16 [phone] › tests/browser/objective-followup.spec.js:81:1 › the saved release runs and transfers the edited guarded scaling source offline
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"countdown-halving","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000010 · t3 = 0x0000000000000000"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"countdown-halving","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000080 · t3 = 0x0000000000000003"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0xffffffffffffffff · t3 = 0x00000000000006a4"}
+OBJECTIVE {"id":"countdown-halving","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000010 · t3 = 0x0000000000000000"}
+  ✓  15 [phone] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up countdown-halving (21.3s)
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+  ✓  14 [phone] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up guarded-scaling (41.1s)
+
+  1 skipped
+  15 passed (3.4m)

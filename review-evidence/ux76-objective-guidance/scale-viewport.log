@@ -1,0 +1,93 @@
+
+Running 8 tests using 2 workers
+
+(node:871427) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:871425) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:871427) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:871425) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x004189374bc6a7ef · t3 = 0xffffffffffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x004189374bc6a7ef · t3 = 0xffffffffffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0xffffffffffffffff · t3 = 0x00000000000006a4"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0xffffffffffffffff · t3 = 0x00000000000006a4"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+  ✓  2 [360-dark] › tests/browser/objective-guidance-review.spec.js:11:44 › approved complete follow-up guarded-scaling (1.2m)
+  ✓  1 [360-light] › tests/browser/objective-guidance-review.spec.js:11:44 › approved complete follow-up guarded-scaling (1.2m)
+(node:874059) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:874058) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:874059) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:874058) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x004189374bc6a7ef · t3 = 0xffffffffffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x004189374bc6a7ef · t3 = 0xffffffffffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0xffffffffffffffff · t3 = 0x00000000000006a4"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0xffffffffffffffff · t3 = 0x00000000000006a4"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+  ✓  3 [768-light] › tests/browser/objective-guidance-review.spec.js:11:44 › approved complete follow-up guarded-scaling (56.7s)
+  ✓  4 [768-dark] › tests/browser/objective-guidance-review.spec.js:11:44 › approved complete follow-up guarded-scaling (56.4s)
+(node:876774) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:876775) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:876774) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:876775) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+OBJECTIVE {"id":"guarded-scaling","width":1024,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":1024,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":1024,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x004189374bc6a7ef · t3 = 0xffffffffffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":1024,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x004189374bc6a7ef · t3 = 0xffffffffffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":1024,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":1024,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":1024,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"guarded-scaling","width":1024,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"guarded-scaling","width":1024,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0xffffffffffffffff · t3 = 0x00000000000006a4"}
+OBJECTIVE {"id":"guarded-scaling","width":1024,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0xffffffffffffffff · t3 = 0x00000000000006a4"}
+OBJECTIVE {"id":"guarded-scaling","width":1024,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"guarded-scaling","width":1024,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+  ✓  6 [1024-dark] › tests/browser/objective-guidance-review.spec.js:11:44 › approved complete follow-up guarded-scaling (41.5s)
+  ✓  5 [1024-light] › tests/browser/objective-guidance-review.spec.js:11:44 › approved complete follow-up guarded-scaling (42.0s)
+(node:878315) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:878324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:878315) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:878324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+OBJECTIVE {"id":"guarded-scaling","width":1440,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":1440,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":1440,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x004189374bc6a7ef · t3 = 0xffffffffffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":1440,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x004189374bc6a7ef · t3 = 0xffffffffffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":1440,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":1440,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":1440,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"guarded-scaling","width":1440,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"guarded-scaling","width":1440,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0xffffffffffffffff · t3 = 0x00000000000006a4"}
+OBJECTIVE {"id":"guarded-scaling","width":1440,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0xffffffffffffffff · t3 = 0x00000000000006a4"}
+OBJECTIVE {"id":"guarded-scaling","width":1440,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+  ✓  7 [1440-light] › tests/browser/objective-guidance-review.spec.js:11:44 › approved complete follow-up guarded-scaling (45.7s)
+OBJECTIVE {"id":"guarded-scaling","width":1440,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+  ✓  8 [1440-dark] › tests/browser/objective-guidance-review.spec.js:11:44 › approved complete follow-up guarded-scaling (46.7s)
+
+  8 passed (3.8m)
