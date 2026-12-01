@@ -167,8 +167,11 @@ test("Chapter II source and debugger controls keep contrast during actual theme 
     await setTheme(page,"light");
     if(route==="decimal-digit-counter"){
       await fillSource(page,alternative);
-      await page.locator("#debug").click();
+      // The composed result activity has one primary action, not the
+      // old hidden advanced Debug button. Pause at the real linked result.
+      await page.getByRole("button",{name:"Run to result",exact:true}).click();
       await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+      await expect(page.locator("#chapter-live-step")).toContainText("t2 = 3");
     }
     await installContrastProbe(page);
     for(const theme of ["dark","light","dark"]){
