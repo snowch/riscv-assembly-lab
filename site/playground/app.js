@@ -357,12 +357,24 @@ export function mountProjects(
         copy.messages.setupFailed + " " + error.message;
     }
   });
-  for (const dialog of [$("new-project-dialog"), $("import-project-dialog")]) {
+  const importDialog = $("import-project-dialog");
+  function closeImportDialog() {
+    importDialog.close();
+    // Restore focus while dismissing the modal, not in the queued native
+    // close event: a subsequent source edit must keep its own focus.
+    document.querySelector(".project-actions > summary").focus({ preventScroll: true });
+  }
+  for (const dialog of [$("new-project-dialog"), importDialog]) {
     dialog.addEventListener("keydown", (event) => event.stopPropagation());
     dialog
       .querySelector("[data-close-dialog]")
-      .addEventListener("click", () => dialog.close());
+      .addEventListener("click", () =>
+        dialog === importDialog ? closeImportDialog() : dialog.close());
   }
+  importDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeImportDialog();
+  });
   function newDescription() {
     $("new-project-description").textContent = copy.projectTypes.find(
       (type) => type.id === $("new-project-kind").value,
@@ -444,7 +456,7 @@ export function mountProjects(
       );
       add(imported, copy.messages.imported);
       pendingImport = null;
-      $("import-project-dialog").close();
+      closeImportDialog();
     } catch (error) {
       $("import-error").textContent = error.message;
     }
@@ -555,11 +567,6 @@ export function mountProjects(
         if (menu.id !== "project-setup") menu.open = false;
       });
   }
-  $("import-project-dialog").addEventListener("close", () =>
-    document
-      .querySelector(".project-actions > summary")
-      .focus({ preventScroll: true }),
-  );
   $("project-name").addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
       event.preventDefault();
