@@ -1,0 +1,3 @@
+  ✓  1 [desktop] › tests/browser/chapter-journey.spec.js:61:1 › first-time Chapter I journey runs complete programs, repairs source and transfers its own actual file (1.3m)
+  ✓  2 [desktop] › tests/browser/independent-program.spec.js:62:1 › blank independent draft and broken sum use separate source, undo and genuine execution (28.6s)
+  2 passed (1.8m)

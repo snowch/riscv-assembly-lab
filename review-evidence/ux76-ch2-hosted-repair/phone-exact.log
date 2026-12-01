@@ -1,0 +1,4 @@
+  ✓  1 [phone] › tests/browser/chapter-journey.spec.js:61:1 › first-time Chapter I journey runs complete programs, repairs source and transfers its own actual file (1.3m)
+  ✓  2 [phone] › tests/browser/independent-program.spec.js:62:1 › blank independent draft and broken sum use separate source, undo and genuine execution (21.7s)
+  ✓  3 [phone] › tests/browser/multiply-halves.spec.js:88:1 › 2.12 shows actual high and low halves incrementally, including a high-bit operand (20.5s)
+  3 passed (2.0m)
