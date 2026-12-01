@@ -1,0 +1,19 @@
+✔ 2.3 actual linked initial boundary, before/after steps, read-before-write and x0 (6350.054071ms)
+✔ 2.3 real wrap inputs, signed immediate diagnostics and boundary cases (37520.975955ms)
+✔ 2.4 actual SLTU/SLT/XOR/AND steps identify intermediate and final values (3644.881538ms)
+✔ 2.4 actual all worked and fresh cases, both single-fix failures, elapsed practice (83998.973117ms)
+✔ new lessons are complete editable source, no Mermaid (6.438912ms)
+✔ compact arithmetic displays only actual current task destinations and distinguishes same-value and discarded writes (5.05008ms)
+✔ 2.5 exact genuine W steps and all specified high-word cases; correct and wrong independent source (40437.894226ms)
+✔ 2.6 actual mask steps, high bits, both register forms and all single remaining defects (75306.921337ms)
+✔ 2.7 real shift steps, count edges, immediate error and independent directions (51380.285049ms)
+✔ 2.8 real comparison steps, signed/unsigned immediate and every discriminating case (45825.884685ms)
+✔ canonical 2.5–2.8 pages have complete expanded source and no Mermaid (9.882864ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 213211.681079

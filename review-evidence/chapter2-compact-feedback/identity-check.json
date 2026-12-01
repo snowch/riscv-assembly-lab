@@ -1,0 +1,9 @@
+{
+  "replayRecordedCommit": "111bdd7126aaef109e06951dff2189d57db1956a",
+  "exactHead": "879c936fd0e23abb2a577fbddca3543ede35a998",
+  "releaseId": "9d2e8e9a3eba555ecb77068a82a6123d5166072dd05c073a63f905b85f6cb7f6",
+  "identicalReleaseFiles": 338,
+  "sameFileRecords": true,
+  "directMeasurements": 24,
+  "allGapsAndOverflowZero": true
+}
