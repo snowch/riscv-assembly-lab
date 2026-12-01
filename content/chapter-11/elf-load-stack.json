@@ -1,0 +1,45 @@
+{
+  "id": "elf-load-stack",
+  "module": "chapter-11",
+  "title": "Real ELF load and initial stack",
+  "summary": "Inspect actual entry register/stack values and linked marker.",
+  "before": [
+    "The linker gives the executable an entry address. The operating system maps loadable segments, prepares a user stack and starts at the entry. These instructions copy the values already supplied at entry; they do not set up the stack."
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V Privileged Architecture v1.13",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "RISC-V unprivileged ISA 20240411",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    }
+  ],
+  "experiment": {
+    "task": "Edit marker 0,-1,0x0102030405060708. Add visible sp allocation−16 after s0 copy and restore before exit; inspect actual checkpoint and aligned sp.",
+    "hint": "Only label argc/argv after actual pinned exec/source and argument-byte qualification."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "sourceFile": "elf-load-stack.s",
+  "observe": [
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "t2",
+    "sp"
+  ],
+  "result": "t2",
+  "firstRun": "Pause actual e_entry, observe initial state, then real marker and s0/s3.",
+  "firstObservation": "Expected actual initial sp=s0, alignment0, t2 marker. Actual mapped ranges and args only when independently qualified.",
+  "chapterDrafts": {},
+  "integrationGate": "Actual privileged/kernel/mapped state, process/hart/CSR and browser trace qualification C, local 11.1/11.3 and 11.5/11.6 novel reference before propagation. Actual current user observations only; no fake kernel trace.",
+  "cases": [
+    "0",
+    "-1",
+    "0x0102030405060708"
+  ]
+}

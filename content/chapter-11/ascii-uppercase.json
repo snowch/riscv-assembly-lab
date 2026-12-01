@@ -1,0 +1,87 @@
+{
+  "id": "ascii-uppercase",
+  "module": "chapter-11",
+  "title": "Independent output utility — ASCII uppercase",
+  "summary": "Implement and verify exact byte processing and real xv6 output result.",
+  "before": [
+    "Write a utility that turns ASCII a–z into A–Z and copies every other byte unchanged. Process exactly the input length, write the output with xv6 write, and inspect the returned byte count. No interactive keyboard input is needed."
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V Privileged Architecture v1.13",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "RISC-V unprivileged ISA 20240411",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    }
+  ],
+  "experiment": {
+    "task": "Repair TODO loop, compare wrong upper bound123 and fresh visible byte inputs (empty, abc, XYZ, z{a@, NUL/ff, length32/33). Actual output bytes and count, no fake grading.",
+    "hint": "The approved explicit la/sub length fallback is used because assembler rejected li label difference."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "sourceFile": "ascii-uppercase.s",
+  "observe": [
+    "t2",
+    "t3",
+    "s0"
+  ],
+  "result": "s0",
+  "firstRun": "Attempt visible TODO and inspect genuine current result; deliberate reference after attempt.",
+  "firstObservation": "Expected repaired starter AZ09! newline count6, no invented stdout. Invalid >32 exits without write.",
+  "chapterDrafts": {
+    "reference": {
+      "sourceFile": "ascii-uppercase-reference.s",
+      "task": "Reveal after attempt."
+    },
+    "wrong": {
+      "sourceFile": "ascii-uppercase-wrong.s",
+      "task": "Repair upper bound123 to122."
+    },
+    "blank": {
+      "sourceFile": "ascii-uppercase-blank.s",
+      "task": "Optional independent blank attempt."
+    }
+  },
+  "integrationGate": "Actual privileged/kernel/mapped state, process/hart/CSR and browser trace qualification C, local 11.1/11.3 and 11.5/11.6 novel reference before propagation. Actual current user observations only; no fake kernel trace.",
+  "cases": [
+    [
+      "",
+      "",
+      0
+    ],
+    [
+      "abc",
+      "ABC",
+      3
+    ],
+    [
+      "XYZ",
+      "XYZ",
+      3
+    ],
+    [
+      "z{a@",
+      "Z{A@",
+      4
+    ],
+    [
+      "0x00 0xff",
+      "unchanged",
+      2
+    ],
+    [
+      "32 bytes",
+      "32 processed",
+      32
+    ],
+    [
+      "33 bytes",
+      "invalid exit",
+      "no write"
+    ]
+  ]
+}

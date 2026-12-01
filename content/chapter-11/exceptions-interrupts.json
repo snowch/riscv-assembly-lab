@@ -1,0 +1,44 @@
+{
+  "id": "exceptions-interrupts",
+  "module": "chapter-11",
+  "title": "Exceptions, interrupts and causes",
+  "summary": "Compare qualified synchronous traps with actual timer interrupt evidence.",
+  "before": [
+    "An exception arises from the instruction being executed. An interrupt can arrive between instructions. The cause register distinguishes them; the saved PC records where the handler interrupted execution."
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V Privileged Architecture v1.13",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "RISC-V unprivileged ISA 20240411",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    }
+  ],
+  "experiment": {
+    "task": "Compare illegal CSR and guard load. Repair to safe arithmetic/last fully mapped word. Actual timer trace from 11.5 is separate and held until C qualification.",
+    "hint": "Do not infer stval always valid or all traps return."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "sourceFile": "exception-illegal-csr.s",
+  "observe": [
+    "t2"
+  ],
+  "result": "t2",
+  "firstRun": "At qualified target compare real cause/PC/PID and trap outcome.",
+  "firstObservation": "Expected illegal cause2 vs load page fault13, actual timer interrupt high bit and cause only if captured.",
+  "chapterDrafts": {
+    "guard": {
+      "sourceFile": "exception-guard-page-fault.s",
+      "task": "Observe actual qualified guard fault."
+    },
+    "repair": {
+      "sourceFile": "privilege-csr-repair.s",
+      "task": "Verify safe arithmetic."
+    }
+  },
+  "integrationGate": "Actual privileged/kernel/mapped state, process/hart/CSR and browser trace qualification C, local 11.1/11.3 and 11.5/11.6 novel reference before propagation. Actual current user observations only; no fake kernel trace."
+}

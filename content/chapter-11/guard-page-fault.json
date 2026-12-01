@@ -1,0 +1,56 @@
+{
+  "id": "guard-page-fault",
+  "module": "chapter-11",
+  "title": "PTE permissions and actual guard fault",
+  "summary": "Distinguish conceptual permissions and real inaccessible guard.",
+  "before": [
+    "A page table entry controls mapping and permissions. Under the simplified U model with MXR=0 and A/D set, invalid or non-user mapping denies access; a write-only leaf without read is invalid. Real A/D behavior is implementation dependent."
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V Privileged Architecture v1.13",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "RISC-V unprivileged ISA 20240411",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    }
+  ],
+  "experiment": {
+    "task": "Toggle conceptual V/R/W/X/U and compare actual qualified guard/repair. Real store/execute fault cases require C verified page permissions, not assumed ELF flag enforcement.",
+    "hint": "Misalignment is not page protection."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "sourceFile": "guard-page-fault.s",
+  "observe": [
+    "t2",
+    "t3"
+  ],
+  "result": "t2",
+  "firstRun": "At qualified target inspect mapped guard, actual trap sepc/stval and cause13; real page walk only when captured.",
+  "firstObservation": "Expected actual guard fault; repaired last-mapped read succeeds. Model PTE must not be presented as actual fault PTE.",
+  "chapterDrafts": {
+    "repair": {
+      "sourceFile": "guard-page-fault-repair.s",
+      "task": "Read within the final mapped eight-byte region."
+    }
+  },
+  "integrationGate": "Actual privileged/kernel/mapped state, process/hart/CSR and browser trace qualification C, local 11.1/11.3 and 11.5/11.6 novel reference before propagation. Actual current user observations only; no fake kernel trace.",
+  "model": {
+    "title": "Conceptual PTE permissions",
+    "flags": [
+      "V",
+      "R",
+      "W",
+      "X",
+      "U",
+      "A",
+      "D"
+    ],
+    "mxr": 0,
+    "a": 1,
+    "d": 1
+  }
+}

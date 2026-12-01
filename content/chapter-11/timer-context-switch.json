@@ -1,0 +1,43 @@
+{
+  "id": "timer-context-switch",
+  "module": "chapter-11",
+  "title": "Timer and context switch",
+  "summary": "Observe real user process identity and actual saved register roles.",
+  "before": [
+    "The OS changes which process runs. User trapframe state is distinct from the kernel's switch context; the function ABI is not the whole OS save policy."
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V Privileged Architecture v1.13",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "RISC-V unprivileged ISA 20240411",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    }
+  ],
+  "experiment": {
+    "task": "Fresh parent−1/0 or7/11, child13/19; sleep1/3 after verified actual fork/wait/sleep. Separate C two CPU-bound process/timer preemption exact source must be approved before activation.",
+    "hint": "Sleep/wait switch alone does not prove preemption, no fixed PID."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "sourceFile": "timer-context-switch.s",
+  "observe": [
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "a0"
+  ],
+  "result": "s3",
+  "firstRun": "At qualified target capture actual parent/child before/after/switch identity trace.",
+  "firstObservation": "Expected parent17/29, child99/101, wait PID matches actual child. Actual timer count/causes only qualified.",
+  "chapterDrafts": {},
+  "integrationGate": "Actual privileged/kernel/mapped state, process/hart/CSR and browser trace qualification C, local 11.1/11.3 and 11.5/11.6 novel reference before propagation. Actual current user observations only; no fake kernel trace.",
+  "timerActivity": {
+    "state": "SPEC_REQUIRED",
+    "dependency": "C exact bounded CPU-bound workload + real timer/switch trace and architect source approval"
+  }
+}
