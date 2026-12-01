@@ -170,6 +170,67 @@
 .playground-workbench [hidden] {
   display: none !important;
 }
+
+.playground-workbench.playground-reference .workspace .editor {
+  min-height: 220px;
+}
+.playground-workbench.playground-reference .panel-heading .workspace-tools {
+  margin-left: auto;
+}
+.playground-workbench.playground-reference .build-toolbar {
+  gap: 4px;
+  padding: 8px;
+  border-top: 1px solid var(--border);
+  border-bottom: 0;
+}
+.playground-workbench.playground-reference .run-actions button {
+  min-height: 40px;
+}
+.playground-workbench.playground-reference #debug {
+  display: inline-flex;
+}
+.playground-workbench.playground-reference:has(#step.primary) #debug {
+  display: none;
+}
+.playground-workbench.playground-reference #continue:disabled {
+  display: none;
+}
+.playground-workbench.playground-reference #snapshot-note {
+  flex-basis: 100%;
+  padding: 4px 8px;
+}
+.playground-workbench.playground-reference > .workspace-identity {
+  padding: 4px 8px;
+  border-top: 1px solid var(--border);
+}
+.playground-workbench.playground-reference .phone-observation {
+  min-width: 0;
+  gap: 4px;
+}
+.playground-workbench.playground-reference .observation-heading {
+  gap: 4px 8px;
+}
+.playground-workbench.playground-reference #phone-observation-moment {
+  order: 1;
+}
+.playground-workbench.playground-reference #phone-observation-registers > span {
+  padding: 4px 8px;
+}
+.playground-reference #playground-output-preview {
+  min-width: 0;
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--soft);
+  color: var(--ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.playground-reference #playground-outcome-details {
+  justify-self: start;
+}
+
 .playground-workbench {
   margin-top: 0.6rem;
   border: 1px solid var(--border);

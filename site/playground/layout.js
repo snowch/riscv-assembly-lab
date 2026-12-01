@@ -3,6 +3,7 @@ import { escape } from "../course/html.js";
 import { hex, registerIndex } from "../course/model.js";
 import toolCopy from "../course/tool-context-copy.js";
 import { createUnifiedDock } from "../course/unified-layout.js";
+import { placeReferenceAction, revealReferenceFeedback } from "../course/reference-layout.js";
 import { createExecutionContext } from "./context-view.js";
 
 // These views retain the editor and inspector DOM, including their scroll state.
@@ -62,6 +63,8 @@ export function createPlaygroundLayout(copy) {
   workspace.before(tabs);
   right.id = "workspace-inspect-panel";
   let unified = null;
+  let lastFeedback = null;
+  let debugActivation = false;
   let selected = "code",
     lastLeft = "code",
     lastContext = null,
@@ -424,6 +427,21 @@ export function createPlaygroundLayout(copy) {
     renderInstructions(changedContext || buildChanged);
     filterRegisters();
     execution.update(view);
+    $("run").classList.toggle("primary", !view.paused);
+    $("step").classList.toggle("primary", view.paused);
+    if (view.paused && debugActivation && [document.body, $("debug")].includes(document.activeElement)) {
+      $("step").focus({ preventScroll: true });
+    }
+    if (view.paused || ["Stopped", "Error", "Finished", "No snapshot"].includes(view.badge)) debugActivation = false;
+    const feedback = view.paused ? view.pauseId : view.badge;
+    const completed = view.paused || ["Finished", "Error", "No snapshot"].includes(view.badge);
+    if (completed && !view.stale && feedback !== lastFeedback && $("workspace-tools-dock").hidden) {
+      requestAnimationFrame(() => {
+        if (lastFeedback !== feedback || lastView.stale || !$("workspace-tools-dock").hidden) return;
+        revealReferenceFeedback($(view.paused ? "step" : "run"), root.querySelector(".phone-observation"), $("source-editor"));
+      });
+    }
+    lastFeedback = feedback;
   }
   const execution = createExecutionContext(root, toolCopy, {
     beforeGuide() {
@@ -450,8 +468,25 @@ export function createPlaygroundLayout(copy) {
       select("inspect", true);
       $("tab-registers").click();
     },
+    inspectOutcome(tab) {
+      select(tab, true);
+    },
   });
   unified = createUnifiedDock(root, { program, inspector: right, copy });
+  root.classList.add("playground-reference");
+  const toolbar = root.querySelector(".build-toolbar");
+  const header = code.querySelector(".panel-heading");
+  header.append(toolbar.querySelector(".workspace-tools"));
+  const identity = toolbar.querySelector(".workspace-identity");
+  workspace.after(identity, code.querySelector(".editor-footer"), code.querySelector(".lab-help"));
+  placeReferenceAction($("source-editor"), toolbar);
+  toolbar.append($("snapshot-note"));
+  $("debug").addEventListener("click", () => { debugActivation = true; });
+  // Workbench events can select a tab during execution. Only an explicit
+  // Tools action should expand the advanced inspector on the Playground.
+  root.addEventListener("workbench:inspect", (event) => {
+    if ($("workspace-tools-dock").hidden) event.stopImmediatePropagation();
+  }, { capture: true });
   select("code");
   return {
     update,
