@@ -1,0 +1,47 @@
+Tue Dec  1 00:52:43 UTC 2026
+c0d12db6cd4d50792afec82a07ee68488d0087e6
+v24.22.3
+GNU readelf (GNU Binutils for Debian) 2.44
+qemu-riscv64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+42153e6788cfb8bd93353bd3d86a18ad7e7a9565e259784f42949a321963a2fb  site/vendor/binutils/as-new.wasm
+6f6931033fdbb4d4c19274e138d88fa7b89a3f65f5febd9e4597037385dc20fc  site/vendor/binutils/ld-new.wasm
+194b8229f7ca602626c35873107de001db1501d77eb46a42afc9ea8947f7d4cd  site/vendor/binutils/objdump.wasm
+047bba88a9c036598d8d3e7e76750736e8304dc9b8f0604f4e33ecc3b5217b0d  site/vendor/compiler/tcc.wasm
+01dfd10632027eefd1ba7c41eba80fb93402ad4b35ea5eba321725c1cabd5ea3  site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm
+4a0a1555faa8160bf5e445cbb95af73d6cff28f1a45257db98e30417dc4507af  site/images/kernel
+90397a946f1a5d458361df39e54056512f083b2a3fb3ecf750889a4eed6d0d4b  site/images/fs.img
+41def4bb3ddeebc6c435510bcd4435837fd7ba393324c538e7ef8f6d05bc3048  site/images/boot-checkpoint.bin
+abff0af6154eecc427c0ea1d17ea3614f42390f55d9be2c10eb99d100eea6603  site/sources/tcc-source.tar.gz
+c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079  site/course/user.ld
+afc81fe59e95992cf5050377f969a6a7883be9bc2100f51e736f52cfefa31214  tests/fixtures/runtime-toolchain-qualification/aggregate/record.c
+6e36cf600b95238ab5d1ed387c2d737adc1d7f31132effa0285b46f0118b19a3  tests/fixtures/runtime-toolchain-qualification/aggregate/start.s
+210caa471e30bdd158cc2702a5599ff4892da2577ece4b694e17231767f2a451  tests/fixtures/runtime-toolchain-qualification/directives/double.s
+c4d266485310ba84e7c3f32e33940896fbeb5956647b027def9e75652726050e  tests/fixtures/runtime-toolchain-qualification/directives/start.s
+4da3610cc12b58da9072bcc4953763155ea95d4aea5808a0d74c576e20e24d78  tests/fixtures/runtime-toolchain-qualification/layout/layout.ld
+fe4c3cbc2c778aa5c4ca7aa16cd1adc594786e6a1162ed871c5af23bc59ca74f  tests/fixtures/runtime-toolchain-qualification/layout/start.s
+74bd283b9b37eaf684fc06397cc3c523f7b53a29295c6c820cc4cae17d2c9c93  tests/fixtures/runtime-toolchain-qualification/mixed/add.s
+851e6a0fdc1e7ddc927b9d6c963981124752b9f77a0c6a004e9f3f33314421fa  tests/fixtures/runtime-toolchain-qualification/mixed/calculate.c
+061241aa06ddb5bb448a49396f49785323bcc9cd25649ef16eae597f3187d89a  tests/fixtures/runtime-toolchain-qualification/mixed/start.s
+8320f85f0df229e40eb7b281fa3aa40ac4a7ea6880caf9bf0b721e417bed7fcb  tests/fixtures/runtime-toolchain-qualification/relaxation/increment.s
+c29d639822b80654313a0b08885f115ac8a2e776a3e33a7f89a1ea8117fa05bc  tests/fixtures/runtime-toolchain-qualification/relaxation/start.s
+8ea6d647a310b70e257a98d89c9242148d142c8cbb55552722374335bfedccfa  tests/fixtures/runtime-toolchain-qualification/relocation-boundaries/data.s
+b043b658b2476bdacd2681eeb75ddf8c5bc71a5e54e29715a6c314ffdd6f027c  tests/fixtures/runtime-toolchain-qualification/relocation-boundaries/layout.ld
+097a1be2ebcd3ac68670e10a6ab1f8cb76043c7cea5d10c298058803f9318b84  tests/fixtures/runtime-toolchain-qualification/relocation-boundaries/start.s
+d2e6bfc3e4c85e11cee815d052477bd509d8d9f6a813d3c5c76eba7b31163a69  tests/fixtures/runtime-toolchain-qualification/relocations/data.s
+d0408b03eeda35abad422646344b3055dad500bd1dc605cb23303d119af94833  tests/fixtures/runtime-toolchain-qualification/relocations/start.s
+as GNU assembler (GNU Binutils) 2.46.0.20260210
+as Copyright (C) 2026 Free Software Foundation, Inc.
+as This program is free software; you may redistribute it under the terms of
+as the GNU General Public License version 3 or later.
+as This program has absolutely no warranty.
+as This assembler was configured for a target of `riscv64-linux-gnu'.
+ld GNU ld (GNU Binutils) 2.46.0.20260210
+ld Copyright (C) 2026 Free Software Foundation, Inc.
+ld This program is free software; you may redistribute it under the terms of
+ld the GNU General Public License version 3 or (at your option) a later version.
+ld This program has absolutely no warranty.
+objdump GNU objdump (GNU Binutils) 2.46.0.20260210
+objdump Copyright (C) 2026 Free Software Foundation, Inc.
+objdump This program is free software; you may redistribute it under the terms of
+objdump the GNU General Public License version 3 or (at your option) any later version.
+objdump This program has absolutely no warranty.
