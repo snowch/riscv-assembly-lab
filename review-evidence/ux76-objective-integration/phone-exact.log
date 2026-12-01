@@ -1,0 +1,29 @@
+OBJECTIVE {"id":"direct-negation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0xfffffffffffffff7"}
+OBJECTIVE {"id":"direct-negation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000009"}
+OBJECTIVE {"id":"direct-negation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0xfffffffffffffff7"}
+  ✓  1 [phone] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up direct-negation (16.2s)
+OBJECTIVE {"id":"packed-field","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x80000000000000af"}
+OBJECTIVE {"id":"packed-field","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x00000000000000af"}
+OBJECTIVE {"id":"packed-field","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x80000000000000af"}
+  ✓  2 [phone] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up packed-field (15.1s)
+OBJECTIVE {"id":"priority-conditions","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+OBJECTIVE {"id":"priority-conditions","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000001"}
+OBJECTIVE {"id":"priority-conditions","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+  ✓  3 [phone] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up priority-conditions (15.1s)
+OBJECTIVE {"id":"unsigned-maximum","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x8000000000000000"}
+OBJECTIVE {"id":"unsigned-maximum","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000007"}
+OBJECTIVE {"id":"unsigned-maximum","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x8000000000000000"}
+  ✓  4 [phone] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up unsigned-maximum (14.8s)
+OBJECTIVE {"id":"product-accumulation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x000000000000002d · t3 = 0x0000000000000023"}
+OBJECTIVE {"id":"product-accumulation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000023 · t3 = 0x0505050505050505"}
+OBJECTIVE {"id":"product-accumulation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x000000000000002d · t3 = 0x0000000000000023"}
+  ✓  5 [phone] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up product-accumulation (14.7s)
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x004189374bc6a7ef · t3 = 0xffffffffffffff9c"}
+OBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+  ✓  6 [phone] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up guarded-scaling (15.1s)
+OBJECTIVE {"id":"countdown-halving","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000010 · t3 = 0x0000000000000000"}
+OBJECTIVE {"id":"countdown-halving","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000080 · t3 = 0x0000000000000003"}
+OBJECTIVE {"id":"countdown-halving","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000010 · t3 = 0x0000000000000000"}
+  ✓  7 [phone] › tests/browser/objective-followup.spec.js:11:44 › approved complete follow-up countdown-halving (15.4s)
+  7 passed (1.8m)
