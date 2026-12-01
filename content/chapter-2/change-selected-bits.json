@@ -47,7 +47,7 @@
     "The default actual t1=0x20, t2=0xb5, t3=0x95, t4=0x91 and t6=0x20. XOR toggles a bit, not necessarily setting it."
   ],
   "experiment": {
-    "task": "Edit t0 in the visible source to 0x12345678000000b4, select At inspect_result and debug. Compare upper bits before and after each operation; t0 is unchanged. Continue.",
+    "task": "Edit t0 in the visible source to 0x12345678000000b4, in Tools → Debugger select At inspect_result and debug. Compare upper bits before and after each operation; t0 is unchanged. Continue.",
     "hint": "Compare the full actual hexadecimal patterns at inspect_result. The case table gives expected readings, not execution output."
   },
   "workedCases": {
@@ -81,7 +81,7 @@
   "followups": [
     {
       "title": "Register masks",
-      "task": "Restore the starter. Replace ORI with li t5,1 followed by or t2,t0,t5. Replace XORI with li t5,4 followed by xor t4,t3,t5. Keep li t5,0x20 immediately before the final AND. Select At inspect_result, debug and compare the same results; repeat with high input bits set. Continue.",
+      "task": "Restore the starter. Replace ORI with li t5,1 followed by or t2,t0,t5. Replace XORI with li t5,4 followed by xor t4,t3,t5. Keep li t5,0x20 immediately before the final AND. In Tools → Debugger, select At inspect_result, debug and compare the same results; repeat with high input bits set. Continue.",
       "hint": "The register forms use all 64 mask bits; the explicit LI instructions supply the same masks."
     }
   ],

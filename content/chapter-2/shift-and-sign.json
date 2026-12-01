@@ -47,7 +47,7 @@
     "For −9 shifted right arithmetically by 2, the result is −3. Arithmetic right shift rounds negative division by powers of two toward minus infinity; DIV rounds toward zero. They are not universally equivalent."
   ],
   "experiment": {
-    "task": "Edit t0 and t1 for each case. Select At inspect_result, debug and compare t2–t6. The final immediate shifts always use count 2. Continue every run.",
+    "task": "Edit t0 and t1 for each case. In Tools → Debugger, select At inspect_result, debug and compare t2–t6. The final immediate shifts always use count 2. Continue every run.",
     "hint": "Compare the full actual hexadecimal patterns at inspect_result. The case table gives expected readings, not execution output."
   },
   "workedCases": {
@@ -113,7 +113,7 @@
   "followups": [
     {
       "title": "Try the immediate form",
-      "task": "Restore starter inputs. Replace SLL with slli t2,t0,2. Select At inspect_result and debug. Try immediate counts 0 and 63. Next edit the immediate to 64 and choose Build & Run; read the actual assembler diagnostic. Undo the last edit and rebuild, then debug at inspect_result and Continue.",
+      "task": "Restore starter inputs. Replace SLL with slli t2,t0,2. In Tools → Debugger, select At inspect_result and debug. Try immediate counts 0 and 63. Next edit the immediate to 64 and choose Start debugging; read the actual assembler diagnostic. Undo the last edit and rebuild, then debug at inspect_result and Continue.",
       "hint": "RV64 register counts use the low six bits; an encoded shift immediate must be in range 0–63."
     }
   ],

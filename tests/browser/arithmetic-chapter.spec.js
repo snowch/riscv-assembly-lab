@@ -95,7 +95,7 @@ test("2.3 actual arithmetic steps, wrapped input, diagnostic recovery, separate 
   await expect(source(page)).toHaveValue(starter);
   await selectResult(page);
   await fillSource(page,starter.replace("t2, -3","t2, 2048"));
-  await page.locator("#run").click();await expect(badge(page)).toHaveText("Error",{timeout:45000});
+  await startChapterActivity(page);await expect(badge(page)).toHaveText("Error",{timeout:45000});
   await expect(page.locator("#diagnostic-lines")).toContainText(/illegal operands|immediate|out of range/i);
   await expect(field(page,"t2")).toHaveText("—");
   await capture(page,"immediate-error",info);

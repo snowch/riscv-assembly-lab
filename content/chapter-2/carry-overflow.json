@@ -23,7 +23,7 @@
     "Unsigned carry and signed overflow answer different questions about the same low 64 bits. The actual machine keeps those bits even when the signed result is outside the signed range. Checking that result is not permission for signed overflow in C."
   ],
   "experiment":{
-    "task":"Select At inspect_result and edit the two visible li inputs for the cases below. Predict both indicators, start debugging and inspect t2, t3 and t4 at the pause. t0 and t1 must remain unchanged. Continue after each case.",
+    "task":"In Tools → Debugger, select At inspect_result and edit the two visible li inputs for the cases below. Predict both indicators, start debugging and inspect t2, t3 and t4 at the pause. t0 and t1 must remain unchanged. Continue after each case.",
     "hint":"Unsigned carry tests whether the unsigned sum is at least 2^64. Signed overflow tests whether the mathematical signed sum is outside −2^63 to 2^63−1. All four combinations are possible."
   },
   "workedCases":{
