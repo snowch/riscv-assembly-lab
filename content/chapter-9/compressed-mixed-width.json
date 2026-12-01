@@ -1,0 +1,78 @@
+{
+  "id": "compressed-mixed-width",
+  "module": "chapter-9",
+  "title": "Mixed-width compressed instructions",
+  "summary": "Follow actual mixed-length PC and instruction boundaries.",
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "before": [
+    "With C enabled an instruction may occupy two or four bytes; PC advances by the actual instruction length when execution falls through. A four-byte instruction can begin at a two-byte boundary. The assembler may also compress suitable instructions when permitted."
+  ],
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V unprivileged ISA 20240411, C v2.0, Zbb v1.0, V v1.0",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    },
+    {
+      "title": "RISC-V ELF psABI",
+      "url": "https://riscv-non-isa.github.io/riscv-elf-psabi-doc/"
+    }
+  ],
+  "observe": [
+    "t0"
+  ],
+  "result": "t0",
+  "firstRun": "Start actual stepping at linked base A; inspect actual linked bytes/length and actual selected PC.",
+  "firstObservation": "A→A+2→A+6→A+8; t0 7→12→10.",
+  "experiment": {
+    "task": "Edit fresh inputs, then repair invalid C.LI immediate32 with a full-width ADDI. Check actual offsets 4/4/2 and result35.",
+    "hint": "Reject interior halfword A+4 as source breakpoint; do not claim it is a universally illegal CPU target."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Invalid immediate diagnostic",
+      "sourceFile": "compressed-mixed-width-exercise.s",
+      "task": "Repair with full-width ADDI; build and compare actual boundaries."
+    },
+    "repair": {
+      "title": "Deliberate repaired reference",
+      "sourceFile": "compressed-mixed-width-repair.s",
+      "task": "Inspect after repair attempt."
+    }
+  },
+  "track": "required-browser",
+  "caseColumns": [
+    "c.li",
+    "addi",
+    "c.addi",
+    "Expected"
+  ],
+  "cases": [
+    [
+      3,
+      4,
+      -1,
+      6
+    ],
+    [
+      -5,
+      7,
+      2,
+      4
+    ],
+    [
+      31,
+      -16,
+      -32,
+      -17
+    ]
+  ],
+  "integrationGate": "Required genuine compressed C browser execution/stepping and current linked source mapping must requalify final combined runtime; local 9.1 mixed-width UX gate."
+}

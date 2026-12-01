@@ -1,0 +1,70 @@
+{
+  "id": "scalar-vector-add",
+  "module": "chapter-9",
+  "title": "Scalar and vector array addition independent project",
+  "summary": "Repair the vector loop, compare actual equal outputs and guard under scoped targets.",
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "before": [
+    "Write both algorithms against the same inputs. A shorter vector instruction stream is not by itself a hardware speed measurement; memory traffic, bandwidth, vector implementation and workload matter."
+  ],
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V unprivileged ISA 20240411, C v2.0, Zbb v1.0, V v1.0",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    },
+    {
+      "title": "RISC-V ELF psABI",
+      "url": "https://riscv-non-isa.github.io/riscv-elf-psabi-doc/"
+    }
+  ],
+  "observe": [
+    "a3",
+    "t0",
+    "a0",
+    "a1",
+    "a2"
+  ],
+  "result": "a3",
+  "firstRun": "At qualified target compare actual scalar/vector result buffers, completed lengths and guards; repair wrong vsub.",
+  "firstObservation": "Repaired reference all eleven 12, both guards unchanged; actual wrong outputs differ.",
+  "experiment": {
+    "task": "Repair visible vector arithmetic, compare n0/1/5/11/17 with corresponding array sizes and identical count in both loops, including modulo boundary. Explain conceptual 12*n logical bytes and lower bound 12*n/B under explicit assumptions, no measured timing.",
+    "hint": "Compare real output bytes; only actual trace supports instruction count."
+  },
+  "chapterDrafts": {
+    "reference": {
+      "title": "Deliberate reference after attempt",
+      "sourceFile": "scalar-vector-add-reference.s",
+      "externalSource": "scalar-vector-add-reference-linux.s",
+      "task": "Compare after repair."
+    },
+    "blank": {
+      "title": "Optional blank draft",
+      "sourceFile": "scalar-vector-add-blank.s",
+      "task": "Independent blank attempt."
+    }
+  },
+  "track": "advanced-external-candidate",
+  "externalSource": "scalar-vector-add-linux.s",
+  "targetFlags": {
+    "assembler": "-march=rv64gc -mabi=lp64d with visible .option arch,+v",
+    "qemu": "-cpu rv64,v=true,vlen=128,elen=64,vext_spec=v1.0 (also tested VLEN256)"
+  },
+  "integrationGate": "No browser Run unless C qualifies exact scoped extension/OS and actual debugger state. Distinct visible Linux source and qualified external tool workflow only after review; never silently substitute exit or fake Run.",
+  "cases": [
+    0,
+    1,
+    5,
+    11,
+    17
+  ],
+  "logicalTraffic": "12*n bytes, two reads and one write; not cache traffic."
+}
