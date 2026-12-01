@@ -6,7 +6,7 @@ Fourteen browser cases exercised the seven existing drafts at 360 and 768 CSS px
 
 The guarded-scaling replay ran both faults and repairs at 360, 768, 1024 and 1440 CSS px in both themes. All 48 replays of the actual pause measured zero gaps and overflow. With the branch present, the zero-divisor path observed `t2 = 0` and the detail row identified the skipped product. With the branch removed, the actual register readings included `t3 = 1700` and `t2 = 0xffffffffffffffff`. The separate detail captures used the same exact release. [Eight viewport cases](scale-viewport.log) · [Detailed readings and visible hint](screenshots/)
 
-The pinned native runner passed all eight test groups over 48 specified and retained positive inputs, eight faulty inputs and eight repairs. The independent QEMU replay passed those same case groups with the documented external exit harness. All complete teaching source files and original case outcomes are retained. [Pinned xv6 log](xv6.log) · [Independent QEMU log](qemu.log)
+The pinned xv6 runner passed all eight test groups over 48 specified and retained positive inputs, eight faulty inputs and eight repairs. The independent QEMU replay passed those same case groups with the documented external exit harness. All complete teaching source files and original case outcomes are retained. [Pinned xv6 log](xv6.log) · [Independent QEMU log](qemu.log)
 
 ## Replay
 
