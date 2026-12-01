@@ -99,12 +99,14 @@ test("full program uses real xv6 calls, length and return values", async ({page}
   await expect(field(page,"break-exit")).toBeChecked();
   await expect(page.locator(".cm-program-data").first()).toBeVisible();
   if (info.project.name === "desktop") {
+    await openTools(page,"debugger");
     await page.locator("#step").click();
     await expect(field(page,"observation")).toHaveText("Paused at a user instruction.",{timeout:45000});
     await expect(field(page,"pc")).toHaveText(await field(page,"elf-entry").textContent());
     await expect(field(page,"initial-pc")).toHaveText(await field(page,"elf-entry").textContent());
     await capture(page,"entry");
     await page.locator("#stop").click();
+    await page.getByRole("button",{name:"Tools",exact:true}).click();
   }
   await runWrite(page,"Hello, RISC-V!\n",15);
   await expect(field(page,"bytes")).toHaveText("48 65 6c 6c 6f 2c 20 52 49 53 43 2d 56 21 0a");

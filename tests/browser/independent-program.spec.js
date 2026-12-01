@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
-import { fillSource, openTools } from "./editor-helpers.js";
+import { fillSource } from "./editor-helpers.js";
 import { setTheme } from "./theme-control.js";
 
 const reference = await readFile(new URL("../../content/opening/write-your-own-program-reference.s", import.meta.url), "utf8");
@@ -92,7 +92,6 @@ test("blank independent draft and broken sum use separate source, undo and genui
   await openBroken.press("Enter");
   await expect(editor).toBeFocused();
   await expect(source).toHaveValue(broken);
-  await openTools(page,"debugger");
   await page.locator("#step").click();
   await expect(page.locator("#step")).toHaveText("Step instruction", { timeout: 45000 });
   for (let i = 0; i < 4; i++) await page.locator("#step").click();

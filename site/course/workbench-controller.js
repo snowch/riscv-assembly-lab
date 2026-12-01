@@ -397,11 +397,18 @@ export function createWorkbench(
         delete button.dataset.batchDisabled;
       }
     }
-    $("workbench").dataset.referencePaused=String(paused);
+    // The separate broken-sum activity teaches stepping, not the primary
+    // independent result check. Reuse the same approved step action row.
+    if (curriculum && isIndependent() && lesson.referenceComposition) {
+      $("workbench").dataset.referenceShell = activity === "broken-sum" ? "step" : "result";
+      $("workbench").dataset.referenceStart = activity === "broken-sum" ? "step" : "run";
+    }
+    const referenceStep = curriculum && $("workbench").dataset.referenceShell === "step";
+    $("workbench").dataset.referencePaused=String(paused || stepInFlight);
     $("workbench").dataset.referenceActive=String(curriculum);
     if($("workbench").dataset.referenceShell==="result")$("run").textContent=curriculum&&lesson.referenceShell==="result"?"Run to result":"Build & Run";
-    if(curriculum&&lesson.referenceShell==="step"){
-      const primary=paused||lesson.referenceStart==="step"?"step":"debug";
+    if(referenceStep){
+      const primary=paused||stepInFlight||$("workbench").dataset.referenceStart==="step"?"step":"debug";
       for(const id of ["run","debug","step"])$(id).classList.toggle("primary",id===primary);
     } else if($("workbench").dataset.referenceShell){
       for(const id of ["run","debug","step"])$(id).classList.toggle("primary",id==="run");
@@ -412,7 +419,7 @@ export function createWorkbench(
     lineNumbers();
     // During a single chapter step keep the focused control in the tab order.
     // The click guard still rejects a second command until the real pause.
-    const retainedStep = isChapterDraft() && stepInFlight && busy && !paused && !batch;
+    const retainedStep = (isChapterDraft() || referenceStep) && stepInFlight && busy && !paused && !batch;
     $("step").disabled = isHelloOutput() || (!retainedStep && ((busy && !paused) || batch));
     if(retainedStep)$("step").setAttribute("aria-disabled","true");
     else $("step").removeAttribute("aria-disabled");
@@ -843,7 +850,7 @@ export function createWorkbench(
       publishView();
       // The worker sends its snapshot before the paused phase. Only reveal
       // after the latter has rendered real live values, not placeholder rows.
-      if (paused && curriculum && (lesson.referenceShell === "step" ||
+      if (paused && curriculum && ($("workbench").dataset.referenceShell === "step" ||
           (resultRun && resultReached && !resultRevealed))) {
         resultRevealed = resultReached;
         requestAnimationFrame(() => {
@@ -1194,7 +1201,7 @@ export function createWorkbench(
   $("step").addEventListener("click", () => {
     if(batch || (busy&&!paused))return;
     if (paused) {
-      stepInFlight=isChapterDraft();
+      stepInFlight=isChapterDraft() || (curriculum && $("workbench").dataset.referenceShell === "step");
       busy = true;
       paused = false;
       controls();
@@ -1305,9 +1312,9 @@ export function createWorkbench(
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
       event.preventDefault();
-      const referenceStep = curriculum && lesson.referenceShell === "step";
+      const referenceStep = curriculum && $("workbench").dataset.referenceShell === "step";
       const action = referenceStep
-        ? paused || lesson.referenceStart === "step" ? "step" : "debug"
+        ? paused || $("workbench").dataset.referenceStart === "step" ? "step" : "debug"
         : ["meet-the-machine", "source-to-machine", focusLessonId].includes(lesson.id) ? "step" : "run";
       $(action).click();
     }
