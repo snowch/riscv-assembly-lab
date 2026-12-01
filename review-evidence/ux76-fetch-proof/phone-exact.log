@@ -1,0 +1,20 @@
+  ✓  1 [phone] › tests/browser/fetch-reference.spec.js:45:1 › 3.6 actual edited fall-through and independent BNE repair (11.4s)
+  ✓  2 [phone] › tests/browser/fetch-reference.spec.js:67:1 › 3.6 same-source folding and actual invalid/ambiguous selection never present stale model (9.5s)
+FETCH_INVARIANCE {"elf":"deddad2714b1921c07d09b9862d3eeefd0a4b10bd1f2dd8d1e16c62ed6783fc8","pause":1,"afterModel":1,"afterStep":2,"breakpoints":["65556","65576"]}
+  ✓  3 [phone] › tests/browser/fetch-reference.spec.js:96:1 › 3.6 model navigation leaves actual worker ELF, run revision, PC, registers and breakpoints unchanged (6.0s)
+FETCH_FRESH {"branch":"bne","input":[7,5,12],"sum":12,"t4":0,"addPC":"10014","branchPC":"1001c","resultPC":"10028","elf":"c36e2cd5bb746aa5473a5358743c4a649d75144738c695ab292acca7a7b90da6"}
+FETCH_FRESH {"branch":"bne","input":[7,4,12],"sum":11,"t4":1,"addPC":"10014","branchPC":"10024","resultPC":"10028","elf":"471e423dd3222ad501746dc3ff93d36df36807261faed0d77904f55709966d20"}
+FETCH_FRESH {"branch":"bne","input":[0,0,0],"sum":0,"t4":0,"addPC":"10014","branchPC":"1001c","resultPC":"10028","elf":"03e0fa00e44cc3f17d52488a23227f5ea51cc4a3322a7d46e6fe8b459df5fbe5"}
+FETCH_FRESH {"branch":"bne","input":[-4,2,-2],"sum":-2,"t4":0,"addPC":"10014","branchPC":"1001c","resultPC":"10028","elf":"e735b530153d6af9989021542966ebb5ccbd727a7d8492c55e9128b86473258e"}
+FETCH_FRESH {"branch":"bne","input":[-4,2,-1],"sum":-2,"t4":1,"addPC":"10014","branchPC":"10024","resultPC":"10028","elf":"364c79bb79e7eeeb469ff0d666fb25457ae128555096aed0ceca03011a3ee968"}
+FETCH_FRESH {"branch":"bne","input":[2047,1,-2048],"sum":2048,"t4":1,"addPC":"10014","branchPC":"10024","resultPC":"10028","elf":"0a5e0df7f4f9b529c9d2814ea484387f588150f906ae7ff66063961c07038c97"}
+FETCH_FRESH {"branch":"bne","input":[-1,1,0],"sum":0,"t4":0,"addPC":"10014","branchPC":"1001c","resultPC":"10028","elf":"d692ede6c53287cd4f9e458bad10e0b45ce0184027245392e7a075950353b78c"}
+FETCH_FRESH {"branch":"beq","input":[7,5,12],"sum":12,"t4":1,"addPC":"10014","branchPC":"10024","resultPC":"10028","elf":"deddad2714b1921c07d09b9862d3eeefd0a4b10bd1f2dd8d1e16c62ed6783fc8"}
+FETCH_FRESH {"branch":"beq","input":[7,4,12],"sum":11,"t4":0,"addPC":"10014","branchPC":"1001c","resultPC":"10028","elf":"7531a42ce87b40bf4606b5919d83aeb2c3aec980af093166e2a8e7ce1351e650"}
+FETCH_FRESH {"branch":"beq","input":[0,0,0],"sum":0,"t4":1,"addPC":"10014","branchPC":"10024","resultPC":"10028","elf":"65415c482ec777676efa2e99bec2c221cf244926aab319a553886e1214e48d09"}
+FETCH_FRESH {"branch":"beq","input":[-4,2,-2],"sum":-2,"t4":1,"addPC":"10014","branchPC":"10024","resultPC":"10028","elf":"8769fbb667484073d99edb6aca5967c67161168490568d38d7707819fbdb4fc7"}
+FETCH_FRESH {"branch":"beq","input":[-4,2,-1],"sum":-2,"t4":0,"addPC":"10014","branchPC":"1001c","resultPC":"10028","elf":"b5bb3842e198ddbbd7211be28d6d4c57252261757c74a412d1f3ff1c00508d38"}
+FETCH_FRESH {"branch":"beq","input":[2047,1,-2048],"sum":2048,"t4":0,"addPC":"10014","branchPC":"1001c","resultPC":"10028","elf":"511d523272fbca2e3c7f59cde6c9e43d6c93f19ea84c7b91ff90e6e5a96f0ddb"}
+  ✓  4 [phone] › tests/browser/fetch-reference.spec.js:115:1 › 3.6 all fresh independent BNE and unchanged BEQ variants execute actual register and PC paths (1.1m)
+  ✓  5 [phone] › tests/browser/fetch-reference.spec.js:147:2 › 3.6 fresh preparation cancellation › Stop retires actual preparation, preserves newest complete source and fresh restart (6.2s)
+  5 passed (1.7m)
