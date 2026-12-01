@@ -1,0 +1,21 @@
+
+Running 3 tests using 1 worker
+
+(node:822302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:822302) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+LDST {"name":"starter","symbol":"11000","pc":["0x0000000000010008","0x000000000001000c","0x0000000000010010"],"words":["82b303","62b823"],"value":"0x1122334455667788","after":[{"id":"guard","address":"0x0000000000011000","bytes":[8,7,6,5,4,3,2,1]},{"id":"source","address":"0x0000000000011008","bytes":[136,119,102,85,68,51,34,17]},{"id":"destination","address":"0x0000000000011010","bytes":[136,119,102,85,68,51,34,17]}]}
+LDST {"name":"visible offset edit","symbol":"11000","pc":["0x0000000000010008","0x000000000001000c","0x0000000000010010"],"words":["2b303","62b823"],"value":"0x0102030405060708","after":[{"id":"guard","address":"0x0000000000011000","bytes":[8,7,6,5,4,3,2,1]},{"id":"source","address":"0x0000000000011008","bytes":[136,119,102,85,68,51,34,17]},{"id":"destination","address":"0x0000000000011010","bytes":[8,7,6,5,4,3,2,1]}]}
+LDST {"name":"independent ff","symbol":"11000","pc":["0x000000000001000c","0x0000000000010010","0x0000000000010014"],"words":["2b303","62b423"],"value":"0x00000000000000ff","after":[{"id":"guard","address":"0x0000000000011000","bytes":[8,7,6,5,4,3,2,1]},{"id":"source","address":"0x0000000000011008","bytes":[255,0,0,0,0,0,0,0]},{"id":"destination","address":"0x0000000000011010","bytes":[255,0,0,0,0,0,0,0]}]}
+LDST {"name":"independent negative bit pattern","symbol":"11000","pc":["0x000000000001000c","0x0000000000010010","0x0000000000010014"],"words":["2b303","62b423"],"value":"0x8000000000000001","after":[{"id":"guard","address":"0x0000000000011000","bytes":[8,7,6,5,4,3,2,1]},{"id":"source","address":"0x0000000000011008","bytes":[1,0,0,0,0,0,0,128]},{"id":"destination","address":"0x0000000000011010","bytes":[1,0,0,0,0,0,0,128]}]}
+LDST {"name":"independent zero","symbol":"11000","pc":["0x000000000001000c","0x0000000000010010","0x0000000000010014"],"words":["2b303","62b423"],"value":"0x0000000000000000","after":[{"id":"guard","address":"0x0000000000011000","bytes":[8,7,6,5,4,3,2,1]},{"id":"source","address":"0x0000000000011008","bytes":[0,0,0,0,0,0,0,0]},{"id":"destination","address":"0x0000000000011010","bytes":[0,0,0,0,0,0,0,0]}]}
+LDST {"name":"signed negative offset","symbol":"11000","pc":["0x000000000001000c","0x0000000000010010","0x0000000000010014"],"words":["ff82b303","62b023"],"value":"0x1122334455667788","after":[{"id":"guard","address":"0x0000000000011000","bytes":[8,7,6,5,4,3,2,1]},{"id":"source","address":"0x0000000000011008","bytes":[136,119,102,85,68,51,34,17]},{"id":"destination","address":"0x0000000000011010","bytes":[136,119,102,85,68,51,34,17]}]}
+LDST {"name":"relocated linked symbol","symbol":"11010","pc":["0x0000000000010008","0x000000000001000c","0x0000000000010010"],"words":["82b303","62b823"],"value":"0x1122334455667788","after":[{"id":"guard","address":"0x0000000000011010","bytes":[8,7,6,5,4,3,2,1]},{"id":"source","address":"0x0000000000011018","bytes":[136,119,102,85,68,51,34,17]},{"id":"destination","address":"0x0000000000011020","bytes":[136,119,102,85,68,51,34,17]}]}
+  ✓  1 [desktop] › tests/browser/chapter4-ldst-worker.spec.js:60:1 › 4.2 production worker reports real linked LD and SD snapshots (32.5s)
+DISTINCT_WIDTH {"word":"82a303","pc":"0x0000000000010008","actualAfterStep":"0x0000000055667788"}
+  ✓  2 [desktop] › tests/browser/chapter4-ldst-worker.spec.js:119:1 › 4.2 the generic production step still executes a different load width (5.9s)
+WATCH_LIMITS {"hasDataSymbol":false,"fallback":{"id":"fallback","address":"0x0000000000011008","bytes":[136,119,102,85,68,51,34,17]},"outside":{"id":"outside","address":"0xfffffffffffffff8","bytes":[null,null,null,null,null,null,null,null]},"actualAfterStep":"0x1122334455667788"}
+  ✓  3 [desktop] › tests/browser/chapter4-ldst-worker.spec.js:140:1 › 4.2 production worker reports watch limits and the absent-symbol fallback (6.4s)
+
+  3 passed (46.0s)
