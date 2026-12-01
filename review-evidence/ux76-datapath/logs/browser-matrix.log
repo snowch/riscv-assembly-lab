@@ -1,0 +1,53 @@
+
+Running 11 tests using 1 worker
+
+(node:816416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:816416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+DATAPATH {"label":"360 light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"stacked","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   1 [desktop] › tests/browser/datapath-reference.spec.js:51:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 360 light (11.9s)
+DATAPATH {"label":"360 dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"stacked","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   2 [desktop] › tests/browser/datapath-reference.spec.js:51:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 360 dark (10.7s)
+DATAPATH {"label":"768 light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"wide","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   3 [desktop] › tests/browser/datapath-reference.spec.js:51:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 768 light (10.7s)
+DATAPATH {"label":"768 dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"wide","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   4 [desktop] › tests/browser/datapath-reference.spec.js:51:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 768 dark (11.1s)
+DATAPATH {"label":"1024 light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"wide","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   5 [desktop] › tests/browser/datapath-reference.spec.js:51:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 1024 light (10.8s)
+DATAPATH {"label":"1024 dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"wide","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   6 [desktop] › tests/browser/datapath-reference.spec.js:51:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 1024 dark (11.0s)
+DATAPATH {"label":"1440 light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"wide","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   7 [desktop] › tests/browser/datapath-reference.spec.js:51:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 1440 light (11.1s)
+DATAPATH {"label":"1440 dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"wide","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   8 [desktop] › tests/browser/datapath-reference.spec.js:51:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 1440 dark (11.0s)
+  ✓   9 [desktop] › tests/browser/datapath-reference.spec.js:158:1 › 3.7 actual edited LD offsets, separate BNE repair, stale source and exact export (18.9s)
+  ✘  10 [desktop] › tests/browser/datapath-reference.spec.js:203:3 › 3.7 fresh preparation cancellation and undo with reduced motion › cancel actual preparation, step an edit, restore and undo without stale readings (5.4s)
+(node:818497) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:818497) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  11 [desktop] › tests/browser/datapath-reference.spec.js:254:1 › 3.7 actual saved release steps offline with a non-file-backed data label (11.8s)
+
+
+  1) [desktop] › tests/browser/datapath-reference.spec.js:203:3 › 3.7 fresh preparation cancellation and undo with reduced motion › cancel actual preparation, step an edit, restore and undo without stale readings
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      231 |     await id(page,"fetch-next").press("Enter");
+      232 |     await expect(id(page,"fetch-stage-content")).toContainText("Predicted low 64 bits 11");
+    > 233 |     expect(await page.evaluate(()=>matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
+          |                                                                                             ^
+      234 |     expect(await id(page,"datapath-diagram").evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0);
+      235 |     await id(page,"fetch-next").press("Enter");
+      236 |     await id(page,"fetch-return-step").press("Enter");
+        at /workspace/riscv-chapter-iii/tests/browser/datapath-reference.spec.js:233:93
+
+    Error Context: test-results/datapath-reference-3-7-fre-d9aeb-undo-without-stale-readings-desktop/error-context.md
+
+  1 failed
+    [desktop] › tests/browser/datapath-reference.spec.js:203:3 › 3.7 fresh preparation cancellation and undo with reduced motion › cancel actual preparation, step an edit, restore and undo without stale readings
+  10 passed (2.1m)

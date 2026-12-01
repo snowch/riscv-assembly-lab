@@ -1,0 +1,40 @@
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":12,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10030 inspect_result 10034 t3 12 t4 12 t5 1
+xv6 {"a":7,"b":4,"data":12,"sum":11,"loaded":12,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10028 inspect_result 10034 t3 11 t4 12 t5 0
+✔ specified datapath worked programs observe ADD, LD and both BEQ paths (6292.455682ms)
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":19,"result":0,"offset":16} beq ADD PC 1001c LD PC 10020 data address 11010 memory 13 branch next PC 10028 inspect_result 10034 t3 12 t4 19 t5 0
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":23,"result":0,"base":8,"offset":-8} beq ADD PC 1001c LD PC 10020 data address 11000 memory 17 branch next PC 10028 inspect_result 10034 t3 12 t4 23 t5 0
+✔ edited LD uses positive and negative offsets and actual linked data (5226.022789ms)
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":12,"result":0} bne ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10028 inspect_result 10034 t3 12 t4 12 t5 0
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":12,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10030 inspect_result 10034 t3 12 t4 12 t5 1
+xv6 {"a":7,"b":4,"data":12,"sum":11,"loaded":12,"result":1} bne ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10030 inspect_result 10034 t3 11 t4 12 t5 1
+xv6 {"a":7,"b":4,"data":12,"sum":11,"loaded":12,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10028 inspect_result 10034 t3 11 t4 12 t5 0
+xv6 {"a":-4,"b":2,"data":-2,"sum":-2,"loaded":-2,"result":0} bne ADD PC 1001c LD PC 10020 data address 11008 memory fffffffffffffffe branch next PC 10028 inspect_result 10034 t3 -2 t4 -2 t5 0
+xv6 {"a":-4,"b":2,"data":-2,"sum":-2,"loaded":-2,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory fffffffffffffffe branch next PC 10030 inspect_result 10034 t3 -2 t4 -2 t5 1
+xv6 {"a":-4,"b":2,"data":-1,"sum":-2,"loaded":-1,"result":1} bne ADD PC 1001c LD PC 10020 data address 11008 memory ffffffffffffffff branch next PC 10030 inspect_result 10034 t3 -2 t4 -1 t5 1
+xv6 {"a":-4,"b":2,"data":-1,"sum":-2,"loaded":-1,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory ffffffffffffffff branch next PC 10028 inspect_result 10034 t3 -2 t4 -1 t5 0
+xv6 {"a":0,"b":0,"data":0,"sum":0,"loaded":0,"result":0} bne ADD PC 1001c LD PC 10020 data address 11008 memory 0 branch next PC 10028 inspect_result 10034 t3 0 t4 0 t5 0
+xv6 {"a":0,"b":0,"data":0,"sum":0,"loaded":0,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory 0 branch next PC 10030 inspect_result 10034 t3 0 t4 0 t5 1
+xv6 {"a":2047,"b":1,"data":2049,"sum":2048,"loaded":2049,"result":1} bne ADD PC 1001c LD PC 10020 data address 11008 memory 801 branch next PC 10030 inspect_result 10034 t3 2048 t4 2049 t5 1
+xv6 {"a":2047,"b":1,"data":2049,"sum":2048,"loaded":2049,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory 801 branch next PC 10028 inspect_result 10034 t3 2048 t4 2049 t5 0
+✔ BNE repair succeeds on all fresh inputs and unchanged BEQ fails every case (29146.676678ms)
+✔ invalid load operand is rejected by the actual assembler (44.015993ms)
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":12,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10030 inspect_result 10034 t3 12 t4 12 t5 1
+xv6 {"a":7,"b":4,"data":12,"sum":11,"loaded":12,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10028 inspect_result 10034 t3 11 t4 12 t5 0
+xv6 {"a":3,"b":6,"data":9,"sum":9,"loaded":9,"result":0} bne ADD PC 1001c LD PC 10020 data address 11008 memory 9 branch next PC 10028 inspect_result 10034 t3 9 t4 9 t5 0
+xv6 {"a":3,"b":6,"data":9,"sum":9,"loaded":9,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory 9 branch next PC 10030 inspect_result 10034 t3 9 t4 9 t5 1
+xv6 {"a":3,"b":6,"data":8,"sum":9,"loaded":8,"result":1} bne ADD PC 1001c LD PC 10020 data address 11008 memory 8 branch next PC 10030 inspect_result 10034 t3 9 t4 8 t5 1
+xv6 {"a":3,"b":6,"data":8,"sum":9,"loaded":8,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory 8 branch next PC 10028 inspect_result 10034 t3 9 t4 8 t5 0
+xv6 {"a":-7,"b":2,"data":-5,"sum":-5,"loaded":-5,"result":0} bne ADD PC 1001c LD PC 10020 data address 11008 memory fffffffffffffffb branch next PC 10028 inspect_result 10034 t3 -5 t4 -5 t5 0
+xv6 {"a":-7,"b":2,"data":-5,"sum":-5,"loaded":-5,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory fffffffffffffffb branch next PC 10030 inspect_result 10034 t3 -5 t4 -5 t5 1
+xv6 {"a":0,"b":0,"data":1,"sum":0,"loaded":1,"result":1} bne ADD PC 1001c LD PC 10020 data address 11008 memory 1 branch next PC 10030 inspect_result 10034 t3 0 t4 1 t5 1
+xv6 {"a":0,"b":0,"data":1,"sum":0,"loaded":1,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory 1 branch next PC 10028 inspect_result 10034 t3 0 t4 1 t5 0
+✔ 3.8 fresh model predictions agree with actual BNE and wrong BEQ instruction boundaries (24021.064579ms)
+✔ datapath linked initial word requires the supported file-backed data section (2162.99383ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 67120.374232

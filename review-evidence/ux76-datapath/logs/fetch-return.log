@@ -1,0 +1,17 @@
+
+Running 4 tests using 1 worker
+
+(node:815250) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:815250) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FETCH_RETURN {"width":360,"height":800,"theme":"light","keyboard":false,"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"pauseBefore":1,"pauseReturned":1,"pauseAfter":2,"pcAfter":"65560"}
+  ✓  1 [desktop] › tests/browser/fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 360 light (7.2s)
+FETCH_RETURN {"width":360,"height":800,"theme":"dark","keyboard":true,"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"pauseBefore":1,"pauseReturned":1,"pauseAfter":2,"pcAfter":"65560"}
+  ✓  2 [desktop] › tests/browser/fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 360 dark (6.7s)
+FETCH_RETURN {"width":768,"height":1024,"theme":"light","keyboard":false,"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"pauseBefore":1,"pauseReturned":1,"pauseAfter":2,"pcAfter":"65560"}
+  ✓  3 [desktop] › tests/browser/fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 768 light (5.4s)
+FETCH_RETURN {"width":768,"height":1024,"theme":"dark","keyboard":true,"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"pauseBefore":1,"pauseReturned":1,"pauseAfter":2,"pcAfter":"65560"}
+  ✓  4 [desktop] › tests/browser/fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 768 dark (6.1s)
+
+  4 passed (26.7s)
