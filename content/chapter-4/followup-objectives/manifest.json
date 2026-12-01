@@ -1,0 +1,58 @@
+{
+  "status": "authored only; no route activation",
+  "spec": "https://github.com/snowch/riscv-assembly-lab/issues/76#issuecomment-7301037872",
+  "followups": [
+    {
+      "id": "exclusive-count",
+      "unit": "4.5",
+      "legacyObjective": "counting-up",
+      "copy": "The bound is exclusive. Test the counter before the body, even on the first visit. Count from zero to (but excluding) n, accumulating each counter value. This counting-only exercise reads no array memory; the primary 4.5 array exercise and bound tests remain unchanged.",
+      "sourceFile": "exclusive-count.s",
+      "inputs": [
+        "t0"
+      ],
+      "results": [
+        "t2",
+        "t1"
+      ],
+      "cases": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "5",
+          "10",
+          "5"
+        ],
+        [
+          "8",
+          "28",
+          "8"
+        ]
+      ],
+      "faults": [
+        {
+          "sourceFile": "exclusive-count-wrong-inclusive.s",
+          "inputs": [
+            "0"
+          ]
+        },
+        {
+          "sourceFile": "exclusive-count-wrong-inclusive.s",
+          "inputs": [
+            "5"
+          ]
+        }
+      ],
+      "oldCaseDisposition": "Preserve all four exact old counting-up cases and final counter/input checks.",
+      "integration": "Optional secondary existing unit draft/project, complete editable source expanded; no extra route or shared controller. Actual Run to result, t2/t1 and preserved t0, actual branch path."
+    }
+  ]
+}

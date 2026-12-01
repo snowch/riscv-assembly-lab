@@ -1,0 +1,60 @@
+{
+  "status": "authored only; no route activation",
+  "spec": "https://github.com/snowch/riscv-assembly-lab/issues/76#issuecomment-7301037872",
+  "followups": [
+    {
+      "id": "helper-stdout",
+      "unit": "5.1",
+      "legacyObjective": "complete-assembly-program",
+      "copy": "A complete program can call a local helper, write actual bytes using xv6 write, return to its caller and exit. JAL saves the return address in ra; RET uses it. Keep the count consistent with the visible message. Even an empty write returns; a one-byte write does not add a newline.",
+      "sourceFile": "helper-stdout.s",
+      "cases": [
+        {
+          "id": "starter",
+          "sourceFile": "helper-stdout.s",
+          "count": 10,
+          "expectedStdout": "Lab ready\n",
+          "technicalRegressionOnly": false
+        },
+        {
+          "id": "same-length",
+          "sourceFile": "helper-stdout-same-length.s",
+          "count": 10,
+          "expectedStdout": "Code runs\n",
+          "technicalRegressionOnly": false
+        },
+        {
+          "id": "empty",
+          "sourceFile": "helper-stdout-empty.s",
+          "count": 0,
+          "expectedStdout": "",
+          "technicalRegressionOnly": false
+        },
+        {
+          "id": "one-byte",
+          "sourceFile": "helper-stdout-one-byte.s",
+          "count": 1,
+          "expectedStdout": "A",
+          "technicalRegressionOnly": false
+        },
+        {
+          "id": "old-technical",
+          "sourceFile": "helper-stdout-old-technical.s",
+          "count": 11,
+          "expectedStdout": "Trip ready\n",
+          "technicalRegressionOnly": true
+        }
+      ],
+      "faults": [
+        {
+          "sourceFile": "helper-stdout-wrong-short.s",
+          "case": "starter",
+          "actualExpectedStdout": "Lab ready",
+          "actualCount": 9
+        }
+      ],
+      "oldCaseDisposition": "Old 11-byte Trip ready line retained as technical regression only; trip narrative not primary learner content.",
+      "integration": "Secondary existing 5.1 draft/project; primary existing leaf exercise unchanged. Actual jal/ra/ret/PC, real stdout and completion, explicit editable/exported source; no hidden wrapper or route. Open through approved existing mechanism only after local UX review."
+    }
+  ]
+}
