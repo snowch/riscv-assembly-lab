@@ -7,7 +7,7 @@ import { placeReferenceAction, revealReferenceFeedback } from "../course/referen
 import { createExecutionContext } from "./context-view.js";
 
 // These views retain the editor and inspector DOM, including their scroll state.
-export function createPlaygroundLayout(copy) {
+export function createPlaygroundLayout(copy, { standalone = false } = {}) {
   const $ = (id) => document.getElementById(id);
   const root = $("workbench"),
     workspace = root.querySelector(".workspace"),
@@ -64,6 +64,8 @@ export function createPlaygroundLayout(copy) {
   right.id = "workspace-inspect-panel";
   let unified = null;
   let lastFeedback = null;
+  let referenceActive = false, presentedPause = false;
+  let restoreReference = [];
   let debugActivation = false;
   let selected = "code",
     lastLeft = "code",
@@ -410,6 +412,9 @@ export function createPlaygroundLayout(copy) {
   }
   function update(view) {
     const changedContext = lastContext !== view.context;
+    const compact = standalone && view.context.kind === "program";
+    setReference(compact);
+    if (changedContext || view.build !== lastBuild || ["Stopped","Error","Finished","No snapshot"].includes(view.badge)) presentedPause = false;
     if (changedContext) {
       lastBuild = null;
       buildSource = null;
@@ -426,7 +431,8 @@ export function createPlaygroundLayout(copy) {
     renderSource(view);
     renderInstructions(changedContext || buildChanged);
     filterRegisters();
-    execution.update(view);
+    execution.update(view, compact);
+    if (!compact) return;
     $("run").classList.toggle("primary", !view.paused);
     $("step").classList.toggle("primary", view.paused);
     if (view.paused && debugActivation && [document.body, $("debug")].includes(document.activeElement)) {
@@ -435,9 +441,11 @@ export function createPlaygroundLayout(copy) {
     if (view.paused || ["Stopped", "Error", "Finished", "No snapshot"].includes(view.badge)) debugActivation = false;
     const feedback = view.paused ? view.pauseId : view.badge;
     const completed = view.paused || ["Finished", "Error", "No snapshot"].includes(view.badge);
-    if (completed && !view.stale && feedback !== lastFeedback && $("workspace-tools-dock").hidden) {
+    const firstPause = view.paused && !presentedPause;
+    if (view.paused) presentedPause = true;
+    if (completed && (!view.paused || firstPause) && !view.stale && feedback !== lastFeedback && $("workspace-tools-dock").hidden) {
       requestAnimationFrame(() => {
-        if (lastFeedback !== feedback || lastView.stale || !$("workspace-tools-dock").hidden) return;
+        if (!referenceActive || lastFeedback !== feedback || lastView.stale || !$("workspace-tools-dock").hidden) return;
         revealReferenceFeedback($(view.paused ? "step" : "run"), root.querySelector(".phone-observation"), $("source-editor"));
       });
     }
@@ -473,19 +481,40 @@ export function createPlaygroundLayout(copy) {
     },
   });
   unified = createUnifiedDock(root, { program, inspector: right, copy });
-  root.classList.add("playground-reference");
+  // The shared layout also serves lesson workbenches and existing project
+  // types. Only a standalone complete program opts into this composition.
+  // Move the same nodes (no duplicate controls) and restore them on a switch.
   const toolbar = root.querySelector(".build-toolbar");
   const header = code.querySelector(".panel-heading");
-  header.append(toolbar.querySelector(".workspace-tools"));
-  const identity = toolbar.querySelector(".workspace-identity");
-  workspace.after(identity, code.querySelector(".editor-footer"), code.querySelector(".lab-help"));
-  placeReferenceAction($("source-editor"), toolbar);
-  toolbar.append($("snapshot-note"));
-  $("debug").addEventListener("click", () => { debugActivation = true; });
-  // Workbench events can select a tab during execution. Only an explicit
-  // Tools action should expand the advanced inspector on the Playground.
+  function moveForReference(node, move) {
+    const anchor = document.createComment("original playground control position");
+    node.before(anchor);
+    move(node);
+    restoreReference.push(() => anchor.replaceWith(node));
+  }
+  function setReference(active) {
+    if (active === referenceActive) return;
+    referenceActive = active;
+    root.classList.toggle("playground-reference", active);
+    lastFeedback = null;
+    presentedPause = debugActivation = false;
+    if (active) {
+      moveForReference(toolbar.querySelector(".workspace-tools"), node => header.append(node));
+      moveForReference(toolbar.querySelector(".workspace-identity"), node => workspace.after(node));
+      moveForReference(code.querySelector(".editor-footer"), node => root.querySelector(".workspace-identity").after(node));
+      moveForReference(code.querySelector(".lab-help"), node => root.querySelector(".editor-footer").after(node));
+      moveForReference(toolbar, node => placeReferenceAction($("source-editor"), node));
+      moveForReference($("snapshot-note"), node => toolbar.append(node));
+    } else {
+      for (const restore of restoreReference.reverse()) restore();
+      restoreReference = [];
+      $("run").classList.add("primary");
+      $("step").classList.remove("primary");
+    }
+  }
+  $("debug").addEventListener("click", () => { if (referenceActive) debugActivation = true; });
   root.addEventListener("workbench:inspect", (event) => {
-    if ($("workspace-tools-dock").hidden) event.stopImmediatePropagation();
+    if (referenceActive && $("workspace-tools-dock").hidden) event.stopImmediatePropagation();
   }, { capture: true });
   select("code");
   return {

@@ -19,7 +19,9 @@ export function createExecutionContext(
   route.after(observation);
   const outcome = observation.querySelector("#playground-outcome-details");
   const outputPreview = observation.querySelector("#playground-output-preview");
-  observation.querySelector(".observation-heading").prepend(document.getElementById("state-badge"));
+  const badge = document.getElementById("state-badge");
+  const badgePosition = document.createComment("original status badge position");
+  badge.before(badgePosition);
   outcome.addEventListener("click", () => inspectOutcome(outcome.dataset.tab));
   document
     .getElementById("phone-show-registers")
@@ -34,7 +36,13 @@ export function createExecutionContext(
       guide.querySelector("summary").focus({ preventScroll: true });
     });
   let kind = null;
-  function update(view) {
+  let compactPreviously = false;
+  function update(view, compact = false) {
+    if (compact !== compactPreviously) {
+      if (compact) observation.querySelector(".observation-heading").prepend(badge);
+      else badgePosition.after(badge);
+      compactPreviously = compact;
+    }
     const e = copy.execution,
       o = copy.observation;
     if (kind !== view.context.kind) {
@@ -81,10 +89,10 @@ export function createExecutionContext(
     }
     const moment = document.getElementById("phone-observation-moment"),
       next = document.getElementById("phone-observation-next");
-    const failed = ["Error", "Could not start", "No snapshot"].includes(view.badge);
-    const stopped = view.badge === "Stopped";
-    const showReadings = !stopped && !failed && view.state;
-    const output = view.context.kind === "program" && !view.stale && !stopped && !failed
+    const failed = compact && ["Error", "Could not start", "No snapshot"].includes(view.badge);
+    const stopped = compact && view.badge === "Stopped";
+    const showReadings = (!compact || (!view.stale && !stopped && !failed)) && view.state;
+    const output = compact && !view.stale && !stopped && !failed
       ? view.output : "";
     const previewLimit = 240;
     outputPreview.hidden = !output;
@@ -92,7 +100,8 @@ export function createExecutionContext(
     outcome.hidden = !failed && !output;
     outcome.dataset.tab = failed ? "diagnostics" : "output";
     outcome.textContent = failed ? "Build and execution messages" : "Full output";
-    moment.textContent = failed ? "No current result. Check the build and execution messages."
+    moment.textContent = compact && view.stale ? "Source changed. Run again to observe the current program."
+      : failed ? "No current result. Check the build and execution messages."
       : stopped ? "Run stopped. Start again to make a fresh observation."
       : !view.state
       ? view.context.kind === "program"
@@ -107,7 +116,7 @@ export function createExecutionContext(
             : view.busy
               ? o.duringRun
               : view.observationWhen;
-    moment.hidden = view.paused && moment.textContent === document.getElementById("run-status").textContent;
+    moment.hidden = compact && view.paused && moment.textContent === document.getElementById("run-status").textContent;
     const instruction =
       view.pc &&
       view.build?.allInstructions.find(

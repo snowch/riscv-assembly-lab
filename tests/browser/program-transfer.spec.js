@@ -420,16 +420,27 @@ test("Playground reference labels stale state and exposes current build errors w
   await expect(page.locator("#snapshot-note")).toBeVisible();
   await expect(page.locator("#state-badge")).toHaveText("Stopped", {timeout: 45000});
   await expect(page.locator(playgroundResult)).toHaveText("—");
+  await expect(page.locator("#phone-observation-moment")).toHaveText("Source changed. Run again to observe the current program.");
+  await page.screenshot({path:".artifacts/playground-correction-stale.png"});
   await fillSource(page, ".invalid_directive\n" + edited);
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Error", {timeout: 45000});
   await expect(page.locator("#workspace-tools-dock")).toBeHidden();
   await expect(page.locator(playgroundSummary)).toContainText("No current result");
   await expect(page.locator(playgroundResult)).toHaveText("—");
-  await page.getByRole("button", {name: "Build and execution messages"}).click();
+  await page.screenshot({path:".artifacts/playground-correction-error.png"});
+  await page.getByRole("button", {name: "Build and execution messages"}).press("Enter");
   await expect(page.locator("#diagnostic-lines")).toContainText("invalid_directive");
   await expect(page.locator("#tab-diagnostics")).toBeFocused();
+  const diagnostic = page.locator(".diagnostic-link").first();
+  await expect(diagnostic).toBeVisible();
+  await diagnostic.press("Enter");
+  await expect(page.locator(".cm-content")).toBeFocused();
+  await page.screenshot({path:".artifacts/playground-correction-diagnostic-focus.png"});
   await fillSource(page, edited);
+  if(await page.locator(toolsToggle).getAttribute("aria-expanded")==="true") await page.locator(toolsToggle).click();
+  await page.locator("#run").click();
+  await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
   await actions(page);
   const file = page.waitForEvent("download");
   await page.locator("#export-project").click();
@@ -480,4 +491,51 @@ test.describe("Playground preparation cancellation", () => {
     await expect(page.locator("#state-badge")).toHaveText("Finished", {timeout: 45000});
     await expect(page.locator("#playground-output-preview")).toHaveJSProperty("textContent", "New playground output\n");
   });
+});
+
+
+// The scope follows the complete project, not the shared workbench or the
+// entire standalone route. A genuine distant jump must scroll the editor
+// only on the second Step, when the first paused result is already visible.
+test("complete Playground stepping preserves outer scroll and scope across project switches",async({page},info)=>{
+  test.setTimeout(120000);
+  await page.goto("/playground/");
+  await expect(page.locator("#workbench")).not.toHaveClass(/playground-reference/);
+  const source=".option norvc\n.text\n.globl _start\n_start:\n    j last\n"+"    addi t0,t0,1\n".repeat(70)+"last:\n    addi t1,t1,1\n    li a0,0\n    li a7,2\n    ecall\n";
+  await importFile(page,"distant.s",Buffer.from(source));
+  await page.locator("#import-project-name").fill("Distant source");
+  await page.getByRole("button",{name:"Open imported project"}).click();
+  await expect(page.locator("#workbench")).toHaveClass(/playground-reference/);
+  if(await page.locator(toolsToggle).getAttribute("aria-expanded")==="true") await page.locator(toolsToggle).click();
+  await page.locator("#step").click();
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+  await expect.poll(async()=>{
+    const geometry=await playgroundGeometry(page);
+    return geometry.actionVisible&&geometry.feedbackVisible;
+  }).toBe(true);
+  const initial=await page.evaluate(()=>scrollY);
+  await page.locator("#step").press("Enter");
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+  await expect.poll(()=>page.locator(".cm-scroller").evaluate(el=>el.scrollTop)).toBeGreaterThan(100);
+  await expect(page.locator("#step-location")).toContainText("source line 77");
+  expect(await page.evaluate(()=>scrollY)).toBe(initial);
+  await expect(page.locator("#step")).toBeFocused();
+  await expect(page.locator("#workspace-tools-dock")).toBeHidden();
+  console.log("PLAYGROUND_DISTANT",JSON.stringify({project:info.project.name,outerBefore:initial,outerAfter:await page.evaluate(()=>scrollY),editorScroll:await page.locator(".cm-scroller").evaluate(el=>el.scrollTop)}));
+  await page.screenshot({path:".artifacts/playground-distant-"+info.project.name+".png"});
+  await page.locator("#step").press("Enter");
+  await expect(page.locator("#phone-observation-next")).toContainText(/Next: (?:li|addi)/);
+  expect(await page.evaluate(()=>scrollY)).toBe(initial);
+  await page.locator("#stop").click();
+  await expect(page.locator("#phone-observation-moment")).toContainText("Run stopped");
+  await actions(page);
+  await page.locator("#project-picker").selectOption({label:"Register addition"});
+  await expect(page.locator("#workbench")).not.toHaveClass(/playground-reference/);
+  await expect(page.locator("#state-badge")).toBeVisible();
+  await actions(page);
+  await page.locator("#project-picker").selectOption({label:"Distant source"});
+  await expect(page.locator("#workbench")).toHaveClass(/playground-reference/);
+  await expect(page.locator("#source")).toHaveValue(source);
+  await expect(page.locator(".build-toolbar")).toHaveCount(1);
+  await expect(page.locator(".run-actions .primary")).toHaveCount(1);
 });
