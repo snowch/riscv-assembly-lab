@@ -154,6 +154,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await page.locator("#download-update").click();
     await expect(page.locator("#version-status")).toContainText("Downloaded and ready",{timeout:120000});
     await context.setOffline(true);
+    console.log("OFFLINE_JOURNEY downloaded and disconnected");
     await page.goto(base+"/");
     const catalogue=await page.evaluate(()=>fetch("./course/catalog.json").then(r=>r.json()));
     expect(catalogue.slice(0,8).map(x=>x.id)).toEqual(sequence);
@@ -162,9 +163,11 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     for(const id of sequence){
       await expect(page).toHaveURL(new RegExp(`/lessons/${id}/$`));
       const toggle=await menu(page,id);await toggle.press("Escape");
+      console.log("OFFLINE_JOURNEY opening",id);
       await next(page).click();
     }
     await expect(page).toHaveURL(/\/lessons\/read-bits\/$/);
+    console.log("OFFLINE_JOURNEY", "read-bits");
     await expect(page.locator("#scratch-hex")).toHaveText("0x2A");
     await page.locator("#run").click();
     await expect(page.locator("#runner-intro")).toBeVisible();
@@ -174,9 +177,11 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/one-pattern-two-readings\/$/);
+    console.log("OFFLINE_JOURNEY", "one-pattern-two-readings");
     await expect(page.locator("#scratch-hex")).toHaveText("0x05");
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/add-subtract\/$/);
+    console.log("OFFLINE_JOURNEY", "add-subtract");
     await chooseChapterBreakpoint(page,"chapter-breakpoint");
     await startChapterActivity(page);
     await expect(page.locator('[data-number-register="t2"] [data-read="hex"]')).toHaveText("0x000000000000000c",{timeout:45000});
@@ -184,6 +189,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/carry-overflow\/$/);
+    console.log("OFFLINE_JOURNEY", "carry-overflow");
     await chooseChapterBreakpoint(page,"chapter-breakpoint");
     await startChapterActivity(page);
     await expect(page.locator('[data-number-register="t3"] [data-read="unsigned"]')).toHaveText("1",{timeout:45000});
@@ -193,6 +199,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     for (const [id,register,expected] of [["word-results","t2","0xffffffff80000000"],["change-selected-bits","t4","0x0000000000000091"],["shift-and-sign","t4","0xfffffffffffffffe"],["compare-same-bits","t2","0x0000000000000001"]]) {
       await next(page).click();
       await expect(page).toHaveURL(new RegExp(`/lessons/${id}/$`));
+      console.log("OFFLINE_JOURNEY",id);
       await chooseChapterBreakpoint(page,"chapter-breakpoint");
       await startChapterActivity(page);
       await expect(page.locator(`[data-result-register="${register}"] [data-read="hex"]`)).toHaveText(expected,{timeout:45000});
@@ -200,11 +207,13 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
       await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
     }
     await next(page).click();await expect(page).toHaveURL(/\/lessons\/branch-next-pc\/$/);
+    console.log("OFFLINE_JOURNEY", "branch-next-pc");
     await startChapterActivity(page);await expect(page.locator("#branch-diagram")).toBeVisible({timeout:45000});
     await page.locator("#step").click();await expect(page.locator("#branch-outcome")).toHaveText("Observed fall-through path.",{timeout:45000});
     await page.locator("#continue").click();await expect(page.locator("#branch-result-signed")).toHaveText("5",{timeout:45000});
     await page.locator("#continue").click();await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
     await next(page).click();await expect(page).toHaveURL(/\/lessons\/jump-next-pc\/$/);
+    console.log("OFFLINE_JOURNEY", "jump-next-pc");
     await startChapterActivity(page);await expect(page.locator("#arithmetic-step-rows tr")).toHaveCount(1,{timeout:45000});
     for(let i=0;i<5;i++){await page.locator("#step").click();await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});}
     await expect(page.locator('[data-result-register="t2"] [data-read="signed"]')).toHaveText("10",{timeout:45000});
@@ -212,6 +221,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await page.locator("#continue").click();await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/loop-sum\/$/);
+    console.log("OFFLINE_JOURNEY", "loop-sum");
     await startChapterActivity(page);
     await expect(page.locator("#loop-counter")).toHaveText("1",{timeout:45000});
     await page.locator("#step").click();
@@ -223,6 +233,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await expect(page.locator("#state-badge")).toHaveText("Stopped",{timeout:45000});
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/multiply-halves\/$/);
+    console.log("OFFLINE_JOURNEY", "multiply-halves");
     await startChapterActivity(page);
     await expect(page.locator("#multiply-evidence")).toBeVisible({timeout:45000});
     await page.locator("#step").click();
@@ -233,6 +244,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await expect(page.locator("#state-badge")).toHaveText("Stopped",{timeout:45000});
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/divide-and-remainder\/$/);
+    console.log("OFFLINE_JOURNEY", "divide-and-remainder");
     await startChapterActivity(page);
     await expect(page.locator("#division-evidence")).toBeVisible({timeout:45000});
     await page.locator("#step").click();
@@ -243,6 +255,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await expect(page.locator("#state-badge")).toHaveText("Stopped",{timeout:45000});
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/decimal-digit-counter\/$/);
+    console.log("OFFLINE_JOURNEY", "decimal-digit-counter");
     await expect(page.locator("#source")).toHaveValue(scaffold);
     await fillSource(page,alternative);
     await page.getByRole("button",{name:"Run to result",exact:true}).click();
@@ -271,6 +284,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await expect(page.locator("#lesson-complete")).toBeChecked();
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/addition\/$/);
+    console.log("OFFLINE_JOURNEY", "addition");
   }finally{
     await context.setOffline(false);server.closeAllConnections();
     await new Promise(resolve=>server.close(resolve));
