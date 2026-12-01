@@ -1,0 +1,772 @@
+SDK revision
+079c6f39023649b154152db30f1d781e884879bc
+ eb0bb8b5ea6d234ccb940313b47f7a5c3b4e20ec lib/btstack (eb0bb8b)
+ 055d64274b014dd7b1c2fc94d26e8a18face7124 lib/cyw43-driver (055d642)
+ 77dcd25a72509eb83f72b033d219b1d40cd8eb95 lib/lwip (77dcd25)
+ 0bebf8b8c7f07abe3571ded48a11aa907a1ffb20 lib/mbedtls (0bebf8b)
+ 86ad6e56c1700e85f1c5678607a762cfe3aa2f47 lib/tinyusb (86ad6e5)
+SDK worktree
+riscv32-pico-elf-gcc (g40a0c160a) 16.1.0
+picotool v2.3.1 (Linux, GNU-11.4.0, Release)
+Official pinout PDF SHA
+cbcfaf881018c686495a2e53c7bd281e7e0a8217d79447d73eda7c8f74b7f675  /tmp/pico2-official-datasheet.pdf
+SDK board header
+23:#define PICO_RP2350A 1
+37:#ifndef PICO_DEFAULT_LED_PIN
+38:#define PICO_DEFAULT_LED_PIN 25
+GPIO put masked actual implementation
+ *  \ingroup hardware_gpio
+ *
+ * \param mask Bitmask of GPIO values to change
+ * \param value Value to set
+ *
+ * For each 1 bit in \p mask, drive that pin to the value given by
+ * corresponding bit in \p value, leaving other pins unchanged.
+ * Since this uses the TOGL alias, it is concurrency-safe with e.g. an IRQ
+ * bashing different pins from the same core.
+ */
+static inline void gpio_put_masked(uint32_t mask, uint32_t value) {
+#if PICO_USE_GPIO_COPROCESSOR
+    gpioc_lo_out_xor((gpioc_lo_out_get() ^ value) & mask);
+#else
+    sio_hw->gpio_togl = (sio_hw->gpio_out ^ value) & mask;
+#endif
+}
+
+/*! \brief Drive GPIOs high/low depending on parameters
+ *  \ingroup hardware_gpio
+ *
+GPIO callback actual acknowledge and dispatch
+static void gpio_default_irq_handler(void) {
+    uint core = get_core_num();
+    gpio_irq_callback_t callback = callbacks[core];
+    io_bank0_irq_ctrl_hw_t *irq_ctrl_base = get_core_irq_ctrl(core);
+    for (uint gpio = 0; gpio < NUM_BANK0_GPIOS; gpio+=8) {
+        uint32_t events8 = irq_ctrl_base->ints[gpio >> 3u];
+        // note we assume events8 is 0 for non-existent GPIO
+        for(uint i=gpio;events8 && i<gpio+8;i++) {
+            uint32_t events = events8 & 0xfu;
+            if (events && !(raw_irq_mask[core] & (1ull << i))) {
+                gpio_acknowledge_irq(i, events);
+                if (callback) {
+                    callback(i, events);
+                }
+            }
+            events8 >>= 4;
+        }
+    }
+}
+
+static void _gpio_set_irq_enabled(uint gpio, uint32_t events, bool enabled, io_bank0_irq_ctrl_hw_t *irq_ctrl_base) {
+    // Clear stale events which might cause immediate spurious handler entry
+    gpio_acknowledge_irq(gpio, events);
+
+    io_rw_32 *en_reg = &irq_ctrl_base->inte[gpio / 8];
+    events <<= 4 * (gpio % 8);
+
+    if (enabled)
+        hw_set_bits(en_reg, events);
+    else
+        hw_clear_bits(en_reg, events);
+}
+
+void gpio_set_irq_enabled(uint gpio, uint32_t events, bool enabled) {
+    // either this call disables the interrupt or callback should already be set.
+    // this protects against enabling the interrupt without callback set
+    assert(!enabled || irq_has_handler(IO_IRQ_BANK0));
+
+    // Separate mask/force/status per-core, so check which core called, and
+    // set the relevant IRQ controls.
+    io_bank0_irq_ctrl_hw_t *irq_ctrl_base = get_core_irq_ctrl(get_core_num());
+    _gpio_set_irq_enabled(gpio, events, enabled, irq_ctrl_base);
+}
+
+void gpio_set_irq_enabled_with_callback(uint gpio, uint32_t events, bool enabled, gpio_irq_callback_t callback) {
+    // when enabling, first set callback, then enable the interrupt
+    // when disabling, first disable the interrupt, then clear callback
+    if (enabled) gpio_set_irq_callback(callback);
+    gpio_set_irq_enabled(gpio, events, enabled);
+    if (!enabled) gpio_set_irq_callback(callback);
+    if (enabled) irq_set_enabled(IO_IRQ_BANK0, true);
+}
+
+Timer callback actual alarm scheduling
+
+            if (((int64_t)ta_time_us_64(timer) - earliest_target) >= 0) {
+                // ... which is due ...
+                int64_t delta;
+                // ... so fire it and figure the delta to the next timeout
+                if (earliest_entry->callback == repeating_timer_marker) {
+                    // Special case repeating timer without making another function call which adds overhead
+                    repeating_timer_t *rpt = (repeating_timer_t *)earliest_entry->user_data;
+                    delta = rpt->callback(rpt) ? rpt->delay_us : 0;
+                } else {
+                    alarm_id_t id = make_alarm_id(pool->ordered_head, earliest_entry->sequence);
+                    delta = earliest_entry->callback(id, earliest_entry->user_data);
+                }
+                if (delta) {
+                    // Non-zero delta means the entry should be kept to fire again
+                    int64_t next_time;
+                    if (delta < 0) {
+                        // delta is (positive) delta from last fire time
+                        next_time = earliest_target - delta;
+                    } else {
+                        // delta is relative to now
+                        next_time = (int64_t) ta_time_us_64(timer) + delta;
+                    }
+                    // Record the new timeout
+                    earliest_entry->target = next_time;
+
+Default IRQ priority initialization
+    spin_unlock(lock, save);
+}
+#endif
+
+__weak void runtime_init_per_core_irq_priorities(void) {
+#if PICO_DEFAULT_IRQ_PRIORITY != 0
+#ifndef __riscv
+    // static_assert(!(NUM_IRQS & 3), ""); // this isn't really required - the reg is still 32 bit
+    uint32_t prio4 = (PICO_DEFAULT_IRQ_PRIORITY & 0xff) * 0x1010101u;
+    io_rw_32 *p = nvic_ipr0();
+    for (uint i = 0; i < (NUM_IRQS + 3) / 4; i++) {
+        *p++ = prio4;
+    }
+#else
+    for (uint i = 0; i < PICO_NUM_VTABLE_IRQS; ++i) {
+        irq_set_priority(i, PICO_DEFAULT_IRQ_PRIORITY);
+    }
+#endif
+#endif
+#if !PICO_RP2040
+    // enable interrupts that might be disabled by a previous bootloader stage (guarded for RP2040 as there is no bootrom chain_image call there)
+    enable_interrupts();
+#endif
+}
+
+static uint get_user_irq_claim_index(uint irq_num) {
+RISC-V IRQ trampoline higher-priority nesting
+    csrr a0, mepc
+    csrr a1, mstatus
+    sw a0, 64(sp)
+    sw a1, 68(sp)
+save_meicontext:
+    // Make sure to set meicontext.clearts to clear+save mie.msie/mtie along
+    // with ext IRQ context. We don't let these preempt ext IRQs because they
+    // clear meicontext.mreteirq, which breaks __get_current_exception().
+    csrrsi a2, RVCSR_MEICONTEXT_OFFSET, RVCSR_MEICONTEXT_CLEARTS_BITS
+    sw a2, 72(sp)
+
+get_first_irq:
+    // Sample the current highest-priority active IRQ (left-shifted by 2) from
+    // meinext, and write 1 to meinext.update to update meicontext with the
+    // preemption priority and IRQ number of this IRQ
+    csrrsi a0, RVCSR_MEINEXT_OFFSET, RVCSR_MEINEXT_UPDATE_BITS
+    // MSB will be set if there is no active IRQ at the current priority level
+    bltz a0, no_more_irqs
+dispatch_irq:
+    // Preemption priority was configured by meinext update, so enable preemption:
+    csrsi mstatus, 0x8
+    // <- from this point we can be preempted by a higher-priority interrupt.
+    // meinext is pre-shifted by 2, so only an add is required to index table
+    lui a1, %hi(__soft_vector_table)
+    add a1, a1, a0
+    lw a1, %lo(__soft_vector_table)(a1)
+    jalr ra, a1
+    // Disable IRQs on returning so we can sample the next IRQ
+    csrci mstatus, 0x8
+get_next_irq:
+    // Get the next-highest-priority IRQ that is active at this level. If
+    // there is such an IRQ, update meicontext with new preemption priority.
+    csrrsi a0, RVCSR_MEINEXT_OFFSET, RVCSR_MEINEXT_UPDATE_BITS
+    // MSB will be set if there is no active IRQ at the current priority level
+    bgez a0, dispatch_irq
+
+no_more_irqs:
+    // Restore saved context and return from IRQ
+    lw a0, 64(sp)
+    lw a1, 68(sp)
+    lw a2, 72(sp)
+    csrw mepc, a0
+    csrw mstatus, a1
+    csrw RVCSR_MEICONTEXT_OFFSET, a2
+    lw ra,  0(sp)
+Mutex lock ownership
+void __time_critical_func(mutex_enter_blocking)(mutex_t *mtx) {
+#if PICO_MUTEX_ENABLE_SDK120_COMPATIBILITY
+    if (mtx->recursive) {
+        recursive_mutex_enter_blocking(mtx);
+        return;
+    }
+#endif
+    lock_owner_id_t caller = lock_get_caller_owner_id();
+    do {
+        uint32_t save = spin_lock_blocking(mtx->core.spin_lock);
+        if (!lock_is_owner_id_valid(mtx->owner)) {
+            mtx->owner = caller;
+            spin_unlock(mtx->core.spin_lock, save);
+            break;
+        }
+        lock_internal_spin_unlock_with_wait(&mtx->core, save);
+        blocked_waiter_wakeup(false);
+    } while (true);
+}
+void __time_critical_func(mutex_exit)(mutex_t *mtx) {
+#if PICO_MUTEX_ENABLE_SDK120_COMPATIBILITY
+    if (mtx->recursive) {
+        recursive_mutex_exit(mtx);
+        return;
+    }
+#endif
+    uint32_t save = spin_lock_blocking(mtx->core.spin_lock);
+    assert(lock_is_owner_id_valid(mtx->owner));
+    mtx->owner = LOCK_INVALID_OWNER_ID;
+    lock_internal_spin_unlock_with_notify(&mtx->core, save);
+}
+
+Semaphore release and acquire
+void __time_critical_func(sem_acquire_blocking)(semaphore_t *sem) {
+    // only a caller which waited can have consumed a notification, so only it can owe one to
+    // the waiters it did not exclude - taking one of several permits leaves the others able to
+    // proceed. Taking a permit on the first pass consumes no notification, so owes nothing.
+    bool __unused waited = false;
+    do {
+        uint32_t save = spin_lock_blocking(sem->core.spin_lock);
+        if (sem->permits > 0) {
+            sem->permits--;
+            lock_internal_spin_unlock_maybe_notify(&sem->core, save, waited && sem->permits != 0);
+            break;
+        }
+        lock_internal_spin_unlock_with_wait(&sem->core, save);
+        waited = true;
+        blocked_waiter_wakeup(false);
+    } while (true);
+}
+bool __time_critical_func(sem_release)(semaphore_t *sem) {
+    uint32_t save = spin_lock_blocking(sem->core.spin_lock);
+    int32_t count = sem->permits;
+    if (count < sem->max_permits) {
+        sem->permits = (int16_t)(count + 1);
+        lock_internal_spin_unlock_with_notify(&sem->core, save);
+        return true;
+    } else {
+        spin_unlock(sem->core.spin_lock, save);
+        return false;
+    }
+}
+
+void __time_critical_func(sem_reset)(semaphore_t *sem, int16_t permits) {
+    assert(permits >= 0 && permits <= sem->max_permits);
+Software lock actual RISC-V acquire
+    uint32_t _tmp0, _tmp1;                                                      \
+    pico_default_asm_volatile (                                                 \
+        /* Get word address, and bit mask for LSB of the */                     \
+        /* correct byte within that word -- note shamt is modulo xlen: */       \
+        "slli %1, %0, 3\n"                                                      \
+        "bset %1, zero, %1\n"                                                   \
+        "andi %0, %0, -4\n"                                                     \
+        /* Repeatedly set the bit until we see that it was clear at the */      \
+        /* point we set it. A set from 0 -> 1 is a successful lock take. */     \
+    "1:"                                                                        \
+        "amoor.w.aq %2, %1, (%0)\n"                                             \
+        "and %2, %2, %1\n"                                                      \
+        "bnez %2, 1b\n"                                                         \
+        : "+r" (lock), "=r" (_tmp0), "=r" (_tmp1)                               \
+    );                                                                          \
+    __mem_fence_acquire();                                                      \
+    })
+#else
+#error no SW_SPIN_LOCK_LOCK available for PICO_USE_SW_SPIN_LOCK on this platform
+Software lock actual RISC-V release
+#ifndef SW_SPIN_LOCK_UNLOCK
+#if __ARM_ARCH_8M_MAIN__
+#define SW_SPIN_LOCK_UNLOCK(lock) ({                                        \
+    /* Release-ordered store is available: use instead of separate fence */ \
+    uint32_t zero = 0;                                                      \
+    pico_default_asm_volatile(                                              \
+        "stlb %0, [%1]\n"                                                   \
+        : : "r" (zero), "r" (lock)                                          \
+    );                                                                      \
+    })
+#elif __riscv
+#define SW_SPIN_LOCK_UNLOCK(lock) ({                              \
+    __mem_fence_release();                                        \
+    *(lock) = 0; /* write to spinlock register (release lock) */  \
+    })
+#else
+#error no SW_SPIN_LOCK_UNLOCK available for PICO_USE_SW_SPIN_LOCK on this platform
+#endif
+#endif
+
+#endif
+
+/*! \brief Get HW Spinlock instance from number
+ *  \ingroup hardware_sync
+ *
+ * \param lock_num Spinlock ID
+ * \return The spinlock instance
+ */
+__force_inline static spin_lock_t *spin_lock_instance(uint lock_num) {
+    invalid_params_if(HARDWARE_SYNC, lock_num >= NUM_SPIN_LOCKS);
+#if PICO_USE_SW_SPIN_LOCKS
+Actual linked IRQ/priority functions
+10006ac8 T __pre_init_runtime_init_per_core_irq_priorities
+10001222 t alarm_pool_irq_handler
+10000284 t gpio_default_irq_handler
+20002c6c W isr_riscv_machine_external_irq
+1000016a t on_button
+10000840 W runtime_init_per_core_irq_priorities
+100000da t tick
+10001f20 T tick_start
+
+/tmp/riscv-pico2-independent-target/combined-events/lab.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+100000da <tick>:
+100000da:	300477f3         	csrrci	a5,mstatus,8
+100000de:	8131a503         	lw	a0,-2029(gp) # 2000370c <enabled>
+100000e2:	ed05             	bnez	a0,1000011a <tick+0x40>
+100000e4:	80a1a7a3         	sw	a0,-2033(gp) # 20003708 <led>
+100000e8:	80f1a703         	lw	a4,-2033(gp) # 20003708 <led>
+100000ec:	ef01             	bnez	a4,10000104 <tick+0x2a>
+100000ee:	d0000737         	lui	a4,0xd0000
+100000f2:	020006b7         	lui	a3,0x2000
+100000f6:	d314             	sw	a3,32(a4)
+100000f8:	8ba1             	andi	a5,a5,8
+100000fa:	cf81             	beqz	a5,10000112 <tick+0x38>
+100000fc:	30046073         	csrsi	mstatus,8
+10000100:	4505             	li	a0,1
+10000102:	8082             	ret
+10000104:	d0000737         	lui	a4,0xd0000
+10000108:	020006b7         	lui	a3,0x2000
+1000010c:	cf14             	sw	a3,24(a4)
+1000010e:	8ba1             	andi	a5,a5,8
+10000110:	f7f5             	bnez	a5,100000fc <tick+0x22>
+10000112:	30047073         	csrci	mstatus,8
+10000116:	4505             	li	a0,1
+10000118:	8082             	ret
+1000011a:	80f1a503         	lw	a0,-2033(gp) # 20003708 <led>
+1000011e:	1101             	addi	sp,sp,-32
+10000120:	c63e             	sw	a5,12(sp)
+10000122:	c43a             	sw	a4,8(sp)
+10000124:	ce06             	sw	ra,28(sp)
+10000126:	2a89             	jal	10000278 <next_led>
+10000128:	4722             	lw	a4,8(sp)
+1000012a:	47b2             	lw	a5,12(sp)
+1000012c:	80a1a7a3         	sw	a0,-2033(gp) # 20003708 <led>
+10000130:	80f1a703         	lw	a4,-2033(gp) # 20003708 <led>
+10000134:	ef11             	bnez	a4,10000150 <tick+0x76>
+10000136:	d0000737         	lui	a4,0xd0000
+1000013a:	020006b7         	lui	a3,0x2000
+1000013e:	d314             	sw	a3,32(a4)
+10000140:	8ba1             	andi	a5,a5,8
+10000142:	cf91             	beqz	a5,1000015e <tick+0x84>
+10000144:	30046073         	csrsi	mstatus,8
+10000148:	40f2             	lw	ra,28(sp)
+1000014a:	4505             	li	a0,1
+1000014c:	6105             	addi	sp,sp,32
+1000014e:	8082             	ret
+10000150:	d0000737         	lui	a4,0xd0000
+10000154:	020006b7         	lui	a3,0x2000
+10000158:	cf14             	sw	a3,24(a4)
+1000015a:	8ba1             	andi	a5,a5,8
+1000015c:	f7e5             	bnez	a5,10000144 <tick+0x6a>
+1000015e:	30047073         	csrci	mstatus,8
+10000162:	40f2             	lw	ra,28(sp)
+10000164:	4505             	li	a0,1
+10000166:	6105             	addi	sp,sp,32
+10000168:	8082             	ret
+
+Disassembly of section .data:
+
+/tmp/riscv-pico2-independent-target/combined-events/lab.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+1000016a <on_button>:
+1000016a:	47bd             	li	a5,15
+1000016c:	00f51463         	bne	a0,a5,10000174 <on_button+0xa>
+10000170:	8991             	andi	a1,a1,4
+10000172:	e191             	bnez	a1,10000176 <on_button+0xc>
+10000174:	8082             	ret
+10000176:	1141             	addi	sp,sp,-16
+10000178:	c606             	sw	ra,12(sp)
+1000017a:	381010ef         	jal	10001cfa <time_us_64>
+1000017e:	20003637         	lui	a2,0x20003
+10000182:	6f964783         	lbu	a5,1785(a2) # 200036f9 <have_last>
+10000186:	872a             	mv	a4,a0
+10000188:	c3b9             	beqz	a5,100001ce <on_button+0x64>
+1000018a:	200037b7         	lui	a5,0x20003
+1000018e:	7007a683         	lw	a3,1792(a5) # 20003700 <last_us>
+10000192:	7047a503         	lw	a0,1796(a5)
+10000196:	40d706b3         	sub	a3,a4,a3
+1000019a:	00d73833         	sltu	a6,a4,a3
+1000019e:	40a58533         	sub	a0,a1,a0
+100001a2:	03050963         	beq	a0,a6,100001d4 <on_button+0x6a>
+100001a6:	8171a503         	lw	a0,-2025(gp) # 20003710 <events>
+100001aa:	4805             	li	a6,1
+100001ac:	70e7a023         	sw	a4,1792(a5)
+100001b0:	70b7a223         	sw	a1,1796(a5)
+100001b4:	6f060ca3         	sb	a6,1785(a2)
+100001b8:	2865             	jal	10000270 <add_event>
+100001ba:	80a1aba3         	sw	a0,-2025(gp) # 20003710 <events>
+100001be:	8131a503         	lw	a0,-2029(gp) # 2000370c <enabled>
+100001c2:	285d             	jal	10000278 <next_led>
+100001c4:	80a1a9a3         	sw	a0,-2029(gp) # 2000370c <enabled>
+100001c8:	40b2             	lw	ra,12(sp)
+100001ca:	0141             	addi	sp,sp,16
+100001cc:	8082             	ret
+100001ce:	200037b7         	lui	a5,0x20003
+100001d2:	bfd1             	j	100001a6 <on_button+0x3c>
+100001d4:	6531             	lui	a0,0xc
+100001d6:	34f50513         	addi	a0,a0,847 # c34f <XIP_RAM_LENGTH+0x834f>
+100001da:	fcd566e3         	bltu	a0,a3,100001a6 <on_button+0x3c>
+100001de:	b7ed             	j	100001c8 <on_button+0x5e>
+
+Disassembly of section .data:
+
+/tmp/riscv-pico2-independent-target/combined-events/lab.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+Disassembly of section .data:
+
+20002c6c <isr_riscv_machine_external_irq>:
+20002c6c:	715d             	addi	sp,sp,-80
+20002c6e:	c006             	sw	ra,0(sp)
+20002c70:	c216             	sw	t0,4(sp)
+20002c72:	c41a             	sw	t1,8(sp)
+20002c74:	c61e             	sw	t2,12(sp)
+20002c76:	c82a             	sw	a0,16(sp)
+20002c78:	ca2e             	sw	a1,20(sp)
+20002c7a:	cc32             	sw	a2,24(sp)
+20002c7c:	ce36             	sw	a3,28(sp)
+20002c7e:	d03a             	sw	a4,32(sp)
+20002c80:	d23e             	sw	a5,36(sp)
+20002c82:	d442             	sw	a6,40(sp)
+20002c84:	d646             	sw	a7,44(sp)
+20002c86:	d872             	sw	t3,48(sp)
+20002c88:	da76             	sw	t4,52(sp)
+20002c8a:	dc7a             	sw	t5,56(sp)
+20002c8c:	de7e             	sw	t6,60(sp)
+20002c8e:	34102573         	csrr	a0,mepc
+20002c92:	300025f3         	csrr	a1,mstatus
+20002c96:	c0aa             	sw	a0,64(sp)
+20002c98:	c2ae             	sw	a1,68(sp)
+
+/tmp/riscv-pico2-independent-target/combined-events/lab.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+10000840 <runtime_init_per_core_irq_priorities>:
+10000840:	4681             	li	a3,0
+10000842:	483d             	li	a6,15
+10000844:	451d             	li	a0,7
+10000846:	03400593         	li	a1,52
+1000084a:	0036f793         	andi	a5,a3,3
+1000084e:	078a             	slli	a5,a5,0x2
+10000850:	00f81733         	sll	a4,a6,a5
+10000854:	0026d613         	srli	a2,a3,0x2
+10000858:	0742             	slli	a4,a4,0x10
+1000085a:	8f51             	or	a4,a4,a2
+1000085c:	be373073         	csrc	0xbe3,a4
+10000860:	00f517b3         	sll	a5,a0,a5
+10000864:	07c2             	slli	a5,a5,0x10
+10000866:	8fd1             	or	a5,a5,a2
+10000868:	be37a073         	csrs	0xbe3,a5
+1000086c:	0685             	addi	a3,a3,1
+1000086e:	fcb69ee3         	bne	a3,a1,1000084a <runtime_init_per_core_irq_priorities+0xa>
+10000872:	30046073         	csrsi	mstatus,8
+10000876:	8082             	ret
+
+Disassembly of section .data:
+Actual multicore synchronization linked functions
+1000011e t core1
+20080000 b core1_stack
+10005e32 t core1_trampoline
+10005e3e T core1_wrapper
+100000da t increment
+10005ee4 T multicore_launch_core1
+10005e50 T multicore_launch_core1_raw
+200000e6 T mutex_enter_blocking
+2000032a T mutex_exit
+20000000 T sem_acquire_blocking
+20000084 T sem_release
+
+/tmp/riscv-pico2-independent-target/multicore-counter/lab.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+Disassembly of section .data:
+
+200000e6 <mutex_enter_blocking>:
+200000e6:	d00007b7         	lui	a5,0xd0000
+200000ea:	4118             	lw	a4,0(a0)
+200000ec:	0007a803         	lw	a6,0(a5) # d0000000 <__StackTop+0xaff7e000>
+200000f0:	300477f3         	csrrci	a5,mstatus,8
+200000f4:	00371693         	slli	a3,a4,0x3
+200000f8:	28d016b3         	bset	a3,zero,a3
+200000fc:	9b71             	andi	a4,a4,-4
+200000fe:	44d7262f         	amoor.w.aq	a2,a3,(a4)
+20000102:	8e75             	and	a2,a2,a3
+20000104:	fe6d             	bnez	a2,200000fe <mutex_enter_blocking+0x18>
+20000106:	0330000f         	fence	rw,rw
+2000010a:	00450703         	lb	a4,4(a0)
+2000010e:	04074663         	bltz	a4,2000015a <mutex_enter_blocking+0x74>
+20000112:	81d1c703         	lbu	a4,-2019(gp) # 2000389e <lock_internal_notify_count>
+20000116:	4110             	lw	a2,0(a0)
+20000118:	0330000f         	fence	rw,rw
+2000011c:	00060023         	sb	zero,0(a2)
+20000120:	00002033         	sltz	zero,zero
+20000124:	8ba1             	andi	a5,a5,8
+20000126:	3007a073         	csrs	mstatus,a5
+2000012a:	81d1c783         	lbu	a5,-2019(gp) # 2000389e <lock_internal_notify_count>
+2000012e:	00e79463         	bne	a5,a4,20000136 <mutex_enter_blocking+0x50>
+20000132:	00002033         	sltz	zero,zero
+20000136:	4118             	lw	a4,0(a0)
+20000138:	300477f3         	csrrci	a5,mstatus,8
+2000013c:	00371613         	slli	a2,a4,0x3
+20000140:	28c01633         	bset	a2,zero,a2
+20000144:	9b71             	andi	a4,a4,-4
+20000146:	44c725af         	amoor.w.aq	a1,a2,(a4)
+2000014a:	8df1             	and	a1,a1,a2
+2000014c:	fded             	bnez	a1,20000146 <mutex_enter_blocking+0x60>
+2000014e:	0330000f         	fence	rw,rw
+20000152:	00450703         	lb	a4,4(a0)
+20000156:	fa075ee3         	bgez	a4,20000112 <mutex_enter_blocking+0x2c>
+2000015a:	4118             	lw	a4,0(a0)
+2000015c:	01050223         	sb	a6,4(a0)
+20000160:	0330000f         	fence	rw,rw
+20000164:	00070023         	sb	zero,0(a4)
+20000168:	8ba1             	andi	a5,a5,8
+2000016a:	3007a073         	csrs	mstatus,a5
+2000016e:	8082             	ret
+
+/tmp/riscv-pico2-independent-target/multicore-counter/lab.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+Disassembly of section .data:
+
+2000032a <mutex_exit>:
+2000032a:	411c             	lw	a5,0(a0)
+2000032c:	30047773         	csrrci	a4,mstatus,8
+20000330:	00379693         	slli	a3,a5,0x3
+20000334:	28d016b3         	bset	a3,zero,a3
+20000338:	9bf1             	andi	a5,a5,-4
+2000033a:	44d7a62f         	amoor.w.aq	a2,a3,(a5)
+2000033e:	8e75             	and	a2,a2,a3
+20000340:	fe6d             	bnez	a2,2000033a <mutex_exit+0x10>
+20000342:	0330000f         	fence	rw,rw
+20000346:	81d1c783         	lbu	a5,-2019(gp) # 2000389e <lock_internal_notify_count>
+2000034a:	567d             	li	a2,-1
+2000034c:	0785             	addi	a5,a5,1
+2000034e:	00c50223         	sb	a2,4(a0)
+20000352:	80f18ea3         	sb	a5,-2019(gp) # 2000389e <lock_internal_notify_count>
+20000356:	4110             	lw	a2,0(a0)
+20000358:	0330000f         	fence	rw,rw
+2000035c:	00060023         	sb	zero,0(a2)
+20000360:	8b21             	andi	a4,a4,8
+20000362:	30072073         	csrs	mstatus,a4
+20000366:	00102033         	sgtz	zero,ra
+2000036a:	8082             	ret
+
+/tmp/riscv-pico2-independent-target/multicore-counter/lab.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+Disassembly of section .data:
+
+20000000 <sem_acquire_blocking>:
+20000000:	4118             	lw	a4,0(a0)
+20000002:	300477f3         	csrrci	a5,mstatus,8
+20000006:	00371693         	slli	a3,a4,0x3
+2000000a:	28d016b3         	bset	a3,zero,a3
+2000000e:	9b71             	andi	a4,a4,-4
+20000010:	44d7262f         	amoor.w.aq	a2,a3,(a4)
+20000014:	8e75             	and	a2,a2,a3
+20000016:	fe6d             	bnez	a2,20000010 <sem_acquire_blocking+0x10>
+20000018:	0330000f         	fence	rw,rw
+2000001c:	00451703         	lh	a4,4(a0)
+20000020:	04e04663         	bgtz	a4,2000006c <sem_acquire_blocking+0x6c>
+20000024:	81d1c703         	lbu	a4,-2019(gp) # 2000389e <lock_internal_notify_count>
+20000028:	4110             	lw	a2,0(a0)
+2000002a:	0330000f         	fence	rw,rw
+2000002e:	00060023         	sb	zero,0(a2)
+20000032:	00002033         	sltz	zero,zero
+20000036:	8ba1             	andi	a5,a5,8
+20000038:	3007a073         	csrs	mstatus,a5
+2000003c:	81d1c783         	lbu	a5,-2019(gp) # 2000389e <lock_internal_notify_count>
+20000040:	00e79463         	bne	a5,a4,20000048 <sem_acquire_blocking+0x48>
+20000044:	00002033         	sltz	zero,zero
+20000048:	4118             	lw	a4,0(a0)
+2000004a:	300477f3         	csrrci	a5,mstatus,8
+2000004e:	00371613         	slli	a2,a4,0x3
+20000052:	28c01633         	bset	a2,zero,a2
+20000056:	9b71             	andi	a4,a4,-4
+20000058:	44c725af         	amoor.w.aq	a1,a2,(a4)
+2000005c:	8df1             	and	a1,a1,a2
+2000005e:	fded             	bnez	a1,20000058 <sem_acquire_blocking+0x58>
+20000060:	0330000f         	fence	rw,rw
+20000064:	00451703         	lh	a4,4(a0)
+20000068:	fae05ee3         	blez	a4,20000024 <sem_acquire_blocking+0x24>
+2000006c:	177d             	addi	a4,a4,-1
+2000006e:	00e51223         	sh	a4,4(a0)
+20000072:	4118             	lw	a4,0(a0)
+20000074:	0330000f         	fence	rw,rw
+20000078:	00070023         	sb	zero,0(a4)
+2000007c:	8ba1             	andi	a5,a5,8
+2000007e:	3007a073         	csrs	mstatus,a5
+20000082:	8082             	ret
+
+/tmp/riscv-pico2-independent-target/multicore-counter/lab.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+Disassembly of section .data:
+
+20000084 <sem_release>:
+20000084:	411c             	lw	a5,0(a0)
+20000086:	30047773         	csrrci	a4,mstatus,8
+2000008a:	00379693         	slli	a3,a5,0x3
+2000008e:	28d016b3         	bset	a3,zero,a3
+20000092:	9bf1             	andi	a5,a5,-4
+20000094:	44d7a62f         	amoor.w.aq	a2,a3,(a5)
+20000098:	8e75             	and	a2,a2,a3
+2000009a:	fe6d             	bnez	a2,20000094 <sem_release+0x10>
+2000009c:	0330000f         	fence	rw,rw
+200000a0:	00451683         	lh	a3,4(a0)
+200000a4:	00651603         	lh	a2,6(a0)
+200000a8:	00877793         	andi	a5,a4,8
+200000ac:	4118             	lw	a4,0(a0)
+200000ae:	02c6d463         	bge	a3,a2,200000d6 <sem_release+0x52>
+200000b2:	81d1c603         	lbu	a2,-2019(gp) # 2000389e <lock_internal_notify_count>
+200000b6:	0685             	addi	a3,a3,1
+200000b8:	0605             	addi	a2,a2,1
+200000ba:	00d51223         	sh	a3,4(a0)
+200000be:	80c18ea3         	sb	a2,-2019(gp) # 2000389e <lock_internal_notify_count>
+200000c2:	0330000f         	fence	rw,rw
+200000c6:	00070023         	sb	zero,0(a4)
+200000ca:	3007a073         	csrs	mstatus,a5
+200000ce:	00102033         	sgtz	zero,ra
+200000d2:	4505             	li	a0,1
+200000d4:	8082             	ret
+200000d6:	0330000f         	fence	rw,rw
+200000da:	00070023         	sb	zero,0(a4)
+200000de:	3007a073         	csrs	mstatus,a5
+200000e2:	4501             	li	a0,0
+200000e4:	8082             	ret
+
+/tmp/riscv-pico2-independent-target/multicore-counter/lab.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+100000da <increment>:
+100000da:	1141             	addi	sp,sp,-16
+100000dc:	200047b7         	lui	a5,0x20004
+100000e0:	c422             	sw	s0,8(sp)
+100000e2:	c226             	sw	s1,4(sp)
+100000e4:	c04a             	sw	s2,0(sp)
+100000e6:	c606             	sw	ra,12(sp)
+100000e8:	88c78913         	addi	s2,a5,-1908 # 2000388c <lock>
+100000ec:	3e800413         	li	s0,1000
+100000f0:	854a             	mv	a0,s2
+100000f2:	10000097         	auipc	ra,0x10000
+100000f6:	ff4080e7         	jalr	-12(ra) # 200000e6 <mutex_enter_blocking>
+100000fa:	8131a503         	lw	a0,-2029(gp) # 20003894 <counter>
+100000fe:	147d             	addi	s0,s0,-1
+10000100:	2849             	jal	10000192 <add_event>
+10000102:	80a1a9a3         	sw	a0,-2029(gp) # 20003894 <counter>
+10000106:	854a             	mv	a0,s2
+10000108:	10000097         	auipc	ra,0x10000
+1000010c:	222080e7         	jalr	546(ra) # 2000032a <mutex_exit>
+10000110:	f065             	bnez	s0,100000f0 <increment+0x16>
+10000112:	40b2             	lw	ra,12(sp)
+10000114:	4422             	lw	s0,8(sp)
+10000116:	4492             	lw	s1,4(sp)
+10000118:	4902             	lw	s2,0(sp)
+1000011a:	0141             	addi	sp,sp,16
+1000011c:	8082             	ret
+
+Disassembly of section .data:
+
+/tmp/riscv-pico2-independent-target/multicore-counter/lab.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+1000011e <core1>:
+1000011e:	1141             	addi	sp,sp,-16
+10000120:	c606             	sw	ra,12(sp)
+10000122:	3f65             	jal	100000da <increment>
+10000124:	20004537         	lui	a0,0x20004
+10000128:	88450513         	addi	a0,a0,-1916 # 20003884 <done>
+1000012c:	10000097         	auipc	ra,0x10000
+10000130:	f58080e7         	jalr	-168(ra) # 20000084 <sem_release>
+10000134:	a001             	j	10000134 <core1+0x16>
+
+Disassembly of section .data:
+Actual linked acquire/release atomic/fences
+100001f0:	44e7a82f         	amoor.w.aq	a6,a4,(a5)
+100001fc:	0330000f         	fence	rw,rw
+1000021c:	0330000f         	fence	rw,rw
+1000024e:	4507a8af         	amoor.w.aq	a7,a6,(a5)
+1000025a:	0330000f         	fence	rw,rw
+10000298:	0330000f         	fence	rw,rw
+100002f6:	0330000f         	fence	rw,rw
+100003d2:	44d7a62f         	amoor.w.aq	a2,a3,(a5)
+100003da:	0330000f         	fence	rw,rw
+1000040a:	0330000f         	fence	rw,rw
+1000040e:	0330000f         	fence	rw,rw
+10000444:	44e7a6af         	amoor.w.aq	a3,a4,(a5)
+1000044c:	0330000f         	fence	rw,rw
+1000054a:	0330000f         	fence	rw,rw
+1000054e:	0330000f         	fence	rw,rw
+10000808:	44e7a6af         	amoor.w.aq	a3,a4,(a5)
+10000810:	0330000f         	fence	rw,rw
+10000878:	0330000f         	fence	rw,rw
+10000916:	0330000f         	fence	rw,rw
+10000964:	0330000f         	fence	rw,rw
+1000097e:	0330000f         	fence	rw,rw
+100009aa:	0330000f         	fence	rw,rw
+100009ce:	0330000f         	fence	rw,rw
+100009e6:	0330000f         	fence	rw,rw
+10000a8a:	44d7a62f         	amoor.w.aq	a2,a3,(a5)
+10000a92:	0330000f         	fence	rw,rw
+10000aa2:	0330000f         	fence	rw,rw
+10000bca:	4506a8af         	amoor.w.aq	a7,a6,(a3)
+10000bd6:	0330000f         	fence	rw,rw
+10000be8:	0330000f         	fence	rw,rw
+10000cd4:	44d7a62f         	amoor.w.aq	a2,a3,(a5)
+10000cdc:	0330000f         	fence	rw,rw
+10000cf0:	0330000f         	fence	rw,rw
+10000f1e:	44a7a8af         	amoor.w.aq	a7,a0,(a5)
+10000f2a:	0330000f         	fence	rw,rw
+10000f4e:	0330000f         	fence	rw,rw
+10000f8c:	44c725af         	amoor.w.aq	a1,a2,(a4)
+10000f94:	0330000f         	fence	rw,rw
+10000fa6:	0330000f         	fence	rw,rw
+10000fd2:	0330000f         	fence	rw,rw
+10001004:	44a6232f         	amoor.w.aq	t1,a0,(a2)
+10001010:	0330000f         	fence	rw,rw
+10001032:	0330000f         	fence	rw,rw
+10001070:	44c7282f         	amoor.w.aq	a6,a2,(a4)
+1000107c:	0330000f         	fence	rw,rw
+QEMU available machine targets (not RP2350)
+Supported machines are:
+amd-microblaze-v-generic AMD Microblaze-V generic platform
+none                 empty machine
+opentitan            RISC-V Board compatible with OpenTitan
+sifive_e             RISC-V Board compatible with SiFive E SDK
+sifive_u             RISC-V Board compatible with SiFive U SDK
+spike                RISC-V Spike board (default)
+virt                 RISC-V VirtIO board

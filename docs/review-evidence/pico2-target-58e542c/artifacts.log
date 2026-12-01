@@ -1,0 +1,83 @@
+=== BUILD timer-blink ===
+entry=0x10000034 pages=28 bytes=7060 ELF=87c0bbcbc6a73cc23f85f1a033089bdf3302baf2344b31050992795cdca4de8a UF2=77716aa70b5e9405b2854b158a63eb32af937170f0e92fa3de31dd18adb519ee
+87c0bbcbc6a73cc23f85f1a033089bdf3302baf2344b31050992795cdca4de8a  /tmp/riscv-pico2-independent-target/timer-blink/lab.elf
+77716aa70b5e9405b2854b158a63eb32af937170f0e92fa3de31dd18adb519ee  /tmp/riscv-pico2-independent-target/timer-blink/lab.uf2
+  Class:                             ELF32
+  Machine:                           RISC-V
+  Entry point address:               0x10000034
+  Flags:                             0x1, RVC, soft-float ABI
+  Tag_RISCV_arch: "rv32i2p1_m2p0_a2p1_c2p0_b1p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcb1p0_zcmp1p0_zba1p0_zbb1p0_zbkb1p0_zbs1p0_xh3bextm1p0"
+1000172c T __pre_init_runtime_init_spin_locks_reset
+200004b8 B _sw_spin_locks
+10000140 T next_led
+10000228 T next_striped_spin_lock_num
+10000f54 W runtime_init_spin_locks_reset
+10000244 T spin_locks_reset
+20000328 t striped_spin_lock_num
+100000da t tick
+10000e12 T tick_start
+PASS timer-blink
+=== BUILD button-irq ===
+entry=0x10000034 pages=157 bytes=40056 ELF=07755cb2ed2d731587d4c77acd79ccb5d0a75de505c4327a66c0a292d29d2d1f UF2=afdcafd14d414713487352be5287170703fe9f51453a6606ab35e8cd64f5c17f
+07755cb2ed2d731587d4c77acd79ccb5d0a75de505c4327a66c0a292d29d2d1f  /tmp/riscv-pico2-independent-target/button-irq/lab.elf
+afdcafd14d414713487352be5287170703fe9f51453a6606ab35e8cd64f5c17f  /tmp/riscv-pico2-independent-target/button-irq/lab.uf2
+  Class:                             ELF32
+  Machine:                           RISC-V
+  Entry point address:               0x10000034
+  Flags:                             0x1, RVC, soft-float ABI
+  Tag_RISCV_arch: "rv32i2p1_m2p0_a2p1_c2p0_b1p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcb1p0_zcmp1p0_zba1p0_zbb1p0_zbkb1p0_zbs1p0_xh3bextm1p0"
+10006868 T __pre_init_runtime_init_spin_locks_reset
+20003144 B _sw_spin_locks
+10000164 T add_event
+100006fa T next_striped_spin_lock_num
+100000da t on_button
+10001e5a W runtime_init_spin_locks_reset
+10000716 T spin_lock_claim_unused
+1000072a T spin_locks_reset
+20002e1c t striped_spin_lock_num
+10001cdc T tick_start
+PASS button-irq
+=== BUILD combined-events ===
+entry=0x10000034 pages=159 bytes=40648 ELF=6e9ea090faa84a8c85551657b8fd05b8e42204f0595fe31b605dd69c237ab1b7 UF2=5888ceb850446dd1b94a3291bbb31fda66d8467570d8f668479e1f66f152cd8d
+6e9ea090faa84a8c85551657b8fd05b8e42204f0595fe31b605dd69c237ab1b7  /tmp/riscv-pico2-independent-target/combined-events/lab.elf
+5888ceb850446dd1b94a3291bbb31fda66d8467570d8f668479e1f66f152cd8d  /tmp/riscv-pico2-independent-target/combined-events/lab.uf2
+  Class:                             ELF32
+  Machine:                           RISC-V
+  Entry point address:               0x10000034
+  Flags:                             0x1, RVC, soft-float ABI
+  Tag_RISCV_arch: "rv32i2p1_m2p0_a2p1_c2p0_b1p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcb1p0_zcmp1p0_zba1p0_zbb1p0_zbkb1p0_zbs1p0_xh3bextm1p0"
+10006aac T __pre_init_runtime_init_spin_locks_reset
+20003144 B _sw_spin_locks
+10000270 T add_event
+10000278 T next_led
+100007ee T next_striped_spin_lock_num
+1000016a t on_button
+1000209e W runtime_init_spin_locks_reset
+1000080a T spin_lock_claim_unused
+1000081e T spin_locks_reset
+20002e1c t striped_spin_lock_num
+100000da t tick
+10001f20 T tick_start
+PASS combined-events
+=== BUILD multicore-counter ===
+entry=0x10000034 pages=153 bytes=38920 ELF=377d5eeecbff765042db03e3a20d41eab6a256aa76258a3c2e21ef3c9e8c0cf8 UF2=57c381a06d3fb57c28d85451c3cf879cebfd278bad33003ae62e8de434eaa097
+377d5eeecbff765042db03e3a20d41eab6a256aa76258a3c2e21ef3c9e8c0cf8  /tmp/riscv-pico2-independent-target/multicore-counter/lab.elf
+57c381a06d3fb57c28d85451c3cf879cebfd278bad33003ae62e8de434eaa097  /tmp/riscv-pico2-independent-target/multicore-counter/lab.uf2
+  Class:                             ELF32
+  Machine:                           RISC-V
+  Entry point address:               0x10000034
+  Flags:                             0x1, RVC, soft-float ABI
+  Tag_RISCV_arch: "rv32i2p1_m2p0_a2p1_c2p0_b1p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcb1p0_zcmp1p0_zba1p0_zbb1p0_zbkb1p0_zbs1p0_xh3bextm1p0"
+1000626c T __pre_init_runtime_init_spin_locks_reset
+200032cc B _sw_spin_locks
+10000192 T add_event
+20003894 b counter
+10005ee4 T multicore_launch_core1
+10005e50 T multicore_launch_core1_raw
+100002b8 T next_striped_spin_lock_num
+10001752 W runtime_init_spin_locks_reset
+100002d4 T spin_lock_claim_unused
+100002e8 T spin_locks_reset
+20002f9c t striped_spin_lock_num
+100015a4 T tick_start
+PASS multicore-counter

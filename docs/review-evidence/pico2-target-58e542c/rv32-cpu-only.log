@@ -1,0 +1,35 @@
+riscv32-pico-elf-gcc (g40a0c160a) 16.1.0
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/riscv-pico2-independent-rv32/output/rv32-sum.elf has a LOAD segment with RWX permissions
+497451417d6ebd3705732894a281d5704940794855384a0765231fd6b8c6cdb0  /tmp/riscv-pico2-independent-rv32/output/rv32-sum.elf
+rv32-sum: actual QEMU RV32 caller PASS
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/riscv-pico2-independent-rv32/output/gpio-blink.elf has a LOAD segment with RWX permissions
+94e83ae22ae01adf58f22012b3204c800061211ce8ab425b3653d118268412d7  /tmp/riscv-pico2-independent-rv32/output/gpio-blink.elf
+gpio-blink: actual QEMU RV32 caller PASS
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/riscv-pico2-independent-rv32/output/peripheral-call.elf has a LOAD segment with RWX permissions
+6d1c1f0273546f5ae7e77ef99bfe42617b0cdaaedf377bad9273af03cd009b84  /tmp/riscv-pico2-independent-rv32/output/peripheral-call.elf
+peripheral-call: actual QEMU RV32 caller PASS
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/riscv-pico2-independent-rv32/output/button-polling.elf has a LOAD segment with RWX permissions
+62be570cd50513f8a2cd445d41bad8368d0d36f59c24da83fdbf7180d17f61da  /tmp/riscv-pico2-independent-rv32/output/button-polling.elf
+button-polling: actual QEMU RV32 caller PASS
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/riscv-pico2-independent-rv32/output/timer-blink.elf has a LOAD segment with RWX permissions
+6f32ee4b6c75f0b27a9ca79e8c399958ef79ae48513e06b224d5f286d2765078  /tmp/riscv-pico2-independent-rv32/output/timer-blink.elf
+timer-blink: actual QEMU RV32 caller PASS
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/riscv-pico2-independent-rv32/output/button-irq.elf has a LOAD segment with RWX permissions
+66940c0409e7316ff3dd08b8d8dd77a1245e185cf1aff123572b95a2c2ef79e6  /tmp/riscv-pico2-independent-rv32/output/button-irq.elf
+button-irq: actual QEMU RV32 caller PASS
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/riscv-pico2-independent-rv32/output/combined-events.elf has a LOAD segment with RWX permissions
+4c8c538efe918250789b78d116e55b5ea0559f1a4af9b0aeb9e95db3d354fec3  /tmp/riscv-pico2-independent-rv32/output/combined-events.elf
+combined-events: actual QEMU RV32 caller PASS
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/riscv-pico2-independent-rv32/output/multicore-counter.elf has a LOAD segment with RWX permissions
+21210f76091323948df48ed3c8dfdd2c0745ab5db62134777cf497bbe58547e1  /tmp/riscv-pico2-independent-rv32/output/multicore-counter.elf
+multicore-counter: actual QEMU RV32 caller PASS
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/riscv-pico2-independent-rv32/output/poll-10.elf has a LOAD segment with RWX permissions
+15de34275c6beb15573c2a116785a8996f0aea9d2178b78b34ab651db3fd0ce8  /tmp/riscv-pico2-independent-rv32/output/poll-10.elf
+poll-10: actual QEMU RV32 caller PASS
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/riscv-pico2-independent-rv32/output/poll-50.elf has a LOAD segment with RWX permissions
+c343a4593c0544b16b10506caa0d1bf671964078bf9edcf3c7683371853fbdf7  /tmp/riscv-pico2-independent-rv32/output/poll-50.elf
+poll-50: actual QEMU RV32 caller PASS
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/riscv-pico2-independent-rv32/output/fault.elf has a LOAD segment with RWX permissions
+qemu-system-riscv32: terminating on signal 15 from pid 789443 (timeout)
+fault: non-success as expected (status 124)
