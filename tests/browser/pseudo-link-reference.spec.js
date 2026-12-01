@@ -83,6 +83,6 @@ test("3.5 saved release inspects actual object and linked words offline",async({
  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));const base="http://127.0.0.1:"+server.address().port;
  try{
   await p.goto(base+"/");await id(p,"app-status-open").click();await id(p,"download-update").click();await expect(id(p,"version-status")).toContainText("Downloaded and ready",{timeout:120000});await context.setOffline(true);
-  await p.goto(base+route);await debug(p);await choose(p,"la");await id(p,"pseudo-object").locator("summary").click();await expect(id(p,"pseudo-object-rows")).toContainText("R_RISCV_PCREL_HI20");await expect(id(p,"pseudo-symbol")).toContainText("datum_a");await step(p);await expect(destination(p)).toContainText("Actual t0 = 2047");await id(p,"stop").click();
+  await p.goto(base+route);await p.getByRole("button",{name:"Start debugging",exact:true}).click();await expect(id(p,"runner-intro")).toBeVisible();await id(p,"runner-intro").locator("[data-continue]").click();await pause(p);await choose(p,"la");await id(p,"pseudo-object").locator("summary").click();await expect(id(p,"pseudo-object-rows")).toContainText("R_RISCV_PCREL_HI20");await expect(id(p,"pseudo-symbol")).toContainText("datum_a");await step(p);await expect(destination(p)).toContainText("Actual t0 = 2047");await id(p,"stop").click();
  }finally{await context.setOffline(false);server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 });
