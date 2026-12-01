@@ -1,0 +1,40 @@
+QEMU qemu-riscv64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+GUEST_PROJECT 8.3_transfer_0x000000003fc00000 {"elfSha256":"8352a1b3a6c1e8463320c00b66827545041114fb1c12f3490e4c1986326a3008","sourceSha256":"3390da88488f88b7279840b007802995a44fcb5b1041727d4d174eeeba5d58e8","pc":"0x0000000000010020","registers":{"t1":"0xffffffff3fc00000","t2":"0xc004000000000000"},"memory":[{"base":"t0","offset":0,"bytes":[0,0,192,63,68,51,34,17,0,0,0,0,0,0,4,192,0,0,192,63,136,119,102,85,0,0,0,0,0,0,4,192]}]}
+QEMU_PROJECT 8.3_transfer_0x000000003fc00000 f4b570c235c3394dd0bd42a6addbcbbc664af443be0b406ab95fe3b98495aa60
+GUEST_PROJECT 8.3_transfer_0x0000000080000000 {"elfSha256":"326646ca4e49073ebef80589a977f7d36805b11e5beb38b6980dbc930b6839c3","sourceSha256":"b2b62feac94f65170bf0672f224975435e8b0a1f3d51cd37c231bc7a553d99f7","pc":"0x0000000000010020","registers":{"t1":"0xffffffff80000000","t2":"0x0000000000000001"},"memory":[{"base":"t0","offset":0,"bytes":[0,0,0,128,68,51,34,17,1,0,0,0,0,0,0,0,0,0,0,128,136,119,102,85,1,0,0,0,0,0,0,0]}]}
+QEMU_PROJECT 8.3_transfer_0x0000000080000000 420f0d70a125d13d80ef9b7b3d14b73cafe890ef8357b9f51bbb9bb1ef1e0097
+GUEST_PROJECT 8.3_transfer_0x000000007fc00000 {"elfSha256":"8c6b695a79d2ee5c1bca3b6a6bc1e94237c9ddfe65e2ecedfe25a4874609a95a","sourceSha256":"0370a737947669dd282eca4bba7e575dffd29f7a8ecbc463b076ffd29e166462","pc":"0x0000000000010020","registers":{"t1":"0xffffffff7fc00000","t2":"0x7ff0000000000000"},"memory":[{"base":"t0","offset":0,"bytes":[0,0,192,127,68,51,34,17,0,0,0,0,0,0,240,127,0,0,192,127,136,119,102,85,0,0,0,0,0,0,240,127]}]}
+QEMU_PROJECT 8.3_transfer_0x000000007fc00000 eb69b7103a7f8f605b2d2e53cb455809d053cd9e16887409e063a128fdf76ade
+GUEST_PROJECT 8.3_transfer_0x0000000000000001 {"elfSha256":"e408f3bb1fb836920b48a45deaf504c87e4f044bb3eac737e0033fdacd1e3de1","sourceSha256":"f2303e9a0747dba989d1cab9db7778fb181b407ead4476a9f7808751a8db3d13","pc":"0x0000000000010020","registers":{"t1":"0xffffffff00000001","t2":"0x8000000000000000"},"memory":[{"base":"t0","offset":0,"bytes":[1,0,0,0,68,51,34,17,0,0,0,0,0,0,0,128,1,0,0,0,136,119,102,85,0,0,0,0,0,0,0,128]}]}
+QEMU_PROJECT 8.3_transfer_0x0000000000000001 58f7d3b6311df7e613242b21345448669e7b6f320a56d95c86d3df764308e9d2
+GUEST_PROJECT 8.3_transfer_0x00000000bf000000 {"elfSha256":"5a7d4c2d7c2b2b34e1fdaeadab7ce1a73d5a4b3eb3cdb8a761d6b1aa35771737","sourceSha256":"39a441b3c3e7ba30c3449075539525fe796f30070bee532604ba0b9c2a669d13","pc":"0x0000000000010020","registers":{"t1":"0xffffffffbf000000","t2":"0x3ff8000000000000"},"memory":[{"base":"t0","offset":0,"bytes":[0,0,0,191,68,51,34,17,0,0,0,0,0,0,248,63,0,0,0,191,136,119,102,85,0,0,0,0,0,0,248,63]}]}
+QEMU_PROJECT 8.3_transfer_0x00000000bf000000 3567f0e1f6bd9f57e992e02112db09777f2ca1eaf50b767be5e48768b4564eb2
+GUEST_PROJECT 8.4_exact_arithmetic {"elfSha256":"26257110151201e353512c884f5a39b91352a3bc4e65e8735524f1a478596473","sourceSha256":"6e2a7ee80b51ffbeecb08d0d5f75ab5d19270c134c2a6e9201d30d5a0bef7dcd","pc":"0x000000000001003c","registers":{"s0":"0x0000000000000001","s1":"0x000000003f800000","s2":"0x0000000000000001","s3":"0x000000003f800001","s4":"0x0000000000000001","s5":"0x0000000000000001","s6":"0x0000000000000001"},"memory":[]}
+QEMU_PROJECT 8.4_exact_arithmetic fb236418b31232deb50d14fc61f8c499d7c7c84bf5c586a7c679bb1e6708fbb1
+GUEST_PROJECT 8.5_assembly_abi_0x3ff8000000000000 {"elfSha256":"f2bca0ddda055802b68411c2379a5f2b1cb37ce57c4a856d88ed05181c3c6077","sourceSha256":"9bb10de5291febcbca1d50b5b4dc1d788a3477322b583a02e7ab2859973b17d2","pc":"0x0000000000010034","registers":{"t1":"0x4014000000000000","t2":"0x401c000000000000"},"memory":[{"base":"sp","offset":-8,"bytes":[0,0,0,0,0,0,28,64]}]}
+QEMU_PROJECT 8.5_assembly_abi_0x3ff8000000000000 65e717f696c6b264d5b2cae770cb856b6f8c9f9cf1051220a643401a9a59a031
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: t1
++ actual - expected
+
++ 4620693217682128896n
+- 4621256167635550208n
+     ^
+
+    at file:///workspace/riscv-fp-lesson-ops/tools/check-fp-lesson-ops.js:43:76
+    at Array.forEach (<anonymous>)
+    at regs (file:///workspace/riscv-fp-lesson-ops/tools/check-fp-lesson-ops.js:43:52)
+    at project (file:///workspace/riscv-fp-lesson-ops/tools/check-fp-lesson-ops.js:65:59)
+    at async file:///workspace/riscv-fp-lesson-ops/tools/check-fp-lesson-ops.js:99:2 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 4620693217682128896n,
+  expected: 4621256167635550208n,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
