@@ -1,0 +1,6 @@
+# Chapter I reference reuse evidence (draft)
+
+Exact product source: `5b68c7cef21407e23c5ec19ac5fedaa7b250dfd1`, draft PR #78.
+Executed the opt-in Chapter I browser matrix from this source, not a mock. All 40 cases passed: five routes × four actual viewport sizes (360×800, 768×1024, 1024×900, 1440×1000) × light/dark, fresh browser context each. Each case edits the actual source (or writes the intentionally blank independent draft), runs or steps real xv6, checks the current live observation and Stop clears it, with initial and action-result viewport screenshots. Measurements include initial source/action gap, editor height, readable lines and action/result/source bounds; the runner checks no overflow and actual action/result visibility without test-side post-result scrolling.
+
+Expected edited actual results: 1.2 t2=12 and x0=0; 1.3 t2=4099 and linked source/bytes; 1.4 a0=16 and stdout Assembly works!; 1.6 t2=4103; 1.7 t2=21 at linked inspect_result. The last begins with a blank draft, by design. The 1.8 transfer is not a new execution shell. This is intermediate task evidence, not independent UX approval or integrated chapter acceptance; remaining full regression, error/recovery, fold/transfer, and hosted CI evidence must be completed.

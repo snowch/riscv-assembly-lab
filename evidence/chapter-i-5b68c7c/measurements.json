@@ -1,0 +1,1282 @@
+[
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 703.78125,
+      "editorHeight": 278,
+      "headerBottom": 425.78125,
+      "lines": 10
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        551.78125,
+        591.78125
+      ],
+      "result": [
+        768.265625,
+        792.109375
+      ],
+      "sourceBottom": 542.78125,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 703.78125,
+      "editorHeight": 278,
+      "headerBottom": 425.78125,
+      "lines": 10
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        551.78125,
+        591.78125
+      ],
+      "result": [
+        768.265625,
+        792.109375
+      ],
+      "sourceBottom": 542.78125,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 672.9375,
+      "editorHeight": 278,
+      "headerBottom": 394.9375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        681.9375,
+        721.9375
+      ],
+      "result": [
+        878.03125,
+        901.875
+      ],
+      "sourceBottom": 672.9375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 672.9375,
+      "editorHeight": 278,
+      "headerBottom": 394.9375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        681.9375,
+        721.9375
+      ],
+      "result": [
+        878.03125,
+        901.875
+      ],
+      "sourceBottom": 672.9375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 630.53125,
+      "editorHeight": 278,
+      "headerBottom": 352.53125,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        639.53125,
+        679.53125
+      ],
+      "result": [
+        838.515625,
+        862.359375
+      ],
+      "sourceBottom": 630.53125,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 624.203125,
+      "editorHeight": 278,
+      "headerBottom": 346.203125,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        633.203125,
+        673.203125
+      ],
+      "result": [
+        832.1875,
+        856.03125
+      ],
+      "sourceBottom": 624.203125,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 624.203125,
+      "editorHeight": 278,
+      "headerBottom": 346.203125,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        633.203125,
+        673.203125
+      ],
+      "result": [
+        832.1875,
+        856.03125
+      ],
+      "sourceBottom": 624.203125,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "meet-the-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 630.53125,
+      "editorHeight": 278,
+      "headerBottom": 352.53125,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        639.53125,
+        679.53125
+      ],
+      "result": [
+        838.515625,
+        862.359375
+      ],
+      "sourceBottom": 630.53125,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x000000000001000c \u00b7 li a0,0\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 12\n\nt0 = 3 \u00b7 t1 = 9 \u00b7 t2 = 12 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 712.734375,
+      "editorHeight": 278,
+      "headerBottom": 434.734375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        500.734375,
+        540.734375
+      ],
+      "result": [
+        744.109375,
+        767.953125
+      ],
+      "sourceBottom": 491.734375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 646.59375,
+      "editorHeight": 278,
+      "headerBottom": 368.59375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        655.59375,
+        695.59375
+      ],
+      "result": [
+        878.578125,
+        902.421875
+      ],
+      "sourceBottom": 646.59375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 712.734375,
+      "editorHeight": 278,
+      "headerBottom": 434.734375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        500.734375,
+        540.734375
+      ],
+      "result": [
+        744.109375,
+        767.953125
+      ],
+      "sourceBottom": 491.734375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 646.59375,
+      "editorHeight": 278,
+      "headerBottom": 368.59375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        655.59375,
+        695.59375
+      ],
+      "result": [
+        878.578125,
+        902.421875
+      ],
+      "sourceBottom": 646.59375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 597.859375,
+      "editorHeight": 278,
+      "headerBottom": 319.859375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        606.859375,
+        646.859375
+      ],
+      "result": [
+        832.734375,
+        856.578125
+      ],
+      "sourceBottom": 597.859375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 597.859375,
+      "editorHeight": 278,
+      "headerBottom": 319.859375,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        606.859375,
+        646.859375
+      ],
+      "result": [
+        832.734375,
+        856.578125
+      ],
+      "sourceBottom": 597.859375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 604.1875,
+      "editorHeight": 278,
+      "headerBottom": 326.1875,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        613.1875,
+        653.1875
+      ],
+      "result": [
+        839.0625,
+        862.90625
+      ],
+      "sourceBottom": 604.1875,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "source-to-machine",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 604.1875,
+      "editorHeight": 278,
+      "headerBottom": 326.1875,
+      "lines": 10
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        613.1875,
+        653.1875
+      ],
+      "result": [
+        839.0625,
+        862.90625
+      ],
+      "sourceBottom": 604.1875,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 8: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: addi t2,t1,2\n\nt2 361700864190383365 \u2192 4099\n\nt0 = 4097 \u00b7 t1 = 4097 \u00b7 t2 = 4099 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 818.53125,
+      "editorHeight": 360,
+      "headerBottom": 458.53125,
+      "lines": 13
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        379.53125,
+        419.53125
+      ],
+      "result": [
+        622.90625,
+        646.75
+      ],
+      "sourceBottom": 370.53125,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\nActual output: Assembly works!\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 818.53125,
+      "editorHeight": 360,
+      "headerBottom": 458.53125,
+      "lines": 13
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        379.53125,
+        419.53125
+      ],
+      "result": [
+        622.90625,
+        646.75
+      ],
+      "sourceBottom": 370.53125,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\nActual output: Assembly works!\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 728.59375,
+      "editorHeight": 360,
+      "headerBottom": 368.59375,
+      "lines": 14
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        737.59375,
+        777.59375
+      ],
+      "result": [
+        960.578125,
+        984.421875
+      ],
+      "sourceBottom": 728.59375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\nActual output: Assembly works!\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 728.59375,
+      "editorHeight": 360,
+      "headerBottom": 368.59375,
+      "lines": 14
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        737.59375,
+        777.59375
+      ],
+      "result": [
+        960.578125,
+        984.421875
+      ],
+      "sourceBottom": 728.59375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\nActual output: Assembly works!\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 679.859375,
+      "editorHeight": 360,
+      "headerBottom": 319.859375,
+      "lines": 14
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        641.859375,
+        681.859375
+      ],
+      "result": [
+        867.734375,
+        891.578125
+      ],
+      "sourceBottom": 632.859375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\nActual output: Assembly works!\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 679.859375,
+      "editorHeight": 360,
+      "headerBottom": 319.859375,
+      "lines": 14
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        641.859375,
+        681.859375
+      ],
+      "result": [
+        867.734375,
+        891.578125
+      ],
+      "sourceBottom": 632.859375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\nActual output: Assembly works!\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 686.1875,
+      "editorHeight": 360,
+      "headerBottom": 326.1875,
+      "lines": 14
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        695.1875,
+        735.1875
+      ],
+      "result": [
+        921.0625,
+        944.90625
+      ],
+      "sourceBottom": 686.1875,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\nActual output: Assembly works!\n\nDetailed actual observations"
+  },
+  {
+    "route": "program-structure",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 686.1875,
+      "editorHeight": 360,
+      "headerBottom": 326.1875,
+      "lines": 14
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        695.1875,
+        735.1875
+      ],
+      "result": [
+        921.0625,
+        944.90625
+      ],
+      "sourceBottom": 686.1875,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010012 \u00b7 li a0,0\n\nSource line 18: li a0, 0 # exit status\n\nExecuted: ecall\n\na0 1 \u2192 16\n\na0 = 16 \u00b7 a1 = 65562 \u00b7 a2 = 16 \u00b7 a7 = 16 \u00b7 sp = 77792\nActual output: Assembly works!\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 768.328125,
+      "editorHeight": 300,
+      "headerBottom": 468.328125,
+      "lines": 11
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        501.328125,
+        541.328125
+      ],
+      "result": [
+        744.703125,
+        768.546875
+      ],
+      "sourceBottom": 492.328125,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 768.328125,
+      "editorHeight": 300,
+      "headerBottom": 468.328125,
+      "lines": 11
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        501.328125,
+        541.328125
+      ],
+      "result": [
+        744.703125,
+        768.546875
+      ],
+      "sourceBottom": 492.328125,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 668.59375,
+      "editorHeight": 300,
+      "headerBottom": 368.59375,
+      "lines": 11
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        677.59375,
+        717.59375
+      ],
+      "result": [
+        900.578125,
+        924.421875
+      ],
+      "sourceBottom": 668.59375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 668.59375,
+      "editorHeight": 300,
+      "headerBottom": 368.59375,
+      "lines": 11
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        677.59375,
+        717.59375
+      ],
+      "result": [
+        900.578125,
+        924.421875
+      ],
+      "sourceBottom": 668.59375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 595.21875,
+      "editorHeight": 300,
+      "headerBottom": 295.21875,
+      "lines": 11
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        604.21875,
+        644.21875
+      ],
+      "result": [
+        830.09375,
+        853.9375
+      ],
+      "sourceBottom": 595.21875,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 595.21875,
+      "editorHeight": 300,
+      "headerBottom": 295.21875,
+      "lines": 11
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        604.21875,
+        644.21875
+      ],
+      "result": [
+        830.09375,
+        853.9375
+      ],
+      "sourceBottom": 595.21875,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 601.546875,
+      "editorHeight": 300,
+      "headerBottom": 301.546875,
+      "lines": 11
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        610.546875,
+        650.546875
+      ],
+      "result": [
+        836.421875,
+        860.265625
+      ],
+      "sourceBottom": 601.546875,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "focus-on-instructions",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 601.546875,
+      "editorHeight": 300,
+      "headerBottom": 301.546875,
+      "lines": 11
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        610.546875,
+        650.546875
+      ],
+      "result": [
+        836.421875,
+        860.265625
+      ],
+      "sourceBottom": 601.546875,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nSource line 9: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nExecuted: add t2,t0,t1\n\nt2 361700864190383365 \u2192 4103\n\nt0 = 4097 \u00b7 t1 = 6 \u00b7 t2 = 4103 \u00b7 x0 = 0\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 765.546875,
+      "editorHeight": 220,
+      "headerBottom": 545.546875,
+      "lines": 0
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        379.546875,
+        419.546875
+      ],
+      "result": [
+        595.25,
+        619.09375
+      ],
+      "sourceBottom": 370.546875,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 675.609375,
+      "editorHeight": 220,
+      "headerBottom": 455.609375,
+      "lines": 0
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        808.609375,
+        848.609375
+      ],
+      "result": [
+        980.3125,
+        1004.15625
+      ],
+      "sourceBottom": 799.609375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 360,
+      "height": 800,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 765.546875,
+      "editorHeight": 220,
+      "headerBottom": 545.546875,
+      "lines": 0
+    },
+    "measured": {
+      "width": 360,
+      "height": 800,
+      "action": [
+        379.546875,
+        419.546875
+      ],
+      "result": [
+        595.25,
+        619.09375
+      ],
+      "sourceBottom": 370.546875,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 675.609375,
+      "editorHeight": 220,
+      "headerBottom": 455.609375,
+      "lines": 0
+    },
+    "measured": {
+      "width": 768,
+      "height": 1024,
+      "action": [
+        808.609375,
+        848.609375
+      ],
+      "result": [
+        980.3125,
+        1004.15625
+      ],
+      "sourceBottom": 799.609375,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 626.875,
+      "editorHeight": 220,
+      "headerBottom": 406.875,
+      "lines": 0
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        696.875,
+        736.875
+      ],
+      "result": [
+        868.578125,
+        892.421875
+      ],
+      "sourceBottom": 687.875,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 633.203125,
+      "editorHeight": 220,
+      "headerBottom": 413.203125,
+      "lines": 0
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        766.203125,
+        806.203125
+      ],
+      "result": [
+        937.90625,
+        961.75
+      ],
+      "sourceBottom": 757.203125,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 626.875,
+      "editorHeight": 220,
+      "headerBottom": 406.875,
+      "lines": 0
+    },
+    "measured": {
+      "width": 1024,
+      "height": 900,
+      "action": [
+        696.875,
+        736.875
+      ],
+      "result": [
+        868.578125,
+        892.421875
+      ],
+      "sourceBottom": 687.875,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  },
+  {
+    "route": "write-your-own-program",
+    "project": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark"
+    },
+    "geometry": {
+      "gap": 0,
+      "overflow": 0,
+      "actionTop": 633.203125,
+      "editorHeight": 220,
+      "headerBottom": 413.203125,
+      "lines": 0
+    },
+    "measured": {
+      "width": 1440,
+      "height": 1000,
+      "action": [
+        766.203125,
+        806.203125
+      ],
+      "result": [
+        937.90625,
+        961.75
+      ],
+      "sourceBottom": 757.203125,
+      "overflow": 0
+    },
+    "observed": "Live machine step\n\nPC 0x0000000000010014 \u00b7 addi a0,zero,0\n\nSource line 11: addi a0, x0, 0 \u00b7 bytes 13 05 00 00\n\nActual t2 = 21\n\nt0 = 7 \u00b7 t1 = 5 \u00b7 t3 = 9 \u00b7 t2 = 21\n\nDetailed actual observations"
+  }
+]
