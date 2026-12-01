@@ -60,4 +60,3 @@ test mmu::permission_tests::user_cannot_read_write_or_execute_supervisor_pages .
 test cpu::test_decode_cache::lru ... ok
 
 test result: ok. 41 passed; 0 failed; 11 ignored; 0 measured; 0 filtered out; finished in 0.01s
-
