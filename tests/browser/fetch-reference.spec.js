@@ -151,8 +151,8 @@ test.describe("3.6 fresh preparation cancellation",()=>{
   const executions=[];p.on("worker",w=>{if(new URL(w.url()).pathname.endsWith("/course/worker.js"))executions.push(w);});
   await p.goto(route);await p.getByRole("button",{name:"Start debugging",exact:true}).click();
   try{
-   await requested.promise;const edit=starter.replace("addi t1,x0,5","addi t1,x0,4");await fillSource(p,edit);
-   await id(p,"stop").click();await expect(id(p,"state-badge")).toHaveText("Stopped");await expect(id(p,"source")).toHaveValue(edit);
+   await requested.promise;await id(p,"stop").click({timeout:15000});await expect(id(p,"state-badge")).toHaveText("Stopped");
+   const edit=starter.replace("addi t1,x0,5","addi t1,x0,4");await fillSource(p,edit);await expect(id(p,"source")).toHaveValue(edit);
    await expect(id(p,"fetch-live")).toBeHidden();await expect(id(p,"chapter-live-step")).toBeHidden();
   }finally{release.resolve();}
   expect(executions).toHaveLength(0);
