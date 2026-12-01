@@ -38,15 +38,16 @@ onmessage=async({data:{unit,label,source,script}})=>{
    for(let i=0;i<5;i++)z=step();
    const saved=Array.from({length:4},(_,i)=>read64(z[2]+BigInt(i*8)));
    const mret=s('park')-4n,b=go([mret]),after=step();
-   result.info={handlerPC:h(a[32]),incoming:[a[5],a[6],a[7],a[28]].map(h),saved,mcause:h(b[9]),mepc:h(b[18]),mretPC:h(mret),resumedPC:h(after[32]),compare:read64(0x02004000n)};
+   result.info={handlerPC:h(a[32]),incoming:[a[5],a[6],a[7],a[28]].map(h),saved,mcause:h(b[9]),mepc:h(b[18]),mretPC:h(mret),resumedPC:h(after[32]),preMret:[b[5],b[6],b[7],b[28]].map(h),resumed:[after[5],after[6],after[7],after[28]].map(h),compare:read64(0x02004000n)};
   }
   let z;
   if(unit==='uart-timer-counter'){
    let hits=0;
-   for(let i=0;i<12;i++){
+   for(let i=0;i<(label==='stalled-missing-increment'?8:12);i++){
     z=go([s('handler'),target]);if(z[32]===target)break;hits++;
    }
    result.info={actualIrqEntries:hits,compare:read64(0x02004000n)};
+   if(label==='stalled-missing-increment'){result.info.boundedNoResult=z[32]!==target;result.serialHex=result.serial.map(x=>x.toString(16).padStart(2,'0')).join('');result.lastPC=h(z[32]);postMessage(result);return;}
   }else z=go([target]);
   if(z[32]!==target)throw Error('actual inspect_result not reached');
   result.actualCheckpoint=true;result.resultPC=h(target);result.registers=Object.fromEntries(z.slice(0,32).map((x,i)=>['x'+i,h(x)]));
@@ -59,7 +60,8 @@ onmessage=async({data:{unit,label,source,script}})=>{
   // the visible program toward park and allow bounded device ticks.
   drain();result.serialAtResultHex=result.serial.map(x=>x.toString(16).padStart(2,'0')).join('');
   if(['boot-print','mmio-poll','uart-timer-counter'].includes(unit)){
-   vm.run_cycles(1000);drain();result.afterDrainPC=h(vm.read_pc());
+   if(unit==='uart-timer-counter'){result.info.postDisarmIrq=vm.run_until_breakpoints(new BigUint64Array([s('handler')]),100000);drain();}
+   else vm.run_cycles(1000);drain();result.afterDrainPC=h(vm.read_pc());
   }
   result.serialHex=result.serial.map(x=>x.toString(16).padStart(2,'0')).join('');
   postMessage(result);

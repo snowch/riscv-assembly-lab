@@ -38,8 +38,8 @@ handler:
     li t2,-1
     sd t2,0(t3)
     li s0,1
+    ld t0,0(sp)
     ld t1,8(sp)
-    ld t2,16(sp)
     ld t3,24(sp)
     addi sp,sp,32
     mret

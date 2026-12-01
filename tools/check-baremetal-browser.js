@@ -29,7 +29,14 @@ add('mmio-poll','fresh',s=>s.replace('li a0,65','li a0,90'));
 add('timer-compare','delta-zero',s=>s.replace('DELTA,10000','DELTA,0'));
 add('timer-compare','delta-large',s=>s.replace('DELTA,10000','DELTA,100000'));
 const trap=cases.find(x=>x.unit==='trap-save-restore');
-cases.push({...trap,label:'omitted-restore',source:await readFile(new URL('trap-save-restore/lesson-omit-restore.s',fixture),'utf8')});
+const faulty=await readFile(new URL('trap-save-restore/lesson-omit-restore.s',fixture),'utf8');
+cases.push({...trap,label:'fault-omitted-t2',source:faulty});
+cases.push({...trap,label:'repaired',source:faulty.replace('    ld t1,8(sp)\n','    ld t1,8(sp)\n    ld t2,16(sp)\n')});
+for(const [a,b,d] of [[7,9,1000],[-1,0,10000],[0x55,0xaa,100000]]){
+ for(const [label,body] of [['fresh',trap.source],['fault',faulty]])cases.push({...trap,label:label+'-'+a+'-'+b+'-'+d,source:body.replace('li t0,0x1234','li t0,'+a).replace('li t1,0x5678','li t1,'+b).replace('DELTA,10000','DELTA,'+d)});
+}
+const counter=cases.find(x=>x.unit==='uart-timer-counter');
+cases.push({...counter,label:'stalled-missing-increment',source:await readFile(new URL('uart-timer-counter/lesson-repair-exercise.s',fixture),'utf8')});
 for(const n of [0,1,5,9])add('uart-timer-counter','count-'+n,s=>s.replace('COUNT,3','COUNT,'+n));
 server.listen(0,'127.0.0.1');await once(server,'listening');
 let browser;try{
@@ -49,7 +56,9 @@ let browser;try{
   try{
    if(r.error)throw Error(r.error);
    const c=cases.find(x=>x.unit===r.unit&&x.label===r.label),n=x=>BigInt(r.registers['x'+x]),info=r.info;
-   assert.equal(BigInt(r.entryPC),0x80000000n);assert.ok(r.actualCheckpoint);
+   assert.equal(BigInt(r.entryPC),0x80000000n);
+   if(r.label==='stalled-missing-increment'){assert.equal(r.actualCheckpoint,false);assert.equal(r.info.actualIrqEntries,8);assert.ok(r.info.boundedNoResult);assert.equal(r.serialHex,'');pass++;console.log('BROWSER_STALLED',JSON.stringify(r));continue;}
+   assert.ok(r.actualCheckpoint);
    const serial=Buffer.from(r.serialHex,'hex').toString();
    switch(r.unit){
     case 'boot-print':assert.equal(n(8),n(9));assert.equal(n(2)%16n,0n);assert.equal(serial,r.label==='empty'?'':r.label==='fresh'?'RV64\n':'Hello, UART!\n');break;
@@ -60,8 +69,11 @@ let browser;try{
      assert.equal(info.readback.error,0);assert.equal(info.readback.value,info.compare);assert.equal(info.disarmedReadback.error,0);assert.equal(BigInt(info.disarmedReadback.value),2n**64n-1n);break;
     case 'trap-save-restore':assert.equal(BigInt(info.mcause),0x8000000000000007n);assert.equal(info.resumedPC,info.mepc);
      assert.deepEqual(info.saved.map(x=>x.error),[0,0,0,0]);assert.deepEqual(info.saved.map(x=>x.value),info.incoming);
-     assert.equal(n(8),1n);assert.equal(n(6),0x5678n);assert.equal(n(7),8n);if(r.label==='omitted-restore')assert.notEqual(n(5),0x1234n);else assert.equal(n(5),0x1234n);break;
-    case 'uart-timer-counter':{const count=Number(c.source.match(/COUNT,(\d+)/)[1]);assert.equal(info.actualIrqEntries,count);assert.equal(n(8),BigInt(count));assert.equal(n(9),BigInt(count));assert.equal(serial,Array.from({length:count},(_,i)=>i+1+'\n').join(''));break;}
+     assert.equal(n(8),1n);
+     const a=BigInt.asUintN(64,BigInt(c.source.match(/li t0,([^\n]+)\n    li t1,/)[1])),b=BigInt.asUintN(64,BigInt(c.source.match(/li t1,([^\n]+)\n    li t2,8/)[1]));
+     assert.equal(n(5),a);assert.equal(n(6),b);assert.equal(n(7),r.label.startsWith('fault')?2n**64n-1n:8n);
+     assert.equal(BigInt(info.saved[2].value),8n);assert.equal(BigInt(info.preMret[2]),n(7));assert.equal(BigInt(info.resumed[2]),n(7));break;
+    case 'uart-timer-counter':{const count=Number(c.source.match(/COUNT,(\d+)/)[1]);assert.equal(info.actualIrqEntries,count);assert.equal(info.postDisarmIrq,false);assert.equal(n(8),BigInt(count));assert.equal(n(9),BigInt(count));assert.equal(serial,Array.from({length:count},(_,i)=>i+1+'\n').join(''));break;}
    }
    pass++;console.log('BROWSER',JSON.stringify(r));
   }catch(error){blocked.push({unit:r.unit,label:r.label,error:String(error)});console.log('BROWSER_BLOCKED',JSON.stringify({...r,assertion:String(error)}));}

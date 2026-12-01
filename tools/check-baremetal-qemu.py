@@ -78,7 +78,13 @@ def cases():
  yield 'boot-print','byte-form',source('boot-print').replace('.ascii "Hello, UART!\\n"','.byte 0x41,0x0a')
  for v in [66,48,90,32]:yield 'mmio-poll','byte-'+str(v),source('mmio-poll').replace('li a0,65','li a0,'+str(v))
  for delta in [0,100,100000]:yield 'timer-compare','delta-'+str(delta),source('timer-compare').replace('DELTA,10000','DELTA,'+str(delta))
- yield 'trap-save-restore','omitted-restore',source('trap-save-restore','lesson-omit-restore.s')
+ fault=source('trap-save-restore','lesson-omit-restore.s')
+ yield 'trap-save-restore','fault-omitted-t2',fault
+ yield 'trap-save-restore','repaired',fault.replace('    ld t1,8(sp)\n','    ld t1,8(sp)\n    ld t2,16(sp)\n')
+ for a,b,d in [(7,9,1000),(-1,0,10000),(0x55,0xaa,100000)]:
+  for label,body in [('fresh',source('trap-save-restore')),('fault',fault)]:
+   yield 'trap-save-restore',f'{label}-{a}-{b}-{d}',body.replace('li t0,0x1234','li t0,'+str(a)).replace('li t1,0x5678','li t1,'+str(b)).replace('DELTA,10000','DELTA,'+str(d))
+ yield 'uart-timer-counter','stalled-missing-increment',source('uart-timer-counter','lesson-repair-exercise.s')
  for count in [0,1,5,9]:yield 'uart-timer-counter','count-'+str(count),source('uart-timer-counter').replace('COUNT,3','COUNT,'+str(count))
 def expected_serial(unit,label,src):
  if unit=='boot-print':
@@ -121,14 +127,18 @@ def run(d,unit,label,src,boot=False):
    mret=s['park']-4;r.bp(mret);b=r.go();assert b[32]==mret;r.bp(mret,True)
    assert b[9]==0x8000000000000007;assert b[18] in range(s['wait_irq'],s['inspect_result']+1,4)
    after=r.go(True);assert after[32]==b[18]
-   evidence.update(handlerPC=h(handler),saved=[h(x) for x in saved],mcause=h(b[9]),mepc=h(b[18]),mretPC=h(mret),resumedPC=h(after[32]))
+   evidence.update(handlerPC=h(handler),saved=[h(x) for x in saved],mcause=h(b[9]),mepc=h(b[18]),mretPC=h(mret),resumedPC=h(after[32]),preMret=[h(b[i]) for i in [5,6,7,28]],resumed=[h(after[i]) for i in [5,6,7,28]])
   if unit=='uart-timer-counter':
    r.bp(s['handler']);hits=0
-   for _ in range(12):
+   for _ in range(8 if label=='stalled-missing-increment' else 12):
     z=r.go()
     if z[32]==target:break
     assert z[32]==s['handler'];hits+=1
     r.bp(s['handler'],True);r.go(True);r.bp(s['handler'])
+   if label=='stalled-missing-increment':
+    assert hits==8 and z[32]!=target;assert serial.read_bytes()==b''
+    evidence.update(actualIrqEntries=hits,boundedNoResult=True,lastPC=h(z[32]),serialHex='')
+    print('QEMU_STALLED',json.dumps(evidence),flush=True);return evidence
    assert hits==int(re.search(r'COUNT,(\d+)',src)[1])
    r.bp(s['handler'],True);evidence['actualIrqEntries']=hits
   else:z=r.go()
@@ -146,16 +156,21 @@ def run(d,unit,label,src,boot=False):
    r.bp(target,True);r.go(True);r.go(True);assert int.from_bytes(r.memory(0x02004000,8),'little')==2**64-1
    evidence['disarmed']=True
   if unit=='trap-save-restore':
-   assert z[8]==1 and z[2]==s['stack_top'];assert z[6]==0x5678 and z[7]==8
-   if label=='omitted-restore':
-    # Exact approved negative omits restore of a register the handler never
-    # writes. Preserve actual contradiction, not a fabricated failure.
-    evidence['negativeExpectedCorruption']=True;evidence['negativeObservedCorruption']=z[5]!=0x1234
-   else:assert z[5]==0x1234
+   assert z[8]==1 and z[2]==s['stack_top']
+   a=int(re.search(r'li t0,([^\n]+)\n    li t1,',src)[1],0)&(2**64-1)
+   b=int(re.search(r'li t1,([^\n]+)\n    li t2,8',src)[1],0)&(2**64-1)
+   assert z[5]==a and z[6]==b and z[7]==(2**64-1 if label.startswith('fault') else 8)
+   assert saved[2]==8 and int(evidence['preMret'][2],16)==z[7] and int(evidence['resumed'][2],16)==z[7]
    assert int.from_bytes(r.memory(0x02004000,8),'little')==2**64-1
   if unit=='uart-timer-counter':
    count=int(re.search(r'COUNT,(\d+)',src)[1]);assert z[8]==z[9]==count;assert z[2]==s['stack_top']
    if count:assert int.from_bytes(r.memory(0x02004000,8),'little')==2**64-1
+   r.bp(target,True);r.bp(s['handler']);r.bp(s['park']);park=r.go();assert park[32]==s['park'];r.bp(s['park'],True)
+   sock.settimeout(.15)
+   try:r.go();raise AssertionError('actual extra handler after disarm')
+   except socket.timeout:
+    sock.settimeout(2);sock.sendall(b'\x03');r.packet()
+   assert r.regs()[8]==count;evidence['postDisarmNoIrq']=True
   # The actual serial file is flushed by QEMU while machine is paused.
   out=serial.read_bytes();assert out==expected_serial(unit,label,src),(unit,label,out)
   evidence.update(resultPC=h(target),registers={f'x{i}':h(v) for i,v in enumerate(z[:32])},serialHex=out.hex(),actualCheckpoint=True)
@@ -172,8 +187,8 @@ if __name__=='__main__':
  with tempfile.TemporaryDirectory() as tmp:
   d=Path(tmp);dtb=d/'virt.dtb'
   cmd([QEMU,'-machine',f'virt,dumpdtb={dtb}','-smp','1','-m','128M','-bios','none','-display','none'])
-  platform(dtb.read_bytes());count=0;blocked=[]
+  platform(dtb.read_bytes());count=0;stalled=0
   for u,l,s in cases():
    e=run(d,u,l,s,boot=count==0);count+=1
-   if e.get('negativeExpectedCorruption') and not e.get('negativeObservedCorruption'):blocked.append({'unit':u,'label':l,'reason':'exact handler never writes t0; omitted restore does not corrupt'})
-  print('SUMMARY',json.dumps({'actualQemuCases':count,'qualifiedPositiveCases':count-len(blocked),'blocked':blocked,'oneHart':True,'dtbVerified':True,'bootRomAndEntryObserved':True,'actualSerialAndCheckpoints':True}))
+   if e.get('boundedNoResult'):stalled+=1
+  print('SUMMARY',json.dumps({'actualQemuCases':count,'actualReachedResults':count-stalled,'boundedStalled':stalled,'oneHart':True,'dtbVerified':True,'bootRomAndEntryObserved':True,'actualSerialAndCheckpoints':True}))
