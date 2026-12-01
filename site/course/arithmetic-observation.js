@@ -294,8 +294,9 @@ export function createArithmeticObserver(root,lesson) {
     if (actualResult && isJump) jumpSummary.destination = "Actual "+actualResult;
     renderLiveStepSummary(live && (lesson.referenceShell || !atResult || productVisible || divisionVisible) ? (isJump ? jumpSummary : {
       current: atResult ? "Paused at inspect_result · PC "+view.pc : "Current PC " + view.pc + " · " + (current?.text ?? "No mapped instruction"),
-      inputs:atResult && actualResult ? "" : digitReadings ? "Actual registers (unsigned): " + digitReadings
-        : pairInputs ? "Actual inputs: " + pairInputs
+      // Product/remainder interpretation still needs the actual original operands at the result.
+      inputs:pairInputs ? "Actual inputs: " + pairInputs
+        : atResult && actualResult ? "" : digitReadings ? "Actual registers (unsigned): " + digitReadings
         : pending ? "Actual inputs: "+operands(pending)+(lesson.referenceShell?"":" · old "+labelRegister(pending.destination)+" = "+pending.before)
         : "No mapped arithmetic operands at this pause; use Tools → Debugger.",
       last:completed?"Last actual step: "+completed.instruction:"",

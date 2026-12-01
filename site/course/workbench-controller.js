@@ -1204,7 +1204,9 @@ export function createWorkbench(
     if (retainStepFocus) stepInFlight = "start";
     runOnce({ debug, startAtBreakpoint, requireResult }).catch(() => {});
   }
-  $("run").addEventListener("click", () => curriculum&&referenceActivityShell()==="result"?startRun(true,true,true):startRun());
+  // The independent broken-sum draft has a Step shell, but its optional
+  // Tools Run to result must still resolve the actual inspect_result label.
+  $("run").addEventListener("click", () => curriculum&&(isIndependent()||referenceActivityShell()==="result")?startRun(true,true,true):startRun());
   $("debug").addEventListener("click", () => {
     if (!isChapterDraft() && !["program-structure", "add-inside-processor", focusLessonId, independentProgramId].includes(lesson.id)) workbench.inspect("debugger");
     startRun(true, true);
