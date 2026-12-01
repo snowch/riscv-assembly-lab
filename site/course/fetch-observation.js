@@ -78,7 +78,8 @@ export function mountFetchModel(root,lesson) {
     const unavailable=root.hidden||view.stale||!view.build||["Stopped","Error","Finished","Could not start","Earlier result"].includes(view.badge);
     if(unavailable){
       build=null;clear();
-      write("fetch-status",view.stale?"Source changed; build again for actual current observations.":fetchStartLine(view.source??"")===null?"Before ADD requires one uniquely identifiable ADD source line. Select an actual debugger breakpoint in Tools.":"Start debugging to observe the current linked instruction.");
+      const guide=fetchStartLine(view.source??"")===null?" Before ADD requires one uniquely identifiable ADD source line. Select an actual debugger breakpoint in Tools.":"";
+      write("fetch-status",(view.stale?"Source changed; build again for actual current observations.":"Start debugging to observe the current linked instruction.")+guide);
       return;
     }
     if(build!==view.build){clear();build=view.build;}
