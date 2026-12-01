@@ -199,9 +199,10 @@ test("3.7 actual edited LD offsets, separate BNE repair, stale source and exact 
 });
 
 test.describe("3.7 fresh preparation cancellation and undo with reduced motion",()=>{
-  test.use({serviceWorkers:"block",reducedMotion:"reduce"});
+  test.use({serviceWorkers:"block"});
   test("cancel actual preparation, step an edit, restore and undo without stale readings",async({page})=>{
     test.setTimeout(120000);
+    await page.emulateMedia({reducedMotion:"reduce"});
     await page.addInitScript(()=>{window.SharedWorker=undefined;});
     const requested=Promise.withResolvers(),release=Promise.withResolvers();
     await page.route("**/as-new.wasm",async route=>{
