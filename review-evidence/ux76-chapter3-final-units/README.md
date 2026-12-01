@@ -13,3 +13,4 @@ Raw browser captures and results are in viewports/ and logs/. Both units execute
 
 3.9 matrix preceded the final 3.8-only explanatory branch note; product paths for 3.9 are unchanged between that matrix and the product commit. Final 3.8 matrix included the note. Documentation updated afterward.
 Additional current-head regressions: 3.6 actual runtime/source/ELF identity during model controls and 3.7 actual ADD, LD, both BEQ paths and model-to-Step standard pass.
+Additional current-head saved release canonical navigation journey: 1/1 passes; actual offline Chapters I/II actions and complete navigation through all nine III routes to Addition. Full integrated chapter acceptance still pending newer #94.
