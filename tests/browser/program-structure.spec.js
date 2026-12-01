@@ -1,6 +1,7 @@
 // Copyright © 2026 Christopher Snow
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+import { openTools } from "./editor-helpers.js";
 import { setTheme } from "./theme-control.js";
 const starter = await readFile(new URL("../../site/hello.s", import.meta.url), "utf8");
 const field = (page, id) => page.locator("#program-" + id);
@@ -181,6 +182,7 @@ test("restoring and undoing the full source retains the lesson draft and call br
   await expect(field(page,"break-exit")).toBeChecked();
   await page.reload();
   await expect(page.locator("#source")).toHaveValue(draft);
+  await openTools(page,"debugger");
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
   await expect(field(page,"observation")).toHaveText("Program finished without a debugger pause.");

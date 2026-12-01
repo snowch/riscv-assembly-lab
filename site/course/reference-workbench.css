@@ -139,3 +139,33 @@
   .reference-workbench[data-reference-shell="output"] .workspace {grid-template-columns:minmax(0,1fr);}
   .reference-workbench[data-reference-shell="output"] .workspace>.reference-output-observation {grid-column:1;grid-row:2;}
 }
+
+/* Chapter I reference reuse: the live reading follows the action, with the
+   complete machine detail alongside or below. */
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step:not([hidden]) {
+  display:block;padding:.65rem .8rem;background:var(--surface);min-width:0;
+}
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step h3 {font-size:1rem;margin:0 0 .35rem;}
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step p {font-size:.85rem;margin:.18rem 0;overflow-wrap:anywhere;white-space:pre-line;}
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step :is([data-live-step="current"],[data-live-step="last"],[data-live-step="destination"]) {font-weight:650;}
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step a {display:inline-flex;align-items:center;min-height:44px;font-size:.85rem;}
+.reference-workbench #independent-source-controls:has(#independent-draft-tools[hidden]) {display:none;}
+.reference-workbench :is(#machine-state,#instruction-state,#program-state) {margin:0;min-width:0;border:0;border-radius:0;}
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state))[data-reference-active="true"][data-reference-shell="step"][data-reference-start="step"]:not([data-tools-open="true"]) #debug {display:none;}
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state))[data-reference-active="true"][data-reference-shell="step"][data-reference-start="debug"]:not([data-reference-paused="true"]):not([data-tools-open="true"]) #step {display:none;}
+/* The older detail cards should not compete with the source and live result. */
+.reference-workbench :is(#machine-state,#instruction-state,#program-state) {padding:10px 12px;font-size:.86rem;}
+.reference-workbench :is(#machine-state,#instruction-state,#program-state) h2 {font-size:1.05rem;margin:0 0 6px;}
+.reference-workbench :is(#machine-state,#instruction-state,#program-state) h3 {font-size:.95rem;margin:8px 0 4px;}
+.reference-workbench :is(#machine-state,#instruction-state,#program-state) p {margin:4px 0 8px;line-height:1.45;}
+.reference-workbench .machine-state-grid {gap:8px;}
+.reference-workbench .machine-state-box {padding:8px;border:0;border-top:1px solid var(--border);border-radius:0;}
+.reference-workbench :is(.machine-state-box dl,.instruction-registers) {margin:4px 0;gap:4px 8px;}
+.reference-workbench #machine-memory li {padding:2px 0;}
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)):has(#chapter-live-step:not([hidden])) #step-location {display:none!important;}
+.reference-workbench:has(#program-state) #program-regions {margin:6px 8px;}
+.reference-workbench:has(#program-state)[data-reference-paused="true"]:not([data-tools-open="true"]) #debug {display:none;}
+.reference-composition #independent-cases {margin:4px 0 8px;max-width:80ch;}
+.reference-composition #independent-cases summary {font-size:.9rem;min-height:36px;display:list-item;padding-block:6px;}
+
+.machine-lesson .reference-workbench[data-reference-active="true"] .workspace .editor:not(.expanded) {height:var(--editor-fixed-height,clamp(220px,var(--editor-content-height,240px),360px));min-height:220px;}

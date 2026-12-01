@@ -83,8 +83,7 @@ test("transfer the actual lesson file, observe the project and persist a separat
   test.setTimeout(180000);
   await page.goto("/lessons/write-your-own-program/");
   await fillSource(page,reference);
-  await page.locator("#independent-breakpoint").check();
-  await page.locator("#debug").click();
+  await page.locator("#run").click();
   await expect(page.locator("#instruction-observation")).toContainText("Paused at inspect_result",{timeout:45000});
   await expect(page.locator('[data-instruction-register="t2"]')).toHaveText("21");
   await page.locator("#continue").click();

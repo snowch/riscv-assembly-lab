@@ -1,4 +1,5 @@
 // Copyright © 2026 Christopher Snow
+import { linkedInstruction } from "./debugging.js";
 // One compact view of the same captured observations, not another runner or
 // another model. The detailed lesson observer remains authoritative.
 export function renderLiveStepSummary(data=null){
@@ -22,10 +23,57 @@ export function renderLiveStepSummary(data=null){
 }
 export function liveStepSummaryMarkup(mode){
   const jump=mode==="jump";
+  const target = ({machine:"#machine-state",instruction:"#instruction-state",independent:"#instruction-state",program:"#program-state"})[mode] ?? (jump?"#jump-history":"#number-observation");
   return `<section id="chapter-live-step" hidden aria-labelledby="chapter-live-step-heading">
     <h3 id="chapter-live-step-heading">Live machine step</h3>
     <div class="live-step-current"><p data-live-step="current"></p><p data-live-step="inputs"></p></div>
     <div class="live-step-last" aria-live="polite" aria-atomic="true"><p data-live-step="last"></p><p data-live-step="destination"></p></div>
-    <p data-live-step="interpretation"></p><a href="${jump ? "#jump-history" : "#number-observation"}">${jump ? "Jump history" : "Detailed actual observations"}</a>${mode==="multiply"?'<a href="#multiply-evidence" hidden>View product halves</a>':mode==="division"?'<a href="#division-evidence" hidden>View quotient and remainder pairs</a>':""}
+    <p data-live-step="interpretation"></p><a href="${target}">${jump ? "Jump history" : "Detailed actual observations"}</a>${mode==="multiply"?'<a href="#multiply-evidence" hidden>View product halves</a>':mode==="division"?'<a href="#division-evidence" hidden>View quotient and remainder pairs</a>':""}
   </section>`;
+}
+
+// Opening lessons reuse the compact live observation, using consecutive
+// captured pauses only when the worker's trace confirms a single step.
+export function createOpeningStepObserver(lessonId) {
+  let build = null, previous = null, last = null;
+  const registers = lessonId === "program-structure" ? ["a0","a1","a2","a7","sp"]
+    : lessonId === "write-your-own-program" ? ["t0","t1","t3","t2"] : ["t0","t1","t2","zero"];
+  const read = (state, name) => BigInt.asIntN(64, BigInt(state.registers[name])).toString();
+  const address = value => "0x" + BigInt(value).toString(16).padStart(16, "0");
+  return view => {
+    const valid = view.context.id === lessonId && !view.stale && !["Stopped","Error"].includes(view.badge);
+    const nextBuild = valid ? view.build : null;
+    if (!nextBuild || build !== nextBuild) {
+      build = nextBuild;
+      previous = last = null;
+    }
+    if (!build || view.busy || !view.paused || !view.state || view.pc == null) {
+      if (!view.busy) previous = last = null;
+      renderLiveStepSummary(valid && lessonId === "program-structure" && view.badge === "Finished" && view.output
+        ? {current:"Program finished", destination:"Actual output: " + view.output.trimEnd()} : null);
+      return;
+    }
+    const pc = BigInt(view.pc);
+    const instruction = build.disassembly?.find(item => BigInt(item.address) === pc);
+    if (previous?.state !== view.state) {
+      const trace = view.lastStep;
+      last = previous && trace?.from != null && trace?.to != null && BigInt(trace.from) === previous.pc && BigInt(trace.to) === pc
+        ? {before:previous, changed:registers.filter(name=>read(previous.state,name)!==read(view.state,name))}
+        : null;
+      previous = {pc, state:view.state};
+    }
+    const sourceLine = instruction?.sourceLine;
+    const mapped = sourceLine && view.buildSource?.split("\n")[sourceLine-1]?.trim();
+    const input = registers.map(name=> (name==="zero"?"x0":name)+" = "+read(view.state,name)).join(" · ");
+    const previousInstruction = last && build.disassembly?.find(item=>BigInt(item.address)===last.before.pc);
+    const checkpoint = lessonId === "write-your-own-program" && linkedInstruction(build,"inspect_result");
+    const result = checkpoint && BigInt(checkpoint.address) === pc;
+    renderLiveStepSummary({
+      current: "PC " + address(pc) + " · " + (instruction?.text ?? "See linked instructions"),
+      inputs: mapped && lessonId !== "meet-the-machine" ? "Source line " + sourceLine + ": " + mapped + (instruction.bytes ? " · bytes " + instruction.bytes : "") : "",
+      last: last ? "Executed: " + (previousInstruction?.text ?? address(last.before.pc)) : "",
+      destination: result ? "Actual t2 = " + read(view.state,"t2") : last?.changed.length ? last.changed.map(name=>name+" "+read(last.before.state,name)+" → "+read(view.state,name)).join(" · ") : last ? "No displayed register changed." : "",
+      interpretation: input + (lessonId === "program-structure" && view.output ? "\nActual output: " + view.output.trimEnd() : ""),
+    });
+  };
 }

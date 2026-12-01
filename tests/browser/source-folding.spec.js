@@ -39,11 +39,17 @@ async function changeLine(page, line, replacement) {
   await page.keyboard.insertText(replacement);
 }
 
+async function fold(page,id) {
+  await openTools(page,"setup");
+  await page.locator(id).press("Space");
+  await page.getByRole("button",{name:"Tools",exact:true}).click();
+}
 async function capture(page, moment) {
   for (const width of [360, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const theme of ["light", "dark"]) {
       await setTheme(page, theme);
+      await openTools(page,"setup");
       await page.locator("#source-folding").scrollIntoViewIfNeeded();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       expect(await page.locator("#source-folding").evaluate(section => {
@@ -71,13 +77,14 @@ async function capture(page, moment) {
         })).toBe(true);
       }
       await page.screenshot({ path: `.artifacts/source-folding-${moment}-${width}-${theme}.png`, fullPage: true });
+      await page.getByRole("button",{name:"Tools",exact:true}).click();
     }
   }
 }
 
 test("fresh learner steps real instructions with advanced tools closed", async ({ page }) => {
   await page.goto(route);
-  const instructions=page.getByRole("region",{name:"Try it"});
+  const instructions=page.locator(".reference-followup");
   await expect(instructions).toContainText("Choose Start stepping to pause before the first machine instruction.");
   await expect(instructions).toContainText("Choose Step instruction for each real instruction");
   await expect(instructions).toContainText("4096, then 4097");
@@ -141,11 +148,11 @@ test("folding keeps the complete source, ELF, breakpoints and actual paused chec
   const elf = await download(page,"#download-elf");
   expect(elf.readBigUInt64LE(24)).toBe(BigInt(entry));
   await expect(page.locator('.instruction-source-group[data-source-line="5"] .instruction-bytes')).toHaveText(["b7 12 00 00","9b 82 12 00"]);
-  await page.locator("#fold-entry").press("Space");
+  await fold(page,"#fold-entry");
   await expect(page.locator("#fold-entry")).toHaveAttribute("aria-expanded","true");
   await expect(field(page,"pc")).toHaveText(entry);
   expect(await download(page,"#download-elf")).toEqual(elf);
-  await page.locator("#fold-entry").press("Space");
+  await fold(page,"#fold-entry");
   const exportedSource = await download(page,"#download");
   expect(exportedSource).toEqual(Buffer.from(starter));
   await expect(source).toHaveValue(starter);
@@ -187,9 +194,9 @@ test("folding keeps the complete source, ELF, breakpoints and actual paused chec
   await step(page,"t2",36);
   await finish(page);
   const shortElf = await download(page,"#download-elf");
-  await page.locator("#fold-exit").press("Space");
+  await fold(page,"#fold-exit");
   await expect(markers(page)).toHaveText(["Exit · 3 lines folded"]);
-  await page.locator("#fold-exit").press("Space");
+  await fold(page,"#fold-exit");
   await changeLine(page,9,"    addi a0, x0, 7");
   await expect(source).toHaveValue(short.replace("addi a0, x0, 0","addi a0, x0, 7"));
   await expect(page.locator("#instruction-observation")).toContainText("Source changed");
@@ -244,7 +251,7 @@ test("view changes during runner preparation and execution preserve the genuine 
     if (info.project.name === "phone") await page.locator("#focus-source").tap();
     else await page.locator("#focus-source").press("Enter");
     await expect(markers(page)).toHaveCount(2);
-    await page.locator("#fold-exit").press("Space");
+    await fold(page,"#fold-exit");
     await expect(markers(page)).toHaveCount(1);
     await expect(page.locator("#source")).toHaveValue(starter);
   } finally { release.resolve(); }

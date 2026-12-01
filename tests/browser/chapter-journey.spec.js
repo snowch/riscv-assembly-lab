@@ -16,8 +16,7 @@ const stepInstruction = async (page, field, value) => {
   await expect(field).toHaveText(String(value));
 };
 const openResult = async (page, value) => {
-  await page.locator("#independent-breakpoint").check();
-  await page.locator("#debug").click();
+  await page.locator("#run").click();
   await expect(page.locator("#instruction-observation")).toContainText("Paused at inspect_result", {timeout:45000});
   await expect(register(page,"t2")).toHaveText(String(value));
   await expect(page.locator(".cm-execution-line")).toContainText("addi a0, x0, 0");

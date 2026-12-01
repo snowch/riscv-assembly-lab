@@ -91,6 +91,12 @@ export function createUnifiedDock(root, { program, inspector, copy }) {
         if(manual)$("inspect-debugger").prepend(manual);
       }else footer.after(draft);
     }
+    const independent=$("independent-source-controls");
+    if(independent){
+      const manual=independent.querySelector('[aria-label="Result breakpoint"]');
+      if(manual)$("inspect-debugger").prepend(manual);
+      workspace.before(independent);
+    }
     const help=root.querySelector(".lab-help");
     if(help)setup.append(help);
     const note=$("snapshot-note");

@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
-import { fillSource } from "./editor-helpers.js";
+import { fillSource, openTools } from "./editor-helpers.js";
 import { setTheme } from "./theme-control.js";
 
 const reference = await readFile(new URL("../../content/opening/write-your-own-program-reference.s", import.meta.url), "utf8");
@@ -13,10 +13,7 @@ const field = (page, name) => page.locator(`[data-instruction-register="${name}"
 const badge = page => page.locator("#state-badge");
 
 async function pauseAtResult(page, value) {
-  const breakpoint = page.getByRole("checkbox", { name: "Pause at inspect_result" });
-  if (!(await breakpoint.isChecked())) await breakpoint.press("Space");
-  await expect(breakpoint).toBeChecked();
-  await page.getByRole("button", { name: "Start debugging", exact: true }).click();
+  await page.getByRole("button", { name: "Run to result", exact: true }).click();
   await expect(page.locator("#instruction-observation")).toContainText("Paused at inspect_result", { timeout: 45000 });
   await expect(field(page, "t2")).toHaveText(String(value));
   const pc = await field(page, "pc").textContent();
@@ -69,13 +66,14 @@ test("blank independent draft and broken sum use separate source, undo and genui
   const openBroken = page.getByRole("button", { name: "Open the broken sum draft" });
   await expect(source).toHaveValue("");
   const instructions=page.getByRole("region",{name:"Try it"});
-  await expect(instructions).toContainText("Select Pause at inspect_result, then choose Start debugging.");
-  await expect(instructions).toContainText("find the t2 field in Registers and machine instructions");
-  await expect(instructions).toContainText("The live fields clear after termination");
+  await expect(instructions).toContainText("Run to result");
+  await expect(page.locator(".reference-followup")).toContainText("find the t2 field in Registers and machine instructions");
+  await expect(page.locator(".reference-followup")).toContainText("The live fields clear after termination");
   await expect(page.getByRole("heading",{name:"Registers and machine instructions"})).toBeVisible();
   await expect(badge(page)).toHaveText("Ready");
   await expect(openBroken).toBeDisabled();
-  await expect(page.getByRole("button", { name: "Start debugging", exact: true })).toHaveCount(1);
+  await expect(page.locator("#debug")).toHaveCount(1);
+  await expect(page.locator("#debug")).toBeHidden();
   const solution = page.getByText("Show a worked solution", { exact: true });
   await solution.press("Enter");
   await expect(page.getByLabel("Worked assembly solution")).toBeVisible();
@@ -94,6 +92,7 @@ test("blank independent draft and broken sum use separate source, undo and genui
   await openBroken.press("Enter");
   await expect(editor).toBeFocused();
   await expect(source).toHaveValue(broken);
+  await openTools(page,"debugger");
   await page.locator("#step").click();
   await expect(page.locator("#step")).toHaveText("Step instruction", { timeout: 45000 });
   for (let i = 0; i < 4; i++) await page.locator("#step").click();
@@ -113,7 +112,7 @@ test("blank independent draft and broken sum use separate source, undo and genui
   await editor.press("Shift+ArrowLeft");
   await page.keyboard.insertText("2");
   await expect(source).toHaveValue(reference);
-  await expect(page.locator("#instruction-observation")).toHaveText("Source changed. Start debugging again to resolve inspect_result.");
+  await expect(page.locator("#instruction-observation")).toHaveText("Source changed. Run to result again to resolve inspect_result.");
   await pauseAtResult(page, 21);
   for (const [name,value] of [["t0","7"],["t1","5"],["t3","9"]])
     await expect(field(page,name)).toHaveText(value);
@@ -167,7 +166,7 @@ test("build diagnostics stay genuine and Stop preserves source during preparatio
   });
   await page.goto(route);
   await fillSource(page, reference);
-  await page.locator("#step").click();
+  await page.locator("#run").click();
   try {
     await requested.promise;
     await page.locator("#stop").click();
@@ -177,12 +176,12 @@ test("build diagnostics stay genuine and Stop preserves source during preparatio
     release.resolve();
   }
   await fillSource(page, reference.replaceAll("_start", "start"));
-  await page.locator("#debug").click();
+  await page.locator("#run").click();
   await expect(badge(page)).toHaveText("Error", {timeout:45000});
   await expect(page.locator("#diagnostic-lines")).toContainText("_start");
   await expect(field(page, "t2")).toHaveText("—");
   await fillSource(page, reference.replace("add t2, t2, t3", "bogus_opcode t2,t2,t3"));
-  await page.locator("#debug").click();
+  await page.locator("#run").click();
   await expect(badge(page)).toHaveText("Error", {timeout:45000});
   await expect(page.locator("#diagnostic-lines")).toContainText("bogus_opcode");
   await page.screenshot({path:`.artifacts/independent-program-error-${test.info().project.name}.png`,fullPage:true});
