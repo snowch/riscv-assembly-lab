@@ -38,7 +38,7 @@ const u=x=>BigInt.asUintN(64,BigInt(x)),hex=x=>'0x'+u(x).toString(16).padStart(1
 const raw=(x,n)=>Array.from({length:n},(_,i)=>Number((u(x)>>BigInt(i*8))&255n));
 const box=x=>0xffffffff00000000n|x, signed32=x=>u(BigInt.asIntN(32,x));
 const lesson={id:'source-to-machine',kind:'program',language:'asm'};
-const qemu=process.env.RISCV_QEMU??'qemu-riscv64',guestOnly=process.argv.includes('--guest-only');
+const qemu=process.env.RISCV_QEMU??'qemu-riscv64',expectOnly=process.argv.includes('--expectations-only'),guestOnly=process.argv.includes('--guest-only')||expectOnly;
 const symbol=(b,name)=>BigInt(readElf(b.elf).symbols.get(name).value);
 const regs=(vm,expected)=>Object.entries(expected).forEach(([r,v])=>assert.equal(vm.read_register(registerIndex(r)),u(v),r));
 const runTo=(vm,b,name)=>{const pc=symbol(b,name);assert.ok(vm.run_until_breakpoints(new BigUint64Array([pc]),10000),name);assert.equal(vm.read_pc(),pc);};
@@ -79,7 +79,7 @@ if(process.argv.includes('--baseline')){
  process.exit(0);
 }
 if(!guestOnly){const v=spawnSync(qemu,['--version'],{encoding:'utf8'});if(v.error)throw v.error;assert.equal(v.status,0);console.log('QEMU',v.stdout.split('\n')[0]);}
-if(!process.argv.includes('--scalar-only')){
+if(!process.argv.includes('--scalar-only')&&!expectOnly){
 const sourceTransfers=await load('transfers.s');
 for(const [a,d] of [[0x3fc00000n,0xc004000000000000n],[0x80000000n,1n],[0x7fc00000n,0x7ff0000000000000n],[1n,0x8000000000000000n],[0xbf000000n,0x3ff8000000000000n]]){
  const src=a===0x3fc00000n&&d===0xc004000000000000n?sourceTransfers:sourceTransfers.replace('0x3fc00000',hex(a)).replace('0xc004000000000000',hex(d));
@@ -168,7 +168,13 @@ const full=prelude+body(cases)+'\n    li a0,0\n    li a7,2\n    ecall\n'+data;
 const scalarFile=new URL('scalar.s',folder);
 if(process.argv.includes('--write-fixture'))await writeFile(scalarFile,full);
 assert.equal(await readFile(scalarFile,'utf8'),full);
-const sb=await build(full,lesson);assert.equal(sb.program,full);
+// Production browser reuses only the static expected vectors, not runtime output.
+if(expectOnly){
+ console.log(JSON.stringify(cases.map((c,i)=>({name:c.name,symbol:'case_'+i,registerNames:Object.keys(c.expected),regs:Object.values(c.expected).map(hex),offset:0,bytes:c.bytes}))));
+ process.exit(0);
+}
+
+const sb=await build(full,lesson);assert.equal(sb.program,full);console.log('SCALAR_ELF_SHA256',hash(sb.elf));
 const rr=await executeRestored(sb.elf,sb.entry);assert.ok(rr.paused);
 try{
  for(const [i,c] of cases.entries()){
