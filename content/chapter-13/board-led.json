@@ -1,0 +1,87 @@
+{
+  "id": "board-led",
+  "module": "chapter-13",
+  "title": "Identify board and build LED",
+  "summary": "RV64 xv6 ELF is not RV32 board firmware; SDK supplies startup and GPIO access.",
+  "before": [
+    "RV64 xv6 ELF is not RV32 board firmware; SDK supplies startup and GPIO access.",
+    "This is complete C SDK firmware, not direct MMIO assembly or a browser board emulator."
+  ],
+  "experiment": {
+    "task": "Build verified existing LED program, edit gpio_put value 1 to 0, build independently and inspect ELF/UF2.",
+    "hint": "Expected steady on/off, not physical verification. Reuse accepted #64 artifact and setup from 1.8."
+  },
+  "kind": "program",
+  "language": "c",
+  "foldSource": true,
+  "projects": {
+    "starter": {
+      "folder": "board-led",
+      "entry": "main.c",
+      "files": [
+        "main.c",
+        "CMakeLists.txt",
+        "build.sh",
+        "acquire.sh"
+      ],
+      "exportFiles": [
+        "main.c",
+        "CMakeLists.txt",
+        "build.sh",
+        "acquire.sh"
+      ],
+      "target": "optional non-W Pico 2 RP2350 RISC-V, SDK2.3.1 commit 079c6f39023649b154152db30f1d781e884879bc, GCC16.1.0 and picotool2.3.1",
+      "build": "./build.sh <pinned-sdk> <pinned-toolchain> <pinned-picotool> <new-build-dir>",
+      "artifacts": [
+        "pico2_led.elf",
+        "pico2_led.uf2"
+      ],
+      "gate": "Optional only. B authored; C independently verifies SDK/toolchain/ELF/UF2 and RV32 ABI; A optional catalogue/build/export/UX gate. No physical board observation, browser RP2350 emulation or timing claim. Host build when browser unqualified.",
+      "dependencies": "acquire.sh pins SDK and submodules, distribution archives/checksums; Linux x86_64 acquisition only. Existing firmware/pico2-led/licenses preserved; integrate licenses with downloads."
+    }
+  },
+  "integrationGate": "Optional only. B authored; C independently verifies SDK/toolchain/ELF/UF2 and RV32 ABI; A optional catalogue/build/export/UX gate. No physical board observation, browser RP2350 emulation or timing claim. Host build when browser unqualified.",
+  "optional": true,
+  "physicalEvidence": "NOT TESTED",
+  "referenceVersions": [
+    {
+      "title": "Pico SDK 2.3.1",
+      "url": "https://github.com/raspberrypi/pico-sdk/tree/2.3.1"
+    },
+    {
+      "title": "Pico 2 board documentation",
+      "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"
+    }
+  ],
+  "caseColumns": [
+    "LED value",
+    "Expected state"
+  ],
+  "cases": [
+    [
+      1,
+      "on"
+    ],
+    [
+      0,
+      "off"
+    ]
+  ],
+  "setup": {
+    "diagramGuide": "docs/pico2-illustrations.md",
+    "connectionDiagrams": [
+      "site/pico2/diagrams/board.svg",
+      "site/pico2/diagrams/flash-connect.svg",
+      "site/pico2/diagrams/flash-copy-led.svg",
+      "site/pico2/diagrams/flash-reboot.svg",
+      "site/pico2/diagrams/serial-computer.svg",
+      "site/pico2/diagrams/serial-android.svg"
+    ],
+    "safety": "Physical optional. Non-W Pico 2 only; no original RP2040 or Pico 2 W. USB data cable, hold BOOTSEL during connection, copy UF2 to RP2350 volume overwrites firmware. For button disconnect USB before GP15-to-GND wiring, confirm labelled GPIO/physical pin; internal pull-up, no separate power. USB CDC enumeration/open terminal may lag; not a physical observation."
+  },
+  "priorQualification": {
+    "elf": "firmware/pico2-led/artifacts/pico2_led.elf",
+    "uf2": "firmware/pico2-led/artifacts/pico2_led.uf2",
+    "record": "firmware/pico2-led/qualification.txt"
+  }
+}
