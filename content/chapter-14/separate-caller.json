@@ -2,12 +2,14 @@
   "id": "separate-caller",
   "module": "chapter-14",
   "title": "Separate C caller and assembly library",
-  "kind": "program",
+  "summary": "Implement and link the signed array statistics routine through an independent C caller.",
   "before": [
-    "Separate C caller and assembly library"
+    "Use a separate C file and assembly library. A distinct aligned output pointer receives three dwords: signed min, signed max, wrapping sum. For n=0 the API returns 0,0,0 without reading input. Input is valid and aligned for n>0; n is 0..64.",
+    "The caller uses LP64 i64, initializes visible output guards, and tests actual results. Preserve sp and s0\u2013s11; independent ABI caller uses visible sentinel registers and saved sp. No hidden test code."
   ],
   "experiment": {
-    "task": "Edit visible input and expected C values; actual linked symbols, output bytes, guards, ABI, return status and unresolved link recovery."
+    "task": "In the three-file scaffold write stats.s yourself. Link, inspect actual output and both guards at inspect_result, then try fresh visible callers. Explain signed comparisons, wrap, pointer/count contract. Rename stats export to reproduce genuine unresolved symbol; repair. Compare actual file/object/symbol/linked call and result bytes. Open the explicitly separate fresh scaffolds, transfer your own stats library, and use the distinct reference reveal only by choice. The independent ABI scaffold is similarly blank; no solution injection into the current draft.",
+    "hint": "A0=0 return means caller tests pass, not proof beyond the named cases; verify actual bytes and guard values. Blank library is expected to fail link until implemented."
   },
   "projects": {
     "reference": {
@@ -24,7 +26,850 @@
         "stats.s"
       ],
       "revealOnly": true
+    },
+    "scaffold": {
+      "folder": "separate-caller-scaffold",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": false
+    },
+    "unresolved-diagnostic": {
+      "folder": "separate-caller-unresolved",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "empty": {
+      "folder": "separate-caller-empty",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "one": {
+      "folder": "separate-caller-one",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "negative": {
+      "folder": "separate-caller-negative",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "positive": {
+      "folder": "separate-caller-positive",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "zeros": {
+      "folder": "separate-caller-zeros",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "extrema": {
+      "folder": "separate-caller-extrema",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "max-wrap": {
+      "folder": "separate-caller-max-wrap",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "min-wrap": {
+      "folder": "separate-caller-min-wrap",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "alternating": {
+      "folder": "separate-caller-alternating",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "64-ones": {
+      "folder": "separate-caller-64-ones",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "abi-starter": {
+      "folder": "separate-caller-abi-starter",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "abi-empty": {
+      "folder": "separate-caller-abi-empty",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "abi-one": {
+      "folder": "separate-caller-abi-one",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "abi-negative": {
+      "folder": "separate-caller-abi-negative",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "abi-positive": {
+      "folder": "separate-caller-abi-positive",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "abi-zeros": {
+      "folder": "separate-caller-abi-zeros",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "abi-extrema": {
+      "folder": "separate-caller-abi-extrema",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "abi-max-wrap": {
+      "folder": "separate-caller-abi-max-wrap",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "abi-min-wrap": {
+      "folder": "separate-caller-abi-min-wrap",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "abi-alternating": {
+      "folder": "separate-caller-abi-alternating",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "abi-64-ones": {
+      "folder": "separate-caller-abi-64-ones",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": true
+    },
+    "empty-practice": {
+      "folder": "separate-caller-empty-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "one-practice": {
+      "folder": "separate-caller-one-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "negative-practice": {
+      "folder": "separate-caller-negative-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "positive-practice": {
+      "folder": "separate-caller-positive-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "zeros-practice": {
+      "folder": "separate-caller-zeros-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "extrema-practice": {
+      "folder": "separate-caller-extrema-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "max-wrap-practice": {
+      "folder": "separate-caller-max-wrap-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "min-wrap-practice": {
+      "folder": "separate-caller-min-wrap-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "alternating-practice": {
+      "folder": "separate-caller-alternating-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "64-ones-practice": {
+      "folder": "separate-caller-64-ones-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "abi-starter-practice": {
+      "folder": "separate-caller-abi-starter-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "abi-empty-practice": {
+      "folder": "separate-caller-abi-empty-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "abi-one-practice": {
+      "folder": "separate-caller-abi-one-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "abi-negative-practice": {
+      "folder": "separate-caller-abi-negative-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "abi-positive-practice": {
+      "folder": "separate-caller-abi-positive-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "abi-zeros-practice": {
+      "folder": "separate-caller-abi-zeros-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "abi-extrema-practice": {
+      "folder": "separate-caller-abi-extrema-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "abi-max-wrap-practice": {
+      "folder": "separate-caller-abi-max-wrap-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "abi-min-wrap-practice": {
+      "folder": "separate-caller-abi-min-wrap-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "abi-alternating-practice": {
+      "folder": "separate-caller-abi-alternating-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "abi-64-ones-practice": {
+      "folder": "separate-caller-abi-64-ones-practice",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "stats.s"
+      ],
+      "revealOnly": false,
+      "purpose": "independent fresh visible caller, blank stats.s; learner transfers their own library"
+    },
+    "unsigned-diagnostic": {
+      "folder": "separate-caller-unsigned-diagnostic",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": true,
+      "purpose": "explicit wrong-solution negative control; signed values compared unsigned, actual return must fail"
     }
   },
-  "integrationGate": "BLOCKED staged partial assessment batch; actual checks, blank/fault/ABI drafts and independent UX/assessment integration required. No solution prefill or route activation."
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "observe": [
+    "a0",
+    "sp"
+  ],
+  "result": "a0",
+  "firstRun": "Independent scaffold; show source/project, linked objects and actual checkpoint.",
+  "firstObservation": "At inspect_result actual a0=0 for correct C case; actual three dwords and guards; independent ABI caller checks all s registers and sp. Fault unresolved linker must not show stale result.",
+  "caseColumns": [
+    "Input",
+    "Signed min",
+    "Signed max",
+    "Wrapping sum (signed view)"
+  ],
+  "cases": [
+    [
+      [
+        "-3",
+        "7",
+        "2",
+        "-5",
+        "4"
+      ],
+      "-5",
+      "7",
+      "5"
+    ],
+    [
+      [],
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      [
+        "9"
+      ],
+      "9",
+      "9",
+      "9"
+    ],
+    [
+      [
+        "-9",
+        "-2",
+        "-11"
+      ],
+      "-11",
+      "-2",
+      "-22"
+    ],
+    [
+      [
+        "8",
+        "3",
+        "12"
+      ],
+      "3",
+      "12",
+      "23"
+    ],
+    [
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      [
+        "-9223372036854775808",
+        "9223372036854775807",
+        "1"
+      ],
+      "-9223372036854775808",
+      "9223372036854775807",
+      "0"
+    ],
+    [
+      [
+        "9223372036854775807",
+        "1"
+      ],
+      "1",
+      "9223372036854775807",
+      "-9223372036854775808"
+    ],
+    [
+      [
+        "-9223372036854775808",
+        "-1"
+      ],
+      "-9223372036854775808",
+      "-1",
+      "9223372036854775807"
+    ],
+    [
+      [
+        "4",
+        "-4",
+        "4",
+        "-4"
+      ],
+      "-4",
+      "4",
+      "0"
+    ],
+    [
+      [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "1",
+      "1",
+      "64"
+    ]
+  ],
+  "rubric": [
+    "all actual fresh results and no out-of-contract reads",
+    "actual unresolved/repaired symbol resolution and return",
+    "actual ABI SP/s0\u2013s11 and guards",
+    "complete exact source/export; independent explanation"
+  ],
+  "integrationGate": "BLOCKED product integration: separate project/draft/reveal, true linker errors, result and actual memory/ABI observation, source/object identity, local UX/accessibility/offline and final independent review. This is not a learner activation."
 }

@@ -1,0 +1,55 @@
+✔ 14.4 actual linked LD, ADD and branch words (255.860711ms)
+✔ 14.4 actual data-only edits leave all linked instruction bytes unchanged (486.765268ms)
+✔ XIV independent scoped content has explicit current-source projects, blank practice and separate reveal (146.869935ms)
+conceptual only 1 true {
+  actualInstructionInput: 5,
+  base: 9,
+  raw: 1,
+  branch: 0,
+  additiveModelCycles: 10
+}
+conceptual only 1 false {
+  actualInstructionInput: 5,
+  base: 9,
+  raw: 4,
+  branch: 0,
+  additiveModelCycles: 13
+}
+conceptual only 3 true {
+  actualInstructionInput: 15,
+  base: 19,
+  raw: 3,
+  branch: 4,
+  additiveModelCycles: 26
+}
+conceptual only 3 false {
+  actualInstructionInput: 15,
+  base: 19,
+  raw: 12,
+  branch: 4,
+  additiveModelCycles: 35
+}
+conceptual only 4 true {
+  actualInstructionInput: 20,
+  base: 24,
+  raw: 4,
+  branch: 6,
+  additiveModelCycles: 34
+}
+conceptual only 4 false {
+  actualInstructionInput: 20,
+  base: 24,
+  raw: 16,
+  branch: 6,
+  additiveModelCycles: 46
+}
+✔ 14.5 conceptual hand schedule agrees exactly with VII model, no measured timing (3.831282ms)
+✔ 14.5 conceptual normalized cache model, cold and stated alignment (0.619855ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1314.404188

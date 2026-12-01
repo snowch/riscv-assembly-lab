@@ -2,15 +2,17 @@
   "id": "performance-explanation",
   "module": "chapter-14",
   "title": "Explain performance without false measurements",
-  "kind": "program",
+  "summary": "Use the exact actual 14.4 loop path as input to a separately labelled conceptual model.",
   "before": [
-    "Explain performance without false measurements"
+    "The actual loop body executes 5 instructions per iteration. Count actual retired loop instructions, not emulator cycles. Exclude setup/exit. Actual linked data addresses are distinct from the aligned model base A.",
+    "Use Chapter VII canonical five-stage, single issue, no structural hazards model with predict-not-taken and prior approved taken flush penalty. Keep dependency stalls, fill/drain, branch penalties separate; no numeric hardware timing."
   ],
   "experiment": {
-    "task": "Reuse exact 14.4 actual 15 loop instructions and trace, separately label conceptual 32-byte lines and four direct-mapped sets; cold aligned 1 miss 2 hits; distinct lines 3 misses; same index tags A,A+128,A direct 3 misses, 2-way LRU 2 misses 1 hit. Chapter VII pipeline assumptions and verified schedule, no unsupported numeric cycles."
+    "task": "Explain actual result 10, the forwarding dependencies, how cache assumptions affect misses, why results do not change. Hand-derive a schedule for all three iterations, compare off/on and taken branches, then try one/four iterations with negative values.",
+    "hint": "A 32-byte-aligned conceptual base and four direct-mapped sets are stated assumptions; do not present cache hit/miss or cycle counts as observed hardware. Use separate reference reveal."
   },
   "projects": {
-    "reference": {
+    "starter": {
       "folder": "decode-trace",
       "entry": "lesson.s",
       "files": [
@@ -19,8 +21,421 @@
       "exportFiles": [
         "lesson.s"
       ],
-      "revealOnly": true
+      "revealOnly": false
+    },
+    "one": {
+      "folder": "decode-trace-one",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false
+    },
+    "four": {
+      "folder": "decode-trace-four",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false
+    },
+    "negative": {
+      "folder": "decode-trace-negative",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false
     }
   },
-  "integrationGate": "BLOCKED staged partial assessment batch; actual checks, blank/fault/ABI drafts and independent UX/assessment integration required. No solution prefill or route activation."
+  "conceptualModel": {
+    "chapterVII": "Use one canonical model at integration; separate fixture for hand schedule.",
+    "cache": {
+      "lineBytes": 32,
+      "sets": 4,
+      "initial": "cold",
+      "baseAlignment": 32,
+      "policy": "read-only",
+      "referenceReveal": [
+        {
+          "offsets": [
+            0,
+            8,
+            16
+          ],
+          "ways": 1,
+          "misses": 1,
+          "hits": 2
+        },
+        {
+          "offsets": [
+            0,
+            32,
+            64
+          ],
+          "ways": 1,
+          "misses": 3,
+          "hits": 0
+        },
+        {
+          "offsets": [
+            0,
+            128,
+            0
+          ],
+          "ways": 1,
+          "misses": 3,
+          "hits": 0
+        },
+        {
+          "offsets": [
+            0,
+            128,
+            0
+          ],
+          "ways": 2,
+          "replacement": "LRU",
+          "misses": 2,
+          "hits": 1
+        }
+      ]
+    },
+    "pipeline": {
+      "title": "Conceptual Chapter VII additive model (not measured cycles)",
+      "rows": [
+        "LD",
+        "ADD",
+        "ADDI pointer",
+        "ADDI count",
+        "BNE",
+        "LD",
+        "ADD",
+        "ADDI pointer",
+        "ADDI count",
+        "BNE",
+        "LD",
+        "ADD",
+        "ADDI pointer",
+        "ADDI count",
+        "BNE"
+      ],
+      "columns": [
+        "IF start",
+        "IF end",
+        "ID start",
+        "ID end",
+        "EX",
+        "MEM",
+        "WB"
+      ],
+      "referenceReveal": {
+        "withForwarding": [
+          [
+            1,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          [
+            3,
+            4,
+            5,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            5,
+            5,
+            6,
+            6,
+            7,
+            8,
+            9
+          ],
+          [
+            6,
+            6,
+            7,
+            7,
+            8,
+            9,
+            10
+          ],
+          [
+            7,
+            7,
+            8,
+            8,
+            9,
+            10,
+            11
+          ],
+          [
+            8,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          [
+            9,
+            10,
+            11,
+            11,
+            12,
+            13,
+            14
+          ],
+          [
+            11,
+            11,
+            12,
+            12,
+            13,
+            14,
+            15
+          ],
+          [
+            12,
+            12,
+            13,
+            13,
+            14,
+            15,
+            16
+          ],
+          [
+            13,
+            13,
+            14,
+            14,
+            15,
+            16,
+            17
+          ],
+          [
+            14,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          [
+            15,
+            16,
+            17,
+            17,
+            18,
+            19,
+            20
+          ],
+          [
+            17,
+            17,
+            18,
+            18,
+            19,
+            20,
+            21
+          ],
+          [
+            18,
+            18,
+            19,
+            19,
+            20,
+            21,
+            22
+          ]
+        ],
+        "withoutForwarding": [
+          [
+            1,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            2,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8
+          ],
+          [
+            3,
+            5,
+            6,
+            6,
+            7,
+            8,
+            9
+          ],
+          [
+            6,
+            6,
+            7,
+            7,
+            8,
+            9,
+            10
+          ],
+          [
+            7,
+            7,
+            8,
+            10,
+            11,
+            12,
+            13
+          ],
+          [
+            8,
+            10,
+            11,
+            11,
+            12,
+            13,
+            14
+          ],
+          [
+            11,
+            11,
+            12,
+            14,
+            15,
+            16,
+            17
+          ],
+          [
+            12,
+            14,
+            15,
+            15,
+            16,
+            17,
+            18
+          ],
+          [
+            15,
+            15,
+            16,
+            16,
+            17,
+            18,
+            19
+          ],
+          [
+            16,
+            16,
+            17,
+            19,
+            20,
+            21,
+            22
+          ],
+          [
+            17,
+            19,
+            20,
+            20,
+            21,
+            22,
+            23
+          ],
+          [
+            20,
+            20,
+            21,
+            23,
+            24,
+            25,
+            26
+          ],
+          [
+            21,
+            23,
+            24,
+            24,
+            25,
+            26,
+            27
+          ],
+          [
+            24,
+            24,
+            25,
+            25,
+            26,
+            27,
+            28
+          ],
+          [
+            25,
+            25,
+            26,
+            28,
+            29,
+            30,
+            31
+          ]
+        ],
+        "base": 19,
+        "withRAW": 3,
+        "withoutRAW": 12,
+        "takenBranchPenalty": 4,
+        "totalWithForwarding": 26,
+        "totalWithoutForwarding": 35,
+        "limits": "Add separate two-cycle taken branch penalty per VII; no overlap/no cache cost in this schedule. Actual functional state unchanged."
+      }
+    }
+  },
+  "observe": [
+    "t0",
+    "t1",
+    "t2"
+  ],
+  "result": "t2",
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "rubric": [
+    "actual loop count/path/ranges",
+    "precise model assumptions and correct schedule arithmetic",
+    "cache model explanation",
+    "distinguish model vs observed hardware"
+  ],
+  "integrationGate": "BLOCKED integrated actual trace and Chapter VII model/reveal/assessment UX gates. No new model UI or measured timing."
 }

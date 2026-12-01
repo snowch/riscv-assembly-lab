@@ -2,15 +2,17 @@
   "id": "decode-trace",
   "module": "chapter-14",
   "title": "Decode actual instructions and trace state",
-  "kind": "program",
+  "summary": "Use actual linked instruction state, not a multiple-choice decoder.",
   "before": [
-    "Decode actual instructions and trace state"
+    "The source produces an actual instruction stream. Distinguish pseudo aliases from machine instructions, branch decision from conceptual datapath.",
+    "Identify the actual linked PC and LD, ADD and branch bytes; extract opcode, registers and immediate fields and reencode."
   ],
   "experiment": {
-    "task": "Decode actual linked LD, ADD, branch bytes/PC; re-encode; compare actual sums 7,5,10 and counts 2,1,0, taken/taken/not; fresh values [0,1,-1], [-3,-4,-5], [10,20,30]."
+    "task": "Decode the three real words yourself, then step actual LD/ADD/advance/decrement/branch. Record sum, remaining count, pointer and actual branch selection; edit data and compare new result and unchanged linked instructions; change ADD destination and observe the changed word and effect.",
+    "hint": "Use actual PC, actual linked bytes, signed offsets and observed state; expected reference answers reveal separately. Keep the branch path bounded."
   },
   "projects": {
-    "reference": {
+    "starter": {
       "folder": "decode-trace",
       "entry": "lesson.s",
       "files": [
@@ -19,8 +21,90 @@
       "exportFiles": [
         "lesson.s"
       ],
-      "revealOnly": true
+      "revealOnly": false
+    },
+    "zero": {
+      "folder": "decode-trace-zero",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false
+    },
+    "negative": {
+      "folder": "decode-trace-negative",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false
+    },
+    "positive": {
+      "folder": "decode-trace-positive",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false
+    },
+    "destination": {
+      "folder": "decode-trace-destination",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false
     }
   },
-  "integrationGate": "BLOCKED staged partial assessment batch; actual checks, blank/fault/ABI drafts and independent UX/assessment integration required. No solution prefill or route activation."
+  "referenceReveal": {
+    "LD": "0x0002be03",
+    "ADD": "0x01c383b3",
+    "BNE": "0xfe0318e3",
+    "starterSums": [
+      7,
+      5,
+      10
+    ],
+    "starterRemaining": [
+      2,
+      1,
+      0
+    ],
+    "starterBranches": [
+      "taken",
+      "taken",
+      "not taken"
+    ],
+    "branchOffset": -16
+  },
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "result": "t2",
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "rubric": [
+    "decode/reencode actual fields",
+    "real PCs and branch choices",
+    "actual register and data evidence",
+    "fresh edit explanation"
+  ],
+  "integrationGate": "BLOCKED local assessment worksheet/reveal and actual source/linked identity/Step/observation UX gate. No activation."
 }

@@ -1,0 +1,64 @@
+riscv32-pico-elf-gcc (g40a0c160a) 16.1.0
+GNU assembler (GNU Binutils for Debian) 2.44
+
+/tmp/chapter14-optimized-1S57jF/project.elf:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+000000000001000c <run_case>:
+   1000c:	ff010113          	addi	sp,sp,-16
+   10010:	00813023          	sd	s0,0(sp)
+   10014:	00011437          	lui	s0,0x11
+   10018:	00040413          	mv	s0,s0
+   1001c:	00010537          	lui	a0,0x10
+   10020:	00840613          	addi	a2,s0,8 # 11008 <observed+0x8>
+   10024:	10850513          	addi	a0,a0,264 # 10108 <input>
+   10028:	00500593          	li	a1,5
+   1002c:	00113423          	sd	ra,8(sp)
+   10030:	00000097          	auipc	ra,0x0
+   10034:	088080e7          	jalr	136(ra) # 100b8 <stats>
+   10038:	00843703          	ld	a4,8(s0)
+   1003c:	ffb00793          	li	a5,-5
+   10040:	00f70c63          	beq	a4,a5,10058 <run_case+0x4c>
+   10044:	00100513          	li	a0,1
+   10048:	00813083          	ld	ra,8(sp)
+   1004c:	00013403          	ld	s0,0(sp)
+   10050:	01010113          	addi	sp,sp,16
+   10054:	00008067          	ret
+   10058:	01043703          	ld	a4,16(s0)
+   1005c:	00700793          	li	a5,7
+   10060:	fef712e3          	bne	a4,a5,10044 <run_case+0x38>
+   10064:	01843703          	ld	a4,24(s0)
+   10068:	00500793          	li	a5,5
+   1006c:	fcf71ce3          	bne	a4,a5,10044 <run_case+0x38>
+   10070:	044897b7          	lui	a5,0x4489
+   10074:	cd178793          	addi	a5,a5,-815 # 4488cd1 <observed+0x4477cd1>
+   10078:	55667737          	lui	a4,0x55667
+   1007c:	00043683          	ld	a3,0(s0)
+   10080:	02279793          	slli	a5,a5,0x22
+   10084:	78870713          	addi	a4,a4,1928 # 55667788 <observed+0x55656788>
+   10088:	00e787b3          	add	a5,a5,a4
+   1008c:	faf69ce3          	bne	a3,a5,10044 <run_case+0x38>
+   10090:	1dd997b7          	lui	a5,0x1dd99
+   10094:	02043503          	ld	a0,32(s0)
+   10098:	55178793          	addi	a5,a5,1361 # 1dd99551 <observed+0x1dd88551>
+   1009c:	33221737          	lui	a4,0x33221
+   100a0:	02279793          	slli	a5,a5,0x22
+   100a4:	10070713          	addi	a4,a4,256 # 33221100 <observed+0x33210100>
+   100a8:	00e787b3          	add	a5,a5,a4
+   100ac:	40f50533          	sub	a0,a0,a5
+   100b0:	00a03533          	snez	a0,a0
+   100b4:	f95ff06f          	j	10048 <run_case+0x3c>
+
+starter optimized actual inspected 10004 result -5,7,5 ELF 48d9522513c7f78c15c944376c22acaf0ffe341ca5c8ebba8df428472d75cf6d
+empty optimized actual inspected 10004 result 0,0,0 ELF 9e931b654b3ab2de3d1c09147ba3847a8462971c71a605c9da88fa9763843f7a
+one optimized actual inspected 10004 result 9,9,9 ELF efd2a9a13fafb06727b4906bf8ea9ee209909017780131de5c0734d48b0dd78c
+negative optimized actual inspected 10004 result -11,-2,-22 ELF 4697140567c70887a4410c25823b98ac6c58b13adf2e1f40e1087cefdc7dc87a
+positive optimized actual inspected 10004 result 3,12,23 ELF ade23c1591c93d65cc922af2ad7a97ab3fb8fac523abfddd27667bbd5c36bcf4
+zeros optimized actual inspected 10004 result 0,0,0 ELF 0fe30558b553c7a62f517168d0ba9751bdf24cf6d9edffab5b391112398b63f7
+extrema optimized actual inspected 10004 result -9223372036854775808,9223372036854775807,0 ELF 46d157700c7f4d3034939e57c9d494611fe9493718af916628330658df4eb2b7
+max-wrap optimized actual inspected 10004 result 1,9223372036854775807,-9223372036854775808 ELF 68f7192a261501de3c1f6b97114caf884483643e6afe7aaff168b26d0e78c58a
+min-wrap optimized actual inspected 10004 result -9223372036854775808,-1,9223372036854775807 ELF b42dac36e7920463904fd22981bbfc3e5d98d7691898acd44390532b3f54d8ae
+alternating optimized actual inspected 10004 result -4,4,0 ELF 325d3db68f77982c33e1719cb50f4b41252e8427799ccbd089ae771575016679
+64-ones optimized actual inspected 10004 result 1,1,64 ELF 4d303ee0c5361564213bba23bbe636d50a25af2afa35d7664c2e282cd4f59db6
