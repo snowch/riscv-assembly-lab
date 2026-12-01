@@ -1,0 +1,32 @@
+# Chapter VII authored traces and conceptual fixture checkpoint
+
+Workstream B under [#79](https://github.com/snowch/riscv-assembly-lab/issues/79), [#91](https://github.com/snowch/riscv-assembly-lab/issues/91) and its binding [clarification](https://github.com/snowch/riscv-assembly-lab/issues/91#issuecomment-7296823978). All eleven ordered unit configs, complete actual sources for seven executable units including faulty/reference integrated example, four pure-model units with no code/CPU Run. This is not a learner-facing model implementation or reference approval. A owns current workbench/generator/catalogue integration and C runtime; no shared paths changed.
+
+## Integration ledger
+
+| Unit | Content stem | Genuine actual evidence and separately conceptual model |
+|---|---|---|
+| 7.1 | clock-latency-throughput | Four actual body instructions, t2=13 or 10 after edit, separate assumed CPI/frequency model, zero/invalid cases. No emulator elapsed time. |
+| 7.2 | five-stage-pipeline | Actual four independent arithmetic instructions/checkpoint, then independent five-stage grid arithmetic. **Local novel pipeline UX gate before reuse.** |
+| 7.3 | data-hazards-forwarding | Actual linked LD bytes and register values after each body instruction only; separate model exact IF/ID hold ranges with/without forwarding; corrected clarification 8 vs 11 cycles. Source edits changing dependencies invalidate predefined trace mapping. |
+| 7.4 | control-hazards-flush | Actual branch target/fall-through trace; static prediction conceptual penalty only, no observed wrong-path commit. Restrict positive loop count. |
+| 7.5 | branch-prediction-model | Pure conceptual predictor model, bounded T/N outcomes, no CPU Run; explicit cold states, prediction before outcome and exact reset/prefix replay. |
+| 7.6 | memory-hierarchy-locality | Pure unlimited-lines illustrative offset model, no CPU Run or physical addresses, no eviction/timing. |
+| 7.7 | cache-mapping-lru | Pure direct/two-way exact LRU model, corrected five direct misses fresh row. **Local novel cache UX gate before reuse.** |
+| 7.8 | cache-write-policies | Pure cold direct cache and three policies; count fills vs memory-write transactions, no implicit final flush. |
+| 7.9 | sequential-strided-arrays | Actual LD addresses relative to linked A and actual sums for 8/16/32-byte strides; explicitly normalize and feed observed offsets into separate model. |
+| 7.10 | superscalar-renaming-ooo | Actual functional arithmetic; separate conceptual schedule/width/rename models, never infer actual OoO issue/retirement or physical registers. |
+| 7.11 | integrated-performance-comparison | Actual faulty SUB, deliberate repaired reference, real 20 body steps, 4 LDs and TTTN. Separate additive model estimate with explicit assumptions, fresh trace edits, correct sample totals and no timing claim. |
+
+The current runtime is functional, not cycle-accurate. Label conceptual section **Conceptual model — not measured CPU timing** and actual section **Actual execution**. Do not turn emulator instruction step counters or wall-clock duration into measured physical pipeline/cache/CPI. Test-only functions in tests/fixtures/chapter7-model.js independently calculate fixture expectations and are not production renderer/controller changes. They verify ideal and RAW pipeline schedule (including architect IF hold clarification), predictors, exact cache LRU/write traffic, issue/dependency/rename and integrated additive costs, deterministic snapshots/prefix replay and changed input. Production controls must be reviewed independently.
+
+Use approved compact common shell, local 7.2 and 7.7 reference acceptance before propagation. At 360px concise task and compact Previous/Next/Reset + configuration choice, current row/stage/result immediately below; local horizontal scrolling only if needed. Full history secondary. Keyboard accessible, actual source/build/trace identity separate from model; explicit action after genuine capture, stale/historical on edits and reset. Previous/reset restore only conceptual state, not real CPU execution. No fake code or Run on pure-model units. Do not infer physical placement, speculative state or observed hardware time. Actual rendered UX, real browser trace capture and stale/nonmutation/step/back/replay/reset/cancel/viewport/theme evidence still mandatory, as well as current draft/import/export/offline and exact integrated review/full CI.
+
+The actual fixture tests use complete literal approved source bytes, actual pinned GNU assembler/linker, real xv6 WASM runtime, actual PC stepping, real registers, linked addresses and actual memory samples. Explicit trace normalization on 7.9/7.11 is fed to the independent model only after real capture in the test. Independent QEMU compares functional results with disclosed Linux-specific test-only assertions replacing only the visible xv6 exit. No hardware timing claim in either target. No injected learner code/reporters.
+
+Evidence commands:
+- node --test tests/chapter7-authored-content.test.js tests/chapter7-model-fixtures.test.js tests/chapter7-actual-traces.test.js
+- RISCV_QEMU=qemu-riscv64 node tests/fixtures/chapter7-qemu.mjs
+- npm run build:course (no existing route changes)
+
+No legacy routes removed; coordinate objective mapping and actual chapter integration with catalogue owner. No learner-facing route activation, novel model propagation, UNIT_READY/READY_FOR_REVIEW or merge.

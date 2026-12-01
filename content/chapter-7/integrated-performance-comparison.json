@@ -1,0 +1,147 @@
+{
+  "id": "integrated-performance-comparison",
+  "module": "chapter-7",
+  "title": "Integrated independent trace and performance comparison",
+  "summary": "Repair the complete array source; compare actual trace and explicitly additive model estimates.",
+  "kind": "program",
+  "before": [
+    "Repair the faulty array sum, compare actual execution and trace, then make a separate simplified performance estimate. The same instruction count can imply different modeled costs, but the actual functional result does not depend on the model's cache or forwarding settings."
+  ],
+  "model": {
+    "title": "Conceptual model — not measured CPU timing",
+    "type": "integrated-estimate",
+    "assumptions": [
+      "20 actual loop-body instructions → ideal base N+4=24. Forwarding one LD→ADD stall per iteration=4; without forwarding two LD→ADD + two decrement→branch stalls per iteration=16.",
+      "Static not-taken penalty 2 per taken branch=6. Cold direct4 cache line16; extra 5 per miss fully serialized. Costs intentionally additive, not cycle-accurate overlap."
+    ],
+    "worked": {
+      "offsets": [
+        0,
+        8,
+        16,
+        24
+      ],
+      "branches": "TTTN",
+      "base": 24,
+      "raw": [
+        4,
+        16
+      ],
+      "branch": 6,
+      "line16Misses": 2,
+      "line16Total": [
+        44,
+        56
+      ],
+      "line8Misses": 4,
+      "line8Total": [
+        54,
+        66
+      ]
+    },
+    "caseColumns": [
+      "Stride",
+      "First four changes if any",
+      "Actual sum",
+      "Line16 misses",
+      "Forward total",
+      "No-forward total"
+    ],
+    "cases": [
+      [
+        16,
+        "unchanged",
+        16,
+        4,
+        54,
+        66
+      ],
+      [
+        32,
+        "unchanged",
+        28,
+        4,
+        54,
+        66
+      ],
+      [
+        8,
+        [
+          -1,
+          3,
+          -2,
+          8
+        ],
+        8,
+        2,
+        44,
+        56
+      ],
+      [
+        8,
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        0,
+        2,
+        44,
+        56
+      ]
+    ]
+  },
+  "experiment": {
+    "task": "Repair SUB to ADD. Capture actual offsets/branches/count, explain why changing model config leaves actual value unchanged; compare one assumed parameter at a time. Explain limitations.",
+    "hint": "No claim browser elapsed time equals physical CPI; rubric compares actual trace and arithmetic under stated assumptions."
+  },
+  "integrationGate": "Actual trace/checkpoint and separate explicit model input; local 7.2/7.7 novel reference approval before reuse.",
+  "chapterDrafts": {
+    "reference": {
+      "title": "Deliberate reference after attempt",
+      "sourceFile": "integrated-performance-comparison-reference.s",
+      "task": "Compare only after repairing the complete source."
+    }
+  },
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "result": "t2",
+  "foldSource": true,
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "firstRun": "Run/step faulty complete source, observe actual wrong sum; repair and recapture exact real trace.",
+  "firstObservation": "Repaired sum10, 20 body instructions, actual offsets0/8/16/24 and TTTN. Untouched faulty starter gives -10.",
+  "actualExecution": {
+    "title": "Actual execution",
+    "observe": [
+      "t0",
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+    ],
+    "result": "t2",
+    "firstRun": "Run/step faulty complete source, observe actual wrong sum; repair and recapture exact real trace.",
+    "firstObservation": "Repaired sum10, 20 body instructions, actual offsets0/8/16/24 and TTTN. Untouched faulty starter gives -10."
+  }
+}
