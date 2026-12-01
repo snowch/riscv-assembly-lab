@@ -404,7 +404,7 @@ export function createWorkbench(
       $("workbench").dataset.referenceStart = activity === "broken-sum" ? "step" : "run";
     }
     const referenceStep = curriculum && $("workbench").dataset.referenceShell === "step";
-    $("workbench").dataset.referencePaused=String(paused || stepInFlight);
+    $("workbench").dataset.referencePaused=String(Boolean(paused || stepInFlight));
     $("workbench").dataset.referenceActive=String(curriculum);
     if($("workbench").dataset.referenceShell==="result")$("run").textContent=curriculum&&lesson.referenceShell==="result"?"Run to result":"Build & Run";
     if(referenceStep){
@@ -417,13 +417,13 @@ export function createWorkbench(
     $("debug").disabled = isHelloOutput() || busy || batch;
     debuggerPanel.setBusy({ busy, paused, batch });
     lineNumbers();
-    // During a single chapter step keep the focused control in the tab order.
-    // The click guard still rejects a second command until the real pause.
+    // Preserve keyboard focus for initial reference stepping as well as a
+    // single step. The click guard rejects another command until a real pause.
     const retainedStep = (isChapterDraft() || referenceStep) && stepInFlight && busy && !paused && !batch;
     $("step").disabled = isHelloOutput() || (!retainedStep && ((busy && !paused) || batch));
     if(retainedStep)$("step").setAttribute("aria-disabled","true");
     else $("step").removeAttribute("aria-disabled");
-    $("step").textContent = paused || retainedStep ? "Step instruction" : "Start stepping";
+    $("step").textContent = paused || stepInFlight === "step" ? "Step instruction" : "Start stepping";
     $("continue").hidden = curriculum && !paused;
     $("continue").disabled = isHelloOutput() || !paused || batch;
     if (lesson.loopLabel) {
@@ -1187,10 +1187,11 @@ export function createWorkbench(
     );
     stale();
   }
-  function startRun(debug = false, startAtBreakpoint = false, requireResult = false) {
+  function startRun(debug = false, startAtBreakpoint = false, requireResult = false, retainStepFocus = false) {
     if (batch || (isHelloOutput() && debug)) return;
     if (busy && !paused) return;
     cancelExecution();
+    if (retainStepFocus) stepInFlight = "start";
     runOnce({ debug, startAtBreakpoint, requireResult }).catch(() => {});
   }
   $("run").addEventListener("click", () => curriculum&&lesson.referenceShell==="result"?startRun(true,true,true):startRun());
@@ -1201,13 +1202,13 @@ export function createWorkbench(
   $("step").addEventListener("click", () => {
     if(batch || (busy&&!paused))return;
     if (paused) {
-      stepInFlight=isChapterDraft() || (curriculum && $("workbench").dataset.referenceShell === "step");
+      stepInFlight=(isChapterDraft() || (curriculum && $("workbench").dataset.referenceShell === "step")) ? "step" : false;
       busy = true;
       paused = false;
       controls();
       status("Executing one machine instruction…", "Running");
       session.step();
-    } else startRun(true);
+    } else startRun(true,false,false,curriculum && $("workbench").dataset.referenceShell === "step");
   });
   $("continue").addEventListener("click", () => {
     if (paused) {
