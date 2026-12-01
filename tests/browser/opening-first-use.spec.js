@@ -123,3 +123,58 @@ test("Actual initialized previous register contents are not ADD inputs or the co
   await expect(page.locator("#chapter-live-step")).toBeHidden();
   await expect(detail(page)).toBeHidden();await expect(detail(page).locator("tbody tr")).toHaveCount(0);
 });
+
+test("Same-value linked ADD is an actual destination write, not a changed-register guess",async({page},info)=>{
+  test.setTimeout(120000);
+  await page.goto("/lessons/meet-the-machine/");
+  const starter=await page.locator("#source").inputValue();
+  const source=starter.replace("addi t1, x0, 4","addi t1, x0, 9\n    addi t2, x0, 12");
+  await fillSource(page,source);
+  await page.locator("#step").click();await expect(badge(page)).toHaveText("Paused",{timeout:45000});
+  for(let i=0;i<3;i++)await nextStep(page);
+  await expect(destination(page)).toHaveText("Actual t2 = 12 · x0 = 0");
+  await nextStep(page);
+  await expect(executed(page)).toContainText("add");
+  await expect(destination(page)).toHaveText("Actual t2 = 12 (unchanged) · x0 = 0");
+  await expect(observed(page,"t2","previous")).toHaveText("12");
+  await expect(observed(page,"t2","current")).toHaveText("12");
+  await expect(page.locator("#opening-step-detail-unchanged")).toHaveText("No displayed register changed during this single step.");
+  await expect(page.locator("#opening-step-detail-unchanged")).not.toHaveAttribute("hidden","");
+  await visibleFeedback(page);
+  await page.screenshot({path:".artifacts/opening-equal-result-"+info.project.name+".png"});
+  await page.getByRole("link",{name:"Detailed actual observations"}).click();
+  await detail(page).locator("summary").click();
+  await expect(detail(page).locator("table")).toBeVisible();
+  await expect(page.locator("#opening-step-detail-unchanged")).toBeVisible();
+  await page.screenshot({path:".artifacts/opening-equal-detail-"+info.project.name+".png"});
+  await fillSource(page,source.replace("t2, x0, 12","t2, x0, 99"));
+  await expect(page.locator("#chapter-live-step")).toBeHidden();
+  await expect(detail(page)).toBeHidden();await expect(detail(page).locator("tbody tr")).toHaveCount(0);
+  await page.locator("#step").click();await expect(badge(page)).toHaveText("Paused",{timeout:45000});
+  await expect(detail(page)).toBeHidden();await expect(destination(page)).toHaveText("");
+  await page.locator("#stop").click();await expect(page.locator("#chapter-live-step")).toBeHidden();
+  await expect(detail(page)).toBeHidden();await expect(detail(page).locator("tbody tr")).toHaveCount(0);
+});
+
+test("Linked x0, branch and store steps do not invent a destination",async({page})=>{
+  test.setTimeout(120000);
+  await page.goto("/lessons/meet-the-machine/");
+  const starter=await page.locator("#source").inputValue();
+  const source=starter.replace("add  t2, t0, t1","add x0, t0, t1\n    beq x0, x0, store_here\nstore_here:\n    addi sp, sp, -16\n    sd t0, 0(sp)\n    addi sp, sp, 16");
+  expect(source).not.toBe(starter);
+  await fillSource(page,source);
+  await page.locator("#step").click();await expect(badge(page)).toHaveText("Paused",{timeout:45000});
+  for(let i=0;i<2;i++)await nextStep(page);
+  for(const op of [/add|mv/,/beq|beqz/]){
+    await nextStep(page);
+    await expect(executed(page)).toContainText(op);
+    await expect(destination(page)).toHaveText("No displayed register changed. · x0 = 0");
+    await expect(detail(page).locator("tbody tr")).toHaveCount(0);
+  }
+  await nextStep(page); // adjust stack; sp is not a tracked register on this route
+  await nextStep(page);
+  await expect(executed(page)).toContainText("sd");
+  await expect(destination(page)).toHaveText("No displayed register changed. · x0 = 0");
+  await expect(detail(page).locator("tbody tr")).toHaveCount(0);
+  await page.locator("#stop").click();await expect(detail(page)).toBeHidden();
+});

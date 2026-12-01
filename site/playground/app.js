@@ -534,6 +534,9 @@ export function mountProjects(
       if (!menu.contains(event.target)) menu.open = false;
   });
   for (const menu of projectMenus) {
+    // Native exclusive details close the preceding menu synchronously,
+    // before asynchronous/coalesced toggle events can observe two open menus.
+    menu.setAttribute("name", "project-disclosure");
     menu.addEventListener("toggle", () => {
       if (menu.open)
         for (const other of projectMenus)
