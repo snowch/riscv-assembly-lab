@@ -1,0 +1,26 @@
+{
+  "id": "decode-trace",
+  "module": "chapter-14",
+  "title": "Decode actual instructions and trace state",
+  "kind": "program",
+  "before": [
+    "Decode actual instructions and trace state"
+  ],
+  "experiment": {
+    "task": "Decode actual linked LD, ADD, branch bytes/PC; re-encode; compare actual sums 7,5,10 and counts 2,1,0, taken/taken/not; fresh values [0,1,-1], [-3,-4,-5], [10,20,30]."
+  },
+  "projects": {
+    "reference": {
+      "folder": "decode-trace",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true
+    }
+  },
+  "integrationGate": "BLOCKED staged partial assessment batch; actual checks, blank/fault/ABI drafts and independent UX/assessment integration required. No solution prefill or route activation."
+}

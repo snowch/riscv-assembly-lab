@@ -1,0 +1,30 @@
+{
+  "id": "separate-caller",
+  "module": "chapter-14",
+  "title": "Separate C caller and assembly library",
+  "kind": "program",
+  "before": [
+    "Separate C caller and assembly library"
+  ],
+  "experiment": {
+    "task": "Edit visible input and expected C values; actual linked symbols, output bytes, guards, ABI, return status and unresolved link recovery."
+  },
+  "projects": {
+    "reference": {
+      "folder": "separate-caller",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "exportFiles": [
+        "start.s",
+        "caller.c",
+        "stats.s"
+      ],
+      "revealOnly": true
+    }
+  },
+  "integrationGate": "BLOCKED staged partial assessment batch; actual checks, blank/fault/ABI drafts and independent UX/assessment integration required. No solution prefill or route activation."
+}

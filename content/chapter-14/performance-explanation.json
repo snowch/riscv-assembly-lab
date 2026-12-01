@@ -1,0 +1,26 @@
+{
+  "id": "performance-explanation",
+  "module": "chapter-14",
+  "title": "Explain performance without false measurements",
+  "kind": "program",
+  "before": [
+    "Explain performance without false measurements"
+  ],
+  "experiment": {
+    "task": "Reuse exact 14.4 actual 15 loop instructions and trace, separately label conceptual 32-byte lines and four direct-mapped sets; cold aligned 1 miss 2 hits; distinct lines 3 misses; same index tags A,A+128,A direct 3 misses, 2-way LRU 2 misses 1 hit. Chapter VII pipeline assumptions and verified schedule, no unsupported numeric cycles."
+  },
+  "projects": {
+    "reference": {
+      "folder": "decode-trace",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true
+    }
+  },
+  "integrationGate": "BLOCKED staged partial assessment batch; actual checks, blank/fault/ABI drafts and independent UX/assessment integration required. No solution prefill or route activation."
+}
