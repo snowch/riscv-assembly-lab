@@ -1,0 +1,7 @@
+PSEUDO {"viewport":null,"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actual":"Actual t0 = 2048 · t1 = 2048 · t2 = 0x11000 · ra = 0x1001c","call":"Last observed after this statement · pause 8 / PC 0x10028 — Actual ra = 0x1001c · actual next PC 0x10028"}
+  ✓  1 [phone] › tests/browser/pseudo-link-reference.spec.js:19:29 › 3.5 actual linked LI LA CALL and object selection (8.1s)
+  ✓  2 [phone] › tests/browser/pseudo-link-reference.spec.js:69:1 › 3.5 repeated linked LA PC records a new actual pause identity (6.2s)
+  ✓  3 [phone] › tests/browser/pseudo-link-reference.spec.js:86:1 › 3.5 edited actual build, independent result, linker error and stale clearing (14.2s)
+  ✓  4 [phone] › tests/browser/pseudo-link-reference.spec.js:105:1 › 3.5 unsupported source selection retains honest actual linked state (5.0s)
+  1 skipped
+  4 passed (35.5s)

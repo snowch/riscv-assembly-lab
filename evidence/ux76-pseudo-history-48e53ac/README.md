@@ -1,0 +1,7 @@
+# 3.5 independent-review correction evidence
+
+Application and generated learner page: **48e53acdd1d6ab3d8b6498dd2de74a845949ff05**, draft #71. Current main 6524add (independently merged combined runtime #98) is included. Application source commit 4025886 plus generated page 48e53ac; the running site was generated before the commit, byte-identical, and packaged release rebuilt at the final SHA.
+
+Eight direct browser viewports (360×800, 768×1024, 1024×900, 1440×1000, light/dark) contain real linked instruction observations after native click and keyboard link navigation. Source/action/result gaps and document overflow are zero in all eight. History crops select prior LA after CALL/RET: pause 6 at 0x10014 versus current pause 10 at 0x1001c; the reading is labelled historical and remains separate from current actual PC. Repeated same linked LA PC in a visibly edited complete program produces a distinct later observed pause identity. Browser checked actual linked words/relocations, edited result, invalid linker build, stale/stop/finish invalidation, unsupported mapping and offline packaged release. No synthetic register observations or hidden wrapper.
+
+Original PNGs are unretouched viewport captures. See logs for actual browser assertions, Node qualification and release build. This is local UX checkpoint evidence, not independent approval or integrated CI acceptance; no 3.6 rollout.
