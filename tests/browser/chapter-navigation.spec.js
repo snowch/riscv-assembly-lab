@@ -136,6 +136,7 @@ test("tab-only completion marks remain visible in the same menu when persistence
 test("the saved release keeps the canonical chapter, navigation, and catalogue available offline",async({page,context},info)=>{
   test.skip(info.project.name!=="desktop","One portable release covers these static routes.");
   test.setTimeout(240000);
+  page.setDefaultTimeout(15000);
   const root=path.resolve(".build/site");
   const mime={".html":"text/html",".js":"text/javascript",".mjs":"text/javascript",".json":"application/json",".css":"text/css",".wasm":"application/wasm"};
   const server=http.createServer(async(req,res)=>{
@@ -183,7 +184,9 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await expect(page).toHaveURL(/\/lessons\/add-subtract\/$/);
     console.log("OFFLINE_JOURNEY", "add-subtract");
     await chooseChapterBreakpoint(page,"chapter-breakpoint");
+    console.log("OFFLINE_JOURNEY selected result breakpoint",await page.locator("#chapter-breakpoint").isChecked());
     await startChapterActivity(page);
+    console.log("OFFLINE_JOURNEY clicked start",await page.locator("#state-badge").textContent());
     await expect(page.locator('[data-number-register="t2"] [data-read="hex"]')).toHaveText("0x000000000000000c",{timeout:45000});
     await page.locator("#continue").click();
     await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
@@ -191,7 +194,9 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await expect(page).toHaveURL(/\/lessons\/carry-overflow\/$/);
     console.log("OFFLINE_JOURNEY", "carry-overflow");
     await chooseChapterBreakpoint(page,"chapter-breakpoint");
+    console.log("OFFLINE_JOURNEY selected result breakpoint",await page.locator("#chapter-breakpoint").isChecked());
     await startChapterActivity(page);
+    console.log("OFFLINE_JOURNEY clicked start",await page.locator("#state-badge").textContent());
     await expect(page.locator('[data-number-register="t3"] [data-read="unsigned"]')).toHaveText("1",{timeout:45000});
     await expect(page.locator('[data-number-register="t4"] [data-read="unsigned"]')).toHaveText("0");
     await page.locator("#continue").click();
@@ -286,7 +291,13 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await expect(page).toHaveURL(/\/lessons\/addition\/$/);
     console.log("OFFLINE_JOURNEY", "addition");
   }finally{
-    await context.setOffline(false);server.closeAllConnections();
+    // A test timeout may have closed the browser context already; still tear
+    // down the server without masking the original action error.
+    await context.setOffline(false).catch(error=>{
+      if (!context.browser()?.isConnected()) return;
+      throw error;
+    });
+    server.closeAllConnections();
     await new Promise(resolve=>server.close(resolve));
   }
 });
