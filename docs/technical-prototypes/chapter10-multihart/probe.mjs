@@ -68,6 +68,38 @@ try {
       .replace(".equ COUNT,1", `.equ COUNT,${count}`);
     projects.push(build("atomic-add", source, { initial, count }));
   }
+  const vectors = [[0, 0], [0, 1], [0, 5], [0, 17], [7, 3], [-1, 1]];
+  function synchronization(unit, file, mode, role, initial, count, increment = 1, missingRelease = false) {
+    const original = sourceInput(unit, file).toString();
+    let source = original.replace("counter: .dword 0", `counter: .dword ${initial}`)
+      .replace(".equ COUNT,1", `.equ COUNT,${count}`);
+    if (increment !== 1) {
+      if (mode === "lrsc") source = source.replace("addi t3,t2,1", `addi t3,t2,${increment}`);
+      if (mode === "lock") source = source.replace("        addi t2,t2,1", `        addi t2,t2,${increment}`);
+      if (mode === "amo") source = source.replace("amoadd.d.aqrl t2,t6,(s1)",
+        `li t5,${increment}\n        amoadd.d.aqrl t2,t5,(s1)`);
+    }
+    if (missingRelease) source = source.replace("amoswap.w.rl zero,zero,(s5)", "nop # deliberately omitted release");
+    projects.push(build("synchronization", source, { mode, role, initial, count, increment, missingRelease,
+      single: file === "lesson-single-hart.s" }));
+  }
+  for (const initial of [0, 7, -1]) {
+    synchronization("reservation-retry", "lesson-single-hart.s", "lrsc", "chapter10.2-single", initial, 1);
+  }
+  for (const [initial, count] of vectors) {
+    synchronization("reservation-retry", "lesson.s", "lrsc", "chapter10.2-dual", initial, count);
+    synchronization("lock-acquire-release", "lesson.s", "lock", "chapter10.4-lock", initial, count);
+  }
+  synchronization("lock-acquire-release", "lesson.s", "lock", "chapter10.4-lock", 0, 5, 3);
+  synchronization("lock-acquire-release", "lesson.s", "lock", "chapter10.4-omitted-release", 0, 1, 1, true);
+  synchronization("shared-counter-repair", "lesson.s", "broken", "chapter10.8-broken", 0, 1);
+  synchronization("shared-counter-repair", "lesson-scaffold.s", "scaffold", "chapter10.8-scaffold", 0, 1);
+  for (const [mode, file] of [["amo", "lesson-atomic-reference.s"], ["lrsc", "lesson-lr-reference.s"]]) {
+    for (const [initial, count] of vectors) {
+      synchronization("shared-counter-repair", file, mode, `chapter10.8-${mode}`, initial, count);
+    }
+    synchronization("shared-counter-repair", file, mode, `chapter10.8-${mode}`, 0, 5, 3);
+  }
   for (const initial of [0, 42]) {
     const original = sourceInput("reservation-retry", "lesson-failure-diagnostic.s").toString();
     const source = original.replace("counter: .dword 0", `counter: .dword ${initial}`);
@@ -113,7 +145,8 @@ try {
           elfSHA256: project.elfSHA256, linearMemoryBytes: wasm.memory.buffer.byteLength });
         continue;
       }
-      const schedules = ["independence", "ram-boundary", "reservation-spans", "atomic-edges"].includes(project.id) ? [[0, 1]] : phases;
+      const schedules = project.single ? [[0]] :
+        ["independence", "ram-boundary", "reservation-spans", "atomic-edges"].includes(project.id) ? [[0, 1]] : phases;
       for (const order of schedules) {
         const machine = ChapterXHartPair.load(new Uint8Array(project.elf));
         try {
@@ -154,6 +187,123 @@ try {
             rows.push({ id: project.id, kind: project.kind, steps, mcause: hex(reg(observed, 18)),
               mepc: hex(reg(observed, 19)), mtval: hex(reg(observed, 20)), bss: hex(reg(observed, 31)),
               lastValidWord: hex(machine.read_ram(last)), resultPC: hex(BigInt(pc(0))) });
+          } else if (project.id === "synchronization") {
+            const initial = BigInt.asUintN(64, BigInt(project.initial));
+            const delta = BigInt(project.increment);
+            const opAt = new Map(project.ops.map(op => [op.pc, op]));
+            const events = [];
+            const successful = [0, 0], failed = [0, 0];
+            const held = [null, null]; // Each outstanding LR's actual observed value.
+            let owner = null;
+            const lockWord = () => memory("lock") & 0xffffffffn;
+            const maxSteps = project.missingRelease ? 400 : 5000;
+            expect(memory("counter") === initial, "synchronization initial bytes");
+            while (pc(0) !== syms.inspect_result && steps < maxSteps) {
+              const hart = order[steps % order.length];
+              const here = pc(hart);
+              const operation = opAt.get(here);
+              const op = operation?.op;
+              const a = snapshot(hart);
+              const prior = memory("counter");
+              const lock = project.mode === "lock" ? lockWord() : 0n;
+              const peerReservation = snapshot(1 - hart)[4];
+              const invalidates = op === "sc.d.rl" && a[4] === 1n && peerReservation === 1n;
+              step(hart, invalidates);
+              const b = snapshot(hart);
+              const next = memory("counter");
+              const event = { step: steps, hart, pc: hex(BigInt(here)),
+                afterPC: hex(b[0]), word: operation?.word, before: hex(prior), after: hex(next) };
+              if (op === "lr.d.aq") {
+                expect(held[hart] === null && b[4] === 1n && b[5] === BigInt(syms.counter) &&
+                  reg(b, 7) === prior && next === prior, "real fresh LR and reservation");
+                held[hart] = reg(b, 7);
+                events.push({ ...event, op: "lr", old: hex(held[hart]), reservation: hex(b[5]) });
+              } else if (op === "sc.d.rl") {
+                expect(held[hart] !== null && reg(a, 28) === BigInt.asUintN(64, held[hart] + delta),
+                  "SC consumes an observed preceding LR value");
+                const status = reg(b, 29);
+                expect(b[4] === 0n, "SC cleared selected reservation");
+                if (status === 0n) {
+                  expect(a[4] === 1n && prior === held[hart] && next === BigInt.asUintN(64, prior + delta),
+                    "successful SC stored expected word");
+                  successful[hart]++;
+                } else {
+                  expect(a[4] === 0n && next === prior, "failed SC preserves peer bytes");
+                  failed[hart]++;
+                }
+                events.push({ ...event, op: "sc", old: hex(held[hart]),
+                  candidate: hex(reg(a, 28)), status: hex(status) });
+                held[hart] = null;
+              } else if (op === "amoadd.d.aqrl") {
+                expect(reg(b, 7) === prior && next === BigInt.asUintN(64, prior + delta),
+                  "actual AMO old value and committed increment");
+                successful[hart]++;
+                events.push({ ...event, op: "amo", old: hex(reg(b, 7)) });
+              } else if (project.mode === "lock" && op === "amoswap.w.aq") {
+                const old = reg(b, 28);
+                expect(old === lock && lockWord() === 1n && next === prior, "actual lock exchange and old word");
+                if (old === 0n) {
+                  expect(owner === null, "no overlapping actual lock ownership");
+                  owner = hart;
+                } else {
+                  expect(owner !== null && owner !== hart, "failed acquisition leaves owner unchanged");
+                  failed[hart]++;
+                }
+                events.push({ ...event, op: "acquire", old: hex(old), lock: hex(lockWord()), owner });
+              } else if (project.mode === "lock" && op === "ld" && operation.operands === "t2,0(s1)" &&
+                         here < syms.complete) {
+                expect(owner === hart && lock === 1n && reg(b, 7) === prior && next === prior,
+                  "critical load occurs only during actual ownership");
+                events.push({ ...event, op: "critical-load", owner, lock: hex(lock), value: hex(reg(b, 7)) });
+              } else if (project.mode === "lock" && op === "sd" && operation.operands === "t2,0(s1)") {
+                expect(owner === hart && lock === 1n && next === BigInt.asUintN(64, prior + delta),
+                  "critical store occurs only during actual ownership");
+                successful[hart]++;
+                events.push({ ...event, op: "critical-store", owner, lock: hex(lock), value: hex(reg(a, 7)) });
+              } else if (project.mode === "lock" && op === "amoswap.w.rl") {
+                expect(owner === hart && lock === 1n && lockWord() === 0n && next === prior,
+                  "actual release stores zero");
+                events.push({ ...event, op: "release", owner, lock: hex(lockWord()) });
+                owner = null;
+              } else if (project.mode === "broken" && (op === "ld" || op === "sd") &&
+                         operation.operands === "t2,0(s1)" && here < syms.complete) {
+                events.push({ ...event, op, value: hex(reg(b, 7)) });
+              }
+            }
+            const reached = pc(0) === syms.inspect_result;
+            const targetCount = project.single ? project.count : 2 * project.count;
+            const final = memory("counter");
+            if (project.missingRelease) {
+              expect(!reached && steps === maxSteps && owner !== null && lockWord() === 1n,
+                "missing release reached bounded no-result outcome");
+              expect(successful[owner] === 1 && successful[1 - owner] === 0 && failed[1 - owner] > 0,
+                "one owner completed store while peer kept failing acquisition");
+              expect(final === BigInt.asUintN(64, initial + delta) && !events.some(x => x.op === "release"),
+                "missing release preserves held lock and single increment");
+              expect(memory("done") === 1n << BigInt(32 * owner), "exactly the completed owner's done flag");
+            } else {
+              const expectedCount = project.mode === "broken" ? 1 : project.mode === "scaffold" ? 0 : targetCount;
+              expect(reached && final === BigInt.asUintN(64, initial + BigInt(expectedCount) * delta),
+                "actual linked result and expected shared counter");
+              if (project.mode === "broken") expect(events.map(e => e.op).join(",") === "ld,ld,sd,sd", "broken repair trace");
+              if (["lock", "lrsc", "amo"].includes(project.mode)) {
+                expect(successful[0] === project.count && successful[1] === (project.single ? 0 : project.count),
+                  "per-hart committed count");
+              }
+              if (project.mode === "lock") expect(owner === null && lockWord() === 0n, "released final lock");
+              if (project.single) expect(reg(snapshot(0), 30) === final && snapshot(1)[3] === 0n,
+                "single-hart control and untouched peer");
+              else expect(memory("done") === 0x100000001n, "both actual done flags");
+              expect(held.every(value => value === null), "every LR paired with an attempted SC");
+            }
+            rows.push({ id: project.id, role: project.role, mode: project.mode, initial: project.initial,
+              count: project.count, increment: project.increment, order, steps, reached,
+              outcome: reached ? "linked-result" : "bounded-no-result",
+              actualHart0PC: hex(BigInt(pc(0))), linkedResultPC: hex(BigInt(syms.inspect_result)),
+              final: hex(final), successful, failed,
+              owner, lock: project.single ? null : hex(lockWord()), done: project.single ? null : hex(memory("done")),
+              harts: [0, 1].map(hart => ({ pc: hex(snapshot(hart)[0]), hartId: hex(snapshot(hart)[1]),
+                ticks: Number(snapshot(hart)[3]) })), events });
           } else if (project.id === "reservation-spans") {
             const kind = project.kind;
             const base = BigInt(syms.counter);

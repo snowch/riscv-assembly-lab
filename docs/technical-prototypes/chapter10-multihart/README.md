@@ -105,6 +105,42 @@ functional sequential schedule; general SMP, MMIO sharing, weak ordering,
 timer/interrupt and instruction-cache properties remain outside this
 evidence.
 
+## Complete authored synchronization runs
+
+The existing runtime was left byte-for-byte unchanged while the probe
+added 63 complete-source cases. The harness executes the selected hart
+using the two fixed sequential schedules (1:1 and hart1-heavy 1:3), or
+hart0 alone for the single-hart reference. Source and ELF hashes are
+recorded for every case. The scheduler records observations at actual
+linked instruction PCs; the peer's complete observed state is compared
+before and after every selected Step, including the specifically required
+reservation invalidation when a peer store commits.
+
+| Authored activity | Actual observations |
+| --- | --- |
+| 10.2 single and dual LR/SC | 3 single-hart initial values 0, 7 and −1, and 12 dual rows from the six count/initial vectors. Every actual LR's observed register and reservation precede its SC. Nonzero SC leaves actual bytes unchanged, successful SC updates the counter, and the next LR reads the real current word. H0/H1 success counts match COUNT; actual retries vary by schedule. |
+| 10.4 lock | 14 rows, six baseline vectors and increment-3 with COUNT=5 under both schedules. The actual AMOSWAP.W old value establishes ownership. Every critical LD/SD is within that owner's interval; release writes zero and closes it. Final lock zero and both actual done flags 1. Increment-3 result 30. |
+| 10.4 omitted release control | Both schedules reached exactly 400 selected Steps without linked result. One owner wrote the one increment and lock stayed 1. The non-owner attempted acquisition unsuccessfully 89 times under the 1:1 schedule and 39 times on the 1:3 schedule; the actual owner differs. Actual per-hart PCs, done flags and memory retained. No claim about timing/fairness. |
+| 10.8 independent repair | 32 rows with broken and incomplete scaffold, plus full authored AMO and LR/SC references for all six vectors and increment-3. The broken draft produces 1 with two actual LDs then two SDs. The no-operation scaffold produces 0. Both repaired references produce 0/2/10/34, 13, 1 (wrap), and 30 on the increment-3 fresh case. |
+
+The complete raw traces are in
+`chromium-synchronization-observations.json`; the earlier 50 cases are
+in `chromium-observations.json`. Every recorded event contains the actual
+hart, Step identity, before/after PCs, linked instruction word and
+shared before/after bytes. Actual LR/SC statuses, lock old words and
+ownership, and AMO old values are included where applicable. Both
+offline-context replays matched all 113 rows byte for byte; the earlier
+50-row record remains exact. The same native runtime library tests
+again passed 39 tests with its 11 inherited ignored cases. A further
+independent QEMU 10.0.13 run evaluated all 33 unique visible source and
+ELF variants. Every corresponding Chromium row matched the QEMU source
+SHA, ELF SHA, linked-result/no-result outcome, final counter and lock
+word. The QEMU bounded omission run used 400 selected Steps, including
+its own boot path; actual PCs and the one done flag are recorded in
+`qemu-synchronization-observations.jsonl`. The bounded browser profile
+still measures 5.3125 MiB WASM linear memory.
+
+
 Each run loads fresh RAM and hart contexts. The probe bounds the total
 selected steps and asserts actual linked completion. Product runner
 cancellation, device/bus semantics, ELFs outside the controlled technical
@@ -153,10 +189,11 @@ QEMU system RV64, and the exact QEMU evidence branch:
 ```sh
 git fetch origin feat/103-qemu-atomics-evidence
 python3 docs/technical-prototypes/chapter10-multihart/qemu-atomic-reference.py
+python3 docs/technical-prototypes/chapter10-multihart/qemu-synchronization-reference.py
 ```
 
-Before engine selection, qualify the full constrained LR/SC matrix,
-lock and missing-release, and the independent repair. FENCE.I
-instruction-fetch behavior, cancellation/reset through a worker, product
-offline and runtime integration are separate gates. Coordinate any
+Before engine selection, qualify FENCE.I instruction-fetch behavior,
+cancellation/reset through a worker, product offline and runtime integration.
+The synchronization evidence covers the selected flat sequential schedules,
+with no claim of general SMP timing or weak-memory outcomes. Coordinate any
 eventual canonical artifact changes with #102 and #116.
