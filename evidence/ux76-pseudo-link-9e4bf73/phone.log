@@ -1,0 +1,5 @@
+  ✓  1 [phone] › tests/browser/pseudo-link-reference.spec.js:19:29 › 3.5 actual linked LI LA CALL and object selection (7.0s)
+  ✓  2 [phone] › tests/browser/pseudo-link-reference.spec.js:56:1 › 3.5 edited actual build, independent result, linker error and stale clearing (14.2s)
+  ✓  3 [phone] › tests/browser/pseudo-link-reference.spec.js:75:1 › 3.5 unsupported source selection retains honest actual linked state (4.9s)
+  1 skipped
+  3 passed (27.8s)
