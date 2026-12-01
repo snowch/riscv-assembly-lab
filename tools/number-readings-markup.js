@@ -39,13 +39,22 @@ export function scratchPracticeMarkup(lesson) {
 }
 export function chapterSourceControls(lesson) {
   const startInExample = lesson.chapterStartBreakpoint?.startInExample !== false;
+  const namedBreakpoints = lesson.chapterStartBreakpoint
+    ? `<fieldset class="chapter-breakpoints"><legend>Pause at</legend><label><input id="chapter-start-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?" checked":""}> ${escape(lesson.chapterStartBreakpoint.label)}</label><label><input id="chapter-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?"":" checked"}> At <code>${escape(lesson.chapterResultLabel??"inspect_result")}</code></label></fieldset>`
+    : '<label><input id="chapter-breakpoint" type="checkbox" checked> Pause at <code>inspect_result</code></label>';
+  const feedback = '<p id="chapter-breakpoint-status" role="status">Build to resolve this label.</p>';
+  const manual = lesson.referenceComposition && lesson.arithmeticMode
+    ? `<div id="chapter-manual-breakpoint"><p>These choices control Start debugging. Run to result uses the linked result checkpoint.</p>${namedBreakpoints}${feedback}</div>`
+    : lesson.referenceShell==="result"
+      ? '<div id="chapter-manual-breakpoint"><p><strong>Manual debugging only.</strong> Run to result always pauses at inspect_result.</p><label><input id="chapter-breakpoint" type="checkbox" checked> Manual debug: pause at <code>inspect_result</code></label>'+feedback+'</div>'
+      : namedBreakpoints+feedback;
   return `<section id="chapter-draft-controls" aria-label="Complete program activities">
-    ${lesson.referenceShell==="result"?'<div id="chapter-manual-breakpoint"><p><strong>Manual debugging only.</strong> Run to result always pauses at inspect_result.</p><label><input id="chapter-breakpoint" type="checkbox" checked> Manual debug: pause at <code>inspect_result</code></label><p id="chapter-breakpoint-status" role="status">Build to resolve this label.</p></div>':lesson.chapterStartBreakpoint?`<fieldset class="chapter-breakpoints"><legend>Pause at</legend><label><input id="chapter-start-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?" checked":""}> ${escape(lesson.chapterStartBreakpoint.label)}</label><label><input id="chapter-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?"":" checked"}> At <code>${escape(lesson.chapterResultLabel??"inspect_result")}</code></label></fieldset>`:'<label><input id="chapter-breakpoint" type="checkbox" checked> Pause at <code>inspect_result</code></label>'}
-    ${lesson.referenceShell!=="result"?'<p id="chapter-breakpoint-status" role="status">Build to resolve this label.</p>':""}
+    ${manual}
     <div class="chapter-draft-buttons"><button type="button" data-chapter-draft="explore" disabled>${escape(lesson.chapterReturnLabel??"Return to example")}</button>${(lesson.referenceComposition?[]:Object.entries(lesson.chapterDrafts)).map(([key,draft])=>`<button type="button" data-chapter-draft="${key}">${escape(draft.buttonLabel ?? "Open "+draft.title.toLowerCase())}</button>`).join("")}</div>
-    <p id="chapter-active-task" hidden></p>${lesson.referenceShell==="result"?'\n    <p id="chapter-active-cases" hidden></p>':""}
+    <p id="chapter-active-task" hidden></p>${lesson.referenceShell==="result"?'<p id="chapter-active-cases" hidden></p>':""}
   </section>`;
 }
+
 export function numberObservationMarkup(lesson) {
   if(lesson.arithmeticMode)return arithmeticObservationMarkup(lesson);
   if(lesson.referenceShell)return `<section id="number-observation" class="number-observation compact-register-observation" aria-labelledby="number-observation-heading">
@@ -87,7 +96,7 @@ function arithmeticObservationMarkup(lesson) {
       <p id="jump-active-values"></p>
       <p id="jump-first-link-note" hidden>${escape(lesson.firstLinkNote)}</p>
     </section>` : ""}
-    <details id="arithmetic-details"${lesson.arithmeticMode==="digit-counter"?"":" open"}><summary>${isJump ? "All current register readings" : "Machine steps and all observed registers"}</summary>
+    <details id="arithmetic-details"${lesson.arithmeticMode==="digit-counter"||lesson.referenceComposition?"":" open"}><summary>${isJump ? "All current register readings" : "Machine steps and all observed registers"}</summary>
       ${isJump ? "" : `<h3>Single machine step</h3><p>Inputs and the old destination are read at the actual pause before the instruction. The last step shows the destination observed afterwards. Continue does not invent intermediate steps.</p>
       <p id="arithmetic-no-step">Step a mapped arithmetic instruction to compare genuine values.</p>
       <table class="arith-step-table" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Instruction</th><th scope="col" role="columnheader">Actual inputs</th><th scope="col" role="columnheader">Destination before → after</th></tr></thead><tbody id="arithmetic-step-rows" role="rowgroup"></tbody></table>

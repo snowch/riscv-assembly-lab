@@ -182,3 +182,14 @@
 .reference-workbench #opening-step-detail :is(th,td) {text-align:start;padding:4px;border-bottom:1px solid var(--border);overflow-wrap:anywhere;}
 .reference-workbench #opening-step-detail th:first-child {width:23%;}
 .reference-workbench #opening-step-detail code {white-space:normal;overflow-wrap:anywhere;}
+
+/* Chapter II reuses the adjacent action and compact real observation; detailed
+   arithmetic/branch/jump evidence remains the same, not a new inspector. */
+.reference-workbench:has(.arithmetic-observation,.branch-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-start="debug"]:not([data-reference-paused="true"]):not([data-tools-open="true"]) #step {display:none!important;}
+.reference-workbench:has(.arithmetic-observation,.branch-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-paused="true"]:not([data-tools-open="true"]) #debug {display:none!important;}
+.reference-workbench:has(.arithmetic-observation,.branch-observation):has(#chapter-live-step:not([hidden])) :is(#sticky-operation,#step-location) {display:none!important;}
+.reference-workbench:has(.arithmetic-observation,.branch-observation) #chapter-draft-controls {margin:0;padding:6px 8px;border:0;border-bottom:1px solid var(--border);}
+.reference-workbench:has(.arithmetic-observation,.branch-observation) #chapter-draft-controls p {margin:3px 0;font-size:.84rem;}
+.reference-workbench #number-observation :is(h3,h4) {font-size:.94rem;margin:8px 0 4px;}
+.reference-workbench #number-observation #arithmetic-result {border:0;padding:0;}
+.reference-workbench #number-observation :is(.branch-operand,.branch-node,.branch-path,.branch-next) {padding:6px;}

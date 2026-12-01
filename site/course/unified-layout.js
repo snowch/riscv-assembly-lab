@@ -85,7 +85,7 @@ export function createUnifiedDock(root, { program, inspector, copy }) {
     if(folding)setup.append(folding);
     const draft=$("chapter-draft-controls");
     if(draft){
-      if(root.dataset.referenceShell==="result"){
+      if(root.dataset.referenceShell==="result"||$("chapter-manual-breakpoint")){
         workspace.before(draft);
         const manual=$("chapter-manual-breakpoint");
         if(manual)$("inspect-debugger").prepend(manual);

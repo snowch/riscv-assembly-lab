@@ -45,7 +45,7 @@
     "These comparisons write a boolean in a register. The next lesson uses a branch comparison to change the next PC rather than writing that boolean."
   ],
   "experiment": {
-    "task": "Edit t0 and t1 for each case, select At inspect_result and debug. Compare t2–t5 and unchanged inputs. Continue each run.",
+    "task": "Edit t0 and t1 for each case, in Tools → Debugger select At inspect_result and debug. Compare t2–t5 and unchanged inputs. Continue each run.",
     "hint": "Compare the full actual hexadecimal patterns at inspect_result. The case table gives expected readings, not execution output."
   },
   "workedCases": {
@@ -95,7 +95,7 @@
   "followups": [
     {
       "title": "Compare an immediate",
-      "task": "Restore the starter. Change SLTIU to sltiu t5,t0,1. For t0=0, 1 and −1, select At inspect_result, debug and inspect t5, then Continue.",
+      "task": "Restore the starter. Change SLTIU to sltiu t5,t0,1. For t0=0, 1 and −1, in Tools → Debugger select At inspect_result, debug and inspect t5, then Continue.",
       "hint": "Unsigned 0 < 1 gives 1. Unsigned 1 < 1 and unsigned all ones < 1 both give 0."
     }
   ],
@@ -111,7 +111,7 @@
         "Expected t2",
         "Expected t3"
       ],
-      "caseInstructions": "Open the independent exercise, repair the visible instructions, and edit the visible li input operands for each case. Select At inspect_result, choose Start debugging and compare the actual registers with the expected results, including unchanged inputs and x0. Choose Continue to finish every run; stdout is normally empty.",
+      "caseInstructions": "Open the independent exercise, repair the visible instructions, and edit the visible li input operands for each case. Choose Run to result and compare the actual registers with the expected results, including unchanged inputs and x0. Choose Continue to finish every run; stdout is normally empty.",
       "cases": [
         [
           "-1",

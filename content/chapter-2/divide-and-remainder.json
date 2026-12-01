@@ -53,7 +53,7 @@
     "The example uses a1, a2 and a3 as ordinary working registers. The exit instructions change a0 and a7. Compare each actual quotient and remainder with the mathematical relation in the panel."
   ],
   "experiment": {
-    "task": "Edit the two visible LI operands for each case. Select Before DIV and step each instruction, or select At inspect_result to inspect all live result registers after execution. Compare the expected results and choose Continue to finish each run. Include the zero divisor and both signed minimum cases.",
+    "task": "Edit the two visible LI operands for each case. In Tools → Debugger, select Before DIV and step each instruction, or select At inspect_result to inspect all live result registers after execution. Compare the expected results and choose Continue to finish each run. Include the zero divisor and both signed minimum cases.",
     "hint": "Read the low 32 bits of the operands for the word instructions. Negative expected numbers describe 64-bit two’s-complement patterns."
   },
   "workedCases": {
@@ -194,7 +194,7 @@
         "DIVUW t4",
         "REMUW t5"
       ],
-      "caseInstructions": "Open the independent exercise. Repair the two instructions and edit the two visible LI operands for each fresh case. Select At inspect_result, choose Start debugging and compare the actual results in t2 through t5. Choose Continue to finish each run. Negative expected numbers describe 64-bit two’s-complement patterns.",
+      "caseInstructions": "Open the independent exercise. Repair the two instructions and edit the two visible LI operands for each fresh case. Choose Run to result and compare the actual results in t2 through t5. Choose Continue to finish each run. Negative expected numbers describe 64-bit two’s-complement patterns.",
       "cases": [
         [
           "-11",
