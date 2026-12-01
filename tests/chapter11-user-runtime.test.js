@@ -21,5 +21,8 @@ test("11.9 actual ASCII output and counted bytes in pinned guest",async()=>{
  }
  const wrong=await src("ascii-uppercase-wrong");const p=wrong.replace('input: .ascii "aZ09!\\n"','input: .ascii "z{a@"');await capture(p,"inspect_result",(vm,b)=>{regs(vm,{s0:4});memory(vm,sym(b,"output"),[...Buffer.from("Z[A@")]);});
  const invalid=s.replace('input: .ascii "aZ09!\\n"','input: .ascii "'+"a".repeat(33)+'"');await capture(invalid,"invalid",(vm,b)=>{regs(vm,{t2:33});memory(vm,sym(b,"output"),Array(32).fill(0));});
- const raw=s.replace('input: .ascii "aZ09!\\n"','input: .byte 0,255');await capture(raw,"inspect_result",(vm,b)=>{regs(vm,{s0:2});memory(vm,sym(b,"output"),[0,255]);});
+ const raw=s.replace('input: .ascii "aZ09!\\n"','input: .byte 0,255');
+ // get_output currently uses zero as no-byte sentinel; observe this raw pair via
+ // genuine paused memory and returned count only, not fabricated terminal bytes.
+ const rawBuilt=await build(raw,{kind:"program",language:"asm"}),paused=execute(rawBuilt.elf,{debugEntry:sym(rawBuilt,"inspect_result")});assert.ok(paused.paused);try{regs(paused.vm,{s0:2});memory(paused.vm,sym(rawBuilt,"output"),[0,255]);}finally{paused.vm.free();}
 });
