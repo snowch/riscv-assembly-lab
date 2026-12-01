@@ -1,0 +1,24 @@
+QEMU_ACTUAL d_tininess_rup [
+  '0x0010000000000000',
+  '0x0010000000000000',
+  '0x0000000000000003',
+  '0x0000000000000000'
+]
+QEMU_ACTUAL d_tininess_rtz [
+  '0x000fffffffffffff',
+  '0x000fffffffffffff',
+  '0x0000000000000003',
+  '0x0000000000000000'
+]
+QEMU_ACTUAL s_tininess_rup [
+  '0xffffffff00800000',
+  '0x0000000000800000',
+  '0x0000000000000003',
+  '0x0000000000000000'
+]
+QEMU_ACTUAL s_tininess_rtz [
+  '0xffffffff007fffff',
+  '0x00000000007fffff',
+  '0x0000000000000003',
+  '0x0000000000000000'
+]

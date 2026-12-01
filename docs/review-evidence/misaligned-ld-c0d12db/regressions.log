@@ -1,0 +1,38 @@
+✔ complete canonical ADD executes real before/after snapshots on all six input pairs (22269.210398ms)
+✔ unsupported operand changes, unrelated operation and ambiguous source cannot use the canonical model (335.29122ms)
+✔ real ADD overwrites a separately initialized destination and leaves both sources unchanged (12468.765454ms)
+✔ complete catalogue has stable unique routes, exercises and provenance (10.259021ms)
+✔ general snapshot captures registers, word wrap, memory and stack preservation (33210.132758ms)
+✔ real C compilation, aggregate initialisers and disassembly are executable (11933.91002ms)
+✔ breakpoint and stepping read actual CPU state before and after each instruction (6218.586725ms)
+✔ guard checks reject read-before-check and writes while allowing the reference (24842.306578ms)
+✔ fragment diagnostics map correctly and partial or duplicate reports have no observation (2.275611ms)
+✔ owned state-report filtering keeps learner output and incomplete reports (10605.306011ms)
+✔ line breakpoints resolve exact emitted instructions and repeated loop hits advance on the CPU (3946.764327ms)
+✔ memory watches and stack slots read actual bytes and mark inaccessible addresses (4171.947546ms)
+✔ adjacent breakpoints and the final checkpoint never skip an instruction boundary (3711.969744ms)
+✔ 2.10 actual three jumps, edited constants and bit-zero clearing (8832.118874ms)
+✔ all four independent link repairs discriminate actual wrong and correct results (70902.800807ms)
+✔ jump selection handles wrong starter and rejects missing/ambiguous target; unmapped op not fabricated (203.802654ms)
+✔ actual XV6 single steps qualify all five multiply instructions for the seven specified vectors (58288.654347ms)
+✔ the repaired complete exercise passes four fresh cases and each wrong opcode fails independently (50255.5343ms)
+✔ product evidence retains only captured destinations for one build and one operand pair (9.008405ms)
+✔ complete assembly projects execute their own entry and exit without instrumentation (10473.544617ms)
+✔ full-program debugger pauses at the real entry before executing user instructions (5312.849939ms)
+✔ a saved bare-metal project boots edited source directly and prints its total (724.437991ms)
+✔ the machine-state lesson observes genuine xv6 PCs and register transitions (83105.883972ms)
+✔ source-to-machine observes actual pseudo-instruction expansion, bytes and register state (34154.89765ms)
+cold-to-shell ms 4540
+checkpoint-to-shell ms 1550
+checkpoint-to-shell ms 2978
+✔ restored and cold xv6 execute edited complete ELFs and isolate disk writes (37141.292316ms)
+✔ restored machines produce the same real instruction checkpoint as cold boot (9498.994044ms)
+✔ missing or incompatible snapshot falls back to a pristine cold machine (730.945423ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 221728.717194
