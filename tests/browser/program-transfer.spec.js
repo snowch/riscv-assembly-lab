@@ -341,6 +341,7 @@ async function playgroundGeometry(page) {
       feedbackVisible: inside(summary),
       editorVisiblePixels: Math.max(0, Math.min(editor.bottom, innerHeight) - Math.max(editor.top, 0)),
       editorHeight: Math.round(editor.height),
+      editorHeader: Math.round(box(".editor-panel .panel-heading").height),
       actionGap: toolbar.top - editor.bottom,
       feedbackGap: innerWidth <= 950 ? summary.top - toolbar.bottom : summary.left - pane.right,
       overflow: document.documentElement.scrollWidth - innerWidth,
@@ -374,7 +375,6 @@ for (const [width, height] of [[360, 800], [768, 1024], [1024, 900], [1440, 1000
       await expect(page.locator("#phone-observation-next")).toContainText(/Next: (?:li|addi)\s+a0/);
       await expect(page.locator("#workspace-tools-dock")).toBeHidden();
       await expect(page.locator(".run-actions .primary")).toHaveCount(1);
-      console.log("PLAYGROUND_PAUSE_LAYOUT", JSON.stringify({checkpoint, geometry: await playgroundGeometry(page)}));
       await expect.poll(async () => {
         const geometry = await playgroundGeometry(page);
         return geometry.actionVisible && geometry.feedbackVisible && geometry.editorVisiblePixels >= 48;
@@ -384,6 +384,7 @@ for (const [width, height] of [[360, 800], [768, 1024], [1024, 900], [1440, 1000
       expect(result.action).toBe("step");
       for (const geometry of [before, result]) {
         expect(geometry.editorHeight).toBeGreaterThanOrEqual(220);
+        expect(geometry.editorHeader).toBeLessThanOrEqual(56);
         expect(geometry.overflow).toBe(0);
         expect(geometry.actionGap).toBeGreaterThanOrEqual(0);
         expect(geometry.actionGap).toBeLessThanOrEqual(16);
@@ -416,8 +417,7 @@ test("Playground reference labels stale state and exposes current build errors w
   await expect(page.locator("#state-badge")).toHaveText("Paused", {timeout: 45000});
   await expect(page.locator(playgroundResult)).toHaveText("15");
   await fillSource(page, edited.replace("addi t0, x0, 4", "addi t0, x0, 5"));
-  await expect(page.locator(playgroundSummary)).toContainText("earlier build");
-  await page.locator("#stop").click();
+  await expect(page.locator("#snapshot-note")).toBeVisible();
   await expect(page.locator("#state-badge")).toHaveText("Stopped", {timeout: 45000});
   await expect(page.locator(playgroundResult)).toHaveText("—");
   await fillSource(page, ".invalid_directive\n" + edited);
