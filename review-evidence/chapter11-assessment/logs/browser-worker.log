@@ -1,0 +1,15 @@
+
+Running 1 test using 1 worker
+
+(node:912527) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:912527) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+OUTPUT_WATCH {"name":"unchanged TODO","actualBytes":[0,0,0,0,0,0],"returnedCount":6,"pc":"0x000000000001004c","registerBase":"0x0000000000011008","terminalVerified":false}
+OUTPUT_WATCH {"name":"visible reference","actualBytes":[65,90,48,57,33,10],"returnedCount":6,"pc":"0x0000000000010070","registerBase":"0x0000000000011008","terminalVerified":false}
+OUTPUT_WATCH {"name":"wrong upper bound","actualBytes":[90,91,65,64],"returnedCount":4,"pc":"0x0000000000010070","registerBase":"0x0000000000011008","terminalVerified":false}
+OUTPUT_WATCH {"name":"raw pair","actualBytes":[0,255],"returnedCount":2,"pc":"0x0000000000010070","registerBase":"0x0000000000011008","terminalVerified":false}
+INVALID_EXIT_WATCH {"pc":"0x0000000000010084","requestedExitStatus":1,"service":2,"completed":true,"observedProcessExitStatus":null}
+  ✓  1 [desktop] › tests/browser/chapter11-ascii-worker.spec.js:41:1 › 11.9 production worker captures actual output byte watches and count for visible sources (24.0s)
+
+  1 passed (26.3s)

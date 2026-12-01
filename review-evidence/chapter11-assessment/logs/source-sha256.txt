@@ -1,0 +1,4 @@
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  content/chapter-11/ascii-uppercase-blank.s
+fb96341036b6ee8afb068cb977fd5b66fa81733f4db4c48999163f9a29f56637  content/chapter-11/ascii-uppercase-reference.s
+4e4ed553f338d5a26ae21af55560d23086ab13aaefc2ceabdc2141f52fad4acb  content/chapter-11/ascii-uppercase-wrong.s
+b5110219bccb08ae5635377b7890531bd741a3942e709a3b7b9e9172310c55bc  content/chapter-11/ascii-uppercase.s

@@ -1,0 +1,36 @@
+✔ privilege-csr authored source, explicit gate and actual assembled complete source (616.922581ms)
+✔ elf-load-stack authored source, explicit gate and actual assembled complete source (120.007991ms)
+✔ ecall-write authored source, explicit gate and actual assembled complete source (164.467179ms)
+✔ exceptions-interrupts authored source, explicit gate and actual assembled complete source (419.049678ms)
+✔ timer-context-switch authored source, explicit gate and actual assembled complete source (115.568509ms)
+✔ sv39-page-walk authored source, explicit gate and actual assembled complete source (14.367024ms)
+✔ guard-page-fault authored source, explicit gate and actual assembled complete source (161.042183ms)
+✔ tlb-sfence authored source, explicit gate and actual assembled complete source (70.427215ms)
+✔ ascii-uppercase authored source, explicit gate and actual assembled complete source (191.636438ms)
+✔ 11.9 authored integration specifies actual byte and count co-primary results (2.21507ms)
+✔ 11.6 exact conceptual Sv39 indices, canonicality, addresses and unmapped case (6.30935ms)
+✔ 11.7 simplified conceptual U permissions with MXR=0 and set A/D (0.303639ms)
+TLB selectors {"asidOnly":["flush","hit","miss"],"vpnBoth":["flush","miss","miss"],"vpnOther":["flush","hit","miss"],"combinedGlobal":["flush","hit","miss","flush","miss"]}
+TLB LRU hit refreshes ASID 0; third mapping evicts ASID 1; Back restores previous order and Reset empties state
+✔ 11.8 authored timeline has actual conceptual stale mapping, selected invalidation and Back/Reset (1.901679ms)
+✔ 11.8 selector-only, combined and global flushes match every supplied selector (1.90908ms)
+✔ 11.8 two-entry LRU eviction, Back reconstructs pre-eviction order and Reset starts empty (0.833561ms)
+✔ 11.1 repaired user source and 11.2 actual entry stack/marker; no privileged trace claim (7689.349444ms)
+✔ 11.3 genuine user ecall return and actual terminal bytes, not kernel path (5221.918719ms)
+UPPER_BOUND {"wrong":{"returnedCount":4,"actualBytes":[90,91,65,64]},"repaired":{"returnedCount":4,"actualBytes":[90,123,65,64]},"actualPrintableOutput":true}
+✔ 11.9 actual printable output, fresh cases and wrong-bound repair count/bytes (19936.216668ms)
+TODO_STARTER {"writePC":"0x10044","checkpoint":"0x1004c","returnedCount":6,"actualBytes":[0,0,0,0,0,0],"conversionStores":0,"rawTerminalVerified":false}
+✔ 11.9 unchanged TODO starter returns six with zero output bytes and no conversion stores (2573.430041ms)
+LENGTH32 {"output":"0x11020","writePC":"0x10068","stores":[{"pc":"0x1004c","address":"0x11020","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11021","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11022","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11023","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11024","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11025","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11026","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11027","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11028","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11029","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x1102a","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x1102b","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x1102c","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x1102d","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x1102e","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x1102f","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11030","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11031","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11032","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11033","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11034","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11035","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11036","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11037","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11038","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x11039","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x1103a","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x1103b","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x1103c","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x1103d","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x1103e","width":1,"bytes":[65]},{"pc":"0x1004c","address":"0x1103f","width":1,"bytes":[65]}],"returnedCount":32,"actualBytes":[65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65,65],"exitPC":"0x10078","exitStoreCount":0,"completed":true}
+INVALID33 {"pcs":["0x10000","0x10004","0x10008","0x1000c","0x10010","0x10014","0x10018","0x1001c","0x10020","0x10024","0x1007c","0x10080","0x10084"],"invalid":"0x1007c","writeResult":"0x10058","writeExecuted":false,"stores":0,"exitPC":"0x10084","service":2,"requestedExitStatus":1,"completed":true,"observedProcessExitStatus":null}
+✔ 11.9 length32 stores exactly the 32 linked bytes and length33 takes actual no-write exit (5642.25416ms)
+RAW_PAIR {"returnedCount":2,"actualBytes":[0,255],"rawTerminalVerified":false}
+✔ 11.9 actual raw NUL/ff memory and return count with terminal limitation (2577.058945ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43888.774975
