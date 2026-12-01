@@ -3,7 +3,7 @@
 importScripts('/vendor/binutils/riscv64-linux-gnu-as.js');const asFactory=Module;
 importScripts('/vendor/binutils/riscv64-linux-gnu-ld.js');const ldFactory=Module;
 onmessage=async({data:{unit,label,source,script}})=>{
- let vm;
+ let vm,observedRuntimeSHA256=null,pendingProbes=null,probeSymbols=null;
  try{
   const {readElf}=await import('/course/elf.js');
   const runtime=await import('/vendor/runtime/riscv_emu_rust_wasm.js');
@@ -18,16 +18,25 @@ onmessage=async({data:{unit,label,source,script}})=>{
   const elf=ld.FS.readFile('lab.elf').slice(),p=readElf(elf),s=n=>BigInt(p.symbols.get(n).value);
   const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
   const h=x=>'0x'+BigInt.asUintN(64,BigInt(x)).toString(16).padStart(16,'0');
+  observedRuntimeSHA256=await hash(wb);
   await runtime.default({module_or_path:wb});vm=runtime.WasmRiscv.new();
   const before=vm.read_pc();vm.setup_program(elf);
   const entry=vm.read_pc();if(entry!==s('_start'))throw Error('actual ELF entry mismatch');
-  const result={unit,label,sourceSHA256:await hash(new TextEncoder().encode(source)),linkerSHA256:await hash(new TextEncoder().encode(script)),elfSHA256:await hash(elf),runtimeSHA256:await hash(wb),preSetupPC:h(before),entryPC:h(entry),serial:[],actualCheckpoint:false,info:{}};
+  const result={unit,label,sourceSHA256:await hash(new TextEncoder().encode(source)),linkerSHA256:await hash(new TextEncoder().encode(script)),elfSHA256:await hash(elf),runtimeSHA256:observedRuntimeSHA256,preSetupPC:h(before),entryPC:h(entry),serial:[],actualCheckpoint:false,info:{}};
   const drain=()=>{for(let x;(x=vm.get_output())!==0;)result.serial.push(x);};
   const regs=()=>Array.from({length:33},(_,i)=>i===32?vm.read_pc():vm.read_register(i));
   const go=addresses=>{for(let i=0;i<30;i++){if(vm.run_until_breakpoints(new BigUint64Array(addresses),100000)){drain();return regs();}drain();}throw Error('bounded actual breakpoint not reached, PC '+h(vm.read_pc()));};
   const step=()=>{vm.run_cycles(1);drain();return regs();};
   const read64=a=>{const err=new Uint8Array(1),v=vm.load_doubleword(a,err);return {error:err[0],value:h(v)};};
   const target=s('inspect_result');
+  if(unit==='timer-pending-state'){
+   probeSymbols=Object.fromEntries(['wait_zero_pending','zero_pending','wait_future_clear','future_clear','inspect_result'].map(n=>[n,h(s(n))]));
+   pendingProbes={};
+   go([s('wait_zero_pending')]);const a=step();
+   pendingProbes.initial={pc:h(a[32]),mip:h(a[8]),mtime:read64(0x0200bff8n),compare:read64(0x02004000n)};
+   go([s('wait_future_clear')]);const b=step();
+   pendingProbes.future={pc:h(b[32]),mip:h(b[9]),mtime:read64(0x0200bff8n),compare:read64(0x02004000n)};
+  }
   if(unit==='mmio-poll'){
    const a=go([s('poll_tx')]);if(a[32]!==s('poll_tx'))throw Error('actual MMIO instruction not reached');
    const x=step(),y=step(),z=step();step();
@@ -51,6 +60,8 @@ onmessage=async({data:{unit,label,source,script}})=>{
   }else z=go([target]);
   if(z[32]!==target)throw Error('actual inspect_result not reached');
   result.actualCheckpoint=true;result.resultPC=h(target);result.registers=Object.fromEntries(z.slice(0,32).map((x,i)=>['x'+i,h(x)]));
+  if(unit==='single-hart-lr-regression')result.info={counterReadback:read64(s('counter'))};
+  if(unit==='timer-pending-state')result.info={compareReadback:read64(0x02004000n),pendingProbes,probeSymbols};
   if(unit==='timer-compare'){
    result.info={mtimeStart:h(z[8]),compare:h(z[9]),mtimeObserved:h(z[18]),readback:read64(0x02004000n)};
    step();step();result.info.disarmedReadback=read64(0x02004000n);
@@ -65,6 +76,6 @@ onmessage=async({data:{unit,label,source,script}})=>{
   }
   result.serialHex=result.serial.map(x=>x.toString(16).padStart(2,'0')).join('');
   postMessage(result);
- }catch(e){postMessage({unit,label,error:String(e.stack??e),pc:vm?'0x'+vm.read_pc().toString(16):null});}
+ }catch(e){postMessage({unit,label,error:String(e.stack??e),runtimeSHA256:observedRuntimeSHA256,pendingProbes,probeSymbols,pc:vm?'0x'+vm.read_pc().toString(16):null});}
  finally{vm?.free();}
 };

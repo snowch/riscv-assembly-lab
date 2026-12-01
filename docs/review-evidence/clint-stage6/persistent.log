@@ -1,0 +1,12 @@
+✔ actual MTIP CSR level, disabled delivery and split/RV64 compare (1044.205767ms)
+✔ actual timer handler saved t2, corrected omission and actual mret without reentry (87.787603ms)
+✔ actual count, bounded stalled source and fresh recovery without extra IRQ (213.679911ms)
+✔ bounded actual single-hart LR/SC regression, no multi-hart claim (124.911226ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1825.046082

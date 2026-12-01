@@ -86,6 +86,9 @@ def cases():
    yield 'trap-save-restore',f'{label}-{a}-{b}-{d}',body.replace('li t0,0x1234','li t0,'+str(a)).replace('li t1,0x5678','li t1,'+str(b)).replace('DELTA,10000','DELTA,'+str(d))
  yield 'uart-timer-counter','stalled-missing-increment',source('uart-timer-counter','lesson-repair-exercise.s')
  for count in [0,1,5,9]:yield 'uart-timer-counter','count-'+str(count),source('uart-timer-counter').replace('COUNT,3','COUNT,'+str(count))
+ yield 'timer-pending-state','pending-sequence',source('timer-pending-state')
+ yield 'timer-pending-state','past-one',source('timer-pending-state').replace('    sd zero,0(t1)','    li t4,1\n    sd t4,0(t1)')
+ for v in [0,7,-1]:yield 'single-hart-lr-regression','counter-'+str(v),source('single-hart-lr-regression').replace('counter: .dword 0','counter: .dword '+str(v))
 def expected_serial(unit,label,src):
  if unit=='boot-print':
   if '.byte 0x41,0x0a' in src:return b'A\n'
@@ -112,6 +115,13 @@ def run(d,unit,label,src,boot=False):
   evidence={'unit':unit,'label':label,'sourceSHA256':sh,'linkerSHA256':lh,'elfSHA256':hashb(elf.read_bytes()),'resetPC':h(reset),'entryPC':h(entry[32])}
   if boot:evidence['firstRomStepPC']=h(first[32])
   target=s['inspect_result'];r.bp(target)
+  if unit=='timer-pending-state':
+   probes={}
+   for key,label,reg in [('initial','wait_zero_pending',8),('future','wait_future_clear',9)]:
+    r.bp(s[label]);a=r.go();assert a[32]==s[label];r.bp(s[label],True)
+    b=r.go(True)
+    probes[key]=dict(pc=h(b[32]),mip=h(b[reg]),mtime=int.from_bytes(r.memory(0x0200bff8,8),'little'),compare=int.from_bytes(r.memory(0x02004000,8),'little'))
+   evidence['pendingProbes']=probes
   if unit=='mmio-poll':
    r.bp(s['poll_tx']);a=r.go();assert a[32]==s['poll_tx'];r.bp(s['poll_tx'],True)
    # actual lbu then andi (not THR read).
@@ -155,6 +165,20 @@ def run(d,unit,label,src,boot=False):
    evidence.update(mtimeStart=z[8],compare=z[9],mtimeObserved=z[18],compareReadback=cmp)
    r.bp(target,True);r.go(True);r.go(True);assert int.from_bytes(r.memory(0x02004000,8),'little')==2**64-1
    evidence['disarmed']=True
+  if unit=='single-hart-lr-regression':
+   initial=int(re.search(r'counter: .dword (-?\d+)',src)[1])&(2**64-1);expected=(initial+1)&(2**64-1)
+   assert z[8]==0 and z[9]==s['counter'] and z[7]==initial and z[28]==expected and z[29]==0 and z[30]==expected
+   observed=int.from_bytes(r.memory(s['counter'],8),'little');assert observed==expected;evidence['counterReadback']=h(observed)
+  if unit=='timer-pending-state':
+   # s0-s6 capture actual mip transitions: pending, clear, pending, pending
+   # with individual enabled/global disabled, split clear, expiry, disarm clear.
+   observed=[bool(z[i]&0x80) for i in [8,9,18,19,20,21,22]]
+   assert observed==[True,False,True,True,False,True,False]
+   assert z[12]&8==0 and z[13]&0x80==0x80
+   assert z[14]>z[15] and z[16]>>32==0xffffffff
+   assert z[25]==z[23] and z[24]>=z[23] and z[26]&0x80==0
+   assert int.from_bytes(r.memory(0x02004000,8),'little')==2**64-1
+   evidence.update(pendingSequence=observed,actualMstatus=h(z[12]),actualMie=h(z[13]),futureCompare=z[14],futureMtime=z[15],splitHighWordAllOnes=h(z[16]),splitTarget=z[23],expiryMtime=z[24],splitReadback=z[25],sampledEqualCompare=z[27],disarmed=True)
   if unit=='trap-save-restore':
    assert z[8]==1 and z[2]==s['stack_top']
    a=int(re.search(r'li t0,([^\n]+)\n    li t1,',src)[1],0)&(2**64-1)
@@ -189,6 +213,7 @@ if __name__=='__main__':
   cmd([QEMU,'-machine',f'virt,dumpdtb={dtb}','-smp','1','-m','128M','-bios','none','-display','none'])
   platform(dtb.read_bytes());count=0;stalled=0
   for u,l,s in cases():
+   if os.environ.get('RISCV_QEMU_CASE') and os.environ['RISCV_QEMU_CASE']!=u:continue
    e=run(d,u,l,s,boot=count==0);count+=1
    if e.get('boundedNoResult'):stalled+=1
   print('SUMMARY',json.dumps({'actualQemuCases':count,'actualReachedResults':count-stalled,'boundedStalled':stalled,'oneHart':True,'dtbVerified':True,'bootRomAndEntryObserved':True,'actualSerialAndCheckpoints':True}))
