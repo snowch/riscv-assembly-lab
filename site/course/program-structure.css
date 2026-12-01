@@ -26,7 +26,7 @@
 #program-boundary[data-phase=return] .program-user-return,
 #program-boundary[data-phase=exit] .program-user-exit { background: var(--notice); border-color: var(--accent); }
 /* The familiar 20-line complete program fits without a collapsed source view. */
-.unified-workbench:has(#program-state:not([hidden])) .workspace .editor:not(.expanded) {
+.unified-workbench:not(.reference-workbench):has(#program-state:not([hidden])) .workspace .editor:not(.expanded) {
   height: var(--editor-fixed-height, clamp(160px, var(--editor-content-height, 550px), 640px));
 }
 #program-state h3 { margin-block: .75rem .35rem; }
