@@ -133,9 +133,14 @@ async function disassemble(
   m.FS.writeFile("program.s", source);
   m.FS.writeFile("lesson.c", fragment);
   const instructionLesson = Boolean(lesson.numberReadings || lesson.inspectObject) || ["source-to-machine", "add-inside-processor", "focus-on-instructions", independentProgramId].includes(lesson.id);
+  // Opening observation also needs the real linked bytes to distinguish
+  // an equal-value register write from a no-write instruction. Retain the
+  // existing alias display on these two beginner routes.
+  const rawInstructions = instructionLesson || ["meet-the-machine", "program-structure"].includes(lesson.id);
   const status = m.callMain([
     "-d",
-    ...(instructionLesson ? ["--show-raw-insn", "-M", "no-aliases"] : ["--no-show-raw-insn"]),
+    ...(rawInstructions ? ["--show-raw-insn"] : ["--no-show-raw-insn"]),
+    ...(instructionLesson ? ["-M", "no-aliases"] : []),
     "--line-numbers",
     "program.elf",
   ]);
@@ -173,7 +178,7 @@ async function disassemble(
     const instruction = line.match(/^\s*([0-9a-f]+):\s+(.+)$/);
     if (!instruction) continue;
     const address = parseInt(instruction[1], 16);
-    const raw = instructionLesson
+    const raw = rawInstructions
       ? instruction[2].match(/^([0-9a-f]{4,})\s+(.+)$/)
       : null;
     const mapped = !instructionLesson || sourceFile?.split("/").at(-1) === "program.s";

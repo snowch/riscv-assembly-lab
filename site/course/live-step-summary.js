@@ -1,5 +1,6 @@
 // Copyright © 2026 Christopher Snow
 import { linkedInstruction } from "./debugging.js";
+import { REGISTERS } from "./model.js";
 // One compact view of the same captured observations, not another runner or
 // another model. The detailed lesson observer remains authoritative.
 export function renderLiveStepSummary(data=null){
@@ -64,7 +65,22 @@ function renderOpeningStepDetail(data=null){
     return row;
   }));
   detail.querySelector("table").hidden=!data||data.rows.length===0;
-  detail.querySelector("#opening-step-detail-unchanged").hidden=!data||data.rows.length>0;
+  detail.querySelector("#opening-step-detail-unchanged").hidden=!data||data.changedCount>0;
+}
+
+// A deliberately bounded decoder for the actual linked four-byte integer
+// instructions used in the opening lessons. Do not classify arbitrary edited
+// source text, stores, branches, jumps, system instructions or x0 as a write.
+export function openingDestination(instruction, tracked) {
+  const bytes=instruction?.bytes?.trim().split(/\s+/);
+  if(bytes?.length!==4||!bytes.every(byte=>/^[0-9a-f]{2}$/i.test(byte)))return null;
+  const word=bytes.reduce((n,byte,i)=>n|(parseInt(byte,16)<<(8*i)),0)>>>0;
+  const opcode=word&0x7f, funct3=(word>>>12)&7, funct7=word>>>25;
+  const recognized=(opcode===0x33&&funct3===0&&(funct7===0||funct7===0x20)) // ADD/SUB
+    ||((opcode===0x13||opcode===0x1b)&&funct3===0) // ADDI/ADDIW (including linked LI/MV aliases)
+    ||opcode===0x37||opcode===0x17; // LUI/AUIPC
+  const rd=(word>>>7)&31,name=REGISTERS[rd];
+  return recognized&&rd!==0&&tracked.includes(name)?name:null;
 }
 
 // Opening lessons reuse the compact live observation, using consecutive
@@ -105,26 +121,30 @@ export function createOpeningStepObserver(lessonId) {
     // not ahead of the beginner's actual observed result. Syscall parameters
     // and the independent sum's current input registers remain meaningful.
     const relevantCurrent = lessonId==="program-structure" || lessonId==="write-your-own-program";
-    const currentNames=registers.filter(name=>!last?.changed.includes(name)&&!(lessonId==="write-your-own-program"&&name==="t2"));
+    const previousInstruction = last && build.disassembly?.find(item=>BigInt(item.address)===last.before.pc);
+    const written = openingDestination(previousInstruction,registers);
+    const currentNames=registers.filter(name=>name!==written&&!last?.changed.includes(name)&&!(lessonId==="write-your-own-program"&&name==="t2"));
     const input = relevantCurrent && currentNames.length
       ? "Current registers: "+currentNames.map(name=>name+" = "+read(view.state,name)).join(" · ")
       : machine&&!last ? "x0 = "+read(view.state,"zero") : "";
-    const previousInstruction = last && build.disassembly?.find(item=>BigInt(item.address)===last.before.pc);
+    const observedNames = last ? [...last.changed] : [];
+    if(written&&!observedNames.includes(written)) observedNames.push(written);
     const checkpoint = lessonId === "write-your-own-program" && linkedInstruction(build,"inspect_result");
     const result = checkpoint && BigInt(checkpoint.address) === pc;
-    let destination = result ? "Actual t2 = " + read(view.state,"t2") : last?.changed.length
-      ? "Actual "+last.changed.map(name=>(name==="zero"?"x0":name)+" = "+read(view.state,name)).join(" · ")
+    let destination = result ? "Actual t2 = " + read(view.state,"t2") : observedNames.length
+      ? "Actual "+observedNames.map(name=>(name==="zero"?"x0":name)+" = "+read(view.state,name)+(last.changed.includes(name)?"":" (unchanged)")).join(" · ")
       : last ? "No displayed register changed." : "";
     if (machine && last) destination += " · x0 = " + read(view.state,"zero");
     if (lessonId === "program-structure" && view.output)
       destination += (destination ? "\n" : "") + "Actual output: " + view.output.trimEnd();
     renderOpeningStepDetail(last?{
       instruction:"Executed: "+(previousInstruction?.text??address(last.before.pc)),
-      rows:last.changed.map(name=>[name==="zero"?"x0":name,read(last.before.state,name),read(view.state,name)]),
+      rows:observedNames.map(name=>[name==="zero"?"x0":name,read(last.before.state,name),read(view.state,name)]),
+      changedCount:last.changed.length,
     }:null);
     renderLiveStepSummary({
       current: "Next instruction at PC " + address(pc) + " · " + (instruction?.text ?? "See linked instructions"),
-      inputs: mapped && lessonId !== "meet-the-machine" ? "Next source line " + sourceLine + ": " + mapped + (instruction.bytes ? " · linked bytes " + instruction.bytes : "") : "",
+      inputs: mapped && lessonId !== "meet-the-machine" ? "Next source line " + sourceLine + ": " + mapped + (instruction.bytes && lessonId!=="program-structure" ? " · linked bytes " + instruction.bytes : "") : "",
       last: last ? "Executed: " + (previousInstruction?.text ?? address(last.before.pc)) : "",
       destination,
       interpretation: input,

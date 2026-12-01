@@ -22,7 +22,7 @@ for(const [route,from,to,word,field,result] of cases)for(const viewport of viewp
  const suffix=viewport?viewport.width+"-"+viewport.theme:info.project.name;
  const capture=moment=>page.screenshot({path:".artifacts/ch3-"+route+"-"+suffix+"-"+moment+".png"});
  const summary=page.locator("#chapter-live-step"),badge=page.locator("#state-badge"),source=page.locator("#source");
- const current=summary.locator('[data-live-step="current"]'),dest=summary.locator('[data-live-step="destination"]');
+ const current=summary.locator('[data-live-step="current"]'),dest=summary.locator('[data-live-step="destination"]'),executed=summary.locator('[data-live-step="last"]');
  const starter=await source.inputValue(),edited=starter.replace(from,to);
  expect(edited).not.toBe(starter);
  await expect(page.locator(".build-toolbar button.primary:visible")).toHaveText("Start debugging");
@@ -45,6 +45,18 @@ for(const [route,from,to,word,field,result] of cases)for(const viewport of viewp
  const pc=await current.textContent();
  await page.getByRole("button",{name:"Step instruction",exact:true}).click();
  await expect(badge).toHaveText("Paused",{timeout:45000});await expect(current).not.toHaveText(pc);await expect(dest).toContainText(result);
+ await expect(current).toContainText("Next instruction at PC ");
+ await expect(executed).toContainText("Executed: ");
+ await expect(executed).toContainText("word "+word);
+ if(route==="read-add-bits"){
+  await expect(current).toContainText("word 0x00000513");
+  await expect(page.locator("[data-encoding-byte] dd")).toHaveText(["b3","83","62","00"]);
+ }
+ if(route==="read-pc-relative-offsets"){
+  await expect(current).toContainText("word 0x008003ef");
+  await expect(executed).toContainText("word 0x00028863");
+ }
+
  await expect(page.locator(".build-toolbar button.primary:visible")).toHaveText("Step instruction");
  await expect.poll(()=>page.evaluate(()=>{
   const a=document.querySelector(".build-toolbar .primary").getBoundingClientRect(),e=document.querySelector("#source-editor").getBoundingClientRect(),r=document.querySelector('#chapter-live-step [data-live-step="destination"]').getBoundingClientRect();
@@ -56,5 +68,5 @@ for(const [route,from,to,word,field,result] of cases)for(const viewport of viewp
  });
  expect(Math.abs(geometry.sourceActionGap)).toBeLessThanOrEqual(16);expect(Math.abs(geometry.feedbackGap)).toBeLessThanOrEqual(16);expect(geometry.overflow).toBeLessThanOrEqual(0);
  console.log("CH3",JSON.stringify({route,viewport,initial,geometry,actual:await summary.innerText()}));
- await capture("result");await page.locator("#stop").click();await expect(summary).toBeHidden();await expect(page.locator("#encoding-word")).toHaveText("—");
+ await capture("result");await page.locator("#stop").click();await expect(summary).toBeHidden();await expect(page.locator("#encoding-word")).toHaveText("—");await expect(current).toHaveText("");await expect(executed).toHaveText("");
 });

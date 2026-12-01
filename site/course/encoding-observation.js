@@ -260,6 +260,6 @@ export function mountEncoding(root,lesson){
       const value=reading(state,row.dataset.encodingRegister);
       row.querySelector("[data-hex]").textContent=value?.hex??"—";row.querySelector("[data-signed]").textContent=value?.signed??"—";
     }
-    renderLiveStepSummary({current:"Current PC "+addr(pc)+(current.evidence?" · "+current.evidence.row.text.split(" #")[0]:"")+(current.decoded?" · word "+hex32(current.decoded.word):""),inputs:current.decoded&&!last?calc:"",last:last?"Executed: "+last.decoded.operation+" at "+addr(last.decoded.pc):"",destination:last?(last.decoded.format==="B"?$("encoding-last-destination").textContent:last.decoded.operation==="SD"?"Actual store source "+name(last.decoded.rs2)+" = "+last.after.signed:"Actual "+name(last.decoded.rd)+" = "+last.after.signed):"",interpretation});
+    renderLiveStepSummary({current:"Next instruction at PC "+addr(pc)+(current.evidence?" · "+current.evidence.row.text.split(" #")[0]:"")+(current.evidence?.word!=null?" · word "+hex32(current.evidence.word):""),inputs:current.decoded&&!last?calc:"",last:last?"Executed: "+last.decoded.operation+" at "+addr(last.decoded.pc)+" · word "+hex32(last.decoded.word):"",destination:last?(last.decoded.format==="B"?$("encoding-last-destination").textContent:last.decoded.operation==="SD"?"Actual store source "+name(last.decoded.rs2)+" = "+last.after.signed:"Actual "+name(last.decoded.rd)+" = "+last.after.signed):"",interpretation});
   };
 }
