@@ -1,0 +1,2064 @@
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:46] "GET / HTTP/1.1" 200 -
+
+
+Running 7 tests using 1 worker
+
+(node:920291) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:920291) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/7] [phone] › tests/browser/addition.spec.js:60:1 › lesson errors point to the editable line and missing reports stay empty
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /lessons/addition/ HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-workspace.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/course.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/playground.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course-style.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/app-status.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/lesson.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-controls.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:47] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/offline.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-mono-400.woff2 HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-sans.woff2 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench-controller.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/branch-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/home.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/html.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/project-tools-config.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/independent-program.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-instructions.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/add-reference.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/machine-state.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/arithmetic-observation.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/live-step-summary.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/program-structure.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/number-readings.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator-model.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/tool-context-copy.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/header-controls.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-metadata.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/experiment-state.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugging.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/jump-observation.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/model.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/session.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/draft-keys.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/zip.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workspace.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/editor.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/projects.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-layout.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/context-view.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap-model.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/product-observation.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/division-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-contract.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-host.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/editor/codemirror.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /release.json?check=1ac20e2d-0bf7-4795-8e67-b408f76583d1 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release.json HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /sw.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/icon.svg HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/app-status.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course-style.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/add-reference.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/arithmetic-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/branch-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator-model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap-model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/course.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugging.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/division-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/draft-keys.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/editor.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/home.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/html.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/independent-program.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/as-new.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/ld-new.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/jump-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/objdump.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/compiler/tcc.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/runtime/riscv_emu_rust_wasm_bg.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/lesson.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/live-step-summary.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/machine-state.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/number-readings.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/product-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/program-structure.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/project-tools-config.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-data.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/session.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-instructions.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/tool-context-copy.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-workspace.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench-controller.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/user.ld HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workspace.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/zip.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/kernel HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/experiment-state.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-mono-400.woff2 HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/fs.img HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-sans.woff2 HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/header-controls.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/icon.svg HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/offline.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/app.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/boot-checkpoint.json HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:48] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/boot-checkpoint.bin HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/context-view.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/playground.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/projects.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-contract.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-metadata.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-controls.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/style.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/editor/codemirror.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/worker.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-as.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-ld.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-objdump.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/runtime/riscv_emu_rust_wasm.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/builder.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/filesystem.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/build.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/compiler.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:49] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/elf.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:50] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/xv6-checkpoint.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:50] "GET /sw.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:54] "GET /lessons/hello-world/ HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:54] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-workbench.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:54] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/lessons/hello-world/lesson.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:54] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-composition.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:54] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-host.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /release.json?check=25506a56-cb5f-4b1a-8c86-d05374aaa9b7 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release.json HTTP/1.1" 200 -
+
+[2/7] [phone] › tests/browser/chapter1-recovery.spec.js:13:31 › Chapter I keyboard folding, actual error and recovery
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /lessons/focus-on-instructions/ HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/style.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/course.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-workspace.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/machine-state.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-instructions.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/playground.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-workbench.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course-style.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/app-status.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-composition.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/lesson.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-controls.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/offline.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-mono-400.woff2 HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-sans.woff2 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator-model.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/tool-context-copy.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/branch-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench-controller.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/experiment-state.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/home.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/layout.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/project-tools-config.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/html.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-instructions.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/independent-program.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/add-reference.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/program-structure.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/machine-state.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/number-readings.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/live-step-summary.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/arithmetic-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-data.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/header-controls.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-metadata.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugging.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/model.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/draft-keys.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/zip.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/editor.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/jump-observation.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/session.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/projects.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workspace.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/context-view.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-host.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-contract.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap-model.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/product-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/division-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/editor/codemirror.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /release.json?check=5050f5d4-b16b-46b8-9e63-162ceb867fe1 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release.json HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /sw.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/icon.svg HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/app-status.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course-style.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/add-reference.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/arithmetic-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/branch-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator-model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap-model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/course.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugging.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/division-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/draft-keys.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/editor.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/home.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/html.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/independent-program.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/jump-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/lesson.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/live-step-summary.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/machine-state.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/machine-state.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/number-readings.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/product-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/program-structure.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/project-tools-config.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-composition.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-data.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-workbench.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/session.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-instructions.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-instructions.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/tool-context-copy.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-workspace.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench-controller.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workspace.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/zip.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/experiment-state.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-mono-400.woff2 HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-sans.woff2 HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/header-controls.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/icon.svg HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/offline.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:55] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/app.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/context-view.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/playground.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/projects.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-contract.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-metadata.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-controls.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/style.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/editor/codemirror.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/as-new.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/ld-new.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/objdump.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/compiler/tcc.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/runtime/riscv_emu_rust_wasm_bg.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/user.ld HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/kernel HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/fs.img HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/boot-checkpoint.json HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/boot-checkpoint.bin HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/worker.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-as.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-ld.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-objdump.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/runtime/riscv_emu_rust_wasm.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/builder.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/filesystem.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/build.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/compiler.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/elf.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:56] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/xv6-checkpoint.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:03:57] "GET /sw.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:01] "GET /sw.js HTTP/1.1" 304 -
+
+[3/7] [phone] › tests/browser/course.spec.js:140:1 › C really compiles, exports complete source and reports source-line errors
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /lessons/c-return-values/ HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/course.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/playground.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-workspace.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/style.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/app-status.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course-style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-controls.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/offline.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/lesson.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-data.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/html.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-mono-400.woff2 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-sans.woff2 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator-model.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-metadata.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/experiment-state.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/tool-context-copy.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/header-controls.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/branch-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench-controller.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/home.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/project-tools-config.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/app.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-instructions.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/independent-program.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/add-reference.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/program-structure.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/machine-state.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/number-readings.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/live-step-summary.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/arithmetic-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-contract.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-host.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugging.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/model.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/jump-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/context-view.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/session.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/draft-keys.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/zip.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/editor.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workspace.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap-model.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/projects.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/product-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/division-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/editor/codemirror.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /release.json?check=9eeff30e-ae3b-4c69-af3c-a0eab22c0ca8 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release.json HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /sw.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:05] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/icon.svg HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/app-status.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course-style.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/add-reference.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/arithmetic-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/branch-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator-model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap-model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/course.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugging.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/division-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/draft-keys.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/editor.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/home.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/html.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/independent-program.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/jump-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/as-new.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/ld-new.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/objdump.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/lesson.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/compiler/tcc.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/runtime/riscv_emu_rust_wasm_bg.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/live-step-summary.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/machine-state.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/number-readings.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/user.ld HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/product-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/program-structure.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/kernel HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/project-tools-config.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-data.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/fs.img HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/session.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-instructions.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/boot-checkpoint.json HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/boot-checkpoint.bin HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/tool-context-copy.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-workspace.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench-controller.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workspace.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/worker.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/zip.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/experiment-state.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-mono-400.woff2 HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-sans.woff2 HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-as.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/header-controls.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/icon.svg HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/offline.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-ld.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/app.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/context-view.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-objdump.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/playground.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/projects.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-contract.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-metadata.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-controls.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/runtime/riscv_emu_rust_wasm.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/builder.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/filesystem.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/style.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/editor/codemirror.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/build.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/compiler.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/elf.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:06] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/xv6-checkpoint.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:07] "GET /sw.js HTTP/1.1" 304 -
+
+[4/7] [phone] › tests/browser/editor-workbench.spec.js:129:1 › C source gets bracket matching and real diagnostics without source breakpoints
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /lessons/c-return-values/ HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/style.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/course.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/playground.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-workspace.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course-style.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/app-status.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-controls.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/lesson.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/offline.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-sans.woff2 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-mono-400.woff2 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-data.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/html.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator-model.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/branch-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench-controller.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/tool-context-copy.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/home.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/app.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/project-tools-config.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-instructions.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/independent-program.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/add-reference.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/program-structure.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/machine-state.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/number-readings.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/live-step-summary.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/arithmetic-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/experiment-state.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/header-controls.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-metadata.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/session.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/draft-keys.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugging.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/jump-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/model.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/zip.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/editor.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workspace.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/context-view.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/projects.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap-model.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/product-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-contract.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/division-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-host.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/editor/codemirror.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /release.json?check=d08e3574-a3ae-4383-ae9f-bb674deb34e7 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release.json HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /sw.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/icon.svg HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/app-status.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course-style.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/add-reference.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:12] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/arithmetic-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/branch-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator-model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap-model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/course.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugging.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/division-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/draft-keys.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/editor.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/home.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/html.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/independent-program.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/jump-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/lesson.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/live-step-summary.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/machine-state.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/number-readings.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/product-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/program-structure.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/project-tools-config.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-data.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/session.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-instructions.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/tool-context-copy.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-workspace.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench-controller.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workspace.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/zip.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/experiment-state.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/as-new.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/ld-new.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/objdump.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/compiler/tcc.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/runtime/riscv_emu_rust_wasm_bg.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-mono-400.woff2 HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-sans.woff2 HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/header-controls.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/icon.svg HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/offline.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/app.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/context-view.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/playground.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/projects.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-contract.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/user.ld HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-metadata.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-controls.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/kernel HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/style.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/fs.img HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/editor/codemirror.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/boot-checkpoint.json HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/boot-checkpoint.bin HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/worker.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-as.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-ld.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-objdump.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/builder.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/runtime/riscv_emu_rust_wasm.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/filesystem.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/build.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/compiler.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:13] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/elf.js HTTP/1.1" 200 -
+
+[5/7] [phone] › tests/browser/program-layout.spec.js:150:1 › stepping to a distant source line scrolls only the editor
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /playground/ HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/course.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/style.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/playground.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-workspace.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course-style.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/app-status.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-controls.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/app.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/offline.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-sans.woff2 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-mono-400.woff2 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/home.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench-controller.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/tool-context-copy.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/projects.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/header-controls.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/html.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-data.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator-model.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-metadata.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/experiment-state.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/jump-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/branch-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/arithmetic-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/session.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/draft-keys.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugging.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/zip.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/editor.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/model.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workspace.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/program-structure.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/add-reference.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/context-view.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/independent-program.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-host.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-contract.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/live-step-summary.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/number-readings.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/editor/codemirror.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/division-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/product-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /release.json?check=95f1f860-054c-468b-b6e2-bcf10fa2f652 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release.json HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /sw.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/icon.svg HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/app-status.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course-style.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/add-reference.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/arithmetic-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/branch-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator-model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/course.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugging.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/division-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/draft-keys.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/editor.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/home.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/html.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/independent-program.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/jump-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/live-step-summary.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/number-readings.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/product-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/program-structure.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-data.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/session.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/tool-context-copy.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-workspace.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench-controller.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workspace.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/zip.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/experiment-state.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-mono-400.woff2 HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-sans.woff2 HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/header-controls.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/icon.svg HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/offline.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/app.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/context-view.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/playground.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/projects.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-contract.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-metadata.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-controls.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/style.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/editor/codemirror.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/as-new.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/ld-new.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/compiler/tcc.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/objdump.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:14] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/runtime/riscv_emu_rust_wasm_bg.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/user.ld HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/kernel HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/fs.img HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/boot-checkpoint.json HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/boot-checkpoint.bin HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/worker.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-as.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-ld.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-objdump.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/runtime/riscv_emu_rust_wasm.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/builder.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/filesystem.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/compiler.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/build.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/elf.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:15] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/xv6-checkpoint.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:16] "GET /sw.js HTTP/1.1" 304 -
+
+[6/7] [phone] › tests/browser/source-folding.spec.js:85:1 › fresh learner steps real instructions with advanced tools closed
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /lessons/focus-on-instructions/ HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/style.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/course.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/machine-state.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-instructions.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/playground.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-workspace.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-workbench.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course-style.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/app-status.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-composition.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-controls.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/lesson.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/offline.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-mono-400.woff2 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-sans.woff2 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator-model.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/tool-context-copy.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/experiment-state.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/branch-observation.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench-controller.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/app.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/html.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/home.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-instructions.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/project-tools-config.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/add-reference.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/independent-program.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/machine-state.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/number-readings.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/arithmetic-observation.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/live-step-summary.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/program-structure.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-data.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-metadata.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/header-controls.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/jump-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/session.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugging.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/draft-keys.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/model.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/zip.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workspace.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/editor.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/context-view.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/projects.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/division-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/product-observation.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-contract.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap-model.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-host.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/editor/codemirror.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /release.json?check=28097454-100a-46c7-9b21-ea9c2045078f HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release.json HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /sw.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/icon.svg HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/app-status.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course-style.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/add-reference.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/arithmetic-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/branch-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator-model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap-model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/counter-wrap.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/course.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugging.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/division-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/draft-keys.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/editor.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/home.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/html.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/independent-program.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/jump-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/lesson.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/live-step-summary.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/ld-new.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/objdump.wasm HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/as-new.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/compiler/tcc.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:19] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/runtime/riscv_emu_rust_wasm_bg.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/machine-state.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/machine-state.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/number-readings.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/product-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/program-structure.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/project-tools-config.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-composition.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-data.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/user.ld HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-workbench.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/kernel HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/session.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/fs.img HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-instructions.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-instructions.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/tool-context-copy.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/boot-checkpoint.json HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/boot-checkpoint.bin HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-workspace.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench-controller.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workspace.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/zip.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/experiment-state.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-mono-400.woff2 HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-sans.woff2 HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/worker.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/header-controls.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/offline.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/app.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/context-view.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-as.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/playground.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-ld.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/projects.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-contract.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-objdump.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-metadata.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-controls.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/style.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/editor/codemirror.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/runtime/riscv_emu_rust_wasm.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/builder.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/filesystem.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/build.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/elf.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/compiler.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:20] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/xv6-checkpoint.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:21] "GET /sw.js HTTP/1.1" 304 -
+
+[7/7] [phone] › tests/browser/tool-context.spec.js:61:1 › compact observations stay visible while tools change and source edits are explicit
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /playground/ HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/course.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/playground.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-workspace.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/style.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course-style.css HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/app-status.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.css HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-controls.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/offline.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/app.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-mono-400.woff2 HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-sans.woff2 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-data.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/header-controls.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-metadata.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/experiment-state.mjs HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/html.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator-model.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/tool-context-copy.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench-controller.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/layout.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/home.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/projects.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-host.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-contract.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/model.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/branch-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/arithmetic-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/jump-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/session.js HTTP/1.1" 200 -
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/draft-keys.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugging.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/editor.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/zip.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workspace.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/add-reference.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/independent-program.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/program-structure.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-layout.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/context-view.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/live-step-summary.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/product-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/number-readings.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/division-observation.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:25] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/editor/codemirror.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release.json HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /release.json?check=e8ffae1c-44d5-49e7-a078-010a0657b201 HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /sw.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/icon.svg HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/app-status.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course-style.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/add-reference.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/arithmetic-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/branch-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator-model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/calculator.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/course.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugger.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/debugging.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/division-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/draft-keys.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/editor.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/home.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/html.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/independent-program.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/as-new.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/ld-new.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/objdump.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/compiler/tcc.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/runtime/riscv_emu_rust_wasm_bg.wasm HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/instruction-reference.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/jump-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/live-step-summary.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/model.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/navigation.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/number-readings.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/user.ld HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/product-observation.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/program-structure.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/kernel HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-data.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/reference-layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/session.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/fs.img HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/source-folding.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/tool-context-copy.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/boot-checkpoint.bin HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/images/boot-checkpoint.json HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/unified-workspace.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench-controller.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workbench.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/workspace.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/zip.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/experiment-state.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-mono-400.woff2 HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/fonts/plex-sans.woff2 HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/header-controls.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/worker.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/icon.svg HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/offline.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/app.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/context-view.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-as.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/layout.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/playground.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-ld.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/playground/projects.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-contract.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/binutils/riscv64-linux-gnu-objdump.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/release-metadata.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runner-controls.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/runtime-recovery.mjs HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/style.css HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/editor/codemirror.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/vendor/runtime/riscv_emu_rust_wasm.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/builder.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/filesystem.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/build.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/compiler.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/course/elf.js HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:26] "GET /releases/b34b8020a465645d42cce53623fb8f0f9adf584f32ac8abc9b4f6da36705adab/xv6-checkpoint.mjs HTTP/1.1" 200 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:27] "GET /sw.js HTTP/1.1" 304 -
+
+[WebServer] 127.0.0.1 - - [01/Dec/2026 23:04:31] "GET /sw.js HTTP/1.1" 304 -
+
+  7 passed (49.1s)

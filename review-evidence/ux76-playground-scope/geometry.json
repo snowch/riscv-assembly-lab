@@ -1,0 +1,218 @@
+{
+  "viewportCases": [
+    {
+      "checkpoint": "360-light",
+      "before": {
+        "action": "run",
+        "actionVisible": true,
+        "feedbackVisible": false,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 1,
+        "overflow": 0
+      },
+      "result": {
+        "action": "step",
+        "actionVisible": true,
+        "feedbackVisible": true,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 1,
+        "overflow": 0
+      }
+    },
+    {
+      "checkpoint": "360-dark",
+      "before": {
+        "action": "run",
+        "actionVisible": true,
+        "feedbackVisible": false,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 1,
+        "overflow": 0
+      },
+      "result": {
+        "action": "step",
+        "actionVisible": true,
+        "feedbackVisible": true,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 1,
+        "overflow": 0
+      }
+    },
+    {
+      "checkpoint": "768-light",
+      "before": {
+        "action": "run",
+        "actionVisible": true,
+        "feedbackVisible": true,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 1,
+        "overflow": 0
+      },
+      "result": {
+        "action": "step",
+        "actionVisible": true,
+        "feedbackVisible": true,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 1,
+        "overflow": 0
+      }
+    },
+    {
+      "checkpoint": "768-dark",
+      "before": {
+        "action": "run",
+        "actionVisible": true,
+        "feedbackVisible": true,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 1,
+        "overflow": 0
+      },
+      "result": {
+        "action": "step",
+        "actionVisible": true,
+        "feedbackVisible": true,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 1,
+        "overflow": 0
+      }
+    },
+    {
+      "checkpoint": "1024-light",
+      "before": {
+        "action": "run",
+        "actionVisible": true,
+        "feedbackVisible": true,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 10,
+        "overflow": 0
+      },
+      "result": {
+        "action": "step",
+        "actionVisible": true,
+        "feedbackVisible": true,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 10,
+        "overflow": 0
+      }
+    },
+    {
+      "checkpoint": "1024-dark",
+      "before": {
+        "action": "run",
+        "actionVisible": true,
+        "feedbackVisible": true,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 10,
+        "overflow": 0
+      },
+      "result": {
+        "action": "step",
+        "actionVisible": true,
+        "feedbackVisible": true,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 10,
+        "overflow": 0
+      }
+    },
+    {
+      "checkpoint": "1440-light",
+      "before": {
+        "action": "run",
+        "actionVisible": true,
+        "feedbackVisible": true,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 10,
+        "overflow": 0
+      },
+      "result": {
+        "action": "step",
+        "actionVisible": true,
+        "feedbackVisible": true,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 10,
+        "overflow": 0
+      }
+    },
+    {
+      "checkpoint": "1440-dark",
+      "before": {
+        "action": "run",
+        "actionVisible": true,
+        "feedbackVisible": true,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 10,
+        "overflow": 0
+      },
+      "result": {
+        "action": "step",
+        "actionVisible": true,
+        "feedbackVisible": true,
+        "editorVisiblePixels": 360,
+        "editorHeight": 360,
+        "editorHeader": 52,
+        "actionGap": 0,
+        "feedbackGap": 10,
+        "overflow": 0
+      }
+    }
+  ],
+  "manualStep": [
+    {
+      "project": "desktop",
+      "outerBefore": 0,
+      "outerAfter": 0,
+      "editorScroll": 1776
+    },
+    {
+      "project": "phone",
+      "outerBefore": 191,
+      "outerAfter": 191,
+      "editorScroll": 3187
+    }
+  ]
+}

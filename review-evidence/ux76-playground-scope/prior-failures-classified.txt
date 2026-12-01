@@ -1,0 +1,72 @@
+1. Diagnostic auto-disclosure regression (suppressed shared workbench inspect event)
+   1) [desktop] › tests/browser/addition.spec.js:60:1 › lesson errors point to the editable line and missing reports stay empty | Error: locator.click: Test timeout of 60000ms exceeded.         - locator resolved to <button class="diagnostic-link">lesson.s:3: Error: unrecognized opcode `wrong_ins…</button>     > 85 |   await page.locator(".diagnostic-link").click();
+2. Shared toolbar relocation/geometry regression
+   2) [desktop] › tests/browser/arithmetic-chapter.spec.js:92:1 › 2.3 actual arithmetic steps, wrapped input, diagnostic recovery, separate exercise and folding | Error: expect(received).toBeLessThan(expected)     Expected: < 850     Received:   2094.984375     > 33 |       if(width===360)expect(geometry.toolbarY).toBeLessThan(850);
+3. Shared toolbar relocation/geometry regression
+   3) [desktop] › tests/browser/arithmetic-chapter.spec.js:179:1 › 2.4 genuine carry and signed checks with intermediate labels, exercise and elapsed draft | Error: expect(received).toBeLessThan(expected)     Expected: < 850     Received:   2210.265625     > 33 |       if(width===360)expect(geometry.toolbarY).toBeLessThan(850);
+4. Shared toolbar relocation/geometry regression
+   4) [desktop] › tests/browser/branch-reference.spec.js:106:1 › 2.9 actual BLT candidate paths, observed fall-through/taken/equal, result and fold/undo | Error: expect(received).toBeGreaterThanOrEqual(expected)     Expected: >= 0     Received:    -1690.296875     > 29 |         expect(gap).toBeGreaterThanOrEqual(0);expect(gap).toBeLessThanOrEqual(180);
+5. Shared toolbar relocation/geometry regression
+   5) [desktop] › tests/browser/branch-reference.spec.js:166:1 › 2.9 companion signed/unsigned branches and independent BGE repair are separate complete drafts | Error: expect(received).toBeGreaterThanOrEqual(expected)     Expected: >= 0     Received:    -2048.671875     > 29 |         expect(gap).toBeGreaterThanOrEqual(0);expect(gap).toBeLessThanOrEqual(180);
+6. Diagnostic auto-disclosure regression (suppressed shared workbench inspect event)
+   6) [desktop] › tests/browser/chapter1-recovery.spec.js:13:31 › Chapter I keyboard folding, actual error and recovery | Error: locator.scrollIntoViewIfNeeded: Test timeout of 120000ms exceeded.     > 67 |   await page.locator("#diagnostic-lines").scrollIntoViewIfNeeded();
+7. Diagnostic auto-disclosure regression (suppressed shared workbench inspect event)
+   7) [desktop] › tests/browser/course.spec.js:140:1 › C really compiles, exports complete source and reports source-line errors | Error: locator.click: Test timeout of 60000ms exceeded.     > 183 |   await page.locator(".diagnostic-link").first().click();
+8. Shared toolbar relocation/geometry regression
+   8) [desktop] › tests/browser/digit-counter.spec.js:65:1 › independent editable scaffold, alternative loop, reference visits, separate blank draft and exact source export | Error: expect(received).toBeGreaterThanOrEqual(expected)     Expected: >= 0     Received:    -2132.515625     > 46 |         expect(gap).toBeGreaterThanOrEqual(0);
+9. Shared toolbar relocation/geometry regression
+   9) [desktop] › tests/browser/digit-counter.spec.js:162:1 › actual zero boundary, unsigned high-bit failure, repair, and cancellation clear stale results | Error: expect(received).toBeGreaterThanOrEqual(expected)     Expected: >= 0     Received:    -2389.140625     > 46 |         expect(gap).toBeGreaterThanOrEqual(0);
+10. Shared toolbar relocation/geometry regression
+   10) [desktop] › tests/browser/division.spec.js:75:1 › 2.13 actual quotient/remainder pairs, exceptional vectors and current observations | Error: expect(received).toBeGreaterThanOrEqual(expected)     Expected: >= 0     Received:    -1528.484375     > 53 |         expect(geometry.liveGap).toBeGreaterThanOrEqual(0);
+11. Diagnostic auto-disclosure regression (suppressed shared workbench inspect event)
+   11) [desktop] › tests/browser/editor-workbench.spec.js:129:1 › C source gets bracket matching and real diagnostics without source breakpoints | Error: expect(locator).toHaveAttribute(expected) failed     Locator: getByRole('tab', { name: 'Diagnostics', exact: true })     Expected: "true"     Error: element(s) not found     > 173 |   ).toHaveAttribute("aria-selected", "true");
+12. Shared toolbar relocation/geometry regression
+   12) [desktop] › tests/browser/integer-prerequisites.spec.js:119:1 › 2.5 live W operation, actual high/low word, full-width comparison and independent draft | Error: expect(received).toBeGreaterThanOrEqual(expected)     Expected: >= 0     Received:    -1582.328125     > 39 |         expect(gap).toBeGreaterThanOrEqual(0);expect(gap).toBeLessThanOrEqual(180);
+13. Shared toolbar relocation/geometry regression
+   13) [desktop] › tests/browser/integer-prerequisites.spec.js:165:1 › 2.6 actual mask source/operand/result bits, high bits and independent repair | Error: expect(received).toBeGreaterThanOrEqual(expected)     Expected: >= 0     Received:    -1582.328125     > 39 |         expect(gap).toBeGreaterThanOrEqual(0);expect(gap).toBeLessThanOrEqual(180);
+14. Shared toolbar relocation/geometry regression
+   14) [desktop] › tests/browser/integer-prerequisites.spec.js:200:1 › 2.7 actual shift windows, effective count, real diagnostic and independent draft | Error: expect(received).toBeGreaterThanOrEqual(expected)     Expected: >= 0     Received:    -1524.28125     > 39 |         expect(gap).toBeGreaterThanOrEqual(0);expect(gap).toBeLessThanOrEqual(180);
+15. Shared toolbar relocation/geometry regression
+   15) [desktop] › tests/browser/integer-prerequisites.spec.js:254:1 › 2.8 actual comparison reads, sign-extended immediate, equality and independent repair | Error: expect(received).toBeGreaterThanOrEqual(expected)     Expected: >= 0     Received:    -1524.28125     > 39 |         expect(gap).toBeGreaterThanOrEqual(0);expect(gap).toBeLessThanOrEqual(180);
+16. Shared toolbar relocation/geometry regression
+   16) [desktop] › tests/browser/jump-observation.spec.js:88:1 › actual JAL/JALR PC and link, odd base, edited constants, clearing and responsive evidence | Error: expect(received).toBeGreaterThanOrEqual(expected)     Expected: >= 0     Received:    -1680.75     > 53 |         expect(layout.liveGap).toBeGreaterThanOrEqual(0);
+17. Shared toolbar relocation/geometry regression
+   17) [desktop] › tests/browser/loop-reference.spec.js:66:1 › 2.11 actual repeated branch steps, counter, accumulator and read-only history | Error: expect(received).toBeGreaterThanOrEqual(expected)     Expected: >= 0     Received:    -1575.015625     > 54 |         expect(layout.liveGap).toBeGreaterThanOrEqual(0);
+18. Shared toolbar relocation/geometry regression
+   18) [desktop] › tests/browser/multiply-halves.spec.js:87:1 › 2.12 shows actual high and low halves incrementally, including a high-bit operand | Error: expect(received).toBeGreaterThanOrEqual(expected)     Expected: >= 0     Received:    -1528.484375     > 63 |         expect(geometry.liveGap).toBeGreaterThanOrEqual(0);
+19. Primary execution action regression (shared primary override)
+   19) [desktop] › tests/browser/reference-ux.spec.js:298:3 › direct edited reference actions 360x800 light | Error: expect(received).toEqual(expected) // deep equality     > 29 |   expect(metrics.primary).toEqual([ref.action.slice(1)]);
+20. Primary execution action regression (shared primary override)
+   20) [desktop] › tests/browser/reference-ux.spec.js:298:3 › direct edited reference actions 360x800 dark | Error: expect(received).toEqual(expected) // deep equality     > 29 |   expect(metrics.primary).toEqual([ref.action.slice(1)]);
+21. Primary execution action regression (shared primary override)
+   21) [desktop] › tests/browser/reference-ux.spec.js:298:3 › direct edited reference actions 768x1024 light | Error: expect(received).toEqual(expected) // deep equality     > 29 |   expect(metrics.primary).toEqual([ref.action.slice(1)]);
+22. Primary execution action regression (shared primary override)
+   22) [desktop] › tests/browser/reference-ux.spec.js:298:3 › direct edited reference actions 768x1024 dark | Error: expect(received).toEqual(expected) // deep equality     > 29 |   expect(metrics.primary).toEqual([ref.action.slice(1)]);
+23. Primary execution action regression (shared primary override)
+   23) [desktop] › tests/browser/reference-ux.spec.js:298:3 › direct edited reference actions 1024x900 light | Error: expect(received).toEqual(expected) // deep equality     > 29 |   expect(metrics.primary).toEqual([ref.action.slice(1)]);
+24. Primary execution action regression (shared primary override)
+   24) [desktop] › tests/browser/reference-ux.spec.js:298:3 › direct edited reference actions 1024x900 dark | Error: expect(received).toEqual(expected) // deep equality     > 29 |   expect(metrics.primary).toEqual([ref.action.slice(1)]);
+25. Primary execution action regression (shared primary override)
+   25) [desktop] › tests/browser/reference-ux.spec.js:298:3 › direct edited reference actions 1440x1000 light | Error: expect(received).toEqual(expected) // deep equality     > 29 |   expect(metrics.primary).toEqual([ref.action.slice(1)]);
+26. Primary execution action regression (shared primary override)
+   26) [desktop] › tests/browser/reference-ux.spec.js:298:3 › direct edited reference actions 1440x1000 dark | Error: expect(received).toEqual(expected) // deep equality     > 29 |   expect(metrics.primary).toEqual([ref.action.slice(1)]);
+27. Primary execution action regression (shared primary override)
+   27) [desktop] › tests/browser/reference-ux.spec.js:375:1 › 2.1 exercise uses the same real action for wrong, repaired and fresh cases | Error: expect(received).toEqual(expected) // deep equality     > 29 |   expect(metrics.primary).toEqual([ref.action.slice(1)]);
+28. Diagnostic auto-disclosure regression (suppressed shared workbench inspect event)
+   28) [desktop] › tests/browser/source-folding.spec.js:85:1 › fresh learner steps real instructions with advanced tools closed | Error: expect(locator).toBeVisible() failed     Locator:  locator('#workspace-tools-dock')     Expected: visible     Received: hidden     > 115 |   await expect(dock).toBeVisible();
+29. Stale observation wording/history regression
+   29) [desktop] › tests/browser/tool-context.spec.js:61:1 › compact observations stay visible while tools change and source edits are explicit | Error: expect(locator).toContainText(expected) failed     Locator: locator('#phone-observation-moment')     Expected substring: "earlier build"     Received string:    "Run stopped. Start again to make a fresh observation."     > 126 |   await expect(page.locator("#phone-observation-moment")).toContainText(
+30. Diagnostic auto-disclosure regression (suppressed shared workbench inspect event)
+   30) [phone] › tests/browser/addition.spec.js:60:1 › lesson errors point to the editable line and missing reports stay empty | Error: locator.click: Test timeout of 60000ms exceeded.         - locator resolved to <button class="diagnostic-link">lesson.s:3: Error: unrecognized opcode `wrong_ins…</button>     > 85 |   await page.locator(".diagnostic-link").click();
+31. Diagnostic auto-disclosure regression (suppressed shared workbench inspect event)
+   31) [phone] › tests/browser/chapter1-recovery.spec.js:13:31 › Chapter I keyboard folding, actual error and recovery | Error: locator.scrollIntoViewIfNeeded: Test timeout of 120000ms exceeded.     > 67 |   await page.locator("#diagnostic-lines").scrollIntoViewIfNeeded();
+32. Diagnostic auto-disclosure regression (suppressed shared workbench inspect event)
+   32) [phone] › tests/browser/course.spec.js:140:1 › C really compiles, exports complete source and reports source-line errors | Error: locator.click: Test timeout of 60000ms exceeded.     > 183 |   await page.locator(".diagnostic-link").first().click();
+33. Diagnostic auto-disclosure regression (suppressed shared workbench inspect event)
+   33) [phone] › tests/browser/editor-workbench.spec.js:129:1 › C source gets bracket matching and real diagnostics without source breakpoints | Error: expect(locator).toHaveAttribute(expected) failed     Locator: getByRole('tab', { name: 'Diagnostics', exact: true })     Expected: "true"     Error: element(s) not found     > 173 |   ).toHaveAttribute("aria-selected", "true");
+34. Manual Step outer scroll regression
+   34) [phone] › tests/browser/program-layout.spec.js:150:1 › stepping to a distant source line scrolls only the editor | Error: expect(received).toBe(expected) // Object.is equality     Expected: 0     Received: 136     > 216 |   expect(await page.evaluate(() => scrollY)).toBe(initial);
+35. Diagnostic auto-disclosure regression (suppressed shared workbench inspect event)
+   35) [phone] › tests/browser/source-folding.spec.js:85:1 › fresh learner steps real instructions with advanced tools closed | Error: expect(locator).toBeVisible() failed     Locator:  locator('#workspace-tools-dock')     Expected: visible     Received: hidden     > 115 |   await expect(dock).toBeVisible();
+36. Stale observation wording/history regression
+   36) [phone] › tests/browser/tool-context.spec.js:61:1 › compact observations stay visible while tools change and source edits are explicit | Error: expect(locator).toContainText(expected) failed     Locator: locator('#phone-observation-moment')     Expected substring: "earlier build"     Received string:    "Run stopped. Start again to make a fresh observation."     > 126 |   await expect(page.locator("#phone-observation-moment")).toContainText(
