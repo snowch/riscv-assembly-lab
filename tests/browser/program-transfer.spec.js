@@ -155,6 +155,50 @@ test("transfer the actual lesson file, observe the project and persist a separat
   await expect(page.locator("#source")).toHaveValue(reference);
 });
 
+test("import dismissal restores focus without interrupting a new source edit", async ({page}) => {
+  await page.goto("/playground/");
+  const original = await page.locator("#source").inputValue();
+  const editor = page.locator(".source-code-editor .cm-content");
+  const dialog = page.locator("#import-project-dialog");
+  const opener = page.locator(".project-actions > summary");
+  await importFile(page, "sum.s", Buffer.from(reference));
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", {name: "Cancel"}).click();
+  await expect(opener).toBeFocused();
+  await expect(page.locator("#source")).toHaveValue(original);
+
+  await importFile(page, "sum.s", Buffer.from(reference));
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).not.toBeVisible();
+  await expect(opener).toBeFocused();
+
+  await importFile(page, "sum.s", Buffer.from(reference));
+  await expect(dialog).toBeVisible();
+  // The native close event is queued; emulate the next focus action before
+  // that event is delivered, rather than relying on intermittent CI timing.
+  const focusAfterClose = await page.evaluate(() => new Promise(resolve => {
+    const dialog = document.getElementById("import-project-dialog");
+    const editor = document.querySelector(".source-code-editor .cm-content");
+    dialog.addEventListener("close", () => resolve(document.activeElement === editor), {once: true});
+    dialog.querySelector("[data-close-dialog]").click();
+    editor.focus();
+  }));
+  expect(focusAfterClose).toBe(true);
+  await expect(editor).toBeFocused();
+  await page.keyboard.press("Control+a");
+  await page.keyboard.insertText(edited);
+  await expect(page.locator("#source")).toHaveValue(edited);
+  await page.reload();
+  await expect(page.locator("#source")).toHaveValue(edited);
+
+  await importFile(page, "sum.s", Buffer.from(reference));
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", {name: "Open imported project"}).click();
+  await expect(opener).toBeFocused();
+  await expect(page.locator("#source")).toHaveValue(reference);
+});
+
 test("a complete project can still be imported and exported with storage blocked",async({page})=>{
   await page.addInitScript(()=>{
     const original=Storage.prototype.setItem;
