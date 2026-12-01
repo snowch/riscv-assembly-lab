@@ -1,0 +1,30 @@
+
+Running 8 tests using 2 workers
+
+(node:850970) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:850971) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:850970) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:850971) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [desktop] › tests/browser/playground.spec.js:261:1 › project menus are exclusive; editor and compact observations survive fullscreen (3.5s)
+  ✓  1 [desktop] › tests/browser/playground.spec.js:35:1 › standalone workspace runs assembly, C and complete programs with real observations (54.4s)
+  ✓  3 [desktop] › tests/browser/program-transfer.spec.js:82:1 › transfer the actual lesson file, observe the project and persist a separate edited copy (1.0m)
+(node:855717) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:855717) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [desktop] › tests/browser/program-transfer.spec.js:223:1 › transfer and independent source execution work from the saved offline release (28.5s)
+(node:856514) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:856514) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  6 [phone] › tests/browser/playground.spec.js:261:1 › project menus are exclusive; editor and compact observations survive fullscreen (3.4s)
+  ✓  5 [phone] › tests/browser/playground.spec.js:35:1 › standalone workspace runs assembly, C and complete programs with real observations (38.6s)
+  -  8 [phone] › tests/browser/program-transfer.spec.js:223:1 › transfer and independent source execution work from the saved offline release
+  ✓  7 [phone] › tests/browser/program-transfer.spec.js:82:1 › transfer the actual lesson file, observe the project and persist a separate edited copy (29.7s)
+
+  1 skipped
+  7 passed (2.0m)
