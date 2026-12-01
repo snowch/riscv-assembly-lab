@@ -1,28 +1,44 @@
 diff --git a/src/chapter_x.rs b/src/chapter_x.rs
 new file mode 100644
-index 0000000..32c4284
+index 0000000..13b71e3
 --- /dev/null
 +++ b/src/chapter_x.rs
-@@ -0,0 +1,49 @@
+@@ -0,0 +1,65 @@
 +// Technical RAM-only feasibility build. Chapter X is not a guest/checkpoint target.
-+use super::Emulator;
 +use cpu::Cpu;
 +use default_terminal::DefaultTerminal;
++use elf_analyzer::ElfAnalyzer;
++use mmu::DRAM_BASE;
++
++pub const RAM_BYTES: u64 = 4 * 1024 * 1024;
++
++pub(crate) fn contains_ram(address: u64, width: u64) -> bool {
++    address >= DRAM_BASE
++        && address.checked_add(width).map_or(false, |end| end <= DRAM_BASE + RAM_BYTES)
++}
 +
 +pub struct HartPair {
 +    harts: [Cpu; 2],
 +}
 +
 +impl HartPair {
-+    pub fn load(elf: Vec<u8>) -> Self {
-+        // The existing loader allocates and initializes one RAM image.
-+        let mut loader = Emulator::new(Box::new(DefaultTerminal::new()));
-+        loader.setup_program(elf);
++    pub fn load(elf: Vec<u8>) -> Result<Self, &'static str> {
++        let analyzer = ElfAnalyzer::new(elf);
++        let (entry, segments) = analyzer.chapter_x_segments()?;
++        let mut hart0 = Cpu::new(Box::new(DefaultTerminal::new()));
 +        let mut hart1 = Cpu::new(Box::new(DefaultTerminal::new()));
-+        hart1.update_pc(loader.cpu.read_pc());
-+        loader.cpu.chapter_x_enable(0);
++        let mmu = hart0.get_mut_mmu();
++        mmu.chapter_x_allocate_ram();
++        for (address, bytes) in segments {
++            for (offset, byte) in bytes.iter().enumerate() {
++                mmu.store_raw(address + offset as u64, *byte);
++            }
++        }
++        hart0.update_pc(entry);
++        hart1.update_pc(entry);
++        hart0.chapter_x_enable(0);
 +        hart1.chapter_x_enable(1);
-+        Self { harts: [loader.cpu, hart1] }
++        Ok(Self { harts: [hart0, hart1] })
 +    }
 +
 +    pub fn step(&mut self, hart: usize) -> bool {
@@ -54,7 +70,7 @@ index 0000000..32c4284
 +    }
 +}
 diff --git a/src/cpu.rs b/src/cpu.rs
-index f6a37cd..7be8591 100644
+index f6a37cd..cb0c731 100644
 --- a/src/cpu.rs
 +++ b/src/cpu.rs
 @@ -139,0 +140,4 @@ pub struct Cpu {
@@ -62,9 +78,10 @@ index f6a37cd..7be8591 100644
 +    chapter_x_enabled: bool,
 +    #[serde(skip)]
 +    chapter_x_reservation_width: u64,
-@@ -282,0 +287,57 @@ impl Cpu {
+@@ -282,0 +287,58 @@ impl Cpu {
 +    pub(crate) fn chapter_x_enable(&mut self, id: u64) {
 +        self.chapter_x_enabled = true;
++        self.mmu.chapter_x_bound_ram();
 +        self.write_csr_raw(_CSR_MHARTID_ADDRESS, id);
 +    }
 +
@@ -120,43 +137,117 @@ index f6a37cd..7be8591 100644
 +        result
 +    }
 +
-@@ -299,0 +361,2 @@ impl Cpu {
+@@ -299,0 +362,2 @@ impl Cpu {
 +            chapter_x_enabled: false,
 +            chapter_x_reservation_width: 0,
-@@ -2822,0 +2886 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+@@ -2822,0 +2887 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
 +            cpu.chapter_x_lr_alignment(cpu.x[f.rs1] as u64, 8)?;
-@@ -2826,0 +2891 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+@@ -2826,0 +2892 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
 +                    if cpu.chapter_x_enabled { cpu.chapter_x_reservation_width = 8; }
-@@ -2841,0 +2907 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+@@ -2841,0 +2908 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
 +            cpu.chapter_x_lr_alignment(cpu.x[f.rs1] as u64, 4)?;
-@@ -2845,0 +2912 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+@@ -2845,0 +2913 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
 +                    if cpu.chapter_x_enabled { cpu.chapter_x_reservation_width = 4; }
-@@ -3108,0 +3176,4 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+@@ -3108,0 +3177,4 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
 +            if cpu.chapter_x_enabled {
 +                cpu.x[f.rd] = cpu.chapter_x_sc(cpu.x[f.rs1] as u64, cpu.x[f.rs2] as u64, 8)?;
 +                return Ok(());
 +            }
-@@ -3129,0 +3201,4 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+@@ -3129,0 +3202,4 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
 +            if cpu.chapter_x_enabled {
 +                cpu.x[f.rd] = cpu.chapter_x_sc(cpu.x[f.rs1] as u64, cpu.x[f.rs2] as u64, 4)?;
 +                return Ok(());
 +            }
+diff --git a/src/elf_analyzer.rs b/src/elf_analyzer.rs
+index 43dabcf..020b50a 100644
+--- a/src/elf_analyzer.rs
++++ b/src/elf_analyzer.rs
+@@ -3,0 +4,2 @@ use self::fnv::FnvHashMap;
++use std::convert::TryFrom;
++use chapter_x::contains_ram;
+@@ -221,0 +224,53 @@ impl ElfAnalyzer {
++    /// Preflight the flat RV64 bare-metal image before allocating shared RAM.
++    pub(crate) fn chapter_x_segments(&self) -> Result<(u64, Vec<(u64, &[u8])>), &'static str> {
++        if self.data.len() < 64 || !self.validate() || self.data[4..7] != [2, 1, 1] {
++            return Err("Expected a complete little-endian ELF64 header");
++        }
++        let header = self.read_header();
++        if header._e_type != 2 || header._e_machine != 243 || header._e_version != 1
++            || header._e_ehsize != 64 || header._e_phentsize != 56
++            || header._e_phnum == 0 || header._e_phoff < 64
++        {
++            return Err("Expected a RISC-V ELF executable with program headers");
++        }
++        let table_end = header._e_phoff.checked_add(u64::from(header._e_phnum) * 56)
++            .ok_or("ELF program headers overflow")?;
++        if table_end > self.data.len() as u64 {
++            return Err("ELF program headers exceed file bounds");
++        }
++
++        let mut ranges = Vec::new();
++        let mut segments = Vec::new();
++        let mut has_entry = false;
++        for segment in self._read_program_headers(&header) {
++            if segment._p_type != 1 {
++                continue;
++            }
++            let address = segment._p_paddr;
++            let size = segment._p_memsz;
++            if size == 0 || segment._p_vaddr != address || !contains_ram(address, size) {
++                return Err("ELF segment exceeds the flat Chapter X RAM window");
++            }
++            if segment._p_filesz > size {
++                return Err("ELF segment file data exceeds its memory size");
++            }
++            let begin = usize::try_from(segment._p_offset).map_err(|_| "ELF segment offset exceeds file bounds")?;
++            let byte_count = usize::try_from(segment._p_filesz).map_err(|_| "ELF segment data exceeds file bounds")?;
++            let end = begin.checked_add(byte_count).ok_or("ELF segment file range overflow")?;
++            let bytes = self.data.get(begin..end).ok_or("ELF segment data exceeds file bounds")?;
++            let memory_end = address + size;
++            if ranges.iter().any(|&(start, end)| address < end && start < memory_end) {
++                return Err("ELF load segments overlap in Chapter X RAM");
++            }
++            ranges.push((address, memory_end));
++            let entry_end = header.e_entry.checked_add(4).ok_or("ELF entry address overflow")?;
++            has_entry |= segment._p_flags & 1 != 0
++                && address <= header.e_entry && entry_end <= address + segment._p_filesz;
++            segments.push((address, bytes));
++        }
++        if !has_entry || header.e_entry % 4 != 0 {
++            return Err("ELF entry must name an aligned instruction in a file-backed executable segment");
++        }
++        Ok((header.e_entry, segments))
++    }
++
 diff --git a/src/lib.rs b/src/lib.rs
 index 48875a6..377c7b3 100644
 --- a/src/lib.rs
 +++ b/src/lib.rs
 @@ -21,0 +22 @@ pub mod device;
 +pub mod chapter_x;
+diff --git a/src/memory.rs b/src/memory.rs
+index 691b629..3d833bb 100644
+--- a/src/memory.rs
++++ b/src/memory.rs
+@@ -27,0 +28,4 @@ impl Memory {
++    pub(crate) fn chapter_x_allocate(&mut self, bytes: usize) {
++        self.data = vec![0; bytes / 8];
++    }
++
 diff --git a/src/mmu.rs b/src/mmu.rs
-index 0ed030b..42ca3ff 100644
+index 0ed030b..177cd22 100644
 --- a/src/mmu.rs
 +++ b/src/mmu.rs
-@@ -30,0 +31,4 @@ pub struct Mmu {
+@@ -11,0 +12 @@ use memory::Memory;
++use chapter_x::{contains_ram, RAM_BYTES};
+@@ -30,0 +32,6 @@ pub struct Mmu {
 +    #[serde(skip)]
 +    chapter_x_tracking: bool,
 +    #[serde(skip)]
++    chapter_x_bounded: bool,
++    #[serde(skip)]
 +    chapter_x_write: Option<(u64, u64)>,
-@@ -82,0 +87,27 @@ impl Mmu {
+@@ -82,0 +90,44 @@ impl Mmu {
 +    pub(crate) fn chapter_x_begin_step(&mut self) {
 +        self.chapter_x_tracking = true;
 +    }
@@ -176,43 +267,71 @@ index 0ed030b..42ca3ff 100644
 +        std::mem::swap(&mut self.memory, &mut peer.memory);
 +    }
 +
-+    pub(crate) fn chapter_x_read_ram(&mut self, address: u64) -> Option<u64> {
-+        let last = address.checked_add(7)?;
-+        if address < DRAM_BASE || !self.memory.validate_address(last) {
-+            return None;
-+        }
-+        Some(self.memory.read_doubleword(address))
++    pub(crate) fn chapter_x_allocate_ram(&mut self) {
++        self.memory.memory.chapter_x_allocate(RAM_BYTES as usize);
 +    }
 +
-@@ -106,0 +138,2 @@ impl Mmu {
++    pub(crate) fn chapter_x_bound_ram(&mut self) {
++        self.chapter_x_bounded = true;
++    }
++
++    pub(crate) fn chapter_x_read_ram(&mut self, address: u64) -> Option<u64> {
++        if contains_ram(address, 8) {
++            return Some(self.memory.read_doubleword(address));
++        }
++        None
++    }
++
++    fn chapter_x_check_ram(&self, address: u64, width: u64, trap_type: TrapType) -> Result<(), Trap> {
++        if self.chapter_x_bounded {
++            let flat = matches!(self.privilege_mode, PrivilegeMode::Machine) && (self.mstatus & (1 << 17)) == 0;
++            if !flat || !contains_ram(address, width) {
++                return Err(Trap { trap_type, value: address });
++            }
++        }
++        Ok(())
++    }
++
+@@ -106,0 +158,3 @@ impl Mmu {
 +            chapter_x_tracking: false,
++            chapter_x_bounded: false,
 +            chapter_x_write: None,
-@@ -559 +592,4 @@ impl Mmu {
+@@ -251,0 +306 @@ impl Mmu {
++        self.chapter_x_check_ram(v_address, 4, TrapType::InstructionAccessFault)?;
+@@ -286,0 +342 @@ impl Mmu {
++        self.chapter_x_check_ram(v_address, 1, TrapType::LoadAccessFault)?;
+@@ -303,0 +360 @@ impl Mmu {
++        self.chapter_x_check_ram(v_address, width, TrapType::LoadAccessFault)?;
+@@ -381,0 +439 @@ impl Mmu {
++        self.chapter_x_check_ram(v_address, 1, TrapType::StoreAccessFault)?;
+@@ -401,0 +460 @@ impl Mmu {
++        self.chapter_x_check_ram(v_address, width, TrapType::StoreAccessFault)?;
+@@ -559 +618,4 @@ impl Mmu {
 -			true => self.memory.write_byte(effective_address, value),
 +			true => {
 +                self.memory.write_byte(effective_address, value);
 +                self.chapter_x_record_write(effective_address, 1);
 +            },
-@@ -580 +616,4 @@ impl Mmu {
+@@ -580 +642,4 @@ impl Mmu {
 -			true => self.memory.write_halfword(effective_address, value),
 +			true => {
 +                self.memory.write_halfword(effective_address, value);
 +                self.chapter_x_record_write(effective_address, 2);
 +            },
-@@ -599 +638,4 @@ impl Mmu {
+@@ -599 +664,4 @@ impl Mmu {
 -			true => self.memory.write_word(effective_address, value),
 +			true => {
 +                self.memory.write_word(effective_address, value);
 +                self.chapter_x_record_write(effective_address, 4);
 +            },
-@@ -618 +660,4 @@ impl Mmu {
+@@ -618 +686,4 @@ impl Mmu {
 -			true => self.memory.write_doubleword(effective_address, value),
 +			true => {
 +                self.memory.write_doubleword(effective_address, value);
 +                self.chapter_x_record_write(effective_address, 8);
 +            },
 diff --git a/wasm/src/lib.rs b/wasm/src/lib.rs
-index 19bdce2..ba6f25e 100644
+index 19bdce2..1a0560b 100644
 --- a/wasm/src/lib.rs
 +++ b/wasm/src/lib.rs
 @@ -290 +290,23 @@ impl WasmRiscv {
@@ -225,8 +344,8 @@ index 19bdce2..ba6f25e 100644
 +
 +#[wasm_bindgen]
 +impl ChapterXHartPair {
-+    pub fn load(elf: Vec<u8>) -> Self {
-+        Self(riscv_emu_rust::chapter_x::HartPair::load(elf))
++    pub fn load(elf: Vec<u8>) -> Result<ChapterXHartPair, JsValue> {
++        riscv_emu_rust::chapter_x::HartPair::load(elf).map(Self).map_err(JsValue::from_str)
 +    }
 +
 +    pub fn step(&mut self, hart: usize) -> bool {

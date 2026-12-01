@@ -1,11 +1,62 @@
 {
   "authoredHead": "495ec7625f23d7ffa9988ab7e4b6ff2d1445b4f4",
   "chromium": "156.0.8078.79",
-  "glueSHA256": "fb8bc06d9c8756ded54b026987c512758807097340b41091e5921392dd2eccf1",
-  "linearMemoryBytes": 270336000,
+  "glueSHA256": "a19117f5ed6edad283a9e03a983804feccd18e7bcf39cdba58ea42ac2dd3b253",
+  "initialLinearMemoryBytes": 1114112,
+  "linearMemoryBytes": 5570560,
   "linkerSHA256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
   "offlineContext": true,
   "rows": [
+    {
+      "allocationDelta": 65536,
+      "elfSHA256": "6af035121eff0fa0993d05a10c5a00a23a66a687a745ecf5f677a3d5d5b204b9",
+      "id": "oversize-elf",
+      "linearMemoryBytes": 1179648,
+      "rejection": "ELF segment exceeds the flat Chapter X RAM window",
+      "sourceSHA256": "86bcb3512a6e14b562d5cc99473b698bbe3e32125b68c71905b3cb7f5ae121c2"
+    },
+    {
+      "bss": "0x0",
+      "elfSHA256": "7fcf908ec39a9dade2c218aa4037ce40b9671ccd16e8bc054fc9522ab958905a",
+      "id": "ram-boundary",
+      "kind": "store",
+      "lastValidWord": "0x1122334455667788",
+      "linearMemoryBytes": 5570560,
+      "mcause": "0x7",
+      "mepc": "0x80000058",
+      "mtval": "0x803ffffc",
+      "resultPC": "0x8000006c",
+      "sourceSHA256": "77eca5044926ea0e75d120a4d4ad47946879bec70dcab0ada507279ee4fc0558",
+      "steps": 26
+    },
+    {
+      "bss": "0x0",
+      "elfSHA256": "284c6f2380b55007052ea1fa7cc54d967ca496af5edf488cdb02137e276b5c20",
+      "id": "ram-boundary",
+      "kind": "load",
+      "lastValidWord": "0x1122334455667788",
+      "linearMemoryBytes": 5570560,
+      "mcause": "0x5",
+      "mepc": "0x80000058",
+      "mtval": "0x803ffffc",
+      "resultPC": "0x8000006c",
+      "sourceSHA256": "6968d1a75e54d4ef3b5bc9fcb72f3f150cbdd67cfc2e31870c3c93106a85c7b2",
+      "steps": 26
+    },
+    {
+      "bss": "0x0",
+      "elfSHA256": "40034e79579c4215e1c5908a4f66c6fbb4fa886a1fdf64f1631d262135b2e694",
+      "id": "ram-boundary",
+      "kind": "fetch",
+      "lastValidWord": "0x1122334455667788",
+      "linearMemoryBytes": 5570560,
+      "mcause": "0x1",
+      "mepc": "0x80400000",
+      "mtval": "0x80400000",
+      "resultPC": "0x80000070",
+      "sourceSHA256": "9e5c0760c592211e72a7bbe75703f16070b6d84e04eca7db57be87de3301a290",
+      "steps": 28
+    },
     {
       "elfSHA256": "912b9fb9b121e0ef17dc0f72a315492b464ec82d51702a6e345fe8ec97b30470",
       "hart0Read": "0x63",
@@ -26,7 +77,7 @@
       ],
       "id": "independence",
       "initial": "0x1122334455667788",
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "sourceSHA256": "0e3d1a5de983133125ac39ecfd93a70aa8e9c33ae2deb31d438b91c4b91c7e82",
       "steps": 18
     },
@@ -35,7 +86,7 @@
       "final": "0x1",
       "id": "lost-update",
       "initial": 0,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "counter": "0x0",
@@ -83,7 +134,7 @@
       "final": "0x1",
       "id": "lost-update",
       "initial": 0,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "counter": "0x0",
@@ -133,7 +184,7 @@
       "final": "0x8",
       "id": "lost-update",
       "initial": 7,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "counter": "0x7",
@@ -181,7 +232,7 @@
       "final": "0x8",
       "id": "lost-update",
       "initial": 7,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "counter": "0x7",
@@ -231,7 +282,7 @@
       "final": "0x0",
       "id": "lost-update",
       "initial": -1,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "counter": "0xffffffffffffffff",
@@ -279,7 +330,7 @@
       "final": "0x0",
       "id": "lost-update",
       "initial": -1,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "counter": "0xffffffffffffffff",
@@ -330,7 +381,7 @@
       "final": "0x0",
       "id": "atomic-add",
       "initial": 0,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [],
       "order": [
         0,
@@ -346,7 +397,7 @@
       "final": "0x0",
       "id": "atomic-add",
       "initial": 0,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [],
       "order": [
         1,
@@ -364,7 +415,7 @@
       "final": "0x2",
       "id": "atomic-add",
       "initial": 0,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "after": "0x1",
@@ -395,7 +446,7 @@
       "final": "0x2",
       "id": "atomic-add",
       "initial": 0,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "after": "0x1",
@@ -428,7 +479,7 @@
       "final": "0xa",
       "id": "atomic-add",
       "initial": 0,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "after": "0x1",
@@ -515,7 +566,7 @@
       "final": "0xa",
       "id": "atomic-add",
       "initial": 0,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "after": "0x1",
@@ -604,7 +655,7 @@
       "final": "0x22",
       "id": "atomic-add",
       "initial": 0,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "after": "0x1",
@@ -859,7 +910,7 @@
       "final": "0x22",
       "id": "atomic-add",
       "initial": 0,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "after": "0x1",
@@ -1116,7 +1167,7 @@
       "final": "0xd",
       "id": "atomic-add",
       "initial": 7,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "after": "0x8",
@@ -1175,7 +1226,7 @@
       "final": "0xd",
       "id": "atomic-add",
       "initial": 7,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "after": "0x8",
@@ -1236,7 +1287,7 @@
       "final": "0x1",
       "id": "atomic-add",
       "initial": -1,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "after": "0x0",
@@ -1267,7 +1318,7 @@
       "final": "0x1",
       "id": "atomic-add",
       "initial": -1,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "after": "0x0",
@@ -1299,7 +1350,7 @@
       "final": "0x2a",
       "id": "reservation-invalidation",
       "initial": 0,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "hart": 0,
@@ -1336,7 +1387,7 @@
       "final": "0x2a",
       "id": "reservation-invalidation",
       "initial": 0,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "hart": 0,
@@ -1375,7 +1426,7 @@
       "final": "0x2a",
       "id": "reservation-invalidation",
       "initial": 42,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "hart": 0,
@@ -1412,7 +1463,7 @@
       "final": "0x2a",
       "id": "reservation-invalidation",
       "initial": 42,
-      "linearMemoryBytes": 270336000,
+      "linearMemoryBytes": 5570560,
       "observations": [
         {
           "hart": 0,
@@ -1447,6 +1498,6 @@
       "steps": 80
     }
   ],
-  "wasmBytes": 293470,
-  "wasmSHA256": "485387bca9bf26dcc2928d1a3a730f51caa6ee9d60cc7b603821a5ae013f3f03"
+  "wasmBytes": 299307,
+  "wasmSHA256": "3902320605b12528956171779dcc6f5da07a677efcbb5f2035006dad89994030"
 }

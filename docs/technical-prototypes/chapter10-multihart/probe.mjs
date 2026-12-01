@@ -38,6 +38,12 @@ function build(id, source, extra = {}) {
 
 const projects = [];
 try {
+  const ramFixture = readFileSync(new URL("./ram-boundary.s", import.meta.url), "utf8");
+  projects.push(build("oversize-elf", ramFixture.replace(".equ BSS_BYTES,8", ".equ BSS_BYTES,4194304")));
+  for (const [access, kind] of [[0, "store"], [1, "load"], [2, "fetch"]]) {
+    const source = ramFixture.replace(".equ ACCESS,0", `.equ ACCESS,${access}`);
+    projects.push(build("ram-boundary", source, { kind }));
+  }
   projects.push(build("independence", readFileSync(new URL("./hart-independence.s", import.meta.url))));
   for (const initial of [0, 7, -1]) {
     const original = sourceInput("two-harts-shared-word", "lesson.s").toString();
@@ -74,11 +80,29 @@ try {
     const hex = (value) => `0x${value.toString(16)}`;
     const reg = (state, number) => state[6 + number];
     const rows = [];
+    const initialLinearMemoryBytes = wasm.memory.buffer.byteLength;
     const phases = [[0, 1], [1, 1, 1, 0]];
 
     for (const project of projects) {
       const syms = project.symbols;
-      for (const order of project.id === "independence" ? [[0, 1]] : phases) {
+      if (project.id === "oversize-elf") {
+        const previous = wasm.memory.buffer.byteLength;
+        let rejection;
+        try {
+          const unexpectedlyLoaded = ChapterXHartPair.load(new Uint8Array(project.elf));
+          unexpectedlyLoaded.free();
+        } catch (error) {
+          rejection = String(error);
+        }
+        expect(rejection === "ELF segment exceeds the flat Chapter X RAM window", "oversized RAM image rejected");
+        const allocationDelta = wasm.memory.buffer.byteLength - previous;
+        expect(allocationDelta < 1024 * 1024, "oversized ELF rejection did not allocate a RAM image");
+        rows.push({ id: project.id, rejection, allocationDelta, sourceSHA256: project.sourceSHA256,
+          elfSHA256: project.elfSHA256, linearMemoryBytes: wasm.memory.buffer.byteLength });
+        continue;
+      }
+      const schedules = ["independence", "ram-boundary"].includes(project.id) ? [[0, 1]] : phases;
+      for (const order of schedules) {
         const machine = ChapterXHartPair.load(new Uint8Array(project.elf));
         try {
           const snapshot = (hart) => machine.snapshot(hart);
@@ -99,7 +123,26 @@ try {
           };
           expect(pc(0) === syms._start && pc(1) === syms._start, "both PCs start at linked entry");
           expect(!machine.step(2), "invalid hart accepted");
-          if (project.id === "independence") {
+          if (project.id === "ram-boundary") {
+            const end = 0x80400000n;
+            const last = 0x803ffff8n;
+            expect(machine.read_ram(last) === 0n, "last complete word is initially zero");
+            expect(machine.read_ram(end) === undefined && machine.read_ram(last + 1n) === undefined,
+              "outside or partially outside debugger reads return no value");
+            until(0, syms.inspect_result);
+            const observed = snapshot(0);
+            const cause = { store: 7n, load: 5n, fetch: 1n }[project.kind];
+            const badAddress = project.kind === "fetch" ? end : last + 4n;
+            const trappedPC = project.kind === "fetch" ? end : BigInt(syms.bad_access);
+            expect(reg(observed, 18) === cause && reg(observed, 19) === trappedPC &&
+              reg(observed, 20) === badAddress, "actual access fault with correct mcause, mepc and mtval");
+            expect(reg(observed, 31) === 0n, "ELF BSS independently loaded as zero");
+            expect(reg(observed, 7) === 0x1122334455667788n &&
+              machine.read_ram(last) === 0x1122334455667788n, "last valid word remains intact");
+            rows.push({ id: project.id, kind: project.kind, steps, mcause: hex(reg(observed, 18)),
+              mepc: hex(reg(observed, 19)), mtval: hex(reg(observed, 20)), bss: hex(reg(observed, 31)),
+              lastValidWord: hex(machine.read_ram(last)), resultPC: hex(BigInt(pc(0))) });
+          } else if (project.id === "independence") {
             const initial = memory("shared");
             expect(initial === 0x1122334455667788n, "initialized shared data");
             until(0, syms.hart0_read);
@@ -211,7 +254,8 @@ try {
         }
       }
     }
-    return { rows, linearMemoryBytes: wasm.memory.buffer.byteLength };
+    expect(wasm.memory.buffer.byteLength <= 16 * 1024 * 1024, "bounded profile fits the technical memory budget");
+    return { rows, initialLinearMemoryBytes, linearMemoryBytes: wasm.memory.buffer.byteLength };
   }, { glue: "data:text/javascript;base64," + glue.toString("base64"), bytes: [...wasm], projects });
   console.log(JSON.stringify({ chromium: browser.version(), offlineContext: true, authoredHead, linkerSHA256: hash(linker),
     glueSHA256: hash(glue), wasmSHA256: hash(wasm), wasmBytes: wasm.length, ...rows }));

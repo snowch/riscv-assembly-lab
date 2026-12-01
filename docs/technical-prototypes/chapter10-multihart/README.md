@@ -11,15 +11,24 @@ checkout and outside the release manifest.
 
 ## Architecture
 
-The existing ELF loader allocates one 128 MiB RAM image and places the
-linked sections once. Two actual pinned `Cpu` instances retain their own
+The prototype allocates one fixed 4 MiB RAM image at
+`0x80000000` and places the file-backed ELF load segments once. It uses
+the pinned program-header reader after checking the flat little-endian
+RV64 executable header, table and file ranges. Every load segment's
+entire memory extent must fit the 4 MiB window and have equal physical
+and virtual addresses. The aligned entry must point inside an executable
+file-backed segment. Uninitialized bytes, including BSS, come from the
+single zeroed allocation. Two actual pinned `Cpu` instances retain their own
 PC, integer/floating registers, CSR, instruction-decoder state and LR
 reservation. Both start at the linked entry. Each selected Step calls
 the pinned CPU fetch/decode/execute path once, with the same DRAM
 allocation owned by that hart for the duration of the step. A swap
 transfers the memory wrapper rather than copying RAM. Non-running
 peer state is retained. An overlapping physical RAM write can invalidate
-the peer's reservation, including a write of identical bytes.
+the peer's reservation, including a write of identical bytes. The
+bounded mode checks the complete width of instruction and data accesses
+before touching RAM. An access outside the flat machine-mode RAM window
+delivers the corresponding architectural access fault.
 
 The bounded proof uses flat RV64 machine-mode RAM. The physical memory
 writer records accesses below the decoded load/store path. This lets
@@ -50,6 +59,8 @@ states and observed execution order.
 
 | Probe | Results |
 | --- | --- |
+| Bounded ELF load | A full linked ELF with a BSS extending beyond 4 MiB was rejected. WASM allocated one extra 64 KiB page while reporting the error, with zero configured RAM images loaded. |
+| RAM edge | Three real programs wrote and read the final valid eight bytes and observed zeroed BSS. An eight-byte load/store crossing the boundary and a fetch starting at the boundary reached their linked trap checkpoints with `mcause` 5, 7 and 1 respectively, exact `mepc/mtval`, and unchanged last valid word. |
 | Hart independence | Both executed CSRR mhartid and returned 0/1. Separate mscratch values were 16/17. Selected Steps preserved the peer's PC, GPRs, observed CSRs and tick counter. Hart 1's SD of 99 was read by hart 0, which then stored 101 for hart 1 to read. Both used the ELF's initialized shared word. |
 | 10.1 shared word | Initial 0, 7, −1 yielded 1, 8, 0 under 1:1 and 1:3 schedules. All six traces had two actual LDs followed by two SDs. |
 | 10.3 atomic add | Counts 0, 1, 5, 17 from 0 yielded 0, 2, 10, 34. Initial 7/count 3 yielded 13 and initial −1/count 1 yielded 1. All 12 traces checked the actual unique AMO old values and single-Step update under 1:1 and 1:3 schedules. |
@@ -61,13 +72,24 @@ cancellation, device/bus semantics, ELFs outside the controlled technical
 fixtures, release offline installation and small-device memory behavior
 remain separate qualification work.
 
-The prototype WASM is 293,470 bytes and requires no new dependencies. The
-observed WASM linear-memory high-water across the replay is 270,336,000
-bytes (about 258 MiB). That is a measurable constraint for course-device
-sizing. The prototype still uses the pinned 128 MiB loader, including its
-growth policy, and keeps two CPU/device structures. It needs a smaller
-explicit RAM policy or memory-allocation change measured on intended
-devices before a release recommendation.
+The prototype WASM is 299,307 bytes and requires no new dependencies.
+Chromium 156.0.8078.79 with networking disabled measured 1,114,112 bytes
+of WASM linear memory immediately after module initialization and
+5,570,560 bytes (5.3125 MiB) after the first and last accepted programs.
+The original feasibility commit `53f5e304b365140abc8c27e92f989d1f8663ea9f`
+measured 270,336,000 bytes on the same test environment. The measured
+high-water fell 97.94%. All 23 existing recorded cases matched the original
+execution observations field for field with only the WASM memory-size
+field excluded. The four additional controls bring the total to 27.
+This measurement concerns WASM linear memory. Browser process RSS and
+intended-device memory behavior have separate verification.
+
+A clean extraction rebuilt both generated files and reproduced the
+27 Chromium rows byte-identically. The pinned native library suite passed
+38 tests with 11 existing ignored cases.
+`3902320605b12528956171779dcc6f5da07a677efcbb5f2035006dad89994030` is the
+new WASM SHA-256. The pinned single-hart loader, shipped binary, and
+release asset list stay on their existing implementation.
 
 ## Reproduce
 
