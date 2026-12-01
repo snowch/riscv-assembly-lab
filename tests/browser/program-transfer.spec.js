@@ -233,3 +233,35 @@ test("optional Pico 2 scope is truthful, accessible and fits every review width"
   await disclosure.press("Enter");
   await expect(hardware).toHaveJSProperty("open",false);
 });
+
+test("transfer uses compact course navigation and downloads the actual complete source at each viewport",async({page},info)=>{
+  test.skip(info.project.name!=="desktop","Explicit viewport matrix");
+  for(const [width,height] of [[360,800],[768,1024],[1024,900],[1440,1000]]){
+    await page.setViewportSize({width,height});
+    for(const theme of ["light","dark"]){
+      await page.goto("/lessons/meet-the-machine/");
+      await setTheme(page,theme);
+      await page.evaluate(()=>document.fonts.ready);
+      const referenceHeader=await page.locator("body>header").evaluate(node=>node.getBoundingClientRect().height);
+      await page.goto(route);
+      await setTheme(page,theme);
+      await page.evaluate(()=>document.fonts.ready);
+      await page.evaluate(()=>window.scrollTo(0,0));
+      const geometry=await page.evaluate(()=>{
+        const header=document.querySelector("body>header").getBoundingClientRect();
+        const link=document.querySelector(".transfer-steps .transfer-action").getBoundingClientRect();
+        return {width:innerWidth,height:innerHeight,headerHeight:header.height,action:[link.top,link.bottom],overflow:document.documentElement.scrollWidth-innerWidth};
+      });
+      expect(geometry.overflow).toBeLessThanOrEqual(0);
+      expect(Math.abs(geometry.headerHeight-referenceHeader)).toBeLessThanOrEqual(1);
+      await expect(page.getByRole("link",{name:"Return to your program and Download source"})).toBeInViewport();
+      await expect(page.locator("#source-editor")).toHaveCount(0);
+      await page.screenshot({path:`.artifacts/ch1-transfer-${width}-${theme}-initial.png`});
+      const download=page.waitForEvent("download");
+      await page.getByRole("link",{name:"Download the reference source",exact:true}).click();
+      expect(await readFile(await (await download).path(),"utf8")).toBe(reference);
+      await page.screenshot({path:`.artifacts/ch1-transfer-${width}-${theme}-download.png`});
+      console.log("TRANSFER_GEOMETRY",JSON.stringify({...geometry,referenceHeader,theme,sourceExact:true}));
+    }
+  }
+});

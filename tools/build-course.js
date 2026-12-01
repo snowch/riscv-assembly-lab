@@ -367,6 +367,7 @@ await writeFile(new URL("index.html", transferDir), document(transferLesson.titl
   programTransferMarkup(transferLesson, courseNavigation.neighbors(transferLesson.id).previous, courseNavigation.navigation(transferLesson.id), courseNavigation.adjacent(transferLesson.id)), {
     script: "../../course/program-transfer.js",
     styles: ["../../course/program-transfer.css"],
+    composition: true,
   }));
 await writeFile(new URL("sum.s", transferDir), independentLesson.referenceSource);
 const linkerScript = await readFile(new URL("course/user.ld", root), "utf8");
