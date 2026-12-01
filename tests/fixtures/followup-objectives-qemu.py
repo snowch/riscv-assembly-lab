@@ -46,7 +46,11 @@ with tempfile.TemporaryDirectory() as work:
         for fault in f["faults"]:
             c=next(c for c in f["cases"] if all(bits(a)==bits(b) for a,b in zip(c[:n],fault["inputs"])))
             expected_result={"t2":c[n]}
-            run(edit((root/fault["sourceFile"]).read_text(),f["inputs"],fault["inputs"]),expected_result,1,temp); negatives+=1
+            wrong_src=edit((root/fault["sourceFile"]).read_text(),f["inputs"],fault["inputs"])
+            run(wrong_src,expected_result,1,temp); negatives+=1
+            # The same faulty body must also produce the specified exact wrong values.
+            run(wrong_src,expected(f,fault["inputs"]+fault["wrongResults"]),0,temp)
+            print("QEMU_EXACT_WRONG",fault["sourceFile"],fault["wrongResults"])
             run(edit(src,f["inputs"],fault["inputs"]),expected_result,0,temp); repairs+=1
             print("QEMU_NEGATIVE_REPAIR",fault["sourceFile"],fault["inputs"])
     print(f"Independent QEMU actual: {positives} correct, {negatives} expected incorrect, {repairs} repaired.")

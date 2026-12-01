@@ -77,7 +77,7 @@ const chapterTwo = await Promise.all(["read-bits", "one-pattern-two-readings", "
     lesson.chapterDrafts[f.id]={title:objectiveTitle[f.id],sourceFile:"followup-objectives/"+f.sourceFile,
       task:f.copy+(f.contract?" "+f.contract:""),
       caseColumns:[...f.inputs.map(r=>"Input "+r),...f.results.map(r=>"Expected "+r)],
-      caseInstructions:"Open the complete follow-up program. Edit the visible LI inputs for each case. Choose Run to result and compare the actual register readings. Choose Continue to finish before the next case.",
+      caseInstructions:"Open the complete follow-up program. Edit the visible LI inputs for each case. Choose Run to result and compare the actual register readings. Choose Continue to finish before the next case."+(f.branchInspection?" "+f.branchInspection:""),
       cases:f.cases,hint:[...editHints,"Use Restore starter to recover the original program."].join(" "),
       objectiveFollowup:{inputs:f.inputs,results:f.results,id:f.id}};
   }
@@ -87,7 +87,7 @@ const chapterTwo = await Promise.all(["read-bits", "one-pattern-two-readings", "
 }));
 function objectiveOverview(lesson, markup) {
   if(!Object.values(lesson.chapterDrafts??{}).some(d=>d.objectiveFollowup))return markup;
-  const extra='<section id="objective-followup-readings" hidden aria-labelledby="objective-followup-heading"><h2 id="objective-followup-heading">Actual RV64 register readings</h2><p id="objective-followup-status" role="status">Choose Run to result to observe the current program.</p><table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody id="objective-followup-rows"></tbody></table></section>';
+  const extra='<section id="objective-followup-readings" hidden aria-labelledby="objective-followup-heading"><h2 id="objective-followup-heading">Actual RV64 register readings</h2><p id="objective-followup-status" role="status">Choose Run to result to observe the current program.</p><table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody id="objective-followup-rows"></tbody></table><p id="objective-branch-trace" hidden></p></section>';
   return markup.replace(/(<section id="number-observation"[^>]*>)/,'$1'+extra);
 }
 const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo);

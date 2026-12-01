@@ -5,10 +5,39 @@
 import { linkedInstruction } from "./debugging.js";
 import { registerReading } from "./number-readings.js";
 import { renderLiveStepSummary } from "./live-step-summary.js";
+import { decodeBranch, observedBranchPath } from "./branch-observation.js";
 
 // Recognize only the shipped guarded path and edits to its two visible inputs.
 // Other executable edits retain the generic actual register observation.
 const scalingShape = source => source.replace(/^    li (t[01]),(?:0[xX][0-9a-fA-F]+|[0-9]+)$/gm, "    li $1,<input>");
+
+// Reuse the linked conditional-branch decoder. A path is an actual observed
+// next PC only when adjacent worker pause IDs and the trace agree.
+const branchAddress = value => "0x"+BigInt(value).toString(16);
+const branchCandidates = ins => "Linked target "+branchAddress(ins.target)+" · fall-through "+branchAddress(ins.fall);
+const pathLabel=path=>path==="same"?"PC alone cannot distinguish":path==="other"?"neither candidate":path;
+const branchReading = ({instruction,next,path}) => instruction.op.toUpperCase()+" at "+branchAddress(instruction.branch)+
+  ": actual next PC "+branchAddress(next)+" · "+pathLabel(path)+
+  " · "+branchCandidates(instruction);
+export function createObjectiveBranchTrace(){
+ let build=null,previous=null,records=[],last=null,draft=null;
+ return (view,enabled)=>{
+  const current=enabled&&!view.stale&&!["Stopped","Error","Finished","Earlier result","Could not start"].includes(view.badge)?view.build:null;
+  if(!current||current!==build||view.activity!==draft){build=current;previous=null;records=[];last=null;draft=view.activity;}
+  const live=Boolean(build&&view.paused&&!view.busy&&view.state&&view.pc!=null);
+  if(live&&Number.isSafeInteger(view.pauseId)&&previous?.pauseId!==view.pauseId){
+   const pc=BigInt(view.pc),trace=view.lastStep;
+   last=null;
+   if(previous?.instruction&&view.pauseId===previous.pauseId+1&&trace&&
+      BigInt(trace.from)===previous.instruction.branch&&BigInt(trace.to)===pc){
+    last={instruction:previous.instruction,next:pc,path:observedBranchPath(previous.instruction,pc)};
+    records=[...records,last].slice(-16);
+   }
+   previous={pauseId:view.pauseId,instruction:decodeBranch(build,pc)};
+  }
+  return {pending:live?previous?.instruction:null,last:live?last:null,records:live?records:[]};
+ };
+}
 
 export function mountObjectiveFollowup(root,lesson){
  const detail=root?.querySelector("#objective-followup-readings");
@@ -16,12 +45,13 @@ export function mountObjectiveFollowup(root,lesson){
  let prior=null,oldLabel=null,oldTab=null,oldAction=null,oldExplanation=null;
  const firstAction=document.querySelector(".reference-first-action"),explanation=document.querySelector(".reference-followup");
  const status=detail.querySelector("#objective-followup-status"),rows=detail.querySelector("#objective-followup-rows");
+ const branchTrace=detail.querySelector("#objective-branch-trace"),observeBranches=createObjectiveBranchTrace();
  function leave(){
   if(!prior)return;
   for(const [node,hidden] of prior)node.hidden=hidden;
   root.setAttribute("aria-labelledby",oldLabel);
   if(oldTab===null)root.removeAttribute("tabindex");else root.setAttribute("tabindex",oldTab);
-  detail.hidden=true;rows.replaceChildren();
+  detail.hidden=true;rows.replaceChildren();branchTrace.hidden=true;branchTrace.textContent="";
   if(firstAction)firstAction.textContent=oldAction;
   if(explanation)explanation.hidden=oldExplanation;
   prior=null;
@@ -29,7 +59,7 @@ export function mountObjectiveFollowup(root,lesson){
  return view=>{
   const activeDraft=lesson.chapterDrafts?.[view.activity];
   const draft=activeDraft?.objectiveFollowup;
-  if(!draft||view.context.id!==lesson.id){leave();return false;}
+  if(!draft||view.context.id!==lesson.id){observeBranches(view,false);leave();return false;}
   if(!prior){
    prior=new Map([...root.children].filter(node=>node!==detail).map(node=>[node,node.hidden]));
    for(const node of prior.keys())node.hidden=true;
@@ -66,10 +96,16 @@ export function mountObjectiveFollowup(root,lesson){
    row.append(heading,cell);rows.append(row);
   }
   const current=live?view.build.disassembly.find(i=>BigInt(i.address)===BigInt(view.pc)):null;
+  const branches=observeBranches(view,["priority-conditions","unsigned-maximum"].includes(draft.id));
+  branchTrace.hidden=!branches.records.length&&!branches.pending;
+  branchTrace.textContent=[branches.records.length?"Observed branches in this run: "+branches.records.map(branchReading).join(" · "):"",
+    branches.pending?"Before "+branches.pending.op.toUpperCase()+": "+branchCandidates(branches.pending):""].filter(Boolean).join(" · ");
   const pair=r=>r+" = "+registerReading(registers[r]).hex;
   renderLiveStepSummary(live?{current:status.textContent+(current?" · "+current.text:""),
-    inputs:draft.inputs.filter(r=>!draft.results.includes(r)&&observed(r)).map(pair).join(" · "),
-    destination:atResult?"Actual "+draft.results.filter(observed).map(pair).join(" · "):"",
+    inputs:[draft.inputs.filter(r=>!draft.results.includes(r)&&observed(r)).map(pair).join(" · "),
+      branches.pending?branchCandidates(branches.pending):""].filter(Boolean).join(" · "),
+    last:branches.last?(atResult?"Last actual branch: "+branchReading(branches.last):"Executed "+branches.last.instruction.op.toUpperCase()+" · "+branchCandidates(branches.last.instruction)):"",
+    destination:atResult?"Actual "+draft.results.filter(observed).map(pair).join(" · "):branches.last?"Actual next PC "+branchAddress(branches.last.next)+" · "+pathLabel(branches.last.path):"",
     interpretation:atResult?"Choose Continue to finish; stdout is normally empty.":""}:null);
   const breakpoint=document.getElementById("chapter-breakpoint-status");
   if(breakpoint)breakpoint.textContent=checkpoint?"Linked inspect_result · 0x"+BigInt(checkpoint.address).toString(16):"Build to resolve inspect_result.";

@@ -5,6 +5,8 @@ import {readFile} from "node:fs/promises";
 import {build,execute} from "../tools/course-runner.js";
 import {linkedInstruction} from "../site/course/debugging.js";
 import {registerIndex} from "../site/course/model.js";
+import {decodeBranch} from "../site/course/branch-observation.js";
+import {createObjectiveBranchTrace} from "../site/course/objective-followup.js";
 const root=new URL("../content/chapter-2/followup-objectives/",import.meta.url);
 const manifest=JSON.parse(await readFile(new URL("manifest.json",root),"utf8"));
 const lesson=JSON.parse(await readFile(new URL("../content/chapter-2/add-subtract.json",import.meta.url),"utf8"));
@@ -20,7 +22,7 @@ function edit(source,registers,values){
 function expected(f,values,outputs){
  const out={zero:"0"};
  for(let i=0;i<f.inputs.length;i++)if(!f.results.includes(f.inputs[i]))out[f.inputs[i]]=values[i];
- for(let i=0;i<f.results.length;i++)if(outputs[i]!=="unobserved")out[f.results[i]]=outputs[i];
+ for(let i=0;i<f.results.length;i++)if(outputs[i]!==undefined&&outputs[i]!=="unobserved")out[f.results[i]]=outputs[i];
  return out;
 }
 async function actual(source, expectedValues){
@@ -50,11 +52,13 @@ for(const f of manifest.followups)test("complete actual "+f.unit+" "+f.id,async(
  for(const bad of f.faults){
   const c=f.cases.find(c=>c.slice(0,f.inputs.length).every((v,i)=>bits(v)===bits(bad.inputs[i])));assert.ok(c,bad.sourceFile);
   const wrong=await readFile(new URL(bad.sourceFile,root),"utf8");
-  const seen=await actual(edit(wrong,f.inputs,bad.inputs),{t2:c[f.inputs.length]});
+  const wrongExpected=expected(f,bad.inputs,bad.wrongResults);
+  const seen=await actual(edit(wrong,f.inputs,bad.inputs),wrongExpected);
+  for(const [reg,value] of Object.entries(wrongExpected))assert.equal(seen[reg],bits(value),bad.sourceFile+" "+reg);
   assert.notEqual(seen.t2,bits(c[f.inputs.length]),bad.sourceFile);
   const repaired=await actual(edit(source,f.inputs,bad.inputs),{t2:c[f.inputs.length]});
   assert.equal(repaired.t2,bits(c[f.inputs.length]),bad.sourceFile+" repaired");
-  console.log("FOLLOWUP_NEGATIVE",JSON.stringify({id:f.id,file:bad.sourceFile,actual:seen.t2.toString(),repaired:repaired.t2.toString()}));
+  console.log("FOLLOWUP_NEGATIVE",JSON.stringify({id:f.id,file:bad.sourceFile,actual:seen.t2.toString(),actualRegisters:Object.fromEntries(Object.entries(seen).map(([r,v])=>[r,v.toString()])),repaired:repaired.t2.toString()}));
  }
 });
 
@@ -73,4 +77,30 @@ test("all legacy input/result cases survive the explicit approved mappings",asyn
    if(f.id==="countdown-halving")assert.equal(bits(fresh[f.inputs.length+1]),bits(oldCase.expect.t1));
   }
  }
+});
+
+
+// A separate observer contract check using an actual linked conditional word.
+// Actual CPU paths are independently exercised by the browser and guest tests.
+test("branch follow-up requires adjacent real trace evidence and clears on edit",async()=>{
+ const source=await readFile(new URL("priority-conditions.s",root),"utf8");
+ const linked=await build(source,lesson);
+ const instruction=linked.disassembly.map(ins=>decodeBranch(linked,ins.address)).find(Boolean);
+ assert.ok(instruction);
+ const view={activity:"priority-conditions",build:linked,state:{registers:{}},paused:true,busy:false,stale:false,badge:"Paused"};
+ const observe=createObjectiveBranchTrace();
+ const before={...view,pc:instruction.branch,pauseId:1};
+ assert.equal(observe(before,true).pending.op,"beq");
+ const noTrace={...view,pc:instruction.target,pauseId:2};
+ assert.equal(observe(noTrace,true).records.length,0);
+ observe({...before,stale:true},true);
+ observe(before,true);
+ const jumped={...noTrace,pauseId:3,lastStep:{from:instruction.branch,to:instruction.target}};
+ assert.equal(observe(jumped,true).records.length,0);
+ observe({...before,stale:true},true);
+ observe(before,true);
+ const actual={...noTrace,lastStep:{from:instruction.branch,to:instruction.target}};
+ assert.equal(observe(actual,true).records[0].path,"taken");
+ assert.equal(observe(actual,true).records.length,1,"same pause refresh must not duplicate a branch");
+ assert.equal(observe({...actual,stale:true},true).records.length,0);
 });

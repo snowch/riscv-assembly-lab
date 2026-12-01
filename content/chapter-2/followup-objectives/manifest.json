@@ -6,7 +6,7 @@
       "id": "direct-negation",
       "unit": "2.3",
       "legacyObjective": "zero-register",
-      "copy": "SUB subtracts its second input from its first. Because x0 always reads zero, subtracting a number from x0 negates its 64-bit pattern.",
+      "copy": "SUB subtracts its second input from its first. Because x0 always reads zero, subtracting a number from x0 negates its 64-bit pattern. The minimum signed value has the same pattern after negation because its mathematical opposite is not representable as signed RV64; the low 64 bits are unchanged modulo 2^64.",
       "sourceFile": "direct-negation.s",
       "inputs": [
         "t0"
@@ -38,7 +38,10 @@
           "inputs": [
             "9"
           ],
-          "editHint": "With t0 = 9, swap the SUB operands to sub t2,t0,zero. Compare the result with \u22129. Restore the original operand order."
+          "editHint": "With t0 = 9, swap the SUB operands to sub t2,t0,zero. Compare the result with −9. Restore the original operand order. The reversed subtraction computes t0 − 0, leaving 9 instead of −9.",
+          "wrongResults": [
+            "9"
+          ]
         }
       ],
       "oldCaseDisposition": "All 3 old cases retained; x0 unchanged."
@@ -47,7 +50,7 @@
       "id": "packed-field",
       "unit": "2.7",
       "legacyObjective": "logical-shifts",
-      "copy": "Replace bits 4\u20136 with the low three bits of t1. Clear only the old field, shift the new field into position, then combine. Keep every other bit, including upper bits.",
+      "copy": "Replace bits 4–6 with the low three bits of t1. Clear only the old field, shift the new field into position, then combine. Keep every other bit, including upper bits.",
       "sourceFile": "packed-field.s",
       "inputs": [
         "t0",
@@ -100,7 +103,10 @@
             "0x80000000000000ff",
             "2"
           ],
-          "editHint": "With t0 = 0x80000000000000ff and t1 = 2, try andi t3,t0,0x8f. Compare the high bit with the input. Restore the mask -113 to keep that bit."
+          "editHint": "With t0 = 0x80000000000000ff and t1 = 2, try andi t3,t0,0x8f. Compare the high bit with the input. Restore the mask -113 to keep that bit. The immediate 0x8f has zero upper bits, so AND clears the high bit as well as the old field.",
+          "wrongResults": [
+            "0xaf"
+          ]
         }
       ],
       "oldCaseDisposition": "All 3 old cases retained, upper/unselected bits preserved."
@@ -109,7 +115,7 @@
       "id": "priority-conditions",
       "unit": "2.9",
       "legacyObjective": "branch-paths",
-      "copy": "Zero is also below a positive limit. Test the special case first; exactly one path chooses the result (0 zero, 1 below, 2 otherwise).",
+      "copy": "Zero is also below a positive limit. Test the special case first; exactly one path chooses the result (0 zero, 1 below, 2 otherwise). Both comparisons use unsigned input quantities; equality to zero is independent of signed interpretation.",
       "sourceFile": "priority-conditions.s",
       "inputs": [
         "t0",
@@ -182,10 +188,14 @@
             "0",
             "7"
           ],
-          "editHint": "With t0 = 0 and t1 = 7, move bltu t0,t1,below above beqz t0,is_zero. Check which result is chosen, then put the zero check first again."
+          "editHint": "With t0 = 0 and t1 = 7, move bltu t0,t1,below above beqz t0,is_zero. Check which result is chosen, then put the zero check first again. The below-limit branch also matches zero, so moving it first chooses 1 instead of the special-case 0.",
+          "wrongResults": [
+            "1"
+          ]
         }
       ],
-      "oldCaseDisposition": "All 4 old input pairs retained with architect-approved result remap old empty=2\u21920, below=1 unchanged, otherwise=0\u21922."
+      "oldCaseDisposition": "All 4 old input pairs retained with architect-approved result remap old empty=2→0, below=1 unchanged, otherwise=0→2.",
+      "branchInspection": "To see why the result was chosen, set a breakpoint in the editor gutter on the first comparison, open Tools → Debugger, start debugging and step the branch. Compare the actual next PC with its linked target and fall-through address. If the second branch is reached, step that one too. Continue to inspect_result to check t2."
     },
     {
       "id": "unsigned-maximum",
@@ -249,10 +259,14 @@
             "0x8000000000000000",
             "7"
           ],
-          "editHint": "With t0 = 0x8000000000000000 and t1 = 7, change bgeu to bge. Compare the selected value with the two inputs read as unsigned. Restore bgeu."
+          "editHint": "With t0 = 0x8000000000000000 and t1 = 7, change bgeu to bge. Compare the selected value with the two inputs read as unsigned. Restore bgeu. The high-bit operand is negative when interpreted as signed, so BGE selects 7 instead of the larger unsigned value.",
+          "wrongResults": [
+            "7"
+          ]
         }
       ],
-      "oldCaseDisposition": "All 3 old cases retained."
+      "oldCaseDisposition": "All 3 old cases retained.",
+      "branchInspection": "To see why the result was chosen, set a breakpoint in the editor gutter on the first comparison, open Tools → Debugger, start debugging and step the branch. Compare the actual next PC with its linked target and fall-through address. If the second branch is reached, step that one too. Continue to inspect_result to check t2."
     },
     {
       "id": "product-accumulation",
@@ -328,7 +342,10 @@
             "5",
             "10"
           ],
-          "editHint": "With t0 = 7, t1 = 5 and the initial t2 = 10, replace the MUL and ADD with mul t2,t0,t1. Compare with 45, then restore both instructions."
+          "editHint": "With t0 = 7, t1 = 5 and the initial t2 = 10, replace the MUL and ADD with mul t2,t0,t1. Compare with 45, then restore both instructions. The replacement overwrites the previous total of 10, leaving only the new product 35 instead of 45.",
+          "wrongResults": [
+            "35"
+          ]
         }
       ],
       "oldCaseDisposition": "All 3 old cases retained; t3 product and t2 total modulo XLEN."
@@ -392,7 +409,11 @@
             "4294967295",
             "1000"
           ],
-          "editHint": "With t0 = 4294967295 and t1 = 1000, try mulw in place of mul. Observe the changed intermediate t3 and result t2, then restore mul."
+          "editHint": "With t0 = 4294967295 and t1 = 1000, try mulw in place of mul. Observe the changed intermediate t3 and result t2, then restore mul. MULW keeps only the low 32 bits and sign-extends them. The changed t3 is negative as a signed reading and huge as an unsigned dividend, changing the DIVU quotient.",
+          "wrongResults": [
+            "18446744073709551",
+            "0xffffffffffffff9c"
+          ]
         },
         {
           "sourceFile": "guarded-scaling-wrong-zero-policy.s",
@@ -400,7 +421,11 @@
             "17",
             "0"
           ],
-          "editHint": "With t0 = 17 and t1 = 0, remove beqz t1,inspect_result. Observe the product and the DIVU result, then restore the branch and compare with the application\u2019s return value of 0."
+          "editHint": "With t0 = 17 and t1 = 0, remove beqz t1,inspect_result. Observe the product and the DIVU result, then restore the branch and compare with the application’s return value of 0. Without the guard, MUL computes 1700 and DIVU with zero divisor returns all ones, not the application’s return 0.",
+          "wrongResults": [
+            "0xffffffffffffffff",
+            "1700"
+          ]
         }
       ],
       "oldCaseDisposition": "All 4 old cases retained. t3 is not observed in zero divisor case.",
@@ -459,7 +484,10 @@
             "128",
             "3"
           ],
-          "technicalOnly": true
+          "technicalOnly": true,
+          "wrongResults": [
+            "128"
+          ]
         }
       ],
       "oldCaseDisposition": "All 4 old input pairs retained, approved remaining counter moved from t1 to t3; t0/t1 preserved, t3=0.",
