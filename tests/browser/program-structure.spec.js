@@ -1,6 +1,7 @@
 // Copyright © 2026 Christopher Snow
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+import { openTools } from "./editor-helpers.js";
 import { setTheme } from "./theme-control.js";
 const starter = await readFile(new URL("../../site/hello.s", import.meta.url), "utf8");
 const field = (page, id) => page.locator("#program-" + id);
@@ -98,12 +99,14 @@ test("full program uses real xv6 calls, length and return values", async ({page}
   await expect(field(page,"break-exit")).toBeChecked();
   await expect(page.locator(".cm-program-data").first()).toBeVisible();
   if (info.project.name === "desktop") {
+    await openTools(page,"debugger");
     await page.locator("#step").click();
     await expect(field(page,"observation")).toHaveText("Paused at a user instruction.",{timeout:45000});
     await expect(field(page,"pc")).toHaveText(await field(page,"elf-entry").textContent());
     await expect(field(page,"initial-pc")).toHaveText(await field(page,"elf-entry").textContent());
     await capture(page,"entry");
     await page.locator("#stop").click();
+    await page.getByRole("button",{name:"Tools",exact:true}).click();
   }
   await runWrite(page,"Hello, RISC-V!\n",15);
   await expect(field(page,"bytes")).toHaveText("48 65 6c 6c 6f 2c 20 52 49 53 43 2d 56 21 0a");
@@ -181,6 +184,7 @@ test("restoring and undoing the full source retains the lesson draft and call br
   await expect(field(page,"break-exit")).toBeChecked();
   await page.reload();
   await expect(page.locator("#source")).toHaveValue(draft);
+  await openTools(page,"debugger");
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
   await expect(field(page,"observation")).toHaveText("Program finished without a debugger pause.");
@@ -232,12 +236,15 @@ test("full-source lesson hides duplicate conversion resources but preserves proj
   await page.locator("#new-project").click();
   await page.locator("#new-project-kind").selectOption("asm");
   await page.locator("#new-project-form button[type=submit]").click();
+  await expect(page.locator("#new-project-dialog")).toBeHidden();
+  await expect(page.locator(".project-intro-description")).toBeVisible();
   await expect(page.locator("#return-lesson")).toBeVisible();
   await expect(page.locator("#complete-program")).toBeVisible();
   await expect(page.locator("#complete-program-guide")).toBeVisible();
   await expect(page.locator("#program-state")).toBeHidden();
   await expect(page.locator("#program-boundary")).toBeHidden();
   await page.locator("#return-lesson").click();
+  await expect(page.locator(".project-intro-description")).toBeHidden();
   await expect(page.locator("#source")).toHaveValue(starter);
   await expect(page.locator("#program-state")).toBeVisible();
   await expect(page.locator("#complete-program")).toBeHidden();
