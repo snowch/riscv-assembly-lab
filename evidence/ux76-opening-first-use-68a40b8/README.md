@@ -1,0 +1,4 @@
+# Chapter I first-use correction, #78
+App/evidence head: e17d25b46909bea34f4f4f9745d95b5675b6e622. Review head 68a40b8f960eb1c774ed05b44ec3a81b49574d6e differs only by the regression helper waiting for each genuine new-PC pause, independently passed on desktop and phone (4/4). No app delta.
+
+Local actual xv6 Chromium matrix: 54/54 passing (40 route/width/theme, 5 recovery, 8 first-use, 1 explicit previous-value initialization). Geometry JSONL contains all 40 and first-use JSONL contains all 8. Initial, edited, actual-result screenshots; opening first/second steps, optional actual previous contents and edited ADD result; explicit initialized case. No synthetic register values. Current-program errors and fold/recovery tested. Full hosted CI and independent exact-head approval remain separate gates.
