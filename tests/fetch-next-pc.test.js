@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { build, execute } from "../tools/course-runner.js";
 import { resolveBreakpoints } from "../site/course/debugging.js";
 import { readElf } from "../site/course/elf.js";
+import { fetchPrediction, fetchStartLine } from "../site/course/fetch-observation.js";
 import { REGISTERS } from "../site/course/model.js";
 import {
   decodeBJ, decodeRAdd, encodingSourceLine, linkedEncoding, pcRelative,
@@ -56,6 +57,9 @@ async function observe(input, branch, result) {
   try {
     assert.equal(vm.read_pc(), addPc);
     const before = registers(vm);
+    const predictedAdd=fetchPrediction(linkedEncoding(built,addPc),before);
+    assert.equal(predictedAdd.sum,unsigned(input.sum));assert.equal(predictedAdd.next,branchPc);
+    assert.equal(fetchStartLine(source),encodingSourceLine(source));
     for (const [name, value] of Object.entries({
       t0: input.a, t1: input.b, t2: 99, t3: input.compare, t4: 77, zero: 0,
     })) assert.equal(before[name], unsigned(value), name);
@@ -63,6 +67,8 @@ async function observe(input, branch, result) {
     vm.run_cycles(1);
     assert.equal(vm.read_pc(), branchPc);
     const afterAdd = registers(vm);
+    const predictedBranch=fetchPrediction(linkedEncoding(built,branchPc),afterAdd);
+    assert.equal(predictedBranch.next,result?target:fallthrough);assert.equal(predictedBranch.decoded.rd,null);
     assert.deepEqual(afterAdd, { ...before, t2: unsigned(input.sum) });
     assert.equal(afterAdd.t2, unsigned(before.t0 + before.t1));
 
@@ -74,6 +80,7 @@ async function observe(input, branch, result) {
     assert.deepEqual(afterBranch, afterAdd);
 
     const assignment = instruction(built, elf, branchNext, result ? 0x00100e93n : 0x00000e93n);
+    assert.equal(fetchPrediction(assignment,afterBranch),null);
     assert.equal(decodeRAdd(assignment), null);
     assert.equal(decodeBJ(assignment), null);
     vm.run_cycles(1);

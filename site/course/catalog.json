@@ -216,6 +216,14 @@
     "unit": "3.5"
   },
   {
+    "id": "fetch-to-next-pc",
+    "title": "From instruction fetch to the next PC",
+    "summary": "Identify the instruction at the actual PC, predict its register and PC effects, and compare genuine ADD and branch steps.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.6"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",

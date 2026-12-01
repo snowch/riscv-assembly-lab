@@ -37,3 +37,6 @@ The Chapter III compact executed row includes the actual word captured for that 
 
 ### Chapter III 3.5 object/linked local reference candidate
 Retain the approved adjacent action and actual live result. The selected LI/LA/CALL statement displays actual mapped linked rows and optional same-build object offsets/words/relocations/symbols; identify object evidence as not running. Calculation from linked high/low words is distinct from independently linked symbol and genuine step result. Selection never executes or edits. Clear on source change, stop, finish or new build. This is not acceptance to propagate new object or trace interactions.
+
+## Chapter III local model gate (3.6)
+After independently accepted 3.5, the 3.6 candidate retains the approved adjacent shared shell and full editable source. Model-only stage navigation uses actual linked bytes and current paused operands, clearly labelled prediction. The actual worker Step trace and consecutive pause identity alone permit reporting an observed instruction change/next PC. Unsupported words and stale/finished state cannot show a live prediction. Independent local model approval is still required; no broader propagation is implied.
