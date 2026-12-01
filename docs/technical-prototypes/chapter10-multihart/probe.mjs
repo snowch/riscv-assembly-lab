@@ -31,6 +31,14 @@ function build(id, source, extra = {}) {
     .split("\n").map((line) => line.match(/^([0-9a-f]+)\s+\w\s+(\S+)$/))
     .filter(Boolean).map(([, addr, name]) => [name, Number.parseInt(addr, 16)]));
   const disassembly = run(gnu + "objdump", "-d", "-M", "no-aliases", path("lab.elf")).toString();
+  if (id === "fence-i") {
+    const headers = run(gnu + "readelf", "-lW", path("lab.elf")).toString();
+    const load = headers.split("\n").map(line => line.trim().split(/\s+/)).find(fields =>
+      fields[0] === "LOAD" && BigInt(symbols.target) >= BigInt(fields[2]) &&
+      BigInt(symbols.target) + 4n <= BigInt(fields[2]) + BigInt(fields[5]));
+    assert.ok(load && load.slice(6, -1).join("").includes("E"), "actual target lies in linked executable LOAD");
+    extra.loadSegment = load.join(" ");
+  }
   const ops = [...disassembly.matchAll(/^\s*([0-9a-f]+):\s+([0-9a-f]{8})\s+(\S+)\s+([^\n]*)$/gm)]
     .map(([, pc, word, op, operands]) => ({ pc: Number.parseInt(pc, 16), word, op, operands }));
   return { id, symbols, ops, elf: [...elf], elfSHA256: hash(elf), sourceSHA256: hash(source), ...extra };
@@ -100,6 +108,13 @@ try {
     }
     synchronization("shared-counter-repair", file, mode, `chapter10.8-${mode}`, 0, 5, 3);
   }
+  const fenceSource = sourceInput("fence-i-local", "lesson.s").toString();
+  for (const [word, immediate] of [["00900513", 9], ["00500513", 5], ["fff00513", -1]]) {
+    projects.push(build("fence-i", fenceSource.replace("0x00900513", `0x${word}`),
+      { word, immediate, fence: true, single: true }));
+  }
+  projects.push(build("fence-i", fenceSource.replace("    fence.i", "    nop # control for uncached fetch"),
+    { word: "00900513", immediate: 9, fence: false, single: true }));
   for (const initial of [0, 42]) {
     const original = sourceInput("reservation-retry", "lesson-failure-diagnostic.s").toString();
     const source = original.replace("counter: .dword 0", `counter: .dword ${initial}`);
@@ -187,6 +202,45 @@ try {
             rows.push({ id: project.id, kind: project.kind, steps, mcause: hex(reg(observed, 18)),
               mepc: hex(reg(observed, 19)), mtval: hex(reg(observed, 20)), bss: hex(reg(observed, 31)),
               lastValidWord: hex(machine.read_ram(last)), resultPC: hex(BigInt(pc(0))) });
+          } else if (project.id === "fence-i") {
+            const target = BigInt(syms.target);
+            const instruction = () => machine.read_ram(target) & 0xffffffffn;
+            const events = [];
+            const opAt = new Map(project.ops.map(op => [op.pc, op]));
+            expect(instruction() === 0x00700513n, "linked target starts with actual ADDI immediate 7");
+            while (pc(0) !== syms.inspect_result && steps < 100) {
+              const here = pc(0);
+              const current = opAt.get(here);
+              const before = instruction();
+              step(0);
+              const after = instruction();
+              if (BigInt(here) === target) {
+                events.push({ op: "target", pc: hex(BigInt(here)), afterPC: hex(snapshot(0)[0]),
+                  actualWord: hex(before), a0: hex(reg(snapshot(0), 10)) });
+              } else if (current?.op === "sw") {
+                expect(before === 0x00700513n && after === BigInt("0x" + project.word),
+                  "actual store changed only the intended instruction word");
+                events.push({ op: "patch", pc: hex(BigInt(here)), linkedWord: current.word,
+                  before: hex(before), after: hex(after) });
+              } else if (current?.op === "fence.i") {
+                expect(before === after, "functional FENCE.I preserves bytes");
+                events.push({ op: "fence.i", pc: hex(BigInt(here)), afterPC: hex(snapshot(0)[0]),
+                  linkedWord: current.word, actualWord: hex(after) });
+              }
+            }
+            const result = snapshot(0);
+            const expected = BigInt.asUintN(64, BigInt(project.immediate));
+            expect(pc(0) === syms.inspect_result && snapshot(1)[3] === 0n,
+              "single-hart local execution reaches linked result");
+            expect(reg(result, 8) === 7n && reg(result, 9) === expected, "both actual return values");
+            expect(events.map(x => x.op).join(",") === (project.fence ? "target,patch,fence.i,target" :
+              "target,patch,target"), "actual instruction sequence");
+            expect(events[0].actualWord === "0x700513" && events[0].a0 === "0x7" &&
+              events.at(-1).actualWord === hex(BigInt("0x" + project.word)) && events.at(-1).a0 === hex(expected),
+              "actual fetch observed modified instruction and result");
+            rows.push({ id: project.id, word: project.word, immediate: project.immediate, fence: project.fence,
+              loadSegment: project.loadSegment, steps, target: hex(target), linkedResultPC: hex(BigInt(syms.inspect_result)),
+              initial: hex(reg(result, 8)), final: hex(reg(result, 9)), events });
           } else if (project.id === "synchronization") {
             const initial = BigInt.asUintN(64, BigInt(project.initial));
             const delta = BigInt(project.increment);

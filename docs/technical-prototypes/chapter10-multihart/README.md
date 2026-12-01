@@ -141,6 +141,69 @@ its own boot path; actual PCs and the one done flag are recorded in
 still measures 5.3125 MiB WASM linear memory.
 
 
+## Local instruction-fetch and technical worker lifecycle
+
+The complete 10.7 authored source is tested with the initial ADDI result
+7 and the explicit replacement words `00900513`, `00500513` and
+`fff00513`. The four local cases (including the visible FENCE.I-to-NOP
+control) add the actual target PC and fetched instruction word before
+and after the store, the executed FENCE.I word and PC, and the two actual
+returned values. Chromium and independent QEMU 10.0.13 match 4/4
+source/ELF hashes, target/result PCs and values. The linked native GNU
+ELF reports an R E LOAD segment; the isolated flat machine-mode RAM
+profile permits the actual checked physical store and subsequent fetch.
+This demonstrates the writable/executable physical target for this
+bare-metal activity, with neither per-page permissions nor guest code
+write authority implied. The actual modified word gives 9, 5 or −1.
+The NOP control also gives 9; the functional core fetches current RAM,
+so this does not establish FENCE.I necessity, hardware cache coherence
+or remote instruction synchronization. Both offline-context direct
+replays match all 117 rows, including the previous 113 unchanged.
+The raw local traces are in `chromium-fence-observations.json` and
+`qemu-fence-observations.jsonl`.
+
+The test-only worker and service worker are isolated under this
+prototype directory. A real Chromium installation downloads the exact
+six shell/module/runtime/project artifacts and checks their SHA-256
+and lengths against a manifest whose actual cached SHA is also
+verified. With the browser context offline, a fresh page reloads from
+the controlled local cache, creates a real module Worker, instantiates
+the cached prototype WASM and executes complete cached authored lock
+projects. Both measured runs recorded zero requests to the loopback
+server after going offline. In-worker results expose the actual two
+architectural snapshots, counter, lock and done bytes, source/ELF SHA,
+generation, request identity and selected-Step count. These technical
+controls passed in each of two fresh browser contexts:
+
+- One real selected-hart Step, with peer snapshot unchanged.
+- Cancellation of a running chunked 100,000-Step-budget omitted-release
+  project at the acknowledged 112 and 128 actual Steps respectively.
+  No subsequent progress or terminal message from the cancelled request.
+  The frozen context rejects another Run until reset.
+- Reset after cancellation and a reset during a running project create
+  a fresh state and incremented generation; no subsequent stale
+  messages from the reset request's old run.
+- A 400-Step bounded omitted-release run returns the explicit
+  no-result status with actual lock 1 and counter 1.
+- Fresh normal COUNT=5 gives genuine linked result, counter 10,
+  lock 0, and both done flags. Failed project load clears that result
+  and a new Run is rejected until a fresh project.
+- Termination of an actively running Worker after actual progress emits
+  no further message. A fresh replacement Worker independently loads
+  from the cache, starts with reset contexts, and reproduces the
+  identical linked result.
+
+The normal and timeout worker results match the exact direct
+synchronization source/ELF identities, actual per-hart PCs, and counter.
+Cancellation Step totals depend on real event scheduling and are
+recorded as observed, with no timing or fairness promise.
+`chromium-worker-observations.json` retains both runs. This is local
+technical offline installation/replay of the prototype. Canonical
+published course cache integration, user-device checks, and the
+specified learner controller/UI are separate gates requiring selection
+and review.
+
+
 Each run loads fresh RAM and hart contexts. The probe bounds the total
 selected steps and asserts actual linked completion. Product runner
 cancellation, device/bus semantics, ELFs outside the controlled technical
@@ -177,6 +240,7 @@ wasm-bindgen 0.2.100, GNU RV64 binutils, and Chromium/Playwright:
 git fetch origin feat/103-chapter-x
 sh docs/technical-prototypes/chapter10-multihart/build.sh /tmp/chapter-x-build
 node docs/technical-prototypes/chapter10-multihart/probe.mjs /tmp/chapter-x-build/web
+node docs/technical-prototypes/chapter10-multihart/probe-worker.mjs /tmp/chapter-x-build/web
 ```
 
 Use a fresh build directory. Set `RISCV_GNU_PREFIX` if the installed
@@ -190,10 +254,13 @@ QEMU system RV64, and the exact QEMU evidence branch:
 git fetch origin feat/103-qemu-atomics-evidence
 python3 docs/technical-prototypes/chapter10-multihart/qemu-atomic-reference.py
 python3 docs/technical-prototypes/chapter10-multihart/qemu-synchronization-reference.py
+python3 docs/technical-prototypes/chapter10-multihart/qemu-fence-reference.py
 ```
 
-Before engine selection, qualify FENCE.I instruction-fetch behavior,
-cancellation/reset through a worker, product offline and runtime integration.
-The synchronization evidence covers the selected flat sequential schedules,
+Before engine selection, obtain independent review of the complete
+bounded technical evidence. Product runtime and release offline
+integration, actual device resource behavior, and learner-facing
+reference qualification remain distinct delivery gates. The
+synchronization evidence covers the selected flat sequential schedules,
 with no claim of general SMP timing or weak-memory outcomes. Coordinate any
 eventual canonical artifact changes with #102 and #116.

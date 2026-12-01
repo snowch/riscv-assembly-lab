@@ -1,0 +1,186 @@
+{
+  "authoredHead": "495ec7625f23d7ffa9988ab7e4b6ff2d1445b4f4",
+  "chromium": "156.0.8078.79",
+  "glueSHA256": "a19117f5ed6edad283a9e03a983804feccd18e7bcf39cdba58ea42ac2dd3b253",
+  "initialLinearMemoryBytes": 1114112,
+  "linearMemoryBytes": 5570560,
+  "linkerSHA256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+  "offlineContext": true,
+  "rows": [
+    {
+      "elfSHA256": "55289f610576fb6a33a70f0732ae14aff77fb0406db712c939187fc540db3e65",
+      "events": [
+        {
+          "a0": "0x7",
+          "actualWord": "0x700513",
+          "afterPC": "0x80000038",
+          "op": "target",
+          "pc": "0x80000034"
+        },
+        {
+          "after": "0x900513",
+          "before": "0x700513",
+          "linkedWord": "00732023",
+          "op": "patch",
+          "pc": "0x80000020"
+        },
+        {
+          "actualWord": "0x900513",
+          "afterPC": "0x80000028",
+          "linkedWord": "0000100f",
+          "op": "fence.i",
+          "pc": "0x80000024"
+        },
+        {
+          "a0": "0x9",
+          "actualWord": "0x900513",
+          "afterPC": "0x80000038",
+          "op": "target",
+          "pc": "0x80000034"
+        }
+      ],
+      "fence": true,
+      "final": "0x9",
+      "id": "fence-i",
+      "immediate": 9,
+      "initial": "0x7",
+      "linearMemoryBytes": 5570560,
+      "linkedResultPC": "0x80000030",
+      "loadSegment": "LOAD 0x001000 0x0000000080000000 0x0000000080000000 0x000044 0x000044 R E 0x1000",
+      "sourceSHA256": "864de94683e14f059d31538ccee4e41b076b04f6aae6e5ae9bee57b489ab3684",
+      "steps": 16,
+      "target": "0x80000034",
+      "word": "00900513"
+    },
+    {
+      "elfSHA256": "20ecb12474ac421c8134bf39ce912f78813fb3172af331ee7b748edc0c784565",
+      "events": [
+        {
+          "a0": "0x7",
+          "actualWord": "0x700513",
+          "afterPC": "0x80000038",
+          "op": "target",
+          "pc": "0x80000034"
+        },
+        {
+          "after": "0x500513",
+          "before": "0x700513",
+          "linkedWord": "00732023",
+          "op": "patch",
+          "pc": "0x80000020"
+        },
+        {
+          "actualWord": "0x500513",
+          "afterPC": "0x80000028",
+          "linkedWord": "0000100f",
+          "op": "fence.i",
+          "pc": "0x80000024"
+        },
+        {
+          "a0": "0x5",
+          "actualWord": "0x500513",
+          "afterPC": "0x80000038",
+          "op": "target",
+          "pc": "0x80000034"
+        }
+      ],
+      "fence": true,
+      "final": "0x5",
+      "id": "fence-i",
+      "immediate": 5,
+      "initial": "0x7",
+      "linearMemoryBytes": 5570560,
+      "linkedResultPC": "0x80000030",
+      "loadSegment": "LOAD 0x001000 0x0000000080000000 0x0000000080000000 0x000044 0x000044 R E 0x1000",
+      "sourceSHA256": "cc61ab0e9c45adfe4544a0558969ce000fe4d04841e915511168b87bb154e299",
+      "steps": 16,
+      "target": "0x80000034",
+      "word": "00500513"
+    },
+    {
+      "elfSHA256": "73615739c5ee1a2e18fe277a0cb7ba61a5292a8dc70d4c2c91813738c420f188",
+      "events": [
+        {
+          "a0": "0x7",
+          "actualWord": "0x700513",
+          "afterPC": "0x80000040",
+          "op": "target",
+          "pc": "0x8000003c"
+        },
+        {
+          "after": "0xfff00513",
+          "before": "0x700513",
+          "linkedWord": "00732023",
+          "op": "patch",
+          "pc": "0x80000028"
+        },
+        {
+          "actualWord": "0xfff00513",
+          "afterPC": "0x80000030",
+          "linkedWord": "0000100f",
+          "op": "fence.i",
+          "pc": "0x8000002c"
+        },
+        {
+          "a0": "0xffffffffffffffff",
+          "actualWord": "0xfff00513",
+          "afterPC": "0x80000040",
+          "op": "target",
+          "pc": "0x8000003c"
+        }
+      ],
+      "fence": true,
+      "final": "0xffffffffffffffff",
+      "id": "fence-i",
+      "immediate": -1,
+      "initial": "0x7",
+      "linearMemoryBytes": 5570560,
+      "linkedResultPC": "0x80000038",
+      "loadSegment": "LOAD 0x001000 0x0000000080000000 0x0000000080000000 0x00004c 0x00004c R E 0x1000",
+      "sourceSHA256": "57d69bd8a69b586b0fb405526812af703c7bd82ee42363cce2418a78ad11a193",
+      "steps": 18,
+      "target": "0x8000003c",
+      "word": "fff00513"
+    },
+    {
+      "elfSHA256": "3882bbf40e2f90cfce847fb4fe7088304860de74d42cf186a37d9f89177f3cf5",
+      "events": [
+        {
+          "a0": "0x7",
+          "actualWord": "0x700513",
+          "afterPC": "0x80000038",
+          "op": "target",
+          "pc": "0x80000034"
+        },
+        {
+          "after": "0x900513",
+          "before": "0x700513",
+          "linkedWord": "00732023",
+          "op": "patch",
+          "pc": "0x80000020"
+        },
+        {
+          "a0": "0x9",
+          "actualWord": "0x900513",
+          "afterPC": "0x80000038",
+          "op": "target",
+          "pc": "0x80000034"
+        }
+      ],
+      "fence": false,
+      "final": "0x9",
+      "id": "fence-i",
+      "immediate": 9,
+      "initial": "0x7",
+      "linearMemoryBytes": 5570560,
+      "linkedResultPC": "0x80000030",
+      "loadSegment": "LOAD 0x001000 0x0000000080000000 0x0000000080000000 0x000044 0x000044 R E 0x1000",
+      "sourceSHA256": "e386ad89a0ff2848204640294f648774c14fc33a05c312c4cef68e3e71d69d18",
+      "steps": 16,
+      "target": "0x80000034",
+      "word": "00900513"
+    }
+  ],
+  "wasmBytes": 302351,
+  "wasmSHA256": "fcbd27ae3692a095a25f74dd14f11ce9643fb10438164491b1c897dff9a4888b"
+}
