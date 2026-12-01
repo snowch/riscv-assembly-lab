@@ -26,7 +26,8 @@ let vm,
   selectedBreakpoints = [],
   watches = [],
   pendingStep = null,
-  startAtBreakpoint = false;
+  startAtBreakpoint = false,
+  fpIdentity = null;
 const decoder = new TextDecoder();
 const text = (value) =>
   "0x" + BigInt.asUintN(64, BigInt(value)).toString(16).padStart(16, "0");
@@ -96,6 +97,33 @@ function consume() {
     pending = pending.slice(safe);
   }
 }
+// Explicit technical opt-in only; current learner routes do not request it.
+// The runtime returns no retained physical values outside actual RV64 User FS.
+function currentUserFp(pc) {
+  const identity = { ...fpIdentity, pc, pauseId };
+  if (mode !== "paused")
+    return { ...identity, available: false, reason: "not-current-pause" };
+  if (typeof vm.read_user_fp_state !== "function")
+    return { ...identity, available: false, reason: "runtime-unsupported" };
+  const raw = vm.read_user_fp_state();
+  if (raw.length !== 35)
+    return { ...identity, available: false, reason: "not-current-user-fp-state" };
+  const [fs, fcsr, addressSpace, ...registers] = raw;
+  return {
+    ...identity,
+    available: true,
+    source: "architectural-user-fpr",
+    fs: Number(fs),
+    fcsr: text(fcsr),
+    frm: Number((fcsr >> 5n) & 7n),
+    fflags: Number(fcsr & 31n),
+    addressSpace: text(addressSpace),
+    registers: registers.map(text),
+  };
+}
+async function sha256(bytes) {
+  return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), b => b.toString(16).padStart(2, "0")).join("");
+}
 function snapshot(when, trace = null) {
   const registers = Object.fromEntries(
     lesson.registerNames.map((name, i) => [name, text(vm.read_register(i))]),
@@ -115,6 +143,7 @@ function snapshot(when, trace = null) {
     vm.disassemble_next_instruction();
     nextInstruction = drain().trim();
   }
+  const pc = text(vm.read_pc());
   send("snapshot", {
     state: {
       registers,
@@ -122,8 +151,9 @@ function snapshot(when, trace = null) {
       initial: { sp: initialSp, pc: initialPc },
       ...(lesson.id === "program-structure" && Number.isSafeInteger(built.messageAddress) && Number.isSafeInteger(built.messageLength) && built.messageLength >= 0 ? { message: { address: text(built.messageAddress), length: built.messageLength, bytes: inspection.observedBytes(vm, BigInt(built.messageAddress), Math.min(built.messageLength, 64)) } } : {}),
       ...detail,
+      ...(fpIdentity ? { fpObservation: currentUserFp(pc) } : {}),
     },
-    pc: text(vm.read_pc()),
+    pc,
     pauseId,
     when,
     trace,
@@ -435,7 +465,13 @@ onmessage = async ({ data }) => {
       breakpointSelection,
     );
     if(data.requiredResult && selectedBreakpoints.length!==1)throw new Error("No unique linked inspect_result instruction. Restore or repair the result label, then Run to result again.");
+    // A build/run identity is allocated only for this explicit technical opt-in.
+    // Do not retain an observation across workers, rebuilds, or failed builds.
+    fpIdentity = data.observeUserFp === true && data.debug === true && lesson.kind === "program" && !bareMetal
+      ? { runId: crypto.randomUUID(), elfSHA256: await sha256(built.elf), programSHA256: await sha256(new TextEncoder().encode(built.program)) }
+      : null;
     send("built", {
+      ...(fpIdentity ? { fpIdentity } : {}),
       bytes: built.elf.length,
       ...(bareMetal || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
       objectBytes: built.objectBytes,

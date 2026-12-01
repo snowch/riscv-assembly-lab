@@ -1,0 +1,91 @@
+--- a/src/cpu.rs
++++ b/src/cpu.rs
+@@ -414,6 +414,19 @@
+ 			0 => 0, // 0th register is hardwired zero
+ 			_ => self.x[reg as usize]
+ 		}
++	}
++
++	/// Read-only architectural FLEN=64 snapshot of the current *user* hart.
++	/// Return None when FP state is unavailable (not RV64, not User, or FS Off).
++	/// In particular never expose retained physical FPRs while the kernel owns
++	/// no FP context. SATP identifies the current address space, not an OS PID.
++	pub fn read_user_fp_state(&self) -> Option<(u8, u8, u64, [u64; 32])> {
++		let fs = ((self.read_csr_raw(CSR_MSTATUS_ADDRESS) >> 13) & 3) as u8;
++		if !matches!(self.xlen, Xlen::Bit64) || !matches!(self.privilege_mode, PrivilegeMode::User) || fs == 0 {
++			return None;
++		}
++		Some((fs, (self.read_csr_raw(CSR_FCSR_ADDRESS) & 0xff) as u8,
++			self.read_csr_raw(CSR_SATP_ADDRESS), self.f))
+ 	}
+ 
+ 	/// Reads Program counter content
+@@ -4001,6 +4014,30 @@
+ 	}
+ 
+ 	#[test]
++	fn fp_direct_user_debug_read_is_raw_and_read_only() {
++		let mut cpu=create_cpu();
++		let mut expected=[0u64;32];
++		for i in 0..32 { expected[i]=0x3ff0000000000000+(i as u64)*0x100001; }
++		expected[0]=0x8000000000000000; expected[1]=0; expected[2]=0xffffffff3fc00000;
++		expected[3]=0x7ff8123456789abc; cpu.f=expected;
++		cpu.write_csr_raw(CSR_FCSR_ADDRESS,0x68);
++		cpu.write_csr_raw(CSR_SATP_ADDRESS,0x8000000000000123);
++		cpu.write_csr_raw(CSR_MSTATUS_ADDRESS,2<<13);
++		assert!(cpu.read_user_fp_state().is_none()); // machine, never stale kernel bits
++		cpu.privilege_mode=PrivilegeMode::Supervisor;
++		assert!(cpu.read_user_fp_state().is_none());
++		cpu.privilege_mode=PrivilegeMode::User;
++		let pc=cpu.pc;let clock=cpu.clock;let status=cpu.read_csr_raw(CSR_MSTATUS_ADDRESS);
++		for _ in 0..2 { assert_eq!(Some((2,0x68,0x8000000000000123,expected)),cpu.read_user_fp_state()); }
++		assert_eq!(pc,cpu.pc);assert_eq!(clock,cpu.clock);assert_eq!(status,cpu.read_csr_raw(CSR_MSTATUS_ADDRESS));
++		assert_eq!(expected,cpu.f);assert_eq!(0x68,cpu.read_csr_raw(CSR_FCSR_ADDRESS));
++		cpu.write_csr_raw(CSR_MSTATUS_ADDRESS,0);
++		assert!(cpu.read_user_fp_state().is_none()); // retained physical bits inaccessible with FS Off
++		cpu.write_csr_raw(CSR_MSTATUS_ADDRESS,1<<13);cpu.update_xlen(Xlen::Bit32);
++		assert!(cpu.read_user_fp_state().is_none()); // scoped RV64 only
++	}
++
++	#[test]
+ 	fn fp_fs_disabled_traps_and_enabled_marks_dirty() {
+ 		for word in [0xf2000053u32, 0x003022f3, 0x00329073] {
+ 			let mut cpu=create_cpu();
+--- a/wasm/src/lib.rs
++++ b/wasm/src/lib.rs
+@@ -226,6 +226,21 @@
+ 		self.emulator.get_cpu().read_register(reg) as u64
+ 	}
+ 
++	/// Read actual RV64 user FP state without executing any instruction.
++	/// Empty when unavailable; otherwise [FS, fcsr, SATP, f0..f31] as raw
++	/// u64 values. No floating conversion, memory reporter or write API.
++	pub fn read_user_fp_state(&self) -> Box<[u64]> {
++		match self.emulator.get_cpu().read_user_fp_state() {
++			Some((fs,fcsr,satp,regs)) => {
++				let mut values=Vec::with_capacity(35);
++				values.extend_from_slice(&[fs as u64,fcsr as u64,satp]);
++				values.extend_from_slice(&regs);
++				values.into_boxed_slice()
++			},
++			None => Vec::new().into_boxed_slice()
++		}
++	}
++
+ 	/// Reads Program Counter content.
+ 	pub fn read_pc(&self) -> u64 {
+ 		self.emulator.get_cpu().read_pc()
+--- a/REBUILD.md
++++ b/REBUILD.md
+@@ -136,3 +136,11 @@
+ bits, and conservatively marks successful FP instructions/CSR writes Dirty.
+ Build as above, with the matching separately pinned xv6 FP-context kernel.
+ No broad FP/privileged/ABI qualification is implied. See course evidence.
++
++## Direct read-only architectural user FP observation (#84; stage 5)
++Adds a read-only RV64 user-only raw FLEN=64/FCSR snapshot. Returns no values
++in Machine/Supervisor/FS Off/RV32, so retained physical FPRs cannot be exposed
++as another process's current state. The 35 u64 values are FS, fcsr, SATP
++(current address-space identity, not PID), and raw f0..f31. No mutation,
++instruction execution, floating conversion, memory reporter or write API.
++Same kernel/disk as stage 4; regenerate matching runtime-bound checkpoint.
