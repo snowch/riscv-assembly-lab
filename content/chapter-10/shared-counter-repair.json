@@ -1,0 +1,163 @@
+{
+  "id": "shared-counter-repair",
+  "module": "chapter-10",
+  "title": "Independent shared counter repair",
+  "summary": "Repair a deterministic lost-update draft with real qualified atomic or LR/SC code.",
+  "before": [
+    "Two harts update the same counter. Repair using AMOADD or LR/SC, and explain why ordering alone does not make a load/add/store indivisible."
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V unprivileged ISA 20240411 (A v2.1, Zifencei v2.0, RVWMO v2.0)",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    },
+    {
+      "title": "RISC-V privileged ISA",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    }
+  ],
+  "experiment": {
+    "task": "Attempt the complete MODE0 broken draft, then bounded repair with explicit setup, waits and inspect_result. Fresh counts0/1/5/17, initial7/-1, increment3 COUNT5→30. Check actual shared bytes and genuine atomic/SC evidence.",
+    "hint": "No source-pattern grading; actual result and finite completion."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "observe": [
+    "s0",
+    "t2",
+    "s6"
+  ],
+  "result": "t2",
+  "firstRun": "Compare actual deterministically lost result1 then repair and re-run on qualified target.",
+  "firstObservation": "Expected broken1; repaired modulo counter initial+2N, or 30 for count5 increment3.",
+  "projects": {
+    "a": {
+      "folder": "shared-counter-repair",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 2,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "-T lab.ld --no-relax",
+        "command": "qemu-system-riscv64 -machine virt -smp 2 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234"
+      },
+      "gate": "BLOCKED actual execution activation: C real multi-hart engine, shared coherent memory, per-hart PC/register identity, A/FENCE.I/fence and privilege/debugger pause scope qualification, plus local 10.1/10.2 novel UX reference. External QEMU virt is a separately reviewed target candidate, never silently replaces required browser core."
+    },
+    "scaffold": {
+      "folder": "shared-counter-repair",
+      "entry": "lesson-scaffold.s",
+      "files": [
+        "lesson-scaffold.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson-scaffold.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 2,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "-T lab.ld --no-relax",
+        "command": "qemu-system-riscv64 -machine virt -smp 2 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234"
+      },
+      "gate": "BLOCKED actual execution activation: C real multi-hart engine, shared coherent memory, per-hart PC/register identity, A/FENCE.I/fence and privilege/debugger pause scope qualification, plus local 10.1/10.2 novel UX reference. External QEMU virt is a separately reviewed target candidate, never silently replaces required browser core."
+    },
+    "atomicReference": {
+      "folder": "shared-counter-repair",
+      "entry": "lesson-atomic-reference.s",
+      "files": [
+        "lesson-atomic-reference.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson-atomic-reference.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 2,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "-T lab.ld --no-relax",
+        "command": "qemu-system-riscv64 -machine virt -smp 2 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234"
+      },
+      "gate": "BLOCKED actual execution activation: C real multi-hart engine, shared coherent memory, per-hart PC/register identity, A/FENCE.I/fence and privilege/debugger pause scope qualification, plus local 10.1/10.2 novel UX reference. External QEMU virt is a separately reviewed target candidate, never silently replaces required browser core."
+    },
+    "lrReference": {
+      "folder": "shared-counter-repair",
+      "entry": "lesson-lr-reference.s",
+      "files": [
+        "lesson-lr-reference.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson-lr-reference.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 2,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "-T lab.ld --no-relax",
+        "command": "qemu-system-riscv64 -machine virt -smp 2 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234"
+      },
+      "gate": "BLOCKED actual execution activation: C real multi-hart engine, shared coherent memory, per-hart PC/register identity, A/FENCE.I/fence and privilege/debugger pause scope qualification, plus local 10.1/10.2 novel UX reference. External QEMU virt is a separately reviewed target candidate, never silently replaces required browser core."
+    }
+  },
+  "integrationGate": "BLOCKED actual execution activation: C real multi-hart engine, shared coherent memory, per-hart PC/register identity, A/FENCE.I/fence and privilege/debugger pause scope qualification, plus local 10.1/10.2 novel UX reference. External QEMU virt is a separately reviewed target candidate, never silently replaces required browser core.",
+  "referenceDisclosure": "Deliberate reference after attempt",
+  "caseColumns": [
+    "Count",
+    "Initial",
+    "Expected"
+  ],
+  "cases": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      5,
+      0,
+      10
+    ],
+    [
+      17,
+      0,
+      34
+    ],
+    [
+      3,
+      7,
+      13
+    ],
+    [
+      1,
+      -1,
+      1
+    ]
+  ]
+}

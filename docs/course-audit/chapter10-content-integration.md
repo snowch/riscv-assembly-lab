@@ -1,0 +1,13 @@
+# Chapter X authored concurrency checkpoint
+
+B under #103/#79. Eight approved units authored, six complete explicit bare-metal projects with visible lesson.s and lab.ld, distinct LR/SC single-hart/deterministic failure diagnostics, mode0/1/2 and independent scaffold/reference, plus pure 10.5/10.6 models. No production changes or activation. Actual pinned GNU assembler/linker -march=rv64ima_zicsr_zifencei -mabi=lp64 and --no-relax -T lab.ld build genuine ELF entry 0x80000000 and inspect_result symbols, exact hashes; independent native GNU Binutils 2.44 builds and readelf compares all six base artifacts. This is assembly/link/inspection only; no real multi-hart target execution on B. QEMU-system-riscv64 unavailable in B environment; C owns scoped actual multi-hart/A/FENCE.I/privilege/coherent shared memory/hart debugger/timeout qualification and target decision. Single QEMU-user or host conceptual interleaving is not real multi-hart evidence.
+
+- 10.1 MODE0 COUNT1 only, explicitly reject invalid bounded combinations. Real order and shared bytes must be observed; conceptual lost update vs serial separate.
+- 10.2 exact constrained retry body, explicit complete single-hart and long barrier failure diagnostic (not an eventual progress promise). Require actual SC status, old/new bytes, reservation invalidation and per-hart identity.
+- 10.3 MODE1 AMOADD old value, exact modular case expectations not observations.
+- 10.4 MODE2 lock0/free or held, no owner inference or fairness; actual critical-section trace and host timeout needed.
+- 10.5 simplified RVWMO only (one writer/reader), no herd validation or hardware outcome claim. 10.6 simplified coherent per-location order, no cross-address order or MESI. Both no-Run models with reset/back pending UX.
+- 10.7 exact single-hart FENCE.I fixture, original ELF word independently decoded, actual writable/executable target, patch bytes/local sync and returned results require qualification; no use of unqualified xv6 user text.
+- 10.8 deterministic wrong complete draft, full scaffold, deliberate atomic and LR/SC references. Exact future actual result/trace, bounded completion and exports; no source-pattern grading.
+
+Conceptual fixtures verify specified arithmetic/order only. Local 10.1/10.2 independent novel dual-hart/reservation UX before reuse; actual all-stop vs selected stopped hart, current/historical identity, artifact/source/trace, cancellation and actual timeouts mandatory. Explicit linker and target flags exported. A owns shared editor and catalogue; no browser Run or external target substitution pending architect. No legacy removal or merged-predecessor gate. Full integrated actual browser/viewport/keyboard/undo/export/offline and CI/review before release.

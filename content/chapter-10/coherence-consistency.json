@@ -1,0 +1,53 @@
+{
+  "id": "coherence-consistency",
+  "module": "chapter-10",
+  "title": "Coherence versus consistency",
+  "summary": "Distinguish a per-address coherent order from cross-address visibility.",
+  "before": [
+    "For X initially0 a writer stores1 then2; per-location coherent order does not allow this observer to read2 then1 absent a new write. Coherence alone does not impose one global cross-address order."
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V unprivileged ISA 20240411 (A v2.1, Zifencei v2.0, RVWMO v2.0)",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    },
+    {
+      "title": "RISC-V privileged ISA",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    }
+  ],
+  "experiment": {
+    "task": "Compare two observers of X/Y and allowed local visibility; reason about single-address stale read after newer.",
+    "hint": "Do not infer physical snoop/MESI from a conceptual timeline."
+  },
+  "kind": "conceptual-model",
+  "model": {
+    "title": "Conceptual two-address model — no CPU Run",
+    "writes": {
+      "X": [
+        0,
+        1,
+        2
+      ],
+      "Y": [
+        0,
+        1
+      ]
+    },
+    "forbiddenReadOrder": [
+      2,
+      1
+    ],
+    "localViews": [
+      [
+        "X=1",
+        "Y=0"
+      ],
+      [
+        "Y=1",
+        "X=0"
+      ]
+    ]
+  },
+  "integrationGate": "Pure accessible model, back/reset and local architect review."
+}

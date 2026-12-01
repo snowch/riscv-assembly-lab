@@ -1,0 +1,97 @@
+{
+  "id": "lock-acquire-release",
+  "module": "chapter-10",
+  "title": "Lock acquire/release",
+  "summary": "Observe real lock acquisition/release and protected shared increments.",
+  "before": [
+    "AMOSWAP writes 1 and returns the old lock value. Only a hart that sees 0 enters. The acquire bit orders later accesses; release orders earlier accesses before unlocking."
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V unprivileged ISA 20240411 (A v2.1, Zifencei v2.0, RVWMO v2.0)",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    },
+    {
+      "title": "RISC-V privileged ISA",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    }
+  ],
+  "experiment": {
+    "task": "Change increment from1 to3 in visible critical section, COUNT5 initial0 →30. Verify actual critical-section trace and lock0. Controlled missing-release case needs bounded timeout, not browser hang.",
+    "hint": "The lock word doesn't encode its owner; only label actual owner if evidenced."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "observe": [
+    "s0",
+    "t2",
+    "t3"
+  ],
+  "result": "t2",
+  "firstRun": "Use MODE2 and actual independent acquire/release PC/history.",
+  "firstObservation": "Expected counter initial+2N and final lock=0; no fairness or timing claim.",
+  "projects": {
+    "a": {
+      "folder": "lock-acquire-release",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 2,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "-T lab.ld --no-relax",
+        "command": "qemu-system-riscv64 -machine virt -smp 2 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234"
+      },
+      "gate": "BLOCKED actual execution activation: C real multi-hart engine, shared coherent memory, per-hart PC/register identity, A/FENCE.I/fence and privilege/debugger pause scope qualification, plus local 10.1/10.2 novel UX reference. External QEMU virt is a separately reviewed target candidate, never silently replaces required browser core."
+    }
+  },
+  "integrationGate": "BLOCKED actual execution activation: C real multi-hart engine, shared coherent memory, per-hart PC/register identity, A/FENCE.I/fence and privilege/debugger pause scope qualification, plus local 10.1/10.2 novel UX reference. External QEMU virt is a separately reviewed target candidate, never silently replaces required browser core.",
+  "caseColumns": [
+    "Count",
+    "Initial",
+    "Expected"
+  ],
+  "cases": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      5,
+      0,
+      10
+    ],
+    [
+      17,
+      0,
+      34
+    ],
+    [
+      3,
+      7,
+      13
+    ],
+    [
+      1,
+      -1,
+      1
+    ]
+  ],
+  "bounds": "COUNT0..1000; qualified host timeout."
+}
