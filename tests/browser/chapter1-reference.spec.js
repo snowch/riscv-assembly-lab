@@ -95,9 +95,9 @@ for(const [route,action,steps,register,starterValue] of routes) for(const viewpo
     await expect.poll(async()=>page.evaluate(()=>{
       const a=document.querySelector(".build-toolbar .primary").getBoundingClientRect();
       const target=document.querySelector("#chapter-live-step [data-live-step=destination]:not([hidden])")??document.querySelector("#chapter-live-step [data-live-step=current]");
-      const r=target.getBoundingClientRect();
+      const r=target.getBoundingClientRect(),next=document.querySelector("#chapter-live-step [data-live-step=current]").getBoundingClientRect();
       const e=document.querySelector("#source-editor").getBoundingClientRect();
-      return a.top>=0&&a.bottom<=innerHeight&&r.top>=0&&r.bottom<=innerHeight&&Math.min(e.bottom,innerHeight)-Math.max(e.top,0)>=60;
+      return a.top>=0&&a.bottom<=innerHeight&&r.top>=0&&r.bottom<=innerHeight&&next.top>=0&&next.bottom<=innerHeight&&Math.min(e.bottom,innerHeight)-Math.max(e.top,0)>=60;
     })).toBe(true);
     await page.screenshot({path:".artifacts/ch1-"+route+"-"+suffix+"-result.png"});
     if(!viewport){

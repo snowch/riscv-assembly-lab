@@ -175,6 +175,14 @@
   border-inline-start:3px solid var(--accent);padding-inline-start:.45rem;margin:.35rem 0;
 }
 
+/* Observed previous contents stay within the existing detailed observation. */
+.reference-workbench #opening-step-detail {margin-block:8px;min-width:0;}
+.reference-workbench #opening-step-detail summary {min-height:40px;cursor:pointer;font-weight:650;}
+.reference-workbench #opening-step-detail table {width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82rem;}
+.reference-workbench #opening-step-detail :is(th,td) {text-align:start;padding:4px;border-bottom:1px solid var(--border);overflow-wrap:anywhere;}
+.reference-workbench #opening-step-detail th:first-child {width:23%;}
+.reference-workbench #opening-step-detail code {white-space:normal;overflow-wrap:anywhere;}
+
 /* Chapter II reuses the adjacent action and compact real observation; detailed
    arithmetic/branch/jump evidence remains the same, not a new inspector. */
 .reference-workbench:has(.arithmetic-observation,.branch-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-start="debug"]:not([data-reference-paused="true"]):not([data-tools-open="true"]) #step {display:none!important;}

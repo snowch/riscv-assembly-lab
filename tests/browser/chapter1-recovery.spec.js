@@ -56,9 +56,13 @@ for(const viewport of cases) test("Chapter I keyboard folding, actual error and 
   expect(bad).not.toBe(starter);
   await fillSource(page,bad);
   await expect(summary).toBeHidden();
+  await expect(page.locator("#opening-step-detail")).toBeHidden();
+  await expect(page.locator("#opening-step-detail-rows tr")).toHaveCount(0);
   await step.click();
   await expect(badge).toHaveText("Error",{timeout:45000});
   await expect(summary).toBeHidden();
+  await expect(page.locator("#opening-step-detail")).toBeHidden();
+  await expect(page.locator("#opening-step-detail-rows tr")).toHaveCount(0);
   await expect(page.locator("#diagnostic-lines")).toContainText("bogus_opcode");
   await page.locator("#diagnostic-lines").scrollIntoViewIfNeeded();
   await capture("error");
@@ -82,6 +86,8 @@ for(const viewport of cases) test("Chapter I keyboard folding, actual error and 
   await page.locator("#continue").click();
   await expect(badge).toHaveText("Finished",{timeout:45000});
   await expect(summary).toBeHidden();
+  await expect(page.locator("#opening-step-detail")).toBeHidden();
+  await expect(page.locator("#opening-step-detail-rows tr")).toHaveCount(0);
   await expect(source).toHaveValue(starter);
 });
 
