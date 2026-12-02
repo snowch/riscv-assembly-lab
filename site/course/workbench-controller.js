@@ -1,3 +1,4 @@
+import { trapPlan } from "./trap-reference.js";
 import { loadStoreStartLine } from "./ldst-observation.js";
 import { fetchStartLine } from "./fetch-observation.js";
 import { pseudoStartLine } from "./pseudo-link-observation.js";
@@ -164,7 +165,14 @@ export function createWorkbench(
   }
   const fingerprint = () => JSON.stringify([isProjectReference()?projectSnapshot():source.value, activity, caseIndex]);
   function selectedBreakpoints(selection = debuggerPanel.getBreakpoints()) {
-    if(isProjectReference())return {symbols:[...projectDraft().boundaries,resultCheckpoint()]};
+    if(isProjectReference()){
+      const symbols=[...projectDraft().boundaries,resultCheckpoint()];
+      if(lesson.trapReference){
+        const plan=trapPlan(projectSnapshot().files.find(f=>f.name==="lesson.s").source,lesson.starter);
+        return {symbols,...(plan?{lines:[plan.frame,plan.mret]}:{})};
+      }
+      return {symbols};
+    }
     if ((isIndependent() && $("independent-breakpoint").checked) || (isChapterDraft() && $("chapter-breakpoint").checked))
       return { ...selection, symbols: [resultCheckpoint()] };
     const startBreakpoint=lesson.chapterDrafts?.[activity]?.startBreakpoint??lesson.chapterStartBreakpoint;

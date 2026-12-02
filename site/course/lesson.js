@@ -1,3 +1,4 @@
+import { mountTrapReference } from "./trap-reference.js";
 import { mountBaremetalReference } from "./baremetal-reference.js";
 import { mountChapterFour } from "./chapter4-observation.js";
 import { mountLoadStore } from "./ldst-observation.js";
@@ -68,7 +69,7 @@ const encodingObserver = lesson.encodingMode ? mountEncoding(document.getElement
 const loopDecodeObserver=lesson.loopTrace?mountLoopDecode(document.getElementById("number-observation"),lesson):null;
 const fetchObserver=lesson.fetchModel?mountFetchModel(document.getElementById("number-observation"),lesson):null;
 const pseudoObserver=lesson.inspectObject?mountPseudoLink(document.getElementById("number-observation"),lesson):null;
-const baremetalObserver=lesson.baremetalReference?mountBaremetalReference(document.getElementById("number-observation"),lesson):null;
+const baremetalObserver=lesson.trapReference?mountTrapReference(document.getElementById("number-observation"),lesson):lesson.baremetalReference?mountBaremetalReference(document.getElementById("number-observation"),lesson):null;
 const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference && !lesson.memoryReference && !lesson.encodingMode && !lesson.inspectObject && !lesson.fetchModel && !lesson.loopTrace ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
 const openingStep = lesson.referenceComposition && (machineLesson || instructionLesson || programStructure) ? createOpeningStepObserver(lesson.id) : null;
 const controller = createWorkbench(lesson, {
