@@ -5,6 +5,7 @@ import { REGISTERS } from "./model.js";
 import { linkedInstruction } from "./debugging.js";
 import { chapterStartLine } from "./arithmetic-observation.js";
 import { registerReading } from "./number-readings.js";
+import { boundedDataWindow, windowEvidence } from "./named-data-window.js";
 import { renderLiveStepSummary } from "./live-step-summary.js";
 
 const u = value => BigInt.asUintN(64, BigInt(value));
@@ -35,11 +36,9 @@ function capturedSpan(memory,address,length) {
 }
 export function namedMemoryRegions(build,state,regions) {
   return regions.map(({name,length})=>{
-    const symbol=build?.dataSymbols?.find(x=>x.name===name);
-    const address=Number.isSafeInteger(symbol?.address)?BigInt(symbol.address):null;
-    const valid=address!=null&&build.segments?.some(seg=>(seg.flags&2)&&
-      address>=BigInt(seg.address)&&address+BigInt(length)<=BigInt(seg.address)+BigInt(seg.fileSize));
-    return {name,length,address:valid?address:null,bytes:valid?capturedSpan(state?.memory,address,length):null};
+    const window=boundedDataWindow(build,name,length);
+    return window?{name,...window,bytes:capturedSpan(state?.memory,window.address,window.length)}:
+      {name,length,address:null,bytes:null};
   });
 }
 export function memoryAccessAt(instruction,state) {
@@ -95,7 +94,7 @@ export function chapterFourMarkup(lesson) {
   <p id="chapter4-status" role="status">${lesson.chapterStartBreakpoint?.startInExample!==false&&lesson.chapterStartBreakpoint?"Start debugging":"Run to result"} to observe the current program.</p>
   <p id="chapter4-access" hidden></p><p id="chapter4-last" hidden></p><p id="chapter4-meaning" hidden></p>
   <details id="chapter4-details"><summary>Actual linked data bytes and registers</summary>
-  <p>Addresses are linked in this build. Byte values and registers are from the same actual pause. Unknown bytes are shown as ?; outlined bytes are addressed by the current or last real load/store. Δ means an observed byte changed between consecutive pauses.</p>
+  <p>Addresses are linked in this build. A linked window is capped by the current declared ELF object size or the next label/section boundary; untyped labels do not establish an exact object size. Byte values and registers are from the same actual pause. Unknown bytes are shown as ?; outlined bytes are addressed by the current or last real load/store. Δ means an observed byte changed between consecutive pauses.</p>
   <p id="chapter4-path" hidden></p><div id="chapter4-memory"></div>
   <table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Actual current readings</th></tr></thead><tbody id="chapter4-registers"></tbody></table>
   </details></section>`;
@@ -152,8 +151,8 @@ export function mountChapterFour(root,lesson) {
     display("chapter4-meaning",meaning);
     $("chapter4-memory").replaceChildren(...regions.map(r=>{
       const section=document.createElement("section");section.dataset.memorySymbol=r.name;
-      const heading=document.createElement("p");heading.className="chapter4-memory-heading";heading.textContent=r.name+" · "+(r.address==null?"linked symbol unavailable":hex(r.address));section.append(heading);
-      if(!r.bytes){const p=document.createElement("p");p.textContent="No current captured bytes for this named range.";section.append(p);return section;}
+      const heading=document.createElement("p");heading.className="chapter4-memory-heading";heading.textContent=r.name+" · "+(r.address==null?"linked window unavailable":hex(r.address)+" · "+r.length+" byte(s) · "+windowEvidence(r));section.append(heading);
+      if(!r.bytes){const p=document.createElement("p");p.textContent="No current captured bytes for a defensibly bounded linked window. Use the actual generic Debugger memory/register readings.";section.append(p);return section;}
       for(let start=0;start<r.bytes.length;start+=8){
         const row=document.createElement("div");row.className="ldst-byte-row";
         const address=document.createElement("code");address.textContent=hex(r.address+BigInt(start));
@@ -186,7 +185,11 @@ export function mountChapterFour(root,lesson) {
       last.load?"Actual "+last.register+" = "+hex(last.afterValue):"Actual stored bytes: "+vector(last.after):"";
     if(atResult&&cfg.resultMemory){
       const r=region(cfg.resultMemory.name),values=cfg.resultMemory.kind==="dword"?signedDoublewords(r?.bytes):r?.bytes?.map(byteText);
-      if(values)destination+=" · "+cfg.resultMemory.name+" = ["+values.join(", ")+"]";
+      if(values&&r?.bound==="object-size"&&r.length===r.extent)
+        destination+=" · "+cfg.resultMemory.name+" = ["+values.join(", ")+"]";
+      else if(values)
+        destination+=" · "+cfg.resultMemory.name+" linked window = ["+values.join(", ")+"]";
+      else destination+=" · Named result window unavailable; use actual memory/register readings.";
     }
     const maskLine=repair?chapterStartLine(view.buildSource??"","bne t6, x0, inspect_result"):null;
     const beforeMaskBranch=alignmentKnown&&repair&&maskLine!=null&&instruction?.sourceLine-build.lineOffset===maskLine;

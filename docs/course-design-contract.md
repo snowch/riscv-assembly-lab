@@ -56,3 +56,13 @@ investigation is a required later 11.7 activity, not accepted or retired by
 IV. No duplicate canonical route or old-route alias; preserve the approved
 objective mappings and technical fixtures in the ledger. Keep independent
 current-head chapter review and published replacement verification.
+
+For current Chapter IV named memory evidence (#86): use actual linked
+file-backed writable section, ELF symbol identity and explicit object size
+or conservative next-label/section-end bound, in addition to the actual
+paused byte capture. A zero-size assembly label does not declare the size
+of a semantic object: identify untyped or capped windows as linked byte
+windows, never count an adjacent labelled guard as part of an array. If
+the extent is ambiguous, withhold the named model and preserve the actual
+generic debugger readings. Do not infer edited bounds from starter source
+or use observation/window metadata to authorize execution memory accesses.

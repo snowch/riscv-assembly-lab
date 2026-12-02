@@ -87,7 +87,7 @@ inspect_result:
   <p id="chapter4-status" role="status">Start debugging to observe the current program.</p>
   <p id="chapter4-access" hidden></p><p id="chapter4-last" hidden></p><p id="chapter4-meaning" hidden></p>
   <details id="chapter4-details"><summary>Actual linked data bytes and registers</summary>
-  <p>Addresses are linked in this build. Byte values and registers are from the same actual pause. Unknown bytes are shown as ?; outlined bytes are addressed by the current or last real load/store. Δ means an observed byte changed between consecutive pauses.</p>
+  <p>Addresses are linked in this build. A linked window is capped by the current declared ELF object size or the next label/section boundary; untyped labels do not establish an exact object size. Byte values and registers are from the same actual pause. Unknown bytes are shown as ?; outlined bytes are addressed by the current or last real load/store. Δ means an observed byte changed between consecutive pauses.</p>
   <p id="chapter4-path" hidden></p><div id="chapter4-memory"></div>
   <table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Actual current readings</th></tr></thead><tbody id="chapter4-registers"></tbody></table>
   </details></section></div>

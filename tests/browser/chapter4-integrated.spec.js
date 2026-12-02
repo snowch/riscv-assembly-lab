@@ -98,6 +98,27 @@ test("4.6 actual reversed array and unchanged guards",async({page:p},info)=>{
  for(const [symbol,off,bytes] of [["guard_left",0,"34 12 00 00 00 00 00 00"],["array",0,"05 00 00 00 00 00 00 00"],["array",8,"04 00 00 00 00 00 00 00"],["array",16,"03 00 00 00 00 00 00 00"],["array",24,"02 00 00 00 00 00 00 00"],["array",32,"01 00 00 00 00 00 00 00"],["guard_right",0,"78 56 00 00 00 00 00 00"]])await observedMemory(p,symbol,off,bytes);
  await capture(p,info,"4-6");await finish(p);
 });
+test("4.6 shortened linked array observes exactly four values and separate unchanged guards",async({page:p},info)=>{
+ test.setTimeout(180000);await go(p,"pointer-reversal",info);
+ const edited=(await source("pointer-reversal")).replace("array: .dword 1,2,3,4,5","array: .dword 1,2,3,4").replace("count: .dword 5","count: .dword 4");
+ await fillSource(p,edited);await resultRun(p);await regs(p,{t6:2});
+ const summary=p.locator('[data-live-step="destination"]');
+ await expect(summary).toContainText("array linked window = [4, 3, 2, 1]");
+ await expect(summary).not.toContainText("22136");
+ const array=l(p,"chapter4-memory").locator('[data-memory-symbol="array"]');
+ await expect(array).toContainText("32 byte(s)");
+ await expect(array).toContainText("object size not declared");
+ await expect(array.locator("[data-byte-offset]")).toHaveCount(32);
+ await observedMemory(p,"guard_left",0,"34 12 00 00 00 00 00 00");
+ await observedMemory(p,"array",0,"04 00 00 00 00 00 00 00");
+ await observedMemory(p,"array",8,"03 00 00 00 00 00 00 00");
+ await observedMemory(p,"array",16,"02 00 00 00 00 00 00 00");
+ await observedMemory(p,"array",24,"01 00 00 00 00 00 00 00");
+ await observedMemory(p,"guard_right",0,"78 56 00 00 00 00 00 00");
+ await observedMemory(p,"count",0,"04 00 00 00 00 00 00 00");
+ await capture(p,info,"4-6-shortening");await finish(p);await exportExact(p,edited);
+ console.log("IV_SHORTENED_ARRAY",info.project.name,edited.length);
+});
 test("4.7 actual bounded string and capacity failure leaves all bytes untouched",async({page:p},info)=>{
  test.setTimeout(180000);await go(p,"bounded-strings",info);const starter=await source("bounded-strings");
  await resultRun(p);await regs(p,{t4:2,t6:0});await observedMemory(p,"dest",0,"48 69 00 aa aa aa aa aa");await observedMemory(p,"guard",0,"cc");await capture(p,info,"4-7");await finish(p);

@@ -152,6 +152,25 @@ test("LDST edits and real generic fallback",async({page},info)=>{
 });
 
 
+test("LDST shortened current named object preserves truthful generic readings",async({page},info)=>{
+ test.setTimeout(180000);await page.goto(route);
+ // Two elements remain in lesson_data; an unrelated adjacent word remains
+ // untouched. Both real operations stay wholly within the current two words.
+ const edited=starter.replace("  .dword 0\n.text","next_word: .dword 0x55\n.text")
+   .replace("ld t1, 8(t0)","ld t1, 0(t0)").replace("sd t1, 16(t0)","sd t1, 8(t0)");
+ await fillSource(page,edited);await start(page);
+ await expect(page.locator("#ldst-status")).toContainText("unavailable");
+ await expect(page.locator("#ldst-detail")).toBeHidden();
+ await expect(actual(page)).toContainText("Actual t0");
+ await page.locator("#step").click();await paused(page);
+ await expect(actual(page)).toContainText("0x0102030405060708");
+ await page.locator("#step").click();await paused(page);
+ await expect(page.locator("#ldst-detail")).toBeHidden();
+ await page.locator("#continue").click();await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+ const pending=page.waitForEvent("download");await page.locator("#download").click();
+ expect(await readFile(await (await pending).path(),"utf8")).toBe(edited);
+ console.log("LDST_SHORTENED_FALLBACK",info.project.name,edited.length);
+});
 test("LDST exercise independent draft, recovery, undo and exact export",async({page},info)=>{
   test.setTimeout(180000);
   await page.goto(route);

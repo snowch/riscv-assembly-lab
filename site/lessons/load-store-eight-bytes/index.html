@@ -85,7 +85,7 @@ _start:
       <p id="ldst-address"></p><p id="ldst-calc"></p><p id="ldst-direction"></p>
       <p id="ldst-register"></p>
       <details open><summary>Actual bytes in increasing address order</summary>
-        <p>Outlined bytes are the addressed span; Δ marks a changed byte between two real consecutive pauses. An unchanged byte can still have been written.</p>
+        <p>This is a 24-byte linked window bounded by the current ELF object or next label/section; an untyped label does not declare object size. Outlined bytes are the addressed span; Δ marks a changed byte between two real consecutive pauses. An unchanged byte can still have been written.</p>
         <div id="ldst-bytes" class="ldst-bytes" aria-label="Observed memory bytes"></div>
       </details>
       <details id="ldst-last" hidden><summary>Previous and current actual readings</summary>

@@ -6,7 +6,7 @@ const row=(address,word)=>({address,bytes:Array.from({length:4},(_,i)=>((word>>>
 const load=(f,off=0)=>row(0x10000,((off&4095)<<20)|(5<<15)|(f<<12)|(6<<7)|3);
 const store=(f,off=0)=>row(0x10004,(((off&4095)>>>5)<<25)|(6<<20)|(5<<15)|(f<<12)|((off&31)<<7)|0x23);
 const A=0x11000, bytes=[128,255,1,128,0,0,0,0];
-const build={dataSymbols:[{name:"data",address:A}],segments:[{flags:6,address:A,fileSize:8}],disassembly:[load(0),store(1,2)]};
+const build={dataSymbols:[{name:"data",address:A,end:A+8,bound:"section-end"}],segments:[{flags:6,address:A,fileSize:8}],disassembly:[load(0),store(1,2)]};
 const state=(value=0,observed=bytes)=>({registers:{t0:String(A),t1:String(value)},memory:{address:String(A),bytes:observed}});
 const view=(pc,pauseId,s,lastStep,extra={})=>({context:{id:"example"},activity:"explore",build,pc,pauseId,state:s,lastStep,paused:true,badge:"Paused",...extra});
 test("linked instruction width and signed immediate, independent of source spelling",()=>{
@@ -17,11 +17,14 @@ test("linked instruction width and signed immediate, independent of source spell
 });
 test("named data requires actual linked symbol and exact captured file-backed bytes",()=>{
   const names=[{name:"data",length:8},{name:"missing",length:8}];
-  assert.deepEqual(namedMemoryRegions(build,state(),names),[{...names[0],address:BigInt(A),bytes},{...names[1],address:null,bytes:null}]);
+  assert.deepEqual(namedMemoryRegions(build,state(),names),[{...names[0],address:BigInt(A),bound:"section-end",extent:8,bytes},{...names[1],address:null,bytes:null}]);
   assert.equal(namedMemoryRegions(build,state(0,[128]),names)[0].bytes,null);
   assert.equal(namedMemoryRegions({...build,segments:[{flags:4,address:A,fileSize:8}]},state(),names)[0].address,null);
   assert.equal(namedMemoryRegions(build,state(0,[null,...bytes.slice(1)]),names)[0].bytes[0],null);
   assert.equal(memoryAccessAt(load(3),state()).address,BigInt(A));
+  const edited={...build,dataSymbols:[{name:"data",address:A,end:A+4,bound:"next-label"}]};
+  const [observed]=namedMemoryRegions(edited,state(),names);
+  assert.equal(observed.length,4);assert.deepEqual(observed.bytes,bytes.slice(0,4));
 });
 test("consecutive observed step distinguishes loads, stores, unchanged bytes and stale data",()=>{
   const track=createMemoryTracker("example");

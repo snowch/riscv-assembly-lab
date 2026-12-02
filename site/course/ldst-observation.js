@@ -1,5 +1,6 @@
 // Copyright © 2026 Christopher Snow
 import { hex, REGISTERS } from "./model.js";
+import { boundedDataWindow } from "./named-data-window.js";
 import { renderLiveStepSummary } from "./live-step-summary.js";
 
 const unsigned = value => BigInt.asUintN(64, BigInt(value));
@@ -35,11 +36,11 @@ export function namedDataWindow(build,state) {
   if (!build?.hasDataSymbol || !Number.isSafeInteger(build.data) || !state?.memory) return null;
   const A = BigInt(build.data);
   if (A < 0n || unsigned(state.memory.address) !== A) return null;
-  if (!build.segments?.some(segment => (segment.flags&2) &&
-      A >= BigInt(segment.address) && A+24n <= BigInt(segment.address)+BigInt(segment.fileSize))) return null;
+  const window=boundedDataWindow(build,"lesson_data",24);
+  if(!window||window.address!==A||window.length!==24)return null;
   const bytes=state.memory.bytes?.slice(0,24);
   if (!bytes || bytes.length!==24 || !bytes.every(byte=>byte===null||Number.isInteger(byte)&&byte>=0&&byte<=255)) return null;
-  return {address:A,bytes};
+  return {...window,bytes};
 }
 function access(instruction, state, memory) {
   const decoded = decodeLoadStore(instruction);
@@ -91,7 +92,7 @@ export function loadStoreMarkup() {
       <p id="ldst-address"></p><p id="ldst-calc"></p><p id="ldst-direction"></p>
       <p id="ldst-register"></p>
       <details open><summary>Actual bytes in increasing address order</summary>
-        <p>Outlined bytes are the addressed span; Δ marks a changed byte between two real consecutive pauses. An unchanged byte can still have been written.</p>
+        <p>This is a 24-byte linked window bounded by the current ELF object or next label/section; an untyped label does not declare object size. Outlined bytes are the addressed span; Δ marks a changed byte between two real consecutive pauses. An unchanged byte can still have been written.</p>
         <div id="ldst-bytes" class="ldst-bytes" aria-label="Observed memory bytes"></div>
       </details>
       <details id="ldst-last" hidden><summary>Previous and current actual readings</summary>

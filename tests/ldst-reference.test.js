@@ -6,7 +6,7 @@ const row=(address,word,text)=>({address,bytes:Array.from({length:4},(_,i)=>((wo
 const ld=(off=8,funct=3)=>row(0x10008,((off&4095)<<20)|(5<<15)|(funct<<12)|(6<<7)|3,"linked load");
 const sd=(off=16)=>row(0x1000c,(((off&4095)>>>5)<<25)|(6<<20)|(5<<15)|(3<<12)|((off&31)<<7)|0x23,"linked store");
 const A=0x11000, sourceBytes=[8,7,6,5,4,3,2,1,0x88,0x77,0x66,0x55,0x44,0x33,0x22,0x11,...Array(8).fill(0)];
-const built=(rows=[ld(),sd()])=>({hasDataSymbol:true,data:A,segments:[{address:A,fileSize:24,memorySize:24,flags:6}],disassembly:rows});
+const built=(rows=[ld(),sd()])=>({hasDataSymbol:true,data:A,dataSymbols:[{name:"lesson_data",address:A,end:A+24,bound:"section-end"}],segments:[{address:A,fileSize:24,memorySize:24,flags:6}],disassembly:rows});
 const state=(bytes=sourceBytes,base=A,t1=0)=>({memory:{address:String(A),bytes:[...bytes]},registers:{t0:String(base),t1:String(t1)}});
 const pause=(build,pc,number,stateValue,trace,other={})=>({context:{id:"load-store-eight-bytes"},source:"",activity:"explore",build,pc:String(pc),pauseId:number,state:stateValue,lastStep:trace,paused:true,stale:false,busy:false,badge:"Paused",...other});
 const trace=(from,to)=>({from:String(from),to:String(to)});
@@ -23,6 +23,8 @@ test("symbol presence, exact address, and full verified range; unknown is never 
   const b=built();
   assert.deepEqual(namedDataWindow(b,state()).bytes,sourceBytes);
   assert.equal(namedDataWindow({...b,hasDataSymbol:false},state()),null);
+  assert.equal(namedDataWindow({...b,dataSymbols:[{name:"lesson_data",address:A,end:A+16,bound:"next-label"}]},state()),null);
+  assert.equal(namedDataWindow({...b,dataSymbols:[]},state()),null);
   assert.equal(namedDataWindow({...b,segments:[{address:A,fileSize:23,memorySize:48,flags:6}]},state()),null);
   assert.equal(namedDataWindow(b,{...state(),memory:{address:String(A+8),bytes:sourceBytes}}),null);
   const bytes=[...sourceBytes];bytes[8]=null;
