@@ -1,0 +1,15 @@
+Tue Dec  1 00:32:30 UTC 2026
+c0d12db6cd4d50792afec82a07ee68488d0087e6
+rustc 1.85.1 (4eb161250 2025-03-15)
+cargo 1.85.1 (d73d2caf9 2024-12-31)
+wasm-bindgen 0.2.100
+v24.22.3
+qemu-riscv64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+c28ddb00c0af12838025b483eb20eb93ab6e793fd69d702f9c3b9e72214725a8  site/sources/riscv-rust-misaligned-ld-source.tar.gz
+8d086f107126a10ae11e58ed33e9e957a6639ba225ff29d4016147ba7bd27f28  site/sources/riscv-rust-misaligned-ld.patch
+16907bd03561b33a7f06f8e846f6fc9edaf214c65e7514b880ceec653800d31c  site/vendor/runtime/riscv_emu_rust_wasm.js
+a567da2925dcd1d45cab6e871e0465268552477b6058930c45d624518a3e7617  site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm
+41def4bb3ddeebc6c435510bcd4435837fd7ba393324c538e7ef8f6d05bc3048  site/images/boot-checkpoint.bin
+de47e28d5c021101964175d87e5265d1393ee2429732a83d0c71b24f4c043337  site/images/boot-checkpoint.json
+a810f7f65a39b0b1a387c6b75479345d07ff0412f946fa978a9953e4bb9e6c80  tests/fixtures/runtime-misaligned-ld/guard.s
+510e70fd07fb722148b9d8b26c2aa30eee156ce4642d80b0e521859e3357a049  tests/fixtures/runtime-misaligned-ld/program.s

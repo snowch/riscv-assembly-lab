@@ -1,0 +1,71 @@
+warning: /workspace/scratch/riscv96-source/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+warning: /workspace/scratch/riscv96-source/cli/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+warning: /workspace/scratch/riscv96-source/wasm/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde v1.0.219
+   Compiling rustc_apfloat v0.2.3+llvm-462a31f5a5ab
+   Compiling bitflags v2.13.2
+   Compiling smallvec v1.16.6
+   Compiling fnv v1.0.7
+   Compiling syn v2.0.119
+   Compiling serde_derive v1.0.219
+   Compiling bincode v1.3.3
+   Compiling serde-big-array v0.5.1
+   Compiling riscv_emu_rust v0.2.0 (/workspace/scratch/riscv96-source)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.31s
+     Running unittests src/lib.rs (target/debug/deps/riscv_emu_rust-291823bc13238133)
+
+running 49 tests
+test cpu::test_cpu::disassemble_next_instruction ... ok
+test cpu::test_cpu::fetch ... ok
+test cpu::test_cpu::exception ... ok
+test cpu::test_cpu::decode ... ok
+test cpu::test_cpu::fp_add_single_results_and_flags ... ok
+test cpu::test_cpu::fp_add_double_all_round_modes_and_sticky_flags ... ok
+test cpu::test_cpu::fp_div_overflow_directed_and_tininess ... ok
+test cpu::test_cpu::fp_div_all_modes_flags_and_underflow ... ok
+test cpu::test_cpu::fp_div_special_cases_and_boxing ... ok
+test cpu::test_cpu::hardocded_zero ... ok
+test cpu::test_cpu::initialize ... ok
+test cpu::test_cpu::interrupt ... ok
+test cpu::test_cpu::read_register ... ok
+test cpu::test_cpu::tick ... ok
+test cpu::test_cpu::tick_operate ... ok
+test cpu::test_cpu::jalr_clears_bit_zero_and_preserves_link ... ok
+test cpu::test_cpu::uncompress ... ok
+test cpu::test_cpu::update_pc ... ok
+test cpu::test_cpu::update_xlen ... ok
+test cpu::test_decode_cache::get ... ok
+test cpu::test_cpu::wfi ... ok
+test cpu::test_decode_cache::initialize ... ok
+test cpu::test_decode_cache::insert ... ok
+test memory::tests::doubleword_reads_match_little_endian_bytes_at_all_offsets ... ok
+test cpu::test_cpu::fp_raw_moves_keep_payload_and_box_single ... ok
+test memory::tests::doubleword_writes_preserve_neighbor_bytes_at_all_offsets ... ok
+test mmu::permission_tests::denied_access_does_not_set_accessed_or_dirty_bits ... ok
+test cpu::test_decode_cache::lru ... ok
+test mmu::permission_tests::privilege_transition_discards_supervisor_cached_access ... ok
+test mmu::permission_tests::mxr_allows_execute_only_reads_without_granting_writes ... ok
+test mmu::permission_tests::explicit_translation_flush_rechecks_changed_pte_permissions ... ok
+test mmu::permission_tests::mprv_uses_current_mpp_bits_and_does_not_affect_instruction_fetch ... ok
+test mmu::permission_tests::sfence_instruction_flushes_a_cached_translation ... ok
+test mmu::permission_tests::sum_and_mxr_do_not_let_user_mode_access_a_guard_page ... ok
+test test_emulator::enable_page_cache ... ignored
+test test_emulator::get_addredd_of_symbol ... ignored
+test mmu::permission_tests::supervisor_sum_allows_user_data_but_never_user_execution ... ok
+test test_emulator::load_program_for_symbols ... ignored
+test test_emulator::run ... ignored
+test test_emulator::run_program ... ignored
+test test_emulator::run_test ... ignored
+test test_emulator::setup_dtb ... ignored
+test test_emulator::setup_filesystem ... ignored
+test test_emulator::setup_program ... ignored
+test test_emulator::tick ... ignored
+test test_emulator::update_xlen ... ignored
+test mmu::permission_tests::user_page_permissions_allow_valid_user_accesses ... ok
+test test_emulator::initialize ... ok
+test mmu::permission_tests::user_cannot_read_write_or_execute_supervisor_pages ... ok
+
+test result: ok. 38 passed; 0 failed; 11 ignored; 0 measured; 0 filtered out; finished in 0.01s

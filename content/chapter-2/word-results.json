@@ -45,7 +45,7 @@
     "W instructions ignore high input bits. The low word is the 32-bit result; the high word repeats its bit 31. ADDIW has a signed 12-bit immediate −2048..2047, not an unsigned immediate range. No flags are read or written."
   ],
   "experiment": {
-    "task": "Edit the two visible li operands for each case. Select At inspect_result, debug, compare t2–t5 and unchanged t0/t1, then Continue.",
+    "task": "Edit the two visible li operands for each case. In Tools → Debugger, select At inspect_result, debug, compare t2–t5 and unchanged t0/t1, then Continue.",
     "hint": "Compare the full actual hexadecimal patterns at inspect_result. The case table gives expected readings, not execution output."
   },
   "workedCases": {
@@ -96,7 +96,7 @@
         "Input t1",
         "Expected t2"
       ],
-      "caseInstructions": "Open the independent exercise, repair the visible instructions, and edit the visible li input operands for each case. Select At inspect_result, choose Start debugging and compare the actual registers with the expected results, including unchanged inputs and x0. Choose Continue to finish every run; stdout is normally empty.",
+      "caseInstructions": "Open the independent exercise, repair the visible instructions, and edit the visible li input operands for each case. Choose Run to result and compare the actual registers with the expected results, including unchanged inputs and x0. Choose Continue to finish every run; stdout is normally empty.",
       "cases": [
         [
           "0x7fffffff",
