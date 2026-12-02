@@ -88,7 +88,7 @@ export async function buildLesson(
     )),
   };
 }
-function readSegments(bytes) {
+export function readSegments(bytes) {
   const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength),
     result = [];
   const start = Number(v.getBigUint64(32, true)),
@@ -106,7 +106,7 @@ function readSegments(bytes) {
   }
   return result;
 }
-async function disassemble(
+export async function disassemble(
   bytes,
   source,
   fragment,
