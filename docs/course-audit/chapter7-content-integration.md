@@ -30,3 +30,18 @@ Evidence commands:
 - npm run build:course (no existing route changes)
 
 No legacy routes removed; coordinate objective mapping and actual chapter integration with catalogue owner. No learner-facing route activation, novel model propagation, UNIT_READY/READY_FOR_REVIEW or merge.
+
+## A local 7.2 / 7.7 reference checkpoint
+The architect's [precise local specification](https://github.com/snowch/riscv-assembly-lab/pull/95#issuecomment-7318108227) authorizes these two references only. On the existing #95 branch, the ordinary canonical 82-route catalogue remains byte-identical to accepted main: the two generated preview routes require explicit `--review-performance`. The same navigation generator is used for the temporary review group, with unit IDs 7.2 and 7.7. Running the ordinary generator removes only directories marked as this local preview. No new route is published, no other performance lesson is activated, and no broader novel UX approval is assumed.
+
+7.2 uses the existing complete-source Run to result workbench with the current-source actual observation at the linked `inspect_result` breakpoint; the complete source is expanded, with no alternate hidden program. The independent ideal pipeline model has its own count and cycle controls, clear conceptual timing label, current stage cells and completed counter. Previous and Reset recompute conceptual state only; selection never changes or executes the actual source. Actual observations clear rather than presenting stale or terminal registers. 7.7 is a pure model with no editor, Run or worker for that lesson. The two cold configurations consume the same address list; the current computed mapping, outcome, ordered tags and eviction are displayed immediately after Next. Full model history is secondary. Previous restores the whole prefix state and Reset empties it; the two-way and direct fresh results are independently calculated, not emulator timing.
+
+Reproduce the local review build and targeted browser checks from repository root:
+```sh
+node tools/build-course.js --review-performance
+node tools/build-site.mjs
+CHAPTER7_VIEWPORT_MATRIX=1 CHROMIUM_PATH=/usr/bin/chromium npx playwright test --config=.playwright-performance-reference.config.js --workers=1 --project=desktop
+npm run build:course # removes marked local preview and restores the ordinary catalogue
+node --test tests/performance-reference-model.test.js tests/chapter7-model-fixtures.test.js tests/chapter7-authored-content.test.js tests/chapter7-actual-traces.test.js
+```
+The production conceptual snapshots are compared to the independently authored fixture implementation for every prefix/cycle. The local browser suite covers model stages, exact LRU reversals, fresh inputs, actual current-source run and edited values, source/worker nonmutation, stale/stop, draft/undo, exact export/import, saved-release offline, keyboard and eight viewport/theme profiles. Retain independent local UX review on both references before any reuse, the whole VII integrated chapter acceptance/CI/published smoke, and actual later trace-to-model integration (not claimed here). Actual proof is linked from the exact PR review handoff.
