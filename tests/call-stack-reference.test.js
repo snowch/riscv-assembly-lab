@@ -60,3 +60,19 @@ test("unknown bytes never zero; missing or gapped pause cannot invent frame, sav
  assert.equal(after.frame,null);assert.equal(after.last,null);
  assert.equal(run(pause(b,0x108,4,state(0xff0,1),trace(0x104,0x108),{activity:"reference"})).saved,null);
 });
+test("observed offset-zero store is classified only after actual linked step and matching bytes; nested reservations unwind",()=>{
+ const S=0x1300,C=0x100,sd0=(a,r)=>row(a,(r<<20)|(2<<15)|(3<<12)|0x23);
+ const build={symbols:[],disassembly:[spAdjust(C,-16),sd0(C+4,8),spAdjust(C+8,-16),sd0(C+12,10),spAdjust(C+16,16),spAdjust(C+20,16)]};
+ const s=(sp,s0,a0,zero)=>{const v=state(sp,0);v.registers.s0=String(s0);v.registers.a0=String(a0);v.stack.bytes.splice(0,8,...byteVector(zero));return v;};
+ const track=createCallStackTracker("stack-frame");
+ assert.deepEqual(decodeCallStack(sd0(C,8)),{kind:"save0",register:"s0"});
+ track(pause(build,C,1,s(S,77,2,0)));
+ const a=track(pause(build,C+4,2,s(S-16,77,2,0),trace(C,C+4)));assert.equal(a.depth,1);assert.equal(a.frame.save0,null);
+ const saved=track(pause(build,C+8,3,s(S-16,77,2,77),trace(C+4,C+8)));assert.equal(saved.frame.save0.register,"s0");assert.equal(saved.frame.save0.sourceValue,77n);
+ const deeper=track(pause(build,C+12,4,s(S-32,77,2,0),trace(C+8,C+12)));assert.equal(deeper.depth,2);assert.equal(deeper.frame.save0,null);
+ const local=track(pause(build,C+16,5,s(S-32,77,2,2),trace(C+12,C+16)));assert.equal(local.frame.save0.register,"a0");
+ const outer=track(pause(build,C+20,6,s(S-16,77,2,77),trace(C+16,C+20)));assert.equal(outer.depth,1);assert.equal(outer.frame.save0.register,"s0");assert.equal(outer.saved0.register,"a0");
+ const final=track(pause(build,C+24,7,s(S,77,2,0),trace(C+20,C+24)));assert.equal(final.depth,0);assert.equal(final.frame,null);assert.notEqual(final.saved0.address,final.slot0.address);
+ const mismatch=createCallStackTracker("stack-frame");mismatch(pause(build,C,1,s(S,77,2,0)));mismatch(pause(build,C+4,2,s(S-16,77,2,0),trace(C,C+4)));
+ assert.equal(mismatch(pause(build,C+8,3,s(S-16,77,2,76),trace(C+4,C+8))).frame.save0,null);
+});

@@ -46,3 +46,7 @@ Exact three-file pinned qualification: node tests/fixtures/chapter5-aggregate-qu
 - npm run build:course — current 82 existing routes, no generated-file changes.
 
 No learner routes activated, no viewport/keyboard/browser action evidence yet. Integrate canonical navigation and all projects after reference/technical gates; apply approved common shell, actual task-focused controls, browser mobile/desktop both themes, actual run/call/return or error evidence, accessibility, current drafts/reset/undo/export/import/offline/cancellation. Final integrated full CI and exact-head independent architect review/guarded merge and published smoke mandatory. No UNIT_READY/READY_FOR_REVIEW claim.
+
+## Subsequent approved single-file local integration
+
+Bounded #45 reference at exact 84e7ebb independently approved and hosted green. Local-only 5.1–5.5, including explicit JAL 5.4 worked/repair and actual observed s0/ra slots and ninth argument/recursive frame annotations; no new default route. See local reference and exact PR evidence. Isolated multi-object production Session build preparation exists separately; it is not learner-facing multi-file UX acceptance.

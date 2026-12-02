@@ -1,0 +1,106 @@
+{
+  "id": "keep-value-across-call",
+  "unit": "5.4",
+  "spec": "https://github.com/snowch/riscv-assembly-lab/issues/81#issuecomment-7336351158",
+  "title": "Keep a value across a call",
+  "sourceFile": "keep-value-across-call.s",
+  "exerciseFile": "keep-value-across-call-exercise.s",
+  "copy": "The caller cannot assume that a-registers or t-registers survive a call. Here the helper returns twice its argument and deliberately changes t0 and a1. Keep the original first input in s0 across that call. Because our routine itself changes s0, it must save the caller's original s0 and restore it before returning. Caller-saved means a callee is allowed to change it, not that it always does.",
+  "repairTask": "Use s0 instead of t0 to keep the original first input across the helper call; restore the original s0 before returning.",
+  "results": [
+    "s1",
+    "s0",
+    "s3"
+  ],
+  "resultLabels": [
+    "Returned value",
+    "Caller s0 restored",
+    "Stack balanced"
+  ],
+  "worked": [
+    "7",
+    "5",
+    "17"
+  ],
+  "cases": [
+    [
+      "0",
+      "9",
+      "18"
+    ],
+    [
+      "-4",
+      "2",
+      "0"
+    ],
+    [
+      "13",
+      "13",
+      "39"
+    ],
+    [
+      "5",
+      "-8",
+      "-11"
+    ],
+    [
+      "0",
+      "0",
+      "0"
+    ]
+  ],
+  "faults": [
+    {
+      "sourceFile": "keep-value-across-call-fault-temp.s",
+      "expected": [
+        "109",
+        "77",
+        "0"
+      ]
+    },
+    {
+      "sourceFile": "keep-value-across-call-fault-restore.s",
+      "expected": [
+        "17",
+        "7",
+        "0"
+      ]
+    },
+    {
+      "sourceFile": "keep-value-across-call-exercise.s",
+      "expected": [
+        "109",
+        "77",
+        "0"
+      ]
+    }
+  ],
+  "invariants": {
+    "s0": "77",
+    "s3": "0"
+  },
+  "observation": "Actual saved s0 at frame offset 0, saved ra at +8, changed s0 inside frame, actual t0/a1 after helper, historic bytes labeled after deallocation; real returned PC, sp. The explicit JAL instructions are the actual linked calls. Do not claim a saved slot or previous frame from unexecuted source; after deallocation these are historical read-only bytes.",
+  "specClarification": "https://github.com/snowch/riscv-assembly-lab/pull/89#issuecomment-7336374285",
+  "callInstructions": [
+    "jal ra,combine",
+    "jal ra,double_value"
+  ],
+  "observedFrameSlots": [
+    {
+      "offset": 0,
+      "width": 8,
+      "storedRegister": "s0",
+      "storeInstruction": "sd s0,0(sp)",
+      "restoreInstruction": "ld s0,0(sp)",
+      "contract": "Saved s0 only after actual consecutive store trace and observed bytes; no padding designation."
+    },
+    {
+      "offset": 8,
+      "width": 8,
+      "storedRegister": "ra",
+      "storeInstruction": "sd ra,8(sp)",
+      "restoreInstruction": "ld ra,8(sp)",
+      "contract": "Saved return address only after actual trace and observed bytes."
+    }
+  ]
+}
