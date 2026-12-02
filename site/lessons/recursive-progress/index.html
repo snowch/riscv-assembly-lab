@@ -94,7 +94,6 @@ count_done:
 
  <details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">a0 holds an unsigned 64-bit brightness. Complete lit_count so it returns the number of nonzero levels reached by repeatedly halving the brightness. Zero returns zero. Keep the recursive structure, the return-address save and restore, and the aligned frame. Preserve the initial sp.</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>
 
-
  <details id="lesson-c-intent" class="explanation"><summary>Compare the C intent</summary><p>The C expresses the starter’s intent. The assembly was written for this lesson.</p><div class="paired-listing"><div><h3>C intent</h3><pre>unsigned long fade_sum(unsigned long brightness) {
     if (brightness == 0) return 0;
     return brightness + fade_sum(brightness &gt;&gt; 1);

@@ -63,7 +63,6 @@ add t2, t3, t2
 
  <details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">Before your code, t0 holds an unsigned pulse count, t1 holds its unsigned scale and t2 holds an existing unsigned total. Write total + pulses * scale back to t2, keeping the low 64 bits. Preserve t0 and t1.</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>
 
-
  <details id="lesson-c-intent" class="explanation"><summary>Compare the C intent</summary><p>The C expresses the starter’s intent. The assembly was written for this lesson.</p><div class="paired-listing"><div><h3>C intent</h3><pre>unsigned long scaled_total(unsigned long pulses, unsigned long scale, unsigned long total) {
     return total + pulses * scale;
 }</pre></div><div><h3>Starter assembly</h3><pre id="c-intent-assembly">li t0, 0x100000000

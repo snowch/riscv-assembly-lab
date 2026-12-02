@@ -73,7 +73,6 @@ bltu t2, t0, again
 
  <details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">An unsigned requested limit from 0 to 8 arrives in t0. Count body visits in t2 using a post-test structure: make at least one visit, then repeat while the count is below the limit. Preserve t0.</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>
 
-
  <details id="lesson-c-intent" class="explanation"><summary>Compare the C intent</summary><p>The C expresses the starter’s intent. The assembly was written for this lesson.</p><div class="paired-listing"><div><h3>C intent</h3><pre>unsigned long post_test_visits(unsigned long limit) {
     unsigned long visits = 0;
     do {

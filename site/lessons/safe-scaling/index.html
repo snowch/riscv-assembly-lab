@@ -71,7 +71,6 @@ consumption_done:
 
  <details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">Before your code, t0 holds fuel and t1 holds distance, each an unsigned 32-bit value with upper register bits clear. Write whole fuel * 100 / distance into t2, rounding down. Return zero for zero distance. Preserve both inputs.</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>
 
-
  <details id="lesson-c-intent" class="explanation"><summary>Compare the C intent</summary><p>The C expresses the starter’s intent. The assembly was written for this lesson.</p><div class="paired-listing"><div><h3>C intent</h3><pre>unsigned long consumption(unsigned long fuel, unsigned long distance) {
     if (distance == 0) return 0;
     return fuel * 100UL / distance;

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { test } from "node:test";
-import { loadPublishedLegacyLessons, chapterFourRetiredLessons } from "../tools/course-data.js";
+import { loadLessons, loadPublishedLegacyLessons, chapterFourRetiredLessons } from "../tools/course-data.js";
 const site=new URL("../site/",import.meta.url);
 const read=path => readFile(new URL(path,site),"utf8");
 const chapterTwo=["read-bits","one-pattern-two-readings","add-subtract","carry-overflow","word-results","change-selected-bits","shift-and-sign","compare-same-bits","branch-next-pc","jump-next-pc","loop-sum","multiply-halves","divide-and-remainder","decimal-digit-counter"];
@@ -44,4 +44,22 @@ test("the canonical course catalogue contains ordered Chapters I, II, IV and eve
     assert.match(footer,index===0?/href="..\/..\/"/:new RegExp(`href="../${catalogue[index-1].id}/"`));
     assert.match(footer,index===catalogue.length-1?/href="..\/..\/"/:new RegExp(`href="../${catalogue[index+1].id}/"`));
   }
+});
+
+test("retired mapped routes are not active pages, aliases or links; technical corpus retained",async()=>{
+ const retired=Object.keys(chapterFourRetiredLessons);
+ const fixture=await loadLessons();
+ assert.equal(fixture.length,60);
+ for(const id of retired)assert.ok(fixture.some(l=>l.id===id),id);
+ const files=await readdir(site,{recursive:true,withFileTypes:true});
+ const retiredHref=new RegExp('href="[^"]*\\/(?:'+retired.join('|')+')\\/');
+ for(const f of files.filter(x=>x.isFile()&&x.name.endsWith(".html"))){
+  const html=await readFile(new URL("file://"+f.parentPath+"/"+f.name),"utf8");
+  assert.doesNotMatch(html,retiredHref,f.name);
+ }
+ const playground=await read("playground/index.html");
+ assert.match(playground,/href="..\/lessons\/array-indexing\/"/);
+ const guard=await read("lessons/alignment-and-target-behavior/index.html");
+ assert.doesNotMatch(guard,/data-chapter-draft="guard"|Inaccessible guest guard experiment/);
+ assert.match(guard,/In Chapter XI, lesson 11.7/);
 });

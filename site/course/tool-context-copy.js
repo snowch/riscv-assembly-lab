@@ -136,7 +136,7 @@ export default {
     "preparation": [
       {
         "label": "Array addresses and memory loads",
-        "href": "../lessons/array-addresses/"
+        "href": "../lessons/array-indexing/"
       },
       {
         "label": "Calls and returns",

@@ -121,3 +121,11 @@ placeholder are distinct. For 2.11, inspect the wrong huge-count draft
 only through the first manual branch, stop, and use finite wrong cases or
 repair before completing. Actual shift count is from linked Step evidence,
 not elapsed wall time. 4.7 adds the specified UTF-8 byte-count case.
+
+Canonical candidate supersedes the local-only build flags after architect
+#73/7339860063. The normal generated catalogue contains all nine IV routes
+and the 2.11 early-zero follow-up; the ten mapped superseded learner routes
+have no current alias. The earlier review commands/evidence remain
+historical. Canonical IV action/reference tests now run in the full browser
+suite, including package-backed offline checks; the 4.4 bridge is text only
+and the required actual accessibility experiment remains in XI.

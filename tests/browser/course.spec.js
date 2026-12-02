@@ -16,7 +16,7 @@ const go = async (page, id) => {
   await expect(page.locator("#run")).toBeEnabled();
 };
 
-test("every published lesson has readable, connected course views in both themes", async ({
+test("every still-active legacy lesson has readable, connected course views in both themes", async ({
   page,
 }) => {
   test.setTimeout(180000);

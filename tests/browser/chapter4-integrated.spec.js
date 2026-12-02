@@ -390,4 +390,14 @@ test("4.4 canonical bridge distinguishes alignment, bounds, accessibility withou
  await expect(p.locator("body")).not.toContainText("Inaccessible guest guard experiment");
  // Use only the existing normal in-object baseline.
  await resultRun(p);await regs(p,{t3:0,t2:"0x100f0e0d0c0b0a09"});await finish(p);
+ if(info.project.name==="desktop"){
+  for(const width of [360,768,1024,1440])for(const theme of ["light","dark"]){
+   await p.setViewportSize({width,height:width===360?800:1000});await setTheme(p,theme);
+   await bridge.scrollIntoViewIfNeeded();
+   const g=await bridge.evaluate(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:innerWidth,overflow:document.documentElement.scrollWidth-innerWidth};});
+   expect(g.left).toBeGreaterThanOrEqual(0);expect(g.right).toBeLessThanOrEqual(g.width);expect(g.overflow).toBeLessThanOrEqual(0);
+   console.log("IV44_BRIDGE_GEOMETRY",JSON.stringify({width,theme,...g}));
+   await p.screenshot({path:`.artifacts/chapter4-4-4-bridge-${width}-${theme}.png`});
+  }
+ }
 });

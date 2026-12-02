@@ -29,3 +29,14 @@ Opening actual feedback distinguishes an observed destination write from a chang
 
 ### Chapter II reference reuse
 The already-approved integer arithmetic, bit, branch, jump and loop activities use the same adjacent source/action/actual live summary as the opening reference. The normal worked activity starts at its specified linked instruction; the independent result-only drafts use actual Run to result, while branch/loop/step-specific drafts keep their genuine stepping task. Manual breakpoint selection remains in Tools. Expanded operand, register, path, jump, product and quotient/remainder details remain the existing real observations; the editor never reorders behind a result panel. The digit-counter task uses complete editable source and a real checkpoint, not an automatic correctness claim. Do not infer results from expected values. This coherent batch is a pending integrated review, not permission to propagate novel UX.
+
+Chapter IV canonical activation follows the independently approved #44
+reference and architect #73/7339860063. Use complete visible programs,
+the existing adjacent actual result/Step shell, and only captured current
+bytes/registers. A text distinction after 4.4's normal-data and guarded
+repair activities separates alignment, object bounds and accessibility;
+it is not a predicted fault or new experiment. The actual inaccessible-page
+investigation is a required later 11.7 activity, not accepted or retired by
+IV. No duplicate canonical route or old-route alias; preserve the approved
+objective mappings and technical fixtures in the ledger. Keep independent
+current-head chapter review and published replacement verification.
