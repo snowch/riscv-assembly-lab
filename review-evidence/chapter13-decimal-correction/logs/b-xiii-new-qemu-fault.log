@@ -1,0 +1,8 @@
+riscv32-pico-elf-gcc (g40a0c160a) 16.1.0
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+Current assembly SHA256:
+1559dcaec9e4c36e50712c07b6b94574a5c567094a8193dcfda6b243cf12e4d8  /tmp/xiii-cpu-bundle-HPwXuj/project/lab.S
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/xiii-cpu-bundle-HPwXuj/current-fault/reference.elf has a LOAD segment with RWX permissions
+4dc8c0a49dad12eb63c1f7913a6c5953c8644738619713d3c19371b69ec00d21  /tmp/xiii-cpu-bundle-HPwXuj/current-fault/reference.elf
+Actual reference FAILED (status 1); no successful current check
+actual fault as current status=1

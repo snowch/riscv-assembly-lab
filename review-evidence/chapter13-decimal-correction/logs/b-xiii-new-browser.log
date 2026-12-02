@@ -1,0 +1,23 @@
+
+Running 6 tests using 1 worker
+
+(node:1027366) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1027366) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [phone] › tests/browser/program-transfer.spec.js:82:1 › transfer the actual lesson file, observe the project and persist a separate edited copy (18.0s)
+  ✓  2 [phone] › tests/browser/program-transfer.spec.js:158:1 › import dismissal restores focus without interrupting a new source edit (1.9s)
+(node:1027876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1027876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [phone] › tests/browser/program-transfer.spec.js:82:1 › transfer the actual lesson file, observe the project and persist a separate edited copy (17.0s)
+  ✓  4 [phone] › tests/browser/program-transfer.spec.js:158:1 › import dismissal restores focus without interrupting a new source edit (1.8s)
+(node:1028426) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1028426) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [phone] › tests/browser/program-transfer.spec.js:82:1 › transfer the actual lesson file, observe the project and persist a separate edited copy (17.0s)
+  ✓  6 [phone] › tests/browser/program-transfer.spec.js:158:1 › import dismissal restores focus without interrupting a new source edit (2.1s)
+
+  6 passed (1.0m)

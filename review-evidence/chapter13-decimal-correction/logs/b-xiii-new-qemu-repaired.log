@@ -1,0 +1,16 @@
+riscv32-pico-elf-gcc (g40a0c160a) 16.1.0
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+Current assembly SHA256:
+d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f  /tmp/xiii-cpu-bundle-HPwXuj/project/lab.S
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/xiii-cpu-bundle-HPwXuj/current-repaired/reference.elf has a LOAD segment with RWX permissions
+5b913efd1b9f9609a1e13f0a9af91054abbbd571a1f1fca7f0eddf36d2159a7b  /tmp/xiii-cpu-bundle-HPwXuj/current-repaired/reference.elf
+Actual current assembly: all seven values plus independent null,count0 / explicit zero variants: pointer/byte/NUL/guard/ABI checks PASS
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/xiii-cpu-bundle-HPwXuj/current-repaired/wrong.elf has a LOAD segment with RWX permissions
+8632ec219f466822f8f236105caa665a0684035743d4d1e8a9b85aeae0ab6036  /tmp/xiii-cpu-bundle-HPwXuj/current-repaired/wrong.elf
+Actual wrong zero-loop correctly fails positive checks (status 1)
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/xiii-cpu-bundle-HPwXuj/current-repaired/fault-observation.elf has a LOAD segment with RWX permissions
+0fdffec35e8466a8dacca9f59a44c9e9d2b215d46018639008dead100306e4c5  /tmp/xiii-cpu-bundle-HPwXuj/current-repaired/fault-observation.elf
+Actual fault observation: zero returns out+10 pointing to empty string; six other values and both zero entry paths checked, guards/ABI preserved
+/workspace/scratch/pico64/toolchain/riscv32-pico-elf/bin/ld: warning: /tmp/xiii-cpu-bundle-HPwXuj/current-repaired/repair.elf has a LOAD segment with RWX permissions
+68d0a84f92787c91e03c01f26f27d039e491a59f362c48493ef5c6d32940e495  /tmp/xiii-cpu-bundle-HPwXuj/current-repaired/repair.elf
+Actual complete repair: all seven positive values plus both zero entry paths PASS

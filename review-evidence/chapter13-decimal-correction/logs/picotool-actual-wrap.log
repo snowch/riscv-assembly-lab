@@ -1,0 +1,34 @@
+File /tmp/b-xiii-current-verify-1796174330/rv32-sum-decimal-zero/lab.uf2 family
+ID 'rp2350-riscv':
+
+Program Information
+ name:                lab
+ features:            USB stdin / stdout
+ binary start:        0x10000000
+ binary end:          0x100094f0
+ target chip:         RP2350
+ image type:          RISC-V
+
+Fixed Pin Information
+ none
+
+Build Information
+ sdk version:         2.3.1
+ pico_board:          pico2
+ boot2_name:          boot2_w25q080
+ build date:          Sep  4 2026
+ build attributes:    Release
+
+Metadata Block 1
+ address:             0x10000014
+ next block address:  0x100094dc
+ block type:          image def
+ target chip:         RP2350
+ image type:          RISC-V
+ extra security:      not enabled
+ entry point:         EP 0x10000036, SP 0x20082000
+
+Metadata Block 2
+ address:             0x100094dc
+ next block address:  0x10000014
+ block type:          ignored
