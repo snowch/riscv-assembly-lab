@@ -22,7 +22,7 @@ async function find(page, name) {
 test("reference explains syntax, actual recordings, memory, pseudo expansion and program headers", async ({
   page,
 }) => {
-  await page.goto("/lessons/addition/");
+  await page.goto("/lessons/add-subtract/");
   await page.locator("#open-reference").click();
   await expect(page.locator("#reference-search")).toBeFocused();
   await expect(page.locator("#reference-scope")).toHaveValue("lesson");
@@ -77,10 +77,10 @@ test("reference explains syntax, actual recordings, memory, pseudo expansion and
 test("reference preserves paused execution, edited source, prediction, calculator work and page position", async ({
   page,
 }) => {
-  await page.goto("/lessons/addition/");
-  await fillSource(page, "li t0, 19\nli t1, 23\nadd t2, t0, t1");
-  await page.locator("#prediction").fill("42");
-  await page.locator("#step").click();
+  await page.goto("/lessons/add-subtract/");
+  const starter=await page.locator("#source").inputValue();
+  await fillSource(page,starter.replace("li t0, 7","li t0, 19").replace("li t1, 5","li t1, 23"));
+  await page.locator("#debug").click();
   await expect(page.locator("#state-badge")).toHaveText("Paused", {
     timeout: 45000,
   });
@@ -96,7 +96,10 @@ test("reference preserves paused execution, edited source, prediction, calculato
   await expect(page.locator("#instruction-reference")).not.toBeVisible();
   await expect(page.locator("#open-reference")).toBeFocused();
   await expect(page.locator("#source")).toHaveValue(source);
-  await expect(page.locator("#prediction")).toHaveValue("42");
+  // Full-source prediction is based on actual paused operands, not the retired fragment prediction form.
+  await expect(page.locator("#t0-decimal")).toHaveText("19");
+  await expect(page.locator("#t1-decimal")).toHaveText("23");
+  await expect(page.locator("#chapter-start-breakpoint")).toBeChecked();
   await expect(page.locator("#step-location")).toHaveText(pc);
   expect(await page.evaluate(() => scrollY)).toBe(position);
   await page.locator("#open-calculator").click();
@@ -107,10 +110,12 @@ test("reference preserves paused execution, edited source, prediction, calculato
   await page.locator("#open-calculator").click();
   await expect(page.locator("#calc-a")).toHaveValue("0xff");
   await page.locator("#close-calculator").click();
-  await page.locator("#continue").click();
+  await page.locator("#step").click();
   await expect(page.locator("#t2-decimal")).toHaveText("42", {
     timeout: 45000,
   });
+  await page.locator("#continue").click();
+  await expect(page.locator("#state-badge")).toHaveText("Finished", {timeout:45000});
 });
 
 test("reference works across routes and actual themes with readable keyboard controls", async ({
@@ -188,7 +193,7 @@ test("failed example download leaves syntax available and can recover", async ({
       ? route.fulfill({ status: 503, body: "Unavailable" })
       : route.continue(),
   );
-  await page.goto("/lessons/addition/");
+  await page.goto("/lessons/add-subtract/");
   await page.locator("#open-reference").click();
   const entry = await find(page, "addi");
   await expect(entry).toContainText("from -2048 to 2047");
