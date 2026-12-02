@@ -1,3 +1,4 @@
+import { mountBaremetalReference } from "./baremetal-reference.js";
 import { mountFetchModel } from "./fetch-observation.js";
 import { mountLoopDecode } from "./loop-decode-observation.js";
 import { mountPseudoLink } from "./pseudo-link-observation.js";
@@ -63,6 +64,7 @@ const encodingObserver = lesson.encodingMode ? mountEncoding(document.getElement
 const loopDecodeObserver=lesson.loopTrace?mountLoopDecode(document.getElementById("number-observation"),lesson):null;
 const fetchObserver=lesson.fetchModel?mountFetchModel(document.getElementById("number-observation"),lesson):null;
 const pseudoObserver=lesson.inspectObject?mountPseudoLink(document.getElementById("number-observation"),lesson):null;
+const baremetalObserver=lesson.baremetalReference?mountBaremetalReference(document.getElementById("number-observation"),lesson):null;
 const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference && !lesson.encodingMode && !lesson.inspectObject && !lesson.fetchModel && !lesson.loopTrace ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
 const openingStep = lesson.referenceComposition && (machineLesson || instructionLesson || programStructure) ? createOpeningStepObserver(lesson.id) : null;
 const controller = createWorkbench(lesson, {
@@ -79,7 +81,8 @@ const controller = createWorkbench(lesson, {
     openingStep?.(view);
     renderAdd?.(view);
     if (objectiveObserver(view)) return;
-    if (loopDecodeObserver) loopDecodeObserver(view);
+    if (baremetalObserver) baremetalObserver(view);
+    else if (loopDecodeObserver) loopDecodeObserver(view);
     else if (fetchObserver) fetchObserver(view);
     else if (pseudoObserver) pseudoObserver(view);
     else if (encodingObserver) encodingObserver(view);
@@ -97,7 +100,7 @@ const controller = createWorkbench(lesson, {
 
 layout.bindPin(controller.togglePin);
 layout.bindWorkspaceClose(controller.closeWorkspace);
-manager = mountProjects(projectConfig, { layout, controller, lesson });
+if(!lesson.projectReference)manager = mountProjects(projectConfig, { layout, controller, lesson });
 
 if (lesson.module === "debugging") layout.select("debugger");
 else if (requiredMemory) layout.select("memory");

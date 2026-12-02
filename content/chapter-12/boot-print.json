@@ -1,0 +1,88 @@
+{
+  "id": "boot-print",
+  "module": "chapter-12",
+  "title": "Boot and print",
+  "summary": "An OS normally sets up a process and provides services. This program starts without an OS and writes directly to a device. The platform boot ROM transfers control to the ELF entry; it is not the CPU's reset address.",
+  "before": [
+    "An OS normally sets up a process and provides services. This program starts without an OS and writes directly to a device. The platform boot ROM transfers control to the ELF entry; it is not the CPU's reset address.",
+    "UART line status bit 5 means transmit holding register empty, not physical transmission complete."
+  ],
+  "experiment": {
+    "task": "Edit the visible message and compare exact real UART bytes, current PC, and aligned stack.",
+    "hint": "An empty message still reaches the checkpoint; park is not process exit."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "observe": [
+    "s0",
+    "s1",
+    "sp"
+  ],
+  "result": "s0",
+  "firstRun": "Run only in qualified bare-metal target; show actual ELF entry, boot handoff and serial adjacent, boot trace/map by disclosure.",
+  "firstObservation": "Expected real Hello, UART! newline (13 bytes), s0=msg_end and 16-byte aligned stack.",
+  "projects": {
+    "starter": {
+      "folder": "boot-print",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 1,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "--no-relax -T lab.ld",
+        "command": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic",
+        "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
+        "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
+      },
+      "gate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit."
+    }
+  },
+  "integrationGate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit.",
+  "cases": [
+    [
+      "Hello, UART!\n",
+      13
+    ],
+    [
+      "A\n",
+      2
+    ],
+    [
+      "",
+      0
+    ],
+    [
+      "RV64\n",
+      5
+    ],
+    [
+      "0x41 0x0a",
+      2
+    ]
+  ],
+  "caseColumns": [
+    "Message",
+    "Expected serial byte count"
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V privileged architecture",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "QEMU RISC-V virt platform",
+      "url": "https://www.qemu.org/docs/master/system/riscv/virt.html"
+    }
+  ]
+}

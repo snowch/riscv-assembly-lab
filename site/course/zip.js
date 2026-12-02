@@ -51,3 +51,40 @@ export function sourceZip(files) {
   e.setUint32(16, position, true);
   return new Blob([...chunks, ...directory, end], { type: "application/zip" });
 }
+
+// Read exactly the bounded, uncompressed source archives this writer emits.
+// Never extract to a filesystem; the caller validates the selected project's
+// filename set before replacing any draft.
+export async function readSourceZip(blob) {
+  if (!blob || blob.size < 22 || blob.size > 600000)
+    throw new Error("Choose a source ZIP exported by this project (at most 600 KB).");
+  const bytes = new Uint8Array(await blob.arrayBuffer()), v = new DataView(bytes.buffer);
+  const u16 = p => v.getUint16(p,true), u32 = p => v.getUint32(p,true);
+  const end = bytes.length-22;
+  if (u32(end)!==0x06054b50 || u16(end+4)||u16(end+6)||u16(end+20))
+    throw new Error("Expected a plain exported source ZIP.");
+  const count=u16(end+10), directory=u32(end+16);
+  if (count<2||count>8||u16(end+8)!==count||directory+u32(end+12)!==end)
+    throw new Error("Invalid or unsupported source archive directory.");
+  const decode=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}), files=Object.create(null);
+  let p=0,d=directory;
+  for(let i=0;i<count;i++){
+    if(p+30>directory||d+46>end||u32(p)!==0x04034b50||u32(d)!==0x02014b50||
+       u16(p+6)||u16(p+8)||u16(p+28)||u16(d+8)||u16(d+10)||u16(d+30)||u16(d+32)||
+       u32(d+42)!==p)throw new Error("Only plain, uncompressed exported sources are supported.");
+    const n=u16(p+26), size=u32(p+18),start=p+30+n,finish=start+size;
+    if(!n||n>80||size>65536||finish>directory||u32(p+22)!==size||
+       d+46+n>end||u16(d+28)!==n||u32(d+20)!==size||u32(d+24)!==size||
+       u32(d+16)!==u32(p+14))throw new Error("Invalid source archive entry.");
+    const name=decode.decode(bytes.subarray(p+30,start));
+    if(!/^[a-zA-Z0-9_-]+\.(?:s|c|ld)$/.test(name)||Object.hasOwn(files,name)||
+       decode.decode(bytes.subarray(d+46,d+46+n))!==name)
+      throw new Error("Source filenames must be unique simple .s, .c or .ld names.");
+    const data=bytes.subarray(start,finish);
+    if(crc32(data)!==u32(p+14))throw new Error("Source archive checksum mismatch.");
+    files[name]=decode.decode(data);
+    p=finish;d+=46+n;
+  }
+  if(p!==directory||d!==end)throw new Error("Unexpected bytes in source archive.");
+  return files;
+}

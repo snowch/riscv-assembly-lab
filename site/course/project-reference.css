@@ -1,0 +1,10 @@
+/* Local explicit-file reference reuses the shared adjacent action row. */
+.project-file-control{display:flex;align-items:center;gap:6px;min-width:0;font-size:.82rem}
+.project-file-control select{max-width:min(38vw,180px);min-width:0;padding:4px 6px;font:inherit}
+.project-reference-observation{min-width:0}
+.project-reference-observation p,.project-reference-observation li{overflow-wrap:anywhere}
+.project-reference-observation pre{max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
+.reference-workbench:has(.project-reference-observation)[data-reference-shell="result"]:not([data-reference-paused="true"]) .build-toolbar #debug{display:inline-flex!important}
+.reference-workbench:has(.project-reference-observation)[data-reference-shell="step"]:not([data-reference-paused="true"]):not([data-tools-open="true"]) #step{display:none!important}
+.reference-workbench:has(.project-reference-observation)[data-reference-shell="step"][data-reference-paused="true"]:not([data-tools-open="true"]) #debug{display:none!important}
+@media(max-width:600px){.reference-workbench:has(.project-reference-observation) #project-language{display:none}.reference-workbench:has(.project-reference-observation) .panel-heading{gap:4px}.project-file-control select{max-width:130px}}

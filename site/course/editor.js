@@ -207,6 +207,8 @@ export function createSourceEditor(
   } = {},
 ) {
   const readOnly = new Compartment();
+  const languageSupport=new Compartment(), editorPresentation=new Compartment(), sourceAttributes=new Compartment();
+  let activeLanguage=language,activeLabel=textarea.getAttribute("aria-label")??"Lesson source";
   const setDebug = StateEffect.define();
   let alive = true,
     lastReadOnly = false,
@@ -342,7 +344,7 @@ export function createSourceEditor(
     search({ top: false }),
     highlightSelectionMatches(),
     syntaxHighlighting(highlighting),
-    language === "c" ? cpp() : assembly,
+    languageSupport.of(language === "c" ? cpp() : assembly),
     language === "c" || !breakpoints ? lineNumbers() : breakpointGutter,
     keymap.of([
       ...searchKeymap,
@@ -367,10 +369,8 @@ export function createSourceEditor(
     readOnly.of([EditorState.readOnly.of(false), EditorView.editable.of(true)]),
     debugField,
     editorTheme,
-    EditorView.editorAttributes.of({
-      class: `source-code-editor language-${language}`,
-    }),
-    EditorView.contentAttributes.of(attributes),
+    editorPresentation.of(EditorView.editorAttributes.of({class:`source-code-editor language-${language}`})),
+    sourceAttributes.of(EditorView.contentAttributes.of(attributes)),
     EditorView.updateListener.of((update) => {
       if (foldRegions && foldedRanges(update.startState) !== foldedRanges(update.state))
         queueMicrotask(() => { if (alive) onFoldsChanged(); });
@@ -385,7 +385,15 @@ export function createSourceEditor(
       }
     }),
   ];
-  const makeState = (doc) => EditorState.create({ doc, extensions });
+  const projectLanguageEffects=()=>[
+    languageSupport.reconfigure(activeLanguage==="ld"?[]:activeLanguage==="c"?cpp():assembly),
+    editorPresentation.reconfigure(EditorView.editorAttributes.of({class:`source-code-editor language-${activeLanguage}`})),
+    sourceAttributes.reconfigure(EditorView.contentAttributes.of({...attributes,"aria-label":activeLabel})),
+  ];
+  const makeState = (doc) => {
+    const state=EditorState.create({doc,extensions});
+    return activeLanguage===language&&activeLabel===attributes["aria-label"]?state:state.update({effects:projectLanguageEffects()}).state;
+  };
   const view = new EditorView({ state: makeState(textarea.value) });
   textarea.after(view.dom);
   function exposeBreakpoints() {
@@ -417,6 +425,12 @@ export function createSourceEditor(
             EditorView.editable.of(false),
           ]),
         });
+    },
+    setLanguage(next,label){
+      // Project mode uses noninteractive line numbers in both languages.
+      if(breakpoints)throw new Error("File language switching requires a project editor.");
+      activeLanguage=next;activeLabel=label;
+      view.dispatch({effects:projectLanguageEffects()});
     },
     get draftState() {
       return view.state;
