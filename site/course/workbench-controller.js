@@ -159,10 +159,17 @@ export function createWorkbench(
     $("open-broken-sum").disabled = !independentAttempted || broken;
     $("broken-sum-availability").hidden = independentAttempted;
   }
+  function referenceActivityShell() {
+    if (!curriculum || !lesson.referenceComposition) return lesson.referenceShell;
+    if (isIndependent()) return activity === "broken-sum" ? "step" : "result";
+    if (isChapterDraft() && lesson.arithmeticMode && activity !== "explore")
+      return lesson.chapterDrafts[activity]?.startAtBranch ? "step" : "result";
+    return lesson.referenceShell;
+  }
   function updateChapterDraft() {
     const controls = $("chapter-draft-controls");
     if (!controls) return;
-    controls.hidden = !isChapterDraft() || (lesson.referenceComposition && lesson.referenceShell === "result" && activity === "explore");
+    controls.hidden = !isChapterDraft() || (lesson.referenceComposition && (lesson.referenceShell === "result" || lesson.arithmeticMode) && activity === "explore");
     if ($("chapter-manual-breakpoint")) $("chapter-manual-breakpoint").hidden = !isChapterDraft();
     if (!isChapterDraft()) return;
     const task = $("chapter-active-task");
@@ -399,14 +406,16 @@ export function createWorkbench(
     }
     // The separate broken-sum activity teaches stepping, not the primary
     // independent result check. Reuse the same approved step action row.
-    if (curriculum && isIndependent() && lesson.referenceComposition) {
-      $("workbench").dataset.referenceShell = activity === "broken-sum" ? "step" : "result";
-      $("workbench").dataset.referenceStart = activity === "broken-sum" ? "step" : "run";
+    if (curriculum && lesson.referenceComposition && (isIndependent() || (isChapterDraft() && lesson.arithmeticMode))) {
+      const shell = referenceActivityShell();
+      $("workbench").dataset.referenceShell = shell;
+      $("workbench").dataset.referenceStart = shell === "step" ? (isIndependent() ? "step" : "debug") : "run";
     }
     const referenceStep = curriculum && $("workbench").dataset.referenceShell === "step";
     $("workbench").dataset.referencePaused=String(Boolean(paused || stepInFlight));
     $("workbench").dataset.referenceActive=String(curriculum);
-    if($("workbench").dataset.referenceShell==="result")$("run").textContent=curriculum&&lesson.referenceShell==="result"?"Run to result":"Build & Run";
+    if($("workbench").dataset.referenceShell==="result")$("run").textContent=curriculum?"Run to result":"Build & Run";
+    else if(curriculum&&lesson.referenceComposition&&lesson.arithmeticMode)$("run").textContent="Build & Run";
     if(referenceStep){
       const primary=paused||stepInFlight||$("workbench").dataset.referenceStart==="step"?"step":"debug";
       for(const id of ["run","debug","step"])$(id).classList.toggle("primary",id===primary);
@@ -437,7 +446,7 @@ export function createWorkbench(
     source.readOnly = batch;
     if (isIndependent()) $("independent-breakpoint").disabled = busy || batch;
     if (isChapterDraft()) {
-      $("chapter-breakpoint").disabled = busy || batch || (lesson.referenceShell === "result" && resultRun && paused);
+      $("chapter-breakpoint").disabled = busy || batch || (referenceActivityShell() === "result" && resultRun && paused);
       if ($("chapter-start-breakpoint")) $("chapter-start-breakpoint").disabled = busy || batch;
     }
     if ($("prediction")) $("prediction").readOnly = busy || paused || batch;
@@ -1195,7 +1204,9 @@ export function createWorkbench(
     if (retainStepFocus) stepInFlight = "start";
     runOnce({ debug, startAtBreakpoint, requireResult }).catch(() => {});
   }
-  $("run").addEventListener("click", () => curriculum&&lesson.referenceShell==="result"?startRun(true,true,true):startRun());
+  // The independent broken-sum draft has a Step shell, but its optional
+  // Tools Run to result must still resolve the actual inspect_result label.
+  $("run").addEventListener("click", () => curriculum&&(isIndependent()||referenceActivityShell()==="result")?startRun(true,true,true):startRun());
   $("debug").addEventListener("click", () => {
     if (!isChapterDraft() && !["program-structure", "add-inside-processor", focusLessonId, independentProgramId].includes(lesson.id)) workbench.inspect("debugger");
     startRun(true, true);
@@ -1503,7 +1514,7 @@ export function createWorkbench(
       updateChapterDraft();
       clearState();
       completeSource();
-      status(isChapterDraft() ? draftLabel()+ (lesson.referenceShell === "result" ? " draft opened. Choose Run to result." : " draft opened. Start debugging at the selected breakpoint.") : next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
+      status(isChapterDraft() ? draftLabel()+ (referenceActivityShell() === "result" ? " draft opened. Choose Run to result." : " draft opened. Start debugging at the selected breakpoint.") : next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
       controls();
     });
     source.focus();
@@ -1513,7 +1524,7 @@ export function createWorkbench(
     if (isIndependent()) session.setBreakpoints(selectedBreakpoints());
   });
   $("chapter-breakpoint")?.addEventListener("change", () => {
-    if (isChapterDraft()) { if (!resultRun || lesson.referenceShell !== "result") session.setBreakpoints(selectedBreakpoints()); publishView(); }
+    if (isChapterDraft()) { if (!resultRun || referenceActivityShell() !== "result") session.setBreakpoints(selectedBreakpoints()); publishView(); }
   });
   $("chapter-start-breakpoint")?.addEventListener("change", () => {
     if (isChapterDraft()) { session.setBreakpoints(selectedBreakpoints()); publishView(); }
