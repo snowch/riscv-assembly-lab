@@ -59,6 +59,26 @@ for(const viewport of viewports){
   const crop=(name,locator)=>locator.screenshot({path:".artifacts/loop/"+label+"-"+info.project.name+"-"+name+".png"});
   await page.goto(route);if(viewport)await setTheme(page,viewport.theme);
   await expect(id(page,"source")).toHaveValue(starter);
+  await expect(page.locator(".source-fold-placeholder")).toHaveCount(0);
+  await expect(page.locator(".reference-introduction-copy")).toHaveText("This loop should add t1 to t2 exactly t0 times, starting at zero. One arithmetic instruction is wrong.");
+  await expect(page.getByText("Start debugging at loop. Predict the next instruction’s effect, step, then compare the actual registers and PC. Trace one iteration and the final branch; repair and repeat.",{exact:true})).toBeVisible();
+  const explanation=page.locator('[aria-labelledby="explanation-heading"] > p');
+  await expect(explanation.nth(0)).toHaveText("Use counts from 0 to 20 and signed increments from −2048 to 2047. The loop may consume t0 but must preserve t1. At inspect_result, t0 must be zero and t2 must hold the low 64 bits of count × increment. Repair only the arithmetic instruction; do not replace the loop with multiplication.");
+  await expect(explanation.nth(1)).toHaveText("Before consulting the decoder, predict each actual linked instruction’s operation, format, register fields, signed immediate (if any), destination (if any) and next PC. Record the actual register transitions and PCs in chronological order. Rebuild after your repair and repeat the trace.");
+  await expect(explanation.nth(2)).toContainText("expected loop-region count is calculated as 4N+1");
+  await expect(id(page,"loop-after-attempt")).toBeHidden();
+  await page.evaluate(()=>scrollTo(0,0));
+  const initial=await page.evaluate(()=>{
+   const rect=selector=>document.querySelector(selector).getBoundingClientRect(),heading=rect(".editor-panel .panel-heading"),editor=rect("#source-editor"),action=rect(".build-toolbar");
+   const lines=[...document.querySelectorAll(".cm-line")].filter(n=>{const r=n.getBoundingClientRect();return n.textContent.trim()&&r.top>=Math.max(editor.top,0)&&r.bottom<=Math.min(innerHeight,editor.bottom)}).length;
+   const title=rect("h1"),contract=rect('[aria-labelledby="explanation-heading"]'),fresh=rect("#experiment");
+   return {width:innerWidth,height:innerHeight,scrollY,header:heading.height,headingVisible:heading.top>=0&&heading.bottom<=innerHeight,editor:editor.height,editorTop:editor.top,sourceActionGap:action.top-editor.bottom,overflow:document.documentElement.scrollWidth-innerWidth,lines,titleVisible:title.top>=0&&title.bottom<=innerHeight,contractAfterEditor:contract.top>=editor.bottom&&contract.bottom<=fresh.top};
+  });
+  expect(initial.scrollY).toBe(0);expect(initial.header).toBeLessThanOrEqual(56);expect(initial.headingVisible).toBe(true);
+  expect(initial.titleVisible).toBe(true);expect(initial.contractAfterEditor).toBe(true);
+  expect(initial.lines).toBeGreaterThanOrEqual(initial.width===360?1:3);
+  expect(Math.abs(initial.sourceActionGap)).toBeLessThanOrEqual(16);expect(initial.overflow).toBeLessThanOrEqual(0);
+  await capture("initial");
   await start(page);
   const P=await pc(page);
   const before=await workerState(page),saved=await page.evaluate(()=>window.riscvWorkbench.readingSnapshot());
@@ -98,6 +118,7 @@ for(const viewport of viewports){
   }
   await expect(rows(page)).toHaveCount(13);
   await expect(id(page,"loop-trace-count")).toHaveText("13 captured loop-region steps");
+  await expect(result(page)).toContainText("t0 = 0 · t1 = 4 · t2 = -12 · x0 = 0");
   await expect(result(page)).toContainText("t2 = -12");
   expect(await pc(page)).toBe(P+16n);
   await page.getByRole("link",{name:"Actual trace",exact:true}).press("Enter");
@@ -135,7 +156,7 @@ for(const viewport of viewports){
   expect(geometry.overflow).toBeLessThanOrEqual(0);
   await page.getByRole("link",{name:"Actual trace",exact:true}).press("Enter");await capture("repaired-trace");
   await crop("repaired-rows",rows(page).nth(1));
-  console.log("LOOP",JSON.stringify({label,geometry,loop:hex(newP),faulty:13,repaired:13,result:12}));
+  console.log("LOOP",JSON.stringify({label,initial,geometry,loop:hex(newP),faultyHeads,repairedHeads,faulty:13,repaired:13,result:12}));
  });
 }
 

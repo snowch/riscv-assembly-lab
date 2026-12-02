@@ -33,11 +33,13 @@
     "includeResult": true
   },
   "before": [
-    "The program should add the increment in t1 to t2 exactly t0 times, starting at zero. It supports counts 0 through 20 and signed increments from \u22122048 to 2047. It may consume t0, but must preserve t1. At inspect_result, t0 must be zero and t2 must hold the low 64 bits of the product. The current program has one incorrect arithmetic instruction. Do not replace the loop with multiplication."
+    "This loop should add t1 to t2 exactly t0 times, starting at zero. One arithmetic instruction is wrong."
   ],
-  "firstRun": "Start debugging at loop. Before consulting the decoder, predict operation, format, register fields, signed immediate (if any), destination and next PC for each actual linked word. Step the faulty program and record actual register transitions and PCs in chronological order. Trace at least one complete iteration and the final branch. Repair only the arithmetic instruction, rebuild and repeat.",
+  "firstRun": "Start debugging at loop. Predict the next instruction\u2019s effect, step, then compare the actual registers and PC. Trace one iteration and the final branch; repair and repeat.",
   "firstObservation": "Record the actual loop-head t0 and t2 before each branch, each observed change and the actual next PC. At inspect_result t0 must be zero, t1 unchanged and t2 must meet the product contract; compare the faulty and repaired runs. Continue to actual exit; stdout is normally empty.",
   "explanation": [
+    "Use counts from 0 to 20 and signed increments from \u22122048 to 2047. The loop may consume t0 but must preserve t1. At inspect_result, t0 must be zero and t2 must hold the low 64 bits of count \u00d7 increment. Repair only the arithmetic instruction; do not replace the loop with multiplication.",
+    "Before consulting the decoder, predict each actual linked instruction\u2019s operation, format, register fields, signed immediate (if any), destination (if any) and next PC. Record the actual register transitions and PCs in chronological order. Rebuild after your repair and repeat the trace.",
     "A trace records real steps and repeated PCs in order. The expected loop-region count is calculated as 4N+1, excluding startup and exit. For the default N=3 it is 13. If you Continue instead of stepping, the skipped intermediate instructions are unobserved; do not infer a captured trace or hardware cycle count from the formula.",
     "An actual run with zero count or zero increment can pass even with defective SUB; multiple independent cases are needed. Compare exact linked words and each real final state. Explain why register readings are architectural observations, not hardware model cycles."
   ],
