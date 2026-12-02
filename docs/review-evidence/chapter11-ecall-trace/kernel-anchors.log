@@ -1,0 +1,289 @@
+4a0a1555faa8160bf5e445cbb95af73d6cff28f1a45257db98e30417dc4507af  site/images/kernel
+cd7b6dea1a60592e8d50905b72ec791f72730fd7d33de926b8be2981b1db3976  site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm
+c551d7b8c54691d16d095fb7029a1686e544e36016ba8e9458022043a0de9b86  site/images/boot-checkpoint.bin
+
+site/images/kernel:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+00000000800040ee <usertrap>:
+    800040ee:	1101             	addi	sp,sp,-32
+    800040f0:	e822             	sd	s0,16(sp)
+    800040f2:	ec06             	sd	ra,24(sp)
+    800040f4:	1000             	addi	s0,sp,32
+    800040f6:	100027f3         	csrr	a5,sstatus
+    800040fa:	1007f793         	andi	a5,a5,256
+    800040fe:	e426             	sd	s1,8(sp)
+    80004100:	16079663         	bnez	a5,8000426c <usertrap+0x17e>
+    80004104:	00004797         	auipc	a5,0x4
+    80004108:	55c78793         	addi	a5,a5,1372 # 80008660 <kernelvec>
+    8000410c:	10579073         	csrw	stvec,a5
+    80004110:	fffff097         	auipc	ra,0xfffff
+    80004114:	dd4080e7         	jalr	-556(ra) # 80002ee4 <myproc>
+    80004118:	6d38             	ld	a4,88(a0)
+    8000411a:	84aa             	mv	s1,a0
+    8000411c:	141027f3         	csrr	a5,sepc
+    80004120:	ef1c             	sd	a5,24(a4)
+    80004122:	14202673         	csrr	a2,scause
+    80004126:	46a1             	li	a3,8
+    80004128:	0ad61a63         	bne	a2,a3,800041dc <usertrap+0xee>
+    8000412c:	5914             	lw	a3,48(a0)
+    8000412e:	eef9             	bnez	a3,8000420c <usertrap+0x11e>
+    80004130:	0791             	addi	a5,a5,4
+    80004132:	ef1c             	sd	a5,24(a4)
+    80004134:	100027f3         	csrr	a5,sstatus
+    80004138:	0027e793         	ori	a5,a5,2
+    8000413c:	10079073         	csrw	sstatus,a5
+    80004140:	00000097         	auipc	ra,0x0
+    80004144:	40e080e7         	jalr	1038(ra) # 8000454e <syscall>
+    80004148:	589c             	lw	a5,48(s1)
+    8000414a:	ebdd             	bnez	a5,80004200 <usertrap+0x112>
+    8000414c:	fffff097         	auipc	ra,0xfffff
+    80004150:	d98080e7         	jalr	-616(ra) # 80002ee4 <myproc>
+    80004154:	100027f3         	csrr	a5,sstatus
+    80004158:	9bf5             	andi	a5,a5,-3
+    8000415a:	10079073         	csrw	sstatus,a5
+    8000415e:	040007b7         	lui	a5,0x4000
+    80004162:	00015617         	auipc	a2,0x15
+    80004166:	e9e60613         	addi	a2,a2,-354 # 80019000 <_trampoline>
+    8000416a:	17fd             	addi	a5,a5,-1 # 3ffffff <_entry-0x7c000001>
+    8000416c:	00015717         	auipc	a4,0x15
+    80004170:	e9470713         	addi	a4,a4,-364 # 80019000 <_trampoline>
+    80004174:	07b2             	slli	a5,a5,0xc
+    80004176:	8f11             	sub	a4,a4,a2
+    80004178:	973e             	add	a4,a4,a5
+    8000417a:	10571073         	csrw	stvec,a4
+    8000417e:	6d38             	ld	a4,88(a0)
+    80004180:	18002873         	csrr	a6,satp
+    80004184:	6134             	ld	a3,64(a0)
+    80004186:	6885             	lui	a7,0x1
+    80004188:	00000597         	auipc	a1,0x0
+    8000418c:	f6658593         	addi	a1,a1,-154 # 800040ee <usertrap>
+    80004190:	96c6             	add	a3,a3,a7
+    80004192:	01073023         	sd	a6,0(a4)
+    80004196:	e714             	sd	a3,8(a4)
+    80004198:	eb0c             	sd	a1,16(a4)
+    8000419a:	8692             	mv	a3,tp
+    8000419c:	f314             	sd	a3,32(a4)
+    8000419e:	100026f3         	csrr	a3,sstatus
+    800041a2:	eff6f693         	andi	a3,a3,-257
+    800041a6:	0206e693         	ori	a3,a3,32
+    800041aa:	10069073         	csrw	sstatus,a3
+    800041ae:	6f18             	ld	a4,24(a4)
+    800041b0:	14171073         	csrw	sepc,a4
+    800041b4:	692c             	ld	a1,80(a0)
+    800041b6:	6442             	ld	s0,16(sp)
+    800041b8:	64a2             	ld	s1,8(sp)
+    800041ba:	60e2             	ld	ra,24(sp)
+    800041bc:	56fd             	li	a3,-1
+    800041be:	00015717         	auipc	a4,0x15
+    800041c2:	ed270713         	addi	a4,a4,-302 # 80019090 <userret>
+    800041c6:	02000537         	lui	a0,0x2000
+    800041ca:	81b1             	srli	a1,a1,0xc
+    800041cc:	16fe             	slli	a3,a3,0x3f
+    800041ce:	8f11             	sub	a4,a4,a2
+    800041d0:	157d             	addi	a0,a0,-1 # 1ffffff <_entry-0x7e000001>
+    800041d2:	8dd5             	or	a1,a1,a3
+    800041d4:	97ba             	add	a5,a5,a4
+    800041d6:	0536             	slli	a0,a0,0xd
+    800041d8:	6105             	addi	sp,sp,32
+    800041da:	8782             	jr	a5
+    800041dc:	e04a             	sd	s2,0(sp)
+    800041de:	00000097         	auipc	ra,0x0
+    800041e2:	e38080e7         	jalr	-456(ra) # 80004016 <devintr>
+    800041e6:	892a             	mv	s2,a0
+    800041e8:	c915             	beqz	a0,8000421c <usertrap+0x12e>
+    800041ea:	589c             	lw	a5,48(s1)
+    800041ec:	ebb5             	bnez	a5,80004260 <usertrap+0x172>
+    800041ee:	4789             	li	a5,2
+    800041f0:	06f91663         	bne	s2,a5,8000425c <usertrap+0x16e>
+    800041f4:	fffff097         	auipc	ra,0xfffff
+    800041f8:	77e080e7         	jalr	1918(ra) # 80003972 <yield>
+    800041fc:	6902             	ld	s2,0(sp)
+    800041fe:	b7b9             	j	8000414c <usertrap+0x5e>
+    80004200:	557d             	li	a0,-1
+    80004202:	fffff097         	auipc	ra,0xfffff
+    80004206:	45a080e7         	jalr	1114(ra) # 8000365c <exit>
+    8000420a:	b789             	j	8000414c <usertrap+0x5e>
+    8000420c:	557d             	li	a0,-1
+    8000420e:	fffff097         	auipc	ra,0xfffff
+    80004212:	44e080e7         	jalr	1102(ra) # 8000365c <exit>
+    80004216:	6cb8             	ld	a4,88(s1)
+    80004218:	6f1c             	ld	a5,24(a4)
+    8000421a:	bf19             	j	80004130 <usertrap+0x42>
+    8000421c:	142025f3         	csrr	a1,scause
+    80004220:	5c90             	lw	a2,56(s1)
+    80004222:	00016517         	auipc	a0,0x16
+    80004226:	13650513         	addi	a0,a0,310 # 8001a358 <etext+0x358>
+    8000422a:	ffffc097         	auipc	ra,0xffffc
+    8000422e:	38a080e7         	jalr	906(ra) # 800005b4 <printf>
+    80004232:	141025f3         	csrr	a1,sepc
+    80004236:	14302673         	csrr	a2,stval
+    8000423a:	00016517         	auipc	a0,0x16
+    8000423e:	14e50513         	addi	a0,a0,334 # 8001a388 <etext+0x388>
+    80004242:	ffffc097         	auipc	ra,0xffffc
+    80004246:	372080e7         	jalr	882(ra) # 800005b4 <printf>
+    8000424a:	4785             	li	a5,1
+    8000424c:	d89c             	sw	a5,48(s1)
+    8000424e:	557d             	li	a0,-1
+    80004250:	fffff097         	auipc	ra,0xfffff
+    80004254:	40c080e7         	jalr	1036(ra) # 8000365c <exit>
+    80004258:	6902             	ld	s2,0(sp)
+    8000425a:	bdcd             	j	8000414c <usertrap+0x5e>
+    8000425c:	6902             	ld	s2,0(sp)
+    8000425e:	b5fd             	j	8000414c <usertrap+0x5e>
+    80004260:	557d             	li	a0,-1
+    80004262:	fffff097         	auipc	ra,0xfffff
+    80004266:	3fa080e7         	jalr	1018(ra) # 8000365c <exit>
+    8000426a:	b751             	j	800041ee <usertrap+0x100>
+    8000426c:	00016517         	auipc	a0,0x16
+    80004270:	0cc50513         	addi	a0,a0,204 # 8001a338 <etext+0x338>
+    80004274:	e04a             	sd	s2,0(sp)
+    80004276:	ffffc097         	auipc	ra,0xffffc
+    8000427a:	2f4080e7         	jalr	756(ra) # 8000056a <panic>
+
+site/images/kernel:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+000000008000454e <syscall>:
+    8000454e:	1101             	addi	sp,sp,-32
+    80004550:	e822             	sd	s0,16(sp)
+    80004552:	e426             	sd	s1,8(sp)
+    80004554:	e04a             	sd	s2,0(sp)
+    80004556:	ec06             	sd	ra,24(sp)
+    80004558:	1000             	addi	s0,sp,32
+    8000455a:	fffff097         	auipc	ra,0xfffff
+    8000455e:	98a080e7         	jalr	-1654(ra) # 80002ee4 <myproc>
+    80004562:	05853903         	ld	s2,88(a0)
+    80004566:	47d1             	li	a5,20
+    80004568:	84aa             	mv	s1,a0
+    8000456a:	0a893683         	ld	a3,168(s2)
+    8000456e:	fff6871b         	addiw	a4,a3,-1
+    80004572:	2681             	sext.w	a3,a3
+    80004574:	02e7e463         	bltu	a5,a4,8000459c <syscall+0x4e>
+    80004578:	00016797         	auipc	a5,0x16
+    8000457c:	1f878793         	addi	a5,a5,504 # 8001a770 <syscalls>
+    80004580:	00369713         	slli	a4,a3,0x3
+    80004584:	97ba             	add	a5,a5,a4
+    80004586:	639c             	ld	a5,0(a5)
+    80004588:	cb91             	beqz	a5,8000459c <syscall+0x4e>
+    8000458a:	9782             	jalr	a5
+    8000458c:	60e2             	ld	ra,24(sp)
+    8000458e:	6442             	ld	s0,16(sp)
+    80004590:	06a93823         	sd	a0,112(s2)
+    80004594:	64a2             	ld	s1,8(sp)
+    80004596:	6902             	ld	s2,0(sp)
+    80004598:	6105             	addi	sp,sp,32
+    8000459a:	8082             	ret
+    8000459c:	5c8c             	lw	a1,56(s1)
+    8000459e:	15848613         	addi	a2,s1,344
+    800045a2:	00016517         	auipc	a0,0x16
+    800045a6:	e0e50513         	addi	a0,a0,-498 # 8001a3b0 <etext+0x3b0>
+    800045aa:	ffffc097         	auipc	ra,0xffffc
+    800045ae:	00a080e7         	jalr	10(ra) # 800005b4 <printf>
+    800045b2:	6cbc             	ld	a5,88(s1)
+    800045b4:	60e2             	ld	ra,24(sp)
+    800045b6:	6442             	ld	s0,16(sp)
+    800045b8:	577d             	li	a4,-1
+    800045ba:	fbb8             	sd	a4,112(a5)
+    800045bc:	64a2             	ld	s1,8(sp)
+    800045be:	6902             	ld	s2,0(sp)
+    800045c0:	6105             	addi	sp,sp,32
+    800045c2:	8082             	ret
+
+site/images/kernel:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+0000000080007a4c <sys_write>:
+    80007a4c:	7179             	addi	sp,sp,-48
+    80007a4e:	f022             	sd	s0,32(sp)
+    80007a50:	1800             	addi	s0,sp,48
+    80007a52:	f406             	sd	ra,40(sp)
+    80007a54:	fd840593         	addi	a1,s0,-40
+    80007a58:	4501             	li	a0,0
+    80007a5a:	ffffd097         	auipc	ra,0xffffd
+    80007a5e:	8c6080e7         	jalr	-1850(ra) # 80004320 <argint>
+    80007a62:	06054363         	bltz	a0,80007ac8 <sys_write+0x7c>
+    80007a66:	fd842703         	lw	a4,-40(s0)
+    80007a6a:	47bd             	li	a5,15
+    80007a6c:	04e7ee63         	bltu	a5,a4,80007ac8 <sys_write+0x7c>
+    80007a70:	ec26             	sd	s1,24(sp)
+    80007a72:	ffffb097         	auipc	ra,0xffffb
+    80007a76:	472080e7         	jalr	1138(ra) # 80002ee4 <myproc>
+    80007a7a:	fd842783         	lw	a5,-40(s0)
+    80007a7e:	078e             	slli	a5,a5,0x3
+    80007a80:	953e             	add	a0,a0,a5
+    80007a82:	6964             	ld	s1,208(a0)
+    80007a84:	c0a9             	beqz	s1,80007ac6 <sys_write+0x7a>
+    80007a86:	fd440593         	addi	a1,s0,-44
+    80007a8a:	4509             	li	a0,2
+    80007a8c:	ffffd097         	auipc	ra,0xffffd
+    80007a90:	894080e7         	jalr	-1900(ra) # 80004320 <argint>
+    80007a94:	02054963         	bltz	a0,80007ac6 <sys_write+0x7a>
+    80007a98:	fd840593         	addi	a1,s0,-40
+    80007a9c:	4505             	li	a0,1
+    80007a9e:	ffffd097         	auipc	ra,0xffffd
+    80007aa2:	946080e7         	jalr	-1722(ra) # 800043e4 <argaddr>
+    80007aa6:	02054063         	bltz	a0,80007ac6 <sys_write+0x7a>
+    80007aaa:	fd442603         	lw	a2,-44(s0)
+    80007aae:	fd843583         	ld	a1,-40(s0)
+    80007ab2:	8526             	mv	a0,s1
+    80007ab4:	fffff097         	auipc	ra,0xfffff
+    80007ab8:	4de080e7         	jalr	1246(ra) # 80006f92 <filewrite>
+    80007abc:	64e2             	ld	s1,24(sp)
+    80007abe:	70a2             	ld	ra,40(sp)
+    80007ac0:	7402             	ld	s0,32(sp)
+    80007ac2:	6145             	addi	sp,sp,48
+    80007ac4:	8082             	ret
+    80007ac6:	64e2             	ld	s1,24(sp)
+    80007ac8:	557d             	li	a0,-1
+    80007aca:	bfd5             	j	80007abe <sys_write+0x72>
+
+site/images/kernel:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+0000000080019090 <userret>:
+    80019090:	18059073         	csrw	satp,a1
+    80019094:	12000073         	sfence.vma
+    80019098:	07053283         	ld	t0,112(a0)
+    8001909c:	14029073         	csrw	sscratch,t0
+    800190a0:	02853083         	ld	ra,40(a0)
+    800190a4:	03053103         	ld	sp,48(a0)
+    800190a8:	03853183         	ld	gp,56(a0)
+    800190ac:	04053203         	ld	tp,64(a0)
+    800190b0:	04853283         	ld	t0,72(a0)
+    800190b4:	05053303         	ld	t1,80(a0)
+    800190b8:	05853383         	ld	t2,88(a0)
+    800190bc:	7120             	ld	s0,96(a0)
+    800190be:	7524             	ld	s1,104(a0)
+    800190c0:	7d2c             	ld	a1,120(a0)
+    800190c2:	6150             	ld	a2,128(a0)
+    800190c4:	6554             	ld	a3,136(a0)
+    800190c6:	6958             	ld	a4,144(a0)
+    800190c8:	6d5c             	ld	a5,152(a0)
+    800190ca:	0a053803         	ld	a6,160(a0)
+    800190ce:	0a853883         	ld	a7,168(a0)
+    800190d2:	0b053903         	ld	s2,176(a0)
+    800190d6:	0b853983         	ld	s3,184(a0)
+    800190da:	0c053a03         	ld	s4,192(a0)
+    800190de:	0c853a83         	ld	s5,200(a0)
+    800190e2:	0d053b03         	ld	s6,208(a0)
+    800190e6:	0d853b83         	ld	s7,216(a0)
+    800190ea:	0e053c03         	ld	s8,224(a0)
+    800190ee:	0e853c83         	ld	s9,232(a0)
+    800190f2:	0f053d03         	ld	s10,240(a0)
+    800190f6:	0f853d83         	ld	s11,248(a0)
+    800190fa:	10053e03         	ld	t3,256(a0)
+    800190fe:	10853e83         	ld	t4,264(a0)
+    80019102:	11053f03         	ld	t5,272(a0)
+    80019106:	11853f83         	ld	t6,280(a0)
+    8001910a:	14051573         	csrrw	a0,sscratch,a0
+    8001910e:	10200073         	sret
+	...
