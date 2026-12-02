@@ -40,3 +40,22 @@ Public offline explicitly downloads the real deployed release and disconnects;
 there is no local HTTP substitute. Retain actual outputs, screenshots,
 source/result geometry and exact manifests. No current live smoke claim until
 observed; no merge by implementation.
+
+## Actual published result — 2026-12-02 UTC
+The previous blocker resolved after main check/deploy 46798065788 succeeded.
+Actual live f1d2b62 / cf9bdaa was observed before and after every applicable
+test (20 actual per-test manifest readbacks including duplicate offline skip).
+Independent root/current immutable and both retained immutable size/SHA-256
+checks passed 1,354/1,354, no alias records, exact current inventory compared
+with the local build and both current manifests identical.
+
+Actual live desktop/phone replay finished **19 passed / 1 duplicate
+offline skip, zero failures (6.9 min)**. All seven objectives real
+right/wrong/repair, 48 measured result/action geometries with zero gap
+and overflow, 18 real linked taken/fall-through branch observations and
+32 related viewport/action checks, stale/error/recovery and genuine
+downloaded/disconnected saved release guarded-scaling transfer (205
+exact source bytes, reimport actual t2=0 and normal completion). No
+local server substitution or synthetic update. 95 actual screenshots,
+raw logs, observed manifest and main CI steps included. No new product
+changes or merge; independent published evidence review remains.

@@ -1,0 +1,299 @@
+
+Running 20 tests using 1 worker
+
+[1A[2K(node:1145174) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1145174) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/20] [desktop] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up direct-negation
+[1A[2K[desktop] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up direct-negation
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE {"id":"direct-negation","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0xfffffffffffffff7"}
+
+[1A[2KOBJECTIVE {"id":"direct-negation","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000009"}
+
+[1A[2KOBJECTIVE {"id":"direct-negation","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0xfffffffffffffff7"}
+
+[1A[2K[2/20] [desktop] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up packed-field
+[1A[2K[desktop] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up packed-field
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE {"id":"packed-field","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x80000000000000af"}
+
+[1A[2KOBJECTIVE {"id":"packed-field","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x00000000000000af"}
+
+[1A[2KOBJECTIVE {"id":"packed-field","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x80000000000000af"}
+
+[1A[2K[3/20] [desktop] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up priority-conditions
+[1A[2K[desktop] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up priority-conditions
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE {"id":"priority-conditions","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+
+[1A[2KOBJECTIVE {"id":"priority-conditions","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000001"}
+
+[1A[2KOBJECTIVE {"id":"priority-conditions","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+
+[1A[2K[4/20] [desktop] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up unsigned-maximum
+[1A[2K[desktop] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up unsigned-maximum
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE {"id":"unsigned-maximum","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x8000000000000000"}
+
+[1A[2KOBJECTIVE {"id":"unsigned-maximum","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000007"}
+
+[1A[2KOBJECTIVE {"id":"unsigned-maximum","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x8000000000000000"}
+
+[1A[2K[5/20] [desktop] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up product-accumulation
+[1A[2K[desktop] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up product-accumulation
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE {"id":"product-accumulation","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x000000000000002d · t3 = 0x0000000000000023"}
+
+[1A[2KOBJECTIVE {"id":"product-accumulation","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000023 · t3 = 0x0505050505050505"}
+
+[1A[2KOBJECTIVE {"id":"product-accumulation","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x000000000000002d · t3 = 0x0000000000000023"}
+
+[1A[2K[6/20] [desktop] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up guarded-scaling
+[1A[2K[desktop] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up guarded-scaling
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+
+[1A[2KOBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x004189374bc6a7ef · t3 = 0xffffffffffffff9c"}
+
+[1A[2KOBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+
+[1A[2KOBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+
+[1A[2KOBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0xffffffffffffffff · t3 = 0x00000000000006a4"}
+
+[1A[2KOBJECTIVE {"id":"guarded-scaling","width":768,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+
+[1A[2K[7/20] [desktop] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up countdown-halving
+[1A[2K[desktop] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up countdown-halving
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE {"id":"countdown-halving","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000010 · t3 = 0x0000000000000000"}
+
+[1A[2KOBJECTIVE {"id":"countdown-halving","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000080 · t3 = 0x0000000000000003"}
+
+[1A[2KOBJECTIVE {"id":"countdown-halving","width":768,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000010 · t3 = 0x0000000000000000"}
+
+[1A[2K[8/20] [desktop] › tests/browser/published-objective-followup.spec.js:172:1 › the saved release runs and transfers the edited guarded scaling source offline
+[1A[2K[desktop] › tests/browser/published-objective-followup.spec.js:172:1 › the saved release runs and transfers the edited guarded scaling source offline
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KPUBLISHED_OBJECTIVE_OFFLINE {"bytes":205,"t2":0,"actualDisconnectedReplay":true}
+
+[1A[2K[9/20] [desktop] › tests/browser/published-objective-followup.spec.js:258:63 › optional actual linked branch inspection priority-conditions
+[1A[2K[desktop] › tests/browser/published-objective-followup.spec.js:258:63 › optional actual linked branch inspection priority-conditions
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":991.8125,"resultBottom":1015.65625,"actionTop":790.328125,"actionBottom":830.328125}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"priority-conditions","a":"0","b":"7","signed":false,"branch":"BEQ","target":"0x10018","fall":"0x10010","actualPC":"0x10018","path":"taken","project":"desktop"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":962.03125,"resultBottom":985.875,"actionTop":790.328125,"actionBottom":830.328125}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":717.65625,"resultBottom":741.5,"actionTop":492.328125,"actionBottom":532.328125}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"priority-conditions","a":"1","b":"7","signed":false,"branch":"BEQ","target":"0x10018","fall":"0x10010","actualPC":"0x10010","path":"fall-through","project":"desktop"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":693.8125,"resultBottom":717.65625,"actionTop":492.328125,"actionBottom":532.328125}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"priority-conditions","a":"1","b":"7","signed":false,"branch":"BLTU","target":"0x10020","fall":"0x10014","actualPC":"0x10020","path":"taken","project":"desktop"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":664.03125,"resultBottom":687.875,"actionTop":492.328125,"actionBottom":532.328125}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":717.65625,"resultBottom":741.5,"actionTop":492.328125,"actionBottom":532.328125}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"priority-conditions","a":"7","b":"7","signed":false,"branch":"BEQ","target":"0x10018","fall":"0x10010","actualPC":"0x10010","path":"fall-through","project":"desktop"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":693.8125,"resultBottom":717.65625,"actionTop":492.328125,"actionBottom":532.328125}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"priority-conditions","a":"7","b":"7","signed":false,"branch":"BLTU","target":"0x10020","fall":"0x10014","actualPC":"0x10014","path":"fall-through","project":"desktop"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":664.03125,"resultBottom":687.875,"actionTop":492.328125,"actionBottom":532.328125}
+
+[1A[2K[10/20] [desktop] › tests/browser/published-objective-followup.spec.js:258:63 › optional actual linked branch inspection unsigned-maximum
+[1A[2K[desktop] › tests/browser/published-objective-followup.spec.js:258:63 › optional actual linked branch inspection unsigned-maximum
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":991.6875,"resultBottom":1015.53125,"actionTop":790.203125,"actionBottom":830.203125}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"unsigned-maximum","a":"7","b":"9","signed":false,"branch":"BGEU","target":"0x10014","fall":"0x10010","actualPC":"0x10010","path":"fall-through","project":"desktop"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":961.90625,"resultBottom":985.75,"actionTop":790.203125,"actionBottom":830.203125}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":717.53125,"resultBottom":741.375,"actionTop":492.203125,"actionBottom":532.203125}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"unsigned-maximum","a":"9","b":"7","signed":false,"branch":"BGEU","target":"0x10014","fall":"0x10010","actualPC":"0x10014","path":"taken","project":"desktop"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":717.53125,"resultBottom":741.375,"actionTop":492.203125,"actionBottom":532.203125}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":717.53125,"resultBottom":741.375,"actionTop":492.203125,"actionBottom":532.203125}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"unsigned-maximum","a":"0x8000000000000000","b":"7","signed":false,"branch":"BGEU","target":"0x10018","fall":"0x10014","actualPC":"0x10018","path":"taken","project":"desktop"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":717.53125,"resultBottom":741.375,"actionTop":492.203125,"actionBottom":532.203125}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":693.6875,"resultBottom":717.53125,"actionTop":492.203125,"actionBottom":532.203125}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"unsigned-maximum","a":"0x8000000000000000","b":"7","signed":true,"branch":"BGE","target":"0x10018","fall":"0x10014","actualPC":"0x10014","path":"fall-through","project":"desktop"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":768,"height":1024,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":663.90625,"resultBottom":687.75,"actionTop":492.203125,"actionBottom":532.203125}
+
+[1A[2K(node:1146055) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1146055) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[11/20] [phone] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up direct-negation
+[1A[2K[phone] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up direct-negation
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE {"id":"direct-negation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0xfffffffffffffff7"}
+
+[1A[2KOBJECTIVE {"id":"direct-negation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000009"}
+
+[1A[2KOBJECTIVE {"id":"direct-negation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0xfffffffffffffff7"}
+
+[1A[2K[12/20] [phone] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up packed-field
+[1A[2K[phone] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up packed-field
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE {"id":"packed-field","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x80000000000000af"}
+
+[1A[2KOBJECTIVE {"id":"packed-field","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x00000000000000af"}
+
+[1A[2KOBJECTIVE {"id":"packed-field","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x80000000000000af"}
+
+[1A[2K[13/20] [phone] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up priority-conditions
+[1A[2K[phone] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up priority-conditions
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE {"id":"priority-conditions","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+
+[1A[2KOBJECTIVE {"id":"priority-conditions","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000001"}
+
+[1A[2KOBJECTIVE {"id":"priority-conditions","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+
+[1A[2K[14/20] [phone] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up unsigned-maximum
+[1A[2K[phone] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up unsigned-maximum
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE {"id":"unsigned-maximum","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x8000000000000000"}
+
+[1A[2KOBJECTIVE {"id":"unsigned-maximum","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000007"}
+
+[1A[2KOBJECTIVE {"id":"unsigned-maximum","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x8000000000000000"}
+
+[1A[2K[15/20] [phone] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up product-accumulation
+[1A[2K[phone] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up product-accumulation
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE {"id":"product-accumulation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x000000000000002d · t3 = 0x0000000000000023"}
+
+[1A[2KOBJECTIVE {"id":"product-accumulation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000023 · t3 = 0x0505050505050505"}
+
+[1A[2KOBJECTIVE {"id":"product-accumulation","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x000000000000002d · t3 = 0x0000000000000023"}
+
+[1A[2K[16/20] [phone] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up guarded-scaling
+[1A[2K[phone] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up guarded-scaling
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+
+[1A[2KOBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x004189374bc6a7ef · t3 = 0xffffffffffffff9c"}
+
+[1A[2KOBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000019999999 · t3 = 0x00000063ffffff9c"}
+
+[1A[2KOBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+
+[1A[2KOBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0xffffffffffffffff · t3 = 0x00000000000006a4"}
+
+[1A[2KOBJECTIVE {"id":"guarded-scaling","width":360,"theme":"dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000000"}
+
+[1A[2K[17/20] [phone] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up countdown-halving
+[1A[2K[phone] › tests/browser/published-objective-followup.spec.js:45:47 › approved complete follow-up countdown-halving
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE {"id":"countdown-halving","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000010 · t3 = 0x0000000000000000"}
+
+[1A[2KOBJECTIVE {"id":"countdown-halving","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":true,"result":"Actual t2 = 0x0000000000000080 · t3 = 0x0000000000000003"}
+
+[1A[2KOBJECTIVE {"id":"countdown-halving","width":360,"theme":"light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"wrong":false,"result":"Actual t2 = 0x0000000000000010 · t3 = 0x0000000000000000"}
+
+[1A[2K[18/20] [phone] › tests/browser/published-objective-followup.spec.js:172:1 › the saved release runs and transfers the edited guarded scaling source offline
+[1A[2K[phone] › tests/browser/published-objective-followup.spec.js:172:1 › the saved release runs and transfers the edited guarded scaling source offline
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2K[19/20] [phone] › tests/browser/published-objective-followup.spec.js:258:63 › optional actual linked branch inspection priority-conditions
+[1A[2K[phone] › tests/browser/published-objective-followup.spec.js:258:63 › optional actual linked branch inspection priority-conditions
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":723.171875,"resultBottom":747.015625,"actionTop":406.15625,"actionBottom":446.15625}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"priority-conditions","a":"0","b":"7","signed":false,"branch":"BEQ","target":"0x10018","fall":"0x10010","actualPC":"0x10018","path":"taken","project":"phone"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":669.546875,"resultBottom":693.390625,"actionTop":406.15625,"actionBottom":446.15625}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":744.015625,"resultBottom":791.703125,"actionTop":403.15625,"actionBottom":443.15625}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"priority-conditions","a":"1","b":"7","signed":false,"branch":"BEQ","target":"0x10018","fall":"0x10010","actualPC":"0x10010","path":"fall-through","project":"phone"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":720.171875,"resultBottom":744.015625,"actionTop":403.15625,"actionBottom":443.15625}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"priority-conditions","a":"1","b":"7","signed":false,"branch":"BLTU","target":"0x10020","fall":"0x10014","actualPC":"0x10020","path":"taken","project":"phone"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":666.546875,"resultBottom":690.390625,"actionTop":403.15625,"actionBottom":443.15625}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":744.015625,"resultBottom":791.703125,"actionTop":403.15625,"actionBottom":443.15625}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"priority-conditions","a":"7","b":"7","signed":false,"branch":"BEQ","target":"0x10018","fall":"0x10010","actualPC":"0x10010","path":"fall-through","project":"phone"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":720.171875,"resultBottom":767.859375,"actionTop":403.15625,"actionBottom":443.15625}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"priority-conditions","a":"7","b":"7","signed":false,"branch":"BLTU","target":"0x10020","fall":"0x10014","actualPC":"0x10014","path":"fall-through","project":"phone"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":360,"resultTop":666.546875,"resultBottom":690.390625,"actionTop":403.15625,"actionBottom":443.15625}
+
+[1A[2K[20/20] [phone] › tests/browser/published-objective-followup.spec.js:258:63 › optional actual linked branch inspection unsigned-maximum
+[1A[2K[phone] › tests/browser/published-objective-followup.spec.js:258:63 › optional actual linked branch inspection unsigned-maximum
+PUBLISHED_OBJECTIVE_RELEASE {"commit":"f1d2b62a6711dadc10dbded32c6c0250d7c1ef71","id":"cf9bdaa95d1fd327cbe75551e69929867b01b84ed806c8673dc2e9d5565a2791","files":339}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":706.921875,"resultBottom":754.609375,"actionTop":389.90625,"actionBottom":429.90625}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"unsigned-maximum","a":"7","b":"9","signed":false,"branch":"BGEU","target":"0x10014","fall":"0x10010","actualPC":"0x10010","path":"fall-through","project":"phone"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":653.296875,"resultBottom":677.140625,"actionTop":389.90625,"actionBottom":429.90625}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":730.765625,"resultBottom":754.609375,"actionTop":389.90625,"actionBottom":429.90625}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"unsigned-maximum","a":"9","b":"7","signed":false,"branch":"BGEU","target":"0x10014","fall":"0x10010","actualPC":"0x10014","path":"taken","project":"phone"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":730.765625,"resultBottom":754.609375,"actionTop":389.90625,"actionBottom":429.90625}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":730.765625,"resultBottom":754.609375,"actionTop":389.90625,"actionBottom":429.90625}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"unsigned-maximum","a":"0x8000000000000000","b":"7","signed":false,"branch":"BGEU","target":"0x10018","fall":"0x10014","actualPC":"0x10018","path":"taken","project":"phone"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":730.765625,"resultBottom":754.609375,"actionTop":389.90625,"actionBottom":429.90625}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":706.921875,"resultBottom":754.609375,"actionTop":389.90625,"actionBottom":429.90625}
+
+[1A[2KOBJECTIVE_BRANCH {"id":"unsigned-maximum","a":"0x8000000000000000","b":"7","signed":true,"branch":"BGE","target":"0x10018","fall":"0x10014","actualPC":"0x10014","path":"fall-through","project":"phone"}
+
+[1A[2KOBJECTIVE_BRANCH_GEOMETRY {"width":360,"height":800,"sourceActionGap":0,"feedbackGap":0,"overflow":0,"editorVisiblePixels":344,"resultTop":653.296875,"resultBottom":677.140625,"actionTop":389.90625,"actionBottom":429.90625}
+
+[1A[2K  1 skipped
+  19 passed (6.9m)
