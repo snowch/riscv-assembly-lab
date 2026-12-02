@@ -378,6 +378,11 @@ onmessage = async ({ data }) => {
     watches = Array.isArray(data.watches) ? data.watches.slice(0, 8) : [];
     startAtBreakpoint = !!data.startAtBreakpoint;
     const bareMetal = lesson.target === "bare-metal";
+    // A separate visible-linker field is the opt-in for the approved complete
+    // Chapter XII project. Existing legacy target requests remain unchanged.
+    const explicitBareMetal = Object.hasOwn(data, "linkerSource");
+    if (explicitBareMetal && (!bareMetal || lesson.kind !== "program" || lesson.language !== "asm"))
+      throw new Error("An explicit lab.ld requires a complete bare-metal assembly project.");
     send("phase", {
       phase: "loading",
       message: bareMetal ? "Loading the RISC-V tools…" : "Loading tools and xv6…",
@@ -442,6 +447,8 @@ onmessage = async ({ data }) => {
           ? "Compiling C, assembling and linking…"
           : "Assembling and linking…",
     });
+    const linkerScript = explicitBareMetal ? data.linkerSource :
+      bareMetal ? await loadLinkerScript("./bare-metal.ld") : script;
     built = await builder.buildLesson(
       data.source,
       lesson,
@@ -451,7 +458,8 @@ onmessage = async ({ data }) => {
         ld,
         objdump,
         compiler,
-        script: bareMetal ? await loadLinkerScript("./bare-metal.ld") : script,
+        script: linkerScript,
+        ...(explicitBareMetal ? { target: "bare-metal" } : {}),
       },
       {
         as: cached(createAssembler, assets.modules.as),
@@ -472,6 +480,11 @@ onmessage = async ({ data }) => {
       : null;
     send("built", {
       ...(fpIdentity ? { fpIdentity } : {}),
+      ...(explicitBareMetal ? { project: {
+        target: "bare-metal",
+        files: { "lesson.s": built.program, "lab.ld": linkerScript },
+        buildOptions: built.buildOptions,
+      } } : {}),
       bytes: built.elf.length,
       ...(bareMetal || lesson.datapathModel || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
       objectBytes: built.objectBytes,

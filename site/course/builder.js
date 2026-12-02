@@ -31,7 +31,7 @@ export async function buildLesson(
     program.source,
     { ...assets, objects, debug: true, retainObject: lesson.inspectObject === true },
     factories,
-    "program.s",
+    assets.target === "bare-metal" ? "lesson.s" : "program.s",
   );
   const elf = readElf(built.elf);
   const symbol = (name) => elf.symbols.get(name)?.value;
