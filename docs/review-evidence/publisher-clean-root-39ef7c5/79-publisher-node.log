@@ -1,0 +1,10 @@
+✔ nested lesson assets pin to one release and every recorded byte hash matches (21.863294ms)
+✔ publication keeps current root bytes canonical while retaining verified modern immutable releases (48.955105ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.543605

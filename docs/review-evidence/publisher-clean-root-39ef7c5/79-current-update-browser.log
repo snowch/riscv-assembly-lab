@@ -1,0 +1,14 @@
+
+Running 2 tests using 1 worker
+
+[1A[2K(node:1014469) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1014469) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/2] [desktop] › tests/browser/update-course.spec.js:73:1 › two-window update preserves real results and independent drafts, vetoes failed saving, and runs offline after restart
+[1A[2K[2/2] [desktop] › tests/browser/update-course.spec.js:147:1 › missing runtime has persistent recovery, retains source and restores keyboard focus
+[1A[2K  2 passed (43.1s)
