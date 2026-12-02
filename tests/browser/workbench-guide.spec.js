@@ -123,7 +123,14 @@ test("guide entry links work and help opens a new tab without disturbing a pause
     false,
   );
   await guide.close();
+  // In the compact canonical lesson, the full source is already visible and
+  // the duplicate listing link is hidden outside expanded workspace mode.
+  await page.locator("#fullscreen-workspace").click();
   await page.locator('.lab-help a[href="#complete-program"]').click();
+  await expect(page.locator(".workbench-dialog")).toHaveJSProperty("open",false);
+  await expect(page.locator("#state-badge")).toHaveText("Paused");
+  await expect(page.locator("#step-location")).toHaveText(pc);
+  await expect(page.locator("#source")).toHaveValue(source);
   await expect(page.locator(".source-code-editor .cm-content")).toBeFocused();
   await expect(page.locator("#source-editor")).toBeInViewport();
   await page.locator("#step").click();

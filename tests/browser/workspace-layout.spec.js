@@ -149,7 +149,9 @@ test("resizing keeps breakpoint rows aligned and help opens the complete program
   await page.getByText("How this lab works", { exact: true }).focus();
   await page.keyboard.press("Enter");
   await expect(page.locator(".lab-help")).toHaveJSProperty("open", true);
+  await page.locator("#fullscreen-workspace").click();
   await page.locator('.lab-help a[href="#complete-program"]').click();
+  await expect(page.locator(".workbench-dialog")).toHaveJSProperty("open",false);
   await expect(page.locator(".source-code-editor .cm-content")).toBeFocused();
   await expect(page.locator("#source-editor")).toBeInViewport();
   // The approved compact canonical line height is 22px. Retain the larger
@@ -181,7 +183,7 @@ test("expanding a paused editor preserves the machine, breakpoint and source", a
   const pc = await page.locator("#step-location").textContent();
   const initialHeight = await height(page.locator("#source-editor"));
   const initialT0=await page.locator("#t0-decimal").textContent();
-  expect(initialT0).toMatch(/^[-\d]+$/);
+  expect(initialT0).toMatch(/^-?\d+$/);
   await openTools(page,"setup");
   await page.locator("#expand-editor").click();
   await expect(page.locator("#source")).toHaveValue(source);
