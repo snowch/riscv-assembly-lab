@@ -106,3 +106,28 @@ test("saved immutable local release offline current project and actual UART",asy
   await p.screenshot({path:"/tmp/c116-ux-offline.png"});console.log("BAREMETAL_OFFLINE actual A newline, retained exact visible files");
  }finally{await context.setOffline(false);}
 });
+
+
+test("12.1 corrected opening and actual CR LF supported observation on phone",async({page:p})=>{
+ await p.setViewportSize({width:360,height:800});await p.goto(route);await setTheme(p,"light");
+ const opening="An OS normally sets up a process and provides services. This program writes directly to a UART without an OS. Here the browser loads the ELF and starts at its entry; on the QEMU virt reference, a boot ROM transfers control to that entry. The entry is not the CPU’s reset address.";
+ await expect(p.locator(".reference-introduction-copy")).toContainText(opening);
+ await expect(p.locator(".reference-first-action")).toHaveText("Change the message on the msg line, choose Run to result, then Continue to see the final UART output.");
+ await p.screenshot({path:"/tmp/c116-crlf-opening.png"});
+ await chose(p,"lesson.s",source);
+ const line=p.locator(".cm-line").filter({hasText:"Hello, UART!"});await expect(line).toHaveCount(1);await line.scrollIntoViewIfNeeded();
+ await line.click();await p.keyboard.press("Home");await p.keyboard.press("Shift+End");await p.keyboard.insertText("msg: .byte 0x41,0x0d,0x0a");
+ const edited=source.replace('.ascii "Hello, UART!\\n"',".byte 0x41,0x0d,0x0a");
+ await expect(p.locator("#source")).toHaveValue(edited);
+ await run(p,"A\\r");
+ const atResult=await p.locator("#project-uart").textContent();
+ expect(["A\r","A\r\n"]).toContain(atResult);
+ await p.locator("#continue").click();await expect(p.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+ await expect(dest(p)).toContainText('3 observed bytes · "A\\r\\n"');
+ expect(await p.locator("#project-uart").textContent()).toBe("A\r\n");
+ await expect(p.locator("#project-uart-scope")).toContainText("NUL is not reliably observable");
+ await dest(p).scrollIntoViewIfNeeded();await p.screenshot({path:"/tmp/c116-crlf-result.png"});
+ console.log("ACTUAL_CRLF_PHONE "+JSON.stringify({atResult,full:await p.locator("#project-uart").textContent(),summary:await dest(p).textContent()}));
+ await fillSource(p,source);await expect(p.locator("#chapter-live-step")).toBeHidden();await expect(p.locator("#baremetal-result")).toBeHidden();
+ await run(p,"Hello, UART!");await p.locator("#stop").click();await expect(p.locator("#state-badge")).toHaveText("Stopped");await expect(p.locator("#chapter-live-step")).toBeHidden();
+});

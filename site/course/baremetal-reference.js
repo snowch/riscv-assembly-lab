@@ -4,9 +4,8 @@
 import { renderLiveStepSummary } from "./live-step-summary.js";
 const hex = value => value == null ? "unavailable" : "0x" + BigInt(value).toString(16).padStart(16,"0");
 const same = (a,b) => a != null && b != null && BigInt(a) === BigInt(b);
-const bytes = value => new TextEncoder().encode(value).length;
 export function baremetalReferenceMarkup(){
-  return '<section id="number-observation" class="number-observation project-reference-observation" aria-labelledby="number-observation-heading"><h2 id="number-observation-heading">Actual UART and linked project observations</h2><p id="project-observation-status" role="status">Run to result or Start debugging to observe the current project.</p><p id="baremetal-result" hidden></p><pre id="project-uart" aria-label="Actual UART output" hidden></pre><details id="project-artifacts" hidden><summary>Actual build commands, entry and linked instructions</summary><p>The browser begins at the actual ELF entry, not a hardware reset or ROM handoff.</p><h3>Invocations</h3><pre id="project-commands" tabindex="0"></pre><h3>Actual visible linker input</h3><pre id="project-linker-script" tabindex="0"></pre><h3>Actual loaded segments and linked instructions</h3><pre id="project-disassembly" tabindex="0"></pre></details></section>';
+  return '<section id="number-observation" class="number-observation project-reference-observation" aria-labelledby="number-observation-heading"><h2 id="number-observation-heading">Actual UART and linked project observations</h2><p id="project-observation-status" role="status">Run to result or Start debugging to observe the current project.</p><p id="baremetal-result" hidden></p><pre id="project-uart" aria-label="Actual UART text" hidden></pre><p id="project-uart-scope">Supported observation: printable ASCII and CR/LF. The runtime uses zero as its empty sentinel, so NUL is not reliably observable; other values are outside this text qualification.</p><details id="project-artifacts" hidden><summary>Actual build commands, entry and linked instructions</summary><p>The browser begins at the actual ELF entry, not a hardware reset or ROM handoff.</p><h3>Invocations</h3><pre id="project-commands" tabindex="0"></pre><h3>Actual visible linker input</h3><pre id="project-linker-script" tabindex="0"></pre><h3>Actual loaded segments and linked instructions</h3><pre id="project-disassembly" tabindex="0"></pre></details></section>';
 }
 export function mountBaremetalReference(root,lesson){
  const $=id=>root.querySelector("#"+id);
@@ -32,9 +31,12 @@ export function mountBaremetalReference(root,lesson){
    renderLiveStepSummary();return;
   }
   set("project-uart",view.output);
-  const count=bytes(view.output);
+  const uart=view.uartObservation;
+  const observation=(prefix)=>uart?.supported
+    ? prefix+" "+uart.observedBytes+" observed bytes · "+JSON.stringify(view.output)
+    : "UART text outside supported range; no byte-count claim · "+JSON.stringify(view.output);
   if(finished){
-   const summary="Actual UART: "+count+" bytes · "+JSON.stringify(view.output);
+   const summary=observation("Actual UART:");
    set("baremetal-result",summary+" · reached park; this is not OS exit.");
    set("project-observation-status","Completed bounded actual UART observation after reaching park.");
    renderLiveStepSummary({current:"Actual park "+view.parkObservation.arrivalPC,destination:summary,interpretation:"Observed after bounded park cycles; not physical timing."});
@@ -42,7 +44,7 @@ export function mountBaremetalReference(root,lesson){
   }
   const r=view.state.registers,checkpoint=view.build.symbols.find(s=>s.name==="inspect_result");
   const atResult=checkpoint&&same(checkpoint.address,view.pc);
-  const summary="Actual UART so far: "+count+" bytes · "+JSON.stringify(view.output);
+  const summary=observation("Actual UART so far:");
   // At inspect_result the last device byte may still be pending; Continue
   // reaches real park and forwards actual subsequent output.
   const regs=" · s0 "+hex(r.s0)+" · s1 "+hex(r.s1)+" · sp "+hex(r.sp);

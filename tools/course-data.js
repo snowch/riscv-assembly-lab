@@ -118,6 +118,24 @@ export async function loadLessons() {
     groups.flat().filter((lesson) => lesson.module === module.id),
   );
 }
+// #73/#79 owner-approved objective mapping. The superseded source/case
+// records remain in loadLessons() for independent technical regression only;
+// the published course and Playground examples use the canonical replacements.
+export const chapterFourRetiredLessons = Object.freeze({
+  "memory-bytes": ["4.1", "4.3", "4.7"],
+  "loads-and-stores": ["4.2"],
+  "load-widths": ["4.3"],
+  "narrowing-stores": ["4.3"],
+  "array-addresses": ["4.5"],
+  "debug-load-width": ["4.3", "2.12"],
+  "zero-terminated-strings": ["4.7", "4.9"],
+  "sum-array": ["4.5"],
+  "stopping-sentinel": ["2.11"],
+  "debug-memory-boundary": ["4.4", "11.7"],
+});
+export async function loadPublishedLegacyLessons() {
+  return (await loadLessons()).filter(lesson => !Object.hasOwn(chapterFourRetiredLessons, lesson.id));
+}
 export const REFERENCES = {
   integer: [
     "Base integer instructions",

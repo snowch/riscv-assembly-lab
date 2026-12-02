@@ -15,6 +15,7 @@ let vm,
   pending = "",
   token = "",
   outputBytes = 0,
+  uartTextSupported = true,
   activeStarted = 0,
   stopped = false,
   stepCount = 0,
@@ -39,12 +40,16 @@ async function loadLinkerScript(path) {
     );
   return r.text();
 }
-function drain() {
+function drainBytes() {
   const bytes = [];
   let c;
   while ((c = vm.get_output()) !== 0) bytes.push(c);
-  return decoder.decode(new Uint8Array(bytes), { stream: true });
+  return new Uint8Array(bytes);
 }
+function drain() {
+  return decoder.decode(drainBytes(), { stream: true });
+}
+const qualifiedUartText = b => b === 10 || b === 13 || (b >= 32 && b <= 126);
 function finish(error) {
   if (stopped) return;
   stopped = true;
@@ -80,6 +85,21 @@ function finishPark() {
   finish();
 }
 function consume() {
+  // The approved 12.1 text path counts the actual nonzero bytes returned
+  // by the runtime, not a re-encoding of display text. NUL is the API's
+  // empty sentinel; this is deliberately not a general raw-byte recorder.
+  if (built.buildOptions && lesson.id === "boot-print") {
+    const bytes = drainBytes();
+    if (!bytes.length) return;
+    outputBytes += bytes.length;
+    if (outputBytes > 65536) throw new Error("Stopped at the 64 KiB console output limit.");
+    uartTextSupported = uartTextSupported && bytes.every(qualifiedUartText);
+    const chunk = Array.from(bytes, b => qualifiedUartText(b) ? String.fromCharCode(b)
+      : "\\x" + b.toString(16).padStart(2, "0")).join("");
+    send("serial", { text: chunk });
+    send("output", { text: chunk, uartObservation: { observedBytes: outputBytes, supported: uartTextSupported } });
+    return;
+  }
   const chunk = drain();
   if (!chunk) return;
   outputBytes += chunk.length;
@@ -527,6 +547,7 @@ onmessage = async ({ data }) => {
       end: built.end,
       data: built.data,
       hasDataSymbol: built.hasDataSymbol,
+      ...(built.dataSymbols?{dataSymbols:built.dataSymbols}:{}),
     });
     await runtime.default({
       module_or_path: assets.modules.runtime,

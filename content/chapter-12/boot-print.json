@@ -2,13 +2,13 @@
   "id": "boot-print",
   "module": "chapter-12",
   "title": "Boot and print",
-  "summary": "An OS normally sets up a process and provides services. This program starts without an OS and writes directly to a device. The platform boot ROM transfers control to the ELF entry; it is not the CPU's reset address.",
+  "summary": "An OS normally sets up a process and provides services. This program writes directly to a UART without an OS. Here the browser loads the ELF and starts at its entry; on the QEMU virt reference, a boot ROM transfers control to that entry. The entry is not the CPU’s reset address.",
   "before": [
-    "An OS normally sets up a process and provides services. This program starts without an OS and writes directly to a device. The platform boot ROM transfers control to the ELF entry; it is not the CPU's reset address.",
+    "An OS normally sets up a process and provides services. This program writes directly to a UART without an OS. Here the browser loads the ELF and starts at its entry; on the QEMU virt reference, a boot ROM transfers control to that entry. The entry is not the CPU’s reset address.",
     "UART line status bit 5 means transmit holding register empty, not physical transmission complete."
   ],
   "experiment": {
-    "task": "Edit the visible message and compare exact real UART bytes, current PC, and aligned stack.",
+    "task": "Edit the visible message and compare the supported UART text observation, current PC, and aligned stack.",
     "hint": "An empty message still reaches the checkpoint; park is not process exit."
   },
   "kind": "program",
@@ -20,7 +20,7 @@
     "sp"
   ],
   "result": "s0",
-  "firstRun": "Run only in qualified bare-metal target; show actual ELF entry, boot handoff and serial adjacent, boot trace/map by disclosure.",
+  "firstRun": "Change the message on the msg line, choose Run to result, then Continue to see the final UART output.",
   "firstObservation": "Expected real Hello, UART! newline (13 bytes), s0=msg_end and 16-byte aligned stack.",
   "projects": {
     "starter": {

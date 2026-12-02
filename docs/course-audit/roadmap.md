@@ -126,3 +126,32 @@ The independent architect merged #94 at `607573215f69269adaf38b9ed37ee0d4fe2a34f
 
 
 The bounded initial 3.9 composition correction at 3008ba6 was independently accepted. Draft #71 now integrates accepted #124 main f58a0cec preserving the current release-integrity publisher and fourteen Chapter II published-smoke ledger entries. This is an integration checkpoint only; broader 3.8–3.9 and full chapter exact-head review remain. Separate A publication smoke remains independently scoped.
+
+### Current Chapter IV objective-completion gate
+
+Architect [7335274265](https://github.com/snowch/riscv-assembly-lab/issues/73#issuecomment-7335274265)
+clears the selected-runtime positive alignment data for local integration,
+not the inaccessible-address activity or final activation. The same
+decision resolves the identified IV objective mapping holds through one
+4.5 secondary widened-unsigned/indexed complete program, a separate
+2.11 early-zero secondary repair, UTF-8 byte-count evidence, and retained
+source-based positive regressions. All are coordinated in the existing
+review branch; no legacy route can retire before accepted replacements
+and publication. The canonical default catalogue is unchanged during
+local review. Independent integrated review, full CI and published
+checks remain mandatory.
+
+### Completion-first Chapter IV canonical candidate (2 December)
+
+Architect [7339860063](https://github.com/snowch/riscv-assembly-lab/issues/73#issuecomment-7339860063)
+authorizes the coordinated 4.1–4.9/2.11 canonical activation and mapped
+route removals, superseding the local-only IV hold above. All ten named
+legacy route dispositions are in the route ledger, with technical corpus
+retained. **Required #104/11.7 actual inaccessible-page investigation** is
+relocated from 4.4, not accepted or retired; 4.4 teaches the specified
+alignment/bounds/accessibility distinction and existing genuine normal-data
+alignment and guarded repair. No new fault-result activity or fabricated
+diagnostic is introduced in IV. Final predecessor III integration, exact
+independent review/CI, guarded merge and published replacement evidence
+remain required. Candidate activation is not publication or final retirement
+acceptance.

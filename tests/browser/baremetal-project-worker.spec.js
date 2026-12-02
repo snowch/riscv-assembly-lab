@@ -21,6 +21,7 @@ test("12.1 exact visible files, LP64 link, real checkpoint and full normal UART 
     { mode: "cancel-preparation", source, linker, expected: "Hello, UART!\n" },
     { mode: "fresh-reset", source: source.replace("Hello, UART!", "A"), linker, expected: "A\n" },
     { mode: "literal-bytes", source: source.replace('.ascii "Hello, UART!\\n"', ".byte 0x41,0x0a"), linker, expected: "A\n" },
+    { mode: "crlf", source: source.replace('.ascii "Hello, UART!\\n"', ".byte 0x41,0x0d,0x0a"), linker, expected: "A\r\n" },
   ];
   // Minimal same-origin test host; all worker/tool/runtime files remain real.
   await page.route("**/__technical_worker_test__", route => route.fulfill({
@@ -53,11 +54,12 @@ test("12.1 exact visible files, LP64 link, real checkpoint and full normal UART 
       try {
         results.push(await new Promise((resolve, reject) => {
           let built, serial = "", output = "", snapshot, stepped, park, firstPause,
+              uartObservation={observedBytes:0,supported:true},
               cancel = false, lateObservations = 0;
           const timer = setTimeout(() => reject(new Error("12.1 worker timed out")), 30000);
           const fail = message => { clearTimeout(timer); reject(new Error(message)); };
           const result = () => ({
-            built, serial, output, snapshot, stepped, firstPause, park,
+            built, serial, output, snapshot, stepped, firstPause, park, uartObservation,
             cancelled: cancel, lateObservations,
           });
           worker.onerror = e => fail(e.message);
@@ -82,7 +84,7 @@ test("12.1 exact visible files, LP64 link, real checkpoint and full normal UART 
               symbols: msg.symbols,
             };
             if (msg.type === "serial") serial += msg.text;
-            if (msg.type === "output") output += msg.text;
+            if (msg.type === "output") {output += msg.text; uartObservation=msg.uartObservation;}
             if (msg.type === "park") park = msg;
             if (msg.type === "snapshot") {
               if (!built) return fail("no actual linked build");
@@ -107,7 +109,7 @@ test("12.1 exact visible files, LP64 link, real checkpoint and full normal UART 
                 return fail("unexpected or duplicate result checkpoint");
               snapshot = {
                 pc: msg.pc, registers: msg.state.registers, pauseId: msg.pauseId,
-                serial, output,
+                serial, output, uartObservation,
               };
               if (c.mode === "cancel") {
                 cancel = true;
@@ -185,6 +187,7 @@ test("12.1 exact visible files, LP64 link, real checkpoint and full normal UART 
     // The actual pause is preserved before further cycles drain the UART.
     expect([c.expected, c.expected.slice(0,-1)]).toContain(snapshot.serial);
     expect(snapshot.output).toBe(snapshot.serial);
+    expect(snapshot.uartObservation).toEqual({observedBytes:snapshot.serial.length,supported:true});
     expect(snapshot.pauseId).toBeGreaterThan(0);
     if (c.mode === "step-continue") {
       expect(BigInt(row.firstPause.pc)).toBe(BigInt(elf.symbols.get("next").value));
@@ -201,6 +204,7 @@ test("12.1 exact visible files, LP64 link, real checkpoint and full normal UART 
       expect(row.cancelled).toBe(false);
       expect(row.serial).toBe(c.expected);
       expect(row.output).toBe(c.expected);
+      expect(row.uartObservation).toEqual({observedBytes:c.expected.length,supported:true});
       const park = BigInt(elf.symbols.get("park").value);
       expect(BigInt(row.park.arrivalPC)).toBe(park);
       expect([park, park + 4n]).toContain(BigInt(row.park.afterPC));
@@ -213,6 +217,7 @@ test("12.1 exact visible files, LP64 link, real checkpoint and full normal UART 
       sp: snapshot.registers.sp, s0: snapshot.registers.s0,
       linkedMessageEnd: linkedMessageEnd ?? null,
       actualSerialAtResult: snapshot.serial, actualSerialAtCompletionOrStop: row.serial,
+      uartAtResult:snapshot.uartObservation, uartAtCompletionOrStop:row.uartObservation,
       step: row.stepped, park: row.park, cancelled: row.cancelled, lateObservations: row.lateObservations,
       assemblerArgs: project.buildOptions.assemblerArgs, linkerArgs: project.buildOptions.linkerArgs,
     };
