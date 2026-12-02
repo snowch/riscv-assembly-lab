@@ -1,0 +1,17 @@
+add-subtract accepted generated page byte-identical after inserting only III navigation group
+branch-next-pc accepted generated page byte-identical after inserting only III navigation group
+divide-and-remainder accepted generated page byte-identical after inserting only III navigation group
+loop-sum accepted generated page byte-identical after inserting only III navigation group
+multiply-halves accepted generated page byte-identical after inserting only III navigation group
+shift-and-sign accepted generated page byte-identical after inserting only III navigation group
+objective manifest byte-identical (7 followups)
+read-add-bits prior exact authored config and generated page unchanged
+read-immediate-offsets prior exact authored config and generated page unchanged
+read-pc-relative-offsets prior exact authored config and generated page unchanged
+read-upper-immediates prior exact authored config and generated page unchanged
+pseudo-instructions-and-linking prior exact authored config and generated page unchanged
+fetch-to-next-pc prior exact authored config and generated page unchanged
+single-cycle-datapath prior exact authored config and generated page unchanged
+multi-cycle-execution prior exact authored config and generated page unchanged
+independent-loop-decode prior exact authored config and generated page unchanged
+accepted main non-III and previous III ledger rows unchanged

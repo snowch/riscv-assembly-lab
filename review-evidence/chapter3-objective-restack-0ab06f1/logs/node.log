@@ -1,0 +1,182 @@
+✔ the canonical course catalogue contains all eight ordered opening routes and every legacy lesson (216.686329ms)
+✔ pseudo-instructions-and-linking ships a complete source, scoped observation and separate editable drafts (10.554403ms)
+✔ fetch-to-next-pc ships a complete source, scoped observation and separate editable drafts (3.74964ms)
+✔ single-cycle-datapath ships a complete source, scoped observation and separate editable drafts (3.400925ms)
+✔ multi-cycle-execution ships a complete source, scoped observation and separate editable drafts (2.55862ms)
+✔ independent-loop-decode ships a complete source, scoped observation and separate editable drafts (3.309009ms)
+✔ 3.5 actual object-inspection starter and all four fresh tuples match authored exercise (6.827562ms)
+✔ 3.6 conditional-branch cases match tested fresh tuples, including optional wrap as separate case (1.52297ms)
+✔ single-cycle-datapath cases match executed inputs and both complete starter copies (1.693272ms)
+✔ multi-cycle-execution cases match executed inputs and both complete starter copies (1.194645ms)
+✔ 3.9 faulty starter, separate repaired reference and blank practice match qualified trace/case contract (2.488056ms)
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":12,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10030 inspect_result 10034 t3 12 t4 12 t5 1
+xv6 {"a":7,"b":4,"data":12,"sum":11,"loaded":12,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10028 inspect_result 10034 t3 11 t4 12 t5 0
+✔ specified datapath worked programs observe ADD, LD and both BEQ paths (8497.493047ms)
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":19,"result":0,"offset":16} beq ADD PC 1001c LD PC 10020 data address 11010 memory 13 branch next PC 10028 inspect_result 10034 t3 12 t4 19 t5 0
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":23,"result":0,"base":8,"offset":-8} beq ADD PC 1001c LD PC 10020 data address 11000 memory 17 branch next PC 10028 inspect_result 10034 t3 12 t4 23 t5 0
+✔ edited LD uses positive and negative offsets and actual linked data (5678.875317ms)
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":12,"result":0} bne ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10028 inspect_result 10034 t3 12 t4 12 t5 0
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":12,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10030 inspect_result 10034 t3 12 t4 12 t5 1
+xv6 {"a":7,"b":4,"data":12,"sum":11,"loaded":12,"result":1} bne ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10030 inspect_result 10034 t3 11 t4 12 t5 1
+xv6 {"a":7,"b":4,"data":12,"sum":11,"loaded":12,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10028 inspect_result 10034 t3 11 t4 12 t5 0
+xv6 {"a":-4,"b":2,"data":-2,"sum":-2,"loaded":-2,"result":0} bne ADD PC 1001c LD PC 10020 data address 11008 memory fffffffffffffffe branch next PC 10028 inspect_result 10034 t3 -2 t4 -2 t5 0
+xv6 {"a":-4,"b":2,"data":-2,"sum":-2,"loaded":-2,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory fffffffffffffffe branch next PC 10030 inspect_result 10034 t3 -2 t4 -2 t5 1
+xv6 {"a":-4,"b":2,"data":-1,"sum":-2,"loaded":-1,"result":1} bne ADD PC 1001c LD PC 10020 data address 11008 memory ffffffffffffffff branch next PC 10030 inspect_result 10034 t3 -2 t4 -1 t5 1
+xv6 {"a":-4,"b":2,"data":-1,"sum":-2,"loaded":-1,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory ffffffffffffffff branch next PC 10028 inspect_result 10034 t3 -2 t4 -1 t5 0
+xv6 {"a":0,"b":0,"data":0,"sum":0,"loaded":0,"result":0} bne ADD PC 1001c LD PC 10020 data address 11008 memory 0 branch next PC 10028 inspect_result 10034 t3 0 t4 0 t5 0
+xv6 {"a":0,"b":0,"data":0,"sum":0,"loaded":0,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory 0 branch next PC 10030 inspect_result 10034 t3 0 t4 0 t5 1
+xv6 {"a":2047,"b":1,"data":2049,"sum":2048,"loaded":2049,"result":1} bne ADD PC 1001c LD PC 10020 data address 11008 memory 801 branch next PC 10030 inspect_result 10034 t3 2048 t4 2049 t5 1
+xv6 {"a":2047,"b":1,"data":2049,"sum":2048,"loaded":2049,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory 801 branch next PC 10028 inspect_result 10034 t3 2048 t4 2049 t5 0
+✔ BNE repair succeeds on all fresh inputs and unchanged BEQ fails every case (34802.42281ms)
+✔ invalid load operand is rejected by the actual assembler (7.818299ms)
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":12,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10030 inspect_result 10034 t3 12 t4 12 t5 1
+xv6 {"a":7,"b":4,"data":12,"sum":11,"loaded":12,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10028 inspect_result 10034 t3 11 t4 12 t5 0
+xv6 {"a":3,"b":6,"data":9,"sum":9,"loaded":9,"result":0} bne ADD PC 1001c LD PC 10020 data address 11008 memory 9 branch next PC 10028 inspect_result 10034 t3 9 t4 9 t5 0
+xv6 {"a":3,"b":6,"data":9,"sum":9,"loaded":9,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory 9 branch next PC 10030 inspect_result 10034 t3 9 t4 9 t5 1
+xv6 {"a":3,"b":6,"data":8,"sum":9,"loaded":8,"result":1} bne ADD PC 1001c LD PC 10020 data address 11008 memory 8 branch next PC 10030 inspect_result 10034 t3 9 t4 8 t5 1
+xv6 {"a":3,"b":6,"data":8,"sum":9,"loaded":8,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory 8 branch next PC 10028 inspect_result 10034 t3 9 t4 8 t5 0
+xv6 {"a":-7,"b":2,"data":-5,"sum":-5,"loaded":-5,"result":0} bne ADD PC 1001c LD PC 10020 data address 11008 memory fffffffffffffffb branch next PC 10028 inspect_result 10034 t3 -5 t4 -5 t5 0
+xv6 {"a":-7,"b":2,"data":-5,"sum":-5,"loaded":-5,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory fffffffffffffffb branch next PC 10030 inspect_result 10034 t3 -5 t4 -5 t5 1
+xv6 {"a":0,"b":0,"data":1,"sum":0,"loaded":1,"result":1} bne ADD PC 1001c LD PC 10020 data address 11008 memory 1 branch next PC 10030 inspect_result 10034 t3 0 t4 1 t5 1
+xv6 {"a":0,"b":0,"data":1,"sum":0,"loaded":1,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory 1 branch next PC 10028 inspect_result 10034 t3 0 t4 1 t5 0
+✔ 3.8 fresh model predictions agree with actual BNE and wrong BEQ instruction boundaries (26675.600765ms)
+✔ datapath linked initial word requires the supported file-backed data section (2616.641767ms)
+FOLLOWUP_XV6 {"id":"direct-negation","input":["9"],"result":{"zero":"0","t0":"9","t2":"18446744073709551607"}}
+FOLLOWUP_XV6 {"id":"direct-negation","input":["-7"],"result":{"zero":"0","t0":"18446744073709551609","t2":"7"}}
+FOLLOWUP_XV6 {"id":"direct-negation","input":["0"],"result":{"zero":"0","t0":"0","t2":"0"}}
+FOLLOWUP_XV6 {"id":"direct-negation","input":["0x8000000000000000"],"result":{"zero":"0","t0":"9223372036854775808","t2":"9223372036854775808"}}
+FOLLOWUP_NEGATIVE {"id":"direct-negation","file":"direct-negation-wrong-order.s","actual":"9","actualRegisters":{"zero":"0","t0":"9","t2":"9"},"repaired":"18446744073709551607"}
+✔ complete actual 2.3 direct-negation (17371.829781ms)
+FOLLOWUP_XV6 {"id":"packed-field","input":["0xb4","5"],"result":{"zero":"0","t0":"180","t1":"5","t2":"212"}}
+FOLLOWUP_XV6 {"id":"packed-field","input":["0xff","0"],"result":{"zero":"0","t0":"255","t1":"0","t2":"143"}}
+FOLLOWUP_XV6 {"id":"packed-field","input":["0","15"],"result":{"zero":"0","t0":"0","t1":"15","t2":"112"}}
+FOLLOWUP_XV6 {"id":"packed-field","input":["0x80000000000000ff","2"],"result":{"zero":"0","t0":"9223372036854776063","t1":"2","t2":"9223372036854775983"}}
+FOLLOWUP_XV6 {"id":"packed-field","input":["0xffffffffffffffff","8"],"result":{"zero":"0","t0":"18446744073709551615","t1":"8","t2":"18446744073709551503"}}
+FOLLOWUP_XV6 {"id":"packed-field","input":["0x2a","5"],"result":{"zero":"0","t0":"42","t1":"5","t2":"90"}}
+FOLLOWUP_XV6 {"id":"packed-field","input":["0x8000000000000003","9"],"result":{"zero":"0","t0":"9223372036854775811","t1":"9","t2":"9223372036854775827"}}
+FOLLOWUP_NEGATIVE {"id":"packed-field","file":"packed-field-wrong-clear-mask.s","actual":"175","actualRegisters":{"zero":"0","t0":"9223372036854776063","t1":"2","t2":"175"},"repaired":"9223372036854775983"}
+✔ complete actual 2.7 packed-field (25130.998009ms)
+FOLLOWUP_XV6 {"id":"priority-conditions","input":["0","7"],"result":{"zero":"0","t0":"0","t1":"7","t2":"0"}}
+FOLLOWUP_XV6 {"id":"priority-conditions","input":["0","0"],"result":{"zero":"0","t0":"0","t1":"0","t2":"0"}}
+FOLLOWUP_XV6 {"id":"priority-conditions","input":["1","7"],"result":{"zero":"0","t0":"1","t1":"7","t2":"1"}}
+FOLLOWUP_XV6 {"id":"priority-conditions","input":["7","7"],"result":{"zero":"0","t0":"7","t1":"7","t2":"2"}}
+FOLLOWUP_XV6 {"id":"priority-conditions","input":["8","7"],"result":{"zero":"0","t0":"8","t1":"7","t2":"2"}}
+FOLLOWUP_XV6 {"id":"priority-conditions","input":["0x8000000000000000","7"],"result":{"zero":"0","t0":"9223372036854775808","t1":"7","t2":"2"}}
+FOLLOWUP_XV6 {"id":"priority-conditions","input":["7","0x8000000000000000"],"result":{"zero":"0","t0":"7","t1":"9223372036854775808","t2":"1"}}
+FOLLOWUP_XV6 {"id":"priority-conditions","input":["0","10"],"result":{"zero":"0","t0":"0","t1":"10","t2":"0"}}
+FOLLOWUP_XV6 {"id":"priority-conditions","input":["6","10"],"result":{"zero":"0","t0":"6","t1":"10","t2":"1"}}
+FOLLOWUP_XV6 {"id":"priority-conditions","input":["10","10"],"result":{"zero":"0","t0":"10","t1":"10","t2":"2"}}
+FOLLOWUP_XV6 {"id":"priority-conditions","input":["0x8000000000000000","10"],"result":{"zero":"0","t0":"9223372036854775808","t1":"10","t2":"2"}}
+FOLLOWUP_NEGATIVE {"id":"priority-conditions","file":"priority-conditions-wrong-priority.s","actual":"1","actualRegisters":{"zero":"0","t0":"0","t1":"7","t2":"1"},"repaired":"0"}
+✔ complete actual 2.9 priority-conditions (32709.877963ms)
+FOLLOWUP_XV6 {"id":"unsigned-maximum","input":["7","9"],"result":{"zero":"0","t0":"7","t1":"9","t2":"9"}}
+FOLLOWUP_XV6 {"id":"unsigned-maximum","input":["9","7"],"result":{"zero":"0","t0":"9","t1":"7","t2":"9"}}
+FOLLOWUP_XV6 {"id":"unsigned-maximum","input":["7","7"],"result":{"zero":"0","t0":"7","t1":"7","t2":"7"}}
+FOLLOWUP_XV6 {"id":"unsigned-maximum","input":["0","0"],"result":{"zero":"0","t0":"0","t1":"0","t2":"0"}}
+FOLLOWUP_XV6 {"id":"unsigned-maximum","input":["0x8000000000000000","7"],"result":{"zero":"0","t0":"9223372036854775808","t1":"7","t2":"9223372036854775808"}}
+FOLLOWUP_XV6 {"id":"unsigned-maximum","input":["7","-1"],"result":{"zero":"0","t0":"7","t1":"18446744073709551615","t2":"18446744073709551615"}}
+FOLLOWUP_XV6 {"id":"unsigned-maximum","input":["3","11"],"result":{"zero":"0","t0":"3","t1":"11","t2":"11"}}
+FOLLOWUP_XV6 {"id":"unsigned-maximum","input":["9","9"],"result":{"zero":"0","t0":"9","t1":"9","t2":"9"}}
+FOLLOWUP_NEGATIVE {"id":"unsigned-maximum","file":"unsigned-maximum-wrong-signed.s","actual":"7","actualRegisters":{"zero":"0","t0":"9223372036854775808","t1":"7","t2":"7"},"repaired":"9223372036854775808"}
+✔ complete actual 2.9 unsigned-maximum (25455.926306ms)
+FOLLOWUP_XV6 {"id":"product-accumulation","input":["7","5","10"],"result":{"zero":"0","t0":"7","t1":"5","t2":"45","t3":"35"}}
+FOLLOWUP_XV6 {"id":"product-accumulation","input":["0","9","17"],"result":{"zero":"0","t0":"0","t1":"9","t2":"17","t3":"0"}}
+FOLLOWUP_XV6 {"id":"product-accumulation","input":["-1","2","3"],"result":{"zero":"0","t0":"18446744073709551615","t1":"2","t2":"1","t3":"18446744073709551614"}}
+FOLLOWUP_XV6 {"id":"product-accumulation","input":["0xffffffffffffffff","2","5"],"result":{"zero":"0","t0":"18446744073709551615","t1":"2","t2":"3","t3":"18446744073709551614"}}
+FOLLOWUP_XV6 {"id":"product-accumulation","input":["0x8000000000000000","2","9"],"result":{"zero":"0","t0":"9223372036854775808","t1":"2","t2":"9","t3":"0"}}
+FOLLOWUP_XV6 {"id":"product-accumulation","input":["7","6","10"],"result":{"zero":"0","t0":"7","t1":"6","t2":"52","t3":"42"}}
+FOLLOWUP_XV6 {"id":"product-accumulation","input":["0","9","7"],"result":{"zero":"0","t0":"0","t1":"9","t2":"7","t3":"0"}}
+FOLLOWUP_NEGATIVE {"id":"product-accumulation","file":"product-accumulation-wrong-overwrite.s","actual":"35","actualRegisters":{"zero":"0","t0":"7","t1":"5","t2":"35"},"repaired":"45"}
+✔ complete actual 2.12 product-accumulation (22763.572232ms)
+FOLLOWUP_XV6 {"id":"guarded-scaling","input":["1","3"],"result":{"zero":"0","t0":"1","t1":"3","t2":"33","t3":"100"}}
+FOLLOWUP_XV6 {"id":"guarded-scaling","input":["4294967295","1000"],"result":{"zero":"0","t0":"4294967295","t1":"1000","t2":"429496729","t3":"429496729500"}}
+FOLLOWUP_XV6 {"id":"guarded-scaling","input":["17","0"],"result":{"zero":"0","t0":"17","t1":"0","t2":"0"}}
+FOLLOWUP_XV6 {"id":"guarded-scaling","input":["0","9"],"result":{"zero":"0","t0":"0","t1":"9","t2":"0","t3":"0"}}
+FOLLOWUP_XV6 {"id":"guarded-scaling","input":["4294967295","1"],"result":{"zero":"0","t0":"4294967295","t1":"1","t2":"429496729500","t3":"429496729500"}}
+FOLLOWUP_XV6 {"id":"guarded-scaling","input":["100","3"],"result":{"zero":"0","t0":"100","t1":"3","t2":"3333","t3":"10000"}}
+FOLLOWUP_NEGATIVE {"id":"guarded-scaling","file":"guarded-scaling-wrong-width.s","actual":"18446744073709551","actualRegisters":{"zero":"0","t0":"4294967295","t1":"1000","t2":"18446744073709551","t3":"18446744073709551516"},"repaired":"429496729"}
+FOLLOWUP_NEGATIVE {"id":"guarded-scaling","file":"guarded-scaling-wrong-zero-policy.s","actual":"18446744073709551615","actualRegisters":{"zero":"0","t0":"17","t1":"0","t2":"18446744073709551615","t3":"1700"},"repaired":"0"}
+✔ complete actual 2.13 guarded-scaling (24015.101021ms)
+FOLLOWUP_XV6 {"id":"countdown-halving","input":["128","3"],"result":{"zero":"0","t0":"128","t1":"3","t2":"16","t3":"0"}}
+FOLLOWUP_XV6 {"id":"countdown-halving","input":["128","0"],"result":{"zero":"0","t0":"128","t1":"0","t2":"128","t3":"0"}}
+FOLLOWUP_XV6 {"id":"countdown-halving","input":["5","1"],"result":{"zero":"0","t0":"5","t1":"1","t2":"2","t3":"0"}}
+FOLLOWUP_XV6 {"id":"countdown-halving","input":["0","8"],"result":{"zero":"0","t0":"0","t1":"8","t2":"0","t3":"0"}}
+FOLLOWUP_XV6 {"id":"countdown-halving","input":["0xffffffffffffffff","64"],"result":{"zero":"0","t0":"18446744073709551615","t1":"64","t2":"0","t3":"0"}}
+FOLLOWUP_NEGATIVE {"id":"countdown-halving","file":"countdown-halving-wrong-zero-check.s","actual":"128","actualRegisters":{"zero":"0","t0":"128","t1":"3","t2":"128"},"repaired":"16"}
+✔ complete actual 2.11 countdown-halving (17522.932927ms)
+✔ all legacy input/result cases survive the explicit approved mappings (5.806951ms)
+✔ branch follow-up requires adjacent real trace evidence and clears on edit (84.452046ms)
+xv6 {"count":3,"increment":4,"product":12,"steps":13} SUB loop 1000c inspect_result 1001c observed steps 13 t2 -12
+observed 1 1000c 00028863 BEQ 3,0 → 3,0 next 10010
+observed 2 10010 406383b3 SUB 3,0 → 3,-4 next 10014
+observed 3 10014 fff28293 ADDI 3,-4 → 2,-4 next 10018
+observed 4 10018 ff5ff06f JAL 2,-4 → 2,-4 next 1000c
+observed 5 1000c 00028863 BEQ 2,-4 → 2,-4 next 10010
+observed 6 10010 406383b3 SUB 2,-4 → 2,-8 next 10014
+observed 7 10014 fff28293 ADDI 2,-8 → 1,-8 next 10018
+observed 8 10018 ff5ff06f JAL 1,-8 → 1,-8 next 1000c
+observed 9 1000c 00028863 BEQ 1,-8 → 1,-8 next 10010
+observed 10 10010 406383b3 SUB 1,-8 → 1,-12 next 10014
+observed 11 10014 fff28293 ADDI 1,-12 → 0,-12 next 10018
+observed 12 10018 ff5ff06f JAL 0,-12 → 0,-12 next 1000c
+observed 13 1000c 00028863 BEQ 0,-12 → 0,-12 next 1001c
+xv6 {"count":3,"increment":4,"product":12,"steps":13} ADD loop 1000c inspect_result 1001c observed steps 13 t2 12
+observed 1 1000c 00028863 BEQ 3,0 → 3,0 next 10010
+observed 2 10010 006383b3 ADD 3,0 → 3,4 next 10014
+observed 3 10014 fff28293 ADDI 3,4 → 2,4 next 10018
+observed 4 10018 ff5ff06f JAL 2,4 → 2,4 next 1000c
+observed 5 1000c 00028863 BEQ 2,4 → 2,4 next 10010
+observed 6 10010 006383b3 ADD 2,4 → 2,8 next 10014
+observed 7 10014 fff28293 ADDI 2,8 → 1,8 next 10018
+observed 8 10018 ff5ff06f JAL 1,8 → 1,8 next 1000c
+observed 9 1000c 00028863 BEQ 1,8 → 1,8 next 10010
+observed 10 10010 006383b3 ADD 1,8 → 1,12 next 10014
+observed 11 10014 fff28293 ADDI 1,12 → 0,12 next 10018
+observed 12 10018 ff5ff06f JAL 0,12 → 0,12 next 1000c
+observed 13 1000c 00028863 BEQ 0,12 → 0,12 next 1001c
+✔ real default faulty and repaired loops retain all 13 chronological observed instruction transitions (6184.886621ms)
+xv6 {"count":0,"increment":9,"product":0,"steps":1} ADD loop 1000c inspect_result 1001c observed steps 1 t2 0
+xv6 {"count":0,"increment":9,"product":0,"steps":1} SUB loop 1000c inspect_result 1001c observed steps 1 t2 0
+xv6 {"count":1,"increment":-8,"product":-8,"steps":5} ADD loop 1000c inspect_result 1001c observed steps 5 t2 -8
+xv6 {"count":1,"increment":-8,"product":-8,"steps":5} SUB loop 1000c inspect_result 1001c observed steps 5 t2 8
+xv6 {"count":4,"increment":5,"product":20,"steps":17} ADD loop 1000c inspect_result 1001c observed steps 17 t2 20
+xv6 {"count":4,"increment":5,"product":20,"steps":17} SUB loop 1000c inspect_result 1001c observed steps 17 t2 -20
+xv6 {"count":5,"increment":-3,"product":-15,"steps":21} ADD loop 1000c inspect_result 1001c observed steps 21 t2 -15
+xv6 {"count":5,"increment":-3,"product":-15,"steps":21} SUB loop 1000c inspect_result 1001c observed steps 21 t2 15
+xv6 {"count":3,"increment":0,"product":0,"steps":13} ADD loop 1000c inspect_result 1001c observed steps 13 t2 0
+xv6 {"count":3,"increment":0,"product":0,"steps":13} SUB loop 1000c inspect_result 1001c observed steps 13 t2 0
+xv6 {"count":20,"increment":2047,"product":40940,"steps":81} ADD loop 1000c inspect_result 1001c observed steps 81 t2 40940
+xv6 {"count":20,"increment":2047,"product":40940,"steps":81} SUB loop 1000c inspect_result 1001c observed steps 81 t2 -40940
+xv6 {"count":20,"increment":-2048,"product":-40960,"steps":81} ADD loop 1000c inspect_result 1001c observed steps 81 t2 -40960
+xv6 {"count":20,"increment":-2048,"product":-40960,"steps":81} SUB loop 1000c inspect_result 1001c observed steps 81 t2 40960
+✔ all fresh loop cases execute genuinely; zero count and zero increment can mask the SUB defect (33524.84069ms)
+✔ unsupported R instructions stay unsupported and existing ADD decoder still rejects SUB (1.154813ms)
+xv6 {"count":3,"increment":4,"product":12,"steps":13} ADD loop 1000c inspect_result 1001c observed steps 13 t2 12
+observed 1 1000c 00028863 BEQ 3,0 → 3,0 next 10010
+observed 2 10010 006383b3 ADD 3,0 → 3,4 next 10014
+observed 3 10014 fff28293 ADDI 3,4 → 2,4 next 10018
+observed 4 10018 ff5ff06f JAL 2,4 → 2,4 next 1000c
+observed 5 1000c 00028863 BEQ 2,4 → 2,4 next 10010
+observed 6 10010 006383b3 ADD 2,4 → 2,8 next 10014
+observed 7 10014 fff28293 ADDI 2,8 → 1,8 next 10018
+observed 8 10018 ff5ff06f JAL 1,8 → 1,8 next 1000c
+observed 9 1000c 00028863 BEQ 1,8 → 1,8 next 10010
+observed 10 10010 006383b3 ADD 1,8 → 1,12 next 10014
+observed 11 10014 fff28293 ADDI 1,12 → 0,12 next 10018
+observed 12 10018 ff5ff06f JAL 0,12 → 0,12 next 1000c
+observed 13 1000c 00028863 BEQ 0,12 → 0,12 next 1001c
+✔ real out-of-range ADDI diagnostic followed by a successful repaired rebuild (2502.767013ms)
+✔ ADD model latches the sum at period 3 and commits only at period 4 (2.327915ms)
+✔ LD model has separate address, data-read and writeback periods; absent or mismatched declarations stay unknown (0.421732ms)
+✔ BEQ/BNE model commits only on period 3, with the same cycle count for either path (0.742205ms)
+✔ fixed three-instruction timing comparison uses only supplied model periods (0.27768ms)
+✔ nested lesson assets pin to one release and every recorded byte hash matches (57.182929ms)
+✔ publication keeps current root bytes canonical while retaining verified modern immutable releases (95.338907ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 287057.862587
