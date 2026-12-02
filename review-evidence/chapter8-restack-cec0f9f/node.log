@@ -1,0 +1,18 @@
+✔ read-binary32 authored exact source/model distinction and explicit machine gate (6.525961ms)
+✔ precision-binary64-rounding authored exact source/model distinction and explicit machine gate (4.779373ms)
+✔ fp-load-store authored exact source/model distinction and explicit machine gate (206.586539ms)
+✔ fp-arithmetic-rounding authored exact source/model distinction and explicit machine gate (461.718908ms)
+✔ hard-float-call authored exact source/model distinction and explicit machine gate (73.97916ms)
+✔ numerical-calibration authored exact source/model distinction and explicit machine gate (104.747695ms)
+✔ 8.1 exact binary32 sign/class/coefficients including negative subnormal (1.708171ms)
+✔ 8.2 binary64 exact fields and halfway policies, ties-even and representability (0.476293ms)
+✔ nested lesson assets pin to one release and every recorded byte hash matches (22.50398ms)
+✔ publication keeps current root bytes canonical while retaining verified modern immutable releases (48.894671ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1258.953661
