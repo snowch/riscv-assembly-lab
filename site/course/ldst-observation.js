@@ -91,7 +91,7 @@ export function loadStoreMarkup() {
       <p id="ldst-address"></p><p id="ldst-calc"></p><p id="ldst-direction"></p>
       <p id="ldst-register"></p>
       <details open><summary>Actual bytes in increasing address order</summary>
-        <p>Outlined bytes are the addressed span; marked differences compare two real consecutive pauses. An unchanged byte can still have been written.</p>
+        <p>Outlined bytes are the addressed span; Δ marks a changed byte between two real consecutive pauses. An unchanged byte can still have been written.</p>
         <div id="ldst-bytes" class="ldst-bytes" aria-label="Observed memory bytes"></div>
       </details>
       <details id="ldst-last" hidden><summary>Previous and current actual readings</summary>
@@ -140,7 +140,8 @@ export function mountLoadStore(root, lesson) {
       cell.setAttribute("aria-label",address+" · "+byteText(byte)+(addressed?" · addressed":"")+(changed?" · changed":""));
       cell.title=address;
       const addr=document.createElement("code");addr.className="ldst-byte-address";addr.textContent="+"+(index%8);
-      const value=document.createElement("code");value.className="ldst-byte-value";value.textContent=byteText(byte);
+      const value=document.createElement("code");value.className="ldst-byte-value";value.textContent=byte===null?"?":byteText(byte);
+      if(changed){const delta=document.createElement("span");delta.className="ldst-byte-delta";delta.textContent="Δ";delta.setAttribute("aria-hidden","true");addr.append(delta);}
       cell.append(addr,value);
       return cell;
     });

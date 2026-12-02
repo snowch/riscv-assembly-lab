@@ -9,3 +9,4 @@
 .ldst-byte[data-changed="true"] { border-style:dashed; border-width:2px; }
 .ldst-byte-address { font-size:.66rem; }
 .ldst-byte-value { font-weight:bold; font-size:.82rem; overflow-wrap:anywhere; }
+.ldst-byte-delta { font-size:.62rem; margin-left:1px; font-weight:400; }

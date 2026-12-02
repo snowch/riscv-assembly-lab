@@ -26,21 +26,30 @@ async function inspectBytes(page,A,expected,offset=0){
     await expect(page.locator('[data-address="'+address+'"] .ldst-byte-value')).toHaveText(expected[i]);
   }
 }
-async function act(page,value=pattern,loadOffset=8){
+async function assertActionVisible(page){
+  const g=await geometry(page);
+  expect(g.primaryTop).toBeGreaterThanOrEqual(0);expect(g.primaryBottom).toBeLessThanOrEqual(g.view);
+  expect(g.destinationTop).toBeGreaterThanOrEqual(0);expect(g.destinationBottom).toBeLessThanOrEqual(g.view);
+  expect(g.editorVisible).toBeGreaterThanOrEqual(60);
+}
+async function act(page,value=pattern,loadOffset=8,capture=null){
   await start(page);
   await expect(actual(page)).toContainText("LD address");
   const A=BigInt((await page.locator("#ldst-address").innerText()).split(": ").at(-1));
   await expect(page.locator("#ldst-calc")).toContainText("("+loadOffset+")");
   await expect(page.locator("#ldst-direction")).toContainText("Memory → register t1");
+  if(capture)await page.screenshot({path:".artifacts/ldst-"+capture+"-before-LD.png"});
   await expect(page.locator('.ldst-byte[data-addressed="true"]')).toHaveCount(8);
   await inspectBytes(page,A,bytes(0x0102030405060708n));
   await inspectBytes(page,A,bytes(0),16);
   await inspectBytes(page,A,bytes(loadOffset===0?pattern:value),8);
   await step(page,"Actual t1 = "+"0x"+BigInt(value).toString(16).padStart(16,"0"));
   await expect(page.locator("#ldst-direction")).toContainText("t1 → memory");
+  if(capture){await assertActionVisible(page);await page.screenshot({path:".artifacts/ldst-"+capture+"-after-LD.png"});}
   await step(page,"Actual stored bytes: "+bytes(value).join(" "));
   await expect(page.locator('.ldst-byte[data-addressed="true"]')).toHaveCount(8);
   await expect(page.locator('.ldst-byte[data-changed="true"]')).toHaveCount(bytes(value).filter(x=>x!=="00").length);
+  await expect(page.locator(".ldst-byte-delta")).toHaveCount(bytes(value).filter(x=>x!=="00").length);
   await inspectBytes(page,A,bytes(value),16);
   await inspectBytes(page,A,bytes(loadOffset===0?pattern:value),8);
   await inspectBytes(page,A,bytes(0x0102030405060708n));
@@ -53,7 +62,7 @@ for(const [width,height] of [[360,800],[768,1024],[1024,900],[1440,1000]])for(co
     await page.evaluate(()=>scrollTo(0,0));await expect(page.locator("#source")).toHaveValue(starter);
     const initial=await geometry(page);expect(initial.lines).toBeGreaterThanOrEqual(width===360?1:3);expect(initial.overflow).toBe(0);
     await page.screenshot({path:".artifacts/ldst-"+width+"-"+theme+"-initial.png"});
-    const A=await act(page);
+    const A=await act(page,pattern,8,width+"-"+theme);
     const g=await geometry(page);expect(g.primaryTop).toBeGreaterThanOrEqual(0);expect(g.primaryBottom).toBeLessThanOrEqual(g.view);expect(g.destinationTop).toBeGreaterThanOrEqual(0);expect(g.destinationBottom).toBeLessThanOrEqual(g.view);expect(g.editorVisible).toBeGreaterThanOrEqual(60);expect(Math.abs(g.gap)).toBeLessThanOrEqual(16);expect(Math.abs(g.feedbackGap)).toBeLessThanOrEqual(16);expect(g.overflow).toBe(0);
     await page.screenshot({path:".artifacts/ldst-"+width+"-"+theme+"-result.png"});
     await page.locator("#number-observation").scrollIntoViewIfNeeded();
@@ -65,10 +74,10 @@ test("LDST edits and real generic fallback",async({page},info)=>{
   test.setTimeout(180000);
   await page.goto(route);
   await fillSource(page,starter.replace("ld t1, 8(t0)","ld t1, 0(t0)"));
-  await act(page,"0x0102030405060708",0);
+  const baseAddress=await act(page,"0x0102030405060708",0);
   await page.locator("#stop").click();await expect(actual(page)).toBeHidden();
   const negative=starter.replace("    ld t1, 8(t0)\n    sd t1, 16(t0)","    addi t0,t0,16\n    ld t1,-8(t0)\n    sd t1,0(t0)").replace("lesson_data:","    .zero 16\nlesson_data:");
-  await fillSource(page,negative);await act(page,pattern,-8);
+  await fillSource(page,negative);expect(await act(page,pattern,-8)).toBe(baseAddress+16n);
   await page.locator("#stop").click();
   await fillSource(page,starter.replaceAll("lesson_data","renamed_data"));
   await start(page);await expect(page.locator("#ldst-status")).toContainText("unavailable");
@@ -91,10 +100,11 @@ test("LDST exercise independent draft, recovery, undo and exact export",async({p
   await page.goto(route);
   const example=starter.replace("ld t1, 8(t0)","ld t1, 0(t0)");
   await fillSource(page,example);
+  await page.screenshot({path:".artifacts/ldst-"+info.project.name+"-edited.png"});
   await page.locator('#chapter-exercise button[data-chapter-draft="exercise"]').click();
   await expect(page.locator("#source")).toHaveValue(starter);
   const repair=starter.replace("    ld t1, 8(t0)\n    sd t1, 16(t0)","    addi t0,t0,8\n    ld t1,0(t0)\n    sd t1,8(t0)");
-  for(const value of ["0xff","0x8000000000000001"]){
+  for(const value of ["0xff","0","0x8000000000000001"]){
     await fillSource(page,repair.replace(pattern,value));
     // Exercise's base is A+8; the data value and actual store are still independently observed.
     await start(page);await expect(page.locator("#ldst-calc")).toContainText("(0)");
@@ -119,9 +129,11 @@ test("LDST exercise independent draft, recovery, undo and exact export",async({p
   await expect(actual(page)).toBeHidden();await expect(page.locator("#ldst-detail")).toBeHidden();
   await page.locator("#debug").click();await expect(page.locator("#state-badge")).toHaveText("Error",{timeout:45000});
   await expect(actual(page)).toBeHidden();
+  await page.screenshot({path:".artifacts/ldst-"+info.project.name+"-error.png"});
   await fillSource(page,example);
   if(await page.locator("#workspace-tools-dock").isVisible()) await page.getByRole("button",{name:"Tools",exact:true}).click();
   await act(page,"0x0102030405060708",0);
+  await page.screenshot({path:".artifacts/ldst-"+info.project.name+"-recovered.png"});
   console.log("LDST_DRAFT_EXPORT_RECOVERY",info.project.name,edited.length);
 });
 
