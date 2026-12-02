@@ -54,7 +54,7 @@ jobs:
           name: browser-previews
           path: .artifacts/
           include-hidden-files: true
-      - name: Keep verified assets for older open lessons
+      - name: Retain immutable releases and verify current published assets
         if: github.event_name != 'pull_request'
         run: node tools/retain-for-publish.mjs
         env:
