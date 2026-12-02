@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {build,execute} from "../tools/course-runner.js";
+import {readElf} from "../site/course/elf.js";
 import {registerIndex} from "../site/course/model.js";
 import {observedBytes} from "../site/course/debugging.js";
 import * as cases from "./fixtures/chapter4-cases.js";
@@ -16,6 +17,25 @@ test("4.1 actual linked addresses, both loads, edited data and wrong address",as
    step(vm);regs(vm,{t0:A,t1:T,t2:a});step(vm);regs(vm,{t0:A,t1:T,t2:a,t3:correct?b:a});assert.equal(vm.read_pc(),sym(built,"inspect_result"));});
   }
  }
+});
+test("4.2 separate editable declarations preserve linked data, instructions and addresses",async()=>{
+ const source=await src("load-store-eight-bytes"),exercise=await src("load-store-eight-bytes-exercise");
+ assert.equal(exercise,source);
+ const old=source.replace("  .dword 0x0102030405060708\n  .dword 0x1122334455667788\n  .dword 0","    .dword 0x0102030405060708, 0x1122334455667788, 0");
+ assert.notEqual(old,source);
+ const a=await build(old,{kind:"program",language:"asm"}),b=await build(source,{kind:"program",language:"asm"});
+ const ae=readElf(a.elf),be=readElf(b.elf);
+ const sections=e=>e.sections.filter(s=>s.flags&2).map(s=>({name:s.name,address:s.address,size:s.size,bytes:[...e.bytes.slice(s.offset,s.offset+s.size)]}));
+ assert.deepEqual(sections(be),sections(ae));
+ assert.equal(sym(b,"lesson_data"),sym(a,"lesson_data"));
+ const A=sym(b,"lesson_data"),data=be.sections.find(s=>s.name===".data");
+ const offset=data.offset+Number(A)-data.address;
+ assert.deepEqual([...be.bytes.slice(offset,offset+24)],[...bytes("0x0102030405060708"),...bytes("0x1122334455667788"),...bytes(0)]);
+ for(const insn of ["ld t1, 8(t0)","sd t1, 16(t0)"]){
+   assert.equal(linePC(b,source,insn),linePC(a,old,insn));
+   assert.equal(source.split("\n").findIndex(l=>l.trim()===insn),old.split("\n").findIndex(l=>l.trim()===insn)+2);
+ }
+ console.log("LDST_FORMAT",JSON.stringify({base:"0x"+A.toString(16),bytes:[...be.bytes.slice(offset,offset+24)],ld:"0x"+linePC(b,source,"ld t1, 8(t0)").toString(16),sd:"0x"+linePC(b,source,"sd t1, 16(t0)").toString(16),loadableBytesIdentical:true}));
 });
 test("4.2 actual LD/SD steps, source and guard, signed offsets and fresh values",async()=>{
  const s=await src("load-store-eight-bytes");

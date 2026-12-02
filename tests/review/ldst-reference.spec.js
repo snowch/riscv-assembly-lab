@@ -31,6 +31,8 @@ async function assertActionVisible(page){
   expect(g.primaryTop).toBeGreaterThanOrEqual(0);expect(g.primaryBottom).toBeLessThanOrEqual(g.view);
   expect(g.destinationTop).toBeGreaterThanOrEqual(0);expect(g.destinationBottom).toBeLessThanOrEqual(g.view);
   expect(g.editorVisible).toBeGreaterThanOrEqual(60);
+  expect(Math.abs(g.gap)).toBeLessThanOrEqual(16);expect(Math.abs(g.feedbackGap)).toBeLessThanOrEqual(16);expect(g.overflow).toBe(0);
+  return g;
 }
 async function act(page,value=pattern,loadOffset=8,capture=null){
   await expect(page.locator("#step")).toBeHidden();
@@ -41,14 +43,14 @@ async function act(page,value=pattern,loadOffset=8,capture=null){
   const A=BigInt((await page.locator("#ldst-address").innerText()).split(": ").at(-1));
   await expect(page.locator("#ldst-calc")).toContainText("("+loadOffset+")");
   await expect(page.locator("#ldst-direction")).toContainText("Memory → register t1");
-  if(capture)await page.screenshot({path:".artifacts/ldst-"+capture+"-before-LD.png"});
+  if(capture){await page.screenshot({path:".artifacts/ldst-"+capture+"-before-LD.png"});console.log("LDST_BEFORE_ACTION",JSON.stringify({capture,geometry:await geometry(page)}));}
   await expect(page.locator('.ldst-byte[data-addressed="true"]')).toHaveCount(8);
   await inspectBytes(page,A,bytes(0x0102030405060708n));
   await inspectBytes(page,A,bytes(0),16);
   await inspectBytes(page,A,bytes(loadOffset===0?pattern:value),8);
   await step(page,"Actual t1 = "+"0x"+BigInt(value).toString(16).padStart(16,"0"));
   await expect(page.locator("#ldst-direction")).toContainText("t1 → memory");
-  if(capture){await assertActionVisible(page);await page.screenshot({path:".artifacts/ldst-"+capture+"-after-LD.png"});}
+  if(capture){const g=await assertActionVisible(page);await page.screenshot({path:".artifacts/ldst-"+capture+"-after-LD.png"});console.log("LDST_AFTER_LD",JSON.stringify({capture,geometry:g}));}
   await step(page,"Actual stored bytes: "+bytes(value).join(" "));
   await expect(page.locator('.ldst-byte[data-addressed="true"]')).toHaveCount(8);
   await expect(page.locator('.ldst-byte[data-changed="true"]')).toHaveCount(bytes(value).filter(x=>x!=="00").length);
@@ -56,21 +58,71 @@ async function act(page,value=pattern,loadOffset=8,capture=null){
   await inspectBytes(page,A,bytes(value),16);
   await inspectBytes(page,A,bytes(loadOffset===0?pattern:value),8);
   await inspectBytes(page,A,bytes(0x0102030405060708n));
+  if(capture){const g=await assertActionVisible(page);await page.screenshot({path:".artifacts/ldst-"+capture+"-after-SD.png"});console.log("LDST_AFTER_SD",JSON.stringify({capture,geometry:g}));}
   return A;
+}
+// Measure the actual token glyph range, not merely the vertically visible line.
+async function literalBounds(page,literal) {
+  const line=page.locator(".cm-line").filter({hasText:literal});
+  await expect(line).toHaveCount(1);
+  const g=await line.evaluate((node,literal)=>{
+    const start=node.textContent.indexOf(literal),end=start+literal.length;
+    const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+    const range=document.createRange();let offset=0,foundStart=false,foundEnd=false;
+    for(let text;(text=walker.nextNode());){
+      const next=offset+text.length;
+      if(!foundStart&&start>=offset&&start<next){range.setStart(text,start-offset);foundStart=true;}
+      if(foundStart&&!foundEnd&&end>offset&&end<=next){range.setEnd(text,end-offset);foundEnd=true;break;}
+      offset=next;
+    }
+    if(!foundStart||!foundEnd)throw new Error("Literal not mapped to visible editor text");
+    const b=range.getBoundingClientRect(),e=document.querySelector("#source-editor").getBoundingClientRect(),scroll=document.querySelector(".cm-scroller");
+    return {literal,left:b.left,right:b.right,top:b.top,bottom:b.bottom,
+      editorLeft:e.left,editorRight:e.right,editorTop:e.top,editorBottom:e.bottom,viewport:innerWidth,height:innerHeight,scrollLeft:scroll.scrollLeft};
+  },literal);
+  expect(g.left).toBeGreaterThanOrEqual(Math.max(0,g.editorLeft));
+  expect(g.right).toBeLessThanOrEqual(Math.min(g.viewport,g.editorRight));
+  expect(g.top).toBeGreaterThanOrEqual(Math.max(0,g.editorTop));
+  expect(g.bottom).toBeLessThanOrEqual(Math.min(g.height,g.editorBottom));
+  expect(g.scrollLeft).toBe(0);
+  return g;
+}
+async function editLiteralInEditor(page,oldValue,newValue){
+  const line=page.locator(".cm-line").filter({hasText:oldValue});
+  await line.click();
+  await page.keyboard.press("End");
+  for(let i=0;i<oldValue.length;i++)await page.keyboard.press("Shift+ArrowLeft");
+  await page.keyboard.insertText(newValue);
 }
 for(const [width,height] of [[360,800],[768,1024],[1024,900],[1440,1000]])for(const theme of ["light","dark"]){
   test("LDST viewport "+width+" "+theme,async({page},info)=>{
     test.skip(info.project.name!=="desktop","Explicit eight viewport/theme matrix");
+    test.setTimeout(180000);
     await page.setViewportSize({width,height});await page.goto(route);await setTheme(page,theme);
     await expect(page.locator(".build-toolbar .primary:visible")).toHaveCount(1);
     await page.evaluate(()=>scrollTo(0,0));await expect(page.locator("#source")).toHaveValue(starter);
     const initial=await geometry(page);expect(initial.lines).toBeGreaterThanOrEqual(width===360?1:3);expect(initial.overflow).toBe(0);
+    const literal=await literalBounds(page,pattern);
     await page.screenshot({path:".artifacts/ldst-"+width+"-"+theme+"-initial.png"});
-    const A=await act(page,pattern,8,width+"-"+theme);
-    const g=await geometry(page);expect(g.primaryTop).toBeGreaterThanOrEqual(0);expect(g.primaryBottom).toBeLessThanOrEqual(g.view);expect(g.destinationTop).toBeGreaterThanOrEqual(0);expect(g.destinationBottom).toBeLessThanOrEqual(g.view);expect(g.editorVisible).toBeGreaterThanOrEqual(60);expect(Math.abs(g.gap)).toBeLessThanOrEqual(16);expect(Math.abs(g.feedbackGap)).toBeLessThanOrEqual(16);expect(g.overflow).toBe(0);
-    await page.screenshot({path:".artifacts/ldst-"+width+"-"+theme+"-result.png"});
+    const capture=width+"-"+theme;
+    const edited=starter.replace(pattern,"0xff");
+    await editLiteralInEditor(page,pattern,"0xff");
+    await expect(page.locator("#source")).toHaveValue(edited);
+    const editedLiteral=await literalBounds(page,"0xff");
+    await page.screenshot({path:".artifacts/ldst-"+capture+"-edited.png"});
+    const editedA=await act(page,"0xff",8,capture+"-edited");
+    const editedGeometry=await assertActionVisible(page);
+    await expect(page.locator("#source")).toHaveValue(edited);
+    await page.screenshot({path:".artifacts/ldst-"+capture+"-edited-result.png"});
+    console.log("LDST_EDITED_VIEW",JSON.stringify({width,height,theme,literal,editedLiteral,geometry:editedGeometry,address:editedA.toString(16),actual:await actual(page).innerText()}));
+    await page.locator("#stop").click();await expect(actual(page)).toBeHidden();
+    await page.locator("#restore").click();await expect(page.locator("#source")).toHaveValue(starter);
+    const A=await act(page,pattern,8,capture+"-starter");
+    expect(A).toBe(editedA);
+    const g=await assertActionVisible(page);
+    await page.screenshot({path:".artifacts/ldst-"+capture+"-result.png"});
     await page.locator("#number-observation").scrollIntoViewIfNeeded();
-    await page.screenshot({path:".artifacts/ldst-"+width+"-"+theme+"-detail.png"});
+    await page.screenshot({path:".artifacts/ldst-"+capture+"-detail.png"});
     console.log("LDST_VIEW",JSON.stringify({width,height,theme,initial,geometry:g,address:A.toString(16),actual:await actual(page).innerText()}));
   });
 }
