@@ -1,0 +1,24 @@
+✔ nested lesson assets pin to one release and every recorded byte hash matches (51.010036ms)
+✔ publication keeps current root bytes canonical while retaining verified modern immutable releases (63.108409ms)
+✔ complete assembly projects execute their own entry and exit without instrumentation (3069.747678ms)
+✔ full-program debugger pauses at the real entry before executing user instructions (2276.740879ms)
+✔ a saved bare-metal project boots edited source directly and prints its total (161.177502ms)
+✔ the machine-state lesson observes genuine xv6 PCs and register transitions (22637.31521ms)
+✔ source-to-machine observes actual pseudo-instruction expansion, bytes and register state (15563.055303ms)
+✔ project roundtrip retains exact source, kind and 64-bit starting setup (10.268509ms)
+✔ lesson transfer contains current code and selected fixture inputs/data without answer material (3.346234ms)
+✔ register and byte setup reject ambiguous or reserved inputs and preserve exact patterns (0.979988ms)
+✔ untrusted project metadata, versions and oversized source are rejected before use (1.660493ms)
+✔ project storage saves, reloads, removes and restores a named project (1.892155ms)
+✔ separate workspace tabs cannot drop each other’s new projects (0.396877ms)
+✔ simultaneous changes to one project keep the other tab’s source as a separate recovery copy (0.419079ms)
+✔ blocked/quota storage retains tab projects and never overwrites unreadable saved data (0.580067ms)
+✔ deleting a remotely edited project retains the other tab’s newer source (0.903074ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43987.544216
