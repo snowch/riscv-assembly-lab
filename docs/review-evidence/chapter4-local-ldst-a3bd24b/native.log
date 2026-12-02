@@ -1,0 +1,32 @@
+✔ addresses-and-values authored complete source and independent drafts (13.180233ms)
+✔ load-store-eight-bytes authored complete source and independent drafts (3.925337ms)
+✔ memory-widths-and-endian authored complete source and independent drafts (2.586258ms)
+✔ alignment-and-target-behavior authored complete source and independent drafts (2.74345ms)
+✔ array-indexing authored complete source and independent drafts (1.987923ms)
+✔ pointer-reversal authored complete source and independent drafts (2.765965ms)
+✔ bounded-strings authored complete source and independent drafts (2.770813ms)
+✔ record-layout authored complete source and independent drafts (1.79168ms)
+✔ array-string-library authored complete source and independent drafts (2.086124ms)
+✔ authored 4.5–4.9 fresh case tables match actual tested inputs (6.06191ms)
+✔ 4.1 actual linked addresses, both loads, edited data and wrong address (36856.704602ms)
+✔ 4.2 actual LD/SD steps, source and guard, signed offsets and fresh values (38602.408209ms)
+✔ 4.3 actual signed/unsigned loads and all store-width snapshots (11370.084192ms)
+✔ 4.3 actual single wrong width/extension and whole faulty exercise distinguish cases (25485.531628ms)
+✔ 4.4 aligned LD and repaired guard trace (26676.72195ms)
+guard 12000 [
+  'usertrap(): unexpected scause 0x000000000000000d pid=4',
+  'sepc=0x0000000000010008 stval=0x0000000000012000'
+]
+✔ 4.4 real inaccessible guest guard (complete visible source) (2531.470605ms)
+✔ linked binary width, direction, and signed offset only (1.726188ms)
+✔ symbol presence, exact address, and full verified range; unknown is never zero (0.394562ms)
+✔ only consecutive actual trace yields completed LD/SD; zero store separate from changes (0.67771ms)
+✔ gapped trace, unsupported width, out-of-range and activity change cannot invent a completed step (0.297199ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 141862.667732
