@@ -1,0 +1,198 @@
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:57] "GET / HTTP/1.1" 200 -
+
+Running 1 test using 1 worker
+
+(node:1320585) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1320585) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /lessons/aggregate-layout-abi/ HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/course.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/debugger.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /style.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/workbench.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/machine-state.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/source-folding.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/number-readings.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /playground/playground.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/project-reference.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/unified-workspace.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/reference-workbench.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/calculator.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/instruction-reference.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course-style.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/navigation.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /app-status.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/instruction-reference.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /runner-controls.mjs HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /runtime-recovery.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/calculator.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/reference-composition.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/lesson.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /fonts/plex-sans.woff2 HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /fonts/plex-mono-400.woff2 HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/reference-data.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /course/html.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /runtime-recovery.mjs HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:06:59] "GET /experiment-state.mjs HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/project-reference.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/calculator-model.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/call-stack-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/tool-context-copy.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/chapter4-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/ldst-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/pseudo-link-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/loop-decode-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/encoding-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/fetch-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /playground/layout.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/branch-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/workbench-controller.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/home.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/objective-followup.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/navigation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /playground/app.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/source-instructions.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/project-tools-config.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/independent-program.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/add-reference.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/program-structure.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/machine-state.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/number-readings.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/live-step-summary.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/counter-wrap.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/arithmetic-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/model.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /runner-host.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/debugging.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/datapath-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/multicycle-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/named-data-window.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/unified-layout.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/reference-layout.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/zip.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /playground/context-view.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/draft-keys.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/debugger.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/session.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/jump-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/source-folding.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/editor.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/workspace.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/counter-wrap-model.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /playground/projects.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/product-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/division-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/elf.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/multicycle-model.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /vendor/editor/codemirror.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /icon.svg HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /vendor/binutils/as-new.wasm HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /vendor/binutils/ld-new.wasm HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /vendor/binutils/objdump.wasm HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /vendor/compiler/tcc.wasm HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /vendor/runtime/riscv_emu_rust_wasm_bg.wasm HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/user.ld HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /images/kernel HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /images/fs.img HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /images/boot-checkpoint.bin HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /images/boot-checkpoint.json HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/worker.js HTTP/1.1" 200 -
+BOUNDARY_DIAG {"kind":"start","debug":true,"startAtBreakpoint":true,"requiredResult":true,"breakpoints":{"symbols":["inspect_result"]},"watches":[]}
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /vendor/binutils/riscv64-linux-gnu-as.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /vendor/binutils/riscv64-linux-gnu-ld.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /vendor/binutils/riscv64-linux-gnu-objdump.js HTTP/1.1" 200 -
+BOUNDARY_DIAG {"kind":"phase","phase":"loading","message":"Loading tools and xv6…"}
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /vendor/runtime/riscv_emu_rust_wasm.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /filesystem.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/builder.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /build.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/compiler.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/object-inspection.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:00] "GET /course/project-builder.js HTTP/1.1" 200 -
+BOUNDARY_DIAG {"kind":"phase","phase":"building","message":"Building explicit project objects and linking…"}
+BOUNDARY_DIAG {"kind":"built","entry":65536,"symbols":[{"name":"inspect_result","address":65592,"size":0},{"name":"record_layout","address":65696,"size":92},{"name":"record_score","address":65608,"size":88},{"name":"_start","address":65536,"size":0},{"name":"memset","address":65884,"size":0},{"name":"pair_shift","address":65788,"size":96}]}
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 17:07:01] "GET /xv6-checkpoint.mjs HTTP/1.1" 200 -
+BOUNDARY_DIAG {"kind":"phase","phase":"running","message":"Restoring xv6 checkpoint…"}
+BOUNDARY_DIAG {"kind":"snapshot","pc":"0x0000000000010038","pauseId":1,"when":"Breakpoint reached, before this instruction","ra":"0x0000000000010030","sp":"0x0000000000013fe0"}
+BOUNDARY_DIAG {"kind":"phase","phase":"paused","message":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG {"kind":"action","action":"watches"}
+BOUNDARY_DIAG {"kind":"action","action":"inspect"}
+BOUNDARY_DIAG {"kind":"snapshot","pc":"0x0000000000010038","pauseId":1,"when":"Observed at the current pause","ra":"0x0000000000010030","sp":"0x0000000000013fe0"}
+V_WATCH {"name":"record","offset":0,"width":1,"expected":"7","text":"Program memory base + 0 · 1 byteRemove watch0x0000000000011000 · 0x07Bytes 07 · unsigned 7 · signed 7"}
+BOUNDARY_DIAG {"kind":"action","action":"watches"}
+BOUNDARY_DIAG {"kind":"action","action":"inspect"}
+BOUNDARY_DIAG {"kind":"snapshot","pc":"0x0000000000010038","pauseId":1,"when":"Observed at the current pause","ra":"0x0000000000010030","sp":"0x0000000000013fe0"}
+V_WATCH {"name":"record","offset":0,"width":4,"expected":"7","text":"Program memory base + 0 · 4 bytesRemove watch0x0000000000011000 · 0x00000007Bytes 07 00 00 00 · unsigned 7 · signed 7"}
+BOUNDARY_DIAG {"kind":"action","action":"watches"}
+BOUNDARY_DIAG {"kind":"action","action":"inspect"}
+BOUNDARY_DIAG {"kind":"snapshot","pc":"0x0000000000010038","pauseId":1,"when":"Observed at the current pause","ra":"0x0000000000010030","sp":"0x0000000000013fe0"}
+V_WATCH {"name":"record","offset":4,"width":4,"expected":"-12","text":"Program memory base + 4 · 4 bytesRemove watch0x0000000000011004 · 0xfffffff4Bytes f4 ff ff ff · unsigned 4294967284 · signed -12"}
+BOUNDARY_DIAG {"kind":"action","action":"watches"}
+BOUNDARY_DIAG {"kind":"action","action":"inspect"}
+BOUNDARY_DIAG {"kind":"snapshot","pc":"0x0000000000010038","pauseId":1,"when":"Observed at the current pause","ra":"0x0000000000010030","sp":"0x0000000000013fe0"}
+V_WATCH {"name":"record","offset":8,"width":8,"expected":"100","text":"Program memory base + 8 · 8 bytesRemove watch0x0000000000011008 · 0x0000000000000064Bytes 64 00 00 00 00 00 00 00 · unsigned 100 · signed 100"}
+BOUNDARY_DIAG {"kind":"action","action":"continue"}
+BOUNDARY_DIAG {"kind":"phase","phase":"running","message":"Running to the end of your code…"}
+BOUNDARY_DIAG {"kind":"start","debug":true,"startAtBreakpoint":true,"requiredResult":false,"breakpoints":{"symbols":["record_score","record_layout","pair_shift","memset","inspect_result"],"addresses":[]},"watches":[{"id":"watch-1","base":"lesson_data","offset":0,"width":1},{"id":"watch-2","base":"lesson_data","offset":0,"width":4},{"id":"watch-3","base":"lesson_data","offset":4,"width":4},{"id":"watch-4","base":"lesson_data","offset":8,"width":8}]}
+BOUNDARY_DIAG {"kind":"phase","phase":"loading","message":"Loading tools and xv6…"}
+BOUNDARY_DIAG {"kind":"phase","phase":"building","message":"Building explicit project objects and linking…"}
+BOUNDARY_DIAG {"kind":"built","entry":65536,"symbols":[{"name":"inspect_result","address":65592,"size":0},{"name":"record_layout","address":65696,"size":92},{"name":"record_score","address":65608,"size":88},{"name":"_start","address":65536,"size":0},{"name":"memset","address":65884,"size":0},{"name":"pair_shift","address":65788,"size":96}]}
+BOUNDARY_DIAG {"kind":"phase","phase":"running","message":"Restoring xv6 checkpoint…"}
+BOUNDARY_DIAG {"kind":"snapshot","pc":"0x0000000000010048","pauseId":1,"when":"Breakpoint reached, before this instruction","ra":"0x0000000000010010","sp":"0x0000000000013fe0"}
+BOUNDARY_DIAG {"kind":"action","action":"breakpoints","selection":{"symbols":["record_score","record_layout","pair_shift","memset","inspect_result"],"addresses":["0x0000000000010010"]}}
+BOUNDARY_DIAG {"kind":"phase","phase":"paused","message":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG UI {"count":0,"pc":"PC 0x0000000000010048. One source line may expand into several machine instructions.","current":"Paused at 0x0000000000010048","history":["record_score entry at 0x0000000000010048 · a0 = 69632 · sp = 0x0000000000013fe0 · ra = 0x0000000000010010"],"runStatus":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG {"kind":"action","action":"continue"}
+BOUNDARY_DIAG {"kind":"phase","phase":"running","message":"Running to the end of your code…"}
+BOUNDARY_DIAG {"kind":"snapshot","pc":"0x0000000000010010","pauseId":2,"when":"Breakpoint reached, before this instruction","ra":"0x0000000000010010","sp":"0x0000000000013fe0"}
+BOUNDARY_DIAG {"kind":"action","action":"breakpoints","selection":{"symbols":["record_score","record_layout","pair_shift","memset","inspect_result"],"addresses":[]}}
+BOUNDARY_DIAG {"kind":"phase","phase":"paused","message":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG UI {"count":1,"pc":"PC 0x0000000000010010. One source line may expand into several machine instructions.","current":"Paused at 0x0000000000010010","history":["record_score entry at 0x0000000000010048 · a0 = 69632 · sp = 0x0000000000013fe0 · ra = 0x0000000000010010","record_score actual return at 0x0000000000010010 · a0 = 95 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry"],"runStatus":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG {"kind":"action","action":"continue"}
+BOUNDARY_DIAG {"kind":"phase","phase":"running","message":"Running to the end of your code…"}
+BOUNDARY_DIAG {"kind":"snapshot","pc":"0x00000000000100a0","pauseId":3,"when":"Breakpoint reached, before this instruction","ra":"0x000000000001001c","sp":"0x0000000000013fe0"}
+BOUNDARY_DIAG {"kind":"action","action":"breakpoints","selection":{"symbols":["record_score","record_layout","pair_shift","memset","inspect_result"],"addresses":["0x000000000001001c"]}}
+BOUNDARY_DIAG {"kind":"phase","phase":"paused","message":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG UI {"count":2,"pc":"PC 0x00000000000100a0. One source line may expand into several machine instructions.","current":"Paused at 0x00000000000100a0","history":["record_score entry at 0x0000000000010048 · a0 = 69632 · sp = 0x0000000000013fe0 · ra = 0x0000000000010010","record_score actual return at 0x0000000000010010 · a0 = 95 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry","record_layout entry at 0x00000000000100a0 · sp = 0x0000000000013fe0 · ra = 0x000000000001001c"],"runStatus":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG {"kind":"action","action":"continue"}
+BOUNDARY_DIAG {"kind":"phase","phase":"running","message":"Running to the end of your code…"}
+BOUNDARY_DIAG {"kind":"snapshot","pc":"0x000000000001001c","pauseId":4,"when":"Breakpoint reached, before this instruction","ra":"0x000000000001001c","sp":"0x0000000000013fe0"}
+BOUNDARY_DIAG {"kind":"action","action":"breakpoints","selection":{"symbols":["record_score","record_layout","pair_shift","memset","inspect_result"],"addresses":[]}}
+BOUNDARY_DIAG {"kind":"phase","phase":"paused","message":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG UI {"count":3,"pc":"PC 0x000000000001001c. One source line may expand into several machine instructions.","current":"Paused at 0x000000000001001c","history":["record_score entry at 0x0000000000010048 · a0 = 69632 · sp = 0x0000000000013fe0 · ra = 0x0000000000010010","record_score actual return at 0x0000000000010010 · a0 = 95 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry","record_layout entry at 0x00000000000100a0 · sp = 0x0000000000013fe0 · ra = 0x000000000001001c","record_layout actual return at 0x000000000001001c · a0 = 160408 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry"],"runStatus":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG {"kind":"action","action":"continue"}
+BOUNDARY_DIAG {"kind":"phase","phase":"running","message":"Running to the end of your code…"}
+BOUNDARY_DIAG {"kind":"snapshot","pc":"0x00000000000100fc","pauseId":5,"when":"Breakpoint reached, before this instruction","ra":"0x0000000000010030","sp":"0x0000000000013fe0"}
+BOUNDARY_DIAG {"kind":"action","action":"breakpoints","selection":{"symbols":["record_score","record_layout","pair_shift","memset","inspect_result"],"addresses":["0x0000000000010030"]}}
+BOUNDARY_DIAG {"kind":"phase","phase":"paused","message":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG UI {"count":4,"pc":"PC 0x00000000000100fc. One source line may expand into several machine instructions.","current":"Paused at 0x00000000000100fc","history":["record_score entry at 0x0000000000010048 · a0 = 69632 · sp = 0x0000000000013fe0 · ra = 0x0000000000010010","record_score actual return at 0x0000000000010010 · a0 = 95 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry","record_layout entry at 0x00000000000100a0 · sp = 0x0000000000013fe0 · ra = 0x000000000001001c","record_layout actual return at 0x000000000001001c · a0 = 160408 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry","pair_shift entry at 0x00000000000100fc · a0 = 3 · a1 = 9 · sp = 0x0000000000013fe0 · ra = 0x0000000000010030"],"runStatus":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG {"kind":"action","action":"continue"}
+BOUNDARY_DIAG {"kind":"phase","phase":"running","message":"Running to the end of your code…"}
+BOUNDARY_DIAG {"kind":"snapshot","pc":"0x000000000001015c","pauseId":6,"when":"Breakpoint reached, before this instruction","ra":"0x000000000001012c","sp":"0x0000000000013fb0"}
+BOUNDARY_DIAG {"kind":"action","action":"breakpoints","selection":{"symbols":["record_score","record_layout","pair_shift","memset","inspect_result"],"addresses":["0x0000000000010030","0x000000000001012c"]}}
+BOUNDARY_DIAG {"kind":"phase","phase":"paused","message":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG UI {"count":5,"pc":"PC 0x000000000001015c. One source line may expand into several machine instructions.","current":"Paused at 0x000000000001015c","history":["record_score entry at 0x0000000000010048 · a0 = 69632 · sp = 0x0000000000013fe0 · ra = 0x0000000000010010","record_score actual return at 0x0000000000010010 · a0 = 95 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry","record_layout entry at 0x00000000000100a0 · sp = 0x0000000000013fe0 · ra = 0x000000000001001c","record_layout actual return at 0x000000000001001c · a0 = 160408 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry","pair_shift entry at 0x00000000000100fc · a0 = 3 · a1 = 9 · sp = 0x0000000000013fe0 · ra = 0x0000000000010030","memset entry at 0x000000000001015c · a0 = 81840 · a1 = 0 · a2 = 16 · sp = 0x0000000000013fb0 · ra = 0x000000000001012c"],"runStatus":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG {"kind":"action","action":"continue"}
+BOUNDARY_DIAG {"kind":"phase","phase":"running","message":"Running to the end of your code…"}
+BOUNDARY_DIAG {"kind":"snapshot","pc":"0x000000000001012c","pauseId":7,"when":"Breakpoint reached, before this instruction","ra":"0x000000000001012c","sp":"0x0000000000013fb0"}
+BOUNDARY_DIAG {"kind":"action","action":"breakpoints","selection":{"symbols":["record_score","record_layout","pair_shift","memset","inspect_result"],"addresses":["0x0000000000010030"]}}
+BOUNDARY_DIAG {"kind":"phase","phase":"paused","message":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG UI {"count":6,"pc":"PC 0x000000000001012c. One source line may expand into several machine instructions.","current":"Paused at 0x000000000001012c","history":["record_score entry at 0x0000000000010048 · a0 = 69632 · sp = 0x0000000000013fe0 · ra = 0x0000000000010010","record_score actual return at 0x0000000000010010 · a0 = 95 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry","record_layout entry at 0x00000000000100a0 · sp = 0x0000000000013fe0 · ra = 0x000000000001001c","record_layout actual return at 0x000000000001001c · a0 = 160408 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry","pair_shift entry at 0x00000000000100fc · a0 = 3 · a1 = 9 · sp = 0x0000000000013fe0 · ra = 0x0000000000010030","memset entry at 0x000000000001015c · a0 = 81840 · a1 = 0 · a2 = 16 · sp = 0x0000000000013fb0 · ra = 0x000000000001012c","memset actual return at 0x000000000001012c · a0 = 81840 · sp = 0x0000000000013fb0 (matches entry SP) · s0–s11 match entry"],"runStatus":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG {"kind":"action","action":"continue"}
+BOUNDARY_DIAG {"kind":"phase","phase":"running","message":"Running to the end of your code…"}
+BOUNDARY_DIAG {"kind":"snapshot","pc":"0x0000000000010030","pauseId":8,"when":"Breakpoint reached, before this instruction","ra":"0x0000000000010030","sp":"0x0000000000013fe0"}
+BOUNDARY_DIAG {"kind":"action","action":"breakpoints","selection":{"symbols":["record_score","record_layout","pair_shift","memset","inspect_result"],"addresses":[]}}
+BOUNDARY_DIAG {"kind":"phase","phase":"paused","message":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG UI {"count":7,"pc":"PC 0x0000000000010030. One source line may expand into several machine instructions.","current":"Paused at 0x0000000000010030","history":["record_score entry at 0x0000000000010048 · a0 = 69632 · sp = 0x0000000000013fe0 · ra = 0x0000000000010010","record_score actual return at 0x0000000000010010 · a0 = 95 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry","record_layout entry at 0x00000000000100a0 · sp = 0x0000000000013fe0 · ra = 0x000000000001001c","record_layout actual return at 0x000000000001001c · a0 = 160408 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry","pair_shift entry at 0x00000000000100fc · a0 = 3 · a1 = 9 · sp = 0x0000000000013fe0 · ra = 0x0000000000010030","memset entry at 0x000000000001015c · a0 = 81840 · a1 = 0 · a2 = 16 · sp = 0x0000000000013fb0 · ra = 0x000000000001012c","memset actual return at 0x000000000001012c · a0 = 81840 · sp = 0x0000000000013fb0 (matches entry SP) · s0–s11 match entry","pair_shift actual return at 0x0000000000010030 · a0 = 4 · a1 = 8 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry"],"runStatus":"Breakpoint reached, before this instruction"}
+BOUNDARY_DIAG {"kind":"action","action":"continue"}
+BOUNDARY_DIAG {"kind":"phase","phase":"running","message":"Running to the end of your code…"}
+BOUNDARY_DIAG {"kind":"snapshot","pc":"0x0000000000010038","pauseId":9,"when":"Breakpoint reached, before this instruction","ra":"0x0000000000010030","sp":"0x0000000000013fe0"}
+BOUNDARY_DIAG {"kind":"action","action":"breakpoints","selection":{"symbols":["record_score","record_layout","pair_shift","memset","inspect_result"],"addresses":[]}}
+BOUNDARY_DIAG {"kind":"phase","phase":"paused","message":"Breakpoint reached, before this instruction"}
+V_AGGREGATE_BOUNDARIES ["record_score entry at 0x0000000000010048 · a0 = 69632 · sp = 0x0000000000013fe0 · ra = 0x0000000000010010","record_score actual return at 0x0000000000010010 · a0 = 95 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry","record_layout entry at 0x00000000000100a0 · sp = 0x0000000000013fe0 · ra = 0x000000000001001c","record_layout actual return at 0x000000000001001c · a0 = 160408 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry","pair_shift entry at 0x00000000000100fc · a0 = 3 · a1 = 9 · sp = 0x0000000000013fe0 · ra = 0x0000000000010030","memset entry at 0x000000000001015c · a0 = 81840 · a1 = 0 · a2 = 16 · sp = 0x0000000000013fb0 · ra = 0x000000000001012c","memset actual return at 0x000000000001012c · a0 = 81840 · sp = 0x0000000000013fb0 (matches entry SP) · s0–s11 match entry","pair_shift actual return at 0x0000000000010030 · a0 = 4 · a1 = 8 · sp = 0x0000000000013fe0 (matches entry SP) · s0–s11 match entry"]
+BOUNDARY_DIAG {"kind":"action","action":"continue"}
+BOUNDARY_DIAG {"kind":"phase","phase":"running","message":"Running to the end of your code…"}
+  ✓  1 [desktop] › tests/browser/chapter5-project-reference.spec.js:173:1 › 5.7 exact three-file project positive actual aggregate results, objects, call returns and record bytes (12.7s)
+
+  1 passed (14.6s)

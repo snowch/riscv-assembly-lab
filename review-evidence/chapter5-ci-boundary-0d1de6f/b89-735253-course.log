@@ -1,0 +1,12 @@
+
+> riscv-assembly-lab@0.1.0 test:course
+> node tools/check-course.js
+
+file:///workspace/riscv-chapter-v/tools/check-course.js:76
+      throw new Error(
+            ^
+
+Error: qemu-riscv64 is required. Install qemu-user or set RISCV_QEMU.
+    at file:///workspace/riscv-chapter-v/tools/check-course.js:76:13
+
+Node.js v24.22.3
