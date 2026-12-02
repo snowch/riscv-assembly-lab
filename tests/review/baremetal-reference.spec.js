@@ -50,24 +50,28 @@ test("actual 12.1 visible project file switching, Run, current UART/park, edit, 
 
 test("actual viewport and direct keyboard edits in both themes",async({page:p})=>{
  test.setTimeout(180000);
- for(const [width,height] of [[360,800],[768,1000],[1440,1000]])for(const theme of ["light","dark"]){
+ for(const [width,height] of [[360,800],[768,1024],[1024,900],[1440,1000]])for(const theme of ["light","dark"]){
   await p.setViewportSize({width,height});await p.goto(route);await setTheme(p,theme);
   await chose(p,"lesson.s");await fillSource(p,source);
   const line=p.locator(".cm-line").filter({hasText:"Hello, UART!"});await expect(line).toHaveCount(1);await line.scrollIntoViewIfNeeded();
-  const geometry=await line.evaluate(el=>{const s=el.closest(".cm-scroller"),r=s.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(el);const t=range.getBoundingClientRect();return {width:innerWidth,scrollLeft:s.scrollLeft,left:t.left,right:t.right,top:t.top,bottom:t.bottom,editorLeft:r.left,editorRight:r.right,editorTop:r.top,editorBottom:r.bottom};});
+  const geometry=await line.evaluate(el=>{const s=el.closest(".cm-scroller"),r=s.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(el);const t=range.getBoundingClientRect();return {width:innerWidth,scrollLeft:s.scrollLeft,left:t.left,right:t.right,top:t.top,bottom:t.bottom,editorLeft:r.left,editorRight:r.right,editorTop:r.top,editorBottom:r.bottom,chromeHeight:document.querySelector(".editor-panel .panel-heading").getBoundingClientRect().height,visibleLines:Math.floor(s.clientHeight/parseFloat(getComputedStyle(el).lineHeight))};});
   expect(geometry.scrollLeft).toBe(0);expect(geometry.left).toBeGreaterThanOrEqual(geometry.editorLeft);expect(geometry.right).toBeLessThanOrEqual(Math.min(geometry.editorRight,geometry.width));
+  expect(geometry.chromeHeight).toBeLessThanOrEqual(56);expect(geometry.visibleLines).toBeGreaterThanOrEqual(10);
   await p.screenshot({path:"/tmp/c116-ux-"+width+"-"+theme+"-edit.png"});
   await line.click();await p.keyboard.press("Home");await p.keyboard.press("Shift+End");await p.keyboard.insertText('msg: .ascii "RV64\\n"');
   await expect(p.locator("#source")).toHaveValue(source.replace("Hello, UART!","RV64"));
+  if(width===360)await p.screenshot({path:"/tmp/c116-ux-"+width+"-"+theme+"-after-edit.png"});
   await run(p,"RV64");
-  const result=await p.evaluate(()=>{const editor=document.querySelector("#source-editor").getBoundingClientRect(),toolbar=document.querySelector("#run").closest(".build-toolbar").getBoundingClientRect(),r=document.querySelector("[data-live-step=destination]").getBoundingClientRect();return {width:innerWidth,height:innerHeight,editorBottom:editor.bottom,toolbarTop:toolbar.top,toolbarBottom:toolbar.bottom,resultTop:r.top,resultBottom:r.bottom,pageWidth:document.documentElement.scrollWidth};});
+  const result=await p.evaluate(()=>{const editor=document.querySelector("#source-editor").getBoundingClientRect(),toolbar=document.querySelector("#run").closest(".build-toolbar").getBoundingClientRect(),r=document.querySelector("[data-live-step=destination]").getBoundingClientRect();return {width:innerWidth,height:innerHeight,editorBottom:editor.bottom,toolbarTop:toolbar.top,toolbarBottom:toolbar.bottom,resultTop:r.top,resultBottom:r.bottom,pageWidth:document.documentElement.scrollWidth,runHeight:document.querySelector("#run").getBoundingClientRect().height,continueHeight:document.querySelector("#continue").getBoundingClientRect().height,stopHeight:document.querySelector("#stop").getBoundingClientRect().height};});
   expect(result.pageWidth).toBeLessThanOrEqual(width+1);
   expect(result.toolbarTop-result.editorBottom).toBeLessThanOrEqual(80);
   expect(result.resultBottom).toBeLessThanOrEqual(height+1);
   expect(result.resultTop).toBeGreaterThanOrEqual(0);
+  expect(Math.min(result.runHeight,result.continueHeight,result.stopHeight)).toBeGreaterThanOrEqual(24);
   await p.screenshot({path:"/tmp/c116-ux-"+width+"-"+theme+"-result.png"});
   console.log("BAREMETAL_VIEWPORT "+JSON.stringify({width,height,theme,geometry,result,actual:await dest(p).textContent()}));
   await finish(p,"RV64\n");
+  if(width===360)await p.screenshot({path:"/tmp/c116-ux-"+width+"-"+theme+"-success.png"});
   await chose(p,"lab.ld",linker);await chose(p,"lesson.s",source.replace("Hello, UART!","RV64"));
  }
 });
@@ -84,6 +88,7 @@ test("actual debugging, Stop, stale draft and benign assembler recovery",async({
  await fillSource(p,source.replace(".ascii",".not_an_assembler_directive"));
  await p.locator("#run").click();await expect(p.locator("#state-badge")).toHaveText("Error",{timeout:45000});
  await expect(p.locator("#baremetal-result")).toBeHidden();
+ await p.screenshot({path:"/tmp/c116-ux-error.png"});
  await p.locator("#restore").click();await expect(p.locator("#source")).toHaveValue(source);
  await run(p,"Hello, UART!");await finish(p,"Hello, UART!\n");
  await p.locator("#run").click();await expect(p.locator("#stop")).toBeEnabled();await p.locator("#stop").click();
