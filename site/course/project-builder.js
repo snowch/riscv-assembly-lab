@@ -110,6 +110,7 @@ export async function buildProject(input, assets, factories) {
     entry, end: 0, data, hasDataSymbol: elf.symbols.has("lesson_data"),
     symbols: textSymbols(elf, text), text, segments, ...linked,
     project: { entry: project.entry, files: project.files.map(f => f.name),
-      commands, objects: objects.map(o => objectMetadata(o.name, o.bytes)), linkedBytes: bytes.length },
+      commands, objects: objects.map(o => objectMetadata(o.name, o.bytes)), linkedBytes: bytes.length,
+      linkerScript: typeof assets.script==="string"?assets.script:new TextDecoder().decode(assets.script) },
   };
 }

@@ -39,3 +39,12 @@ test("explicit fresh C edit changes actual result, absent named symbol fails lin
  p.files[0].source=p.files[0].source.replace("call c_add","call c_missing");
  await assert.rejects(buildProject(p,assets,factories),/undefined reference.*c_missing/);
 });
+test("exact source ZIP roundtrip and invalid archive rejection",async()=>{
+ const {sourceZip,readSourceZip}=await import("../site/course/zip.js");
+ const src={"start.s":"\ufeff_start:\n\tnop\n","add.c":"/* café */\n"};
+ const zip=sourceZip(src);
+ assert.deepEqual({...await readSourceZip(zip)},src);
+ const bytes=new Uint8Array(await zip.arrayBuffer());bytes[38]^=1;
+ await assert.rejects(readSourceZip(new Blob([bytes])),/checksum|filename/);
+ await assert.rejects(readSourceZip(sourceZip({"../start.s":"nop","add.c":"x"})),/filename/);
+});

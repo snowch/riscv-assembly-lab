@@ -1,3 +1,4 @@
+import { mountProjectReference } from "./project-reference.js";
 import { mountCallStack } from "./call-stack-observation.js";
 import { mountObjectiveFollowup } from "./objective-followup.js";
 import { mountBranchReference } from "./branch-observation.js";
@@ -56,8 +57,9 @@ const programStructure = lesson.id === "program-structure";
 const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
 const objectiveObserver=mountObjectiveFollowup(document.getElementById("number-observation"),lesson);
 const branchObserver = lesson.branchReference ? mountBranchReference(document.getElementById("number-observation"), lesson) : null;
+const projectObserver=lesson.projectReference?mountProjectReference(document.getElementById("number-observation"),lesson):null;
 const callStackObserver = lesson.callStackReference ? mountCallStack(document.getElementById("number-observation"),lesson) : null;
-const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference && !lesson.callStackReference ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
+const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference && !lesson.callStackReference && !lesson.projectReference ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
 const openingStep = lesson.referenceComposition && (machineLesson || instructionLesson || programStructure) ? createOpeningStepObserver(lesson.id) : null;
 const controller = createWorkbench(lesson, {
   messages: independentProgram ? {
@@ -72,6 +74,7 @@ const controller = createWorkbench(lesson, {
     if (programStructure) renderProgramStructure(view);
     openingStep?.(view);
     renderAdd?.(view);
+    if(projectObserver){projectObserver(view);return;}
     if (objectiveObserver(view)) return;
     if (branchObserver) branchObserver(view);
     else if (callStackObserver) callStackObserver(view);
@@ -88,7 +91,8 @@ const controller = createWorkbench(lesson, {
 
 layout.bindPin(controller.togglePin);
 layout.bindWorkspaceClose(controller.closeWorkspace);
-manager = mountProjects(projectConfig, { layout, controller, lesson });
+if(!lesson.projectReference)manager = mountProjects(projectConfig, { layout, controller, lesson });
+else host.hidden=true;
 
 if (lesson.module === "debugging") layout.select("debugger");
 else if (requiredMemory) layout.select("memory");
