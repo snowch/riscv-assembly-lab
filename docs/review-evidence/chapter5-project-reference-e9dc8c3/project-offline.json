@@ -1,0 +1,17 @@
+[
+  {
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 220,
+      "destTop": 844.015625,
+      "destBottom": 867.859375,
+      "height": 1000,
+      "header": 53
+    },
+    "result": "Actual s1 = -4 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  }
+]

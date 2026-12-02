@@ -1,0 +1,32 @@
+[
+  {
+    "key": null,
+    "i": 0,
+    "value": "c_calculate entry at 0x0000000000010020 \u00b7 a0 = 7 \u00b7 a1 = 5 \u00b7 sp = 0x0000000000012fe0 \u00b7 ra = 0x0000000000010010"
+  },
+  {
+    "key": null,
+    "i": 1,
+    "value": "asm_add entry at 0x0000000000010060 \u00b7 a0 = 7 \u00b7 a1 = 5 \u00b7 sp = 0x0000000000012fc0 \u00b7 ra = 0x000000000001004c"
+  },
+  {
+    "key": null,
+    "i": 2,
+    "value": "asm_add actual return at 0x000000000001004c \u00b7 a0 = 12 \u00b7 sp = 0x0000000000012fc0 (matches entry SP)"
+  },
+  {
+    "key": null,
+    "i": 3,
+    "value": "c_calculate actual return at 0x0000000000010010 \u00b7 a0 = 24 \u00b7 sp = 0x0000000000012fe0 (matches entry SP)"
+  },
+  {
+    "key": "project-b",
+    "i": 0,
+    "value": "c_add entry at 0x0000000000010020 \u00b7 a0 = 7 \u00b7 a1 = 5 \u00b7 sp = 0x0000000000012fe0 \u00b7 ra = 0x0000000000010010"
+  },
+  {
+    "key": "project-b",
+    "i": 1,
+    "value": "c_add actual return at 0x0000000000010010 \u00b7 a0 = 12 \u00b7 sp = 0x0000000000012fe0 (matches entry SP)"
+  }
+]

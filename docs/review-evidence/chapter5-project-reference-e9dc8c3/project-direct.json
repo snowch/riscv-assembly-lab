@@ -1,0 +1,322 @@
+[
+  {
+    "variant": "asm-to-c",
+    "width": 360,
+    "height": 800,
+    "theme": "light",
+    "active": "add.c",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 220,
+      "destTop": 743.90625,
+      "destBottom": 791.59375,
+      "height": 800,
+      "header": 53
+    },
+    "result": "Actual s1 = 18 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  },
+  {
+    "variant": "c-to-asm",
+    "width": 360,
+    "height": 800,
+    "theme": "light",
+    "active": "add.s",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 256,
+      "destTop": 743.953125,
+      "destBottom": 791.640625,
+      "height": 800,
+      "header": 53
+    },
+    "result": "Actual s1 = 18 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  },
+  {
+    "variant": "asm-to-c",
+    "width": 360,
+    "height": 800,
+    "theme": "dark",
+    "active": "add.c",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 220,
+      "destTop": 743.90625,
+      "destBottom": 791.59375,
+      "height": 800,
+      "header": 53
+    },
+    "result": "Actual s1 = 18 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  },
+  {
+    "variant": "c-to-asm",
+    "width": 360,
+    "height": 800,
+    "theme": "dark",
+    "active": "add.s",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 256,
+      "destTop": 743.953125,
+      "destBottom": 791.640625,
+      "height": 800,
+      "header": 53
+    },
+    "result": "Actual s1 = 18 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  },
+  {
+    "variant": "asm-to-c",
+    "width": 768,
+    "height": 1024,
+    "theme": "light",
+    "active": "add.c",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 220,
+      "destTop": 872.0625,
+      "destBottom": 895.90625,
+      "height": 1024,
+      "header": 53
+    },
+    "result": "Actual s1 = -4 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  },
+  {
+    "variant": "c-to-asm",
+    "width": 768,
+    "height": 1024,
+    "theme": "light",
+    "active": "add.s",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 256,
+      "destTop": 892.078125,
+      "destBottom": 915.921875,
+      "height": 1024,
+      "header": 53
+    },
+    "result": "Actual s1 = -4 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  },
+  {
+    "variant": "asm-to-c",
+    "width": 768,
+    "height": 1024,
+    "theme": "dark",
+    "active": "add.c",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 220,
+      "destTop": 872.0625,
+      "destBottom": 895.90625,
+      "height": 1024,
+      "header": 53
+    },
+    "result": "Actual s1 = -4 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  },
+  {
+    "variant": "c-to-asm",
+    "width": 768,
+    "height": 1024,
+    "theme": "dark",
+    "active": "add.s",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 256,
+      "destTop": 892.078125,
+      "destBottom": 915.921875,
+      "height": 1024,
+      "header": 53
+    },
+    "result": "Actual s1 = -4 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  },
+  {
+    "variant": "asm-to-c",
+    "width": 1024,
+    "height": 900,
+    "theme": "light",
+    "active": "add.c",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 220,
+      "destTop": 860.6875,
+      "destBottom": 884.53125,
+      "height": 900,
+      "header": 53
+    },
+    "result": "Actual s1 = 52 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  },
+  {
+    "variant": "c-to-asm",
+    "width": 1024,
+    "height": 900,
+    "theme": "light",
+    "active": "add.s",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 256,
+      "destTop": 818.703125,
+      "destBottom": 842.546875,
+      "height": 900,
+      "header": 53
+    },
+    "result": "Actual s1 = 52 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  },
+  {
+    "variant": "asm-to-c",
+    "width": 1024,
+    "height": 900,
+    "theme": "dark",
+    "active": "add.c",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 220,
+      "destTop": 860.6875,
+      "destBottom": 884.53125,
+      "height": 900,
+      "header": 53
+    },
+    "result": "Actual s1 = 52 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  },
+  {
+    "variant": "c-to-asm",
+    "width": 1024,
+    "height": 900,
+    "theme": "dark",
+    "active": "add.s",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 256,
+      "destTop": 818.703125,
+      "destBottom": 842.546875,
+      "height": 900,
+      "header": 53
+    },
+    "result": "Actual s1 = 52 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  },
+  {
+    "variant": "asm-to-c",
+    "width": 1440,
+    "height": 1000,
+    "theme": "light",
+    "active": "add.c",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 220,
+      "destTop": 857.015625,
+      "destBottom": 880.859375,
+      "height": 1000,
+      "header": 53
+    },
+    "result": "Actual s1 = -240 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  },
+  {
+    "variant": "c-to-asm",
+    "width": 1440,
+    "height": 1000,
+    "theme": "light",
+    "active": "add.s",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 256,
+      "destTop": 825.03125,
+      "destBottom": 848.875,
+      "height": 1000,
+      "header": 53
+    },
+    "result": "Actual s1 = -240 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  },
+  {
+    "variant": "asm-to-c",
+    "width": 1440,
+    "height": 1000,
+    "theme": "dark",
+    "active": "add.c",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 220,
+      "destTop": 857.015625,
+      "destBottom": 880.859375,
+      "height": 1000,
+      "header": 53
+    },
+    "result": "Actual s1 = -240 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  },
+  {
+    "variant": "c-to-asm",
+    "width": 1440,
+    "height": 1000,
+    "theme": "dark",
+    "active": "add.s",
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "visible": 256,
+      "destTop": 825.03125,
+      "destBottom": 848.875,
+      "height": 1000,
+      "header": 53
+    },
+    "result": "Actual s1 = -240 \u00b7 sp matches actual entry",
+    "pc": "Paused at inspect_result \u00b7 0x0000000000010014"
+  }
+]
