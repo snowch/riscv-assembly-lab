@@ -5,7 +5,7 @@ import { reading, hex } from "../course/model.js";
 export function createExecutionContext(
   root,
   copy,
-  { revealSection, inspect, beforeGuide },
+  { revealSection, inspect, beforeGuide, inspectOutcome },
 ) {
   const route = document.createElement("section");
   route.className = "execution-context";
@@ -15,8 +15,14 @@ export function createExecutionContext(
   const observation = document.createElement("section");
   observation.className = "phone-observation";
   observation.setAttribute("aria-label", copy.observation.label);
-  observation.innerHTML = `<div class="observation-heading"><p id="phone-observation-moment"></p><button type="button" class="text-button" id="phone-show-registers">${escape(copy.observation.showInspect)}</button></div><p id="phone-observation-next"></p><div class="phone-observation-values"><span id="phone-observation-reading"></span><div id="phone-observation-registers"></div></div>`;
+  observation.innerHTML = `<div class="observation-heading"><p id="phone-observation-moment"></p><button type="button" class="text-button" id="phone-show-registers">${escape(copy.observation.showInspect)}</button></div><p id="phone-observation-next"></p><div class="phone-observation-values"><span id="phone-observation-reading"></span><div id="phone-observation-registers"></div></div><pre id="playground-output-preview" aria-label="Current program output" hidden></pre><button type="button" class="text-button" id="playground-outcome-details" hidden></button>`;
   route.after(observation);
+  const outcome = observation.querySelector("#playground-outcome-details");
+  const outputPreview = observation.querySelector("#playground-output-preview");
+  const badge = document.getElementById("state-badge");
+  const badgePosition = document.createComment("original status badge position");
+  badge.before(badgePosition);
+  outcome.addEventListener("click", () => inspectOutcome(outcome.dataset.tab));
   document
     .getElementById("phone-show-registers")
     .addEventListener("click", inspect);
@@ -30,7 +36,13 @@ export function createExecutionContext(
       guide.querySelector("summary").focus({ preventScroll: true });
     });
   let kind = null;
-  function update(view) {
+  let compactPreviously = false;
+  function update(view, compact = false) {
+    if (compact !== compactPreviously) {
+      if (compact) observation.querySelector(".observation-heading").prepend(badge);
+      else badgePosition.after(badge);
+      compactPreviously = compact;
+    }
     const e = copy.execution,
       o = copy.observation;
     if (kind !== view.context.kind) {
@@ -77,7 +89,21 @@ export function createExecutionContext(
     }
     const moment = document.getElementById("phone-observation-moment"),
       next = document.getElementById("phone-observation-next");
-    moment.textContent = !view.state
+    const failed = compact && ["Error", "Could not start", "No snapshot"].includes(view.badge);
+    const stopped = compact && view.badge === "Stopped";
+    const showReadings = (!compact || (!view.stale && !stopped && !failed)) && view.state;
+    const output = compact && !view.stale && !stopped && !failed
+      ? view.output : "";
+    const previewLimit = 240;
+    outputPreview.hidden = !output;
+    outputPreview.textContent = output.length > previewLimit ? output.slice(0, previewLimit) + "…" : output;
+    outcome.hidden = !failed && !output;
+    outcome.dataset.tab = failed ? "diagnostics" : "output";
+    outcome.textContent = failed ? "Build and execution messages" : "Full output";
+    moment.textContent = compact && view.stale ? "Source changed. Run again to observe the current program."
+      : failed ? "No current result. Check the build and execution messages."
+      : stopped ? "Run stopped. Start again to make a fresh observation."
+      : !view.state
       ? view.context.kind === "program"
         ? o.noPausedObservation
         : o.notObserved
@@ -90,6 +116,7 @@ export function createExecutionContext(
             : view.busy
               ? o.duringRun
               : view.observationWhen;
+    moment.hidden = compact && view.paused && moment.textContent === document.getElementById("run-status").textContent;
     const instruction =
       view.pc &&
       view.build?.allInstructions.find(
@@ -97,11 +124,11 @@ export function createExecutionContext(
       );
     const pc = view.pc && "0x" + BigInt(view.pc).toString(16);
     next.textContent =
-      view.pc && view.state
+      view.pc && showReadings
         ? `${instruction && view.badge !== "Finished" ? o.nextCompact.replace("{instruction}", instruction.text) + " · " : ""}${o.pcAtPause.replace("{pc}", pc)}`
         : "";
     next.title =
-      view.pc && view.state
+      view.pc && showReadings
         ? `${o.pcAtPause.replace("{pc}", pc)}${instruction ? " · " + o.nextAtPause.replace("{instruction}", instruction.text) : ""}`
         : "";
     document.getElementById("phone-observation-reading").textContent =
@@ -124,7 +151,7 @@ export function createExecutionContext(
           label = document.createElement("strong"),
           value = document.createElement("span");
         label.textContent = name;
-        const pattern = view.state?.registers[name];
+        const pattern = showReadings ? view.state.registers[name] : undefined;
         value.textContent =
           pattern === undefined ? "—" : reading(pattern, view.readingMode);
         value.title =
