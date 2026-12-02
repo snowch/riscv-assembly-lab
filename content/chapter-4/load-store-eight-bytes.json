@@ -24,11 +24,12 @@
   ],
   "foldSource": true,
   "before": [
-    "t0 holds an address, not the value stored there. The processor adds the offset (in bytes) to the address. LD copies eight bytes from memory into t1; SD copies eight bytes from t1 to memory. Neither operation clears its source."
+    "t0 holds an address, not the stored value. LD copies eight bytes from memory into t1; SD copies them back to memory. Neither clears its source."
   ],
-  "firstRun": "Start debugging before LD. Inspect the eight bytes at A+8 and eight zero bytes at A+16. Step LD and inspect t1; step SD and inspect the actual destination bytes.",
+  "firstRun": "Choose Start debugging before LD. Step LD, then SD; compare actual t1 and the eight addressed bytes.",
   "firstObservation": "t1=0x1122334455667788. At A+8 and A+16, bytes in increasing address order are 88 77 66 55 44 33 22 11; the first eight guard bytes and source remain unchanged.",
   "explanation": [
+    "The processor adds the signed offset (in bytes) to the address in the base register. LD copies from the effective address to the destination register; SD copies from the source register to the effective address.",
     "The least-significant byte occupies the lowest address on this little-endian target.",
     "An address offset is signed and counts bytes, not doublewords. The source remains unchanged by both operations."
   ],
@@ -61,12 +62,16 @@
           "0",
           "0"
         ]
-      ]
+      ],
+      "caseInstructions": "Open the exercise draft. Edit the second .dword for each case, choose Start debugging before the load, and Step LD and SD. Compare the actual t1 and eight destination bytes; Continue to finish before the next case.",
+      "hint": "Offsets count bytes from the current base register.",
+      "startAtBranch": true
     }
   },
   "chapterStartBreakpoint": {
     "instruction": "ld t1, 8(t0)",
     "label": "Before LD",
     "includeResult": false
-  }
+  },
+  "memoryReference": true
 }

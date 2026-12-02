@@ -1,9 +1,10 @@
+import { loadStoreMarkup } from "../site/course/ldst-observation.js";
 import { liveStepSummaryMarkup, openingStepDetailMarkup } from "../site/course/live-step-summary.js";
 import { branchReferenceMarkup } from "./branch-reference-markup.js";
 import { scratchMarkup, scratchPracticeMarkup, chapterSourceControls, numberObservationMarkup, numberPracticeMarkup, caseTable } from "./number-readings-markup.js";
 import { addReferenceMarkup, addEncodingMarkup } from "./add-reference-markup.js";
 // Copyright © 2026 Christopher Snow
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { loadLessons, MODULES, REFERENCES } from "./course-data.js";
 import { writeReference } from "./reference-data.js";
 import {
@@ -71,7 +72,26 @@ const chapterTwo = await Promise.all(["read-bits", "one-pattern-two-readings", "
     draft.starter = await readFile(new URL(draft.sourceFile,directory),"utf8");
   return lesson;
 }));
-const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo);
+const localLoadStore = [];
+if (process.argv.includes("--review-ldst")) {
+  const directory = new URL("../content/chapter-4/", import.meta.url);
+  const id = "load-store-eight-bytes";
+  const lesson = JSON.parse(await readFile(new URL(id+".json",directory),"utf8"));
+  lesson.starter = await readFile(new URL(id+".s",directory),"utf8");
+  for (const draft of Object.values(lesson.chapterDrafts))
+    draft.starter = await readFile(new URL(draft.sourceFile,directory),"utf8");
+  localLoadStore.push(lesson);
+  await mkdir(new URL("lessons/load-store-eight-bytes/",root),{recursive:true});
+  await writeFile(new URL("lessons/load-store-eight-bytes/.local-ldst-review",root),"#44 local reference preview\n");
+} else {
+  // Only the opt-in local reference produces this route until chapter activation.
+  // Remove previously generated preview output before any normal package.
+  const marker = new URL("lessons/load-store-eight-bytes/.local-ldst-review",root);
+  const previous = await readFile(marker,"utf8").catch(error=>{if(error.code==="ENOENT")return null;throw error;});
+  if(previous==="#44 local reference preview\n")
+    await rm(new URL("lessons/load-store-eight-bytes/",root),{recursive:true,force:true});
+}
+const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo, localLoadStore);
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -205,7 +225,7 @@ function validate() {
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo]) {
+for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...localLoadStore]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;
@@ -261,7 +281,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
     <p id="source-fold-status" role="status"></p>
    </section>` : independent ? independentSourceControls : "") + (numberReadings ? chapterSourceControls(lesson) : ""),
    sourceNotes: addReference ? addEncodingMarkup() : independent ? independentProgramHelp(lesson) : programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
-   overview: lesson.branchReference ? branchReferenceMarkup(lesson) : numberReadings ? numberObservationMarkup(lesson) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
+   overview: lesson.memoryReference ? loadStoreMarkup() : lesson.branchReference ? branchReferenceMarkup(lesson) : numberReadings ? numberObservationMarkup(lesson) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
     <h2 id="machine-state-heading">Processor and memory</h2>
     <p>This is a simplified machine model. The PC and register values come from the paused processor. Memory shows instruction addresses from the executable.</p>
     <div class="machine-state-grid">
@@ -352,7 +372,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
     document(lesson.title, body, {
       composition,
       styles:
-        numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css", "../../course/reference-workbench.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css", "../../course/reference-workbench.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css", "../../course/reference-workbench.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/reference-workbench.css"] : machine ? ["../../course/machine-state.css", "../../course/reference-workbench.css"] : lesson.id === "addition-wraps"
+        numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[]), ...(lesson.memoryReference?["../../course/ldst-reference.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css", "../../course/reference-workbench.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css", "../../course/reference-workbench.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css", "../../course/reference-workbench.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/reference-workbench.css"] : machine ? ["../../course/machine-state.css", "../../course/reference-workbench.css"] : lesson.id === "addition-wraps"
           ? ["../../course/counter-wrap.css"]
           : lesson.id === "riscv-and-arm"
             ? ["../../course/transfer-guide.css"]

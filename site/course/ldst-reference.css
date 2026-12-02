@@ -1,0 +1,11 @@
+/* Local 4.2 reference detail, subordinate to the existing adjacent action row. */
+.ldst-observation { min-width:0; }
+.ldst-observation p { overflow-wrap:anywhere; }
+.ldst-bytes { display:grid; gap:.6rem; }
+.ldst-byte-row { min-width:0; display:grid; gap:.2rem; }
+.ldst-byte-strip { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:3px; }
+.ldst-byte { display:flex; flex-direction:column; align-items:center; padding:.18rem .1rem; border:1px solid var(--border); border-radius:4px; min-width:0; }
+.ldst-byte[data-addressed="true"] { outline:2px solid currentColor; outline-offset:-2px; }
+.ldst-byte[data-changed="true"] { border-style:dashed; border-width:2px; }
+.ldst-byte-address { font-size:.66rem; }
+.ldst-byte-value { font-weight:bold; font-size:.82rem; overflow-wrap:anywhere; }
