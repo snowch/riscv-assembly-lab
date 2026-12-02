@@ -97,6 +97,7 @@ export function createWorkbench(
   const hasAttemptGatedReference = () => curriculum && lesson.chapterFourMemory && lesson.id === "array-string-library";
   const isChapterDraft = () => curriculum && Boolean(lesson.chapterDrafts);
   const activeObjective = () => isChapterDraft() && lesson.chapterDrafts[activity]?.objectiveFollowup;
+  const completeOutputDraft = () => isChapterDraft() && Boolean(lesson.chapterDrafts[activity]?.completeOutput);
   const resultCheckpoint = () => activeObjective() ? resultLabel : lesson.chapterResultLabel??resultLabel;
   const supportsFolding = () => lesson.id === focusLessonId || (curriculum && lesson.foldSource);
   const draftLabel = () => activity === "challenge" ? "Exercise" :
@@ -175,7 +176,7 @@ export function createWorkbench(
         return {...selection,symbols:[startBreakpoint.symbol]};
       if (lesson.loopLabel && !lesson.chapterDrafts?.[activity]?.startBreakpoint)
         return { ...selection, symbols: [lesson.loopLabel, lesson.chapterResultLabel] };
-      const line=lesson.callStackReference?callStackStartLine(source.value,lesson):lesson.memoryReference?loadStoreStartLine(source.value):lesson.fetchModel?fetchStartLine(source.value):lesson.inspectObject?pseudoStartLine(source.value):lesson.encodingMode?encodingSourceLine(source.value,lesson.encodingMode):lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,startBreakpoint.instruction);
+      const line=lesson.callStackReference?callStackStartLine(source.value,lesson,activity):lesson.memoryReference?loadStoreStartLine(source.value):lesson.fetchModel?fetchStartLine(source.value):lesson.inspectObject?pseudoStartLine(source.value):lesson.encodingMode?encodingSourceLine(source.value,lesson.encodingMode):lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,startBreakpoint.instruction);
       if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference||startBreakpoint.includeResult?{symbols:[resultCheckpoint()]}:{})};
     }
     return selection;
@@ -211,6 +212,11 @@ export function createWorkbench(
     if (!isChapterDraft()) return;
     const task = $("chapter-active-task");
     const draft = lesson.chapterDrafts[activity];
+    // The displayed primary worked example is not a claim about the separate
+    // helper's output or result. Reuse the named draft task while it is active.
+    if(Object.values(lesson.chapterDrafts).some(d=>d.completeOutput))
+      for(const node of document.querySelectorAll(".reference-first-action,.reference-followup,.lesson-explanation,#experiment,#arithmetic-worked-cases"))
+        node.hidden=completeOutputDraft();
     const startLabel=$("chapter-start-breakpoint")?.closest("label");
     if(startLabel){
       startLabel.hidden=Boolean(activeObjective())&&!draft?.startBreakpoint;
@@ -224,6 +230,7 @@ export function createWorkbench(
     const cases = $("chapter-active-cases");
     if (cases) {
       cases.hidden = !draft?.cases || Boolean(activeObjective()) || Boolean(lesson.chapterFourMemory);
+      if(completeOutputDraft())cases.hidden=true;
       cases.textContent = draft?.cases && !activeObjective() ? (draft.caseColumns?.length>2 ? "Use the fresh cases in the activity table below. Run to result and compare the actual readings." : "Fresh cases (input t0 → expected t2): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case.") : "";
     }
     if($("project-reference-availability"))$("project-reference-availability").hidden=independentAttempted;
@@ -504,7 +511,7 @@ export function createWorkbench(
     const referenceStep = curriculum && $("workbench").dataset.referenceShell === "step";
     $("workbench").dataset.referencePaused=String(Boolean(paused || stepInFlight));
     $("workbench").dataset.referenceActive=String(curriculum);
-    if($("workbench").dataset.referenceShell==="result")$("run").textContent=curriculum?"Run to result":"Build & Run";
+    if($("workbench").dataset.referenceShell==="result")$("run").textContent=curriculum&&!completeOutputDraft()?"Run to result":"Build & Run";
     else if(curriculum&&lesson.referenceComposition&&lesson.arithmeticMode)$("run").textContent="Build & Run";
     if(referenceStep){
       const primary=paused||stepInFlight||$("workbench").dataset.referenceStart==="step"?"step":"debug";
@@ -1097,7 +1104,7 @@ export function createWorkbench(
               "Start stepping or Start debugging to observe this program’s registers.",
           );
         status(
-          isHelloOutput() ? "Run finished. Edit the message and build again." : lesson.target === "bare-metal"
+          isHelloOutput() ? "Run finished. Edit the message and build again." : completeOutputDraft() ? "Program finished. Actual console output is shown below; no live register readings." : lesson.target === "bare-metal"
             ? "Reached park. Inspect the bytes your program sent to the UART."
             : resultRun?(resultReached?(output.trim()?"Finished · console output available in Tools. Live register readings cleared.":"Finished · no console output. Live register readings cleared."):"Finished · result checkpoint not reached. No result observed."):(messages.programFinished ??
               "Program finished. Inspect Output, or start stepping to capture register observations."),
@@ -1118,6 +1125,13 @@ export function createWorkbench(
       stale();
       publishView();
       finishHelloOutput();
+      if(completeOutputDraft() && !resultRun && builtFingerprint===fingerprint()){
+        const finishedFingerprint=builtFingerprint;
+        requestAnimationFrame(()=>{
+          if(completeOutputDraft() && builtFingerprint===finishedFingerprint && fingerprint()===finishedFingerprint && $("state-badge").textContent==="Finished")
+            revealReferenceFeedback($("run"),document.querySelector('[data-live-step="destination"]'),$("source-editor"));
+        });
+      }
     } else if (event.type === "error") {
       stepInFlight=false;
       if (!event.runtimeLoad) recordIndependentAttempt();
@@ -1310,7 +1324,7 @@ export function createWorkbench(
   }
   // The independent broken-sum draft has a Step shell, but its optional
   // Tools Run to result must still resolve the actual inspect_result label.
-  $("run").addEventListener("click", () => curriculum&&(isIndependent()||referenceActivityShell()==="result")?startRun(true,true,true):startRun());
+  $("run").addEventListener("click", () => curriculum&&!completeOutputDraft()&&(isIndependent()||referenceActivityShell()==="result")?startRun(true,true,true):startRun());
   $("debug").addEventListener("click", () => {
     if (!isChapterDraft() && !["program-structure", "add-inside-processor", focusLessonId, independentProgramId].includes(lesson.id)) workbench.inspect("debugger");
     startRun(true, true);
@@ -1622,7 +1636,7 @@ export function createWorkbench(
       updateChapterDraft();
       clearState();
       completeSource();
-      status(isChapterDraft() ? draftLabel()+ (referenceActivityShell() === "result" ? " draft opened. Choose Run to result." : " draft opened. Start debugging at the selected breakpoint.") : next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
+      status(isChapterDraft() ? draftLabel()+ (completeOutputDraft() ? " draft opened. Build & Run to completion, or Start debugging." : referenceActivityShell() === "result" ? " draft opened. Choose Run to result." : " draft opened. Start debugging at the selected breakpoint.") : next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
       controls();
     });
     source.focus();

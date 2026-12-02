@@ -184,6 +184,16 @@ for (const id of ["leaf-call","argument-return-convention","stack-frame","nested
     const sourceDir=new URL("../content/chapter-5/",import.meta.url);
     const lesson=JSON.parse(await readFile(new URL(id+".json",sourceDir),"utf8"));
     lesson.starter=await readFile(new URL(id+".s",sourceDir),"utf8");
+    if(id==="leaf-call"){
+      const {followups:[f]}=JSON.parse(await readFile(new URL("followup-objectives/manifest.json",sourceDir),"utf8"));
+      lesson.chapterDrafts[f.id]={title:"Call a helper that writes output",sourceFile:"followup-objectives/"+f.sourceFile,
+        task:"Run the complete program to see its message. Then change the text after .ascii and the byte count in li a2,10 together. To inspect the call, step JAL, inspect the actual ra, and step RET to see the caller resume.",
+        completeOutput:true,startBreakpoint:{instruction:"jal ra,announce",label:"Before JAL",includeResult:true},
+        caseColumns:["Message (.ascii)","Byte count (a2)","Expected stdout (escaped text)"],
+        cases:f.cases.filter(c=>!c.technicalRegressionOnly).map(c=>[JSON.stringify(c.expectedStdout),String(c.count),JSON.stringify(c.expectedStdout)]),
+        caseInstructions:"Edit only the visible message and byte count together. Build & Run to genuine completion. Watch for empty output or the absence of a trailing LF. For the debug observation, Start debugging before the call and Step JAL. Set a source breakpoint on ret and Continue to it, then Step RET to resume the caller; compare actual a0 before exit setup overwrites it.",
+        hint:"With the original ten-byte message, a count of 9 omits the final LF. Restore count 10 for the whole line."};
+    }
     for(const draft of Object.values(lesson.chapterDrafts))
       draft.starter=await readFile(new URL(draft.sourceFile,sourceDir),"utf8");
     chapterFive.push(lesson);await mkdir(dir,{recursive:true});await rm(marker,{force:true});
