@@ -1,0 +1,204 @@
+// Copyright © 2026 Christopher Snow
+import { expect,test } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import { fillSource,openTools } from "./editor-helpers.js";
+import {chooseChapterBreakpoint,startChapterActivity} from "./chapter2-actions.js";
+import { alternative,broken,scaffold,withInput } from "../fixtures/digit-counter-cases.js";
+
+const chapter="Chapter 1 — Meet the machine";
+const sequence=[
+  "hello-world","meet-the-machine","source-to-machine","program-structure",
+  "add-inside-processor","focus-on-instructions","write-your-own-program","take-program-outside",
+];
+const next=page=>page.getByRole("navigation",{name:"Lesson navigation"}).getByRole("link",{name:/Next lesson/});
+const marks=page=>page.locator("#course-navigation [data-completion]");
+async function menu(page,id) {
+  const toggle=page.locator("#course-toggle"), panel=page.locator("#course-navigation");
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toBeEnabled();
+  await expect(panel).toBeHidden();
+  await expect(page.getByRole("navigation",{name:"Breadcrumb"})).toContainText(chapter);
+  await expect(page.locator("#course-row-progress")).toHaveCount(0);
+  await toggle.press("Enter");
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('.chapter-menu-group[data-course-module="chapter-1"]')).toHaveJSProperty("open",true);
+  await expect(panel.locator(".course-menu-legacy")).toHaveJSProperty("open",false);
+  await expect(panel.locator('.chapter-menu-group[data-course-module="chapter-1"] a')).toHaveCount(8);
+  await expect(panel.locator('a[aria-current="page"]')).toHaveAttribute("href",`../${id}/`);
+  await expect(marks(page)).toHaveCount(82);
+  return toggle;
+}
+test("the saved release keeps the canonical chapter, navigation, and catalogue available offline",async({page,context},info)=>{
+  test.skip(info.project.name!=="desktop","One portable release covers these static routes.");
+  test.setTimeout(360000);
+  page.setDefaultTimeout(15000);
+  const base=process.env.CHAPTER_SMOKE_BASE;
+  const manifest=await (await page.request.get(new URL("release.json",base).href,{headers:{"Cache-Control":"no-cache"}})).json();
+  expect(manifest.commit).toBe("607573215f69269adaf38b9ed37ee0d4fe2a34f2");
+  console.log("CH2_OFFLINE_RELEASE",JSON.stringify({commit:manifest.commit,id:manifest.id,files:manifest.files.length}));
+  try{
+    await page.goto(base);
+    await page.locator("#app-status-open").click();
+    await page.locator("#download-update").click();
+    await expect(page.locator("#version-status")).toContainText("Downloaded and ready",{timeout:120000});
+    await context.setOffline(true);
+    console.log("OFFLINE_JOURNEY downloaded and disconnected");
+    await page.goto(base);
+    const catalogue=await page.evaluate(()=>fetch("./course/catalog.json").then(r=>r.json()));
+    expect(catalogue.slice(0,8).map(x=>x.id)).toEqual(sequence);
+    expect(catalogue.length).toBe(82);
+    await page.getByRole("link",{name:/Start the course/}).click();
+    for(const id of sequence){
+      await expect(page).toHaveURL(new RegExp(`/lessons/${id}/$`));
+      const toggle=await menu(page,id);await toggle.press("Escape");
+      console.log("OFFLINE_JOURNEY opening",id);
+      await next(page).click();
+    }
+    await expect(page).toHaveURL(/\/lessons\/read-bits\/$/);
+    console.log("OFFLINE_JOURNEY", "read-bits");
+    await expect(page.locator("#scratch-hex")).toHaveText("0x2A");
+    await page.locator("#run").click();
+    if(await page.locator("#runner-intro").isVisible())await page.locator("#runner-intro [data-continue]").click();
+    await expect(page.locator('[data-number-register="t2"] [data-read="hex"]')).toHaveText("0x000000000000003a",{timeout:45000});
+    await page.locator("#continue").click();
+    await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/one-pattern-two-readings\/$/);
+    console.log("OFFLINE_JOURNEY", "one-pattern-two-readings");
+    await expect(page.locator("#scratch-hex")).toHaveText("0x05");
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/add-subtract\/$/);
+    console.log("OFFLINE_JOURNEY", "add-subtract");
+    await chooseChapterBreakpoint(page,"chapter-breakpoint");
+    console.log("OFFLINE_JOURNEY selected result breakpoint",await page.locator("#chapter-breakpoint").isChecked());
+    await startChapterActivity(page);
+    console.log("OFFLINE_JOURNEY clicked start",await page.locator("#state-badge").textContent());
+    await expect(page.locator('[data-number-register="t2"] [data-read="hex"]')).toHaveText("0x000000000000000c",{timeout:45000});
+    await page.locator("#continue").click();
+    await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/carry-overflow\/$/);
+    console.log("OFFLINE_JOURNEY", "carry-overflow");
+    await chooseChapterBreakpoint(page,"chapter-breakpoint");
+    console.log("OFFLINE_JOURNEY selected result breakpoint",await page.locator("#chapter-breakpoint").isChecked());
+    await startChapterActivity(page);
+    console.log("OFFLINE_JOURNEY clicked start",await page.locator("#state-badge").textContent());
+    await expect(page.locator('[data-number-register="t3"] [data-read="unsigned"]')).toHaveText("1",{timeout:45000});
+    await expect(page.locator('[data-number-register="t4"] [data-read="unsigned"]')).toHaveText("0");
+    await page.locator("#continue").click();
+    await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+    for (const [id,register,expected] of [["word-results","t2","0xffffffff80000000"],["change-selected-bits","t4","0x0000000000000091"],["shift-and-sign","t4","0xfffffffffffffffe"],["compare-same-bits","t2","0x0000000000000001"]]) {
+      await next(page).click();
+      await expect(page).toHaveURL(new RegExp(`/lessons/${id}/$`));
+      console.log("OFFLINE_JOURNEY",id);
+      await chooseChapterBreakpoint(page,"chapter-breakpoint");
+      await startChapterActivity(page);
+      await expect(page.locator(`[data-result-register="${register}"] [data-read="hex"]`)).toHaveText(expected,{timeout:45000});
+      await page.locator("#continue").click();
+      await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+    }
+    await next(page).click();await expect(page).toHaveURL(/\/lessons\/branch-next-pc\/$/);
+    console.log("OFFLINE_JOURNEY", "branch-next-pc");
+    await startChapterActivity(page);await expect(page.locator("#branch-diagram")).toBeVisible({timeout:45000});
+    await page.locator("#step").click();await expect(page.locator("#branch-outcome")).toHaveText("Observed fall-through path.",{timeout:45000});
+    await page.locator("#continue").click();await expect(page.locator("#branch-result-signed")).toHaveText("5",{timeout:45000});
+    await page.locator("#continue").click();await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+    await next(page).click();await expect(page).toHaveURL(/\/lessons\/jump-next-pc\/$/);
+    console.log("OFFLINE_JOURNEY", "jump-next-pc");
+    await startChapterActivity(page);await expect(page.locator("#arithmetic-step-rows tr")).toHaveCount(1,{timeout:45000});
+    for(let i=0;i<5;i++){await page.locator("#step").click();await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});}
+    await expect(page.locator('[data-result-register="t2"] [data-read="signed"]')).toHaveText("10",{timeout:45000});
+    await expect(page.locator("#arithmetic-step-rows tr")).toHaveCount(3);
+    await page.locator("#continue").click();await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/loop-sum\/$/);
+    console.log("OFFLINE_JOURNEY", "loop-sum");
+    await startChapterActivity(page);
+    await expect(page.locator("#loop-counter")).toHaveText("1",{timeout:45000});
+    await page.locator("#step").click();
+    await expect(page.locator("#branch-outcome")).toHaveText("Observed fall-through path.",{timeout:45000});
+    await page.locator("#continue").click();
+    await expect(page.locator("#loop-counter")).toHaveText("2",{timeout:45000});
+    await expect(page.locator("#loop-accumulator")).toHaveText("1");
+    await page.locator("#stop").click();
+    await expect(page.locator("#state-badge")).toHaveText("Stopped",{timeout:45000});
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/multiply-halves\/$/);
+    console.log("OFFLINE_JOURNEY", "multiply-halves");
+    await startChapterActivity(page);
+    await expect(page.locator("#multiply-evidence")).toBeVisible({timeout:45000});
+    await page.locator("#step").click();
+    await expect(page.locator('[data-product-half="mul"]').first()).toHaveText("0xfffffffffffffffa",{timeout:45000});
+    await page.locator("#step").click();
+    await expect(page.locator('[data-product-half="mulh"]')).toHaveText("0xffffffffffffffff",{timeout:45000});
+    await page.locator("#stop").click();
+    await expect(page.locator("#state-badge")).toHaveText("Stopped",{timeout:45000});
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/divide-and-remainder\/$/);
+    console.log("OFFLINE_JOURNEY", "divide-and-remainder");
+    await startChapterActivity(page);
+    await expect(page.locator("#division-evidence")).toBeVisible({timeout:45000});
+    await page.locator("#step").click();
+    await expect(page.locator('[data-division-draft="explore"] [data-quotient-hex]').first()).toHaveText("0xfffffffffffffffe",{timeout:45000});
+    await page.locator("#step").click();
+    await expect(page.locator('[data-division-draft="explore"] [data-remainder-hex]').first()).toHaveText("0xffffffffffffffff",{timeout:45000});
+    await page.locator("#stop").click();
+    await expect(page.locator("#state-badge")).toHaveText("Stopped",{timeout:45000});
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/decimal-digit-counter\/$/);
+    console.log("OFFLINE_JOURNEY", "decimal-digit-counter");
+    await expect(page.locator("#source")).toHaveValue(scaffold);
+    await fillSource(page,alternative);
+    await page.getByRole("button",{name:"Run to result",exact:true}).click();
+    await expect(page.locator('[data-result-register="t2"] [data-read="unsigned"]')).toHaveText("3",{timeout:45000});
+    await page.locator("#continue").click();
+    await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+    await page.locator('[data-chapter-draft="exercise"]').first().click();
+    await fillSource(page,withInput(broken,"0"));
+    await page.getByRole("button",{name:"Run to result",exact:true}).click();
+    await expect(page.locator('[data-result-register="t2"] [data-read="unsigned"]')).toHaveText("0",{timeout:45000});
+    await page.locator("#continue").click();
+    await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+    const repaired=withInput(broken.replace("    beq t1,x0,inspect_result\n",""),"0");
+    await fillSource(page,repaired);
+    await page.getByRole("button",{name:"Run to result",exact:true}).click();
+    await expect(page.locator('[data-result-register="t2"] [data-read="unsigned"]')).toHaveText("1",{timeout:45000});
+    await expect(page.locator('[data-result-register="t0"] [data-read="unsigned"]')).toHaveText("0");
+    await page.locator("#continue").click();
+    await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+    const downloaded=page.waitForEvent("download");
+    await page.getByRole("button",{name:"Download code",exact:true}).click();
+    const downloadedBytes=await readFile(await (await downloaded).path());
+    expect(downloadedBytes.toString()).toBe(repaired);
+    await page.locator('[data-chapter-draft="explore"]').first().click();
+    await expect(page.locator("#source")).toHaveValue(alternative);
+    await page.locator("#lesson-complete").check();
+    await expect(page.locator("#lesson-complete")).toBeChecked();
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/addition\/$/);
+    console.log("OFFLINE_JOURNEY", "addition");
+    await page.goto(new URL("playground/",base).href);
+    await openTools(page,"projects");
+    const projectMenu=page.locator(".project-actions");if(!(await projectMenu.evaluate(node=>node.open)))await projectMenu.locator(":scope > summary").click();
+    const chooser=page.waitForEvent("filechooser");await page.locator("#import-file").click();
+    await (await chooser).setFiles({name:"repaired-digit.s",mimeType:"text/plain",buffer:downloadedBytes});
+    await expect(page.locator("#import-project-kind")).toHaveValue("program");
+    await page.getByRole("button",{name:"Open imported project"}).click();
+    await expect(page.locator("#source")).toHaveValue(repaired);
+    const line=repaired.split("\n").indexOf("inspect_result:")+2;
+    await page.locator('[data-breakpoint-line="'+line+'"]').click();
+    await page.locator("#debug").click();
+    await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+    await openTools(page,"registers");await expect(page.locator("#t2-decimal")).toHaveText("1");
+    await page.screenshot({path:".artifacts/published-ch2-offline-imported-repaired.png"});
+    await page.locator("#continue").click();await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+    console.log("CH2_OFFLINE_TRANSFER","actual exact repaired digit program, t2=1, complete");
+  }finally{
+    // Restore online state without masking an actual closed-context error.
+    await context.setOffline(false).catch(error=>{
+      if (!context.browser()?.isConnected()) return;
+      throw error;
+    });
+
+  }
+});
