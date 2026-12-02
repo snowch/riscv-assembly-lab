@@ -261,7 +261,8 @@ export function mountCallStack(root,lesson){
     }else renderBytes($("callstack-history0-bytes"),null);
     if(atResult&&view.resultRun){
       const observed=keep?["s1","s0","s3"]:recursion?["s1","s2","s3"]:["t2",...(sentinel?["t3"]:[])];
-      destination="Actual "+observed.map(r=>r+" = "+(reg(state,r)==null?"—":signed(reg(state,r)))).join(" · ")+(balanced==null?" · entry sp unavailable":balanced?" · sp matches actual entry":" · sp differs from actual entry");
+      const readings=observed.map(r=>r+" = "+(reg(state,r)==null?"—":signed(reg(state,r))));
+      destination=(keep?"Actual Returned value: "+readings[0]+" · Caller s0 restored? "+readings[1]+" · Stack balanced? "+readings[2]:"Actual "+readings.join(" · "))+(balanced==null?" · entry sp unavailable":balanced?" · sp matches actual entry":" · sp differs from actual entry");
     }
     renderLiveStepSummary({current:atResult&&view.resultRun?"Paused at inspect_result · "+hex(pc):current,inputs:atResult&&view.resultRun?"":last?"Actual sp = "+hex(sp):"Actual ra = "+hex(ra)+" · sp = "+hex(sp),last:lastText,destination,interpretation:null});
   };

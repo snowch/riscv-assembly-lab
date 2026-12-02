@@ -49,7 +49,7 @@ for(const [id,key,variant,original] of [
   const edited=isKeep?sourceKeep(repair?fixedKeep(original):original,a,b):sourceRec(repair?fixedRec(original):original,a,b,n);
   expect(edited).not.toBe(original);await fillSource(p,edited);
   const expected=isKeep?{s1:a+2*b,s0:77,s3:0}:{s1:a+b,s2:Array.from({length:n},(_,i)=>i+1).reduce((x,y)=>x*y,1),s3:0};
-  const result=await run(p,expected);
+  const result=await run(p,expected);if(isKeep){await expect(sum(p)).toContainText("Returned value");await expect(sum(p)).toContainText("Caller s0 restored?");await expect(sum(p)).toContainText("Stack balanced?");}
   console.log("SINGLE_FILE_DIRECT",JSON.stringify({variant,width,height,theme,...result}));
   await p.screenshot({path:".artifacts/single-file-"+variant+"-"+width+"-"+theme+".png"});
   await p.locator("#continue").click();await expect(badge(p)).toHaveText("Finished",{timeout:45000});await expect(p.locator("#chapter-live-step")).toBeHidden();
@@ -93,4 +93,15 @@ test("actual ninth argument and two recursive reservations, base and unwind",asy
  expect(ninth).toBeTruthy();expect(local).toBeTruthy();expect(maxDepth).toBe(2);expect(finished).toBeTruthy();
  await expect(actual(p,"s1")).toHaveText("-5");await expect(actual(p,"s2")).toHaveText("2");await expect(actual(p,"s3")).toHaveText("0");await expect(p.locator("#callstack-depth")).toContainText("reservations: 0");
  await p.locator("#stop").click();await expect(p.locator("#chapter-live-step")).toBeHidden();
+});
+
+test("current secondary and recursion independent repair outcomes in same editable drafts",async({page:p},info)=>{
+ test.skip(info.project.name!=="desktop","one same-draft repair sequence");test.setTimeout(180000);
+ for(const [id,key,source,repair,expected] of [
+  ["nested-call-repair","keep-value-repair",keepRepair,[keepRepair,keepRepair.replace("mv t0,a0","mv s0,a0").replace("add a0,a0,t0","add a0,a0,s0"),fixedKeep(keepRepair)],[{s1:109,s0:77,s3:0},{s1:17,s0:7,s3:0},{s1:17,s0:77,s3:0}]],
+  ["stack-arguments-recursion","exercise",recRepair,[recRepair,recRepair.replace("add a0,a0,a1","add a0,a0,t0"),fixedRec(recRepair)],[{s1:9,s2:0,s3:0},{s1:16,s2:0,s3:0},{s1:16,s2:120,s3:0}]],
+ ]){
+  await p.goto(route(id));await select(p,key);await expect(p.locator("#source")).toHaveValue(source);
+  for(let i=0;i<repair.length;i++){if(i)await fillSource(p,repair[i]);const r=await run(p,expected[i]);console.log("SINGLE_FILE_REPAIR",JSON.stringify({id,step:i,...r}));await p.locator("#continue").click();await expect(badge(p)).toHaveText("Finished",{timeout:45000});await expect(p.locator("#chapter-live-step")).toBeHidden();}
+ }
 });
