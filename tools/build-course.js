@@ -1,9 +1,10 @@
+import { pipelineMarkup, cacheMarkup } from "./performance-reference-markup.js";
 import { liveStepSummaryMarkup, openingStepDetailMarkup } from "../site/course/live-step-summary.js";
 import { branchReferenceMarkup } from "./branch-reference-markup.js";
 import { scratchMarkup, scratchPracticeMarkup, chapterSourceControls, numberObservationMarkup, numberPracticeMarkup, caseTable } from "./number-readings-markup.js";
 import { addReferenceMarkup, addEncodingMarkup } from "./add-reference-markup.js";
 // Copyright © 2026 Christopher Snow
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { loadLessons, MODULES, REFERENCES } from "./course-data.js";
 import { writeReference } from "./reference-data.js";
 import {
@@ -71,7 +72,36 @@ const chapterTwo = await Promise.all(["read-bits", "one-pattern-two-readings", "
     draft.starter = await readFile(new URL(draft.sourceFile,directory),"utf8");
   return lesson;
 }));
-const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo);
+// Review-only reference gate; ordinary builds must not activate either route.
+const localPerformance = [];
+for (const [id, unit] of [["five-stage-pipeline", "7.2"], ["cache-mapping-lru", "7.7"]]) {
+  const dir = new URL(`lessons/${id}/`,root), marker = new URL(".local-performance-review",dir);
+  if (process.argv.includes("--review-performance")) {
+    const sourceDir = new URL("../content/chapter-7/",import.meta.url);
+    const lesson = JSON.parse(await readFile(new URL(id+".json",sourceDir),"utf8"));
+    lesson.unit = unit;
+    if (lesson.kind === "program") {
+      lesson.starter = await readFile(new URL(id+".s",sourceDir),"utf8");
+      // Reuse the accepted complete-source result shell, without a new controller.
+      lesson.referenceShell = "result";
+      lesson.referenceComposition = true;
+      lesson.chapterDrafts = {};
+      // Complete source remains expanded; no alternate folding surface in this local reference.
+      lesson.foldSource = false;
+      lesson.numberReadings = "unsigned";
+      delete lesson.arithmeticMode;
+      lesson.ui = {stack:false,signed:true,hex:true};
+      lesson.explanation = [lesson.firstObservation];
+    }
+    localPerformance.push(lesson);
+    await mkdir(dir,{recursive:true});
+    await writeFile(marker,"#91 local performance reference preview\n");
+  } else {
+    const previous = await readFile(marker,"utf8").catch(error=>{if(error.code==="ENOENT")return null;throw error;});
+    if(previous==="#91 local performance reference preview\n") await rm(dir,{recursive:true,force:true});
+  }
+}
+const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo, localPerformance);
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -401,6 +431,33 @@ await writeFile(new URL("lessons/hello-world/index.html", root),
   helloCommonPage.replace("<!-- course-navigation -->", courseNavigation.navigation(openingLesson.id))
     .replace("<!-- lesson-navigation -->", courseNavigation.adjacent(openingLesson.id)));
 const courseContents = courseNavigation.contents();
+for (const lesson of localPerformance) {
+  const program = lesson.kind === "program";
+  const actual = program ? workbenchMarkup(lesson, {
+    identity:toolCopy.identity, feedback:toolCopy.lessonFeedback,
+    sourceControls:chapterSourceControls(lesson),
+    overview:`<section id="number-observation" class="number-observation compact-register-observation" aria-labelledby="number-observation-heading">
+      <h2 id="number-observation-heading">Actual execution</h2><p id="number-observation-status" role="status">Choose Run to result to observe the current source.</p>
+      <div class="number-registers">${lesson.observe.map(reg=>`<div class="number-register" data-number-register="${escape(reg)}"><div class="compact-reading"><strong><code>${escape(reg)}</code></strong><span>Unsigned <code data-read="unsigned">—</code></span></div></div>`).join("")}</div>
+      <p>Actual paused register values, not pipeline stages. Continue finishes the program.</p>
+      </section>`
+  }) : "";
+  const sourceResources = program ? programResourcesMarkup(lesson) + `<details id="lesson-references" class="explanation resource-row"><summary>References</summary><ul>${sourceReferences(lesson)}</ul></details></section>` : "";
+  const body = `<div class="course-layout"><main id="main" class="machine-lesson${program?" performance-pipeline":" performance-cache"}">${courseNavigation.navigation(lesson.id)}
+    <div class="intro"><h1>${escape(lesson.title)}</h1></div><section class="reference-introduction" aria-label="Context"><div class="reference-introduction-copy"><p>${program?"A five-stage pipeline overlaps independent instructions. One model cycle per stage; one new instruction can enter per cycle.":"Compare one versus two slots per set with exact least-recently-used (LRU) eviction."}</p></div></section>
+    ${program?'<p class="reference-first-action">Run to result and inspect actual t0–t3 (3, 4, 5, 6). The model below is separate.</p>':""}${actual}
+    ${program?pipelineMarkup(lesson):cacheMarkup(lesson)}
+    <details class="explanation"><summary>Read the model explanation</summary>${paragraphs(lesson.before)}</details>${sourceResources}
+    <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${courseNavigation.adjacent(lesson.id)}</main></div>`;
+  const dir = new URL(`lessons/${lesson.id}/`,root);
+  await writeFile(new URL("index.html",dir),document(lesson.title,body,{
+    composition:true,
+    script:program?"../../course/pipeline-reference-page.js":"../../course/cache-reference-page.js",
+    styles:["../../course/performance-reference.css",...(program?["../../course/number-readings.css","../../course/reference-workbench.css"]:[])],
+    data:program?`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`:""
+  }));
+  if (program) await writeFile(new URL("lesson.s",dir),lesson.starter);
+}
 const home = `<main id="main" class="course-home"><section class="intro home-hero"><div class="home-hero-copy"><h1>Learn <span class="architecture-name">RISC-V</span> assembly by running it.</h1><p>Run a complete RISC-V assembly program in xv6.</p><h2>Before you start</h2><p>You should know basic C, including variables, if statements, loops, functions and arrays. You can read small binary numbers using place values. No assembly, hexadecimal, two’s complement or pointers are assumed. <a href="https://snowch.github.io/bit-lab/">Bit Lab</a> offers an optional binary refresher.</p><a class="primary home-start" href="./lessons/${courseNavigation.catalogue[0].id}/">Start the course →</a></div><div class="home-hero-art"><img src="./assets/riscv-hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></div></section>${courseContents}<section class="course-introduction"><p><a href="./playground/">${escape(playgroundCopy.links.homeLabel)}</a> · ${escape(playgroundCopy.links.homeDescription)}</p><p>Optional guide: <a href="./using-the-workbench/">Using the workbench</a>.</p><h2>Registers hold bits. Instructions decide what they mean.</h2><p>Start with a complete program in Chapter 1. Predict a result, run or step the code, and inspect actual observations. Earlier course modules remain available and include fragment exercises with supplied entry and reporting code.</p><p>The target is 64-bit RISC-V with the RV64GC instruction set and the standard integer calling convention. Programs run as real xv6 user processes. RISC-V has no Arm condition flags; the arithmetic and branch lessons teach its own mechanisms.</p><p>An assembler turns assembly text into machine-code bytes. A linker joins those pieces and resolves their addresses to make an executable file. The GNU assembler and linker do that locally here. The C lessons add the pinned TinyCC compiler. Source drafts and completion marks stay in this browser; guest files are disposable. <a href="./NOTICE.md">Sources and runtime details</a>.</p></section></main>`;
 await writeFile(
   new URL("index.html", root),

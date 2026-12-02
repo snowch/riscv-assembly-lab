@@ -56,7 +56,7 @@
     ]
   },
   "experiment": {
-    "task": "Predict the last WB before Next. Add the fourth independent instruction and compare WB 5–8. Fill a missing stage sequence.",
+    "task": "Run the four instructions and inspect t0–t3 (3, 4, 5, 6). In the separate pipeline model, start with the first three instructions. Predict the cycle in which the third instruction writes back. Step the model to check your prediction. Now select four instructions in the model, without editing the program, and predict the last writeback.",
     "hint": "Each independent instruction starts one cycle later."
   },
   "integrationGate": "Actual trace/checkpoint and separate explicit model input; local 7.2/7.7 novel reference approval before reuse.",
@@ -83,7 +83,7 @@
     "t2",
     "t3"
   ],
-  "firstRun": "Step four independent instructions, then capture their actual count separately from the model.",
+  "firstRun": "Choose Run to result to inspect the four actual register values at inspect_result. The pipeline model below is independent of this execution.",
   "firstObservation": "Actual values 3/4/5/6 at inspect_result. Pipeline cells describe a model, not intermediate CPU state.",
   "actualExecution": {
     "title": "Actual execution",
@@ -94,7 +94,7 @@
       "t3"
     ],
     "result": "t3",
-    "firstRun": "Step four independent instructions, then capture their actual count separately from the model.",
+    "firstRun": "Choose Run to result to inspect the four actual register values at inspect_result. The pipeline model below is independent of this execution.",
     "firstObservation": "Actual values 3/4/5/6 at inspect_result. Pipeline cells describe a model, not intermediate CPU state."
   }
 }

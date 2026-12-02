@@ -2,7 +2,7 @@
 import { escape, icon } from "../site/course/html.js";
 
 export const chapterOneId = "chapter-1";
-export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = []) {
+export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], localPerformance = []) {
   const groups = [
     {
       id: chapterOneId,
@@ -11,6 +11,7 @@ export function createCourseNavigation(opening, lessons, legacyModules, chapterT
       lessons: opening.map((lesson,index) => ({ ...lesson, module: chapterOneId, unit: `1.${index+1}` })),
     },
     ...(chapterTwo.length ? [{ id: "chapter-2", title: "Chapter 2 — Integer assembly", summary: "Read register bits, then work with integer instructions.", lessons: chapterTwo.map((lesson,index)=>({...lesson,module:"chapter-2",unit:`2.${index+1}`})) }] : []),
+    ...(localPerformance.length ? [{id:"chapter-7", title:"Chapter 7 — Performance (local reference preview)", summary:"Compare functional execution and conceptual models.", lessons:localPerformance}] : []),
     ...legacyModules.map(module => ({
       ...module,
       legacy: true,
