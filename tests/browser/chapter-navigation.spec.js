@@ -320,6 +320,15 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
       await expect(page.locator("#source")).not.toHaveValue("");
       console.log("OFFLINE_JOURNEY",id);
     }
+    // Follow the newly integrated canonical Chapter VI before the still-active
+    // earlier modules. Preserve the final addition-route check.
+    const chapterSix=["directives-sections-symbols","object-unresolved-symbols","pc-relative-relocations","linker-relaxation","elf-headers-segments","linker-scripts-placement","mixed-project-repair","rebuild-exported-source"];
+    for(const id of chapterSix){
+      await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
+      await expect(page.locator("#source")).not.toHaveValue("");
+      await expect(page.locator("#project-file-picker")).toBeVisible();
+      console.log("OFFLINE_JOURNEY",id);
+    }
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/addition\/$/);
     console.log("OFFLINE_JOURNEY", "addition");

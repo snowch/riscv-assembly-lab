@@ -125,7 +125,7 @@ Baseline main commit `4babf918345b53b868f7be7e392bf739ecd5d4de`. The generator o
 | [Ask xv6 to write bytes](../../site/lessons/system-calls/index.html) | 3 | rewrite | 1.4; 11.3 | Split reading the complete source from tracing the guest boundary. |
 | [Follow the executable’s entry contract](../../site/lessons/elf-entry/index.html) | 3 | rewrite | 1.3; 6.5; 11.2 | Progress from first executable to sections/segments and actual load. |
 | [Keep an access inside its permitted range](../../site/lessons/memory-protection/index.html) | 5 | rewrite | 11.7 | Preserve real read/write guard fault tests. |
-| [Write and run a complete assembly program](../../site/lessons/complete-assembly-program/index.html) | — | rewrite | 1.1; 1.4; 1.7 | Replace late full-source introduction with the binding opening sequence. |
+| [Write and run a complete assembly program](../../site/lessons/complete-assembly-program/index.html) | — | rewrite | 1.1; 1.4; 1.7; 5.1 | Replace late full-source introduction with the binding opening sequence. Required local helper stdout/return objective supplied by #119 secondary 5.1 candidate; retain this legacy route until independent integrated acceptance. |
 | [Build a checked trip calculation](../../site/lessons/trip-computer/index.html) | 4 | remove | — | Retire required trip project; retain legitimate infrastructure and stable route. |
 
 ## Bare-metal boot

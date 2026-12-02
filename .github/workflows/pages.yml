@@ -117,6 +117,8 @@ jobs:
         run: node tools/check-independent-loop-reference.js
       - name: Verify independent Chapter V complete bodies and ABI
         run: node tests/fixtures/chapter5-qemu.mjs
+      - name: Verify independent IV and V objective follow-up fixtures
+        run: python3 tests/fixtures/iv-v-objective-followups-qemu.py
   corpus:
     name: Complete lesson and challenge corpus
     runs-on: ubuntu-24.04
