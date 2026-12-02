@@ -1,0 +1,52 @@
+
+> riscv-assembly-lab@0.1.0 build
+> npm run build:course && node tools/build-site.mjs
+
+
+> riscv-assembly-lab@0.1.0 build:course
+> node tools/build-course.js
+
+Built 82 lessons in 18 modules.
+Wrote 13 Pico 2 original instructional SVGs.
+Built 344 verified files, 55.3 MB.
+
+> riscv-assembly-lab@0.1.0 check:assets
+> node tools/check-assets.js && node tools/generate-boot-checkpoint.mjs --check
+
+Verified 46 pinned assets.
+Verified reproducible xv6 boot checkpoint
+✔ clock-latency-throughput distinct actual/model contract and complete source where executable (10.066506ms)
+✔ five-stage-pipeline distinct actual/model contract and complete source where executable (4.703416ms)
+✔ data-hazards-forwarding distinct actual/model contract and complete source where executable (1.06337ms)
+✔ control-hazards-flush distinct actual/model contract and complete source where executable (0.933028ms)
+✔ branch-prediction-model distinct actual/model contract and complete source where executable (1.792007ms)
+✔ memory-hierarchy-locality distinct actual/model contract and complete source where executable (0.830667ms)
+✔ cache-mapping-lru distinct actual/model contract and complete source where executable (0.856195ms)
+✔ cache-write-policies distinct actual/model contract and complete source where executable (0.616992ms)
+✔ sequential-strided-arrays distinct actual/model contract and complete source where executable (1.087486ms)
+✔ superscalar-renaming-ooo distinct actual/model contract and complete source where executable (0.961149ms)
+✔ integrated-performance-comparison distinct actual/model contract and complete source where executable (0.952056ms)
+✔ authored key corrected calculations and exact independent source (3.066188ms)
+✔ 7.1 independent model arithmetic and boundaries (not measured timing) (2.775459ms)
+✔ 7.2 independent pipeline first WB and completion, empty boundaries (0.547478ms)
+✔ 7.3 exact clarification timing/hold ranges and fresh RAW scenarios (0.424307ms)
+✔ 7.4 static not-taken/taken penalties for actual specified positive loop shape (0.223881ms)
+✔ 7.5 independent predictor transitions, cold state and empty (0.499217ms)
+✔ 7.6 line locality models including boundaries (0.312691ms)
+✔ 7.7 exact corrected direct and two-way LRU sequences/evictions (1.365406ms)
+✔ 7.8 write policy explicit fills, transactions and no implicit final flush (1.464012ms)
+✔ 7.9 normalized observed offset models and line-size comparison (0.528199ms)
+✔ 7.10 oldest-ready issue without claiming out-of-order architectural retirement (0.468321ms)
+✔ 7.11 additive model assumptions and expected decompositions (0.424868ms)
+✔ conceptual predictor/cache snapshots support exact prefix replay, reset and changed input (0.375524ms)
+✔ 7.10 conceptual rename distinguishes old and new names while retaining RAW (0.727334ms)
+✔ local pipeline model agrees with independent per-instruction schedule at every cycle (2.370951ms)
+✔ cache snapshots agree with independent LRU fixture at every prefix, both configurations (4.069229ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 93.734946

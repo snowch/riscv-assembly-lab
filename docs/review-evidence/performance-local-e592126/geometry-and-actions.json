@@ -1,0 +1,1564 @@
+{
+  "PIPELINE_INITIAL": [
+    {
+      "name": "360-light",
+      "geometry": {
+        "view": 800,
+        "width": 360,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 1,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 758.453125,
+        "primaryBottom": 798.453125,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 938.15625,
+            "bottom": 1002.546875
+          },
+          {
+            "name": "t1",
+            "top": 938.15625,
+            "bottom": 1002.546875
+          },
+          {
+            "name": "t2",
+            "top": 1008.484375,
+            "bottom": 1072.875
+          },
+          {
+            "name": "t3",
+            "top": 1008.484375,
+            "bottom": 1072.875
+          }
+        ],
+        "scrollY": 0,
+        "primaryCount": 1
+      }
+    },
+    {
+      "name": "360-dark",
+      "geometry": {
+        "view": 800,
+        "width": 360,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 1,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 758.453125,
+        "primaryBottom": 798.453125,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 938.15625,
+            "bottom": 1002.546875
+          },
+          {
+            "name": "t1",
+            "top": 938.15625,
+            "bottom": 1002.546875
+          },
+          {
+            "name": "t2",
+            "top": 1008.484375,
+            "bottom": 1072.875
+          },
+          {
+            "name": "t3",
+            "top": 1008.484375,
+            "bottom": 1072.875
+          }
+        ],
+        "scrollY": 0,
+        "primaryCount": 1
+      }
+    },
+    {
+      "name": "768-light",
+      "geometry": {
+        "view": 1024,
+        "width": 768,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 1,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 695.296875,
+        "primaryBottom": 735.296875,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 831.546875,
+            "bottom": 895.9375
+          },
+          {
+            "name": "t1",
+            "top": 831.546875,
+            "bottom": 895.9375
+          },
+          {
+            "name": "t2",
+            "top": 901.875,
+            "bottom": 966.265625
+          },
+          {
+            "name": "t3",
+            "top": 901.875,
+            "bottom": 966.265625
+          }
+        ],
+        "scrollY": 0,
+        "primaryCount": 1
+      }
+    },
+    {
+      "name": "768-dark",
+      "geometry": {
+        "view": 1024,
+        "width": 768,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 1,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 695.296875,
+        "primaryBottom": 735.296875,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 831.546875,
+            "bottom": 895.9375
+          },
+          {
+            "name": "t1",
+            "top": 831.546875,
+            "bottom": 895.9375
+          },
+          {
+            "name": "t2",
+            "top": 901.875,
+            "bottom": 966.265625
+          },
+          {
+            "name": "t3",
+            "top": 901.875,
+            "bottom": 966.265625
+          }
+        ],
+        "scrollY": 0,
+        "primaryCount": 1
+      }
+    },
+    {
+      "name": "1024-light",
+      "geometry": {
+        "view": 900,
+        "width": 1024,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 11,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 646.5625,
+        "primaryBottom": 686.5625,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 337.921875,
+            "bottom": 402.3125
+          },
+          {
+            "name": "t1",
+            "top": 337.921875,
+            "bottom": 402.3125
+          },
+          {
+            "name": "t2",
+            "top": 408.25,
+            "bottom": 472.640625
+          },
+          {
+            "name": "t3",
+            "top": 408.25,
+            "bottom": 472.640625
+          }
+        ],
+        "scrollY": 0,
+        "primaryCount": 1
+      }
+    },
+    {
+      "name": "1024-dark",
+      "geometry": {
+        "view": 900,
+        "width": 1024,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 11,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 646.5625,
+        "primaryBottom": 686.5625,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 337.921875,
+            "bottom": 402.3125
+          },
+          {
+            "name": "t1",
+            "top": 337.921875,
+            "bottom": 402.3125
+          },
+          {
+            "name": "t2",
+            "top": 408.25,
+            "bottom": 472.640625
+          },
+          {
+            "name": "t3",
+            "top": 408.25,
+            "bottom": 472.640625
+          }
+        ],
+        "scrollY": 0,
+        "primaryCount": 1
+      }
+    },
+    {
+      "name": "1440-light",
+      "geometry": {
+        "view": 1000,
+        "width": 1440,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 11,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 652.890625,
+        "primaryBottom": 692.890625,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 344.25,
+            "bottom": 408.640625
+          },
+          {
+            "name": "t1",
+            "top": 344.25,
+            "bottom": 408.640625
+          },
+          {
+            "name": "t2",
+            "top": 414.578125,
+            "bottom": 478.96875
+          },
+          {
+            "name": "t3",
+            "top": 414.578125,
+            "bottom": 478.96875
+          }
+        ],
+        "scrollY": 0,
+        "primaryCount": 1
+      }
+    },
+    {
+      "name": "1440-dark",
+      "geometry": {
+        "view": 1000,
+        "width": 1440,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 11,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 652.890625,
+        "primaryBottom": 692.890625,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 344.25,
+            "bottom": 408.640625
+          },
+          {
+            "name": "t1",
+            "top": 344.25,
+            "bottom": 408.640625
+          },
+          {
+            "name": "t2",
+            "top": 414.578125,
+            "bottom": 478.96875
+          },
+          {
+            "name": "t3",
+            "top": 414.578125,
+            "bottom": 478.96875
+          }
+        ],
+        "scrollY": 0,
+        "primaryCount": 1
+      }
+    }
+  ],
+  "PIPELINE_MODEL": [
+    {
+      "name": "360-light",
+      "geometry": {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 377.609375,
+            "bottom": 421.609375,
+            "width": 57.765625
+          },
+          {
+            "id": "pipeline-cycle",
+            "top": 432.25,
+            "bottom": 454.25,
+            "width": 10.203125
+          },
+          {
+            "id": "pipeline-completed",
+            "top": 432.25,
+            "bottom": 454.25,
+            "width": 10.203125
+          }
+        ]
+      },
+      "sourceUnchanged": true,
+      "counts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "name": "360-dark",
+      "geometry": {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 377.609375,
+            "bottom": 421.609375,
+            "width": 57.765625
+          },
+          {
+            "id": "pipeline-cycle",
+            "top": 432.25,
+            "bottom": 454.25,
+            "width": 10.203125
+          },
+          {
+            "id": "pipeline-completed",
+            "top": 432.25,
+            "bottom": 454.25,
+            "width": 10.203125
+          }
+        ]
+      },
+      "sourceUnchanged": true,
+      "counts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "name": "768-light",
+      "geometry": {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 487.296875,
+            "bottom": 536.03125,
+            "width": 67.953125
+          },
+          {
+            "id": "pipeline-cycle",
+            "top": 546.671875,
+            "bottom": 568.671875,
+            "width": 10.203125
+          },
+          {
+            "id": "pipeline-completed",
+            "top": 546.671875,
+            "bottom": 568.671875,
+            "width": 10.203125
+          }
+        ]
+      },
+      "sourceUnchanged": true,
+      "counts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "name": "768-dark",
+      "geometry": {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 487.296875,
+            "bottom": 536.03125,
+            "width": 67.953125
+          },
+          {
+            "id": "pipeline-cycle",
+            "top": 546.671875,
+            "bottom": 568.671875,
+            "width": 10.203125
+          },
+          {
+            "id": "pipeline-completed",
+            "top": 546.671875,
+            "bottom": 568.671875,
+            "width": 10.203125
+          }
+        ]
+      },
+      "sourceUnchanged": true,
+      "counts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "name": "1024-light",
+      "geometry": {
+        "width": 1024,
+        "height": 900,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 425.921875,
+            "bottom": 474.65625,
+            "width": 67.953125
+          },
+          {
+            "id": "pipeline-cycle",
+            "top": 485.296875,
+            "bottom": 507.296875,
+            "width": 10.203125
+          },
+          {
+            "id": "pipeline-completed",
+            "top": 485.296875,
+            "bottom": 507.296875,
+            "width": 10.203125
+          }
+        ]
+      },
+      "sourceUnchanged": true,
+      "counts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "name": "1024-dark",
+      "geometry": {
+        "width": 1024,
+        "height": 900,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 425.921875,
+            "bottom": 474.65625,
+            "width": 67.953125
+          },
+          {
+            "id": "pipeline-cycle",
+            "top": 485.296875,
+            "bottom": 507.296875,
+            "width": 10.203125
+          },
+          {
+            "id": "pipeline-completed",
+            "top": 485.296875,
+            "bottom": 507.296875,
+            "width": 10.203125
+          }
+        ]
+      },
+      "sourceUnchanged": true,
+      "counts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "name": "1440-light",
+      "geometry": {
+        "width": 1440,
+        "height": 1000,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 926.25,
+            "bottom": 974.984375,
+            "width": 67.953125
+          },
+          {
+            "id": "pipeline-cycle",
+            "top": 985.625,
+            "bottom": 1007.625,
+            "width": 10.203125
+          },
+          {
+            "id": "pipeline-completed",
+            "top": 985.625,
+            "bottom": 1007.625,
+            "width": 10.203125
+          }
+        ]
+      },
+      "sourceUnchanged": true,
+      "counts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ]
+    },
+    {
+      "name": "1440-dark",
+      "geometry": {
+        "width": 1440,
+        "height": 1000,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 926.25,
+            "bottom": 974.984375,
+            "width": 67.953125
+          },
+          {
+            "id": "pipeline-cycle",
+            "top": 985.625,
+            "bottom": 1007.625,
+            "width": 10.203125
+          },
+          {
+            "id": "pipeline-completed",
+            "top": 985.625,
+            "bottom": 1007.625,
+            "width": 10.203125
+          }
+        ]
+      },
+      "sourceUnchanged": true,
+      "counts": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        8
+      ]
+    }
+  ],
+  "CACHE_EVICTION_GEOMETRY": [
+    {
+      "name": "360-light",
+      "geometry": {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 560.96875,
+            "bottom": 604.96875,
+            "width": 57.765625
+          },
+          {
+            "id": "cache-outcome",
+            "top": 685.859375,
+            "bottom": 706.5,
+            "width": 65.203125
+          },
+          {
+            "id": "cache-residents",
+            "top": 685.859375,
+            "bottom": 706.5,
+            "width": 223.40625
+          },
+          {
+            "id": "cache-eviction",
+            "top": 737.125,
+            "bottom": 757.765625,
+            "width": 144.296875
+          }
+        ]
+      }
+    },
+    {
+      "name": "360-dark",
+      "geometry": {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 560.96875,
+            "bottom": 604.96875,
+            "width": 57.765625
+          },
+          {
+            "id": "cache-outcome",
+            "top": 685.859375,
+            "bottom": 706.5,
+            "width": 65.203125
+          },
+          {
+            "id": "cache-residents",
+            "top": 685.859375,
+            "bottom": 706.5,
+            "width": 223.40625
+          },
+          {
+            "id": "cache-eviction",
+            "top": 737.125,
+            "bottom": 757.765625,
+            "width": 144.296875
+          }
+        ]
+      }
+    },
+    {
+      "name": "768-light",
+      "geometry": {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 374.734375,
+            "bottom": 423.46875,
+            "width": 67.953125
+          },
+          {
+            "id": "cache-outcome",
+            "top": 514.109375,
+            "bottom": 537.046875,
+            "width": 161.46875
+          },
+          {
+            "id": "cache-residents",
+            "top": 514.109375,
+            "bottom": 537.046875,
+            "width": 518.96875
+          },
+          {
+            "id": "cache-eviction",
+            "top": 572.671875,
+            "bottom": 595.609375,
+            "width": 340.21875
+          }
+        ]
+      }
+    },
+    {
+      "name": "768-dark",
+      "geometry": {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 374.734375,
+            "bottom": 423.46875,
+            "width": 67.953125
+          },
+          {
+            "id": "cache-outcome",
+            "top": 514.109375,
+            "bottom": 537.046875,
+            "width": 161.46875
+          },
+          {
+            "id": "cache-residents",
+            "top": 514.109375,
+            "bottom": 537.046875,
+            "width": 518.96875
+          },
+          {
+            "id": "cache-eviction",
+            "top": 572.671875,
+            "bottom": 595.609375,
+            "width": 340.21875
+          }
+        ]
+      }
+    },
+    {
+      "name": "1024-light",
+      "geometry": {
+        "width": 1024,
+        "height": 900,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 326,
+            "bottom": 374.734375,
+            "width": 67.953125
+          },
+          {
+            "id": "cache-outcome",
+            "top": 465.375,
+            "bottom": 488.3125,
+            "width": 169.21875
+          },
+          {
+            "id": "cache-residents",
+            "top": 465.375,
+            "bottom": 488.3125,
+            "width": 542.21875
+          },
+          {
+            "id": "cache-eviction",
+            "top": 523.9375,
+            "bottom": 546.875,
+            "width": 355.71875
+          }
+        ]
+      }
+    },
+    {
+      "name": "1024-dark",
+      "geometry": {
+        "width": 1024,
+        "height": 900,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 326,
+            "bottom": 374.734375,
+            "width": 67.953125
+          },
+          {
+            "id": "cache-outcome",
+            "top": 465.375,
+            "bottom": 488.3125,
+            "width": 169.21875
+          },
+          {
+            "id": "cache-residents",
+            "top": 465.375,
+            "bottom": 488.3125,
+            "width": 542.21875
+          },
+          {
+            "id": "cache-eviction",
+            "top": 523.9375,
+            "bottom": 546.875,
+            "width": 355.71875
+          }
+        ]
+      }
+    },
+    {
+      "name": "1440-light",
+      "geometry": {
+        "width": 1440,
+        "height": 1000,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 332.328125,
+            "bottom": 381.0625,
+            "width": 67.953125
+          },
+          {
+            "id": "cache-outcome",
+            "top": 471.703125,
+            "bottom": 494.640625,
+            "width": 169.21875
+          },
+          {
+            "id": "cache-residents",
+            "top": 471.703125,
+            "bottom": 494.640625,
+            "width": 542.21875
+          },
+          {
+            "id": "cache-eviction",
+            "top": 530.265625,
+            "bottom": 553.203125,
+            "width": 355.71875
+          }
+        ]
+      }
+    },
+    {
+      "name": "1440-dark",
+      "geometry": {
+        "width": 1440,
+        "height": 1000,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 332.328125,
+            "bottom": 381.0625,
+            "width": 67.953125
+          },
+          {
+            "id": "cache-outcome",
+            "top": 471.703125,
+            "bottom": 494.640625,
+            "width": 169.21875
+          },
+          {
+            "id": "cache-residents",
+            "top": 471.703125,
+            "bottom": 494.640625,
+            "width": 542.21875
+          },
+          {
+            "id": "cache-eviction",
+            "top": 530.265625,
+            "bottom": 553.203125,
+            "width": 355.71875
+          }
+        ]
+      }
+    }
+  ],
+  "CACHE_MODEL": [
+    {
+      "name": "360-light",
+      "geometry": {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 560.96875,
+            "bottom": 604.96875,
+            "width": 57.765625
+          },
+          {
+            "id": "cache-outcome",
+            "top": 685.859375,
+            "bottom": 706.5,
+            "width": 65.203125
+          },
+          {
+            "id": "cache-residents",
+            "top": 685.859375,
+            "bottom": 706.5,
+            "width": 223.40625
+          }
+        ]
+      },
+      "workedTwoWay": "MMHHMMM",
+      "freshDirect": "MMMMHM",
+      "freshTwoWay": "MMMMMM"
+    },
+    {
+      "name": "360-dark",
+      "geometry": {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 560.96875,
+            "bottom": 604.96875,
+            "width": 57.765625
+          },
+          {
+            "id": "cache-outcome",
+            "top": 685.859375,
+            "bottom": 706.5,
+            "width": 65.203125
+          },
+          {
+            "id": "cache-residents",
+            "top": 685.859375,
+            "bottom": 706.5,
+            "width": 223.40625
+          }
+        ]
+      },
+      "workedTwoWay": "MMHHMMM",
+      "freshDirect": "MMMMHM",
+      "freshTwoWay": "MMMMMM"
+    },
+    {
+      "name": "768-light",
+      "geometry": {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 374.734375,
+            "bottom": 423.46875,
+            "width": 67.953125
+          },
+          {
+            "id": "cache-outcome",
+            "top": 514.109375,
+            "bottom": 537.046875,
+            "width": 161.46875
+          },
+          {
+            "id": "cache-residents",
+            "top": 514.109375,
+            "bottom": 537.046875,
+            "width": 518.96875
+          }
+        ]
+      },
+      "workedTwoWay": "MMHHMMM",
+      "freshDirect": "MMMMHM",
+      "freshTwoWay": "MMMMMM"
+    },
+    {
+      "name": "768-dark",
+      "geometry": {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 374.734375,
+            "bottom": 423.46875,
+            "width": 67.953125
+          },
+          {
+            "id": "cache-outcome",
+            "top": 514.109375,
+            "bottom": 537.046875,
+            "width": 161.46875
+          },
+          {
+            "id": "cache-residents",
+            "top": 514.109375,
+            "bottom": 537.046875,
+            "width": 518.96875
+          }
+        ]
+      },
+      "workedTwoWay": "MMHHMMM",
+      "freshDirect": "MMMMHM",
+      "freshTwoWay": "MMMMMM"
+    },
+    {
+      "name": "1024-light",
+      "geometry": {
+        "width": 1024,
+        "height": 900,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 326,
+            "bottom": 374.734375,
+            "width": 67.953125
+          },
+          {
+            "id": "cache-outcome",
+            "top": 465.375,
+            "bottom": 488.3125,
+            "width": 169.21875
+          },
+          {
+            "id": "cache-residents",
+            "top": 465.375,
+            "bottom": 488.3125,
+            "width": 542.21875
+          }
+        ]
+      },
+      "workedTwoWay": "MMHHMMM",
+      "freshDirect": "MMMMHM",
+      "freshTwoWay": "MMMMMM"
+    },
+    {
+      "name": "1024-dark",
+      "geometry": {
+        "width": 1024,
+        "height": 900,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 326,
+            "bottom": 374.734375,
+            "width": 67.953125
+          },
+          {
+            "id": "cache-outcome",
+            "top": 465.375,
+            "bottom": 488.3125,
+            "width": 169.21875
+          },
+          {
+            "id": "cache-residents",
+            "top": 465.375,
+            "bottom": 488.3125,
+            "width": 542.21875
+          }
+        ]
+      },
+      "workedTwoWay": "MMHHMMM",
+      "freshDirect": "MMMMHM",
+      "freshTwoWay": "MMMMMM"
+    },
+    {
+      "name": "1440-light",
+      "geometry": {
+        "width": 1440,
+        "height": 1000,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 332.328125,
+            "bottom": 381.0625,
+            "width": 67.953125
+          },
+          {
+            "id": "cache-outcome",
+            "top": 471.703125,
+            "bottom": 494.640625,
+            "width": 169.21875
+          },
+          {
+            "id": "cache-residents",
+            "top": 471.703125,
+            "bottom": 494.640625,
+            "width": 542.21875
+          }
+        ]
+      },
+      "workedTwoWay": "MMHHMMM",
+      "freshDirect": "MMMMHM",
+      "freshTwoWay": "MMMMMM"
+    },
+    {
+      "name": "1440-dark",
+      "geometry": {
+        "width": 1440,
+        "height": 1000,
+        "overflow": 0,
+        "boxes": [
+          {
+            "id": "model-next",
+            "top": 332.328125,
+            "bottom": 381.0625,
+            "width": 67.953125
+          },
+          {
+            "id": "cache-outcome",
+            "top": 471.703125,
+            "bottom": 494.640625,
+            "width": 169.21875
+          },
+          {
+            "id": "cache-residents",
+            "top": 471.703125,
+            "bottom": 494.640625,
+            "width": 542.21875
+          }
+        ]
+      },
+      "workedTwoWay": "MMHHMMM",
+      "freshDirect": "MMMMHM",
+      "freshTwoWay": "MMMMMM"
+    }
+  ],
+  "PIPELINE_ACTUAL": [
+    {
+      "pc": "65552",
+      "registers": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "pauseId": 1,
+      "modelUnchanged": true
+    }
+  ],
+  "PIPELINE_EDITED": [
+    {
+      "name": "360-light",
+      "t0": 9,
+      "otherRegisters": [
+        4,
+        5,
+        6
+      ],
+      "modelIndependent": true,
+      "geometry": {
+        "view": 800,
+        "width": 360,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 1,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 390.453125,
+        "primaryBottom": 430.453125,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 594.265625,
+            "bottom": 658.65625
+          },
+          {
+            "name": "t1",
+            "top": 594.265625,
+            "bottom": 658.65625
+          },
+          {
+            "name": "t2",
+            "top": 664.59375,
+            "bottom": 728.984375
+          },
+          {
+            "name": "t3",
+            "top": 664.59375,
+            "bottom": 728.984375
+          }
+        ],
+        "scrollY": 368,
+        "primaryCount": 1
+      }
+    },
+    {
+      "name": "360-dark",
+      "t0": 9,
+      "otherRegisters": [
+        4,
+        5,
+        6
+      ],
+      "modelIndependent": true,
+      "geometry": {
+        "view": 800,
+        "width": 360,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 1,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 390.453125,
+        "primaryBottom": 430.453125,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 594.265625,
+            "bottom": 658.65625
+          },
+          {
+            "name": "t1",
+            "top": 594.265625,
+            "bottom": 658.65625
+          },
+          {
+            "name": "t2",
+            "top": 664.59375,
+            "bottom": 728.984375
+          },
+          {
+            "name": "t3",
+            "top": 664.59375,
+            "bottom": 728.984375
+          }
+        ],
+        "scrollY": 368,
+        "primaryCount": 1
+      }
+    },
+    {
+      "name": "768-light",
+      "t0": 9,
+      "otherRegisters": [
+        4,
+        5,
+        6
+      ],
+      "modelIndependent": true,
+      "geometry": {
+        "view": 1024,
+        "width": 768,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 1,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 695.296875,
+        "primaryBottom": 735.296875,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 831.546875,
+            "bottom": 895.9375
+          },
+          {
+            "name": "t1",
+            "top": 831.546875,
+            "bottom": 895.9375
+          },
+          {
+            "name": "t2",
+            "top": 901.875,
+            "bottom": 966.265625
+          },
+          {
+            "name": "t3",
+            "top": 901.875,
+            "bottom": 966.265625
+          }
+        ],
+        "scrollY": 0,
+        "primaryCount": 1
+      }
+    },
+    {
+      "name": "768-dark",
+      "t0": 9,
+      "otherRegisters": [
+        4,
+        5,
+        6
+      ],
+      "modelIndependent": true,
+      "geometry": {
+        "view": 1024,
+        "width": 768,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 1,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 695.296875,
+        "primaryBottom": 735.296875,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 831.546875,
+            "bottom": 895.9375
+          },
+          {
+            "name": "t1",
+            "top": 831.546875,
+            "bottom": 895.9375
+          },
+          {
+            "name": "t2",
+            "top": 901.875,
+            "bottom": 966.265625
+          },
+          {
+            "name": "t3",
+            "top": 901.875,
+            "bottom": 966.265625
+          }
+        ],
+        "scrollY": 0,
+        "primaryCount": 1
+      }
+    },
+    {
+      "name": "1024-light",
+      "t0": 9,
+      "otherRegisters": [
+        4,
+        5,
+        6
+      ],
+      "modelIndependent": true,
+      "geometry": {
+        "view": 900,
+        "width": 1024,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 11,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 646.5625,
+        "primaryBottom": 686.5625,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 337.921875,
+            "bottom": 402.3125
+          },
+          {
+            "name": "t1",
+            "top": 337.921875,
+            "bottom": 402.3125
+          },
+          {
+            "name": "t2",
+            "top": 408.25,
+            "bottom": 472.640625
+          },
+          {
+            "name": "t3",
+            "top": 408.25,
+            "bottom": 472.640625
+          }
+        ],
+        "scrollY": 0,
+        "primaryCount": 1
+      }
+    },
+    {
+      "name": "1024-dark",
+      "t0": 9,
+      "otherRegisters": [
+        4,
+        5,
+        6
+      ],
+      "modelIndependent": true,
+      "geometry": {
+        "view": 900,
+        "width": 1024,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 11,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 646.5625,
+        "primaryBottom": 686.5625,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 337.921875,
+            "bottom": 402.3125
+          },
+          {
+            "name": "t1",
+            "top": 337.921875,
+            "bottom": 402.3125
+          },
+          {
+            "name": "t2",
+            "top": 408.25,
+            "bottom": 472.640625
+          },
+          {
+            "name": "t3",
+            "top": 408.25,
+            "bottom": 472.640625
+          }
+        ],
+        "scrollY": 0,
+        "primaryCount": 1
+      }
+    },
+    {
+      "name": "1440-light",
+      "t0": 9,
+      "otherRegisters": [
+        4,
+        5,
+        6
+      ],
+      "modelIndependent": true,
+      "geometry": {
+        "view": 1000,
+        "width": 1440,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 11,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 652.890625,
+        "primaryBottom": 692.890625,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 344.25,
+            "bottom": 408.640625
+          },
+          {
+            "name": "t1",
+            "top": 344.25,
+            "bottom": 408.640625
+          },
+          {
+            "name": "t2",
+            "top": 414.578125,
+            "bottom": 478.96875
+          },
+          {
+            "name": "t3",
+            "top": 414.578125,
+            "bottom": 478.96875
+          }
+        ],
+        "scrollY": 0,
+        "primaryCount": 1
+      }
+    },
+    {
+      "name": "1440-dark",
+      "t0": 9,
+      "otherRegisters": [
+        4,
+        5,
+        6
+      ],
+      "modelIndependent": true,
+      "geometry": {
+        "view": 1000,
+        "width": 1440,
+        "header": 41,
+        "editorHeight": 322,
+        "lines": 12,
+        "gap": 0,
+        "feedback": 11,
+        "overflow": 0,
+        "folds": 0,
+        "primaryTop": 652.890625,
+        "primaryBottom": 692.890625,
+        "cards": [
+          {
+            "name": "t0",
+            "top": 344.25,
+            "bottom": 408.640625
+          },
+          {
+            "name": "t1",
+            "top": 344.25,
+            "bottom": 408.640625
+          },
+          {
+            "name": "t2",
+            "top": 414.578125,
+            "bottom": 478.96875
+          },
+          {
+            "name": "t3",
+            "top": 414.578125,
+            "bottom": 478.96875
+          }
+        ],
+        "scrollY": 0,
+        "primaryCount": 1
+      }
+    }
+  ],
+  "PIPELINE_TRANSFER": [
+    {
+      "bytes": 161,
+      "t0": 11,
+      "exactSource": true,
+      "staleCleared": true,
+      "undo": true
+    }
+  ],
+  "PERFORMANCE_OFFLINE": [
+    {
+      "cacheTags": [
+        2,
+        1
+      ],
+      "actualT3": 6,
+      "modelIndependent": true
+    }
+  ]
+}
