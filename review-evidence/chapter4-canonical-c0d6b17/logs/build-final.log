@@ -1,0 +1,38 @@
+
+> riscv-assembly-lab@0.1.0 build
+> npm run build:course && node tools/build-site.mjs
+
+
+> riscv-assembly-lab@0.1.0 build:course
+> node tools/build-course.js
+
+Built 81 lessons in 17 modules.
+Wrote 13 Pico 2 original instructional SVGs.
+Built 340 verified files, 55.2 MB.
+
+> riscv-assembly-lab@0.1.0 check:assets
+> node tools/check-assets.js && node tools/generate-boot-checkpoint.mjs --check
+
+Verified 46 pinned assets.
+Verified reproducible xv6 boot checkpoint
+✔ the canonical course catalogue contains ordered Chapters I, II, IV and every still-active legacy lesson (72.912765ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (44.680613ms)
+✔ addresses-and-values authored complete source and independent drafts (9.517572ms)
+✔ load-store-eight-bytes authored complete source and independent drafts (3.813404ms)
+✔ memory-widths-and-endian authored complete source and independent drafts (1.357706ms)
+✔ alignment-and-target-behavior authored complete source and independent drafts (1.610148ms)
+✔ array-indexing authored complete source and independent drafts (1.226432ms)
+✔ pointer-reversal authored complete source and independent drafts (1.92924ms)
+✔ bounded-strings authored complete source and independent drafts (1.025415ms)
+✔ record-layout authored complete source and independent drafts (0.896605ms)
+✔ array-string-library authored complete source and independent drafts (2.105921ms)
+✔ authored 4.5–4.9 fresh case tables match actual tested inputs (4.415854ms)
+✔ 4.4 relocation preserves mandatory XI objective and no active guard draft (1.653413ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 181.197293

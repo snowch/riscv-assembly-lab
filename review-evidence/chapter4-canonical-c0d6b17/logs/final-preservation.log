@@ -1,0 +1,11 @@
+head c0d6b17d93bb79411a48b7b95adfc6b4304a6ae3 base 8ce729d1168786ed281b9985783eb5d8584fc275 prior green 0f214b2fa5de00d764ebf1956fec0046b6fad982
+only authored changes ['content/chapter-4/alignment-and-target-behavior.json', 'content/guides/tool-context.json'] all complete source and technical fixtures unchanged
+accepted exact site/playground/app.js
+accepted exact site/playground/context-view.js
+accepted exact site/playground/layout.js
+accepted exact site/playground/playground.css
+accepted exact tests/browser/program-transfer.spec.js
+retired candidate routes only ['array-addresses', 'debug-load-width', 'debug-memory-boundary', 'load-widths', 'loads-and-stores', 'memory-bytes', 'narrowing-stores', 'stopping-sentinel', 'sum-array', 'zero-terminated-strings'] catalogue 81
+all 21 unaffected accepted I/II lesson pages exact outside canonical nav; approved 2.11 follow-up separate
+all unaffected accepted ledger rows exact; XI objective required pending
+release 4487da0945767824359dc1a8c7915cab4264c5a4ab65278cd1b198788d974484 340 680 root+immutable exact, no retired paths
