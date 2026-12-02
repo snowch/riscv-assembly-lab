@@ -13,3 +13,4 @@
    widen the lesson or displace the adjacent code/action/result composition. */
 .project-case-region{max-width:100%;overflow:auto}
 .project-case-region .chapter-cases{width:max-content;min-width:100%}
+.next-step:has(.project-case-region)>div{min-width:0;width:100%}

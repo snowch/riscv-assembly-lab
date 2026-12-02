@@ -261,6 +261,8 @@ test("5.7 360px aggregate C repair expressions fit and real keyboard edits recov
  test.skip(info.project.name!=="desktop","explicit viewport themes");test.setTimeout(180000);
  const original=await file("aggregate-layout","record-exercise.c");
  async function changeLine(from,to,theme){
+   const editor=p.locator(".source-code-editor .cm-content");await editor.focus();
+   await p.keyboard.press(from.includes("reading")?"Control+Home":"Control+End");
    const line=p.locator(".cm-line").filter({hasText:from});await expect(line).toHaveCount(1);await line.scrollIntoViewIfNeeded();
    const g=await line.evaluate(el=>{
      const scroller=el.closest(".cm-scroller"),editor=scroller.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(el);const text=range.getBoundingClientRect();
