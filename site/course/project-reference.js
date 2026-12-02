@@ -32,11 +32,40 @@ export function createProjectCallTracker(boundaries) {
 }
 export function projectReferenceMarkup(lesson){
  const explicit=Boolean(lesson?.projectDrafts?.explore?.buildOptions);
- const controls=explicit?'<details id="project-build-details"><summary>Build options and artifact inspection</summary><p>RV64GC · LP64D. The editable linker script is <code id="project-script-name"></code> in the file list.</p><label><input id="project-assembler-relax" type="checkbox"> Assembler relaxation</label> <label><input id="project-linker-relax" type="checkbox"> Linker relaxation</label> <button id="project-options-restore" class="text-button" type="button">Restore build options</button><p>Secondary build-only actions do not run the CPU.</p><button id="project-assemble" type="button">Assemble objects only</button> <button id="project-link" type="button">Assemble and link only</button><p id="project-build-summary" role="status">No current artifacts.</p><details id="project-assembly-artifacts" hidden><summary>Actual object sections, symbols and relocations</summary><pre id="project-assembly-records" tabindex="0"></pre></details><details id="project-linked-artifacts" hidden><summary>Actual ELF header, sections and load segments</summary><pre id="project-linked-records" tabindex="0"></pre></details></details>':'';
- return '<section id="number-observation" class="number-observation project-reference-observation" aria-labelledby="number-observation-heading"><h2 id="number-observation-heading">Actual linked project observations</h2><p id="project-observation-status" role="status">Run to result or Start debugging to observe the current project.</p><p id="project-result" hidden></p>'+controls+'<details id="project-boundaries" hidden><summary>Actual call entries and returns</summary><ol id="project-boundary-rows"></ol><p>Each row is an observed worker pause, not an inferred C source line.</p></details><details id="project-artifacts" hidden><summary>Actual build commands, objects and linked instructions</summary><p>Every object comes from a visible project file. TinyCC does not provide reliable C line mappings in this build.</p><h3>Invocations</h3><pre id="project-commands" tabindex="0"></pre><h3>Objects and symbols</h3><pre id="project-objects" tabindex="0"></pre><h3>Actual '+(explicit?"editable":"pinned")+' linker script (tool input)</h3><pre id="project-linker-script" tabindex="0"></pre><h3>Linked machine instructions</h3><pre id="project-disassembly" tabindex="0"></pre></details></section>';
+ const controls=explicit?'<section id="project-artifact-observation" aria-label="Actual build artifacts"><p id="project-build-summary" role="status">No current artifacts. Assemble objects only or link without running the CPU.</p><div id="project-elf-summary" hidden></div><div id="project-object-summary" hidden></div><details id="project-assembly-artifacts" hidden><summary>Details — object hashes, commands and all records</summary><pre id="project-assembly-records" tabindex="0"></pre></details><details id="project-linked-artifacts" hidden><summary>Details — ELF hash and all records</summary><pre id="project-linked-records" tabindex="0"></pre></details><details id="project-build-details"><summary>Build options</summary><p>RV64GC · LP64D. The editable linker script is <code id="project-script-name"></code> in the file list.</p><label><input id="project-assembler-relax" type="checkbox"> Assembler relaxation</label> <label><input id="project-linker-relax" type="checkbox"> Linker relaxation</label> <button id="project-options-restore" class="text-button" type="button">Restore build options</button></details></section>':'';
+ return '<section id="number-observation" class="number-observation project-reference-observation" aria-labelledby="number-observation-heading"><h2 id="number-observation-heading">'+(explicit?"Actual project observations":"Actual linked project observations")+'</h2>'+controls+'<p id="project-observation-status" role="status">'+(explicit?"Run to result to observe CPU state.":"Run to result or Start debugging to observe the current project.")+'</p>'+(explicit?'<details id="project-result-detail" hidden><summary>Detailed current register observation</summary><p id="project-artifact-result" hidden></p></details>':'<p id="project-result" hidden></p>')+'<details id="project-boundaries" hidden><summary>Actual call entries and returns</summary><ol id="project-boundary-rows"></ol><p>Each row is an observed worker pause, not an inferred C source line.</p></details><details id="project-artifacts" hidden><summary>'+(explicit?"Actual linked instructions, script and data labels":"Actual build commands, objects and linked instructions")+'</summary><p>Every object comes from a visible project file. TinyCC does not provide reliable C line mappings in this build.</p>'+(explicit?'<div hidden><h3>Invocations</h3><pre id="project-commands" tabindex="0"></pre></div>':'<h3>Invocations</h3><pre id="project-commands" tabindex="0"></pre>')+'<h3>'+(explicit?"Linked data labels":"Objects and symbols")+'</h3><pre id="project-objects" tabindex="0"></pre><h3>Actual '+(explicit?"editable":"pinned")+' linker script (tool input)</h3><pre id="project-linker-script" tabindex="0"></pre><h3>Linked machine instructions</h3><pre id="project-disassembly" tabindex="0"></pre></details></section>';
+
+}
+// Present actual artifact records first; full audit records remain in Details.
+const elfType=t=>({ET_REL:"ET_REL (relocatable object)",1:"ET_REL (relocatable object)",2:"ET_EXEC (executable)",3:"ET_DYN (shared object)"}[t]??"ELF type "+t);
+const binding=b=>({0:"local",1:"global",2:"weak"}[b]??"binding "+b);
+const sectionType=t=>({1:"PROGBITS",8:"NOBITS"}[t]??"type "+t);
+const namedSections=sections=>sections.filter(s=>s.name&&(BigInt(s.flags)&2n)!==0n);
+const namedSymbols=object=>{
+ const referenced=new Set(object.relocations.filter(r=>r.typeName.startsWith("R_RISCV_CALL")).map(r=>r.symbol.name).filter(Boolean));
+ return object.symbols.filter(s=>s.name&&s.type!==3&&s.type!==4&&(!/^(?:\$|\.L)/.test(s.name)||referenced.has(s.name))).sort((a,b)=>Number(referenced.has(b.name))-Number(referenced.has(a.name))||Number(b.binding!==0)-Number(a.binding!==0));
+};
+const node=(tag,text,cls)=>{const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;return el;};
+function objectRows(assembly){
+ return assembly.objects.map(o=>{
+  const row=node("section","","project-artifact-row");
+  row.append(node("h3",o.name+" · "+elfType(o.type)));
+  const symbols=namedSymbols(o);
+  if(symbols.length)row.append(node("p",symbols.map(s=>s.name+" · "+(s.sectionIndex===0?"undefined":"defined ("+(s.sectionName??"section "+s.sectionIndex)+")")+" · "+binding(s.binding)).join(" / "),"project-artifact-symbols"));
+  for(const r of o.relocations.filter(r=>r.symbol.name&&r.typeName.startsWith("R_RISCV_CALL")))row.append(node("p",r.typeName+" · "+r.section+" + "+r.offset+" → "+r.symbol.name,"project-artifact-relocation"));
+  row.append(node("p",namedSections(o.sections).map(s=>s.name+" · "+sectionType(s.type)+" · "+s.size+" B"+(s.type===8?" (no initialized bytes)":"")).join(" / "),"project-artifact-sections"));
+  return row;
+ });
+}
+function linkedRows(elf){
+ const row=node("section","","project-artifact-row");
+ row.append(node("h3",elfType(elf.type)+" · entry "+hex(elf.entry)));
+ for(const s of namedSections(elf.sections))row.append(node("p",s.name+" · "+sectionType(s.type)+" · "+s.size+" B · linked address "+hex(s.address)+(s.type===8?" · NOBITS: no initialized file bytes":"")));
+ return [row];
 }
 export function mountProjectReference(root,lesson){
- const $=id=>root.querySelector("#"+id);let rendered=null;
+ const $=id=>root.querySelector("#"+id);let rendered=null,renderedAssembly=null,renderedElf=null;
+ const resultId=$("project-result-detail")?"project-artifact-result":"project-result";
  const set=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text;};
  return view=>{
   if(view.context.id!==lesson.id)return;
@@ -47,6 +76,11 @@ export function mountProjectReference(root,lesson){
    const elf=valid?view.build.project.artifact?.elf:null;
    $("project-assembly-artifacts").hidden=!assembly;
    $("project-linked-artifacts").hidden=!elf;
+   $("project-object-summary").hidden=!assembly;
+   $("project-elf-summary").hidden=!elf;
+   if(renderedAssembly!==assembly){renderedAssembly=assembly;$("project-object-summary").replaceChildren(...(assembly?objectRows(assembly):[]));}
+   if(renderedElf!==elf){renderedElf=elf;$("project-elf-summary").replaceChildren(...(elf?linkedRows(elf):[]));}
+
    const defined=s=>s.sectionIndex===0?"undefined":s.sectionName??"section "+s.sectionIndex;
    const symbol=s=>s.name+" · binding "+s.binding+" · "+defined(s)+" · value "+s.value+" · size "+s.size;
    const section=s=>s.name+" · type "+(s.type===8?"NOBITS (no initialized bytes)":s.type)+" · offset "+s.offset+" · size "+s.size;
@@ -55,8 +89,8 @@ export function mountProjectReference(root,lesson){
     ...assembly.files.map(f=>f.name+" SHA-256 "+f.sha256),
     ...assembly.commands.map(c=>c.tool+" "+c.args.join(" ")),
     ...assembly.objects.map(o=>o.name+" · ET_REL type "+o.type+" · "+o.bytes+" bytes\nSHA-256 "+o.sha256+"\nSections\n"+o.sections.map(section).join("\n")+"\nSymbols\n"+o.symbols.map(symbol).join("\n")+"\nRelocations\n"+(o.relocations.length?o.relocations.map(r=>r.section+" + "+r.offset+" · "+r.typeName+" · "+r.symbol.name+" · addend "+r.addend).join("\n"):"No relocation records"))
-   ].join("\n\n"):"");
-   set("project-linked-records",elf?["ELF type "+elf.type+", class "+elf.elfClass+", machine "+elf.machine+", entry "+hex(elf.entry),"SHA-256 "+elf.sha256,"Sections",...elf.sections.map(s=>section(s)+" · linked address "+hex(s.address)),"Symbols",...elf.symbols.map(symbol),"Load segments",...elf.segments.map(s=>"Type "+s.type+" · flags "+s.flags+" · virtual address "+hex(s.vaddr)+" · file bytes "+s.filesz+" · memory bytes "+s.memsz)].join("\n"):"");
+    ,"Full records",JSON.stringify(assembly,null,2)].join("\n\n"):"");
+   set("project-linked-records",elf?["ELF type "+elf.type+", class "+elf.elfClass+", machine "+elf.machine+", entry "+hex(elf.entry),"SHA-256 "+elf.sha256,"Sections",...elf.sections.map(s=>section(s)+" · linked address "+hex(s.address)),"Symbols",...elf.symbols.map(symbol),"Load segments",...elf.segments.map(s=>"Type "+s.type+" · flags "+s.flags+" · virtual address "+hex(s.vaddr)+" · file bytes "+s.filesz+" · memory bytes "+s.memsz),"Full records",JSON.stringify(elf,null,2)].join("\n"):"");
   }
   $("project-artifacts").hidden=!valid;
   if(valid&&rendered!==view.build){
@@ -68,7 +102,7 @@ export function mountProjectReference(root,lesson){
      const symbol=p.dataSymbols?.find(s=>s.name===name);
      return name+" · "+(symbol?hex(symbol.address):"unavailable");
    });
-   set("project-objects",objects+(labels?.length?"\n\nCurrent linked data labels (addresses, not declared extent)\nProgram memory base · "+hex(view.build.data)+"\n"+labels.join("\n"):""));
+   set("project-objects",($("project-build-summary")?"":objects)+(labels?.length?"\n\nCurrent linked data labels (addresses, not declared extent)\nProgram memory base · "+hex(view.build.data)+"\n"+labels.join("\n"):""));
    set("project-linker-script",p.linkerScript);
    set("project-disassembly",view.build.disassembly.map(i=>hex(i.address)+"  "+i.text).join("\n"));
   }else if(!valid){rendered=null;for(const id of ["project-commands","project-objects","project-linker-script","project-disassembly"])set(id,"");}
@@ -85,9 +119,10 @@ export function mountProjectReference(root,lesson){
     r.name+" actual return at "+hex(r.pc)+" · "+readings(returnFields)+" · sp = "+hex(r.sp)+(same(r.sp,r.entrySp)?" (matches entry SP)":" (differs from entry SP)")+saved;
    return li;
   }));
-  $("project-result").hidden=!current;
+  $(resultId).hidden=!current;
+  if($("project-result-detail"))$("project-result-detail").hidden=!current;
   if(!current){
-   set("project-result","");set("project-observation-status",view.stale?"Source changed; rebuild the complete project.":view.badge==="Error"?"Build or execution failed; see diagnostics.":view.badge==="Stopped"?"Stopped; live readings cleared.":view.badge==="Assembled"?"Actual objects assembled; no executable or CPU observation.":view.badge==="Linked"?"Actual linked executable; no CPU observation yet.":view.badge==="Finished"?"Finished; live readings cleared.":"Run to result or Start debugging to observe the current project.");
+   set(resultId,"");set("project-observation-status",view.stale?"Source changed; rebuild the complete project.":view.badge==="Error"?"Build or execution failed; see diagnostics.":view.badge==="Stopped"?"Stopped; live readings cleared.":view.badge==="Assembled"?"Actual objects assembled; no executable or CPU observation.":view.badge==="Linked"?"Actual linked executable; no CPU observation yet.":view.badge==="Finished"?"Finished; live readings cleared.":"Run to result or Start debugging to observe the current project.");
    renderLiveStepSummary();return;
   }
   const r=view.state.registers,checkpoint=view.build.symbols.find(s=>s.name==="inspect_result");
@@ -98,7 +133,7 @@ export function mountProjectReference(root,lesson){
   const destination=atResult?"Actual "+(cfg.results??["s1"]).map(n=>n+" = "+reading(n)).join(" · ")+(same(view.state.initial?.sp,r.sp)?" · sp matches actual entry":" · compare entry/current sp"):
    entry?"Actual "+latest.name+" entry"+(cfg.entryRegistersByFunction?.[latest.name]??cfg.entryRegisters??["a0","a1"]).map(n=>" · "+n+" = "+boundaryReading(n)).join(""):
    returned?"Actual "+latest.name+" return · "+(cfg.returnRegistersByFunction?.[latest.name]??cfg.returnRegisters??["a0"]).map(n=>n+" = "+boundaryReading(n)+(cfg.hexReturnRegisters?.includes(n)?" unsigned · "+hex(r[n]):"")).join(" · "):"Actual a0 = "+signed(r.a0)+" · a1 = "+signed(r.a1);
-  set("project-result",destination+" · current sp "+hex(r.sp));set("project-observation-status",atResult?"Paused at actual inspect_result.":"Paused at actual linked instruction.");
+  set(resultId,destination+" · current sp "+hex(r.sp));set("project-observation-status",atResult?"Paused at actual inspect_result.":"Paused at actual linked instruction.");
   renderLiveStepSummary({current:"Paused at "+(atResult?"inspect_result · ":"")+hex(view.pc),inputs:"",last:"",destination,interpretation:null});
  };
 }
