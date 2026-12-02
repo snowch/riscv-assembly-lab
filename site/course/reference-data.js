@@ -2253,51 +2253,6 @@ export default {
       "j",
       "mulw"
     ],
-    "calls-and-returns": [
-      "li",
-      "call",
-      "addi",
-      "j",
-      "srli",
-      "ret",
-      "slli"
-    ],
-    "preserving-return-address": [
-      "li",
-      "call",
-      "j",
-      "addi",
-      "sd",
-      "ld",
-      "ret",
-      "srli"
-    ],
-    "stack-frames": [
-      "li",
-      "mv",
-      "addi",
-      "sd",
-      "ld",
-      "sub",
-      "call",
-      "j",
-      "add",
-      "ret",
-      "srli"
-    ],
-    "recursive-progress": [
-      "li",
-      "call",
-      "j",
-      "beqz",
-      "addi",
-      "sd",
-      "srli",
-      "ld",
-      "add",
-      "ret",
-      "beq"
-    ],
     "debug-loop-boundary": [
       "la",
       "li",
@@ -2318,12 +2273,7 @@ export default {
       "ret",
       "slli"
     ],
-    "c-return-values": [],
-    "c-decisions": [],
     "c-loops": [],
-    "c-memory": [],
-    "c-integer-widths": [],
-    "c-overflow-contracts": [],
     "checked-addition": [],
     "system-calls": [
       "li",

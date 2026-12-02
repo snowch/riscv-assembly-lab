@@ -12,7 +12,7 @@ import { scratchMarkup, scratchPracticeMarkup, chapterSourceControls, numberObse
 import { addReferenceMarkup, addEncodingMarkup } from "./add-reference-markup.js";
 // Copyright © 2026 Christopher Snow
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
-import { loadPublishedLegacyLessons, chapterFourRetiredLessons, MODULES, REFERENCES } from "./course-data.js";
+import { loadPublishedLegacyLessons, chapterFourRetiredLessons, chapterFiveRetiredLessons, loadLessons, MODULES, REFERENCES } from "./course-data.js";
 import { writeReference } from "./reference-data.js";
 import {
   workbenchMarkup,
@@ -174,27 +174,24 @@ for(const [id,unit,cfg] of iv) {
 }
 // No aliases or duplicate active routes. Only the ten explicitly mapped superseded
 // learner pages are removed; source/case records remain available as fixtures.
-for(const id of Object.keys(chapterFourRetiredLessons)) await rm(new URL("lessons/"+id+"/",root),{recursive:true,force:true});
+for(const id of Object.keys({...chapterFourRetiredLessons,...chapterFiveRetiredLessons})) await rm(new URL("lessons/"+id+"/",root),{recursive:true,force:true});
 await writeReference(lessons);
 const publishedModules=MODULES.filter(module=>lessons.some(lesson=>lesson.module===module.id));
-const localCallStack = [];
+const chapterFive = [];
 for (const id of ["leaf-call","argument-return-convention","stack-frame","nested-call-repair","stack-arguments-recursion"]) {
   const dir = new URL("lessons/"+id+"/",root), marker=new URL(".local-callstack-review",dir);
-  if (process.argv.includes("--review-callstack")||process.argv.includes("--review-project")) {
+  {
     const sourceDir=new URL("../content/chapter-5/",import.meta.url);
     const lesson=JSON.parse(await readFile(new URL(id+".json",sourceDir),"utf8"));
     lesson.starter=await readFile(new URL(id+".s",sourceDir),"utf8");
     for(const draft of Object.values(lesson.chapterDrafts))
       draft.starter=await readFile(new URL(draft.sourceFile,sourceDir),"utf8");
-    localCallStack.push(lesson);await mkdir(dir,{recursive:true});await writeFile(marker,"#45 local reference preview\n");
-  } else {
-    const previous=await readFile(marker,"utf8").catch(error=>{if(error.code==="ENOENT")return null;throw error;});
-    if(previous==="#45 local reference preview\n")await rm(dir,{recursive:true,force:true});
+    chapterFive.push(lesson);await mkdir(dir,{recursive:true});await rm(marker,{force:true});
   }
 }
 for(const projectReviewId of ["c-assembly-interoperability","aggregate-layout-abi","stats-library"]){
 const projectReviewDir=new URL("lessons/"+projectReviewId+"/",root),projectReviewMarker=new URL(".local-project-review",projectReviewDir);
-if(process.argv.includes("--review-project")){
+{
   const sourceDir=new URL("../content/chapter-5/",import.meta.url);
   const lesson=JSON.parse(await readFile(new URL(projectReviewId+".json",sourceDir),"utf8"));
   lesson.projectReference=true;lesson.foldSource=false;lesson.chapterResultLabel="inspect_result";
@@ -279,14 +276,11 @@ if(process.argv.includes("--review-project")){
     }
     lesson.firstRun+=" "+memoryCopy;
   }
-  localCallStack.push(lesson);
-  await mkdir(projectReviewDir,{recursive:true});await writeFile(projectReviewMarker,"#81 local project review\n");
-}else{
-  const old=await readFile(projectReviewMarker,"utf8").catch(error=>{if(error.code==="ENOENT")return null;throw error;});
-  if(old==="#81 local project review\n")await rm(projectReviewDir,{recursive:true,force:true});
+  chapterFive.push(lesson);
+  await mkdir(projectReviewDir,{recursive:true});await rm(projectReviewMarker,{force:true});
 }
 }
-const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, localCallStack);
+const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive);
 function objectiveOverview(lesson, markup) {
   if(!Object.values(lesson.chapterDrafts??{}).some(d=>d.objectiveFollowup))return markup;
   const extra='<section id="objective-followup-readings" hidden aria-labelledby="objective-followup-heading"><h2 id="objective-followup-heading">Actual RV64 register readings</h2><p id="objective-followup-status" role="status">Choose Run to result to observe the current program.</p><table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody id="objective-followup-rows"></tbody></table><p id="objective-branch-trace" hidden></p></section>';
@@ -425,7 +419,7 @@ function validate() {
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...localCallStack]) {
+for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;
@@ -694,17 +688,19 @@ const { fromLesson, newProject, projectContext } =
   await import("../site/playground/projects.js");
 const defaultProject = newProject("asm", "Register addition");
 defaultProject.id = "default-project";
+const independentCExample = (await loadLessons()).find(lesson=>lesson.id==="c-return-values");
 const examples = [
   "addition",
   "array-indexing",
-  "stack-frames",
+  "stack-frame",
   "c-return-values",
   "system-calls",
   "boot-trip-computer",
 ].map((id) => {
-  const lesson = [...lessons,...chapterFour].find((l) => l.id === id);
+  const lesson = id==="c-return-values" ? independentCExample : [...lessons,...chapterFour,...chapterFive].find((l) => l.id === id);
   const project = fromLesson(lesson, lesson.starter);
   project.id = "example-" + id;
+  if(id==="c-return-values")delete project.origin;
   return project;
 });
 const completeExample = newProject("program", "Hello World");

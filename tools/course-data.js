@@ -133,8 +133,22 @@ export const chapterFourRetiredLessons = Object.freeze({
   "stopping-sentinel": ["2.11"],
   "debug-memory-boundary": ["4.4", "11.7"],
 });
+// #81/7336351158 explicit objective mappings. The saved-return-address
+// investigation remains until the independent required XIV outcome is accepted.
+// Counted loops and saturated additions remain until canonical VI.
+export const chapterFiveRetiredLessons = Object.freeze({
+  "calls-and-returns": ["5.1","5.2"],
+  "preserving-return-address": ["5.4"],
+  "stack-frames": ["5.3"],
+  "recursive-progress": ["5.5"],
+  "c-return-values": ["5.6"],
+  "c-decisions": ["5.6"],
+  "c-memory": ["5.7"],
+  "c-integer-widths": ["5.7"],
+  "c-overflow-contracts": ["5.6"],
+});
 export async function loadPublishedLegacyLessons() {
-  return (await loadLessons()).filter(lesson => !Object.hasOwn(chapterFourRetiredLessons, lesson.id));
+  return (await loadLessons()).filter(lesson => !Object.hasOwn(chapterFourRetiredLessons, lesson.id) && !Object.hasOwn(chapterFiveRetiredLessons, lesson.id));
 }
 export const REFERENCES = {
   integer: [
