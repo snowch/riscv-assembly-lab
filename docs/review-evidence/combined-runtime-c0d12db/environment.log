@@ -1,0 +1,37 @@
+Tue Dec  1 01:42:54 UTC 2026
+Base main c0d12db6cd4d50792afec82a07ee68488d0087e6
+FP parent
+097a9ad81abf84b6dd8f87707ca1ead5ab89b71e
+LD parent
+dd754e41fc71c494bf538da43ddcf83ca0cf6b41
+rustc 1.85.1 (4eb161250 2025-03-15)
+wasm-bindgen 0.2.100
+v24.22.3
+qemu-riscv64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+8023d3f5883a0c777df023eb32096af6971f1527f6ed56686debef8c9b817465  site/sources/riscv-rust-fp-stage2-division-source.tar.gz
+6acccc1bd2213ae03ec8e79fdc4d0a1a3ee3fd9c429b2a8979c79ca1a9ee97a8  site/sources/riscv-rust-fp-stage2-division.patch
+c28ddb00c0af12838025b483eb20eb93ab6e793fd69d702f9c3b9e72214725a8  site/sources/riscv-rust-misaligned-ld-source.tar.gz
+8d086f107126a10ae11e58ed33e9e957a6639ba225ff29d4016147ba7bd27f28  site/sources/riscv-rust-misaligned-ld.patch
+cb14d54173e32f4c5e7f485bda3efc096e3c3e64122b594a23c3c93d0fd0448a  site/sources/riscv-rust-combined-runtime-source.tar.gz
+73ea2e43f4cd39f0bf4c4195f40606513934e8359074236abfdcec1e93b4a2d5  site/sources/riscv-rust-combined-runtime.patch
+16907bd03561b33a7f06f8e846f6fc9edaf214c65e7514b880ceec653800d31c  site/vendor/runtime/riscv_emu_rust_wasm.js
+cd7b6dea1a60592e8d50905b72ec791f72730fd7d33de926b8be2981b1db3976  site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm
+ea80a5c0478745655fa2344f8c6aba1af0461a9f5ba64accd563bf065242ad3e  site/vendor/runtime/THIRD_PARTY_NOTICES.txt
+c551d7b8c54691d16d095fb7029a1686e544e36016ba8e9458022043a0de9b86  site/images/boot-checkpoint.bin
+0b80455e94ff658606d1544323025c0e116954fb897ce8eaeaa2b742484394c7  site/images/boot-checkpoint.json
+2fff9b63725bcf9d8ed1acfd30d126530e548fb479d49d96c2715c52070cf3ab  tests/fixtures/runtime-fp-division/program.s
+25cd3cff2aa82f2d6ecef561d415d75fda76de868f1d461ec729686efdff94d9  tests/fixtures/runtime-fp-representation/program.s
+a810f7f65a39b0b1a387c6b75479345d07ff0412f946fa978a9953e4bb9e6c80  tests/fixtures/runtime-misaligned-ld/guard.s
+510e70fd07fb722148b9d8b26c2aa30eee156ce4642d80b0e521859e3357a049  tests/fixtures/runtime-misaligned-ld/program.s
+Exact source fingerprints
+3ebef84e845d5377118f1383ac5c9c54ea2a8e5254332dde8c18ec6adfabf3ad  /workspace/scratch/riscv96-source/src/cpu.rs
+fc78f40aa130ae2c1731365c7969fce03823348b824349b8a81718a908122e83  /workspace/scratch/riscv96-source/src/memory.rs
+6a808936a3ef407edc6bf54126178a4178049bf7e14138c4230d690de5a41093  /workspace/scratch/riscv96-source/Cargo.lock
+ea80a5c0478745655fa2344f8c6aba1af0461a9f5ba64accd563bf065242ad3e  /workspace/scratch/riscv96-source/THIRD_PARTY_NOTICES.txt
+Parent WASM hashes (historical distinct, not selected)
+533aef6e7794e6241650e3d7c1cf0485c4e7c04c3e4fa9279ab831e1805dba9d
+a567da2925dcd1d45cab6e871e0465268552477b6058930c45d624518a3e7617
+Unchanged B qualification source fingerprints
+bdfe496e7ddd271f3a746675d74118d37c73d2b032a6587cd8ab313b232724eb  /workspace/scratch/riscv96-b-replay/tests/fixtures/chapter4-alignment-qualification.mjs
+7601807d4b0274e6a29522e61a257cfe5b8d05cf9424990feee35b641beced58  /workspace/scratch/riscv96-b-replay/tests/fixtures/chapter4-runtime.js
+510e70fd07fb722148b9d8b26c2aa30eee156ce4642d80b0e521859e3357a049  /workspace/scratch/riscv96-b-replay/content/chapter-4/alignment-and-target-behavior-target.s

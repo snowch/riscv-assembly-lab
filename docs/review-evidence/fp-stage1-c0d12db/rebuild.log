@@ -1,0 +1,33 @@
+warning: /workspace/scratch/riscv84-rebuild/cli/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+warning: /workspace/scratch/riscv84-rebuild/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+warning: /workspace/scratch/riscv84-rebuild/wasm/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling wasm-bindgen-shared v0.2.100
+   Compiling serde v1.0.219
+   Compiling bumpalo v3.20.4
+   Compiling log v0.4.35
+   Compiling rustversion v1.0.23
+   Compiling rustc_apfloat v0.2.3+llvm-462a31f5a5ab
+   Compiling smallvec v1.16.6
+   Compiling bitflags v2.13.2
+   Compiling wasm-bindgen v0.2.100
+   Compiling syn v2.0.119
+   Compiling fnv v1.0.7
+   Compiling cfg-if v1.0.5
+   Compiling once_cell v1.21.4
+   Compiling wasm-bindgen-backend v0.2.100
+   Compiling serde_derive v1.0.219
+   Compiling wasm-bindgen-macro-support v0.2.100
+   Compiling wasm-bindgen-macro v0.2.100
+   Compiling bincode v1.3.3
+   Compiling serde-big-array v0.5.1
+   Compiling riscv_emu_rust v0.2.0 (/workspace/scratch/riscv84-rebuild)
+   Compiling riscv_emu_rust_wasm v0.1.0 (/workspace/scratch/riscv84-rebuild/wasm)
+    Finished `release` profile [optimized] target(s) in 11.90s
+16907bd03561b33a7f06f8e846f6fc9edaf214c65e7514b880ceec653800d31c  web-final/riscv_emu_rust_wasm.js
+8493478d4002c2472ba96eb5eff7edb101eeb9c9ba81a7a7b83253cac9ec4b00  web-final/riscv_emu_rust_wasm_bg.wasm
+16907bd03561b33a7f06f8e846f6fc9edaf214c65e7514b880ceec653800d31c  /workspace/riscv-fp-representation/site/vendor/runtime/riscv_emu_rust_wasm.js
+8493478d4002c2472ba96eb5eff7edb101eeb9c9ba81a7a7b83253cac9ec4b00  /workspace/riscv-fp-representation/site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm
+Independent extraction rebuild matches both artifacts byte-for-byte

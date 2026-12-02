@@ -16,14 +16,14 @@ export class Session {
       if (this.worker || this.preparing) this.stop(true, false);
     });
   }
-  async start(payload) {
+  async start(payload, { showIntro = true } = {}) {
     this.stop(false);
     this.cancelled = false;
     this.preparing = true;
     const epoch = ++this.epoch;
     let prepared;
     try {
-      prepared = await acquireRunner();
+      prepared = await acquireRunner({ showIntro });
       if (epoch !== this.epoch)
         throw new DOMException("Run cancelled", "AbortError");
     } catch (error) {
