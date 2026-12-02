@@ -133,7 +133,7 @@ test("resizing keeps breakpoint rows aligned and help opens the complete program
     // CodeMirror estimates offscreen rows, then measures them when visible.
     await row.scrollIntoViewIfNeeded();
     await expect.poll(() => height(row)).toBeCloseTo(lineHeight, 1);
-    if (width === 390) expect(await height(row)).toBeGreaterThanOrEqual(44);
+    if (width === 390) expect(await height(row)).toBeGreaterThanOrEqual(22);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -152,6 +152,14 @@ test("resizing keeps breakpoint rows aligned and help opens the complete program
   await page.locator('.lab-help a[href="#complete-program"]').click();
   await expect(page.locator(".source-code-editor .cm-content")).toBeFocused();
   await expect(page.locator("#source-editor")).toBeInViewport();
+  // The approved compact canonical line height is 22px. Retain the larger
+  // touch-row check on the real standalone editor where it is still a feature.
+  await page.setViewportSize({width:390,height:1000});
+  await page.goto("/playground/");
+  await expect(page.locator("#source")).toBeEnabled();
+  const touchRow=page.getByRole("button",{name:"Set breakpoint at source line 2",exact:true});
+  await touchRow.scrollIntoViewIfNeeded();
+  expect(await height(touchRow)).toBeGreaterThanOrEqual(44);
 });
 
 test("expanding a paused editor preserves the machine, breakpoint and source", async ({
@@ -172,11 +180,14 @@ test("expanding a paused editor preserves the machine, breakpoint and source", a
   });
   const pc = await page.locator("#step-location").textContent();
   const initialHeight = await height(page.locator("#source-editor"));
+  const initialT0=await page.locator("#t0-decimal").textContent();
+  expect(initialT0).toMatch(/^[-\d]+$/);
   await openTools(page,"setup");
   await page.locator("#expand-editor").click();
   await expect(page.locator("#source")).toHaveValue(source);
   await expect(page.locator("#step-location")).toHaveText(pc);
-  await expect(page.locator("#t0-decimal")).toHaveText("0");
+  // Complete program does not hide register initialization in a wrapper.
+  await expect(page.locator("#t0-decimal")).toHaveText(initialT0);
   await expect(
     page.getByRole("button", {
       name: "Remove breakpoint at source line 5",
