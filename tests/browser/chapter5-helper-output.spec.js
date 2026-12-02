@@ -84,3 +84,13 @@ test("V5.1 helper current draft saved immutable release offline",async({page:p,c
   console.log("HELPER_OFFLINE",JSON.stringify({bytes:Buffer.byteLength(src),actual:await dest(p).textContent()}));
  }finally{await pack.close();}
 });
+test("V5.1 helper remaining actual compact viewport and theme profiles",async({page:p},info)=>{
+ test.skip(info.project.name!=="desktop","Explicit viewport/theme matrix supplements desktop/phone normal test");test.setTimeout(240000);
+ for(const [width,height,theme] of [[360,800,"light"],[768,1024,"light"],[768,1024,"dark"],[1024,900,"light"],[1024,900,"dark"],[1440,1000,"dark"]]){
+  await p.setViewportSize({width,height});await open(p);await setTheme(p,theme);await normal(p,"Lab ready\n");
+  const g=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect(),e=r("#source-editor"),a=r(".build-toolbar"),d=r('[data-live-step="destination"]');return {width:innerWidth,height:innerHeight,gap:a.top-e.bottom,overflow:document.documentElement.scrollWidth-innerWidth,top:d.top,bottom:d.bottom,action:r("#run").top};});
+  expect(g.gap).toBe(0);expect(g.overflow).toBe(0);expect(g.action).toBeGreaterThanOrEqual(0);expect(g.top).toBeGreaterThanOrEqual(0);expect(g.bottom).toBeLessThanOrEqual(height);
+  await p.screenshot({path:".artifacts/helper-stdout-"+width+"-"+theme+".png"});
+  console.log("HELPER_VIEW",JSON.stringify({theme,...g}));
+ }
+});
