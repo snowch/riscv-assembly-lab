@@ -1,0 +1,18 @@
+
+Running 1 test using 1 worker
+
+[1A[2K(node:1370861) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1370861) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/1] [desktop] › tests/browser/published-retirement.spec.js:20:1 › published exact seven-route retirement, canonical menu and offline execution
+[1A[2K[desktop] › tests/browser/published-retirement.spec.js:20:1 › published exact seven-route retirement, canonical menu and offline execution
+131_PUBLISHED {"commit":"4a3161f8298bdfd2c11708f66b206f404c7e2923","id":"d545c65aed0c1542fbac1576da584cda95285c1054739fbc5aa94cd8747e781f","files":362,"removed":["register-reuse","instruction-order","zero-register","hexadecimal","signed-readings","building-constants","word-arithmetic"],"canonical":48,"total":82}
+
+[1A[2K131_OFFLINE {"journey":["hello-world","meet-the-machine","source-to-machine","program-structure","add-inside-processor","focus-on-instructions","write-your-own-program","take-program-outside","read-bits"],"actualT2":"0x000000000000003a","networkOffline":true,"release":"d545c65aed0c1542fbac1576da584cda95285c1054739fbc5aa94cd8747e781f"}
+
+[1A[2K  1 passed (35.5s)

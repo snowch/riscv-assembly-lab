@@ -1,0 +1,46 @@
+
+Running 1 test using 1 worker
+
+[1A[2K(node:1370607) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1370607) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/1] [desktop] › tests/browser/published-retirement.spec.js:19:1 › published exact seven-route retirement, canonical menu and offline execution
+[1A[2K[desktop] › tests/browser/published-retirement.spec.js:19:1 › published exact seven-route retirement, canonical menu and offline execution
+131_PUBLISHED {"commit":"4a3161f8298bdfd2c11708f66b206f404c7e2923","id":"d545c65aed0c1542fbac1576da584cda95285c1054739fbc5aa94cd8747e781f","files":362,"removed":["register-reuse","instruction-order","zero-register","hexadecimal","signed-readings","building-constants","word-arithmetic"],"canonical":48,"total":82}
+
+[1A[2K  1) [desktop] › tests/browser/published-retirement.spec.js:19:1 › published exact seven-route retirement, canonical menu and offline execution 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m([22m[2m)[22m failed
+
+    Locator:  locator('#course-navigation')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+    [2m  - Expect "toBeVisible" with timeout 5000ms[22m
+    [2m  - waiting for locator('#course-navigation')[22m
+    [2m    9 × locator resolved to <nav hidden="" class="course-menu" id="course-navigation" aria-label="Course lessons">…</nav>[22m
+    [2m      - unexpected value "hidden"[22m
+
+
+      10 |  const panel=page.locator("#course-navigation");
+      11 |  await page.locator("#course-toggle").press("Enter");
+    > 12 |  await expect(panel).toBeVisible();
+         |                      ^
+      13 |  await expect(panel.locator("[data-completion]")).toHaveCount(82);
+      14 |  await expect(panel.locator('a[aria-current="page"]')).toHaveAttribute("href","../"+id+"/");
+      15 |  const paths=await panel.locator("a").evaluateAll(links=>links.map(a=>a.href));
+        at menu (/workspace/riscv-131-live-smoke-4a3161f/tests/browser/published-retirement.spec.js:12:22)
+        at /workspace/riscv-131-live-smoke-4a3161f/tests/browser/published-retirement.spec.js:49:4
+
+    Error Context: ../../dev/shm/131-published-results/published-retirement-publi-a3de8--menu-and-offline-execution-desktop/error-context.md
+
+
+[1A[2K  1 failed
+    [desktop] › tests/browser/published-retirement.spec.js:19:1 › published exact seven-route retirement, canonical menu and offline execution 
