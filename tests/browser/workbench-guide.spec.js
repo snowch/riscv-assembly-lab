@@ -139,6 +139,6 @@ test("guide entry links work and help opens a new tab without disturbing a pause
     .getByText("How the browser builds and runs it", { exact: true })
     .click();
   await expect(
-    page.locator('a[href="../../using-the-workbench/"]'),
+    page.locator('details.explanation[open] a[href="../../using-the-workbench/"]'),
   ).toHaveAttribute("target", "_blank");
 });

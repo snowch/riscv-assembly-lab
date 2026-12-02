@@ -3,10 +3,11 @@ import { escape } from "../course/html.js";
 import { hex, registerIndex } from "../course/model.js";
 import toolCopy from "../course/tool-context-copy.js";
 import { createUnifiedDock } from "../course/unified-layout.js";
+import { placeReferenceAction, revealReferenceFeedback } from "../course/reference-layout.js";
 import { createExecutionContext } from "./context-view.js";
 
 // These views retain the editor and inspector DOM, including their scroll state.
-export function createPlaygroundLayout(copy) {
+export function createPlaygroundLayout(copy, { standalone = false } = {}) {
   const $ = (id) => document.getElementById(id);
   const root = $("workbench"),
     workspace = root.querySelector(".workspace"),
@@ -62,6 +63,10 @@ export function createPlaygroundLayout(copy) {
   workspace.before(tabs);
   right.id = "workspace-inspect-panel";
   let unified = null;
+  let lastFeedback = null;
+  let referenceActive = false, presentedPause = false;
+  let restoreReference = [];
+  let stepFocusPending = false;
   let selected = "code",
     lastLeft = "code",
     lastContext = null,
@@ -407,6 +412,9 @@ export function createPlaygroundLayout(copy) {
   }
   function update(view) {
     const changedContext = lastContext !== view.context;
+    const compact = standalone && view.context.kind === "program";
+    setReference(compact);
+    if (changedContext || view.build !== lastBuild || ["Stopped","Error","Finished","No snapshot"].includes(view.badge)) presentedPause = false;
     if (changedContext) {
       lastBuild = null;
       buildSource = null;
@@ -423,7 +431,30 @@ export function createPlaygroundLayout(copy) {
     renderSource(view);
     renderInstructions(changedContext || buildChanged);
     filterRegisters();
-    execution.update(view);
+    execution.update(view, compact);
+    if (!compact) return;
+    $("run").classList.toggle("primary", !view.paused);
+    $("step").classList.toggle("primary", view.paused);
+    // A real Step temporarily disables its focused button. Chromium may
+    // move focus to the body before the next worker pause. Return focus to
+    // the same available action, but never steal it from another control.
+    if (view.paused && !view.busy && !$("step").disabled && stepFocusPending) {
+      if ([document.body, $("debug"), $("step")].includes(document.activeElement))
+        $("step").focus({ preventScroll: true });
+      stepFocusPending = false;
+    }
+    if (["Stopped", "Error", "Finished", "No snapshot", "Could not start"].includes(view.badge)) stepFocusPending = false;
+    const feedback = view.paused ? view.pauseId : view.badge;
+    const completed = view.paused || ["Finished", "Error", "No snapshot"].includes(view.badge);
+    const firstPause = view.paused && !presentedPause;
+    if (view.paused) presentedPause = true;
+    if (completed && (!view.paused || firstPause) && !view.stale && feedback !== lastFeedback && $("workspace-tools-dock").hidden) {
+      requestAnimationFrame(() => {
+        if (!referenceActive || lastFeedback !== feedback || lastView.stale || !$("workspace-tools-dock").hidden) return;
+        revealReferenceFeedback($(view.paused ? "step" : "run"), root.querySelector(".phone-observation"), $("source-editor"));
+      });
+    }
+    lastFeedback = feedback;
   }
   const execution = createExecutionContext(root, toolCopy, {
     beforeGuide() {
@@ -450,8 +481,46 @@ export function createPlaygroundLayout(copy) {
       select("inspect", true);
       $("tab-registers").click();
     },
+    inspectOutcome(tab) {
+      select(tab, true);
+    },
   });
   unified = createUnifiedDock(root, { program, inspector: right, copy });
+  // The shared layout also serves lesson workbenches and existing project
+  // types. Only a standalone complete program opts into this composition.
+  // Move the same nodes (no duplicate controls) and restore them on a switch.
+  const toolbar = root.querySelector(".build-toolbar");
+  const header = code.querySelector(".panel-heading");
+  function moveForReference(node, move) {
+    const anchor = document.createComment("original playground control position");
+    node.before(anchor);
+    move(node);
+    restoreReference.push(() => anchor.replaceWith(node));
+  }
+  function setReference(active) {
+    if (active === referenceActive) return;
+    referenceActive = active;
+    root.classList.toggle("playground-reference", active);
+    lastFeedback = null;
+    presentedPause = stepFocusPending = false;
+    if (active) {
+      moveForReference(toolbar.querySelector(".workspace-tools"), node => header.append(node));
+      moveForReference(toolbar.querySelector(".workspace-identity"), node => workspace.after(node));
+      moveForReference(code.querySelector(".editor-footer"), node => root.querySelector(".workspace-identity").after(node));
+      moveForReference(code.querySelector(".lab-help"), node => root.querySelector(".editor-footer").after(node));
+      moveForReference(toolbar, node => placeReferenceAction($("source-editor"), node));
+      moveForReference($("snapshot-note"), node => toolbar.append(node));
+    } else {
+      for (const restore of restoreReference.reverse()) restore();
+      restoreReference = [];
+      $("run").classList.add("primary");
+      $("step").classList.remove("primary");
+    }
+  }
+  for (const id of ["debug","step"]) $(id).addEventListener("click", () => { if (referenceActive) stepFocusPending = true; });
+  root.addEventListener("workbench:inspect", (event) => {
+    if (referenceActive && $("workspace-tools-dock").hidden) event.stopImmediatePropagation();
+  }, { capture: true });
   select("code");
   return {
     update,

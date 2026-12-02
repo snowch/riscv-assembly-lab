@@ -1,12 +1,12 @@
 {
-  "status": "authored only; no route activation",
+  "status": "authored refinement for integration; no route activation",
   "spec": "https://github.com/snowch/riscv-assembly-lab/issues/76#issuecomment-7301037872",
   "followups": [
     {
       "id": "exclusive-count",
       "unit": "4.5",
       "legacyObjective": "counting-up",
-      "copy": "The bound is exclusive. Test the counter before the body, even on the first visit. Count from zero to (but excluding) n, accumulating each counter value. This counting-only exercise reads no array memory; the primary 4.5 array exercise and bound tests remain unchanged.",
+      "copy": "Change `li t0,5` to choose the limit (0–8 for these practice cases). Run to the result. `t1` is the final counter and `t2` is the sum of the values visited. The limit itself is not included.",
       "sourceFile": "exclusive-count.s",
       "inputs": [
         "t0"
@@ -42,17 +42,28 @@
           "sourceFile": "exclusive-count-wrong-inclusive.s",
           "inputs": [
             "0"
+          ],
+          "editHint": "Change `bgeu t1,t0,inspect_result` to `bgtu t1,t0,inspect_result` and choose n=0. The exclusive bound must stop before visiting the limit. Compare the actual branch path and the counter and sum: the sum is still 0, but the counter becomes 1 and one body executes. Restore BGEU.",
+          "wrongResults": [
+            "0",
+            "1"
           ]
         },
         {
           "sourceFile": "exclusive-count-wrong-inclusive.s",
           "inputs": [
             "5"
+          ],
+          "editHint": "Change `bgeu t1,t0,inspect_result` to `bgtu t1,t0,inspect_result` and choose n=5. The exclusive bound must stop before visiting the limit. Compare the actual branch path and the counter and sum: the counter becomes 6 and the sum becomes 15. Restore BGEU.",
+          "wrongResults": [
+            "15",
+            "6"
           ]
         }
       ],
       "oldCaseDisposition": "Preserve all four exact old counting-up cases and final counter/input checks.",
-      "integration": "Optional secondary existing unit draft/project, complete editable source expanded; no extra route or shared controller. Actual Run to result, t2/t1 and preserved t0, actual branch path."
+      "integration": "Secondary existing unit draft/project after the primary array activity; complete editable source expanded. Actual Run to result with both t1 and t2, preserved t0, actual branch path. No extra route or shared controller.",
+      "title": "Count up to a limit"
     }
   ]
 }

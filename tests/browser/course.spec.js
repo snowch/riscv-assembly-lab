@@ -6,17 +6,19 @@ import {
   loadExercise,
   returnToExample,
   openTools,
+  openPlaygroundExample,
+  choosePlaygroundExample,
 } from "./editor-helpers.js";
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { loadLessons } from "../../tools/course-data.js";
-const lessons = await loadLessons();
+import { loadPublishedLegacyLessons } from "../../tools/course-data.js";
+const lessons = await loadPublishedLegacyLessons();
 const go = async (page, id) => {
   await page.goto("/lessons/" + id + "/");
   await expect(page.locator("#run")).toBeEnabled();
 };
 
-test("every published lesson has readable, connected course views in both themes", async ({
+test("every still-active legacy lesson has readable, connected course views in both themes", async ({
   page,
 }) => {
   test.setTimeout(180000);
@@ -111,36 +113,32 @@ test("step, continue, challenge feedback and case inspection use actual observat
   await expect(page.locator("#snapshot-note")).toBeVisible();
 });
 
-test("byte views identify decimal offsets and preserve before/after observations", async ({
-  page,
-}, info) => {
-  await go(page, "loads-and-stores");
-  await openTools(page, "memory");
-  await expect(page.locator(".memory-offset").nth(2)).toHaveText("+16");
-  await expect(page.locator("#memory-note")).toContainText("decimal");
-  await page.locator("#run").click();
-  await expect(page.locator("#state-badge")).toHaveText("Finished", {
-    timeout: 45000,
-  });
-  await expect(page.locator("#memory-note")).toContainText("observed at 0x");
-  await page.locator(".memory-byte").nth(8).click();
-  await expect(page.locator("#byte-inspection")).toContainText("0x");
-  await page.locator("#memory-before").click();
-  await expect(page.locator("#memory-note")).toContainText("before execution");
-  await expect(page.locator("#byte-inspection")).toHaveText(
-    "Choose a byte to inspect this view.",
-  );
-  await page.screenshot({
-    path: ".artifacts/" + info.project.name + "-course-memory.png",
-    fullPage: true,
-    animations: "disabled",
-  });
+test("canonical memory view preserves actual source and addressed byte observations", async ({page},info) => {
+  await page.goto("/lessons/load-store-eight-bytes/");
+  await page.locator("#debug").click();
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+  await expect(page.locator("#ldst-calc")).toContainText("+ (8)");
+  const values=page.locator("#ldst-bytes .ldst-byte-value");
+  await expect(values.nth(8)).toHaveText("88");
+  await expect(values.nth(16)).toHaveText("00");
+  await page.locator("#step").click();
+  await expect(page.locator("#state-badge")).toHaveText("Paused");
+  await expect(page.locator("#ldst-calc")).toContainText("+ (16)");
+  await page.locator("#step").click();
+  await expect(page.locator("#state-badge")).toHaveText("Paused");
+  await expect(values.nth(8)).toHaveText("88");
+  await expect(values.nth(16)).toHaveText("88");
+  await page.locator("#ldst-last summary").click();
+  await expect(page.locator("#ldst-before")).toContainText("00");
+  await expect(page.locator("#ldst-after")).toContainText("88");
+  await page.screenshot({path:".artifacts/"+info.project.name+"-course-memory.png",fullPage:true,animations:"disabled"});
 });
 
 test("C really compiles, exports complete source and reports source-line errors", async ({
   page,
 }) => {
-  await go(page, "c-return-values");
+  await openPlaygroundExample(page, "c-return-values");
+  const projectId=await page.locator("#project-picker").inputValue();
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished", {
     timeout: 45000,
@@ -151,11 +149,12 @@ test("C really compiles, exports complete source and reports source-line errors"
   await expect(page.locator("#compiled-source")).toHaveText(
     await page.locator("#source").inputValue(),
   );
-  await page.locator("#complete-program > summary").click();
+  await openTools(page,"program");
+  if(!await page.locator("#complete-program").evaluate(el=>el.open))await page.locator("#complete-program > summary").click();
   const pending = page.waitForEvent("download");
   await page.locator("#download-complete").click();
   const download = await pending;
-  expect(download.suggestedFilename()).toBe("c-return-values-complete.zip");
+  expect(download.suggestedFilename()).toBe(projectId+"-complete.zip");
   const bytes = await readFile(await download.path());
   const files = {};
   let offset = 0;
@@ -179,7 +178,7 @@ test("C really compiles, exports complete source and reports source-line errors"
   await expect(page.locator("#state-badge")).toHaveText("Error", {
     timeout: 30000,
   });
-  await expect(page.locator("#diagnostic-lines")).toContainText("lesson.c:2:");
+  await expect(page.locator("#diagnostic-lines")).toContainText("main.c:2:");
   await page.locator(".diagnostic-link").first().click();
   expect(await selectedSource(page)).toContain("missing_name");
   await expect(page.locator("#a0-decimal")).toHaveText("—");
@@ -325,11 +324,13 @@ test("compiler warnings and download failures remain visible, tab drafts survive
       throw new Error("blocked");
     };
   });
-  await go(page, "c-return-values");
+  await openPlaygroundExample(page, "c-return-values");
   const code = "long lesson(long a,long b){long *p=a;return a+b;}";
   await fillSource(page, code);
-  await loadExercise(page);
-  await returnToExample(page);
+  const projectId=await page.locator("#project-picker").inputValue();
+  await choosePlaygroundExample(page,"addition");
+  await openTools(page,"projects");
+  await page.locator("#project-picker").selectOption(projectId);
   await expect(page.locator("#source")).toHaveValue(code);
   await page.locator("#run").click();
   await page.locator("#runner-intro [data-continue]").click();
@@ -338,7 +339,8 @@ test("compiler warnings and download failures remain visible, tab drafts survive
   });
   await expect(page.locator("#diagnostic-lines")).toContainText("warning:");
   await page.route("**/course/user.ld", (route) => route.abort());
-  await page.locator("#complete-program > summary").click();
+  await openTools(page,"program");
+  if(!await page.locator("#complete-program").evaluate(el=>el.open))await page.locator("#complete-program > summary").click();
   await page.locator("#download-complete").click();
   await expect(page.locator("#run-status")).toContainText("Could not download");
 });
