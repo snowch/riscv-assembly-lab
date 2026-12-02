@@ -9,6 +9,7 @@ import { chromium } from "playwright";
 
 const exact = "495ec7625f23d7ffa9988ab7e4b6ff2d1445b4f4";
 const web = process.argv[2];
+const resourceMode = process.argv.includes("--resource");
 assert.ok(web, "Pass the prototype wasm-bindgen output directory");
 const gnu = process.env.RISCV_GNU_PREFIX ?? "riscv64-linux-gnu-";
 const run = (tool, ...args) => execFileSync(tool, args);
@@ -42,7 +43,9 @@ try {
 } finally {
   rmSync(folder, { recursive: true, force: true });
 }
-add("/shell.html", "text/html", "<!doctype html><meta charset=utf-8><title>Chapter X isolated worker test</title>");
+add("/shell.html", "text/html", "<!doctype html><meta charset=utf-8>" +
+  (resourceMode ? '<meta name="viewport" content="width=device-width, initial-scale=1">' : "") +
+  "<title>Chapter X isolated worker test</title>");
 for (const name of ["technical-worker.mjs", "technical-cache-sw.js"]) {
   add("/" + name, "text/javascript", readFileSync(new URL("./" + name, import.meta.url)));
 }
@@ -65,10 +68,52 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch({
   headless: true, executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
 });
+const resourceSamples = [];
+let resourceSession;
+async function sampleResource(label) {
+  if (!resourceMode) return;
+  const { processInfo } = await resourceSession.send("SystemInfo.getProcessInfo");
+  const processes = [];
+  for (const entry of processInfo) {
+    const row = { pid: entry.id, type: entry.type, status: "sampled" };
+    try {
+      const content = readFileSync(`/proc/${entry.id}/smaps_rollup`, "utf8");
+      const value = name => Number(content.match(new RegExp(`^${name}:\\s+(\\d+) kB$`, "m"))?.[1]);
+      row.rssKiB = value("Rss");
+      row.pssKiB = value("Pss");
+      row.privateKiB = value("Private_Clean") + value("Private_Dirty");
+      assert.ok(Number.isFinite(row.rssKiB) && Number.isFinite(row.pssKiB));
+    } catch (error) {
+      row.status = "rss-only";
+      row.pssKiB = null;
+      row.privateKiB = null;
+      try {
+        const content = readFileSync(`/proc/${entry.id}/status`, "utf8");
+        row.rssKiB = Number(content.match(/^VmRSS:\s+(\d+) kB$/m)?.[1]);
+        if (!Number.isFinite(row.rssKiB)) throw new Error("RSS unavailable");
+      } catch {
+        row.status = "unavailable";
+        row.rssKiB = null;
+      }
+    }
+    processes.push(row);
+  }
+  const sums = rows => Object.fromEntries(["rssKiB", "pssKiB", "privateKiB"].map(key =>
+    [key, rows.every(row => Number.isFinite(row[key])) ? rows.reduce((sum, row) => sum + row[key], 0) : null]));
+  resourceSamples.push({ label, processes, all: sums(processes),
+    renderers: sums(processes.filter(row => row.type === "renderer")) });
+}
 try {
-  const context = await browser.newContext();
+  if (resourceMode) {
+    resourceSession = await browser.newBrowserCDPSession();
+    await sampleResource("browser-start");
+  }
+  const context = await browser.newContext(resourceMode ? {
+    viewport: { width: 360, height: 800 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true,
+  } : {});
   const installer = await context.newPage();
   await installer.goto(base + "/shell.html");
+  await sampleResource("online-shell-before-cache");
   await installer.evaluate(async () => {
     await navigator.serviceWorker.register("/technical-cache-sw.js");
     await navigator.serviceWorker.ready;
@@ -94,12 +139,19 @@ try {
     return { rows, manifestSHA256: await digestOf(manifestBytes) };
   });
   assert.equal(verified.manifestSHA256, hash(files.get("/manifest.json").bytes));
+  await sampleResource("online-cache-verified");
   await installer.close();
   const beforeOffline = requests;
   await context.setOffline(true);
   const page = await context.newPage();
   await page.goto(base + "/shell.html");
+  await sampleResource("offline-fresh-shell-before-worker");
+  if (resourceMode) await page.exposeBinding("sampleResource", (_, label) => sampleResource(label));
+  const dimensions = resourceMode ? await page.evaluate(() => ({ innerWidth, innerHeight,
+    visualWidth: visualViewport.width, devicePixelRatio, maxTouchPoints: navigator.maxTouchPoints })) : null;
+  if (resourceMode) assert.equal(dimensions.innerWidth, 360);
   const observations = await page.evaluate(async () => {
+    const sample = label => typeof window.sampleResource === "function" ? window.sampleResource(label) : Promise.resolve();
     const expect = (condition, message) => { if (!condition) throw new Error(message); };
     const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -131,6 +183,7 @@ try {
     try {
       harness.send("load", "cold-load", { path: "/normal.json" });
       const loaded = await harness.wait("cold-load", "ready");
+      await sample("offline-cold-worker-ready");
       expect(fresh(loaded.observation), "cold worker loaded fresh linked state");
       harness.send("step", "selected-step", { hart: 0 });
       const stepped = await harness.wait("selected-step", "step");
@@ -143,6 +196,7 @@ try {
       const missing = await harness.wait("missing-load", "ready");
       harness.send("run", "cancel-run", { budget: 100000, order: [0, 1] });
       const progress = await harness.wait("cancel-run", "progress");
+      await sample("active-run-after-progress");
       harness.send("cancel", "cancel");
       const cancelled = await harness.wait("cancel", "cancelled");
       expect(cancelled.state === "cancelled" && cancelled.generation === missing.generation &&
@@ -156,6 +210,7 @@ try {
       expect(rejected.state === "cancelled" && same(rejected.observation, cancelled.observation),
         "cancelled result stays frozen until reset");
       record.cancel = { progress, cancelled, rejected };
+      await sample("cancelled-worker-frozen");
 
       harness.send("reset", "reset-one");
       const reset = await harness.wait("reset-one", "ready");
@@ -172,6 +227,7 @@ try {
       expect(!harness.messages.slice(resetIndex + 1).some(m => m.id === "reset-run"),
         "no stale events after running reset");
       record.reset = { reset, progress: resetProgress, runningReset };
+      await sample("reset-during-run-fresh");
 
       harness.send("run", "bounded", { budget: 400, order: [0, 1] });
       const timeout = await harness.wait("bounded", "terminal");
@@ -179,6 +235,7 @@ try {
         timeout.observation.counter === "1" && timeout.observation.lock === "1",
         "actual bounded omitted-release run reports no result");
       record.timeout = timeout;
+      await sample("bounded-no-result");
 
       harness.send("load", "fresh-normal", { path: "/normal.json" });
       const normal = await harness.wait("fresh-normal", "ready");
@@ -188,6 +245,7 @@ try {
       expect(result.state === "linked-result" && result.observation.counter === "10" &&
         result.observation.lock === "0" && result.observation.done === "4294967297", "real successful worker result");
       record.result = result;
+      await sample("linked-result");
       harness.send("load", "invalid-project", { path: "/missing.json" });
       const invalid = await harness.wait("invalid-project", "error");
       expect(invalid.state === "error" && invalid.observation === null,
@@ -197,6 +255,7 @@ try {
       expect(invalidRun.state === "error" && invalidRun.observation === null,
         "failed load cannot reuse stale machine");
       record.invalid = { invalid, invalidRun };
+      await sample("invalid-load-cleared");
     } finally {
       harness.worker.terminate();
     }
@@ -212,6 +271,7 @@ try {
       await sleep(75);
       expect(harness.messages.length === atTermination, "terminated active worker emits no further messages");
       record.termination = { ready: preTerminate, progress: activeProgress };
+      await sample("active-worker-terminated");
     } finally {
       harness.worker.terminate();
     }
@@ -226,15 +286,25 @@ try {
       expect(replacementResult.state === "linked-result" && same(replacementResult.observation, record.result.observation),
         "replacement actual run reproduces earlier linked result");
       record.replacement = { ready: replacement, result: replacementResult };
+      await sample("replacement-linked-result");
     } finally {
       harness.worker.terminate();
     }
     return record;
   });
+  await sampleResource("all-workers-terminated");
+  if (resourceMode) {
+    await page.close();
+    await sampleResource("page-closed");
+    await context.close();
+    await sampleResource("context-closed");
+  }
   assert.equal(requests, beforeOffline, "zero server requests during offline page/worker lifecycle");
   console.log(JSON.stringify({ chromium: browser.version(), authoredHead: exact,
     cached: verified.rows, offlineRequested: true, serverRequestsAfterOffline: requests - beforeOffline,
-    manifestSHA256: verified.manifestSHA256, observations }));
+    manifestSHA256: verified.manifestSHA256, observations,
+    ...(resourceMode ? { resource: { mode: "desktop-mobile-emulated", dimensions,
+      platform: process.platform, arch: process.arch, samples: resourceSamples } } : {}) }));
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));

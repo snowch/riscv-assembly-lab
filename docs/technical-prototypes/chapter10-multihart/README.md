@@ -204,6 +204,68 @@ specified learner controller/UI are separate gates requiring selection
 and review.
 
 
+## Desktop mobile-emulated resource measurements
+
+The architect's resource constraint gate has an additional bounded
+measurement of the exact unchanged candidate. Chromium 156.0.8078.79
+ran on Linux x86_64 with an emulated 360 × 800 CSS viewport, device
+pixel ratio 3 and one touch point; the page reported actual inner and
+visual width 360. This was a desktop browser with mobile presentation
+emulation, not a physical phone or an imposed device RAM limit.
+
+Two new isolated browser instances ran the complete existing local
+cached/offline worker lifecycle. At each of 16 stages, browser CDP
+`SystemInfo.getProcessInfo` enumerated that instance's processes; Linux
+`/proc/<pid>/smaps_rollup` supplied actual RSS, PSS (proportional share
+of mapped resident pages) and private resident memory. All enumerated
+process readings succeeded in both runs. The record retains PID, process
+type and each measured quantity. The worker runs within Chromium's
+renderer architecture, so these are measured renderer-group and
+CDP-reported-process aggregates, not separately attributed Worker heap
+or physical-device memory. The PSS aggregate gives a more meaningful
+account of shared pages than summing RSS, although successive snapshots
+are non-atomic and process membership can change. The maximum is a
+maximum of the recorded samples, not an instrumented continuous peak.
+
+| Measured stage | Renderer PSS (KiB), run 1 / run 2 | All reported process PSS (KiB), run 1 / run 2 |
+| --- | ---: | ---: |
+| Online empty technical shell, before cache | 49,589 / 58,433 | 156,555 / 166,216 |
+| Offline fresh page, before worker | 70,574 / 101,332 | 181,016 / 214,746 |
+| Actual cold worker ready from cache | 86,435 / 114,549 | 196,825 / 227,804 |
+| Active worker after actual progress | 89,710 / 115,845 | 200,112 / 229,108 |
+| Reset during active run | 97,437 / 130,041 | 208,113 / 243,692 |
+| Bounded no-result | 104,179 / 130,938 | 215,095 / 244,589 |
+| Linked result | 108,485 / 131,431 | 219,430 / 245,082 |
+| Maximum sampled | 108,917 / 131,618 | 219,909 / 245,208 |
+| All workers terminated | 102,187 / 124,936 | 213,283 / 238,962 |
+| Browser context closed | 0 / 0 | 111,446 / 113,835 |
+
+Within each run the same four renderer process IDs were present before
+and after the cold worker loaded. The renderer-group PSS difference
+between those samples was 15,861 and 13,217 KiB respectively. This is
+the observed group change under the technical workload, not a
+dedicated Worker-only allocation measurement. At the context-closed
+sample no renderer process was reported. The page and browser overhead,
+test observations retained in the page, process lifecycle and cache
+state affect this measurement; a high-water sample alone cannot
+establish a memory leak or residency on a different browser/device.
+The earlier 5.3125 MiB WASM linear-memory result is a separate metric.
+
+Both measured runs passed the unchanged selected-step, cancellation,
+reset, no-result, stale-error, termination and replacement assertions.
+They verified all six cached asset digests and made zero server
+requests after going offline. The only different cached document is
+the empty technical shell's added viewport meta element; actual
+runtime/module/project artifact hashes and linked normal/timeout
+observations match the prior technical worker record. An additional
+normal (non-mobile-resource) run also passed with the original
+manifest and matching normal/timeout observations. Raw resource
+readings and that regression result are in
+`chromium-resource-observations.json`. No physical-device resource or
+performance limit is inferred; intended Android/iOS browser testing
+and the canonical published release remain unqualified.
+
+
 Each run loads fresh RAM and hart contexts. The probe bounds the total
 selected steps and asserts actual linked completion. Product runner
 cancellation, device/bus semantics, ELFs outside the controlled technical
@@ -241,6 +303,7 @@ git fetch origin feat/103-chapter-x
 sh docs/technical-prototypes/chapter10-multihart/build.sh /tmp/chapter-x-build
 node docs/technical-prototypes/chapter10-multihart/probe.mjs /tmp/chapter-x-build/web
 node docs/technical-prototypes/chapter10-multihart/probe-worker.mjs /tmp/chapter-x-build/web
+node docs/technical-prototypes/chapter10-multihart/probe-worker.mjs /tmp/chapter-x-build/web --resource
 ```
 
 Use a fresh build directory. Set `RISCV_GNU_PREFIX` if the installed
