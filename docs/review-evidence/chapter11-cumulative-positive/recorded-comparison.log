@@ -1,0 +1,4 @@
+11.2 actual raw mapped flags old/candidate: [((31, 31), 31)] [((31, 31), 31)] (not an assumption)
+elf 10 source/ELF identities preserved from prior accepted proof, 5 fresh QEMU candidate identities match.
+11.3 actual raw sstatus old/candidate WASM: ['0x20'] ['0x4020'] QEMU: ['0x200000020'] ['0x200004020']
+ecall 10 source/ELF identities preserved from prior accepted proof, 5 fresh QEMU candidate identities match.
