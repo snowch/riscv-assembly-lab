@@ -1,0 +1,102 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - link "Skip to content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - link "RISC-V Assembly Lab Run assembly and C" [ref=e4] [cursor=pointer]:
+      - /url: ./
+      - generic [ref=e5]: ≋
+      - generic [ref=e6]:
+        - text: RISC-V Assembly Lab
+        - generic [ref=e7]: Run assembly and C
+    - navigation "Site" [ref=e8]:
+      - button "Code runner Stopped" [ref=e9] [cursor=pointer]:
+        - generic:
+          - img
+        - generic [ref=e10]: Code runner
+        - generic [ref=e11]: Stopped
+      - button "App status and offline access" [ref=e12] [cursor=pointer]:
+        - generic:
+          - img
+        - generic: Offline
+      - button "Calculator" [ref=e13] [cursor=pointer]:
+        - img [ref=e14]
+        - generic [ref=e16]: Calculator
+      - button "Reference" [ref=e17] [cursor=pointer]:
+        - img [ref=e18]
+        - generic [ref=e20]: Reference
+      - button "Switch to dark theme" [ref=e21] [cursor=pointer]:
+        - generic:
+          - img
+        - generic: Theme
+  - main [ref=e22]:
+    - generic [ref=e24]:
+      - heading "Learn RISC-V assembly by running it." [level=1] [ref=e25]
+      - paragraph [ref=e26]: Run a complete RISC-V assembly program in xv6.
+      - heading "Before you start" [level=2] [ref=e27]
+      - paragraph [ref=e28]:
+        - text: You should know basic C, including variables, if statements, loops, functions and arrays. You can read small binary numbers using place values. No assembly, hexadecimal, two’s complement or pointers are assumed.
+        - link "Bit Lab" [ref=e29] [cursor=pointer]:
+          - /url: https://snowch.github.io/bit-lab/
+        - text: offers an optional binary refresher.
+      - link "Start the course →" [ref=e30] [cursor=pointer]:
+        - /url: ./lessons/hello-world/
+    - status [ref=e32]: 91 lessons · 0 marked complete in this browser.
+    - group [ref=e33]:
+      - generic "Course contents 91 lessons" [ref=e34] [cursor=pointer]
+      - text: + + + + + + + + + + + + + + + + + + +
+    - generic [ref=e35]:
+      - paragraph [ref=e36]:
+        - link "Open the playground" [ref=e37] [cursor=pointer]:
+          - /url: ./playground/
+        - text: · Use the course workbench for your own projects. Each project keeps its source and starting setup together.
+      - paragraph [ref=e38]:
+        - text: "Optional guide:"
+        - link "Using the workbench" [ref=e39] [cursor=pointer]:
+          - /url: ./using-the-workbench/
+        - text: .
+      - heading "Registers hold bits. Instructions decide what they mean." [level=2] [ref=e40]
+      - paragraph [ref=e41]: Start with a complete program in Chapter 1. Predict a result, run or step the code, and inspect actual observations. Earlier course modules remain available and include fragment exercises with supplied entry and reporting code.
+      - paragraph [ref=e42]: The target is 64-bit RISC-V with the RV64GC instruction set and the standard integer calling convention. Programs run as real xv6 user processes. RISC-V has no Arm condition flags; the arithmetic and branch lessons teach its own mechanisms.
+      - paragraph [ref=e43]:
+        - text: An assembler turns assembly text into machine-code bytes. A linker joins those pieces and resolves their addresses to make an executable file. The GNU assembler and linker do that locally here. The C lessons add the pinned TinyCC compiler. Source drafts and completion marks stay in this browser; guest files are disposable.
+        - link "Sources and runtime details" [ref=e44] [cursor=pointer]:
+          - /url: ./releases/9d62b368dc0fd1932528006dae94ba631c3faa1f2448650620f445195b7ea41a/NOTICE.md
+        - text: .
+  - contentinfo [ref=e45]:
+    - paragraph [ref=e46]: Copyright © 2026 Christopher Snow
+    - generic [ref=e47]:
+      - link "Source" [ref=e48] [cursor=pointer]:
+        - /url: https://github.com/snowch/riscv-assembly-lab
+      - link "Sources and licences" [ref=e49] [cursor=pointer]:
+        - /url: ./releases/9d62b368dc0fd1932528006dae94ba631c3faa1f2448650620f445195b7ea41a/NOTICE.md
+      - link "Arm Assembly Lab" [ref=e50] [cursor=pointer]:
+        - /url: https://snowch.github.io/assembly-lab/
+      - link "Report a problem" [ref=e51] [cursor=pointer]:
+        - /url: https://github.com/snowch/riscv-assembly-lab/issues
+  - dialog "App status" [ref=e52]:
+    - generic [ref=e53]:
+      - heading "App status" [level=2] [ref=e54]
+      - button "Close" [ref=e55] [cursor=pointer]
+    - region "Course status" [ref=e56]:
+      - heading "Course status" [level=3] [ref=e57]
+      - generic [ref=e58]:
+        - img [ref=e59]
+        - status [ref=e61]: Download paused
+      - status [ref=e63]: Download paused
+      - button "Save offline copy" [disabled] [ref=e65]
+      - generic [ref=e66]:
+        - generic [ref=e67]:
+          - text: Checking files
+          - progressbar [ref=e68]
+          - status [ref=e69]: 56.8 MB of 56.8 MB checked
+          - button "Cancel download" [active] [ref=e70] [cursor=pointer]
+        - status [ref=e71]: Download interrupted. Completed files are kept; it will resume when you return.
+    - group [ref=e72]:
+      - generic "Theme settings" [ref=e73] [cursor=pointer]
+      - option "System" [selected]
+      - option "Light"
+      - option "Dark"
+```

@@ -34,3 +34,34 @@ CHROMIUM_PATH=/usr/bin/chromium npx playwright test \
 
 The actual public release must match through the smoke; report exact evidence
 or exact blocker. No product code changes, independent acceptance or merging.
+
+## Actual published smoke — 2026-12-02 10:56–11:02 UTC
+
+Main check/deploy 46854423835 SUCCESS. Actual live release exact main
+6a79235 and release 9d62b368, 371 files, manifest identity repeated
+before each browser test. Public integrity: 371 current root and 371
+immutable, 339+339 retained; 1420 unique payloads verified across initial
+run and exact retries. Two HTTP 503s on retained paths were retried only,
+with matching hashes/lengths; original errors and logs retained. No
+current or unresolved byte mismatch.
+
+Actual Chrome desktop: 10 of 11 passed on first run, all nine ordered
+routes and genuine edited register/branch/linked-object/memory/model
+observations, 3.9 exported exact edited source and actual imported t2=20.
+Offline first download interrupted and paused (actual status/error snapshot
+retained; no offline result claimed from that attempt). Retried only that
+case in a fresh context after the parallel integrity scan completed,
+using the actual public download with a conditional normal reload/resume
+if paused. The retry did not need the conditional reload and passed in
+45.2s: disconnected actual 3.8 ADD=12, 3.9 first faulty subtraction -4,
+repaired loop 12. No synthetic served site. All 11 distinct checks now
+pass; 19 actual screenshots and raw logs retained. Prior approved full
+viewport matrices are not duplicated here.
+Exact retry command (same environment/config as above):
+```sh
+npx playwright test tests/browser/published-chapter3-final-units-retry.spec.js \
+ --config=.playwright-published-chapter3.config.js --project=desktop --workers=1 --reporter=line \
+ --grep '3.8 and 3.9 actual saved release'
+```
+No product changes or independent acceptance; architect must review publication.
+Browser log trailing spaces removed solely for Git whitespace hygiene; assertions and reported results unchanged.
