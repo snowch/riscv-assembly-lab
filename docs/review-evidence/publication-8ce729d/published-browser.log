@@ -1,0 +1,139 @@
+
+Running 24 tests using 1 worker
+
+[1A[2K(node:1269858) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1269858) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/24] [desktop] › tests/browser/published-playground.spec.js:292:1 › transfer and independent source execution work from the actual saved public release
+[1A[2K[desktop] › tests/browser/published-playground.spec.js:292:1 › transfer and independent source execution work from the actual saved public release
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2KPUBLISHED_PLAYGROUND_OFFLINE {"bytes":201,"t2":15,"actualDisconnectedReplay":true}
+
+[1A[2K[2/24] [desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 360 light
+[1A[2K[desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 360 light
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2KPLAYGROUND_REFERENCE {"checkpoint":"360-light","before":{"action":"run","actionVisible":true,"feedbackVisible":false,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":1,"overflow":0},"result":{"action":"step","actionVisible":true,"feedbackVisible":true,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":1,"overflow":0}}
+
+[1A[2K[3/24] [desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 360 dark
+[1A[2K[desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 360 dark
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2KPLAYGROUND_REFERENCE {"checkpoint":"360-dark","before":{"action":"run","actionVisible":true,"feedbackVisible":false,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":1,"overflow":0},"result":{"action":"step","actionVisible":true,"feedbackVisible":true,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":1,"overflow":0}}
+
+[1A[2K[4/24] [desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 768 light
+[1A[2K[desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 768 light
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2KPLAYGROUND_REFERENCE {"checkpoint":"768-light","before":{"action":"run","actionVisible":true,"feedbackVisible":true,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":1,"overflow":0},"result":{"action":"step","actionVisible":true,"feedbackVisible":true,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":1,"overflow":0}}
+
+[1A[2K[5/24] [desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 768 dark
+[1A[2K[desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 768 dark
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2KPLAYGROUND_REFERENCE {"checkpoint":"768-dark","before":{"action":"run","actionVisible":true,"feedbackVisible":true,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":1,"overflow":0},"result":{"action":"step","actionVisible":true,"feedbackVisible":true,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":1,"overflow":0}}
+
+[1A[2K[6/24] [desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1024 light
+[1A[2K[desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1024 light
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2KPLAYGROUND_REFERENCE {"checkpoint":"1024-light","before":{"action":"run","actionVisible":true,"feedbackVisible":true,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":10,"overflow":0},"result":{"action":"step","actionVisible":true,"feedbackVisible":true,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":10,"overflow":0}}
+
+[1A[2K[7/24] [desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1024 dark
+[1A[2K[desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1024 dark
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2KPLAYGROUND_REFERENCE {"checkpoint":"1024-dark","before":{"action":"run","actionVisible":true,"feedbackVisible":true,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":10,"overflow":0},"result":{"action":"step","actionVisible":true,"feedbackVisible":true,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":10,"overflow":0}}
+
+[1A[2K[8/24] [desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1440 light
+[1A[2K[desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1440 light
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2KPLAYGROUND_REFERENCE {"checkpoint":"1440-light","before":{"action":"run","actionVisible":true,"feedbackVisible":true,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":10,"overflow":0},"result":{"action":"step","actionVisible":true,"feedbackVisible":true,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":10,"overflow":0}}
+
+[1A[2K[9/24] [desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1440 dark
+[1A[2K[desktop] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1440 dark
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2KPLAYGROUND_REFERENCE {"checkpoint":"1440-dark","before":{"action":"run","actionVisible":true,"feedbackVisible":true,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":10,"overflow":0},"result":{"action":"step","actionVisible":true,"feedbackVisible":true,"editorVisiblePixels":360,"editorHeight":360,"editorHeader":52,"actionGap":0,"feedbackGap":10,"overflow":0}}
+
+[1A[2K[10/24] [desktop] › tests/browser/published-playground.spec.js:522:1 › Playground reference labels stale state and exposes current build errors without opening Tools
+[1A[2K[desktop] › tests/browser/published-playground.spec.js:522:1 › Playground reference labels stale state and exposes current build errors without opening Tools
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2K[11/24] [desktop] › tests/browser/published-playground.spec.js:590:3 › Playground preparation cancellation › Playground reference cancels preparation and previews only current complete-program stdout
+[1A[2K[desktop] › tests/browser/published-playground.spec.js:590:3 › Playground preparation cancellation › Playground reference cancels preparation and previews only current complete-program stdout
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2K[12/24] [desktop] › tests/browser/published-playground.spec.js:642:1 › complete Playground stepping preserves outer scroll and scope across project switches
+[1A[2K[desktop] › tests/browser/published-playground.spec.js:642:1 › complete Playground stepping preserves outer scroll and scope across project switches
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2KPLAYGROUND_DISTANT {"project":"desktop","outerBefore":0,"outerAfter":0,"editorScroll":1776}
+
+[1A[2K(node:1271542) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1271542) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[13/24] [phone] › tests/browser/published-playground.spec.js:292:1 › transfer and independent source execution work from the actual saved public release
+[1A[2K[phone] › tests/browser/published-playground.spec.js:292:1 › transfer and independent source execution work from the actual saved public release
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2K[14/24] [phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 360 light
+[1A[2K[phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 360 light
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2K[15/24] [phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 360 dark
+[1A[2K[phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 360 dark
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2K[16/24] [phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 768 light
+[1A[2K[phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 768 light
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2K[17/24] [phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 768 dark
+[1A[2K[phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 768 dark
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2K[18/24] [phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1024 light
+[1A[2K[phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1024 light
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2K[19/24] [phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1024 dark
+[1A[2K[phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1024 dark
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2K[20/24] [phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1440 light
+[1A[2K[phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1440 light
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2K[21/24] [phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1440 dark
+[1A[2K[phone] › tests/browser/published-playground.spec.js:450:5 › Playground reference runs the imported sum at 1440 dark
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2K[22/24] [phone] › tests/browser/published-playground.spec.js:522:1 › Playground reference labels stale state and exposes current build errors without opening Tools
+[1A[2K[phone] › tests/browser/published-playground.spec.js:522:1 › Playground reference labels stale state and exposes current build errors without opening Tools
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2K[23/24] [phone] › tests/browser/published-playground.spec.js:590:3 › Playground preparation cancellation › Playground reference cancels preparation and previews only current complete-program stdout
+[1A[2K[phone] › tests/browser/published-playground.spec.js:590:3 › Playground preparation cancellation › Playground reference cancels preparation and previews only current complete-program stdout
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2K[24/24] [phone] › tests/browser/published-playground.spec.js:642:1 › complete Playground stepping preserves outer scroll and scope across project switches
+[1A[2K[phone] › tests/browser/published-playground.spec.js:642:1 › complete Playground stepping preserves outer scroll and scope across project switches
+PUBLISHED_PLAYGROUND_RELEASE {"commit":"8ce729d1168786ed281b9985783eb5d8584fc275","id":"fa8dd45c17442821f606222b792b65e96b7c008d44d207fbde2b5ee1bc50177a","files":339}
+
+[1A[2KPLAYGROUND_DISTANT {"project":"phone","outerBefore":191,"outerAfter":191,"editorScroll":3187}
+
+[1A[2K  11 skipped
+  13 passed (2.5m)
