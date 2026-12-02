@@ -473,8 +473,9 @@ onmessage = async ({ data }) => {
     send("built", {
       ...(fpIdentity ? { fpIdentity } : {}),
       bytes: built.elf.length,
-      ...(bareMetal || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
+      ...(bareMetal || lesson.datapathModel || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
       objectBytes: built.objectBytes,
+      ...(lesson.inspectObject ? {objectInspection:built.objectInspection,objectInspectionError:built.objectInspectionError,elf:built.elf} : {}),
       elfMetadata: built.elfMetadata,
       diagnostics: built.diagnostics,
       program: built.program,

@@ -3,6 +3,7 @@ import { buildProgram } from "../build.js";
 import { compileObject } from "./compiler.js";
 import { makeProgram } from "./model.js";
 import { readElf } from "./elf.js";
+import { inspectObjectBuild } from "./object-inspection.js";
 import { independentProgramId } from "./independent-program.js";
 export async function buildLesson(
   fragment,
@@ -16,6 +17,8 @@ export async function buildLesson(
     throw new Error(
       `${lesson.language === "c" ? "lesson.c" : "lesson.s"}:1: Error: Enter some code first.`,
     );
+  if (lesson.inspectObject === true && (lesson.kind !== "program" || lesson.language !== "asm" || lesson.target === "bare-metal"))
+    throw new Error("Object inspection is qualified only for a complete single-file RV64 assembly program.");
   const program = makeProgram(fragment, lesson, fixture, platform);
   const objects = {};
   let compilerDiagnostics = [];
@@ -26,7 +29,7 @@ export async function buildLesson(
   }
   const built = await buildProgram(
     program.source,
-    { ...assets, objects, debug: true },
+    { ...assets, objects, debug: true, retainObject: lesson.inspectObject === true },
     factories,
     "program.s",
   );
@@ -42,6 +45,14 @@ export async function buildLesson(
       !text.some(({ start, end }) => park >= start && park < end))
   )
     throw new Error("Define park on an instruction after startup, where the hart can wait.");
+  const linked = await disassemble(
+    built.elf, program.source, fragment, factories.objdump, assets.objdump, lesson, elf,
+  );
+  let objectInspection, objectInspectionError;
+  if(lesson.inspectObject===true){
+    try { objectInspection=await inspectObjectBuild(built.object,program.source,linked.disassembly,elf,factories.objdump,assets.objdump); }
+    catch(error){objectInspectionError=String(error.message??error);}
+  }
   return {
     park,
     ...built,
@@ -77,15 +88,9 @@ export async function buildLesson(
       .map((s) => ({ name: s.name, address: s.value, size: s.size })),
     text,
     segments: readSegments(built.elf),
-    ...(await disassemble(
-      built.elf,
-      program.source,
-      fragment,
-      factories.objdump,
-      assets.objdump,
-      lesson,
-      elf,
-    )),
+    ...linked,
+    ...(objectInspection ? { objectInspection } : {}),
+    ...(objectInspectionError ? { objectInspectionError } : {}),
   };
 }
 function readSegments(bytes) {
@@ -130,7 +135,7 @@ async function disassemble(
   m.FS.writeFile("program.elf", bytes);
   m.FS.writeFile("program.s", source);
   m.FS.writeFile("lesson.c", fragment);
-  const instructionLesson = Boolean(lesson.numberReadings) || ["source-to-machine", "add-inside-processor", "focus-on-instructions", independentProgramId].includes(lesson.id);
+  const instructionLesson = Boolean(lesson.numberReadings || lesson.inspectObject) || ["source-to-machine", "add-inside-processor", "focus-on-instructions", independentProgramId].includes(lesson.id);
   // Opening observation also needs the real linked bytes to distinguish
   // an equal-value register write from a no-write instruction. Retain the
   // existing alias display on these two beginner routes.
