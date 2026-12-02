@@ -128,7 +128,7 @@ test("2.4 genuine carry and signed checks with intermediate labels, exercise and
   const role=reg=>page.locator(`[data-number-register="${reg}"] [data-register-role]`);
   await expect(role("t3")).toHaveText("Carry not yet computed");
   await capture(page,"carry-before",info);
-  await step(page);await expect(field(page,"t3","unsigned")).toHaveText("1");await expect(page.locator("[data-live-step=last]")).toContainText("sltu");await expect(page.locator("[data-live-step=destination]")).toContainText("→ 0x0000000000000001");
+  await step(page);await expect(field(page,"t3","unsigned")).toHaveText("1");await expect(page.locator("[data-live-step=last]")).toContainText("sltu");await expect(page.locator("[data-live-step=destination]")).toContainText("Actual t3 = 0x0000000000000001");
   await expect(role("t3")).toContainText("ordinary register");
   await expect(role("t4")).not.toContainText("Signed-overflow indicator");
   await capture(page,"carry-after",info);
