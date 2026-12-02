@@ -1,0 +1,6 @@
+{"id":"clamp","repair":false,"oldSourceSHA":"0a2baf6c66302f1b0abb327785a874e789ecddd5707047dc5a641863bfd5854a","currentSourceSHA":"5e537da8158ad69b7b308555c653f69b4132584babea94f671bd8624614a7150","linkedTextSHA":"b39b8129a687260bf660c350f25b66bd866bedfb8b36853cfb62e3ad1479dfc7","sameLinkedTextData":true}
+{"id":"clamp","repair":true,"oldSourceSHA":"71422016f2c40c8e40983397688e288af64d7d91a57913043e9fc2e9b6c7e7eb","currentSourceSHA":"9e8b071bdb8d66184f3b543f2b9dec379b2457c109bb3ed4c2732f2a7939aab2","linkedTextSHA":"b14ea7ceaf9da0c0222dac6a439b331be4e42af67248859f65c176f398e6bebe","sameLinkedTextData":true}
+clamp exact approved caller and manifest retained
+{"id":"affine","repair":false,"oldSourceSHA":"48650f59e30709c0c4ed6e22358c73a31f6dea808d99e18a92ba3b6543201679","currentSourceSHA":"ca7d2e41a9a5d166f08678d0a908c97df4ba5abcbe2ebfcfcf453281e6d37e1f","linkedTextSHA":"8e9744dc5b5f0f865fa378b7c82f730bd21c838316628e07480ebc4110bd0a3b","sameLinkedTextData":true}
+{"id":"affine","repair":true,"oldSourceSHA":"6d5d4efacd54faa3cbdb08fb02f1a46cb6a958f9be2b6030f16aa4e50bb803b7","currentSourceSHA":"85ba8834bc576c34dd8ccc98b0a5433595df4c494be0818c2fac0f89a9efafbf","linkedTextSHA":"f12035e85a579d06df2ae6212fdd6bfc7d5a64482d4ddd4ce7c80649e13fcd70","sameLinkedTextData":true}
+affine exact approved caller and manifest retained
