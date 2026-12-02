@@ -240,7 +240,7 @@ test('2.1 exercise uses the same real action for wrong, repaired and fresh cases
   await expect(page.locator('#chapter-manual-breakpoint')).toContainText('Manual debugging only');
   await page.locator('#chapter-breakpoint').uncheck();
   await page.locator('#workspace-tools-toggle').click();
-  await page.locator('#chapter-draft-controls [data-chapter-draft="exercise"]').click();
+  await page.locator('#chapter-exercise [data-chapter-draft="exercise"]').click();
   const exercise=await page.locator('#source').inputValue();
   await expect(page.locator('#chapter-active-task')).toContainText('Add hexadecimal 0x10');
   await expect(page.locator('#chapter-active-cases')).toContainText('0xff → 0x10f');
