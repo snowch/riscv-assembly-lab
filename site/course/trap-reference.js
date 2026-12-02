@@ -6,6 +6,13 @@ import { readElf } from "./elf.js";
 const hex = v => v == null ? "unavailable" : "0x"+BigInt(v).toString(16).padStart(16,"0");
 const same = (a,b) => a != null && b != null && BigInt(a)===BigInt(b);
 const signed = v => v == null ? "unavailable" : BigInt.asIntN(64,BigInt(v)).toString();
+// Matching PCs alone are not evidence of a single Step. The caller keeps the
+// previous observed pause only for this current build/session.
+export function consecutiveTrapStep(previous,current,trace){
+ return Boolean(previous&&current&&Number.isSafeInteger(previous.pause)&&
+  Number.isSafeInteger(current.pause)&&current.pause===previous.pause+1&&
+  same(trace?.from,previous.pc)&&same(trace?.to,current.pc));
+}
 
 export function trapPlan(source,starter){
  const lines=source?.split("\n")??[],base=starter.split("\n");
@@ -35,8 +42,8 @@ function frameWords(stack){
 export function mountTrapReference(root,lesson){
  const $=id=>root.querySelector("#"+id);
  const set=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
- let build=null,frame=null,before=null,resumed=null,entry=null,stackTop=null,comparePending=null,compare=null;
- function reset(){frame=before=resumed=entry=comparePending=compare=null;$("trap-boundaries").open=false;}
+ let build=null,frame=null,before=null,resumed=null,entry=null,stackTop=null,comparePending=null,compare=null,previous=null;
+ function reset(){frame=before=resumed=entry=comparePending=compare=previous=null;$("trap-boundaries").open=false;}
  return view=>{
   if(view.context.id!==lesson.id)return;
   const valid=!view.stale&&view.build?.project&&view.badge!=="Error"&&view.badge!=="Stopped";
@@ -53,6 +60,7 @@ export function mountTrapReference(root,lesson){
   $("trap-result").hidden=!current;
   $("trap-boundaries").hidden=!current;
   if(!current){
+   if(!view.busy)reset();
    set("trap-result","");$("trap-boundary-rows").replaceChildren();$("trap-compare-observation").hidden=true;set("trap-compare-observation","");
    set("trap-status",view.stale?"Source changed; rebuild the complete project.":view.badge==="Error"?"Build or execution failed; see diagnostics.":view.badge==="Stopped"?"Stopped; live readings cleared.":"Run to result, or Start debugging to observe actual handler pauses.");
    renderLiveStepSummary();return;
@@ -64,18 +72,35 @@ export function mountTrapReference(root,lesson){
   const atResult=same(pc,linked("inspect_result")),atEntry=plan&&same(pc,linked("handler"));
   const atFrame=plan&&same(pc,linePC(plan.frame)),atBefore=plan&&same(pc,linePC(plan.mret));
   const atCompare=plan&&same(pc,linePC(plan.compare));
-  if(atEntry)entry={pause:id,sp:r.sp};
-  if(atFrame&&view.state.stack)frame={pause:id,pc,sp:view.state.stack.address,words:frameWords(view.state.stack)};
-  if(atBefore)before={pause:id,pc,t2:r.t2,sp:r.sp,mepc:r.s2};
-  if(atCompare)comparePending={pause:id,pc,address:r.t3,value:r.t2};
-  if(plan&&comparePending&&same(view.lastStep?.from,comparePending.pc)&&same(view.lastStep?.to,pc))
+  const currentPause={pause:id,pc};
+  if(id!==previous?.pause||!same(pc,previous?.pc)){
+   const stepped=consecutiveTrapStep(previous,currentPause,view.lastStep);
+   if(plan&&stepped&&comparePending?.pause===previous.pause&&same(comparePending.pc,previous.pc))
     compare={...comparePending,afterPause:id,afterPC:pc};
-  if(plan&&before&&same(view.lastStep?.from,before.pc)&&same(view.lastStep?.to,pc))resumed={pause:id,pc,t2:r.t2};
+   if(plan&&stepped&&before?.pause===previous.pause&&same(before.pc,previous.pc))
+    resumed={pause:id,fromPause:before.pause,pc,t2:r.t2,mepc:before.mepc};
+   if(atEntry)entry={pause:id,sp:r.sp};
+   if(atFrame&&view.state.stack)frame={pause:id,pc,sp:view.state.stack.address,words:frameWords(view.state.stack)};
+   if(atBefore)before={pause:id,pc,t2:r.t2,sp:r.sp,mepc:r.s2};
+   if(atCompare)comparePending={pause:id,pc,address:r.t3,value:r.t2};
+   previous=currentPause;
+  }
   const rows=[];
-  if(plan&&frame)rows.push("Saved frame · pause "+frame.pause+" at "+hex(frame.pc)+" · "+frame.words.map((w,i)=>"t"+i+" ["+hex(BigInt(frame.sp)+8n*BigInt(i))+"] = "+hex(w)).join(" · "));
-  if(plan&&before)rows.push("Before mret · pause "+before.pause+" · actual t2 = "+signed(before.t2)+" · SP "+hex(before.sp)+(entry&&same(entry.sp,before.sp)?" (matches observed handler entry SP at pause "+entry.pause+")":"")+" · mepc copied to s2 "+hex(before.mepc));
-  if(plan&&resumed)rows.push("After actual mret Step · pause "+resumed.pause+" · resumed PC "+hex(resumed.pc)+" · t2 = "+signed(resumed.t2)+(same(resumed.pc,before.mepc)?" · matches observed mepc":" · compare observed mepc"));
-  $("trap-boundary-rows").replaceChildren(...rows.map(text=>{const li=document.createElement("li");li.textContent=text;return li;}));
+  function row(text,words=null){
+   const li=document.createElement("li");li.textContent=text;
+   if(words){
+    const list=document.createElement("ul");list.id="trap-frame-words";
+    for(const word of words){
+     const item=document.createElement("li");item.textContent=word;list.append(item);
+    }
+    li.append(list);
+   }
+   rows.push(li);
+  }
+  if(plan&&frame)row("Saved frame · pause "+frame.pause+" at "+hex(frame.pc),frame.words.map((w,i)=>"t"+i+" · address "+hex(BigInt(frame.sp)+8n*BigInt(i))+" · value "+hex(w)));
+  if(plan&&before)row("Before mret · pause "+before.pause+" · actual t2 = "+signed(before.t2)+" · SP "+hex(before.sp)+(entry&&same(entry.sp,before.sp)?" (matches observed handler entry SP at pause "+entry.pause+")":"")+" · mepc copied to s2 "+hex(before.mepc));
+  if(plan&&resumed)row("After actual mret Step · pause "+resumed.pause+" from pause "+resumed.fromPause+" · resumed PC "+hex(resumed.pc)+" · t2 = "+signed(resumed.t2)+(same(resumed.pc,resumed.mepc)?" · matches observed mepc":" · compare observed mepc"));
+  $("trap-boundary-rows").replaceChildren(...rows);
   $("trap-boundaries").hidden=!rows.length&&!compare;
   $("trap-compare-observation").hidden=!compare;
   set("trap-compare-observation",compare?"Actual stepped compare store · pause "+compare.pause+" at "+hex(compare.pc)+" · address operand "+hex(compare.address)+" · value operand "+hex(compare.value)+" · next actual pause "+compare.afterPause+" at "+hex(compare.afterPC)+". No device readback observed here.":"");
@@ -83,7 +108,7 @@ export function mountTrapReference(root,lesson){
   let summary=registers,detail=registers,interpretation=null,status="Paused at actual linked instruction.";
   if(atResult){
    status="Paused at actual inspect_result.";
-   summary="Actual t2 = "+signed(r.t2);
+   summary="Actual t2 = "+signed(r.t2)+" · t0 = "+signed(r.t0)+" · t1 = "+signed(r.t1);
    if(plan){
     const matches=same(r.t2,8)&&same(r.t0,plan.t0)&&same(r.t1,plan.t1)&&same(r.sp,stackTop);
     interpretation=matches?"Observed scratch values and SP match the visible program.":"Compare actual scratch values and SP with the visible program.";
@@ -97,7 +122,7 @@ export function mountTrapReference(root,lesson){
   else if(atCompare){summary="Actual compare store operands · address "+hex(r.t3)+" · value "+hex(r.t2);status="Paused before actual compare store.";}
   else if(compare&&compare.afterPause===id){summary="Actual stepped compare store · address "+hex(compare.address)+" · value "+hex(compare.value);status="Paused after actual compare store Step.";}
   else if(atBefore){summary="Before mret: "+registers;interpretation="Observed mepc copied to s2 "+hex(r.s2);status="Paused at actual mret.";}
-  else if(resumed&&resumed.pause===id){summary="Actual resumed PC "+hex(pc)+" · t2 = "+signed(r.t2);interpretation=same(pc,before.mepc)?"Resumed PC matches observed mepc.":"Compare resumed PC with observed mepc.";status="Paused after actual mret Step.";}
+  else if(resumed&&resumed.pause===id){summary="Actual resumed PC "+hex(pc)+" · t2 = "+signed(r.t2);interpretation=same(pc,resumed.mepc)?"Resumed PC matches observed mepc.":"Compare resumed PC with observed mepc.";status="Paused after actual mret Step.";}
   set("trap-result",(atResult?detail:summary)+(interpretation?" · "+interpretation:""));
   set("trap-status",status);
   renderLiveStepSummary({current:status+" "+hex(pc),destination:summary,interpretation,inputs:"",last:""});
