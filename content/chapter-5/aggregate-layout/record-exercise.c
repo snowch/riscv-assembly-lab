@@ -19,10 +19,14 @@ long record_layout(void) {
     struct Record r;
     char *p=(char*)&r;
     return sizeof(r)*10000L
-       + ((char*)&r.reading-p)*100L
-       + ((char*)&r.total-p);
+       + ((char*)&r.reading
+          - p)*100L
+       + ((char*)&r.total
+          - p);
 }
-struct Pair pair_shift(struct Pair p) {
+struct Pair pair_shift(
+    struct Pair p
+) {
     struct Pair q={
         p.x+1,
         p.y+1
