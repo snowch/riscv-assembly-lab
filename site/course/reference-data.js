@@ -2325,6 +2325,13 @@ export default {
       "srli",
       "andi",
       "slti"
+    ],
+    "add-subtract": [
+      "li",
+      "add",
+      "addi",
+      "sub",
+      "ecall"
     ]
   }
 };

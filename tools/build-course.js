@@ -175,7 +175,7 @@ for(const [id,unit,cfg] of iv) {
 // No aliases or duplicate active routes. Mapped superseded learner pages
 // disappear from the current package; source/case records remain fixtures.
 for(const id of retiredLessonIds) await rm(new URL("lessons/"+id+"/",root),{recursive:true,force:true});
-await writeReference(lessons);
+await writeReference([...lessons, chapterTwo.find(lesson => lesson.id === "add-subtract")]);
 const publishedModules=MODULES.filter(module=>lessons.some(lesson=>lesson.module===module.id));
 const chapterFive = [];
 for (const id of ["leaf-call","argument-return-convention","stack-frame","nested-call-repair","stack-arguments-recursion"]) {
