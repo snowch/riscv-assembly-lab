@@ -2,6 +2,7 @@
 import {expect,test} from "@playwright/test";
 import {readFile} from "node:fs/promises";
 import {fillSource,openTools} from "./editor-helpers.js";
+import {packagedRelease} from "./packaged-release.js";
 import {setTheme} from "./theme-control.js";
 const starter=await readFile(new URL("../../content/chapter-4/load-store-eight-bytes.s",import.meta.url),"utf8");
 const route="/lessons/load-store-eight-bytes/";
@@ -196,18 +197,19 @@ test("LDST exercise independent draft, recovery, undo and exact export",async({p
 test("LDST local packaged release executes the edited complete program offline",async({page,context},info)=>{
   test.skip(info.project.name!=="desktop","One saved release suffices");
   test.setTimeout(180000);
-  await page.goto("/");
-  await page.locator("#app-status-open").click();
-  await page.locator("#download-update").click();
-  await expect(page.locator("#version-status")).toContainText("Downloaded and ready",{timeout:110000});
-  await context.setOffline(true);
+  const pack=await packagedRelease(context);
   try{
-    await page.goto(route);
+    await page.goto(pack.base+"/");
+    await page.locator("#app-status-open").click();
+    await page.locator("#download-update").click();
+    await expect(page.locator("#version-status")).toContainText("Downloaded and ready",{timeout:110000});
+    await context.setOffline(true);
+    await page.goto(pack.base+route);
     const edited=starter.replace("ld t1, 8(t0)","ld t1, 0(t0)");
     await fillSource(page,edited);await act(page,"0x0102030405060708",0);
     const pending=page.waitForEvent("download");await page.locator("#download").click();
     expect(await readFile(await (await pending).path(),"utf8")).toBe(edited);
     await page.screenshot({path:".artifacts/ldst-offline.png"});
     console.log("LDST_OFFLINE",edited.length);
-  }finally{await context.setOffline(false);}
+  }finally{await pack.close();}
 });

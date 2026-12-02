@@ -1,4 +1,7 @@
 import { loadStoreStartLine } from "./ldst-observation.js";
+import { fetchStartLine } from "./fetch-observation.js";
+import { pseudoStartLine } from "./pseudo-link-observation.js";
+import { encodingSourceLine } from "./encoding-observation.js";
 import { jumpSourceLine } from "./jump-observation.js";
 import { branchSourceLine } from "./branch-observation.js";
 import { chapterStartLine } from "./arithmetic-observation.js";
@@ -154,7 +157,7 @@ export function createWorkbench(
         return {...selection,symbols:[startBreakpoint.symbol]};
       if (lesson.loopLabel && !lesson.chapterDrafts?.[activity]?.startBreakpoint)
         return { ...selection, symbols: [lesson.loopLabel, lesson.chapterResultLabel] };
-      const line=lesson.memoryReference?loadStoreStartLine(source.value):lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,startBreakpoint.instruction);
+      const line=lesson.memoryReference?loadStoreStartLine(source.value):lesson.fetchModel?fetchStartLine(source.value):lesson.inspectObject?pseudoStartLine(source.value):lesson.encodingMode?encodingSourceLine(source.value,lesson.encodingMode):lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,startBreakpoint.instruction);
       if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference||startBreakpoint.includeResult?{symbols:[resultCheckpoint()]}:{})};
     }
     return selection;
@@ -170,6 +173,7 @@ export function createWorkbench(
     if (!curriculum || !lesson.referenceComposition) return lesson.referenceShell;
     if (isIndependent()) return activity === "broken-sum" ? "step" : "result";
     if (lesson.memoryReference) return "step";
+    if (isChapterDraft() && lesson.encodingMode) return "step";
     if (isChapterDraft() && lesson.arithmeticMode && activity !== "explore")
       return lesson.chapterDrafts[activity]?.startAtBranch ? "step" : "result";
     return lesson.referenceShell;

@@ -1,0 +1,100 @@
+{
+  "id": "read-add-bits",
+  "module": "chapter-3",
+  "title": "Read an ADD instruction’s bits",
+  "summary": "Read real linked instruction bytes, decode the register fields, then step and observe the processor.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "zero"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "encodingMode": "r-add",
+  "foldSource": true,
+  "chapterStartBreakpoint": {
+    "instruction": "add t2,t0,t1",
+    "label": "Before the ADD",
+    "includeResult": true
+  },
+  "before": [],
+  "firstRun": "Leave Before the ADD selected. Choose Start debugging. Look at the actual four bytes and word. On a phone, open Detailed actual observations to reach the fields. Select each field to read its bit range and meaning. Predict which register changes, then choose Step instruction and compare the observed destination and current PC.",
+  "firstObservation": "At inspect_result, check that t2 is 12, t0 and t1 are unchanged, t3 is 77, t4 is 55, and x0 remains zero. Choose Continue to finish. The console is normally empty.",
+  "explanation": [
+    "The assembler encodes an ADD as a 32-bit R-format instruction. The bytes in memory are stored least-significant byte first on this target. Reading the word from bit 31 down to bit 0 gives the six fields shown in the workbench. The opcode and function fields select the operation; the three register fields identify the two sources and the destination.",
+    "The instruction contains register numbers, not the values 7 and 5. The processor reads those values from its registers when it executes the instruction. Here .option norvc asks the assembler not to emit compressed instructions. The full register width (64 bits) is not the instruction length (32 bits here)."
+  ],
+  "experiment": {
+    "task": "Change the ADD destination to t3. Choose Start debugging again and select rd: its value changes from 7 to 28 (word 0x00628e33). Step: t3 becomes 12 and t2 stays 99. Restore the starter, swap the two ADD source registers, and choose Start debugging again. The word is 0x005303b3; the sum stays 12.",
+    "hint": "rs1 and rs2 identify the register numbers; the values are read at execution."
+  },
+  "followups": [
+    {
+      "title": "Change values without changing the instruction",
+      "task": "Restore the starter. Change only the first two ADDI constants to 3 and 9, then to 3 and 8. Choose Start debugging again and step ADD for each case. Compare the actual word (0x006283b3 in both cases) and t2 (12 then 11).",
+      "hint": "The ADD contains register numbers, not their contents."
+    },
+    {
+      "title": "Discard a destination",
+      "task": "Restore the starter. Change the ADD destination to x0. Choose Start debugging again; expect word 0x00628033 and rd=0. Step and observe x0=0 and t2=99.",
+      "hint": "x0 discards writes."
+    },
+    {
+      "title": "Contrast another instruction",
+      "task": "Restore the starter. Change ADD to SUB. Debug and inspect the actual linked word 0x406283b3. The ADD decoder is not applicable. Step and read t2=2 in the actual register readings, then Continue to finish. Restore the starter.",
+      "hint": "A different funct7 selects a different operation."
+    }
+  ],
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent instruction decoding",
+      "sourceFile": "read-add-bits-exercise.s",
+      "startAtBranch": true,
+      "task": "Given the target instruction word, decode its three register fields. Replace the single visible ADD instruction so the assembled word matches the target. Start debugging, inspect the actual linked bytes and fields, step, and compare the destination and preserved inputs with the expected result.",
+      "caseColumns": [
+        "Target word / bytes",
+        "Input t0, t1",
+        "Expected t2, t3, t4"
+      ],
+      "caseInstructions": "For each fresh case, edit the two visible ADDI input constants and replace the single ADD instruction. Decode the target word and compare the actual linked bytes and destination. Check that both inputs and x0 are unchanged. Use signed and full RV64 hexadecimal readings. Continue to finish each run.",
+      "cases": [
+        [
+          "0x005283b3 / b3 83 52 00",
+          "7, 5",
+          "14, 77, 55"
+        ],
+        [
+          "0x00630eb3 / b3 0e 63 00",
+          "3, -4",
+          "99, 77, -8"
+        ],
+        [
+          "0x00628e33 / 33 8e 62 00",
+          "-1, 2",
+          "99, 1, 55"
+        ],
+        [
+          "0x00628033 / 33 80 62 00",
+          "2, 4",
+          "99, 77, 55"
+        ]
+      ],
+      "hints": [
+        "Extract rd [11:7], rs1 [19:15] and rs2 [24:20].",
+        "Map x0/5/6/7/28/29 to zero/t0/t1/t2/t3/t4."
+      ]
+    }
+  }
+}

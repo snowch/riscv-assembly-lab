@@ -3,8 +3,7 @@
 // The inaccessible-page experiment is required in XI, not executed here.
 import {expect,test} from "@playwright/test";
 import {readFile} from "node:fs/promises";
-import http from "node:http";
-import path from "node:path";
+import {packagedRelease} from "./packaged-release.js";
 import {fillSource,openTools} from "./editor-helpers.js";
 import {startChapterActivity} from "./chapter2-actions.js";
 import {setTheme} from "./theme-control.js";
@@ -27,7 +26,17 @@ async function capture(p,info,name){
   await p.setViewportSize({width,height:width===360?800:1000});await setTheme(p,theme);
   const geometry=await p.evaluate(()=>{const e=document.querySelector("#source-editor").getBoundingClientRect(),a=document.querySelector(".build-toolbar").getBoundingClientRect(),r=document.querySelector("#chapter-live-step").getBoundingClientRect();return {sourceGap:a.top-e.bottom,feedbackGap:r.top-a.bottom,overflow:document.documentElement.scrollWidth-innerWidth};});
   expect(Math.abs(geometry.sourceGap)).toBeLessThanOrEqual(16);expect(geometry.overflow).toBeLessThanOrEqual(0);
-  if(await l(p,"state-badge").textContent()==="Paused"){await expect(l(p,"chapter-live-step")).toBeVisible();expect(Math.abs(geometry.feedbackGap)).toBeLessThanOrEqual(16);await l(p,"continue").scrollIntoViewIfNeeded();await expect(l(p,"chapter-live-step")).toBeInViewport();}
+  if(await l(p,"state-badge").textContent()==="Paused"){await expect(l(p,"chapter-live-step")).toBeVisible();expect(Math.abs(geometry.feedbackGap)).toBeLessThanOrEqual(16);// This is a resized screenshot, not the immediate action geometry test.
+    // Frame the adjacent result and action together rather than scrolling only
+    // the button into a corner of the new viewport.
+    await p.evaluate(()=>{
+      const a=document.querySelector(".build-toolbar").getBoundingClientRect();
+      const r=document.querySelector("#chapter-live-step").getBoundingClientRect();
+      const top=Math.min(a.top,r.top)+scrollY,bottom=Math.max(a.bottom,r.bottom)+scrollY;
+      window.scrollTo(0,Math.max(0,top-Math.max(0,(innerHeight-(bottom-top))/2)));
+    });
+    await expect(l(p,"continue")).toBeInViewport();
+    await expect(l(p,"chapter-live-step")).toBeInViewport();}
   console.log("IV_GEOMETRY",JSON.stringify({name,width,theme,...geometry}));
   await p.screenshot({path:`.artifacts/chapter4-${name}-${width}-${theme}.png`});
  }
@@ -168,17 +177,6 @@ test("Chapter IV representative immediate actual action viewport matrix",async({
   }
 });
 
-async function packagedRelease(context){
-  const root=path.resolve(".build/site"),mime={".html":"text/html",".js":"text/javascript",".mjs":"text/javascript",".json":"application/json",".css":"text/css",".wasm":"application/wasm"};
-  const server=http.createServer(async(req,res)=>{
-    try{const pathname=new URL(req.url,"http://local").pathname,file=pathname.endsWith("/")?pathname+"index.html":pathname;
-      res.setHeader("Content-Type",mime[path.extname(file)]??"application/octet-stream");res.end(await readFile(path.join(root,file)));
-    }catch{res.statusCode=404;res.end();}
-  });
-  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
-  await context.addInitScript(()=>localStorage.setItem("riscv-assembly-lab:runner-intro:1","1"));
-  return {base:"http://127.0.0.1:"+server.address().port,close:async()=>{await context.setOffline(false);server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}};
-}
 test("Chapter IV one saved release navigates and executes current complete source offline",async({page:p,context},info)=>{
   test.skip(info.project.name!=="desktop","one saved release suffices");
   test.setTimeout(180000);

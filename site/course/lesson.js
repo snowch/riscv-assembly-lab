@@ -1,5 +1,9 @@
 import { mountChapterFour } from "./chapter4-observation.js";
 import { mountLoadStore } from "./ldst-observation.js";
+import { mountFetchModel } from "./fetch-observation.js";
+import { mountLoopDecode } from "./loop-decode-observation.js";
+import { mountPseudoLink } from "./pseudo-link-observation.js";
+import { mountEncoding } from "./encoding-observation.js";
 import { mountObjectiveFollowup } from "./objective-followup.js";
 import { mountBranchReference } from "./branch-observation.js";
 // Copyright © 2026 Christopher Snow
@@ -59,7 +63,11 @@ const objectiveObserver=mountObjectiveFollowup(document.getElementById("number-o
 const branchObserver = lesson.branchReference ? mountBranchReference(document.getElementById("number-observation"), lesson) : null;
 const chapterFourObserver = lesson.chapterFourMemory ? mountChapterFour(document.getElementById("number-observation"),lesson) : null;
 const loadStoreObserver = lesson.memoryReference ? mountLoadStore(document.getElementById("number-observation"), lesson) : null;
-const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference && !lesson.memoryReference ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
+const encodingObserver = lesson.encodingMode ? mountEncoding(document.getElementById("number-observation"),lesson) : null;
+const loopDecodeObserver=lesson.loopTrace?mountLoopDecode(document.getElementById("number-observation"),lesson):null;
+const fetchObserver=lesson.fetchModel?mountFetchModel(document.getElementById("number-observation"),lesson):null;
+const pseudoObserver=lesson.inspectObject?mountPseudoLink(document.getElementById("number-observation"),lesson):null;
+const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference && !lesson.memoryReference && !lesson.encodingMode && !lesson.inspectObject && !lesson.fetchModel && !lesson.loopTrace ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
 const openingStep = lesson.referenceComposition && (machineLesson || instructionLesson || programStructure) ? createOpeningStepObserver(lesson.id) : null;
 const controller = createWorkbench(lesson, {
   messages: independentProgram ? {
@@ -75,7 +83,11 @@ const controller = createWorkbench(lesson, {
     openingStep?.(view);
     renderAdd?.(view);
     if (objectiveObserver(view)) return;
-    if (branchObserver) branchObserver(view);
+    if (loopDecodeObserver) loopDecodeObserver(view);
+    else if (fetchObserver) fetchObserver(view);
+    else if (pseudoObserver) pseudoObserver(view);
+    else if (encodingObserver) encodingObserver(view);
+    else if (branchObserver) branchObserver(view);
     else if (loadStoreObserver) loadStoreObserver(view);
     else if (chapterFourObserver) chapterFourObserver(view);
     else if (arithmeticObserver) arithmeticObserver(view);
