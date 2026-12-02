@@ -1,0 +1,40 @@
+--- original/tests/browser/chapter5-project-reference.spec.js
++++ published/tests/browser/chapter5-project-reference.spec.js
+@@ -3,7 +3,18 @@
+ import {readFile} from "node:fs/promises";
+ import {fillSource} from "./editor-helpers.js";
+ import {setTheme} from "./theme-control.js";
+-import {packagedRelease} from "./packaged-release.js";
++const publicBase=process.env.CHAPTER_SMOKE_BASE.replace(/\/$/,"");
++const exact="77915ffc8386e1ce5e24f1df84a3935e378e5079";
++test.beforeEach(async ({request})=>{
++ const response=await request.get(publicBase+"/release.json",{headers:{"Cache-Control":"no-cache"}});
++ expect(response.ok()).toBeTruthy();
++ const manifest=await response.json();
++ expect(manifest.commit).toBe(exact);
++ expect(manifest.files).toHaveLength(376);
++ console.log("V_PUBLISHED_RELEASE",JSON.stringify({commit:manifest.commit,id:manifest.id,files:manifest.files.length}));
++});
++async function packagedRelease(context){return {base:publicBase,close:async()=>context.setOffline(false)};}
++
+ import {readSourceZip} from "../../site/course/zip.js";
+ const route="/lessons/c-assembly-interoperability/";
+ const file=(folder,name)=>readFile(new URL("../../content/chapter-5/"+folder+"/"+name,import.meta.url),"utf8");
+@@ -14,7 +25,7 @@
+ const source=p=>p.locator("#source");
+ const badge=p=>p.locator("#state-badge");
+ const dest=p=>p.locator("[data-live-step=destination]");
+-async function open(p,key,base=""){await p.goto(base+route);await expect(picker(p)).toBeVisible();if(key)await selected(p,key).click();}
++async function open(p,key,base=publicBase){await p.goto(base+route);await expect(picker(p)).toBeVisible();if(key)await selected(p,key).click();}
+ async function choose(p,name,expected){await picker(p).selectOption(name);await expect(p.locator("#source-heading")).toHaveText(name);if(expected!==undefined)await expect(source(p)).toHaveValue(expected);}
+ async function pause(p){await expect(badge(p)).toHaveText("Paused",{timeout:45000});}
+ async function run(p,value){
+@@ -138,7 +149,7 @@
+ const aggregate=Object.fromEntries(await Promise.all(["start.s","record.c","memset.s"].map(async n=>[n,await file("aggregate-layout",n)])));
+ const stats=Object.fromEntries(await Promise.all(["start.s","stats.s"].map(async n=>[n,await file("stats-library",n)])));
+ const statsReference=await file("stats-library","stats-reference.s");
+-async function openNew(p,id,key){await p.goto("/lessons/"+id+"/");await expect(picker(p)).toBeVisible();if(key)await selected(p,key).click();}
++async function openNew(p,id,key){await p.goto(publicBase+"/lessons/"+id+"/");await expect(picker(p)).toBeVisible();if(key)await selected(p,key).click();}
+ async function runRegisters(p,expected){
+  const button=p.locator("#run");await button.scrollIntoViewIfNeeded();await button.press("Enter");await pause(p);
+  for(const [name,value] of Object.entries(expected))await expect(dest(p)).toContainText(name+" = "+value);
