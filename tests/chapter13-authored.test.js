@@ -46,12 +46,18 @@ test("13.2 optional decimal follow-up uses complete visible exact sum routine an
  assert.match(reference,/\.globl u32_decimal/);assert.match(reference,/remu t3,t0,t2\n    divu t0,t0,t2/);
  assert.match(reference,/sb zero,0\(t1\)/);assert.match(reference,/bnez t0,decimal_loop/);
  assert.doesNotMatch(reference,/beqz t0,decimal_finish/);
- const proposed=[["6","6",9],["0","0",9],["9","9",9],["10","10",8],["100","100",7],["2147483648","2147483648",0],["4294967295","4294967295",0]];
- assert.deepEqual(f.cases,proposed);
+ const arrays=["{-3,7,2}","{0}","{9}","{10}","{100}","{INT32_MAX,1}","{-1}"];
+ const numbers=[[-3,7,2],[0],[9],[10],[100],[2147483647,1],[-1]];
+ const proposed=numbers.map((values,i)=>{
+  const sum=BigInt.asUintN(32,values.reduce((total,v)=>total+BigInt(v),0n)).toString();
+  return [arrays[i],sum,sum,10-sum.length,"sum="+sum+"\n"];
+ });
+ assert.deepEqual(f.cases,proposed);assert.deepEqual(f.caseColumns,["Values array in main.c","RV32 sum","Expected decimal string","Returned pointer offset","Expected USB serial (not physically observed)"]);
  for(const [i,p] of Object.values(f.projects).entries()){
-  assert.deepEqual(p.files,p.exportFiles);assert.equal(p.physicalEvidence,"NOT TESTED");assert.equal(p.expectedSerial,"sum="+proposed[i][1]+"\n");
+  assert.deepEqual(p.files,p.exportFiles);assert.equal(p.physicalEvidence,"NOT TESTED");assert.equal(p.expectedSerial,proposed[i][4]);
   assert.deepEqual(p.files,["main.c","lab.S","CMakeLists.txt","build.sh","acquire.sh"]);
   const main=await load(p.folder+"/main.c");
+  assert.equal(main.match(/static const int32_t values\[\] =?\s*(\{[^}]+\})/)?.[1]??main.match(/values\[\]=(\{[^}]+\})/)?.[1],arrays[i]);
   assert.match(main,/char digits\[11\]/);assert.match(main,/char \*first=u32_decimal\(r,digits\)/);assert.match(main,/printf\("sum=%s\\n",first\)/);assert.doesNotMatch(main,/printf\("sum=.*%[duix]/);
   assert.equal(await load(p.folder+"/lab.S"),reference);
   for(const f of ["CMakeLists.txt","build.sh","acquire.sh"])assert.equal(await load(p.folder+"/"+f),await load("rv32-sum/"+f));
@@ -59,4 +65,22 @@ test("13.2 optional decimal follow-up uses complete visible exact sum routine an
  const fault=await readFile(new URL("./fixtures/chapter13/rv32-decimal-zero-fault.S",import.meta.url),"utf8");
  assert.equal(fault,reference.replace("    li t2,10\ndecimal_loop:","    li t2,10\n    beqz t0,decimal_finish\ndecimal_loop:").replace("    mv a0,t1\n    ret\n","decimal_finish:\n    mv a0,t1\n    ret\n"));
  assert.match(f.cpuDiagnostic.purpose,/never linked into or flashed/);
+});
+
+test("13.2 precise conceptual buffer and exposed current-source CPU checker stay separate from board build",async()=>{
+ const f=JSON.parse(await load("rv32-sum.json")).followUp,m=f.conceptualModel,checker=f.cpuChecker;
+ assert.match(f.experiment.task,/Open main.c. Change the values array to \{100\}/);
+ assert.match(f.experiment.task,/For the high-bit case use \{INT32_MAX,1\}; for the maximum unsigned case use \{-1\}/);
+ assert.match(m.label,/Conceptual calculation only/);assert.equal(m.inputUnsigned,100);
+ assert.deepEqual(m.initialTerminator,{index:10,byte:"0x00"});
+ assert.deepEqual(m.steps,[[10,0,9,"0x30"],[1,0,8,"0x30"],[0,1,7,"0x31"]]);
+ assert.deepEqual(m.buffer,[...Array(7).fill("not part of returned string"),"0x31","0x30","0x30","0x00"]);assert.equal(m.returnedIndex,7);
+ assert.deepEqual(m.zero,{writtenIndex:9,byte:"0x30",returnedIndex:9,string:"0"});assert.equal(m.fault.returnedIndex,10);assert.equal(m.fault.string,"");
+ assert.match(m.prefix,/Do not treat it as zeroed/);assert.match(m.fault.scope,/never a board build or flash action/);
+ const guide=await readFile(new URL("../"+checker.guide,import.meta.url),"utf8");assert.match(guide,/CPU-only/);assert.ok(guide.includes(checker.command));
+ assert.deepEqual(checker.files,["run-rv32-decimal.sh","rv32-decimal-cases.c","rv32-test.S","rv32-test.ld","rv32-decimal-zero-fault.S"].map(n=>"tests/fixtures/chapter13/"+n));
+ for(const path of checker.files){const text=await readFile(new URL("../"+path,import.meta.url),"utf8");assert.ok(text.trim());assert.ok(guide.includes(path.split("/").at(-1)));}
+ const runner=await readFile(new URL("../"+checker.files[0],import.meta.url),"utf8");assert.match(runner,/CURRENT_LAB_ASSEMBLY/);assert.match(runner,/sha256sum "\$correct"/);
+ assert.match(runner,/build reference "\$correct"/);assert.match(runner,/build repair "\$correct"/);assert.match(runner,/Actual \$1 FAILED/);
+ for(const project of Object.values(f.projects))assert.equal(project.files.length,5);
 });

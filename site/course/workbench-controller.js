@@ -3,6 +3,8 @@ import { branchSourceLine } from "./branch-observation.js";
 import { chapterStartLine } from "./arithmetic-observation.js";
 // Copyright © 2026 Christopher Snow
 import { Session } from "./session.js";
+import { runtimeRecovery } from "../runner-controls.mjs";
+import { lessonDraftKeys } from "./draft-keys.js";
 import { linkedInstruction } from "./debugging.js";
 import { DebuggerPanel } from "./debugger.js";
 import {
@@ -79,6 +81,12 @@ export function createWorkbench(
     try { independentAttempted = localStorage.getItem(attemptKey) === "1"; } catch {}
     $("broken-sum-task").textContent = initialContext.debugTask;
   }
+  // Stage B: only the actual complete Hello output configuration gets these
+  // policies. All other generated lessons and independent projects keep
+  // their existing cancellation and completion behavior.
+  let helloCompletionSaved = true;
+  const isHelloOutput = () => curriculum && lesson.id === "hello-world" &&
+    lesson.kind === "program" && lesson.referenceShell === "output";
   const isIndependent = () => curriculum && lesson.id === independentProgramId;
   const isChapterDraft = () => curriculum && Boolean(lesson.chapterDrafts);
   const supportsFolding = () => lesson.id === focusLessonId || (curriculum && lesson.foldSource);
@@ -92,6 +100,7 @@ export function createWorkbench(
   const mountEditor = () =>
     createSourceEditor($("source"), {
       language: lesson.language,
+      breakpoints: !isHelloOutput(),
       foldRegions: supportsFolding() ? text=>focusRegions(text, lesson.chapterResultLabel) : undefined,
       onFoldsChanged() {
         renderFoldingControls();
@@ -127,8 +136,8 @@ export function createWorkbench(
     });
   let source = mountEditor();
   let debuggerPanel = mountDebugger();
-  const key = () => `riscv-assembly-lab:${lesson.id}:${activity}:v2`;
-  const undoKey = () => `${key()}:previous`;
+  const key = () => lessonDraftKeys(lesson.id, activity).source;
+  const undoKey = () => lessonDraftKeys(lesson.id, activity).undo;
   const fixture = () =>
     activity === "challenge" ? lesson.challenge.cases[caseIndex] : {};
   const fingerprint = () => JSON.stringify([source.value, activity, caseIndex]);
@@ -150,10 +159,17 @@ export function createWorkbench(
     $("open-broken-sum").disabled = !independentAttempted || broken;
     $("broken-sum-availability").hidden = independentAttempted;
   }
+  function referenceActivityShell() {
+    if (!curriculum || !lesson.referenceComposition) return lesson.referenceShell;
+    if (isIndependent()) return activity === "broken-sum" ? "step" : "result";
+    if (isChapterDraft() && lesson.arithmeticMode && activity !== "explore")
+      return lesson.chapterDrafts[activity]?.startAtBranch ? "step" : "result";
+    return lesson.referenceShell;
+  }
   function updateChapterDraft() {
     const controls = $("chapter-draft-controls");
     if (!controls) return;
-    controls.hidden = !isChapterDraft();
+    controls.hidden = !isChapterDraft() || (lesson.referenceComposition && (lesson.referenceShell === "result" || lesson.arithmeticMode) && activity === "explore");
     if ($("chapter-manual-breakpoint")) $("chapter-manual-breakpoint").hidden = !isChapterDraft();
     if (!isChapterDraft()) return;
     const task = $("chapter-active-task");
@@ -388,28 +404,37 @@ export function createWorkbench(
         delete button.dataset.batchDisabled;
       }
     }
-    $("workbench").dataset.referencePaused=String(paused);
+    // The separate broken-sum activity teaches stepping, not the primary
+    // independent result check. Reuse the same approved step action row.
+    if (curriculum && lesson.referenceComposition && (isIndependent() || (isChapterDraft() && lesson.arithmeticMode))) {
+      const shell = referenceActivityShell();
+      $("workbench").dataset.referenceShell = shell;
+      $("workbench").dataset.referenceStart = shell === "step" ? (isIndependent() ? "step" : "debug") : "run";
+    }
+    const referenceStep = curriculum && $("workbench").dataset.referenceShell === "step";
+    $("workbench").dataset.referencePaused=String(Boolean(paused || stepInFlight));
     $("workbench").dataset.referenceActive=String(curriculum);
-    if($("workbench").dataset.referenceShell==="result")$("run").textContent=curriculum&&lesson.referenceShell==="result"?"Run to result":"Build & Run";
-    if(curriculum&&lesson.referenceShell==="step"){
-      const primary=paused||lesson.referenceStart==="step"?"step":"debug";
+    if($("workbench").dataset.referenceShell==="result")$("run").textContent=curriculum?"Run to result":"Build & Run";
+    else if(curriculum&&lesson.referenceComposition&&lesson.arithmeticMode)$("run").textContent="Build & Run";
+    if(referenceStep){
+      const primary=paused||stepInFlight||$("workbench").dataset.referenceStart==="step"?"step":"debug";
       for(const id of ["run","debug","step"])$(id).classList.toggle("primary",id===primary);
     } else if($("workbench").dataset.referenceShell){
       for(const id of ["run","debug","step"])$(id).classList.toggle("primary",id==="run");
     }
     $("run").disabled = busy || batch;
-    $("debug").disabled = busy || batch;
+    $("debug").disabled = isHelloOutput() || busy || batch;
     debuggerPanel.setBusy({ busy, paused, batch });
     lineNumbers();
-    // During a single chapter step keep the focused control in the tab order.
-    // The click guard still rejects a second command until the real pause.
-    const retainedStep = isChapterDraft() && stepInFlight && busy && !paused && !batch;
-    $("step").disabled = !retainedStep && ((busy && !paused) || batch);
+    // Preserve keyboard focus for initial reference stepping as well as a
+    // single step. The click guard rejects another command until a real pause.
+    const retainedStep = (isChapterDraft() || referenceStep) && stepInFlight && busy && !paused && !batch;
+    $("step").disabled = isHelloOutput() || (!retainedStep && ((busy && !paused) || batch));
     if(retainedStep)$("step").setAttribute("aria-disabled","true");
     else $("step").removeAttribute("aria-disabled");
-    $("step").textContent = paused || retainedStep ? "Step instruction" : "Start stepping";
+    $("step").textContent = paused || stepInFlight === "step" ? "Step instruction" : "Start stepping";
     $("continue").hidden = curriculum && !paused;
-    $("continue").disabled = !paused || batch;
+    $("continue").disabled = isHelloOutput() || !paused || batch;
     if (lesson.loopLabel) {
       const loop = linkedInstruction(builtInfo, lesson.loopLabel);
       const done = linkedInstruction(builtInfo, lesson.chapterResultLabel);
@@ -421,7 +446,7 @@ export function createWorkbench(
     source.readOnly = batch;
     if (isIndependent()) $("independent-breakpoint").disabled = busy || batch;
     if (isChapterDraft()) {
-      $("chapter-breakpoint").disabled = busy || batch || (lesson.referenceShell === "result" && resultRun && paused);
+      $("chapter-breakpoint").disabled = busy || batch || (referenceActivityShell() === "result" && resultRun && paused);
       if ($("chapter-start-breakpoint")) $("chapter-start-breakpoint").disabled = busy || batch;
     }
     if ($("prediction")) $("prediction").readOnly = busy || paused || batch;
@@ -438,6 +463,31 @@ export function createWorkbench(
       "use-reference",
     ])
       if ($(id)) $(id).disabled = batch;
+  }
+  function showHelloCompletion(current = false) {
+    if (!isHelloOutput()) return;
+    const check = $("opening-check-status");
+    if (!check) return;
+    check.textContent = !completion().includes(lesson.id) ? "" : current
+      ? `Practical check complete for this run · ${helloCompletionSaved ? "saved in this browser" : "tab only"}`
+      : `Previously completed · ${helloCompletionSaved ? "saved in this browser" : "tab only"}`;
+  }
+  function finishHelloOutput() {
+    if (!isHelloOutput() || builtFingerprint === null || fingerprint() !== builtFingerprint) return;
+    if (output === "Assembly works!\n") {
+      if (!completion().includes(lesson.id)) {
+        helloCompletionSaved = setComplete(lesson.id, true);
+        renderCompletion();
+      }
+      showHelloCompletion(true);
+    } else showHelloCompletion();
+    $("hello-next-edit").hidden = output === "Assembly works!\n" || output === "Hello, assembly!\n";
+    const finishedFingerprint = builtFingerprint;
+    requestAnimationFrame(() => {
+      if (isHelloOutput() && builtFingerprint === finishedFingerprint &&
+          fingerprint() === finishedFingerprint && $("state-badge").textContent === "Finished")
+        revealReferenceFeedback($("run"), $("hello-next-edit").hidden ? $("opening-check-status").textContent ? $("opening-check-status") : $("console") : $("hello-next-edit"), $("source-editor"));
+    });
   }
   function clearState(
     note = "Run your code to capture the actual register values.",
@@ -798,7 +848,7 @@ export function createWorkbench(
       busy = !paused;
       controls();
       status(
-        event.message,
+        isHelloOutput() && event.phase === "running" ? "Running your program…" : event.message,
         {
           loading: "Loading",
           building: "Building",
@@ -809,7 +859,7 @@ export function createWorkbench(
       publishView();
       // The worker sends its snapshot before the paused phase. Only reveal
       // after the latter has rendered real live values, not placeholder rows.
-      if (paused && curriculum && (lesson.referenceShell === "step" ||
+      if (paused && curriculum && ($("workbench").dataset.referenceShell === "step" ||
           (resultRun && resultReached && !resultRevealed))) {
         resultRevealed = resultReached;
         requestAnimationFrame(() => {
@@ -817,6 +867,7 @@ export function createWorkbench(
           const target = lesson.id === "add-inside-processor"
             ? $("add-immediate")?.hidden ? $("add-observation") : $("add-immediate")
             : document.querySelector("#number-step-summary:not([hidden])")
+              ?? document.querySelector("#chapter-live-step[data-opening-summary]:not([hidden]) [data-live-step=current]:not([hidden])")
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=destination]:not([hidden])")
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=current]")
               ?? $("number-observation");
@@ -945,7 +996,7 @@ export function createWorkbench(
               "Start stepping or Start debugging to observe this program’s registers.",
           );
         status(
-          lesson.target === "bare-metal"
+          isHelloOutput() ? "Run finished. Edit the message and build again." : lesson.target === "bare-metal"
             ? "Reached park. Inspect the bytes your program sent to the UART."
             : resultRun?(resultReached?(output.trim()?"Finished · console output available in Tools. Live register readings cleared.":"Finished · no console output. Live register readings cleared."):"Finished · result checkpoint not reached. No result observed."):(messages.programFinished ??
               "Program finished. Inspect Output, or start stepping to capture register observations."),
@@ -965,9 +1016,28 @@ export function createWorkbench(
       renderOutput();
       stale();
       publishView();
+      finishHelloOutput();
     } else if (event.type === "error") {
       stepInFlight=false;
       if (!event.runtimeLoad) recordIndependentAttempt();
+      if (event.runtimeLoad && previousRun && isHelloOutput()) {
+        // Restore only prior output identity, not the source or undo record:
+        // a learner may have edited while the submitted tools were loading.
+        ({ builtInfo, builtSource, builtFingerprint, output, serial } = previousRun);
+        busy = paused = false;
+        $("console").textContent = output;
+        $("serial").textContent = serial;
+        controls();
+        diagnostics(event.message, true);
+        status(builtSource === null
+          ? "Runner files could not be loaded. Your source is kept."
+          : "Earlier result restored. Run again to use your current source.",
+          builtSource === null ? "Could not start" : previousRun.badge, true);
+        stale();
+        publishView();
+        runtimeRecovery.open();
+        return;
+      }
       if (event.runtimeLoad && previousRun) {
         restoreReading(previousRun);
         diagnostics(event.message, true);
@@ -986,7 +1056,14 @@ export function createWorkbench(
       clearState("No completed register snapshot. Check the diagnostics.");
       diagnostics(event.message, true);
       status(resultRun && event.message.includes("No unique linked inspect_result")
-        ? event.message : feedback.errorStatus, "Error", true);
+        ? event.message : isHelloOutput() ? "See Build and execution messages below for the error." : feedback.errorStatus, "Error", true);
+      if (isHelloOutput()) {
+        const failedFingerprint = builtFingerprint;
+        requestAnimationFrame(() => {
+          if (builtFingerprint !== failedFingerprint || fingerprint() !== failedFingerprint || $("state-badge").textContent !== "Error") return;
+          revealReferenceFeedback($("run"), $("diagnostic-lines").querySelector(".diagnostic-link") ?? $("diagnostic-lines").firstElementChild, $("source-editor"));
+        });
+      }
       publishView();
     } else if (event.type === "stopped") {
       stepInFlight=false;
@@ -1012,6 +1089,11 @@ export function createWorkbench(
   } = {}) {
     resultRun=requireResult;resultReached=false;resultRevealed=false;
     previousRun = readingSnapshot();
+    if (isHelloOutput()) {
+      previousRun.badge = $("state-badge").textContent;
+      showHelloCompletion();
+      $("hello-next-edit").hidden = true;
+    }
     builtSource = code;
     builtFingerprint = fingerprint();
     initialFixture = test;
@@ -1044,6 +1126,10 @@ export function createWorkbench(
     clearState("Building and running your code…");
     controls();
     stale();
+    if (isHelloOutput()) {
+      workbench.inspect("output");
+      status("Preparing to build and run…", "Starting");
+    }
     await session.start({
       source: code,
       lesson,
@@ -1053,14 +1139,14 @@ export function createWorkbench(
       requiredResult:requireResult,
       breakpoints: requireResult?{symbols:[lesson.chapterResultLabel??resultLabel]}:selectedBreakpoints(),
       watches: debuggerPanel.getWatches(),
-    });
+    }, { showIntro: !isHelloOutput() });
     return captureRecord();
   }
   function renderOutput() {
     $("console").textContent =
       (lesson.kind === "program" ? output : learnerOutput(output)) ||
       (lesson.kind === "program"
-        ? "No console text from this program."
+        ? isHelloOutput() ? "(The program finished without console output.)" : "No console text from this program."
         : "No console text from your code. The state report is in the serial log.");
   }
   function captureRecord(error = null) {
@@ -1111,13 +1197,16 @@ export function createWorkbench(
     );
     stale();
   }
-  function startRun(debug = false, startAtBreakpoint = false, requireResult = false) {
-    if (batch) return;
+  function startRun(debug = false, startAtBreakpoint = false, requireResult = false, retainStepFocus = false) {
+    if (batch || (isHelloOutput() && debug)) return;
     if (busy && !paused) return;
     cancelExecution();
+    if (retainStepFocus) stepInFlight = "start";
     runOnce({ debug, startAtBreakpoint, requireResult }).catch(() => {});
   }
-  $("run").addEventListener("click", () => curriculum&&lesson.referenceShell==="result"?startRun(true,true,true):startRun());
+  // The independent broken-sum draft has a Step shell, but its optional
+  // Tools Run to result must still resolve the actual inspect_result label.
+  $("run").addEventListener("click", () => curriculum&&(isIndependent()||referenceActivityShell()==="result")?startRun(true,true,true):startRun());
   $("debug").addEventListener("click", () => {
     if (!isChapterDraft() && !["program-structure", "add-inside-processor", focusLessonId, independentProgramId].includes(lesson.id)) workbench.inspect("debugger");
     startRun(true, true);
@@ -1125,13 +1214,13 @@ export function createWorkbench(
   $("step").addEventListener("click", () => {
     if(batch || (busy&&!paused))return;
     if (paused) {
-      stepInFlight=isChapterDraft();
+      stepInFlight=(isChapterDraft() || (curriculum && $("workbench").dataset.referenceShell === "step")) ? "step" : false;
       busy = true;
       paused = false;
       controls();
       status("Executing one machine instruction…", "Running");
       session.step();
-    } else startRun(true);
+    } else startRun(true,false,false,curriculum && $("workbench").dataset.referenceShell === "step");
   });
   $("continue").addEventListener("click", () => {
     if (paused) {
@@ -1190,12 +1279,16 @@ export function createWorkbench(
       renderFoldingControls();
     });
   function onSourceChange() {
+    showHelloCompletion();
     clearIndependentCompletion();
     if (supportsFolding()) {
       source.setFolds([]);
       $("source-fold-status").textContent = "";
     }
-    if (busy || paused) {
+    // Hello's submitted full program may finish while a newer draft is
+    // edited. The existing fingerprint marks its output stale and prevents
+    // automatic completion for the newer source. Debugger lessons stop as before.
+    if ((busy || paused) && !isHelloOutput()) {
       session.stop();
       activeLine = null;
     }
@@ -1232,9 +1325,9 @@ export function createWorkbench(
   document.addEventListener("keydown", (event) => {
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
       event.preventDefault();
-      const referenceStep = curriculum && lesson.referenceShell === "step";
+      const referenceStep = curriculum && $("workbench").dataset.referenceShell === "step";
       const action = referenceStep
-        ? paused || lesson.referenceStart === "step" ? "step" : "debug"
+        ? paused || $("workbench").dataset.referenceStart === "step" ? "step" : "debug"
         : ["meet-the-machine", "source-to-machine", focusLessonId].includes(lesson.id) ? "step" : "run";
       $(action).click();
     }
@@ -1421,7 +1514,7 @@ export function createWorkbench(
       updateChapterDraft();
       clearState();
       completeSource();
-      status(isChapterDraft() ? draftLabel()+ (lesson.referenceShell === "result" ? " draft opened. Choose Run to result." : " draft opened. Start debugging at the selected breakpoint.") : next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
+      status(isChapterDraft() ? draftLabel()+ (referenceActivityShell() === "result" ? " draft opened. Choose Run to result." : " draft opened. Start debugging at the selected breakpoint.") : next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
       controls();
     });
     source.focus();
@@ -1431,7 +1524,7 @@ export function createWorkbench(
     if (isIndependent()) session.setBreakpoints(selectedBreakpoints());
   });
   $("chapter-breakpoint")?.addEventListener("change", () => {
-    if (isChapterDraft()) { if (!resultRun || lesson.referenceShell !== "result") session.setBreakpoints(selectedBreakpoints()); publishView(); }
+    if (isChapterDraft()) { if (!resultRun || referenceActivityShell() !== "result") session.setBreakpoints(selectedBreakpoints()); publishView(); }
   });
   $("chapter-start-breakpoint")?.addEventListener("change", () => {
     if (isChapterDraft()) { session.setBreakpoints(selectedBreakpoints()); publishView(); }
@@ -1441,6 +1534,7 @@ export function createWorkbench(
   $("open-broken-sum")?.addEventListener("click", () => switchIndependentDraft("broken-sum"));
   $("return-independent-draft")?.addEventListener("click", () => switchIndependentDraft("explore"));
   $("restore").addEventListener("click", () => {
+    showHelloCompletion();
     cancelExecution();
     debuggerPanel.sourceChanged();
     const fallback = draftStarter();
@@ -1580,7 +1674,14 @@ export function createWorkbench(
       );
     }
   });
-  if (curriculum) {
+  if (isHelloOutput()) {
+    if (completion().includes(lesson.id)) showHelloCompletion();
+    // The actual automatic completion is driven only by the done branch.
+    if ($("lesson-complete")) {
+      $("lesson-complete").checked = completion().includes(lesson.id);
+      $("lesson-complete").disabled = true;
+    }
+  } else if (curriculum) {
     $("lesson-complete").checked = completion().includes(lesson.id);
     $("lesson-complete").addEventListener("change", () => {
       const saved = setComplete(lesson.id, $("lesson-complete").checked);
@@ -1605,6 +1706,7 @@ export function createWorkbench(
   status(
     curriculum && lesson.referenceShell === "result" ? "Ready. Run to result to build and pause at inspect_result."
       : curriculum && lesson.referenceShell === "step" ? `Ready. ${lesson.referenceStart === "step" ? "Start stepping" : "Start debugging"} to observe the real CPU.`
+      : isHelloOutput() ? "Ready to build. Choose Build & Run to execute your program."
       : messages.ready ?? "Ready. Build and run locally, or start stepping through real machine instructions.",
   );
 
@@ -1725,10 +1827,13 @@ export function createWorkbench(
       pins: [...debuggerPanel.pins],
       caseRecords: [...caseRecords],
       tabDrafts: [...tabDrafts],
+      diagnosticText: $("diagnostic-lines").textContent,
+      displayedOutput: $("console").textContent,
     };
   }
   function restoreReading(value) {
     if (!value) return;
+    showHelloCompletion();
     cancelExecution();
     curriculum = value.curriculum;
     lessonSession = value.lessonSession;
@@ -1781,9 +1886,18 @@ export function createWorkbench(
     }
     renderOutput();
     $("serial").textContent = serial || "Not started yet.";
+    if (isHelloOutput()) {
+      // Preserve the current reading rather than manufacturing a finished
+      // message for a never-started or failed build.
+      $("console").textContent = value.displayedOutput;
+      saveDraft();
+      updateRestoreLabel();
+      workbench.inspect("output");
+      if (value.diagnosticText) diagnostics(value.diagnosticText);
+    }
     stale();
     publishView();
-    if (builtInfo)
+    if (builtInfo || (isHelloOutput() && builtSource !== null))
       status(
         "Earlier result restored. Build & Run to check this course version.",
         "Earlier result",

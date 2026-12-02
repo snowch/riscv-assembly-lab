@@ -105,9 +105,19 @@ export function mountProjects(
       document.querySelector(".intro h1").textContent = inLesson
         ? lesson.title
         : project.name;
-      document.querySelector(".intro > p").textContent = inLesson
-        ? lesson.summary
-        : type.description;
+      const intro = document.querySelector(".intro");
+      let description = intro.querySelector(":scope > p");
+      // Composed reference lessons explain the task beside the editor rather
+      // than duplicating the lesson summary under its title. Project mode
+      // still needs its own description; preserve both views on return.
+      if (!description) {
+        description = document.createElement("p");
+        description.className = "project-intro-description";
+        intro.append(description);
+      }
+      description.textContent = inLesson ? lesson.summary : type.description;
+      if (description.classList.contains("project-intro-description"))
+        description.hidden = inLesson;
     }
     $("lesson-setup-note").hidden = !inLesson;
     $("delete-project").disabled = inLesson;
@@ -347,12 +357,24 @@ export function mountProjects(
         copy.messages.setupFailed + " " + error.message;
     }
   });
-  for (const dialog of [$("new-project-dialog"), $("import-project-dialog")]) {
+  const importDialog = $("import-project-dialog");
+  function closeImportDialog() {
+    importDialog.close();
+    // Restore focus while dismissing the modal, not in the queued native
+    // close event: a subsequent source edit must keep its own focus.
+    document.querySelector(".project-actions > summary").focus({ preventScroll: true });
+  }
+  for (const dialog of [$("new-project-dialog"), importDialog]) {
     dialog.addEventListener("keydown", (event) => event.stopPropagation());
     dialog
       .querySelector("[data-close-dialog]")
-      .addEventListener("click", () => dialog.close());
+      .addEventListener("click", () =>
+        dialog === importDialog ? closeImportDialog() : dialog.close());
   }
+  importDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeImportDialog();
+  });
   function newDescription() {
     $("new-project-description").textContent = copy.projectTypes.find(
       (type) => type.id === $("new-project-kind").value,
@@ -434,7 +456,7 @@ export function mountProjects(
       );
       add(imported, copy.messages.imported);
       pendingImport = null;
-      $("import-project-dialog").close();
+      closeImportDialog();
     } catch (error) {
       $("import-error").textContent = error.message;
     }
@@ -524,6 +546,9 @@ export function mountProjects(
       if (!menu.contains(event.target)) menu.open = false;
   });
   for (const menu of projectMenus) {
+    // Native exclusive details close the preceding menu synchronously,
+    // before asynchronous/coalesced toggle events can observe two open menus.
+    menu.setAttribute("name", "project-disclosure");
     menu.addEventListener("toggle", () => {
       if (menu.open)
         for (const other of projectMenus)
@@ -542,11 +567,6 @@ export function mountProjects(
         if (menu.id !== "project-setup") menu.open = false;
       });
   }
-  $("import-project-dialog").addEventListener("close", () =>
-    document
-      .querySelector(".project-actions > summary")
-      .focus({ preventScroll: true }),
-  );
   $("project-name").addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
       event.preventDefault();

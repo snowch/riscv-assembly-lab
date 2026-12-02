@@ -1,4 +1,5 @@
 // Copyright © 2026 Christopher Snow
+import {startChapterActivity,chooseChapterBreakpoint} from "./chapter2-actions.js";
 import { expect, test } from "@playwright/test";
 import { fillSource } from "./editor-helpers.js";
 import { setTheme } from "./theme-control.js";
@@ -32,7 +33,7 @@ async function capture(page, info, stage) {
         const node = bounds(".branch-node");
         const taken = bounds("#branch-taken");
         const fall = bounds("#branch-fall-through");
-        const live = bounds("#chapter-live-step-heading");
+        const live = bounds("#chapter-live-step");
         const toolbar = bounds(".build-toolbar");
         const summary = bounds("#branch-result-heading");
         return {
@@ -54,7 +55,7 @@ async function capture(page, info, stage) {
         expect(layout.liveGap).toBeGreaterThanOrEqual(0);
         expect(layout.liveGap).toBeLessThanOrEqual(180);
       }
-      if (width <= 768 && layout.resultGap !== null) expect(layout.resultGap).toBeLessThan(160);
+      if (layout.resultGap !== null) expect(Math.abs(layout.liveGap)).toBeLessThanOrEqual(16);
       console.log(`loop ${stage} ${width} ${theme} ${JSON.stringify(layout)}`);
       await page.screenshot({path: `.artifacts/chapter2-loop-${stage}-${width}-${theme}.png`, fullPage: true});
     }
@@ -65,7 +66,7 @@ test("2.11 actual repeated branch steps, counter, accumulator and read-only hist
   test.setTimeout(180000);
   await page.goto("/lessons/loop-sum/");
   await expect(el(page, "focus-source")).toHaveAttribute("aria-pressed", "false");
-  await el(page, "debug").press("Enter");
+  await startChapterActivity(page);
   await visit(page, 1, 1, 0);
   await expect(el(page, "loop-source-line")).toHaveText("Linked source line 9");
   const loopPC = await el(page, "branch-current-pc").textContent();
@@ -110,7 +111,7 @@ test("2.11 actual repeated branch steps, counter, accumulator and read-only hist
   await el(page, "loop-history-next").press("Enter");
   await expect(el(page, "loop-visit")).toHaveText("Captured visit 2 · History");
   await finish(page);
-  await el(page, "debug").press("Enter");
+  await startChapterActivity(page);
   await visit(page, 1, 1, 0);
   await expect(el(page, "loop-history-previous")).toHaveAttribute("aria-disabled", "true");
 });
@@ -120,7 +121,7 @@ test("same-PC visits remain distinct, and editing, undo and fresh execution clea
   const starter = await el(page, "source").inputValue();
   const self = starter.replace("blt t0, t1, done", "beq x0, x0, loop");
   await fillSource(page, self);
-  await el(page, "debug").click();
+  await startChapterActivity(page);
   await visit(page, 1, 1, 0);
   const pc = await el(page, "branch-current-pc").textContent();
   await el(page, "step").press("Enter");
@@ -141,7 +142,7 @@ test("same-PC visits remain distinct, and editing, undo and fresh execution clea
   await expect(el(page, "source")).toHaveValue(starter);
   await el(page, "restore").click();
   await expect(el(page, "source")).toHaveValue(self);
-  await el(page, "debug").click();
+  await startChapterActivity(page);
   await visit(page, 1, 1, 0);
 });
 
@@ -153,11 +154,11 @@ test("wrong zero-input loop can be stopped and the repaired draft exits across f
   const wrong = await el(page, "source").inputValue();
   await expect(el(page, "source")).toHaveValue(starter.replace("blt", "bge"));
   await fillSource(page, input(wrong, 0));
-  await el(page, "debug").click();
+  await startChapterActivity(page);
   await visit(page, 1, 1, 0);
   await el(page, "continue").click();
   await visit(page, 2, 2, 1);
-  await el(page, "chapter-breakpoint").check();
+  await chooseChapterBreakpoint(page,"chapter-breakpoint");
   await el(page, "continue").click();
   await expect(el(page, "state-badge")).toHaveText("Running", pausing);
   await el(page, "stop").click();
@@ -168,8 +169,8 @@ test("wrong zero-input loop can be stopped and the repaired draft exits across f
 
   const fixed = wrong.replace("bge", "blt");
   await fillSource(page, input(fixed, 0));
-  await el(page, "chapter-start-breakpoint").check();
-  await el(page, "debug").click();
+  await chooseChapterBreakpoint(page,"chapter-start-breakpoint");
+  await startChapterActivity(page);
   await visit(page, 1, 1, 0);
   await el(page, "step").click();
   await expect(el(page, "branch-result-signed")).toHaveText("0", pausing);
@@ -178,8 +179,8 @@ test("wrong zero-input loop can be stopped and the repaired draft exits across f
 
   for (const [n, sum] of [[1, 1], [4, 10], [10, 55]]) {
     await fillSource(page, input(fixed, n));
-    await el(page, "chapter-breakpoint").check();
-    await el(page, "debug").click();
+    await chooseChapterBreakpoint(page,"chapter-breakpoint");
+    await startChapterActivity(page);
     await expect(el(page, "branch-result-signed")).toHaveText(String(sum), pausing);
     await expect(el(page, "branch-result-path")).toHaveText("No loop visit was captured in this run.");
     await expect(el(page, "loop-history")).toBeHidden();

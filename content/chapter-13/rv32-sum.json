@@ -113,49 +113,65 @@
       "The SDK C adapter uses printf with %s only to transport the converted bytes. A buffer pointer remains valid while the caller main stays in scope."
     ],
     "experiment": {
-      "task": "Build the complete visible decimal variant and change the sum values (0, 9, 10, 100, high-bit and maximum unsigned). Use actual independent RV32 caller to verify exact returned pointer, digits/NUL, surrounding guards and ABI. Compare quotient/remainder and explain why the first pointer is 10 minus the digit length.",
-      "hint": "Expected USB serial text is not physically observed. Try the separate CPU-only zero-loop diagnostic, then restore the mandatory first iteration; never build or flash defective board firmware."
+      "task": "Open main.c. Change the values array to {100}, then build the complete project. Predict the string and where its first digit lies in digits[11]. In lab.S, inspect u32_decimal: each REMU finds the next digit, DIVU removes it from the remaining number, and SB writes the ASCII digit one byte farther left. The returned pointer is digits + (10 − number of digits). For the high-bit case use {INT32_MAX,1}; for the maximum unsigned case use {-1}. The sum wraps modulo 2^32; neither case is a signed decimal conversion.",
+      "hint": "Build/export the exact five visible firmware files and compare the expected serial text, not a physical observation. No flash required. Run the separate CPU-only checker on your current lab.S using the exposed host workflow; the faulty diagnostic never enters a board build or flash action."
     },
     "caseColumns": [
+      "Values array in main.c",
       "RV32 sum",
-      "Expected decimal",
-      "Returned pointer offset"
+      "Expected decimal string",
+      "Returned pointer offset",
+      "Expected USB serial (not physically observed)"
     ],
     "cases": [
       [
+        "{-3,7,2}",
         "6",
         "6",
-        9
+        9,
+        "sum=6\n"
       ],
       [
+        "{0}",
         "0",
         "0",
-        9
+        9,
+        "sum=0\n"
       ],
       [
+        "{9}",
         "9",
         "9",
-        9
+        9,
+        "sum=9\n"
       ],
       [
+        "{10}",
         "10",
         "10",
-        8
+        8,
+        "sum=10\n"
       ],
       [
+        "{100}",
         "100",
         "100",
-        7
+        7,
+        "sum=100\n"
       ],
       [
+        "{INT32_MAX,1}",
         "2147483648",
         "2147483648",
-        0
+        0,
+        "sum=2147483648\n"
       ],
       [
+        "{-1}",
         "4294967295",
         "4294967295",
-        0
+        0,
+        "sum=4294967295\n"
       ]
     ],
     "projects": {
@@ -361,6 +377,87 @@
       "purpose": "CPU-only exact missing first loop for zero; never linked into or flashed as board firmware",
       "caller": "tests/fixtures/chapter13/rv32-decimal-cases.c"
     },
-    "gate": "Optional within existing 13.2, no learner activation or new controller. Actual build/CPU checks, C independent qualification and A current-source build/export/UX, no physical claims."
+    "gate": "Optional within existing 13.2, no learner activation or new controller. Actual build/CPU checks, C independent qualification and A current-source build/export/UX, no physical claims.",
+    "conceptualModel": {
+      "title": "Conceptual decimal buffer for 100",
+      "label": "Conceptual calculation only — not actual device, CPU trace or measured timing",
+      "inputUnsigned": 100,
+      "initialTerminator": {
+        "index": 10,
+        "byte": "0x00"
+      },
+      "columns": [
+        "Quotient",
+        "Remainder",
+        "Index",
+        "Written ASCII byte"
+      ],
+      "steps": [
+        [
+          10,
+          0,
+          9,
+          "0x30"
+        ],
+        [
+          1,
+          0,
+          8,
+          "0x30"
+        ],
+        [
+          0,
+          1,
+          7,
+          "0x31"
+        ]
+      ],
+      "buffer": [
+        "not part of returned string",
+        "not part of returned string",
+        "not part of returned string",
+        "not part of returned string",
+        "not part of returned string",
+        "not part of returned string",
+        "not part of returned string",
+        "0x31",
+        "0x30",
+        "0x30",
+        "0x00"
+      ],
+      "returnedIndex": 7,
+      "zero": {
+        "writtenIndex": 9,
+        "byte": "0x30",
+        "returnedIndex": 9,
+        "string": "0"
+      },
+      "fault": {
+        "returnedIndex": 10,
+        "string": "",
+        "scope": "Separate CPU-only diagnostic; incorrect empty string, never a board build or flash action."
+      },
+      "prefix": "Uninitialized prefix is not part of returned string. Do not treat it as zeroed."
+    },
+    "cpuChecker": {
+      "title": "Check your actual RV32 assembly on the host (CPU only)",
+      "guide": "content/chapter-13/rv32-decimal-cpu-checker.md",
+      "files": [
+        "tests/fixtures/chapter13/run-rv32-decimal.sh",
+        "tests/fixtures/chapter13/rv32-decimal-cases.c",
+        "tests/fixtures/chapter13/rv32-test.S",
+        "tests/fixtures/chapter13/rv32-test.ld",
+        "tests/fixtures/chapter13/rv32-decimal-zero-fault.S"
+      ],
+      "prerequisites": [
+        "Linux host with Bash, GNU coreutils (timeout, realpath, sha256sum) and writable output folder",
+        "Pinned Pico RISC-V GCC16.1.0 toolchain with bin/riscv32-pico-elf-gcc",
+        "QEMU system RV32 executable, verified version 10.0.13; virt machine, not RP2350"
+      ],
+      "command": "bash run-rv32-decimal.sh \"$TOOLCHAIN\" \"$QEMU_SYSTEM_RISCV32\" \"$NEW_OUTPUT_DIR\" \"$PROJECT_DIR/lab.S\"",
+      "expectedSuccess": "Actual current assembly PASS; separate wrong zero-loop FAIL status 1 (expected), actual fault observation PASS; actual complete repair PASS",
+      "failure": "Unexpected failure/timeout is reported with nonzero host exit status; do not interpret it as a successful check.",
+      "scope": "Separate CPU-only sources/download; do not add to the five firmware files or link/flash checker binaries. No SDK USB/board transport or physical observations."
+    }
   }
 }

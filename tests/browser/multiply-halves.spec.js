@@ -1,4 +1,5 @@
 // Copyright © 2026 Christopher Snow
+import {startChapterActivity,chooseChapterBreakpoint} from "./chapter2-actions.js";
 import { expect, test } from "@playwright/test";
 import { fillSource, openTools } from "./editor-helpers.js";
 import { setTheme } from "./theme-control.js";
@@ -12,7 +13,7 @@ const pause = {timeout: 45000};
 const inputs = (source, a, b) => source.replace(/li t0,[^\n]+/, "li t0," + a).replace(/li t1,[^\n]+/, "li t1," + b);
 
 async function start(page) {
-  await el(page, "debug").press("Enter");
+  await startChapterActivity(page);
   await expect(el(page, "state-badge")).toHaveText("Paused", pause);
 }
 async function step(page) {
@@ -34,7 +35,7 @@ async function capture(page, info, stage) {
       const geometry = await page.evaluate(() => {
         const box = selector => document.querySelector(selector).getBoundingClientRect();
         const toolbar = box(".build-toolbar");
-        const live = box("#chapter-live-step-heading");
+        const live = box("#chapter-live-step");
         const result = box("#arithmetic-result-heading");
         const product = box("#multiply-evidence-heading");
         const summary = box("#chapter-live-step");
@@ -61,7 +62,7 @@ async function capture(page, info, stage) {
       if (width <= 768) {
         expect(geometry.liveGap).not.toBeNull();
         expect(geometry.liveGap).toBeGreaterThanOrEqual(0);
-        expect(geometry.liveGap).toBeLessThan(180);
+        expect(geometry.liveGap).toBeLessThanOrEqual(16);
         if (stage === "result" || stage === "high-bit") {
           expect(geometry.detailGap).not.toBeNull();
           expect(geometry.detailGap).toBeGreaterThanOrEqual(0);
@@ -129,7 +130,7 @@ test("2.12 shows actual high and low halves incrementally, including a high-bit 
   await expect(el(page, "multiply-evidence")).toBeHidden();
   for (const op of ops) await seeHalves(page, op, "—");
   await expect(productLink(page)).toBeHidden();
-  await el(page, "chapter-breakpoint").check();
+  await chooseChapterBreakpoint(page,"chapter-breakpoint");
   await start(page);
   await expect(result(page, "t4")).toHaveText(hex(2n));
   await expect(el(page, "multiply-evidence")).toBeHidden();
@@ -172,7 +173,7 @@ test("2.12 planted high and word instructions fail distinct real inputs and can 
   await seeHalves(page, "mulw", "—");
   await finish(page);
 
-  await el(page, "chapter-breakpoint").check();
+  await chooseChapterBreakpoint(page,"chapter-breakpoint");
   await fillSource(page, inputs(wrong, "0x100000001", "3"));
   await start(page);
   await expect(result(page, "t6")).toHaveText(hex(0x300000003n));

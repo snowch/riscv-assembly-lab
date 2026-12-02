@@ -1,4 +1,5 @@
 // Copyright © 2026 Christopher Snow
+import {startChapterActivity,chooseChapterBreakpoint} from "./chapter2-actions.js";
 import {expect,test} from "@playwright/test";
 import {readFile} from "node:fs/promises";
 import {fillSource,openTools} from "./editor-helpers.js";
@@ -10,7 +11,7 @@ const reg=(page,name,reading="unsigned")=>page.locator(`[data-result-register="$
 const draft=(page,name)=>page.locator(`[data-chapter-draft="${name}"]`).first();
 const pause={timeout:45000};
 async function start(page){
-  await el(page,"debug").press("Enter");
+  await startChapterActivity(page);
   await expect(el(page,"state-badge")).toHaveText("Paused",pause);
 }
 async function result(page,input,count){
@@ -31,7 +32,7 @@ async function capture(page,info,stage){
       await setTheme(page,theme);
       const geometry=await page.evaluate(()=>{
         const box=s=>document.querySelector(s).getBoundingClientRect();
-        const toolbar=box(".build-toolbar"),summary=box("#chapter-live-step-heading"),result=box("#arithmetic-result-heading");
+        const toolbar=box(".build-toolbar"),summary=box("#chapter-live-step"),result=box("#arithmetic-result-heading");
         const values=[...document.querySelectorAll("[data-result-register] [data-read=hex]")];
         return {overflow:document.documentElement.scrollWidth>innerWidth,
           readable:values.every(v=>!v.getClientRects().length||v.getBoundingClientRect().right<=v.parentElement.getBoundingClientRect().right),
@@ -41,10 +42,10 @@ async function capture(page,info,stage){
       expect(geometry.overflow).toBe(false);
       expect(geometry.readable).toBe(true);
       if(width<=768 && ["branch","result","repaired-max"].includes(stage)){
-        const gap=stage==="branch"?geometry.liveGap:geometry.resultGap;
+        const gap=geometry.liveGap;
         expect(gap).not.toBeNull();
         expect(gap).toBeGreaterThanOrEqual(0);
-        expect(gap).toBeLessThan(180);
+        expect(gap).toBeLessThanOrEqual(16);
       }
       await page.screenshot({path:`.artifacts/chapter2-digits-${stage}-${width}-${theme}.png`,fullPage:true});
     }
@@ -58,7 +59,7 @@ test("independent editable scaffold, alternative loop, reference visits, separat
   await expect(el(page,"editor-context")).toHaveText("Your digit counter");
   await expect(el(page,"chapter-breakpoint")).toBeChecked();
   await expect(el(page,"focus-source")).toHaveAttribute("aria-pressed","false");
-  await expect(page.getByRole("region",{name:"Try it"})).toContainText("Initialize every algorithm register");
+  await expect(page.locator(".reference-first-action")).toContainText("Initialize every algorithm register");
   const hints=page.locator(".algorithm-hints details");
   await expect(hints).toHaveCount(3);
   await capture(page,info,"scaffold");
@@ -165,7 +166,7 @@ test("actual zero boundary, unsigned high-bit failure, repair, and cancellation 
   await expect(reg(page,"t2")).not.toHaveText("20");
   await finish(page);
   await fillSource(page,reference.replace("bne t1,x0,count_digits","jal x0,count_digits"));
-  await el(page,"debug").click();
+  await startChapterActivity(page);
   await expect(el(page,"state-badge")).toHaveText("Running",pause);
   await el(page,"stop").click();
   await expect(el(page,"state-badge")).toHaveText("Stopped",pause);
