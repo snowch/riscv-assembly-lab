@@ -1,0 +1,15 @@
+BASELINE d_one_neg_zero {"actual":["0x7ff0000000000000","0x7ff0000000000000","0x0000000000000008","0x0000000000000000"],"expected":["0xfff0000000000000","0xfff0000000000000","0x0000000000000008","0x0000000000000000"]}
+BASELINE d_zero_zero {"actual":["0x7ff0000000000000","0x7ff0000000000000","0x0000000000000008","0x0000000000000000"],"expected":["0x7ff8000000000000","0x7ff8000000000000","0x0000000000000010","0x0000000000000000"]}
+BASELINE s_one_neg_zero did not reach result unreachable
+file:///workspace/riscv-fp-representation/site/vendor/runtime/riscv_emu_rust_wasm.js:491
+        throw new Error(getStringFromWasm0(arg0, arg1));
+              ^
+
+Error: attempted to take ownership of Rust value while it was borrowed
+    at imports.wbg.__wbindgen_throw (file:///workspace/riscv-fp-representation/site/vendor/runtime/riscv_emu_rust_wasm.js:491:15)
+    at riscv_emu_rust_wasm.wasm.wasm_bindgen::throw_str::hdd6e8ea4068d494b (wasm://wasm/riscv_emu_rust_wasm.wasm-0010e2fa:wasm-function[553]:0x342be)
+    at riscv_emu_rust_wasm.wasm.__wbg_wasmriscv_free (wasm://wasm/riscv_emu_rust_wasm.wasm-0010e2fa:wasm-function[58]:0x19725)
+    at WasmRiscv.free (file:///workspace/riscv-fp-representation/site/vendor/runtime/riscv_emu_rust_wasm.js:176:14)
+    at file:///workspace/riscv-fp-representation/tools/check-fp-division.js:78:17
+
+Node.js v24.22.3

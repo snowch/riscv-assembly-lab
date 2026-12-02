@@ -144,8 +144,9 @@ test("complete ADD, real state and separately controlled conceptual model",async
   const actualPC=await field(page,"current-pc").textContent();
   const oldT2=await field(page,"before-t2").textContent();
   await expect(field(page,"stage-label")).toHaveText("1 of 4 · Decode");
-  await expect(page.getByRole("region",{name:"Try it"})).toContainText("Predict the value t2 will contain after ADD. Step instruction once and compare your prediction with the observed ADD result. Open Full PC and before/after registers for the detailed table.");
-  await expect(page.getByRole("region",{name:"Try it"})).toContainText("Choose Continue to finish before changing the source.");
+  await expect(page.locator(".reference-first-action")).toContainText("Predict t2, then Step instruction once and compare the actual sum.");
+  await expect(page.locator("#add-register-details > summary")).toHaveText("Full PC and before/after registers");
+  await expect(page.locator("main")).toContainText("Choose Continue to finish before changing the source.");
   await expect(page.locator("#experiment")).toContainText("Compare the actual result with 24, then choose Continue to finish.");
   if(info.project.name==="desktop"){
     await capture(page,"before");

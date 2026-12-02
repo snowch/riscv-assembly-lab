@@ -78,28 +78,6 @@
 .reference-workbench .compact-low{font-size:.75rem;margin-top:2px;}
 .compact-reference-scratch .scratch-row-label:empty{display:none;}
 .compact-reference-scratch #scratch-unsigned-sum{margin:0;}
-/* Output-only configuration uses the same source/action/feedback hierarchy.
-   Existing Hello controller retains its exact draft key and practical check. */
-.reference-output-shell{
-  display:grid;gap:0;border:1px solid var(--border);border-radius:10px;background:var(--surface);overflow:clip;
-  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;
-}
-.reference-output-shell .panel{border:0;border-radius:0;box-shadow:none;}
-.reference-output-shell .editor-panel{border-right:1px solid var(--border);}
-.reference-output-shell .editor{height:360px;min-height:220px;resize:vertical;}
-.reference-output-shell .build-toolbar{border-top:1px solid var(--border);padding:8px;margin:0;position:static;}
-.reference-output-shell .run-actions{padding:0;display:flex;gap:4px;flex-wrap:wrap;}
-.reference-output-shell .run-actions button{flex:none;width:auto;min-height:40px;font-size:.8rem;}
-.reference-output-shell .shortcut{font-size:.72rem;width:auto;}
-.reference-output-shell #run-status{font-size:.8rem;margin:4px 0;}
-.reference-output-shell .run-panel .panel-heading{padding:8px;min-height:40px;}
-.reference-output-shell .run-panel .panel-heading h2{font-size:1rem;}
-.reference-output-shell .console-wrap{margin:0 8px 8px;}
-.reference-output-shell #console{min-height:100px;}
-@media(max-width:950px){
-  .reference-output-shell{grid-template-columns:minmax(0,1fr);}
-  .reference-output-shell .editor-panel{border-right:0;border-bottom:1px solid var(--border);}
-}
 
 .reference-workbench .build-toolbar #step-location:empty {display:none;}
 .reference-workbench .build-toolbar #step-location {font-size:.75rem;margin:0;}
@@ -134,3 +112,84 @@
   .reference-workbench #chapter-live-step .live-step-last:has([data-live-step="last"]:not([hidden])){border-inline-start:3px solid var(--accent);padding-inline-start:.45rem;margin:.35rem 0;}
   .reference-workbench #chapter-live-step a{display:inline-flex;align-items:center;min-height:44px;font-size:.85rem;}
 }
+
+/* Output-only common reference: same source/action/observation structure, no
+   default debugger, project or duplicate code panels. The common controller's
+   optional DOM stays outside the visible beginner workspace. */
+.reference-workbench[data-reference-shell="output"] .workspace {
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+}
+.reference-workbench[data-reference-shell="output"] :is(#debug,#step,#continue,#workspace-divider,.phone-observation,#step-location,.workbench-context) { display:none!important; }
+.reference-workbench[data-reference-shell="output"] .workspace>.reference-output-observation {
+  grid-column:2;grid-row:1;min-width:0;border:0;box-shadow:none;border-radius:0;
+}
+.reference-output-observation .panel-heading {padding:8px 12px;min-height:40px;}
+.reference-output-observation .panel-heading h2 {font-size:1rem;}
+.reference-output-observation .inspection-view {padding:0 12px;}
+.reference-output-observation #program-output {border:0;}
+.reference-output-observation #program-output>summary {display:none;}
+.reference-output-observation #console {min-height:100px;padding:12px;background:var(--code);border:1px solid var(--border);border-radius:8px;}
+.reference-output-observation #opening-check-status {margin:6px 12px;font-size:.88rem;}
+.reference-output-observation #opening-check-status:empty {margin:0;}
+.reference-output-observation #hello-next-edit {margin:6px 12px;font-size:.88rem;}
+.reference-output-observation #serial-log {margin:0 12px;}
+.reference-output-observation #diagnostics>summary,.reference-output-observation #serial-log>summary {padding:8px 0;min-height:40px;}
+.hello-page:has(.reference-workbench[data-reference-shell="output"]) .lesson-resources {display:none;}
+@media(max-width:950px){
+  .reference-workbench[data-reference-shell="output"] .workspace {grid-template-columns:minmax(0,1fr);}
+  .reference-workbench[data-reference-shell="output"] .workspace>.reference-output-observation {grid-column:1;grid-row:2;}
+}
+
+/* Chapter I reference reuse: the live reading follows the action, with the
+   complete machine detail alongside or below. */
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step:not([hidden]) {
+  display:block;padding:.65rem .8rem;background:var(--surface);min-width:0;
+}
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step h3 {font-size:1rem;margin:0 0 .35rem;}
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step p {font-size:.85rem;margin:.18rem 0;overflow-wrap:anywhere;white-space:pre-line;}
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step :is([data-live-step="current"],[data-live-step="last"],[data-live-step="destination"]) {font-weight:650;}
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step a {display:inline-flex;align-items:center;min-height:44px;font-size:.85rem;}
+.reference-workbench #independent-source-controls:has(#independent-draft-tools[hidden]) {display:none;}
+.reference-workbench :is(#machine-state,#instruction-state,#program-state) {margin:0;min-width:0;border:0;border-radius:0;}
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state))[data-reference-active="true"][data-reference-shell="step"][data-reference-start="step"]:not([data-tools-open="true"]) #debug {display:none;}
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state))[data-reference-active="true"][data-reference-shell="step"][data-reference-start="debug"]:not([data-reference-paused="true"]):not([data-tools-open="true"]) #step {display:none;}
+/* The older detail cards should not compete with the source and live result. */
+.reference-workbench :is(#machine-state,#instruction-state,#program-state) {padding:10px 12px;font-size:.86rem;}
+.reference-workbench :is(#machine-state,#instruction-state,#program-state) h2 {font-size:1.05rem;margin:0 0 6px;}
+.reference-workbench :is(#machine-state,#instruction-state,#program-state) h3 {font-size:.95rem;margin:8px 0 4px;}
+.reference-workbench :is(#machine-state,#instruction-state,#program-state) p {margin:4px 0 8px;line-height:1.45;}
+.reference-workbench .machine-state-grid {gap:8px;}
+.reference-workbench .machine-state-box {padding:8px;border:0;border-top:1px solid var(--border);border-radius:0;}
+.reference-workbench :is(.machine-state-box dl,.instruction-registers) {margin:4px 0;gap:4px 8px;}
+.reference-workbench #machine-memory li {padding:2px 0;}
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)):has(#chapter-live-step:not([hidden])) :is(#step-location,#sticky-operation) {display:none!important;}
+.reference-workbench:has(#program-state) #program-regions {margin:6px 8px;}
+.reference-workbench:has(#program-state)[data-reference-paused="true"]:not([data-tools-open="true"]) #debug {display:none;}
+.reference-composition #independent-cases {margin:4px 0 8px;max-width:80ch;}
+.reference-composition #independent-cases summary {font-size:.9rem;min-height:36px;display:list-item;padding-block:6px;}
+
+.machine-lesson .reference-workbench[data-reference-active="true"] .workspace .editor:not(.expanded) {height:var(--editor-fixed-height,clamp(220px,var(--editor-content-height,240px),360px));min-height:220px;}
+
+/* Same current-state emphasis on stacked viewports; no duplicate status line. */
+.reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step .live-step-last:has([data-live-step="destination"]:not([hidden])) {
+  border-inline-start:3px solid var(--accent);padding-inline-start:.45rem;margin:.35rem 0;
+}
+
+/* Observed previous contents stay within the existing detailed observation. */
+.reference-workbench #opening-step-detail {margin-block:8px;min-width:0;}
+.reference-workbench #opening-step-detail summary {min-height:40px;cursor:pointer;font-weight:650;}
+.reference-workbench #opening-step-detail table {width:100%;table-layout:fixed;border-collapse:collapse;font-size:.82rem;}
+.reference-workbench #opening-step-detail :is(th,td) {text-align:start;padding:4px;border-bottom:1px solid var(--border);overflow-wrap:anywhere;}
+.reference-workbench #opening-step-detail th:first-child {width:23%;}
+.reference-workbench #opening-step-detail code {white-space:normal;overflow-wrap:anywhere;}
+
+/* Chapter II reuses the adjacent action and compact real observation; detailed
+   arithmetic/branch/jump evidence remains the same, not a new inspector. */
+.reference-workbench:has(.arithmetic-observation,.branch-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-start="debug"]:not([data-reference-paused="true"]):not([data-tools-open="true"]) #step {display:none!important;}
+.reference-workbench:has(.arithmetic-observation,.branch-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-paused="true"]:not([data-tools-open="true"]) #debug {display:none!important;}
+.reference-workbench:has(.arithmetic-observation,.branch-observation):has(#chapter-live-step:not([hidden])) :is(#sticky-operation,#step-location) {display:none!important;}
+.reference-workbench:has(.arithmetic-observation,.branch-observation) #chapter-draft-controls {margin:0;padding:6px 8px;border:0;border-bottom:1px solid var(--border);}
+.reference-workbench:has(.arithmetic-observation,.branch-observation) #chapter-draft-controls p {margin:3px 0;font-size:.84rem;}
+.reference-workbench #number-observation :is(h3,h4) {font-size:.94rem;margin:8px 0 4px;}
+.reference-workbench #number-observation #arithmetic-result {border:0;padding:0;}
+.reference-workbench #number-observation :is(.branch-operand,.branch-node,.branch-path,.branch-next) {padding:6px;}
