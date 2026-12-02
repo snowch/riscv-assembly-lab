@@ -1,0 +1,32 @@
+# Chapter XI 11.5 CPU-bound timer preemption — bounded technical evidence
+
+Owner/architect specification: [#104 SPEC_READY 7321433995](https://github.com/snowch/riscv-assembly-lab/issues/104#issuecomment-7321433995). Evidence-only branch from accepted main `f58a0cec68e8a27573f7d2e60c82dd5a83f24602`. `lesson.s` is the exact complete approved program (SHA256 `d0519ea0277609636079c5ac59d051299e444fbd995f7e08a30c13582e571445`); no injected reporter, guest helper, runtime alteration or product source. This does not replace the existing separate wait/sleep example. The edited cases change only the approved initial limit or both multipliers. Use actual exact source and linked addresses: `work_loop=0x10034`, `work_done=0x10040`, `inspect_result=0x10054` for the starter; other linked addresses are recorded per build.
+
+## Actual evidence
+
+`check-timer.mjs` runs the current selected pinned WASM and xv6 guest through the actual pinned GNU WASM assembler/linker, once from cold boot and once restored for each input. It starts the exact ELF as `workbench` in an isolated copied guest filesystem. The technical checker observes the original linked kernel and program at breakpoint boundaries, performs no guest state writes, and terminates execution at bounded budgets. It reads actual `scause` in `a2` immediately after the pinned linked `csrr`, actual saved user PC from the process trapframe (cross-checked against the actual `sepc` value in `a5`), actual saved s0–s6, and the real PID from the pinned kernel `proc` structure. It observes the actual `timervec` machine timer forwarding path separately. The kernel translates the machine timer into supervisor software interrupt `scause=0x8000000000000001`, not a generic hardware timing guarantee; `devintr` returns 2, and the exact `usertrap` call to `yield` is confirmed by its return PC. The checker reads `proc.state` and actual outgoing/incoming context addresses at `swtch`, distinguishes the two kernel directions by their actual return addresses, verifies the outgoing timer-preempted process becomes RUNNABLE and the next scheduled process RUNNING. It only counts a peer preemption when a different verified role is dispatched before either role reaches `work_done`, then the original role reaches its actual saved PC with seven matching registers. No fixed PID, schedule, interrupt count, shared-memory or timing claim. The current logged PIDs happen to be 4 and 5. Other switches are retained, with actual proc state and last observed same-process syscall when available; a syscall observation is not inferred as a universal switch cause. Unknowns remain unknown. `kernel-anchors.log` gives actual pinned disassembly and hashes; all breakpoint/structure offsets are guarded by exact kernel SHA and actual checked relationships. The existing public worker does not expose this trace as a learner feature.
+
+| Case | Mode | actual timer-driven peer switch + resume | Parent `s0/s1` | Child `s0/s1` |
+|---|---|---:|---|---|
+| Starter N=1,048,576 | cold, restored | 3 each | 1,048,576 / 3,145,728 | 1,048,576 / 7,340,032 |
+| Fresh N=2,097,152 | cold, restored | 6 each | 2,097,152 / 6,291,456 | 2,097,152 / 14,680,064 |
+| Fresh multipliers 5/11 | cold, restored | 3 each | 1,048,576 / 5,242,880 | 1,048,576 / 11,534,336 |
+| Small N=8 (smoke only) | cold, restored | **0 each** | 8 / 24 | 8 / 56 |
+
+All eight actual guest executions returned to shell. Two actual role completion observations at linked `work_done`, actual parent wait result `s2=s3=child PID`, actual child/parent zero kernel exit calls in each. In the negative small control, the arithmetic/wait pass, but the trace shows **no timer-driven switch captured**; it is not scored as a preemption success. `wasm-runs.jsonl` includes exact per-source and ELF hashes, actual raw trace and bounded chunk counts (15–178 in these runs). Kernel SHA `4a0a1555faa8160bf5e445cbb95af73d6cff28f1a45257db98e30417dc4507af`, runtime SHA `cd7b6dea1a60592e8d50905b72ec791f72730fd7d33de926b8be2981b1db3976`, checkpoint SHA `c551d7b8c54691d16d095fb7029a1686e544e36016ba8e9458022043a0de9b86` unchanged.
+
+## Independent reference
+
+`prepare.mjs` makes an independent disk copy with the exact same pinned assembled starter ELF (`e46552475902ea40ea6ed5be58473eb3d1efb11df29f18f06ee45c6a7c089dec`). `check-qemu.py` uses the prior independently accepted #120 exact read-only debugger helper from `687791528266daa285a0a18647cfffa8bc526594`. Actual native QEMU-system-riscv64 10.0.13 boots the same kernel under compatible legacy `virt`/single-hart/128 MiB, explicitly `rv64,pmp=false`, legacy virtio and `-icount shift=6,align=off`. This is the same explicitly scoped reference profile as independently accepted #123, not PMP/physical platform/timing validation. QEMU actually records four qualifying starter peer switches/resumes, all role counters/sums/actual wait PID and zero exits match, observed shell return. This intentionally differs in schedule from the WASM's three switches; do not score exact counts. An initial checker run did not step over the hardware breakpoints and exhausted the bounded debugger loop before recording a trace; its genuine checker error is retained. The corrected checker explicitly steps off each paused address using the existing helper, and the fresh successful trace is preserved in `qemu-starter.jsonl`. No negative result is silently relabeled as runtime failure/success.
+
+## Reproduce
+
+```sh
+node docs/review-evidence/chapter11-timer-preemption/check-timer.mjs
+D=$(mktemp -d)
+node docs/review-evidence/chapter11-timer-preemption/prepare.mjs "$D"
+RISCV_QEMU_SYSTEM=/path/to/qemu-system-riscv64 python docs/review-evidence/chapter11-timer-preemption/check-qemu.py "$D"
+python docs/review-evidence/chapter11-timer-preemption/verify-recorded.py
+```
+
+Set `RISCV_QEMU_SYSTEM` and required native library path to installed QEMU if needed. The actual raw logs are separate from the independent recomputation; `verify-recorded.py` checks the records (not a fresh execution claim). Current scoped proof does **not** establish production browser worker trace export, cancellation/reset/stale handling, fresh offline browser execution, viewport UX, broad hardware interrupts/privilege, or eventual cumulative runtime qualification. Repeat the actual trace on the eventual chosen runtime, coordinate A/B for an independently approved source export and local 11.5 reference composition, independently review exact-head integrated CI and full chapter. Do not activate or merge this draft based on this proof.

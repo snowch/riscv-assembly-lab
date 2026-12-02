@@ -1,0 +1,37 @@
+{"qemu": "QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)", "configuration": ["-machine", "virt", "-cpu", "rv64,pmp=false", "-accel", "tcg,thread=single", "-m", "128M", "-smp", "1", "-bios", "none", "-kernel", "/workspace/riscv104-timer-preemption-evidence/site/images/kernel", "-nographic", "-monitor", "none", "-global", "virtio-mmio.force-legacy=true", "-drive", "file=/tmp/riscv104-qemu.gtxIxt/qemu-run.img,if=none,format=raw,id=x0", "-device", "virtio-blk-device,drive=x0,bus=virtio-mmio-bus.0", "-S", "-gdb", "tcp:127.0.0.1:57459", "-icount", "shift=6,align=off"], "identity": {"sourceSHA256": "d0519ea0277609636079c5ac59d051299e444fbd995f7e08a30c13582e571445", "elfSHA256": "e46552475902ea40ea6ed5be58473eb3d1efb11df29f18f06ee45c6a7c089dec", "kernelSHA256": "4a0a1555faa8160bf5e445cbb95af73d6cff28f1a45257db98e30417dc4507af", "originalDiskSHA256": "90397a946f1a5d458361df39e54056512f083b2a3fb3ecf750889a4eed6d0d4b", "runDiskSHA256": "465d55bf10a48f672654b45f25f788d2bb0ed6ce8892cf60afa496e09454b2ff", "assemblerWasmSHA256": "42153e6788cfb8bd93353bd3d86a18ad7e7a9565e259784f42949a321963a2fb", "linkerWasmSHA256": "6f6931033fdbb4d4c19274e138d88fa7b89a3f65f5febd9e4597037385dc20fc", "objdumpWasmSHA256": "194b8229f7ca602626c35873107de001db1501d77eb46a42afc9ea8947f7d4cd", "userLinkerSHA256": "c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079", "kernelEntry": 2147483648, "userEntry": 65536, "userSymbols": {"hello.o": 0, "$xrv64i2p1_m2p0_a2p1_f2p2_d2p2_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0": 65536, "failed": 65644, "child": 65572, "setup": 65580, "work_loop": 65588, "work_done": 65600, "child_exit": 65632, "inspect_result": 65620, "_start": 65536}, "kernelSymbols": {"yield": 2147498354, "usertrap": 2147500270, "cpus": 2147656352, "swtch": 2147499280, "exit": 2147497564, "timervec": 2147518192}}}
+{"event": "machine-timer-vector", "seq": 1, "pc": 2147518192, "ordinal": 1}
+{"event": "timer-user-trap", "seq": 2, "pid": 4, "hart": 0, "cause": 9223372036854775809, "savedPC": 65592, "state": {"s0": 84436, "s1": 253305, "s2": 5, "s3": 100, "s4": 1048576, "s5": 3, "s6": 0}}
+{"event": "timer-yield", "seq": 3, "pid": 4, "hart": 0, "returnPC": 2147500540}
+{"event": "switch-out", "seq": 4, "pid": 4, "hart": 0, "runnable": true}
+{"event": "switch-in", "seq": 5, "outgoing": 4, "incoming": 5, "hart": 0, "bothWorkNotDone": true}
+{"event": "machine-timer-vector", "seq": 6, "pc": 2147518192, "ordinal": 2}
+{"event": "timer-user-trap", "seq": 7, "pid": 5, "hart": 0, "cause": 9223372036854775809, "savedPC": 65588, "state": {"s0": 516373, "s1": 3614611, "s2": 18446744073709551615, "s3": 100, "s4": 1048576, "s5": 7, "s6": 1}}
+{"event": "timer-yield", "seq": 8, "pid": 5, "hart": 0, "returnPC": 2147500540}
+{"event": "switch-out", "seq": 9, "pid": 5, "hart": 0, "runnable": true}
+{"event": "switch-in", "seq": 10, "outgoing": 5, "incoming": 4, "hart": 0, "bothWorkNotDone": true}
+{"event": "actual-resume", "seq": 11, "pid": 4, "pc": 65592, "state": {"s0": 84436, "s1": 253305, "s2": 5, "s3": 100, "s4": 1048576, "s5": 3, "s6": 0}, "peer": 5}
+{"event": "machine-timer-vector", "seq": 12, "pc": 2147518192, "ordinal": 3}
+{"event": "timer-user-trap", "seq": 13, "pid": 4, "hart": 0, "cause": 9223372036854775809, "savedPC": 65592, "state": {"s0": 597056, "s1": 1791165, "s2": 5, "s3": 100, "s4": 1048576, "s5": 3, "s6": 0}}
+{"event": "timer-yield", "seq": 14, "pid": 4, "hart": 0, "returnPC": 2147500540}
+{"event": "switch-out", "seq": 15, "pid": 4, "hart": 0, "runnable": true}
+{"event": "switch-in", "seq": 16, "outgoing": 4, "incoming": 5, "hart": 0, "bothWorkNotDone": true}
+{"event": "actual-resume", "seq": 17, "pid": 5, "pc": 65588, "state": {"s0": 516373, "s1": 3614611, "s2": 18446744073709551615, "s3": 100, "s4": 1048576, "s5": 7, "s6": 1}, "peer": 4}
+{"event": "machine-timer-vector", "seq": 18, "pc": 2147518192, "ordinal": 4}
+{"event": "timer-user-trap", "seq": 19, "pid": 5, "hart": 0, "cause": 9223372036854775809, "savedPC": 65588, "state": {"s0": 1032462, "s1": 7227234, "s2": 18446744073709551615, "s3": 100, "s4": 1048576, "s5": 7, "s6": 1}}
+{"event": "timer-yield", "seq": 20, "pid": 5, "hart": 0, "returnPC": 2147500540}
+{"event": "switch-out", "seq": 21, "pid": 5, "hart": 0, "runnable": true}
+{"event": "switch-in", "seq": 22, "outgoing": 5, "incoming": 4, "hart": 0, "bothWorkNotDone": true}
+{"event": "actual-resume", "seq": 23, "pid": 4, "pc": 65592, "state": {"s0": 597056, "s1": 1791165, "s2": 5, "s3": 100, "s4": 1048576, "s5": 3, "s6": 0}, "peer": 5}
+{"event": "work-done", "seq": 24, "pid": 4, "role": 0, "pc": 65600, "state": {"s0": 1048576, "s1": 3145728, "s2": 5, "s3": 100, "s4": 1048576, "s5": 3, "s6": 0}}
+{"event": "switch-out-other", "seq": 25, "pid": 4, "hart": 0, "procState": 1, "observedSyscall": 3}
+{"event": "switch-in-other", "seq": 26, "outgoing": 4, "incoming": 5, "hart": 0}
+{"event": "actual-resume", "seq": 27, "pid": 5, "pc": 65588, "state": {"s0": 1032462, "s1": 7227234, "s2": 18446744073709551615, "s3": 100, "s4": 1048576, "s5": 7, "s6": 1}, "peer": 4}
+{"event": "work-done", "seq": 28, "pid": 5, "role": 1, "pc": 65600, "state": {"s0": 1048576, "s1": 7340032, "s2": 18446744073709551615, "s3": 100, "s4": 1048576, "s5": 7, "s6": 1}}
+{"event": "exit-call", "seq": 29, "pid": 5, "status": 0, "pc": 2147497564}
+{"event": "switch-out-other", "seq": 30, "pid": 5, "hart": 0, "procState": 4, "observedSyscall": 2}
+{"event": "switch-in-other", "seq": 31, "outgoing": 5, "incoming": 1, "hart": 0}
+{"event": "switch-out-other", "seq": 32, "pid": 1, "hart": 0, "procState": 1, "observedSyscall": null}
+{"event": "switch-in-other", "seq": 33, "outgoing": 1, "incoming": 4, "hart": 0}
+{"event": "parent-wait-result", "seq": 34, "pid": 4, "pc": 65620, "state": {"s0": 1048576, "s1": 3145728, "s2": 5, "s3": 5, "s4": 1048576, "s5": 3, "s6": 0}, "actualChildPid": 5}
+{"event": "exit-call", "seq": 35, "pid": 4, "status": 0, "pc": 2147497564}
+{"event": "summary", "seq": 36, "timerEntries": 4, "actualPeerSwitches": 4, "actualResumes": 4, "pids": {"0": 4, "1": 5}, "actualGuestReturn": true}

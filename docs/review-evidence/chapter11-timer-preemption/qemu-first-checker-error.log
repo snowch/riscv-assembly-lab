@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/riscv104-timer-preemption-evidence/docs/review-evidence/chapter11-timer-preemption/check-qemu.py", line 203, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/workspace/riscv104-timer-preemption-evidence/docs/review-evidence/chapter11-timer-preemption/check-qemu.py", line 184, in main
+    else: raise AssertionError('no bounded parent result')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: no bounded parent result
