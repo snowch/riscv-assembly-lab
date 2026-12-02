@@ -1,0 +1,16 @@
+all non-III accepted main rows byte/field-equivalent, fourteen Chapter II rows, nine III unchanged rows, no duplicate route IDs
+read-bits 2.1 independently accepted / merged; actual canonical published smoke passed; root alias clean-break maintenance pending
+one-pattern-two-readings 2.2 independently accepted / merged; actual canonical published smoke passed; root alias clean-break maintenance pending
+add-subtract 2.3 independently accepted / merged; actual canonical published smoke passed; root alias clean-break maintenance pending
+carry-overflow 2.4 independently accepted / merged; actual canonical published smoke passed; root alias clean-break maintenance pending
+word-results 2.5 independently accepted / merged; actual canonical published smoke passed; root alias clean-break maintenance pending
+change-selected-bits 2.6 independently accepted / merged; actual canonical published smoke passed; root alias clean-break maintenance pending
+shift-and-sign 2.7 independently accepted / merged; actual canonical published smoke passed; root alias clean-break maintenance pending
+compare-same-bits 2.8 independently accepted / merged; actual canonical published smoke passed; root alias clean-break maintenance pending
+branch-next-pc 2.9 independently accepted / merged; actual canonical published smoke passed; root alias clean-break maintenance pending
+jump-next-pc 2.10 independently accepted / merged; actual canonical published smoke passed; root alias clean-break maintenance pending
+loop-sum 2.11 independently accepted / merged; actual canonical published smoke passed; root alias clean-break maintenance pending
+multiply-halves 2.12 independently accepted / merged; actual canonical published smoke passed; root alias clean-break maintenance pending
+divide-and-remainder 2.13 independently accepted / merged; actual canonical published smoke passed; root alias clean-break maintenance pending
+decimal-digit-counter 2.14 independently accepted / merged; actual canonical published smoke passed; root alias clean-break maintenance pending
+entire accepted main protocol retained, III scoped paragraphs appended

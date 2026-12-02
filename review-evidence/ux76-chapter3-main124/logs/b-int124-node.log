@@ -1,0 +1,117 @@
+✔ the canonical course catalogue contains all eight ordered opening routes and every legacy lesson (195.056269ms)
+✔ pseudo-instructions-and-linking ships a complete source, scoped observation and separate editable drafts (10.292571ms)
+✔ fetch-to-next-pc ships a complete source, scoped observation and separate editable drafts (3.261041ms)
+✔ single-cycle-datapath ships a complete source, scoped observation and separate editable drafts (1.693037ms)
+✔ multi-cycle-execution ships a complete source, scoped observation and separate editable drafts (8.767451ms)
+✔ independent-loop-decode ships a complete source, scoped observation and separate editable drafts (16.6091ms)
+✔ 3.5 actual object-inspection starter and all four fresh tuples match authored exercise (10.480477ms)
+✔ 3.6 conditional-branch cases match tested fresh tuples, including optional wrap as separate case (3.976863ms)
+✔ single-cycle-datapath cases match executed inputs and both complete starter copies (3.187883ms)
+✔ multi-cycle-execution cases match executed inputs and both complete starter copies (2.735769ms)
+✔ 3.9 faulty starter, separate repaired reference and blank practice match qualified trace/case contract (5.86725ms)
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":12,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10030 inspect_result 10034 t3 12 t4 12 t5 1
+xv6 {"a":7,"b":4,"data":12,"sum":11,"loaded":12,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10028 inspect_result 10034 t3 11 t4 12 t5 0
+✔ specified datapath worked programs observe ADD, LD and both BEQ paths (8262.556045ms)
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":19,"result":0,"offset":16} beq ADD PC 1001c LD PC 10020 data address 11010 memory 13 branch next PC 10028 inspect_result 10034 t3 12 t4 19 t5 0
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":23,"result":0,"base":8,"offset":-8} beq ADD PC 1001c LD PC 10020 data address 11000 memory 17 branch next PC 10028 inspect_result 10034 t3 12 t4 23 t5 0
+✔ edited LD uses positive and negative offsets and actual linked data (6702.176086ms)
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":12,"result":0} bne ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10028 inspect_result 10034 t3 12 t4 12 t5 0
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":12,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10030 inspect_result 10034 t3 12 t4 12 t5 1
+xv6 {"a":7,"b":4,"data":12,"sum":11,"loaded":12,"result":1} bne ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10030 inspect_result 10034 t3 11 t4 12 t5 1
+xv6 {"a":7,"b":4,"data":12,"sum":11,"loaded":12,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10028 inspect_result 10034 t3 11 t4 12 t5 0
+xv6 {"a":-4,"b":2,"data":-2,"sum":-2,"loaded":-2,"result":0} bne ADD PC 1001c LD PC 10020 data address 11008 memory fffffffffffffffe branch next PC 10028 inspect_result 10034 t3 -2 t4 -2 t5 0
+xv6 {"a":-4,"b":2,"data":-2,"sum":-2,"loaded":-2,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory fffffffffffffffe branch next PC 10030 inspect_result 10034 t3 -2 t4 -2 t5 1
+xv6 {"a":-4,"b":2,"data":-1,"sum":-2,"loaded":-1,"result":1} bne ADD PC 1001c LD PC 10020 data address 11008 memory ffffffffffffffff branch next PC 10030 inspect_result 10034 t3 -2 t4 -1 t5 1
+xv6 {"a":-4,"b":2,"data":-1,"sum":-2,"loaded":-1,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory ffffffffffffffff branch next PC 10028 inspect_result 10034 t3 -2 t4 -1 t5 0
+xv6 {"a":0,"b":0,"data":0,"sum":0,"loaded":0,"result":0} bne ADD PC 1001c LD PC 10020 data address 11008 memory 0 branch next PC 10028 inspect_result 10034 t3 0 t4 0 t5 0
+xv6 {"a":0,"b":0,"data":0,"sum":0,"loaded":0,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory 0 branch next PC 10030 inspect_result 10034 t3 0 t4 0 t5 1
+xv6 {"a":2047,"b":1,"data":2049,"sum":2048,"loaded":2049,"result":1} bne ADD PC 1001c LD PC 10020 data address 11008 memory 801 branch next PC 10030 inspect_result 10034 t3 2048 t4 2049 t5 1
+xv6 {"a":2047,"b":1,"data":2049,"sum":2048,"loaded":2049,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory 801 branch next PC 10028 inspect_result 10034 t3 2048 t4 2049 t5 0
+✔ BNE repair succeeds on all fresh inputs and unchanged BEQ fails every case (33432.713861ms)
+✔ invalid load operand is rejected by the actual assembler (7.163824ms)
+xv6 {"a":7,"b":5,"data":12,"sum":12,"loaded":12,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10030 inspect_result 10034 t3 12 t4 12 t5 1
+xv6 {"a":7,"b":4,"data":12,"sum":11,"loaded":12,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory c branch next PC 10028 inspect_result 10034 t3 11 t4 12 t5 0
+xv6 {"a":3,"b":6,"data":9,"sum":9,"loaded":9,"result":0} bne ADD PC 1001c LD PC 10020 data address 11008 memory 9 branch next PC 10028 inspect_result 10034 t3 9 t4 9 t5 0
+xv6 {"a":3,"b":6,"data":9,"sum":9,"loaded":9,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory 9 branch next PC 10030 inspect_result 10034 t3 9 t4 9 t5 1
+xv6 {"a":3,"b":6,"data":8,"sum":9,"loaded":8,"result":1} bne ADD PC 1001c LD PC 10020 data address 11008 memory 8 branch next PC 10030 inspect_result 10034 t3 9 t4 8 t5 1
+xv6 {"a":3,"b":6,"data":8,"sum":9,"loaded":8,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory 8 branch next PC 10028 inspect_result 10034 t3 9 t4 8 t5 0
+xv6 {"a":-7,"b":2,"data":-5,"sum":-5,"loaded":-5,"result":0} bne ADD PC 1001c LD PC 10020 data address 11008 memory fffffffffffffffb branch next PC 10028 inspect_result 10034 t3 -5 t4 -5 t5 0
+xv6 {"a":-7,"b":2,"data":-5,"sum":-5,"loaded":-5,"result":0} beq ADD PC 1001c LD PC 10020 data address 11008 memory fffffffffffffffb branch next PC 10030 inspect_result 10034 t3 -5 t4 -5 t5 1
+xv6 {"a":0,"b":0,"data":1,"sum":0,"loaded":1,"result":1} bne ADD PC 1001c LD PC 10020 data address 11008 memory 1 branch next PC 10030 inspect_result 10034 t3 0 t4 1 t5 1
+xv6 {"a":0,"b":0,"data":1,"sum":0,"loaded":1,"result":1} beq ADD PC 1001c LD PC 10020 data address 11008 memory 1 branch next PC 10028 inspect_result 10034 t3 0 t4 1 t5 0
+✔ 3.8 fresh model predictions agree with actual BNE and wrong BEQ instruction boundaries (25968.037927ms)
+✔ datapath linked initial word requires the supported file-backed data section (2607.536074ms)
+xv6 {"count":3,"increment":4,"product":12,"steps":13} SUB loop 1000c inspect_result 1001c observed steps 13 t2 -12
+observed 1 1000c 00028863 BEQ 3,0 → 3,0 next 10010
+observed 2 10010 406383b3 SUB 3,0 → 3,-4 next 10014
+observed 3 10014 fff28293 ADDI 3,-4 → 2,-4 next 10018
+observed 4 10018 ff5ff06f JAL 2,-4 → 2,-4 next 1000c
+observed 5 1000c 00028863 BEQ 2,-4 → 2,-4 next 10010
+observed 6 10010 406383b3 SUB 2,-4 → 2,-8 next 10014
+observed 7 10014 fff28293 ADDI 2,-8 → 1,-8 next 10018
+observed 8 10018 ff5ff06f JAL 1,-8 → 1,-8 next 1000c
+observed 9 1000c 00028863 BEQ 1,-8 → 1,-8 next 10010
+observed 10 10010 406383b3 SUB 1,-8 → 1,-12 next 10014
+observed 11 10014 fff28293 ADDI 1,-12 → 0,-12 next 10018
+observed 12 10018 ff5ff06f JAL 0,-12 → 0,-12 next 1000c
+observed 13 1000c 00028863 BEQ 0,-12 → 0,-12 next 1001c
+xv6 {"count":3,"increment":4,"product":12,"steps":13} ADD loop 1000c inspect_result 1001c observed steps 13 t2 12
+observed 1 1000c 00028863 BEQ 3,0 → 3,0 next 10010
+observed 2 10010 006383b3 ADD 3,0 → 3,4 next 10014
+observed 3 10014 fff28293 ADDI 3,4 → 2,4 next 10018
+observed 4 10018 ff5ff06f JAL 2,4 → 2,4 next 1000c
+observed 5 1000c 00028863 BEQ 2,4 → 2,4 next 10010
+observed 6 10010 006383b3 ADD 2,4 → 2,8 next 10014
+observed 7 10014 fff28293 ADDI 2,8 → 1,8 next 10018
+observed 8 10018 ff5ff06f JAL 1,8 → 1,8 next 1000c
+observed 9 1000c 00028863 BEQ 1,8 → 1,8 next 10010
+observed 10 10010 006383b3 ADD 1,8 → 1,12 next 10014
+observed 11 10014 fff28293 ADDI 1,12 → 0,12 next 10018
+observed 12 10018 ff5ff06f JAL 0,12 → 0,12 next 1000c
+observed 13 1000c 00028863 BEQ 0,12 → 0,12 next 1001c
+✔ real default faulty and repaired loops retain all 13 chronological observed instruction transitions (6151.677201ms)
+xv6 {"count":0,"increment":9,"product":0,"steps":1} ADD loop 1000c inspect_result 1001c observed steps 1 t2 0
+xv6 {"count":0,"increment":9,"product":0,"steps":1} SUB loop 1000c inspect_result 1001c observed steps 1 t2 0
+xv6 {"count":1,"increment":-8,"product":-8,"steps":5} ADD loop 1000c inspect_result 1001c observed steps 5 t2 -8
+xv6 {"count":1,"increment":-8,"product":-8,"steps":5} SUB loop 1000c inspect_result 1001c observed steps 5 t2 8
+xv6 {"count":4,"increment":5,"product":20,"steps":17} ADD loop 1000c inspect_result 1001c observed steps 17 t2 20
+xv6 {"count":4,"increment":5,"product":20,"steps":17} SUB loop 1000c inspect_result 1001c observed steps 17 t2 -20
+xv6 {"count":5,"increment":-3,"product":-15,"steps":21} ADD loop 1000c inspect_result 1001c observed steps 21 t2 -15
+xv6 {"count":5,"increment":-3,"product":-15,"steps":21} SUB loop 1000c inspect_result 1001c observed steps 21 t2 15
+xv6 {"count":3,"increment":0,"product":0,"steps":13} ADD loop 1000c inspect_result 1001c observed steps 13 t2 0
+xv6 {"count":3,"increment":0,"product":0,"steps":13} SUB loop 1000c inspect_result 1001c observed steps 13 t2 0
+xv6 {"count":20,"increment":2047,"product":40940,"steps":81} ADD loop 1000c inspect_result 1001c observed steps 81 t2 40940
+xv6 {"count":20,"increment":2047,"product":40940,"steps":81} SUB loop 1000c inspect_result 1001c observed steps 81 t2 -40940
+xv6 {"count":20,"increment":-2048,"product":-40960,"steps":81} ADD loop 1000c inspect_result 1001c observed steps 81 t2 -40960
+xv6 {"count":20,"increment":-2048,"product":-40960,"steps":81} SUB loop 1000c inspect_result 1001c observed steps 81 t2 40960
+✔ all fresh loop cases execute genuinely; zero count and zero increment can mask the SUB defect (42832.689328ms)
+✔ unsupported R instructions stay unsupported and existing ADD decoder still rejects SUB (2.740538ms)
+xv6 {"count":3,"increment":4,"product":12,"steps":13} ADD loop 1000c inspect_result 1001c observed steps 13 t2 12
+observed 1 1000c 00028863 BEQ 3,0 → 3,0 next 10010
+observed 2 10010 006383b3 ADD 3,0 → 3,4 next 10014
+observed 3 10014 fff28293 ADDI 3,4 → 2,4 next 10018
+observed 4 10018 ff5ff06f JAL 2,4 → 2,4 next 1000c
+observed 5 1000c 00028863 BEQ 2,4 → 2,4 next 10010
+observed 6 10010 006383b3 ADD 2,4 → 2,8 next 10014
+observed 7 10014 fff28293 ADDI 2,8 → 1,8 next 10018
+observed 8 10018 ff5ff06f JAL 1,8 → 1,8 next 1000c
+observed 9 1000c 00028863 BEQ 1,8 → 1,8 next 10010
+observed 10 10010 006383b3 ADD 1,8 → 1,12 next 10014
+observed 11 10014 fff28293 ADDI 1,12 → 0,12 next 10018
+observed 12 10018 ff5ff06f JAL 0,12 → 0,12 next 1000c
+observed 13 1000c 00028863 BEQ 0,12 → 0,12 next 1001c
+✔ real out-of-range ADDI diagnostic followed by a successful repaired rebuild (3138.993918ms)
+✔ ADD model latches the sum at period 3 and commits only at period 4 (1.897213ms)
+✔ LD model has separate address, data-read and writeback periods; absent or mismatched declarations stay unknown (0.317789ms)
+✔ BEQ/BNE model commits only on period 3, with the same cycle count for either path (0.667416ms)
+✔ fixed three-instruction timing comparison uses only supplied model periods (0.234146ms)
+✔ nested lesson assets pin to one release and every recorded byte hash matches (51.001869ms)
+✔ publication keeps current root bytes canonical while retaining verified modern immutable releases (79.192142ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 130151.217393

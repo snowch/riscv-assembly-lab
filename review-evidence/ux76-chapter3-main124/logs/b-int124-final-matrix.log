@@ -1,0 +1,83 @@
+
+Running 26 tests using 1 worker
+
+(node:1065403) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1065403) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/browser/chapter-navigation.spec.js:49:1 › Start follows all eight opening lessons, with the same compact menu and completion state (20.6s)
+  ✓   2 [desktop] › tests/browser/chapter-navigation.spec.js:101:1 › progress counts only catalogue IDs and refreshes across tabs (1.9s)
+  ✓   3 [desktop] › tests/browser/chapter-navigation.spec.js:118:1 › tab-only completion marks remain visible in the same menu when persistence fails (1.4s)
+OFFLINE_JOURNEY downloaded and disconnected
+OFFLINE_JOURNEY opening hello-world
+OFFLINE_JOURNEY opening meet-the-machine
+OFFLINE_JOURNEY opening source-to-machine
+OFFLINE_JOURNEY opening program-structure
+OFFLINE_JOURNEY opening add-inside-processor
+OFFLINE_JOURNEY opening focus-on-instructions
+OFFLINE_JOURNEY opening write-your-own-program
+OFFLINE_JOURNEY opening take-program-outside
+OFFLINE_JOURNEY read-bits
+OFFLINE_JOURNEY one-pattern-two-readings
+OFFLINE_JOURNEY add-subtract
+OFFLINE_JOURNEY selected result breakpoint true
+OFFLINE_JOURNEY clicked start Ready
+OFFLINE_JOURNEY carry-overflow
+OFFLINE_JOURNEY selected result breakpoint true
+OFFLINE_JOURNEY clicked start Ready
+OFFLINE_JOURNEY word-results
+OFFLINE_JOURNEY change-selected-bits
+OFFLINE_JOURNEY shift-and-sign
+OFFLINE_JOURNEY compare-same-bits
+OFFLINE_JOURNEY branch-next-pc
+OFFLINE_JOURNEY jump-next-pc
+OFFLINE_JOURNEY loop-sum
+OFFLINE_JOURNEY multiply-halves
+OFFLINE_JOURNEY divide-and-remainder
+OFFLINE_JOURNEY decimal-digit-counter
+OFFLINE_JOURNEY addition
+  ✓   4 [desktop] › tests/browser/chapter-navigation.spec.js:136:1 › the saved release keeps the canonical chapter, navigation, and catalogue available offline (2.0m)
+FINAL_UNITS_OFFLINE {"multicycleAdd":12,"faultyLoopFirst":-4,"repairedLoop":12}
+  ✓   5 [desktop] › tests/browser/chapter3-final-units.spec.js:24:1 › 3.8 and 3.9 actual saved release offline model and trace (28.2s)
+FINAL_UNIT_CANCEL /lessons/multi-cycle-execution/
+  ✓   6 [desktop] › tests/browser/chapter3-final-units.spec.js:66:3 › final units cancellation, folding and undo › cancel actual preparation and restart /lessons/multi-cycle-execution/ (10.7s)
+FINAL_UNIT_CANCEL /lessons/independent-loop-decode/
+  ✓   7 [desktop] › tests/browser/chapter3-final-units.spec.js:66:3 › final units cancellation, folding and undo › cancel actual preparation and restart /lessons/independent-loop-decode/ (10.8s)
+IMPORTED_LOOP {"count":0,"increment":5,"result":20}
+  ✓   8 [desktop] › tests/browser/chapter3-final-units.spec.js:93:1 › 3.9 complete edited source download and actual imported Playground result (8.0s)
+LOOP {"label":"360-light","initial":{"width":360,"height":800,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":515.515625,"sourceActionGap":0,"overflow":0,"lines":12,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓   9 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 360-light (17.2s)
+LOOP {"label":"360-dark","initial":{"width":360,"height":800,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":515.515625,"sourceActionGap":0,"overflow":0,"lines":12,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓  10 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 360-dark (16.9s)
+LOOP {"label":"768-light","initial":{"width":768,"height":1024,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":394.9375,"sourceActionGap":0,"overflow":0,"lines":15,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓  11 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 768-light (16.0s)
+LOOP {"label":"768-dark","initial":{"width":768,"height":1024,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":394.9375,"sourceActionGap":0,"overflow":0,"lines":15,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓  12 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 768-dark (16.4s)
+LOOP {"label":"1024-light","initial":{"width":1024,"height":900,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":346.203125,"sourceActionGap":0,"overflow":0,"lines":15,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓  13 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 1024-light (14.4s)
+LOOP {"label":"1024-dark","initial":{"width":1024,"height":900,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":346.203125,"sourceActionGap":0,"overflow":0,"lines":15,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓  14 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 1024-dark (15.8s)
+LOOP {"label":"1440-light","initial":{"width":1440,"height":1000,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":352.53125,"sourceActionGap":0,"overflow":0,"lines":15,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓  15 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 1440-light (16.4s)
+LOOP {"label":"1440-dark","initial":{"width":1440,"height":1000,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":352.53125,"sourceActionGap":0,"overflow":0,"lines":15,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓  16 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 1440-dark (15.6s)
+  ✓  17 [desktop] › tests/browser/independent-loop-reference.spec.js:273:1 › 3.9 actual Continue gaps, fresh results, diagnostics and independent drafts (47.5s)
+MULTICYCLE {"label":"360-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓  18 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 360-light (12.6s)
+MULTICYCLE {"label":"360-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓  19 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 360-dark (15.0s)
+MULTICYCLE {"label":"768-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓  20 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 768-light (15.9s)
+MULTICYCLE {"label":"768-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓  21 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 768-dark (13.5s)
+MULTICYCLE {"label":"1024-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓  22 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 1024-light (13.4s)
+MULTICYCLE {"label":"1024-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓  23 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 1024-dark (12.5s)
+MULTICYCLE {"label":"1440-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓  24 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 1440-light (14.0s)
+MULTICYCLE {"label":"1440-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓  25 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 1440-dark (12.7s)
+  ✓  26 [desktop] › tests/browser/multicycle-reference.spec.js:214:1 › 3.8 unknown edited memory, actual BNE drafts and source recovery (17.3s)
+
+  26 passed (8.5m)
