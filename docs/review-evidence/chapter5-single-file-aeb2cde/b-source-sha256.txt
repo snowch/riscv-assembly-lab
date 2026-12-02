@@ -1,0 +1,9 @@
+a2d8c1d275de98d236f76be2d23a90503fdf9864957ab1bf599cbf8da8e32df2  content/chapter-5/stack-arguments-recursion.s
+29732ab2a69bc347d0aabb8c691732beb2b29eaf5f8b4b85c2148b105985a7e1  content/chapter-5/stack-arguments-recursion-exercise.s
+ea9c9f1fa1248b03a537fd72bb50013624a3eb996fcf9bed9523dc885859a076  content/chapter-5/followup-objectives/keep-value-across-call-exercise.s
+ddfad2dabab240d9e48cc46046a6f0d1cdafe97446d4b2e98b5cc67e6633efb4  content/chapter-5/followup-objectives/keep-value-across-call-fault-restore.s
+442fc2c4bd53731ba418b6279fdf0ea385a10763ad20a36b89adb049ccebd443  content/chapter-5/followup-objectives/keep-value-across-call-fault-temp.s
+1f5a6ac433a3a0639a9d493a2d63aba053057d94766efbd2a97bae8f1b1770fb  content/chapter-5/followup-objectives/keep-value-across-call.json
+abcb2edeea6d9b2ce76d14425391c853db0562a8bc0c81b19cb42f1b26d7c85d  content/chapter-5/followup-objectives/keep-value-across-call.s
+b9aff467905083105354d5570345fa38bee05370aab0e1deba0a008ee1118cf6  tests/chapter5-single-file-followups.test.js
+1c157523a2cc4cb865cef04c3b1e5b1c58564ffaafc7f7179bbfc97b8e700fc2  tests/fixtures/secondary-projects-runtime.js

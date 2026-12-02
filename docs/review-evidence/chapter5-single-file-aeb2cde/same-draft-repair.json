@@ -1,0 +1,122 @@
+[
+  {
+    "id": "nested-call-repair",
+    "step": 0,
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "primaryTop": 799.453125,
+      "primaryBottom": 839.453125,
+      "destTop": 944.265625,
+      "destBottom": 991.953125,
+      "visible": 360,
+      "height": 1000
+    },
+    "pc": "0x000000000001001c",
+    "entrySp": "0x0000000000012fe0",
+    "currentSp": "0x0000000000012fe0",
+    "result": "Actual Returned value: s1 = 109 \u00b7 Caller s0 restored? s0 = 77 \u00b7 Stack balanced? s3 = 0 \u00b7 sp matches actual entry"
+  },
+  {
+    "id": "nested-call-repair",
+    "step": 1,
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "primaryTop": 799.453125,
+      "primaryBottom": 839.453125,
+      "destTop": 944.265625,
+      "destBottom": 991.953125,
+      "visible": 360,
+      "height": 1000
+    },
+    "pc": "0x000000000001001c",
+    "entrySp": "0x0000000000012fe0",
+    "currentSp": "0x0000000000012fe0",
+    "result": "Actual Returned value: s1 = 17 \u00b7 Caller s0 restored? s0 = 7 \u00b7 Stack balanced? s3 = 0 \u00b7 sp matches actual entry"
+  },
+  {
+    "id": "nested-call-repair",
+    "step": 2,
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "primaryTop": 799.453125,
+      "primaryBottom": 839.453125,
+      "destTop": 944.265625,
+      "destBottom": 991.953125,
+      "visible": 360,
+      "height": 1000
+    },
+    "pc": "0x000000000001001c",
+    "entrySp": "0x0000000000012fe0",
+    "currentSp": "0x0000000000012fe0",
+    "result": "Actual Returned value: s1 = 17 \u00b7 Caller s0 restored? s0 = 77 \u00b7 Stack balanced? s3 = 0 \u00b7 sp matches actual entry"
+  },
+  {
+    "id": "stack-arguments-recursion",
+    "step": 0,
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "primaryTop": 823.796875,
+      "primaryBottom": 863.796875,
+      "destTop": 968.609375,
+      "destBottom": 992.453125,
+      "visible": 360,
+      "height": 1000
+    },
+    "pc": "0x000000000001004c",
+    "entrySp": "0x0000000000012fe0",
+    "currentSp": "0x0000000000012fe0",
+    "result": "Actual s1 = 9 \u00b7 s2 = 0 \u00b7 s3 = 0 \u00b7 sp matches actual entry"
+  },
+  {
+    "id": "stack-arguments-recursion",
+    "step": 1,
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "primaryTop": 823.796875,
+      "primaryBottom": 863.796875,
+      "destTop": 968.609375,
+      "destBottom": 992.453125,
+      "visible": 360,
+      "height": 1000
+    },
+    "pc": "0x000000000001004c",
+    "entrySp": "0x0000000000012fe0",
+    "currentSp": "0x0000000000012fe0",
+    "result": "Actual s1 = 16 \u00b7 s2 = 0 \u00b7 s3 = 0 \u00b7 sp matches actual entry"
+  },
+  {
+    "id": "stack-arguments-recursion",
+    "step": 2,
+    "geometry": {
+      "gap": 0,
+      "feedback": 0,
+      "overflow": 0,
+      "primaryCount": 1,
+      "primaryTop": 823.796875,
+      "primaryBottom": 863.796875,
+      "destTop": 968.609375,
+      "destBottom": 992.453125,
+      "visible": 360,
+      "height": 1000
+    },
+    "pc": "0x000000000001004c",
+    "entrySp": "0x0000000000012fe0",
+    "currentSp": "0x0000000000012fe0",
+    "result": "Actual s1 = 16 \u00b7 s2 = 120 \u00b7 s3 = 0 \u00b7 sp matches actual entry"
+  }
+]
