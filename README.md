@@ -46,7 +46,7 @@ There is no compiler server, account, CDN dependency, SharedArrayBuffer or speci
 
 `content/*.json` holds the canonical prose, code, predictions, fixtures, hints and exercises. `tools/build-course.js` validates it and generates the static course overview and the structured lesson pages. Module lists, routes and published counts are generated from actual data. The core complete-program lesson has learners write their own xv6 entry, message data, helper and exit. The course opens with the complete, editable xv6 Hello World program. The canonical starter is in `site/hello.s`.
 
-The optional [Using the workbench](https://snowch.github.io/riscv-assembly-lab/using-the-workbench/) guide is generated from `content/guides/workbench.json` and displays addition's canonical starter. It is linked from the home page, first lesson and editor help, and stays outside lesson progression and completion.
+The optional [Using the workbench](https://snowch.github.io/riscv-assembly-lab/using-the-workbench/) guide is generated from `content/guides/workbench.json` and displays Chapter II's complete add/subtract starter. It is linked from the home page, add/subtract lesson and editor help, and stays outside lesson progression and completion.
 
 The course reuses Assembly Lab’s predict/run/inspect/change method, short-unit pacing, trip-computer examples and local qualifications. RISC-V has no NZCV flags: carry, overflow checks, comparisons, 32-bit W extension, division edges and the calling convention are adapted to its architecture. After xv6 system calls, ELF entry, protection and a bounded trip calculation, the course boots a standalone trip computer in WebAssembly and QEMU.
 
