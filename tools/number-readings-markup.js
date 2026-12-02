@@ -39,12 +39,14 @@ export function scratchPracticeMarkup(lesson) {
 }
 export function chapterSourceControls(lesson) {
   const startInExample = lesson.chapterStartBreakpoint?.startInExample !== false;
-  const namedBreakpoints = lesson.chapterStartBreakpoint
+  const namedBreakpoints = lesson.callStackReference
+    ? '<fieldset class="chapter-breakpoints"><legend>Pause at</legend><label><input id="chapter-start-breakpoint" name="chapter-breakpoint-mode" type="radio" checked> Before the specified call or missing save</label><input id="chapter-breakpoint" type="radio" name="chapter-breakpoint-mode" hidden></fieldset>'
+    : lesson.chapterStartBreakpoint
     ? `<fieldset class="chapter-breakpoints"><legend>Pause at</legend><label><input id="chapter-start-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?" checked":""}> ${escape(lesson.chapterStartBreakpoint.label)}</label><label><input id="chapter-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?"":" checked"}> At <code>${escape(lesson.chapterResultLabel??"inspect_result")}</code></label></fieldset>`
     : '<label><input id="chapter-breakpoint" type="checkbox" checked> Pause at <code>inspect_result</code></label>';
   const feedback = '<p id="chapter-breakpoint-status" role="status">Build to resolve this label.</p>';
   const manual = lesson.referenceComposition && lesson.arithmeticMode
-    ? `<div id="chapter-manual-breakpoint"><p>These choices control Start debugging. Run to result uses the linked result checkpoint.</p>${namedBreakpoints}${feedback}</div>`
+    ? `<div id="chapter-manual-breakpoint"><p>${lesson.callStackReference?"Start debugging uses the specified current linked call or missing-save site. After repair use the outer call. For other edits, select an actual instruction in Debugger.":"These choices control Start debugging. Run to result uses the linked result checkpoint."}</p>${namedBreakpoints}${feedback}</div>`
     : lesson.referenceShell==="result"
       ? '<div id="chapter-manual-breakpoint"><p><strong>Manual debugging only.</strong> Run to result always pauses at inspect_result.</p><label><input id="chapter-breakpoint" type="checkbox" checked> Manual debug: pause at <code>inspect_result</code></label>'+feedback+'</div>'
       : namedBreakpoints+feedback;

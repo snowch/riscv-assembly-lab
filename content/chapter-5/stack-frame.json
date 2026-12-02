@@ -47,5 +47,6 @@
     "instruction": "jal ra, add_then_double",
     "label": "Before outer JAL",
     "includeResult": false
-  }
+  },
+  "callStackReference": true
 }

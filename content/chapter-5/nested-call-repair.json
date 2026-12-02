@@ -48,7 +48,8 @@
     "reference": {
       "title": "Reference after attempt",
       "sourceFile": "nested-call-repair-reference.s",
-      "task": "Deliberately reveal the repaired complete program after attempting the repair."
+      "task": "Deliberately reveal the repaired complete program after attempting the repair.",
+      "startAtBranch": true
     }
   },
   "chapterStartBreakpoint": {
@@ -79,5 +80,6 @@
         "52"
       ]
     ]
-  }
+  },
+  "callStackReference": true
 }

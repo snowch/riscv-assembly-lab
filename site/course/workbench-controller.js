@@ -1,3 +1,4 @@
+import { callStackStartLine } from "./call-stack-observation.js";
 import { jumpSourceLine } from "./jump-observation.js";
 import { branchSourceLine } from "./branch-observation.js";
 import { chapterStartLine } from "./arithmetic-observation.js";
@@ -147,7 +148,7 @@ export function createWorkbench(
     if(isChapterDraft() && lesson.chapterStartBreakpoint && $("chapter-start-breakpoint")?.checked){
       if (lesson.loopLabel)
         return { ...selection, symbols: [lesson.loopLabel, lesson.chapterResultLabel] };
-      const line=lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
+      const line=lesson.callStackReference?callStackStartLine(source.value,lesson):lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
       if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference||lesson.chapterStartBreakpoint.includeResult?{symbols:[lesson.chapterResultLabel??resultLabel]}:{})};
     }
     return selection;
@@ -162,6 +163,7 @@ export function createWorkbench(
   function referenceActivityShell() {
     if (!curriculum || !lesson.referenceComposition) return lesson.referenceShell;
     if (isIndependent()) return activity === "broken-sum" ? "step" : "result";
+    if (lesson.callStackReference) return "step";
     if (isChapterDraft() && lesson.arithmeticMode && activity !== "explore")
       return lesson.chapterDrafts[activity]?.startAtBranch ? "step" : "result";
     return lesson.referenceShell;
@@ -1489,7 +1491,7 @@ export function createWorkbench(
       independentEditorStates.set(activity, source.draftState);
       activity = next;
       if (isChapterDraft() && lesson.chapterStartBreakpoint) {
-        const start = (next === "explore" && lesson.chapterStartBreakpoint.startInExample !== false) || Boolean(lesson.chapterDrafts[next]?.startAtBranch);
+        const start = (next === "explore" && lesson.chapterStartBreakpoint.startInExample !== false) || Boolean(lesson.chapterDrafts[next]?.startAtBranch) || Boolean(lesson.callStackReference);
         $("chapter-start-breakpoint").checked = start;
         $("chapter-breakpoint").checked = !start;
       }

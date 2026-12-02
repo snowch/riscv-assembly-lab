@@ -1,3 +1,4 @@
+import { mountCallStack } from "./call-stack-observation.js";
 import { mountBranchReference } from "./branch-observation.js";
 // Copyright © 2026 Christopher Snow
 import { createWorkbench } from "./workbench-controller.js";
@@ -53,7 +54,8 @@ const instructionLesson = independentProgram || ["source-to-machine", "focus-on-
 const programStructure = lesson.id === "program-structure";
 const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
 const branchObserver = lesson.branchReference ? mountBranchReference(document.getElementById("number-observation"), lesson) : null;
-const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
+const callStackObserver = lesson.callStackReference ? mountCallStack(document.getElementById("number-observation"),lesson) : null;
+const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference && !lesson.callStackReference ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
 const openingStep = lesson.referenceComposition && (machineLesson || instructionLesson || programStructure) ? createOpeningStepObserver(lesson.id) : null;
 const controller = createWorkbench(lesson, {
   messages: independentProgram ? {
@@ -69,6 +71,7 @@ const controller = createWorkbench(lesson, {
     openingStep?.(view);
     renderAdd?.(view);
     if (branchObserver) branchObserver(view);
+    else if (callStackObserver) callStackObserver(view);
     else if (arithmeticObserver) arithmeticObserver(view);
     else if (lesson.numberReadings) renderNumberObservation(document.getElementById("number-observation"),view,lesson);
   },

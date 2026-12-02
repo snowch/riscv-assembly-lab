@@ -1,0 +1,13 @@
+/* Local call/stack reference detail uses the existing compact adjacent shell. */
+.callstack-observation {min-width:0}
+.callstack-observation p {overflow-wrap:anywhere}
+.callstack-register-list {display:grid;grid-template-columns:auto 1fr;gap:.15rem .5rem;margin:.3rem 0}
+.callstack-register-list dd {margin:0}
+.callstack-byte-row {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.callstack-byte-row>div {display:flex;flex-direction:column;align-items:center;border:1px solid var(--border);padding:.2rem .1rem;border-radius:4px;min-width:0}
+.callstack-byte-row code {font-size:.8rem}
+.callstack-byte-row code:first-child {font-size:.68rem}
+.callstack-derived {border-left:2px solid var(--border);padding-left:.5rem}
+.reference-workbench:has(.callstack-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-start="debug"]:not([data-reference-paused="true"]):not([data-tools-open="true"]) #step {display:none!important;}
+.reference-workbench:has(.callstack-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-paused="true"]:not([data-tools-open="true"]) #debug {display:none!important;}
+.callstack-frame-padding {border:1px dashed var(--border);padding:.3rem;border-radius:4px;font-size:.78rem;overflow-wrap:anywhere}

@@ -1,0 +1,207 @@
+// Copyright © 2026 Christopher Snow
+import { hex } from "./model.js";
+import { openingDestination, renderLiveStepSummary } from "./live-step-summary.js";
+const u=value=>BigInt.asUintN(64,BigInt(value));
+const signed=value=>BigInt.asIntN(64,BigInt(value)).toString();
+const bytesText=bytes=>bytes.map(b=>b===null?"?":b.toString(16).padStart(2,"0")).join(" ");
+const reg=(state,name)=>state?.registers?.[name]==null?null:u(state.registers[name]);
+const imm12=x=>Number(BigInt.asIntN(12,BigInt(x)));
+
+// Decode linked bytes, not editable mnemonics. Only the specified RV64
+// conventional call/return and stack operations are classified.
+export function decodeCallStack(instruction) {
+  const bytes=instruction?.bytes?.trim().split(/\s+/);
+  if(bytes?.length!==4||!bytes.every(x=>/^[0-9a-f]{2}$/i.test(x)))return null;
+  const w=bytes.reduce((v,b,i)=>v|(parseInt(b,16)<<(8*i)),0)>>>0;
+  const opcode=w&127,rd=(w>>>7)&31,f3=(w>>>12)&7,rs1=(w>>>15)&31,rs2=(w>>>20)&31;
+  if(opcode===0x6f&&rd===1){
+    const raw=((w>>>31)<<20)|(((w>>>12)&255)<<12)|(((w>>>20)&1)<<11)|(((w>>>21)&1023)<<1);
+    return {kind:"call",offset:Number(BigInt.asIntN(21,BigInt(raw)))};
+  }
+  if(opcode===0x67&&rd===0&&rs1===1&&f3===0&&imm12(w>>>20)===0)return {kind:"return"};
+  if(opcode===0x13&&rd===2&&rs1===2&&f3===0){
+    const offset=imm12(w>>>20);if(offset===-16||offset===16)return {kind:offset<0?"allocate":"release",offset};
+  }
+  if(opcode===0x23&&f3===3&&rs1===2&&rs2===1&&imm12(((w>>>25)<<5)|rd)===8)return {kind:"save"};
+  if(opcode===3&&f3===3&&rs1===2&&rd===1&&imm12(w>>>20)===8)return {kind:"restore"};
+  const destination=openingDestination(instruction,["a0","a1","t2","t3","s0"]);
+  return destination?{kind:"register",destination}:null;
+}
+
+// Locate the assigned breakpoint without assuming absolute PC or hidden
+// labels. In the faulty nested starter only the NOP within the outer body
+// is detected; caller NOPs cannot accidentally select the wrong pause.
+// After the repair, use the unique outer call so allocation/save is traced.
+export function callStackStartLine(source,lesson) {
+  const lines=source.split("\n").map(x=>x.split("#")[0].trim().replace(/\s*,\s*/g,",").replace(/\s+/g," "));
+  if(lesson.id==="nested-call-repair"){
+    const outer=lines.indexOf("add_then_double:");
+    if(outer>=0){
+      const inner=lines.indexOf("after_inner:");
+      const nop=lines.flatMap((line,i)=>i>outer&&i<inner&&line==="nop"?[i+1]:[]);
+      if(nop.length===1)return nop[0];
+    }
+  }
+  const target=lesson.id==="leaf-call"||lesson.id==="argument-return-convention"?"add_pair":"add_then_double";
+  const matches=lines.flatMap((line,i)=>line==="jal ra,"+target?[i+1]:[]);
+  return matches.length===1?matches[0]:null;
+}
+export function currentStackSlot(state) {
+  const sp=reg(state,"sp"),stack=state?.stack;
+  if(sp===null||!stack||u(stack.address)!==sp||!Array.isArray(stack.bytes)||stack.bytes.length<16)return null;
+  const bytes=stack.bytes.slice(8,16);
+  if(!bytes.every(b=>b===null||Number.isInteger(b)&&b>=0&&b<=255))return null;
+  return {address:u(sp+8n),bytes};
+}
+const unpack=bytes=>bytes.includes(null)?null:bytes.reduce((x,b,i)=>x|(BigInt(b)<<BigInt(i*8)),0n);
+function linkedName(build,address) {
+  return build.symbols?.find(s=>BigInt(s.address)===address)?.name??null;
+}
+export function createCallStackTracker(lessonId) {
+  let build=null,previous=null,last=null,frame=null,saved=null,activity=null;
+  return view=>{
+    const valid=view.context?.id===lessonId&&!view.stale&&!["Stopped","Error","Finished","Earlier result","No snapshot"].includes(view.badge);
+    const next=valid?view.build:null;
+    if(!next||build!==next||activity!==view.activity){build=next;activity=view.activity;previous=last=frame=saved=null;}
+    if(!build||view.busy||!view.paused||!view.state||view.pc==null){
+      if(!view.busy)previous=last=frame=saved=null;
+      return null;
+    }
+    const pc=u(view.pc),state=view.state,sp=reg(state,"sp"),ra=reg(state,"ra"),slot=currentStackSlot(state);
+    const instruction=build.disassembly?.find(i=>BigInt(i.address)===pc);
+    if(previous&&previous.pauseId!==view.pauseId){
+      const op=decodeCallStack(previous.instruction),trace=view.lastStep;
+      const exact=trace&&previous.pauseId+1===view.pauseId&&u(trace.from)===previous.pc&&u(trace.to)===pc;
+      last=null;
+      // Do not claim intermediate frame or call history across Continue or a
+      // missed observation. Retained saved bytes remain an earlier snapshot.
+      if(!exact)frame=null;
+      if(exact&&op){
+        const oldSp=reg(previous.state,"sp"),oldRa=reg(previous.state,"ra");
+        if(op.kind==="call")last={...op,from:previous.pc,to:pc,ra,expectedLink:u(previous.pc+4n),
+          expectedTarget:u(previous.pc+BigInt(op.offset)),name:linkedName(build,pc)};
+        else if(op.kind==="return")last={...op,from:previous.pc,to:pc,expectedTarget:oldRa===null?null:oldRa&~1n,name:linkedName(build,pc)};
+        else if(pc===u(previous.pc+4n)){
+          if(op.kind==="allocate"&&oldSp!==null&&sp===u(oldSp-16n)){
+            frame={base:sp,originalSp:oldSp,entryRa:oldRa,pauseId:view.pauseId};saved=null;
+            last={...op,sp,previousSp:oldSp};
+          }else if(op.kind==="release"&&oldSp!==null&&sp===u(oldSp+16n)){
+            last={...op,sp,previousSp:oldSp};frame=null;
+          }else if(op.kind==="save"&&sp===oldSp&&slot){
+            saved={...slot,pc,pauseId:view.pauseId,sourceRa:oldRa};
+            last={...op,slot,savedValue:unpack(slot.bytes),sourceRa:oldRa};
+          }else if(op.kind==="restore"&&sp===oldSp&&previous.slot){
+            last={...op,slot:previous.slot,ra,loadedValue:unpack(previous.slot.bytes)};
+          }else if(op.kind==="register"&&reg(state,op.destination)!==null)
+            last={...op,value:reg(state,op.destination)};
+        }
+      }
+    }
+    if(frame&&sp!==frame.base)frame=null;
+    if(!previous||previous.pauseId!==view.pauseId||previous.state!==state)
+      previous={pc,pauseId:view.pauseId,state,instruction,slot};
+    return {pc,state,sp,ra,slot,instruction,last,frame,saved,pauseId:view.pauseId,name:linkedName(build,pc)};
+  };
+}
+
+export function callStackMarkup(){
+  return `<section id="number-observation" class="number-observation callstack-observation" aria-labelledby="number-observation-heading">
+    <h2 id="number-observation-heading">Actual call and stack observations</h2>
+    <p id="callstack-status" role="status">Start debugging to observe the current program.</p>
+    <div id="callstack-detail" hidden>
+      <p id="callstack-pc"></p><p id="callstack-registers"></p>
+      <dl class="callstack-register-list" id="callstack-values"></dl>
+      <p id="callstack-last"></p><p id="callstack-derived" class="callstack-derived"></p>
+      <details id="callstack-slot-details" hidden><summary>Current sp-relative bytes</summary>
+        <p id="callstack-frame"></p><div id="callstack-frame-padding" class="callstack-frame-padding" hidden></div><p id="callstack-slot-address"></p>
+        <div id="callstack-slot-bytes" class="callstack-byte-row" role="list"></div>
+        <p>These are actual bytes at sp + 8, not necessarily an initialized return address. ? = unavailable.</p>
+      </details>
+      <details id="callstack-history" hidden><summary>Earlier captured save (read-only)</summary>
+        <p id="callstack-history-label"></p><div id="callstack-history-bytes" class="callstack-byte-row" role="list"></div>
+        <p>Opening this record does not execute or change the current worker pause.</p>
+      </details>
+    </div>
+  </section>`;
+}
+function renderBytes(node,slot){
+  node.replaceChildren(...(slot?.bytes??[]).map((b,i)=>{
+    const item=document.createElement("div");item.setAttribute("role","listitem");
+    item.setAttribute("aria-label",hex(slot.address+BigInt(i))+" · "+(b===null?"unavailable":b.toString(16).padStart(2,"0")));
+    item.title=hex(slot.address+BigInt(i));
+    const pos=document.createElement("code"),value=document.createElement("code");
+    pos.textContent="+"+i;value.textContent=b===null?"?":b.toString(16).padStart(2,"0");
+    item.append(pos,value);return item;
+  }));
+}
+export function mountCallStack(root,lesson){
+  const track=createCallStackTracker(lesson.id),$=id=>root.querySelector("#"+id);
+  const set=(id,text)=>{const node=$(id);if(node.textContent!==text)node.textContent=text;};
+  const clear=()=>{
+    $("callstack-detail").hidden=true;$("callstack-slot-details").hidden=true;$("callstack-history").hidden=true;$("callstack-frame-padding").hidden=true;
+    $("callstack-values").replaceChildren();renderBytes($("callstack-slot-bytes"),null);renderBytes($("callstack-history-bytes"),null);
+    for(const id of ["callstack-pc","callstack-registers","callstack-last","callstack-derived","callstack-frame","callstack-slot-address","callstack-history-label"])set(id,"");
+  };
+  return view=>{
+    root.hidden=view.context.id!==lesson.id;
+    const target=callStackStartLine(view.source??"",lesson);
+    const linked=!view.stale&&view.build?.disassembly?.find(i=>target!=null&&i.sourceLine-view.build.lineOffset===target);
+    const status=document.getElementById("chapter-breakpoint-status");
+    if(status)status.textContent=linked?"Linked source line "+target+" at "+hex(linked.address)+".":target===null?"Expected call or save site absent/ambiguous; use actual Debugger selection.":"Build to resolve the current breakpoint.";
+    const data=track(view);
+    if(!data){
+      clear();renderLiveStepSummary();
+      set("callstack-status",view.stale?"Source changed. Start debugging again for current observations.":view.badge==="Finished"?"Program finished; live readings cleared.":view.badge==="Stopped"?"Stopped; live readings cleared.":view.badge==="Error"?"Execution or build error; no current pause. See diagnostics.":"Start debugging to observe the current program.");
+      return;
+    }
+    const {pc,state,ra,sp,slot,last,frame,saved,pauseId,instruction,name}=data;
+    $("callstack-detail").hidden=false;
+    const current="Current PC "+hex(pc)+(name?" · "+name:"")+" · "+(instruction?.text??"Instruction unavailable");
+    set("callstack-status","Paused at actual instruction. Readings are from the current worker.");
+    set("callstack-pc",current);set("callstack-registers","Actual ra = "+hex(ra)+" · sp = "+hex(sp));
+    $("callstack-values").replaceChildren(...lesson.observe.filter(x=>!["ra","sp"].includes(x)&&state.registers[x]!=null).flatMap(x=>{
+      const dt=document.createElement("dt"),dd=document.createElement("dd"),code=document.createElement("code");
+      dt.textContent=x;code.dataset.callRegister=x;code.textContent=signed(state.registers[x]);dd.append(code);return [dt,dd];
+    }));
+    let lastText="",destination="",derived="";
+    if(last){
+      if(last.kind==="call"){
+        lastText="Last actual step: JAL call";
+        destination="Actual PC "+hex(last.to)+(last.name?" ("+last.name+")":"")+" · ra = "+hex(last.ra);
+        derived="Derived from linked JAL: next sequential address "+hex(last.expectedLink)+" · decoded target "+hex(last.expectedTarget)+(last.ra===last.expectedLink&&last.to===last.expectedTarget?" (matches observed)":" (compare actual values)");
+      }else if(last.kind==="return"){
+        lastText="Last actual step: JALR return through ra";
+        destination="Actual next PC "+hex(last.to)+(last.name?" ("+last.name+")":"");
+        derived=last.expectedTarget===null?"Prior ra unavailable.":"Derived from prior observed ra: "+hex(last.expectedTarget)+(last.to===last.expectedTarget?" (matches actual next PC)":" (differs from actual next PC)");
+      }else if(last.kind==="allocate"||last.kind==="release"){
+        lastText="Last actual step: "+(last.kind==="allocate"?"Reserve 16 bytes":"Release 16 bytes");
+        destination="Actual sp = "+hex(last.sp);derived="Previous sp "+hex(last.previousSp)+"; this is a frame annotation, not discovered call-stack metadata.";
+      }else if(last.kind==="save"){
+        lastText="Last actual step: SD ra at 8(sp)";
+        destination="Actual stored bytes: "+bytesText(last.slot.bytes);
+        derived="Actual address "+hex(last.slot.address)+" · captured source ra "+hex(last.sourceRa);
+      }else if(last.kind==="restore"){
+        lastText="Last actual step: LD ra at 8(sp)";
+        destination="Actual ra = "+hex(last.ra);derived="Previous actual bytes at "+hex(last.slot.address)+": "+bytesText(last.slot.bytes);
+      }else{
+        lastText="Last actual register-writing instruction";
+        destination="Actual "+last.destination+" = "+signed(last.value);
+      }
+    }
+    set("callstack-last",[lastText,destination].filter(Boolean).join(" · "));set("callstack-derived",derived);
+    const showSlot=Boolean(slot&&(lesson.id==="stack-frame"||lesson.id==="nested-call-repair"));
+    $("callstack-slot-details").hidden=!showSlot;
+    if(showSlot){
+      set("callstack-frame",frame?"Observed 16-byte reservation: "+hex(frame.base)+" through "+hex(frame.base+15n)+". Padding is unspecified.":"Current sp-relative observation only; no active frame inferred.");
+      $("callstack-frame-padding").hidden=!frame;
+      set("callstack-frame-padding",frame?"Frame annotation: "+hex(frame.base)+"–"+hex(frame.base+7n)+" · padding/unused, unspecified":"");
+      set("callstack-slot-address","Actual address "+hex(slot.address));renderBytes($("callstack-slot-bytes"),slot);
+    }else renderBytes($("callstack-slot-bytes"),null);
+    $("callstack-history").hidden=!saved;
+    if(saved){
+      set("callstack-history-label","Earlier pause "+saved.pauseId+" at PC "+hex(saved.pc)+" · saved address "+hex(saved.address)+(slot?.address===saved.address&&frame?" (same current address)":" (not presented as current frame)"));
+      renderBytes($("callstack-history-bytes"),saved);
+    }else renderBytes($("callstack-history-bytes"),null);
+    renderLiveStepSummary({current,inputs:last?"Actual sp = "+hex(sp):"Actual ra = "+hex(ra)+" · sp = "+hex(sp),last:lastText,destination,interpretation:null});
+  };
+}

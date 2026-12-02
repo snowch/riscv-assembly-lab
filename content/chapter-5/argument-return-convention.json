@@ -82,12 +82,16 @@
           "26",
           "99"
         ]
-      ]
+      ],
+      "startAtBranch": true,
+      "caseInstructions": "Open the sentinel draft. Edit the two visible input immediates; start debugging before JAL and step through the actual caller return, t2 copy and t3 sentinel copy. Compare the actual values; Continue to finish before the next case.",
+      "hint": "Keep add_pair unchanged; compare s0 before the call and after return."
     }
   },
   "chapterStartBreakpoint": {
     "instruction": "jal ra, add_pair",
     "label": "Before JAL",
     "includeResult": false
-  }
+  },
+  "callStackReference": true
 }
