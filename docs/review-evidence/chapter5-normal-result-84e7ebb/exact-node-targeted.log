@@ -1,0 +1,29 @@
+✔ actual linked JAL, JALR, aligned frame operations; no arbitrary width or unlinked inference (4.029501ms)
+✔ fault breakpoint excludes caller NOPs, repaired source uses actual outer caller (0.875944ms)
+✔ real actual consecutive steps, prior frame saved bytes historical after deallocation (6.118978ms)
+✔ unknown bytes never zero; missing or gapped pause cannot invent frame, save or return (0.594308ms)
+✔ leaf-call complete authored source(s) and visible draft(s) (17.91561ms)
+✔ argument-return-convention complete authored source(s) and visible draft(s) (29.401274ms)
+✔ stack-frame complete authored source(s) and visible draft(s) (7.757907ms)
+✔ nested-call-repair complete authored source(s) and visible draft(s) (3.903866ms)
+✔ stack-arguments-recursion complete authored source(s) and visible draft(s) (3.35165ms)
+✔ c-assembly-interoperability complete authored source(s) and visible draft(s) (3.740415ms)
+✔ aggregate-layout-abi complete authored source(s) and visible draft(s) (1.365456ms)
+✔ stats-library complete authored source(s) and visible draft(s) (2.747017ms)
+✔ all declared fresh case rows match technical fixture inputs and expected results (4.824104ms)
+✔ preserve #45 approved leaf and nested source and #81 explicit project/repair boundaries (5.428978ms)
+✔ 5.1 actual linked call and leaf return: PC, ra, sp, values (10217.423971ms)
+✔ 5.2 argument/return and callee-saved sentinel across fresh pairs (14222.051795ms)
+✔ 5.3 actual nested frame allocation, saved bytes and restore (2806.823065ms)
+✔ 5.4 actual independent caller addresses and preserved sp/s0 (9500.944386ms)
+missing-save actual bounded trace: 10024 10028 1002c 1001c 10020 10030 10034 10038 1003c 0 final PC 0
+✔ 5.4 omitted save actually fails normal caller return; bounded trace (2490.834858ms)
+✔ 5.5 ninth argument and actual recursive frame bytes, depths, returns and balance (26220.515437ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 65971.449699

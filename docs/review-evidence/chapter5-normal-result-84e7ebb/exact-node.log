@@ -1,0 +1,19 @@
+HEAD 84e7ebb04bafdf7140ca1428448bd14d77f6098d
+
+> riscv-assembly-lab@0.1.0 check:assets
+> node tools/check-assets.js && node tools/generate-boot-checkpoint.mjs --check
+
+Verified 46 pinned assets.
+Verified reproducible xv6 boot checkpoint
+
+> riscv-assembly-lab@0.1.0 test:course
+> node tools/check-course.js
+
+file:///workspace/riscv-chapter-v/tools/check-course.js:76
+      throw new Error(
+            ^
+
+Error: qemu-riscv64 is required. Install qemu-user or set RISCV_QEMU.
+    at file:///workspace/riscv-chapter-v/tools/check-course.js:76:13
+
+Node.js v24.22.3
