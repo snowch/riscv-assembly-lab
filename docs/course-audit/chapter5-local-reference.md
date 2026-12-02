@@ -3,8 +3,9 @@
 Draft-only local review following the independently accepted bounded actual
 production worker proof ([#45 checkpoint](https://github.com/snowch/riscv-assembly-lab/issues/45#issuecomment-7305839509)).
 No new default catalogue routes, no activation of the remainder of Chapter V,
-no independent UX acceptance or Chapter IV prerequisite claim. All original
-complete authored assembly sources are unchanged. The four local review
+no independent UX acceptance or Chapter IV prerequisite claim. All original executable instructions in the six complete authored assembly drafts
+are unchanged; the normal-result correction adds a visible `inspect_result:`
+label after the actual result copy and before exit. The four local review
 routes use the common adjacent production workbench, full editable source,
 actual Session/worker, normal drafts, restore/undo and exact download. The
 temporary preview selection is removed when integrating the whole approved
@@ -41,6 +42,20 @@ call stack. Stale/edit/error/stop/finish and activity changes clear live
 results. A missing-save negative result is bounded and actual, not an
 assumed fault address. Repair uses a new real caller and exact complete
 source; the same actual stack/return observer is reused.
+
+The #89 normal-result correction uses the accepted adjacent workbench action
+row. Successful 5.1, both 5.2 drafts, 5.3 and repaired/reference 5.4 use
+**Run to result** as the primary action; Start debugging remains directly
+available for an actual manual instruction trace. The unmodified missing-save
+starter instead offers the bounded manual debugging path. Editing that same
+draft to repair the save enables the normal result action without replacing
+the student's source. The actual worker stops at the unique linked
+`inspect_result` before exit and displays actual t2, t3 when the source
+copies the sentinel, and equality of the actual entry/current stack pointer.
+No step or live frame is inferred from a direct result pause. Missing or
+ambiguous labels, source edits, Stop and exit cannot leave stale live results.
+The direct edited-result viewport matrix complements rather than replaces
+the manual instruction trace evidence.
 
 Chapter V's 5.7 authored support is separately qualified; explicit multi-file
 UX, all remaining 5.5–5.8, Chapter IV and #45 local independent review,

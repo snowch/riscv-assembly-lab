@@ -254,6 +254,7 @@ for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo
   if(lesson.id==="read-bits")lesson.referenceShell="result";
   if(lesson.id==="one-pattern-two-readings"){lesson.referenceShell="step";lesson.referenceStart="step";}
   if(lesson.arithmeticMode){lesson.referenceShell=lesson.arithmeticMode==="digit-counter"?"result":"step";lesson.referenceStart="debug";}
+  if(lesson.callStackReference){lesson.referenceShell=lesson.id==="nested-call-repair"?"step":"result";lesson.referenceStart=lesson.referenceShell==="step"?"debug":"run";}
   if(addReference){lesson.referenceShell="step";lesson.referenceStart="debug";}
   if(machine || instructionLesson || focus){lesson.referenceShell="step";lesson.referenceStart="step";}
   if(programStructure){lesson.referenceShell="step";lesson.referenceStart="debug";}

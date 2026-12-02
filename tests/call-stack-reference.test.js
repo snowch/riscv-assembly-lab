@@ -1,7 +1,7 @@
 // Copyright © 2026 Christopher Snow
 import test from "node:test";
 import assert from "node:assert/strict";
-import { decodeCallStack,callStackStartLine,currentStackSlot,createCallStackTracker } from "../site/course/call-stack-observation.js";
+import { decodeCallStack,callStackStartLine,callStackMissingSave,currentStackSlot,createCallStackTracker } from "../site/course/call-stack-observation.js";
 const row=(address,w,text="linked")=>({address,text,bytes:Array.from({length:4},(_,i)=>((w>>>(8*i))&255).toString(16).padStart(2,"0")).join(" ")});
 const jal=(address,offset)=>row(address,(((offset>>>20)&1)<<31)|(((offset>>>1)&1023)<<21)|(((offset>>>11)&1)<<20)|(((offset>>>12)&255)<<12)|(1<<7)|0x6f);
 const ret=address=>row(address,0x00008067);
@@ -26,6 +26,9 @@ test("actual linked JAL, JALR, aligned frame operations; no arbitrary width or u
 test("fault breakpoint excludes caller NOPs, repaired source uses actual outer caller",()=>{
  const source="_start:\n nop\n jal ra, add_then_double\n nop\nadd_then_double:\n addi sp,sp,-16\n nop\n jal ra,add_pair\nafter_inner:\n";
  assert.equal(callStackStartLine(source,{id:"nested-call-repair"}),7);
+ assert.equal(callStackMissingSave(source,{id:"nested-call-repair"}),7);
+ assert.equal(callStackMissingSave(source,{id:"leaf-call"}),null);
+ assert.equal(callStackMissingSave(source.replace(" addi sp,sp,-16\n nop"," addi sp,sp,-16\n sd ra,8(sp)"),{id:"nested-call-repair"}),null);
  assert.equal(callStackStartLine(source.replace(" addi sp,sp,-16\n nop"," addi sp,sp,-16\n sd ra,8(sp)"),{id:"nested-call-repair"}),3);
  assert.equal(callStackStartLine("jal ra,add_pair\njal ra,add_pair",{id:"leaf-call"}),null);
 });

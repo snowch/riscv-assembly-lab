@@ -11,3 +11,8 @@
 .reference-workbench:has(.callstack-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-start="debug"]:not([data-reference-paused="true"]):not([data-tools-open="true"]) #step {display:none!important;}
 .reference-workbench:has(.callstack-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-paused="true"]:not([data-tools-open="true"]) #debug {display:none!important;}
 .callstack-frame-padding {border:1px dashed var(--border);padding:.3rem;border-radius:4px;font-size:.78rem;overflow-wrap:anywhere}
+
+/* Successful call/stack activities expose the existing alternate Debug
+   action directly beside the result primary; the manual session changes
+   to the existing Step-primary row. No second toolbar. */
+.reference-workbench:has(.callstack-observation)[data-reference-active="true"][data-reference-shell="result"]:not([data-reference-paused="true"]) .build-toolbar #debug {display:inline-flex!important;}

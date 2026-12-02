@@ -36,7 +36,7 @@
   "before": [
     "The ABI is an agreement between independently written callers and functions, not a hardware rule. The first two integer arguments here are in a0 and a1; return the result in a0. ra is x1, sp is x2."
   ],
-  "firstRun": "Trace the original leaf. Open the independent sentinel draft: _start sets s0=99 before the call and records it in t3 after copying a0 to t2.",
+  "firstRun": "Run to result for the original leaf or the independent sentinel draft. Start debugging to trace the actual call and t2/t3 copies.",
   "firstObservation": "The sentinel draft t2=12, t3=99. Compare actual sp and s0 before the call and after return.",
   "explanation": [
     "The t registers are caller-saved: a caller that needs a value after a call must arrange to preserve it. Caller-saved does not mean always destroyed.",
@@ -91,7 +91,8 @@
   "chapterStartBreakpoint": {
     "instruction": "jal ra, add_pair",
     "label": "Before JAL",
-    "includeResult": false
+    "includeResult": true
   },
-  "callStackReference": true
+  "callStackReference": true,
+  "chapterResultLabel": "inspect_result"
 }

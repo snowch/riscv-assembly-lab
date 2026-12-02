@@ -1,4 +1,4 @@
-import { callStackStartLine } from "./call-stack-observation.js";
+import { callStackStartLine, callStackMissingSave } from "./call-stack-observation.js";
 import { jumpSourceLine } from "./jump-observation.js";
 import { branchSourceLine } from "./branch-observation.js";
 import { chapterStartLine } from "./arithmetic-observation.js";
@@ -165,7 +165,12 @@ export function createWorkbench(
   function referenceActivityShell() {
     if (!curriculum || !lesson.referenceComposition) return lesson.referenceShell;
     if (isIndependent()) return activity === "broken-sum" ? "step" : "result";
-    if (lesson.callStackReference) return "step";
+    if (lesson.callStackReference) {
+      if(callStackMissingSave(source.value,lesson)!==null)return "step";
+      // An intentional manual Debug/Step session keeps the Step-primary row;
+      // ordinary successful drafts start with Run to result as primary.
+      return !resultRun && (paused||busy||stepInFlight) ? "step" : "result";
+    }
     if (isChapterDraft() && lesson.arithmeticMode && activity !== "explore")
       return lesson.chapterDrafts[activity]?.startAtBranch ? "step" : "result";
     return lesson.referenceShell;
@@ -341,6 +346,7 @@ export function createWorkbench(
       program,
       source: source.value,
       activity,
+      resultRun,
       chapterStart: Boolean(isChapterDraft() && $("chapter-start-breakpoint")?.checked),
       context: lesson,
       build: builtInfo,
@@ -1310,6 +1316,7 @@ export function createWorkbench(
     updateRestoreLabel();
     saveDraft();
     completeSource();
+    if(lesson.callStackReference)controls();
     if ($("prediction-feedback"))
       $("prediction-feedback").textContent =
         "Run the edited code to check a fresh prediction.";

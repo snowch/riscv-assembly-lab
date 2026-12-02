@@ -32,7 +32,7 @@
   "before": [
     "A nested call overwrites ra. The outer function needs its original return address. Subtract 16 from the actual sp to reserve an aligned stack frame and save ra at 8(sp)."
   ],
-  "firstRun": "Start debugging before the outer JAL. Step into add_then_double, allocate the frame and store ra. Observe actual sp and saved bytes; step the inner call and return, double, restore ra and sp, and return to the caller.",
+  "firstRun": "Run to result to observe t2 and actual stack balance. Start debugging before the outer JAL; Step allocation, save, inner call/return and restore.",
   "firstObservation": "If S is the actual initial aligned sp and R the linked after_call address, frame allocation gives S-16. The eight bytes at S-8 encode R in little-endian. Inner JAL sets ra=after_inner. After doubling a0=24; LD restores R; sp returns to S; t2=24.",
   "explanation": [
     "RV64 integer ABI keeps sp 16-byte aligned at the call boundary. The eight unused/padding bytes are unspecified, not promised zeros.",
@@ -46,7 +46,8 @@
   "chapterStartBreakpoint": {
     "instruction": "jal ra, add_then_double",
     "label": "Before outer JAL",
-    "includeResult": false
+    "includeResult": true
   },
-  "callStackReference": true
+  "callStackReference": true,
+  "chapterResultLabel": "inspect_result"
 }

@@ -34,7 +34,7 @@
   "before": [
     "The outer function calls add_pair, which replaces ra. This complete program deliberately has a nop instead of the save. It still tries to restore the original return address."
   ],
-  "firstRun": "Start debugging before the missing save and inspect actual sp and ra. Step carefully with a bounded investigation: it may loop or fault, so do not assume the caller is reached. Repair the missing instruction, rebuild and trace both calls and returns.",
+  "firstRun": "Start debugging the missing save; bound the investigation with Stop. Repair it, then choose Run to result; Start debugging remains available to trace the repaired calls.",
   "firstObservation": "The repaired starter returns to actual after_call, restores original sp, and copies 24 into t2. Before repair there is no promised final result or prescribed fault address.",
   "explanation": [
     "The save and restore must use the same actual stack slot. The function's original ra must be saved before making another call.",
@@ -55,7 +55,7 @@
   "chapterStartBreakpoint": {
     "instruction": "nop",
     "label": "Before missing save",
-    "includeResult": false
+    "includeResult": true
   },
   "workedCases": {
     "columns": [
@@ -81,5 +81,6 @@
       ]
     ]
   },
-  "callStackReference": true
+  "callStackReference": true,
+  "chapterResultLabel": "inspect_result"
 }

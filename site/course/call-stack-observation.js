@@ -32,16 +32,17 @@ export function decodeCallStack(instruction) {
 // labels. In the faulty nested starter only the NOP within the outer body
 // is detected; caller NOPs cannot accidentally select the wrong pause.
 // After the repair, use the unique outer call so allocation/save is traced.
+const sourceLines=source=>source.split("\n").map(x=>x.split("#")[0].trim().replace(/\s*,\s*/g,",").replace(/\s+/g," "));
+export function callStackMissingSave(source,lesson) {
+  if(lesson.id!=="nested-call-repair")return null;
+  const lines=sourceLines(source),outer=lines.indexOf("add_then_double:"),inner=lines.indexOf("after_inner:");
+  if(outer<0||inner<0)return null;
+  const nop=lines.flatMap((line,i)=>i>outer&&i<inner&&line==="nop"?[i+1]:[]);
+  return nop.length===1?nop[0]:null;
+}
 export function callStackStartLine(source,lesson) {
-  const lines=source.split("\n").map(x=>x.split("#")[0].trim().replace(/\s*,\s*/g,",").replace(/\s+/g," "));
-  if(lesson.id==="nested-call-repair"){
-    const outer=lines.indexOf("add_then_double:");
-    if(outer>=0){
-      const inner=lines.indexOf("after_inner:");
-      const nop=lines.flatMap((line,i)=>i>outer&&i<inner&&line==="nop"?[i+1]:[]);
-      if(nop.length===1)return nop[0];
-    }
-  }
+  const lines=sourceLines(source),missing=callStackMissingSave(source,lesson);
+  if(missing!==null)return missing;
   const target=lesson.id==="leaf-call"||lesson.id==="argument-return-convention"?"add_pair":"add_then_double";
   const matches=lines.flatMap((line,i)=>line==="jal ra,"+target?[i+1]:[]);
   return matches.length===1?matches[0]:null;
@@ -107,9 +108,9 @@ export function createCallStackTracker(lessonId) {
 export function callStackMarkup(){
   return `<section id="number-observation" class="number-observation callstack-observation" aria-labelledby="number-observation-heading">
     <h2 id="number-observation-heading">Actual call and stack observations</h2>
-    <p id="callstack-status" role="status">Start debugging to observe the current program.</p>
+    <p id="callstack-status" role="status">Run to result or Start debugging to observe the current program.</p>
     <div id="callstack-detail" hidden>
-      <p id="callstack-pc"></p><p id="callstack-registers"></p>
+      <p id="callstack-pc"></p><p id="callstack-registers"></p><p id="callstack-initial"></p>
       <dl class="callstack-register-list" id="callstack-values"></dl>
       <p id="callstack-last"></p><p id="callstack-derived" class="callstack-derived"></p>
       <details id="callstack-slot-details" hidden><summary>Current sp-relative bytes</summary>
@@ -140,26 +141,33 @@ export function mountCallStack(root,lesson){
   const clear=()=>{
     $("callstack-detail").hidden=true;$("callstack-slot-details").hidden=true;$("callstack-history").hidden=true;$("callstack-frame-padding").hidden=true;
     $("callstack-values").replaceChildren();renderBytes($("callstack-slot-bytes"),null);renderBytes($("callstack-history-bytes"),null);
-    for(const id of ["callstack-pc","callstack-registers","callstack-last","callstack-derived","callstack-frame","callstack-slot-address","callstack-history-label"])set(id,"");
+    for(const id of ["callstack-pc","callstack-registers","callstack-initial","callstack-last","callstack-derived","callstack-frame","callstack-slot-address","callstack-history-label"])set(id,"");
   };
   return view=>{
     root.hidden=view.context.id!==lesson.id;
     const target=callStackStartLine(view.source??"",lesson);
+    const checkpoint=view.stale?null:view.build?.symbols?.find(s=>s.name==="inspect_result");
     const linked=!view.stale&&view.build?.disassembly?.find(i=>target!=null&&i.sourceLine-view.build.lineOffset===target);
+    const startSelected=document.getElementById("chapter-start-breakpoint")?.checked;
     const status=document.getElementById("chapter-breakpoint-status");
-    if(status)status.textContent=linked?"Linked source line "+target+" at "+hex(linked.address)+".":target===null?"Expected call or save site absent/ambiguous; use actual Debugger selection.":"Build to resolve the current breakpoint.";
+    if(status)status.textContent=!startSelected||view.resultRun?checkpoint?"Linked inspect_result at "+hex(checkpoint.address)+".":"Build to resolve inspect_result.":linked?"Linked source line "+target+" at "+hex(linked.address)+".":target===null?"Expected call or save site absent/ambiguous; use actual Debugger selection.":"Build to resolve the current breakpoint.";
     const data=track(view);
     if(!data){
       clear();renderLiveStepSummary();
-      set("callstack-status",view.stale?"Source changed. Start debugging again for current observations.":view.badge==="Finished"?"Program finished; live readings cleared.":view.badge==="Stopped"?"Stopped; live readings cleared.":view.badge==="Error"?"Execution or build error; no current pause. See diagnostics.":"Start debugging to observe the current program.");
+      set("callstack-status",view.stale?"Source changed. Start debugging again for current observations.":view.badge==="Finished"?"Program finished; live readings cleared.":view.badge==="Stopped"?"Stopped; live readings cleared.":view.badge==="Error"?"Execution or build error; no current pause. See diagnostics.":callStackMissingSave(view.source??"",lesson)!==null?"Start debugging the missing save; no result is promised before repair.":"Run to result or Start debugging to observe the current program.");
       return;
     }
     const {pc,state,ra,sp,slot,last,frame,saved,pauseId,instruction,name}=data;
     $("callstack-detail").hidden=false;
     const current="Current PC "+hex(pc)+(name?" · "+name:"")+" · "+(instruction?.text??"Instruction unavailable");
-    set("callstack-status","Paused at actual instruction. Readings are from the current worker.");
+    const atResult=checkpoint&&pc===BigInt(checkpoint.address);
+    const sentinel=sourceLines(view.buildSource??"").includes("mv t3,s0");
+    const initialSp=state.initial?.sp==null?null:u(state.initial.sp);
+    const balanced=initialSp==null||sp==null?null:initialSp===sp;
+    set("callstack-status",atResult&&view.resultRun?"Paused at inspect_result. Readings are from the current worker.":"Paused at actual instruction. Readings are from the current worker.");
+    set("callstack-initial",initialSp==null?"Actual entry stack pointer unavailable.": "Actual entry sp = "+hex(initialSp)+" · current sp = "+hex(sp)+" · "+(balanced?"same":"different"));
     set("callstack-pc",current);set("callstack-registers","Actual ra = "+hex(ra)+" · sp = "+hex(sp));
-    $("callstack-values").replaceChildren(...lesson.observe.filter(x=>!["ra","sp"].includes(x)&&state.registers[x]!=null).flatMap(x=>{
+    $("callstack-values").replaceChildren(...Array.from(new Set([...lesson.observe,...(sentinel?["t3"]:[])])).filter(x=>!["ra","sp"].includes(x)&&state.registers[x]!=null).flatMap(x=>{
       const dt=document.createElement("dt"),dd=document.createElement("dd"),code=document.createElement("code");
       dt.textContent=x;code.dataset.callRegister=x;code.textContent=signed(state.registers[x]);dd.append(code);return [dt,dd];
     }));
@@ -202,6 +210,10 @@ export function mountCallStack(root,lesson){
       set("callstack-history-label","Earlier pause "+saved.pauseId+" at PC "+hex(saved.pc)+" · saved address "+hex(saved.address)+(slot?.address===saved.address&&frame?" (same current address)":" (not presented as current frame)"));
       renderBytes($("callstack-history-bytes"),saved);
     }else renderBytes($("callstack-history-bytes"),null);
-    renderLiveStepSummary({current,inputs:last?"Actual sp = "+hex(sp):"Actual ra = "+hex(ra)+" · sp = "+hex(sp),last:lastText,destination,interpretation:null});
+    if(atResult&&view.resultRun){
+      const t2=reg(state,"t2"),t3=reg(state,"t3");
+      destination="Actual t2 = "+(t2==null?"—":signed(t2))+(sentinel&&t3!=null?" · t3 = "+signed(t3):"")+(balanced==null?" · entry sp unavailable":balanced?" · sp matches actual entry":" · sp differs from actual entry");
+    }
+    renderLiveStepSummary({current:atResult&&view.resultRun?"Paused at inspect_result · "+hex(pc):current,inputs:atResult&&view.resultRun?"":last?"Actual sp = "+hex(sp):"Actual ra = "+hex(ra)+" · sp = "+hex(sp),last:lastText,destination,interpretation:null});
   };
 }

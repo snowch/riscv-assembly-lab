@@ -154,3 +154,72 @@ test("callstack edited save clears stale, real error/recovery and saved offline"
   await page.screenshot({path:".artifacts/callstack-offline.png"});console.log("CALLSTACK_OFFLINE",code.length);
  }finally{await context.setOffline(false);}
 });
+
+// Independent direct normal result action for every successful #45 activity;
+// actual result checkpoint and worker entry SP, never a step-derived prediction.
+const argumentLeaf=await read("argument-return-convention");
+async function directResult(p,wanted,sentinelExpected=null){
+ const run=p.locator("#run"),debug=p.locator("#debug");
+ await expect(run).toBeVisible();await expect(run).toHaveText("Run to result");
+ await expect(run).toHaveClass(/\bprimary\b/);await expect(debug).toBeVisible();
+ await expect(p.locator(".build-toolbar .primary:visible")).toHaveCount(1);
+ await run.scrollIntoViewIfNeeded();await run.press("Enter");await pause(p);
+ await expect(p.locator("#callstack-status")).toContainText("Paused at inspect_result");
+ await expect(val(p,"t2")).toHaveText(String(wanted));
+ if(sentinelExpected!==null)await expect(val(p,"t3")).toHaveText(String(sentinelExpected));
+ const label=(await p.locator("#chapter-breakpoint-status").textContent()).match(/Linked inspect_result at (0x[0-9a-f]+)/);
+ expect(label).not.toBeNull();expect(await PC(p)).toBe(BigInt(label[1]));
+ const entry=(await p.locator("#callstack-initial").textContent()).match(/Actual entry sp = (0x[0-9a-f]+) · current sp = (0x[0-9a-f]+) · same/);
+ expect(entry).not.toBeNull();expect(BigInt(entry[1])).toBe(BigInt(entry[2]));expect(await reg(p,"sp")).toBe(BigInt(entry[1]));
+ const result=p.locator('[data-live-step="destination"]');
+ await expect(result).toContainText("Actual t2 = "+wanted);
+ if(sentinelExpected!==null)await expect(result).toContainText("t3 = "+sentinelExpected);
+ await expect(result).toContainText("sp matches actual entry");await expect(result).toBeInViewport({ratio:1});
+ return {geometry:await visible(p),pc:label[1],entrySp:entry[1],currentSp:entry[2],result:await result.textContent()};
+}
+const repairedWithSentinel=src=>src.replace("_start:\n","_start:\n    li s0, 99\n").replace("    addi t2, a0, 0\n","    addi t2, a0, 0\n    mv t3, s0\n");
+for(const [id,variant,original] of [
+ ["leaf-call","leaf",leaf],["argument-return-convention","argument",argumentLeaf],
+ ["argument-return-convention","sentinel",sentinel],["stack-frame","stack",stack],
+ ["nested-call-repair","same-repair",fault],["nested-call-repair","reference",reference]
+])test("direct normal result "+variant+" all viewport themes",async({page:p},info)=>{
+ test.skip(info.project.name!=="desktop","explicit viewport sizes");
+ test.setTimeout(240000);
+ for(const [width,height] of [[360,800],[768,1024],[1024,900],[1440,1000]])for(const theme of ["light","dark"]){
+  await p.setViewportSize({width,height});await p.goto(route(id));await setTheme(p,theme);
+  await expect(p.locator("#workspace-tools-toggle")).toBeVisible();
+  if(variant==="sentinel")await p.locator('[data-chapter-draft="sentinel"]').click();
+  if(variant==="reference"){
+   // Actual bounded first pause, stop before executing the missing-save path.
+   await p.locator("#debug").click();await pause(p);await p.locator("#stop").click();await expect(p.locator("#state-badge")).toHaveText("Stopped");
+   await p.locator('[data-chapter-draft="reference"]').click();
+  }
+  await expect(p.locator("#source")).toHaveValue(original);
+  const [a,b]=width===360?[-4,2]:width===768?[0,9]:width===1024?[13,13]:[3,8];
+  let edited=sourceFor(original,a,b);
+  if(variant==="same-repair")edited=repairedWithSentinel(edited.replace("    nop\n","    sd ra, 8(sp)\n"));
+  if(variant==="reference")edited=repairedWithSentinel(edited);
+  expect(edited).not.toBe(original);await fillSource(p,edited);
+  const wanted=id==="stack-frame"||id==="nested-call-repair"?2*(a+b):a+b;
+  const actual=await directResult(p,wanted,["sentinel","same-repair","reference"].includes(variant)?99:null);
+  console.log("CALLSTACK_DIRECT",JSON.stringify({id,variant,width,height,theme,...actual}));
+  await p.screenshot({path:`.artifacts/callstack-direct-${variant}-${width}-${theme}.png`});
+  await p.locator("#continue").click();await expect(p.locator("#state-badge")).toHaveText("Finished",{timeout:45000});await expect(summary(p)).toBeHidden();
+  await fillSource(p,original);await expect(p.locator("#source")).toHaveValue(original);
+ }
+});
+
+test("normal call result missing or duplicate label clears current observations and recovers",async({page:p})=>{
+ test.setTimeout(120000);await p.goto(route("leaf-call"));await expect(p.locator("#workspace-tools-toggle")).toBeVisible();
+ const edited=sourceFor(leaf,3,8);
+ await fillSource(p,edited);await directResult(p,11);
+ await fillSource(p,edited.replace("inspect_result:","other_result:"));await expect(summary(p)).toBeHidden();
+ await expect(p.locator("#run")).toBeEnabled({timeout:45000});await p.locator("#run").click();
+ await expect(p.locator("#state-badge")).toHaveText("Error",{timeout:45000});await expect(summary(p)).toBeHidden();
+ await expect(p.locator("#callstack-detail")).toBeHidden();await expect(p.locator("#diagnostic-lines")).toContainText("No unique linked inspect_result");
+ await fillSource(p,edited.replace("inspect_result:","inspect_result:\ninspect_result:"));await p.locator("#run").click();
+ await expect(p.locator("#state-badge")).toHaveText("Error",{timeout:45000});await expect(summary(p)).toBeHidden();
+ await fillSource(p,edited);if(await p.locator("#workspace-tools-toggle").getAttribute("aria-expanded")==="true")await p.locator("#workspace-tools-toggle").click();
+ await directResult(p,11);await p.locator("#stop").click();await expect(p.locator("#state-badge")).toHaveText("Stopped");await expect(summary(p)).toBeHidden();
+ await directResult(p,11);await p.locator("#continue").click();await expect(p.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+});
