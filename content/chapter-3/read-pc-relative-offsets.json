@@ -1,0 +1,103 @@
+{
+  "id": "read-pc-relative-offsets",
+  "module": "chapter-3",
+  "title": "Read B-format and J-format PC-relative offsets",
+  "summary": "Reconstruct signed branch and jump displacements from actual linked bytes; compare calculated targets and links with real execution.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "zero"
+  ],
+  "result": "t1",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "encodingMode": "b-j",
+  "foldSource": true,
+  "chapterStartBreakpoint": {
+    "instruction": "beq t0,x0,done",
+    "label": "Before BEQ or BNE",
+    "includeResult": true
+  },
+  "before": [
+    "The label loop has actual linked address P. The program counts N iterations, beginning with t0=N. The branch tests for zero before the body. The two JAL instructions jump backwards and forwards respectively. t2 and t3 start with recognizable guard values."
+  ],
+  "firstRun": "Leave Before BEQ or BNE selected. Choose Start debugging. On a phone, open Detailed actual observations. Select an immediate fragment, read the reordered bits and implicit zero, and predict the branch target and fall-through. Choose Step instruction, then watch the actual next PC. Step the two body instructions and the backward JAL. Repeat until t0 is zero and the branch reaches done.",
+  "firstObservation": "With N=2, BEQ at P falls through twice to P+4, then takes target P+16. Each backward JAL at P+12 targets P with offset −12 and discards its link in x0. JAL at done (P+16) targets inspect_result at P+24; it retains P+20 in t2 and skips the +99 instruction. At inspect_result observe t0=0, t1=2, t3=77, x0=0. Continue to actual exit. Output is normally empty. For larger N, choose At inspect_result before starting debugging to inspect the finished registers without stepping the whole loop.",
+  "explanation": [
+    "A branch or JAL stores a signed displacement from its own instruction address. The displacement bits are spread across several fields. Put the fields in numerical order and append a zero as bit 0: these instructions encode even byte offsets. Interpret the reconstructed number as signed. A negative offset can jump backwards. Add that number to the PC of the instruction, not to PC + 4.",
+    "Here each instruction is four bytes. A conditional branch may instead continue at PC + 4. JAL always selects its target and writes PC + 4 to its destination unless it is x0. The encoded displacement is not the saved return address. We read the actual next PC by stepping, not by assuming the decoded rule succeeded.",
+    "B-format offsets range from −4096 to +4094 bytes; J-format offsets from −1048576 to +1048574 bytes. Both encode even offsets, but actual instruction alignment may impose further limits. This decoder covers BEQ, BNE and JAL; JALR instead uses the I-format rule studied previously. No timing or pipeline is shown."
+  ],
+  "experiment": {
+    "task": "Change the first ADDI input N from 2 to 0, 1 and 4. Choose Start debugging again for each. The branch at P remains 0x00028863 (+16); backward JAL is 0xff5ff06f (−12); forward JAL 0x008003ef (+8). Check actual next PCs and final t0=0, t1=N, t2=P+20, t3=77, x0=0. For N=0 the body is skipped.",
+    "hint": "The encoded offsets do not depend on the initial register value."
+  },
+  "followups": [
+    {
+      "title": "Change only the link destination",
+      "task": "Restore the example, change JAL t2,inspect_result to JAL t3,inspect_result (0x00800e6f). Start debugging again and step the final JAL: target unchanged, t2 remains 99 and t3 becomes P+20. Repeat with JAL x0,inspect_result (0x0080006f): target unchanged, t2=99, t3=77.",
+      "hint": "JAL has rd but no rs1 or rs2 field."
+    }
+  ],
+  "chapterDrafts": {
+    "comparison": {
+      "title": "Compare a backward conditional branch",
+      "sourceFile": "read-pc-relative-offsets-comparison.s",
+      "startAtBranch": true,
+      "task": "Start debugging at BNE (loop+8), select a displacement fragment and read the actual word 0xfe029ce3. Predict offset −8 and step: first taken, second fall-through with N=2. Step the positive JAL, observe t1=2, t0=0, and t2 equal to the actual skipped ADDI address at inspect_result. Repeat with N=1 and 3. This bottom-tested loop requires N≥1 and is not a zero-input solution.",
+      "hints": [
+        "A bottom-tested loop executes its body before testing.",
+        "Add the signed displacement to the branch's own PC."
+      ]
+    },
+    "exercise": {
+      "title": "Independent decode and repair control offsets",
+      "sourceFile": "read-pc-relative-offsets-exercise.s",
+      "startAtBranch": true,
+      "task": "Decode the target words and repair the three visible control instructions. Preserve initializers and body, changing only N between the fresh rows. Compare actual linked words, branch/jump PCs and final registers. Do not run the unrepaired N=0 code indefinitely: use Stop if needed.",
+      "hints": [
+        "Reconstruct the sign and offset, including the implicit low zero.",
+        "Use the labels at the actual signed displacement from each instruction PC.",
+        "Decode rd to choose the link register or x0."
+      ],
+      "caseColumns": [
+        "N",
+        "Target B / backward J / final J",
+        "Expected at inspect_result"
+      ],
+      "caseInstructions": "Use the separate draft, repair each control instruction and choose Start debugging. Step through the branch and JAL instructions, then verify the result and Continue to exit. For a larger input choose At inspect_result after inspecting the words. Compare manually, not with hidden grading. Each case must leave t0=0, t1=N and x0=0. P is the actual linked loop address.",
+      "cases": [
+        [
+          "0",
+          "0x00028863 / 0xff5ff06f / 0x008003ef",
+          "t2=P+20, t3=77"
+        ],
+        [
+          "1",
+          "0x00028863 / 0xff5ff06f / 0x008003ef",
+          "t2=P+20, t3=77"
+        ],
+        [
+          "3",
+          "0x00028863 / 0xff5ff06f / 0x00800e6f",
+          "t2=99, t3=P+20"
+        ],
+        [
+          "5",
+          "0x00028863 / 0xff5ff06f / 0x0080006f",
+          "t2=99, t3=77"
+        ]
+      ]
+    }
+  }
+}

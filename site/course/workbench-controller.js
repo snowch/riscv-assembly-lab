@@ -1,3 +1,6 @@
+import { fetchStartLine } from "./fetch-observation.js";
+import { pseudoStartLine } from "./pseudo-link-observation.js";
+import { encodingSourceLine } from "./encoding-observation.js";
 import { jumpSourceLine } from "./jump-observation.js";
 import { branchSourceLine } from "./branch-observation.js";
 import { chapterStartLine } from "./arithmetic-observation.js";
@@ -149,7 +152,7 @@ export function createWorkbench(
     if(isChapterDraft() && lesson.chapterStartBreakpoint && $("chapter-start-breakpoint")?.checked){
       if (lesson.loopLabel)
         return { ...selection, symbols: [lesson.loopLabel, lesson.chapterResultLabel] };
-      const line=lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
+      const line=lesson.fetchModel?fetchStartLine(source.value):lesson.inspectObject?pseudoStartLine(source.value):lesson.encodingMode?encodingSourceLine(source.value,lesson.encodingMode):lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
       if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference||lesson.chapterStartBreakpoint.includeResult?{symbols:[resultCheckpoint()]}:{})};
     }
     return selection;
@@ -164,6 +167,7 @@ export function createWorkbench(
   function referenceActivityShell() {
     if (!curriculum || !lesson.referenceComposition) return lesson.referenceShell;
     if (isIndependent()) return activity === "broken-sum" ? "step" : "result";
+    if (isChapterDraft() && lesson.encodingMode) return "step";
     if (isChapterDraft() && lesson.arithmeticMode && activity !== "explore")
       return lesson.chapterDrafts[activity]?.startAtBranch ? "step" : "result";
     return lesson.referenceShell;
