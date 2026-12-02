@@ -1,0 +1,8 @@
+current bb07fa4c1d8b1e31cdbb12283a7fef259adfceb6 prior 0ab06f19ae2c8ed7de79590e58373b72face0323 base 8ce729d1168786ed281b9985783eb5d8584fc275 only six accepted paths ['docs/course-audit/ux-route-ledger.csv', 'site/playground/app.js', 'site/playground/context-view.js', 'site/playground/layout.js', 'site/playground/playground.css', 'tests/browser/program-transfer.spec.js']
+exact accepted file site/playground/app.js 703d585deafa91fad87b8adef898810f19c52f6a389d5db776e9ddb2ca7900b7
+exact accepted file site/playground/context-view.js 037fbfd7e2f478d6a84f4ecf0fe8364100f51a7af2a84989a854ab7575410e46
+exact accepted file site/playground/layout.js 5d58e638fd8ba0a16811e5f3fcc5ef90e2bedc7e07d50f5daa8f1ddc12e4977a
+exact accepted file site/playground/playground.css f9269b882353672559a8acb140b35a97bd57de0eaa7183e7043d401697c658a3
+exact accepted file tests/browser/program-transfer.spec.js 1d20aa43abcb3c3a0230d8d51c082f556c84cbbd5df69af6334bfcbff2329ac6
+ledger 88 92 93 exact row union, all prior rows and accepted non-III rows incl Playground unchanged
+prior exact Chapter III canonical authored/generated paths preserved 47 ['read-add-bits', 'read-immediate-offsets', 'read-pc-relative-offsets', 'read-upper-immediates', 'pseudo-instructions-and-linking', 'fetch-to-next-pc', 'single-cycle-datapath', 'multi-cycle-execution', 'independent-loop-decode']
