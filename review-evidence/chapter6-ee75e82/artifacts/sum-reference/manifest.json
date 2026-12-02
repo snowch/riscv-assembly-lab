@@ -1,0 +1,49 @@
+{
+  "hashes": {
+    "files": {
+      "start.s": "f4baae28befcdc1969bb15b21694a7c93f3ac90fa680ace7418b388209383f64",
+      "counted.c": "b8eb1166b0ddbcaabcaa10ea7819ce99889b91216450cd44ddcef7bf312d4faf"
+    },
+    "scriptName": "user.ld",
+    "scriptHash": "c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079",
+    "relax": false,
+    "assemblerRelax": false,
+    "objects": {
+      "start.o": "6289e69346703a4384a8071c8b08886f08cf1b2e1826e24c987821155b72d0c8",
+      "counted.o": "3991cf959cc6dadca76dd8914df0660dbc432463f6a29d63d47060b1b7f9f4a7"
+    },
+    "elf": "edb357f4f4900353b2860fc8ea9278e1cbb668d386724d93759036dcdff6d47f"
+  },
+  "commands": [
+    [
+      "GNU as WASM",
+      "/tmp/b-vi-artifacts.mjs",
+      "-march=rv64gc",
+      "-mabi=lp64d",
+      "-mno-relax",
+      "-g",
+      "start.s",
+      "-o",
+      "start.o"
+    ],
+    [
+      "TinyCC WASM compile_program",
+      "-c",
+      "-nostdinc",
+      "-fno-common",
+      "counted.c"
+    ],
+    [
+      "GNU ld WASM",
+      "/tmp/b-vi-artifacts.mjs",
+      "--no-relax",
+      "--require-defined=_start",
+      "-T",
+      "user.ld",
+      "start.o",
+      "counted.o",
+      "-o",
+      "project.elf"
+    ]
+  ]
+}

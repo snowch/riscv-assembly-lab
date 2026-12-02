@@ -1,0 +1,50 @@
+
+project.elf:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+0000000000010000 <_start>:
+   10000:	00400513          	li	a0,4
+   10004:	00300593          	li	a1,3
+   10008:	00000097          	auipc	ra,0x0
+   1000c:	018080e7          	jalr	24(ra) # 10020 <counted_total>
+   10010:	00050493          	mv	s1,a0
+
+0000000000010014 <inspect_result>:
+   10014:	00000513          	li	a0,0
+   10018:	00200893          	li	a7,2
+   1001c:	00000073          	ecall
+
+0000000000010020 <counted_total>:
+   10020:	fd010113          	addi	sp,sp,-48
+   10024:	02113423          	sd	ra,40(sp)
+   10028:	02813023          	sd	s0,32(sp)
+   1002c:	03010413          	addi	s0,sp,48
+   10030:	00000013          	nop
+   10034:	fea43423          	sd	a0,-24(s0)
+   10038:	feb43023          	sd	a1,-32(s0)
+   1003c:	0000051b          	sext.w	a0,zero
+   10040:	fca43c23          	sd	a0,-40(s0)
+   10044:	0010051b          	addiw	a0,zero,1
+   10048:	fca43823          	sd	a0,-48(s0)
+   1004c:	fd043503          	ld	a0,-48(s0)
+   10050:	fe843583          	ld	a1,-24(s0)
+   10054:	00a5f463          	bgeu	a1,a0,1005c <counted_total+0x3c>
+   10058:	0300006f          	j	10088 <counted_total+0x68>
+   1005c:	0180006f          	j	10074 <counted_total+0x54>
+   10060:	fd043503          	ld	a0,-48(s0)
+   10064:	00050593          	mv	a1,a0
+   10068:	00150513          	addi	a0,a0,1
+   1006c:	fca43823          	sd	a0,-48(s0)
+   10070:	fddff06f          	j	1004c <counted_total+0x2c>
+   10074:	fd843503          	ld	a0,-40(s0)
+   10078:	fd043583          	ld	a1,-48(s0)
+   1007c:	00b50533          	add	a0,a0,a1
+   10080:	fca43c23          	sd	a0,-40(s0)
+   10084:	fddff06f          	j	10060 <counted_total+0x40>
+   10088:	fd843503          	ld	a0,-40(s0)
+   1008c:	02813083          	ld	ra,40(sp)
+   10090:	02013403          	ld	s0,32(sp)
+   10094:	03010113          	addi	sp,sp,48
+   10098:	00008067          	ret
