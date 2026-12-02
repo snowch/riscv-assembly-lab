@@ -30,14 +30,14 @@
   "before": [
     "A call pseudo-instruction can assemble as an AUIPC/JALR pair with a call relocation. The linker can replace it with a shorter JAL if the target is close enough and relaxation is permitted. The source has not changed; the actual linked instruction sequence may change. A different next PC/return address is correct for the actual instruction length."
   ],
-  "firstRun": "Build the same source with --no-relax and --relax. Inspect two separately identified actual artifacts and the object call/RELAX records; trace actual call and return_here in each.",
+  "firstRun": "Assemble the same two exact source files once. Link those identical object bytes with --no-relax and --relax, recording both object hashes, separate ELF/build identities, actual linked call widths and return_here. Trace each call, actual ra, return PC and result.",
   "firstObservation": "For this qualified near call with norvc, expect linked AUIPC/JALR 8 bytes versus JAL 4 bytes, actual ra=return_here in both and s1=8. Compare actual linked words and addresses rather than assume them.",
   "explanation": [
     "The actual linked instruction length determines the return address. Different binary forms can have equivalent behavior.",
     "Instruction count is not timing; no cache or performance claim. Source .option norelax can suppress this relaxation even when linker allows it."
   ],
   "experiment": {
-    "task": "Change increment to decrement in the separate exercise, test each input in both builds. Compare the .option norelax draft with linker --relax.",
+    "task": "The separate exercise already supplies the decrement (addi a0,a0,-1) in increment.s. Edit li a0,7 in start.s for each input. Keep the exact assembled object pair unchanged between the two links; compare actual result, call width and return address. Compare the separate .option norelax draft with linker --relax and verify that the actual RELAX relocation is absent.",
     "hint": "Compare actual return PC and result, not just file size."
   },
   "projects": {

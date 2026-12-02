@@ -26,14 +26,14 @@
   "before": [
     "An ELF header identifies the executable and its entry address. Section headers organize link/debug information; program headers describe what the loader maps into memory. A loadable segment can contain multiple sections. For a load segment, filesz bytes come from the file and any remaining memsz-filesz bytes are zero-filled. File offsets are not virtual addresses."
   ],
-  "firstRun": "Build the two visible files. Inspect actual ELF magic, class, endianness, type, machine, entry, section headers and PT_LOAD rows. Match entry to linked _start and actual entry pause when supported; read real scratch before and after store.",
+  "firstRun": "Build the two visible files. Inspect actual ELF magic, class, endianness, type, machine, entry, section headers and PT_LOAD rows. Match entry to linked _start and actual entry pause when supported; stop at the actual linked SD instruction before its store, read scratch, then step SD and compare actual bytes.",
   "firstObservation": "Starter s1=42. .bss has NOBITS section type; segment file and memory sizes are actual header values, not inferred from declarations.",
   "explanation": [
     "Compare exact file offset, vaddr, filesz, memsz, flags and alignment. File offsets and virtual addresses are distinct.",
     "Header ranges may include padding; do not claim a specific segment-size delta when only a section grows. Never execute a deliberately malformed file as a teaching shortcut."
   ],
   "experiment": {
-    "task": "In exercise expand scratch .zero from 8 to 24 and store at 16(t1). Inspect actual section size and zero-filled first 16 bytes. Then use fresh size/input cases with final store at size-8.",
+    "task": "The separate exercise start.s already expands scratch: .zero 8 to .zero 24 and changes sd s1,0(t1) to sd s1,16(t1). Locate both actual edits and verify the first 16 bytes remain zero. For fresh cases, edit scratch: .zero N and the offset of sd s1,0(t1) together (N−8); edit input: .dword 21 for the case input.",
     "hint": "All previous bytes should remain zero after the last doubleword store."
   },
   "projects": {

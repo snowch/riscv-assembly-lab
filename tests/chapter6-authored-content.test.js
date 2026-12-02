@@ -28,3 +28,13 @@ test("authored fresh tables agree with tests, three shared unit pairs remain dis
  assert.match(await content("linker-scripts-placement/layout.ld"),/\. = 0x12000/);
  assert.match(await content("linker-scripts-placement/layout-exercise.ld"),/\. = 0x14000/);
 });
+test("6.7 secondary counted C loop is a distinct, complete two-file activity and keeps primary project cases",async()=>{
+ const config7=await config("mixed-project-repair"),secondary=config7.secondaryActivity,loop=config7.projects[secondary.project];
+ assert.deepEqual(loop.files,["start.s","counted.c"]);assert.equal(Object.keys(config7.projects.a.files).length,3);
+ assert.deepEqual(secondary.workedCases.rows,rows(C.countedLoop));assert.deepEqual(secondary.exerciseCases.rows,rows(C.countedSum));
+ assert.match(await content(loop.folder+"/counted.c"),/i < a/);
+ assert.match(await content(loop.folder+"/counted-exercise.c"),/i = 0; i < a; i\+\+\) total \+= i/);
+ assert.match(await content(loop.folder+"/counted-reference.c"),/i = 1; i <= a; i\+\+\) total \+= i/);
+ assert.match(secondary.before,/Complete the three-object repair first/);
+ assert.match(secondary.gate,/no route creation or activation/);
+});

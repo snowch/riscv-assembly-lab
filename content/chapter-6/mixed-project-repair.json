@@ -66,6 +66,29 @@
         "linkerRelax": false,
         "linkerScript": "user.ld (current explicit build support file, expose exact text and export)"
       }
+    },
+    "countedLoop": {
+      "folder": "mixed-project-repair/counted-loop",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "counted.c"
+      ],
+      "drafts": {
+        "exercise": {
+          "counted.c": "counted-exercise.c"
+        },
+        "reference": {
+          "counted.c": "counted-reference.c"
+        }
+      },
+      "options": {
+        "march": "rv64gc",
+        "mabi": "lp64d",
+        "assemblerRelax": false,
+        "linkerRelax": false,
+        "linkerScript": "user.ld (current explicit build support file, expose exact text and export)"
+      }
     }
   },
   "projectCases": {
@@ -107,5 +130,94 @@
       ]
     ]
   },
-  "integrationGate": "Technical fixtures only; explicit real project/artifact inspector and browser multi-file worker/edit/import/export/cancel qualification required; no route activation before local reference acceptance."
+  "integrationGate": "Technical fixtures only; explicit real project/artifact inspector and browser multi-file worker/edit/import/export/cancel qualification required; no route activation before local reference acceptance.",
+  "secondaryActivity": {
+    "project": "countedLoop",
+    "title": "Follow a compiled C loop",
+    "before": "Complete the three-object repair first. The caller passes a count and an amount to add. The C loop tests i < a before its body, so count zero adds nothing. Build both files and Run to result. The actual returned total is in s1. In the linked instructions for counted_total, locate the condition and the path that returns to the test. The compiler chooses the instructions and register allocation; do not assume one C line maps to one instruction.",
+    "firstObservation": "Starter s1=12. Change i < a to i <= a in counted.c; result 15. Keep count 0–1000. Unsigned long arithmetic wraps modulo 2^64; the bounded cases are not a termination proof for arbitrary RV64 input.",
+    "workedCases": {
+      "columns": [
+        "Count",
+        "Amount",
+        "Expected correct",
+        "Expected incorrect <=",
+        "Expected repaired"
+      ],
+      "rows": [
+        [
+          "0",
+          "3",
+          "0",
+          "3",
+          "0"
+        ],
+        [
+          "1",
+          "7",
+          "7",
+          "14",
+          "7"
+        ],
+        [
+          "5",
+          "2",
+          "10",
+          "12",
+          "10"
+        ],
+        [
+          "12",
+          "4",
+          "48",
+          "52",
+          "48"
+        ],
+        [
+          "1000",
+          "1",
+          "1000",
+          "1001",
+          "1000"
+        ]
+      ]
+    },
+    "exercise": "Repair the loop so it adds every integer from 1 through a, including a. The second argument is unused; keep b=3 in start.s or edit to 0 or 7 as extra unchanged-result checks. Change the count in start.s (0–1000). Build both files and Run to result; check actual s1. A zero count must return zero. Any correct algorithm is acceptable.",
+    "exerciseCases": {
+      "columns": [
+        "Count",
+        "Expected s1",
+        "Faulty s1"
+      ],
+      "rows": [
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "5",
+          "15",
+          "10"
+        ],
+        [
+          "12",
+          "78",
+          "66"
+        ],
+        [
+          "1000",
+          "500500",
+          "499500"
+        ]
+      ]
+    },
+    "observation": "Lead with actual s1 beside Run and preserve actual current linked disassembly, PC trace and entry/return. Any conceptual loop diagram is separately labelled. The worked activity assesses actual test/backward path, never fixed C-line instruction counts or register assignment. If compilation transforms the loop, report the actual form and request qualification before asserting counts.",
+    "gate": "Staged source/technical evidence; no route creation or activation. Actual browser project/source/edit/export/import/offline and independently approved local multi-file UX gate remain required; c-loops legacy replacement remains unaccepted."
+  }
 }

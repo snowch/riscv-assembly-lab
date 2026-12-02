@@ -35,7 +35,7 @@
     "An overlapping invalid script must not be run. Report actual linker diagnostic."
   ],
   "experiment": {
-    "task": "Use visible exercise layout.ld with data moved to 0x14000. Test the qualified fresh data bases and values; compare actual pointers, result and untouched second buffer cell.",
+    "task": "The separate exercise layout.ld already has . = 0x14000; for data. Locate that exact edit, and value: .dword 19 in start.s; build both files, inspect actual t0 and t1, and read both actual buffer doublewords before and after the store. Try the fresh data bases and values. Keep starter/exercise build identities separate; for an overlapping script show the actual linker failure, then restore a valid script and rebuild before observing.",
     "hint": "The code loads linked addresses; it does not hardcode data bases."
   },
   "projects": {

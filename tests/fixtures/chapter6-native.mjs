@@ -26,7 +26,7 @@ function inspect(bytes,path){
   assert.equal(m[1],s.type===8?"NOBITS":"PROGBITS");assert.deepEqual(m.slice(2,5).map(hex),[s.address,s.offset,s.size].map(BigInt));const flags=(m[5].includes("W")?1:0)|(m[5].includes("A")?2:0)|(m[5].includes("X")?4:0);assert.equal(flags,s.flags&7);
  }
  for(const [name,sym] of elf.symbols){
-  if(!["_start","inspect_result","double_value","triple_value","input","scratch","item","anchor","increment","return_here","value","buffer","calculate","add_pair"].includes(name))continue;
+  if(!["_start","inspect_result","double_value","triple_value","input","scratch","item","anchor","increment","return_here","value","buffer","calculate","add_pair","counted_total"].includes(name))continue;
   const line=out.split("\n").find(l=>l.trimEnd().endsWith(" "+name)&&/^\s*\d+:/.test(l));assert.ok(line,name);
   const m=line.match(/^\s*\d+:\s+([\da-f]+)\s+\d+\s+\S+\s+(LOCAL|GLOBAL|WEAK)\s+\S+\s+(\S+)\s+/i);assert.ok(m,line);
   assert.equal(hex(m[1]),BigInt(sym.value));assert.equal(m[2],["LOCAL","GLOBAL","WEAK"][sym.info>>4]);assert.equal(m[3],sym.section===0?"UND":String(sym.section));
@@ -89,15 +89,40 @@ try{
  p=await files("object-unresolved-symbols",["start-triple.s","triple.s"]);
  for(const [input,expected] of C.triple)await check({"start.s":change(p["start-triple.s"],input),"triple.s":p["triple.s"]},{s1:expected},{scratch:bytes(expected)});
  p=await files("pc-relative-relocations",["start.s","data.s"]);
- for(const [pad,value] of [[0,37],...C.relocation])await check({...p,"data.s":p["data.s"].replace("item: .dword 37",`.space ${pad}\nitem: .dword ${value}`)},{s1:value},{},false,value===37);
+ await check(p,{s1:37},{},false,true);
+ for(const [pad,value] of C.relocation)await check({...p,"data.s":p["data.s"].replace("item: .dword 37",`    .space ${pad}\nitem: .dword ${value}`)},{s1:value},{},false,pad===8);
  p=await files("linker-relaxation",["start.s","increment.s"]);
  for(const [input,result,inc] of [[7,8,1],...C.decrement.map(([v,r])=>[v,r,-1])])for(const relax of [false,true])await check({"start.s":p["start.s"].replace("li a0,7","li a0,"+input),"increment.s":p["increment.s"].replace("addi a0,a0,1","addi a0,a0,"+inc)},{s1:result},{},relax,input===7);
  p=await files("elf-headers-segments",["start.s","double.s"]);
- for(const [size,input,expected] of [[24,21,42],...C.scratch])await check({...p,"start.s":change(p["start.s"],input).replace("scratch: .zero 8","scratch: .zero "+size).replace("sd s1,0(t1)","sd s1,"+(size-8)+"(t1)")},{s1:expected},{scratch:[...Array(size-8).fill(0),...bytes(expected)]},false,true);
+ await check(p,{s1:42},{scratch:bytes(42)},false,true);
+ await check({...p,"start.s":await folderSource("elf-headers-segments","start-exercise.s")},{s1:42},{scratch:[...Array(16).fill(0),...bytes(42)]},false,true);
+ for(const [size,input,expected] of C.scratch)await check({...p,"start.s":change(p["start.s"],input).replace("scratch: .zero 8","scratch: .zero "+size).replace("sd s1,0(t1)","sd s1,"+(size-8)+"(t1)")},{s1:expected},{scratch:[...Array(size-8).fill(0),...bytes(expected)]},false,true);
  p=await files("linker-scripts-placement",["start.s","layout.ld"]);
- for(const [base,value] of [["0x12000",19],...C.script])await check({"start.s":p["start.s"].replace("value: .dword 19","value: .dword "+value),"layout.ld":p["layout.ld"].replace("0x12000",base)},{s1:value},{buffer:[...bytes(value),...bytes(0)]},false,true);
+ await check(p,{s1:19},{buffer:[...bytes(19),...bytes(0)]},false,true);
+ await check({...p,"layout.ld":await folderSource("linker-scripts-placement","layout-exercise.ld")},{s1:19},{buffer:[...bytes(19),...bytes(0)]},false,true);
+ for(const [base,value] of C.script)await check({"start.s":p["start.s"].replace("value: .dword 19","value: .dword "+value),"layout.ld":p["layout.ld"].replace("0x12000",base)},{s1:value},{buffer:[...bytes(value),...bytes(0)]},false,true);
  p=await files("mixed-project-repair",["start.s","calculate.c","add.s"]);
  for(const [a,b,r] of C.mixed)await check({...p,"start.s":inputs(p["start.s"],a,b)},{s1:r},{},false,a===7);
+ const folder="mixed-project-repair/counted-loop";
+ p=await files(folder,["start.s","counted.c"]);
+ const wrongLoop=p["counted.c"].replace("i < a","i <= a"),fixedLoop=wrongLoop.replace("i <= a","i < a");
+ const wrongSum=await folderSource(folder,"counted-exercise.c"),fixedSum=await folderSource(folder,"counted-reference.c");
+ await check(p,{s1:12},{},false,true);
+ await check({...p,"counted.c":wrongLoop},{s1:15},{},false,true);
+ for(const [a,b,correct,wrong,repaired] of C.countedLoop){
+  const q={...p,"start.s":inputs(p["start.s"],a,b)};
+  await check(q,{s1:correct});
+  await check({...q,"counted.c":wrongLoop},{s1:wrong});
+  await check({...q,"counted.c":fixedLoop},{s1:repaired});
+ }
+ await check({...p,"counted.c":wrongSum},{s1:6},{},false,true);
+ await check({...p,"counted.c":fixedSum},{s1:10},{},false,true);
+ for(const [a,correct,wrong] of C.countedSum){
+  const q={...p,"start.s":inputs(p["start.s"],a,0)};
+  await check({...q,"counted.c":wrongSum},{s1:wrong});
+  await check({...q,"counted.c":fixedSum},{s1:correct});
+ }
+ await check({...p,"start.s":inputs(p["start.s"],5,7),"counted.c":fixedSum},{s1:15});
  p=await files("rebuild-exported-source",["start.s","calculate.c","add.s"]);
  for(const [a,b,r] of C.exported){
   const q={...p,"start.s":inputs(p["start.s"],a,b),"calculate.c":p["calculate.c"].replace("+3","+5")};await check(q,{s1:r},{},false,true);
