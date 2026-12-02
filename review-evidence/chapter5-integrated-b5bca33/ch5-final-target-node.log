@@ -1,0 +1,17 @@
+✔ the canonical course catalogue contains ordered Chapters I, II, III, IV, V and every still-active legacy lesson (87.799704ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (103.64398ms)
+✔ pinned current linked ELF metadata covers all scoped authored IV byte windows (1016.874996ms)
+✔ pinned linked metadata tracks valid shortened and relocated current declarations (151.631279ms)
+✔ project snapshot validation refuses absent entry, duplicate object names and unknown path (2.127282ms)
+✔ actual explicit separate object build and linked result interop-asm-calls-c (2898.917064ms)
+✔ actual explicit separate object build and linked result interop-c-calls-asm (2319.646926ms)
+✔ explicit fresh C edit changes actual result, absent named symbol fails linking (2444.138589ms)
+✔ exact source ZIP roundtrip and invalid archive rejection (5.134613ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7918.005139
