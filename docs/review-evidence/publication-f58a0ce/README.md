@@ -56,3 +56,24 @@ update/recovery browser fixture at exact main; because the asset identity
 did not change, do not present a synthetic version jump as a live update.
 Record actual public logs/screenshots and update #76 only after successful
 exact readback and actions. No merge by implementation.
+
+## Actual published result — 2026-12-02 UTC
+
+The earlier blocker above was resolved by the successful main check/deploy
+46789447885. Actual public **f58a0cec68e8a27573f7d2e60c82dd5a83f24602**
+was observed before and after the tests, same asset identity as specified,
+no legacyAssets. Full byte-length/SHA-256 verifier passed all 1,353 paths
+(338 root, 338 current immutable, 338 + 339 retained immutable); no failure.
+Root and current immutable manifests identical.
+
+The actual live desktop/phone replay passed 33 tests, one deliberate
+duplicate offline skip, zero failures (6.3 min). Every Chapter II route
+was exercised, including real edited values, wrong/repair and stale/error
+recovery, exact downloaded/imported source and real saved-release offline
+navigation/execution. The offline run actually downloaded the release,
+disconnected, opened all canonical Chapter I/II routes and representative
+catalogue/other route, and ran the exact repaired digit program (t2=1).
+No synthetic update or product change is claimed. The 24 logged measured
+geometry rows all have 0 source/actions gap, 0 feedback gap and no
+overflow. Raw verifier and browser logs, observed manifest, CI job
+records, parsed geometry and 61 real screenshots are stored here.
