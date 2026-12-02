@@ -89,6 +89,26 @@
         "linkerRelax": false,
         "linkerScript": "user.ld (current explicit build support file, expose exact text and export)"
       }
+    },
+    "saturationPolicy": {
+      "folder": "followup-objectives/saturation-policy",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "policy.c"
+      ],
+      "drafts": {
+        "exercise": {
+          "policy.c": "policy-exercise.c"
+        }
+      },
+      "options": {
+        "march": "rv64gc",
+        "mabi": "lp64d",
+        "assemblerRelax": false,
+        "linkerRelax": false,
+        "linkerScript": "user.ld (current explicit build support file, expose exact text and export)"
+      }
     }
   },
   "projectCases": {
@@ -219,5 +239,103 @@
     },
     "observation": "Lead with actual s1 beside Run and preserve actual current linked disassembly, PC trace and entry/return. Any conceptual loop diagram is separately labelled. The worked activity assesses actual test/backward path, never fixed C-line instruction counts or register assignment. If compilation transforms the loop, report the actual form and request qualification before asserting counts.",
     "gate": "Staged source/technical evidence; no route creation or activation. Actual browser project/source/edit/export/import/offline and independently approved local multi-file UX gate remain required; c-loops legacy replacement remains unaccepted."
+  },
+  "secondaryActivities": {
+    "saturationPolicy": {
+      "project": "saturationPolicy",
+      "manifestFile": "followup-objectives/saturation-policy/cases.json",
+      "title": "Choose an unsigned saturation policy",
+      "before": "Unsigned wrap is legal C, but the application may require saturation. Check whether b fits in the remaining range before adding; return the largest value if it does not. Increment is the same policy with b=1. Complete the mixed-link and counted-loop activities first; then open this separate complete two-file project. Literal hex MAX/MAX−1 in source; no signed overflow or flags claim.",
+      "firstObservation": "The actual starter returns UINT64_MAX (18446744073709551615) in both s1 and s4 at inspect_result. Compare that with the legal wrap of the separate arithmetic-only exercise; a matching value is not a hidden correctness report.",
+      "workedCases": {
+        "columns": [
+          "Input a (s2)",
+          "Input b (s3)",
+          "Saturated add (s1)",
+          "Saturated increment (s4)"
+        ],
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "7",
+            "5",
+            "12",
+            "8"
+          ],
+          [
+            "0xfffffffffffffffe",
+            "1",
+            "18446744073709551615",
+            "18446744073709551615"
+          ],
+          [
+            "0xfffffffffffffffe",
+            "2",
+            "18446744073709551615",
+            "18446744073709551615"
+          ],
+          [
+            "0xffffffffffffffff",
+            "0",
+            "18446744073709551615",
+            "18446744073709551615"
+          ],
+          [
+            "0xffffffffffffffff",
+            "1",
+            "18446744073709551615",
+            "18446744073709551615"
+          ],
+          [
+            "0",
+            "0xffffffffffffffff",
+            "18446744073709551615",
+            "1"
+          ],
+          [
+            "0xfffffffffffffffe",
+            "0",
+            "18446744073709551614",
+            "18446744073709551615"
+          ]
+        ]
+      },
+      "exercise": "Restore the pre-add saturation check in sat_add; both calls use this policy. Edit the two source inputs and observe both returned values. Use the complete separately editable policy.c and start.s. Inspect both actual function returns and compare the current unsigned bits.",
+      "exerciseCases": {
+        "columns": [
+          "Input a (s2)",
+          "Input b (s3)",
+          "Expected wrap add",
+          "Expected wrap increment",
+          "Repaired saturated add",
+          "Repaired saturated increment"
+        ],
+        "rows": [
+          [
+            "0xffffffffffffffff",
+            "1",
+            "0",
+            "0",
+            "18446744073709551615",
+            "18446744073709551615"
+          ],
+          [
+            "0xfffffffffffffffe",
+            "2",
+            "0",
+            "18446744073709551615",
+            "18446744073709551615",
+            "18446744073709551615"
+          ]
+        ]
+      },
+      "observation": "Actual unsigned full-width s1 and s4 at the real checkpoint, separate from the policy explanation; actual sat_add and sat_inc call boundaries, current linked instructions and actual SP/all saved registers. Do not infer condition flags or assume compiler scheduling.",
+      "gate": "Staged authored/technical evidence only. No new route or activation. Use approved shared project reference after local artifact/editor qualification; browser exact-file build, edit, import/export, offline and independent integrated full CI/review remain required."
+    }
   }
 }

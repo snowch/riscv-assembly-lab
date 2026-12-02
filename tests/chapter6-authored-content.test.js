@@ -38,3 +38,22 @@ test("6.7 secondary counted C loop is a distinct, complete two-file activity and
  assert.match(secondary.before,/Complete the three-object repair first/);
  assert.match(secondary.gate,/no route creation or activation/);
 });
+
+test("6.7 saturation policy supplements rather than replaces existing primary and counted-loop projects",async()=>{
+ const config7=await config("mixed-project-repair");
+ const secondary=config7.secondaryActivities.saturationPolicy,project=config7.projects[secondary.project];
+ const manifest=JSON.parse(await content(secondary.manifestFile));
+ assert.deepEqual(project.files,["start.s","policy.c"]);
+ assert.deepEqual(project.files,manifest.exportFiles);
+ assert.equal(project.entry,manifest.entry);
+ assert.equal(project.drafts.exercise["policy.c"],"policy-exercise.c");
+ assert.deepEqual(secondary.workedCases.rows,manifest.cases);
+ assert.deepEqual(secondary.exerciseCases.rows,manifest.discriminatingRepairCases.map(r=>[...r.inputs,...r.wrong,...r.repaired]));
+ assert.deepEqual(config7.projects.a.files,["start.s","calculate.c","add.s"]);
+ assert.equal(config7.secondaryActivity.project,"countedLoop");
+ assert.match(secondary.before,/mixed-link and counted-loop activities first/);
+ assert.match(secondary.gate,/No new route or activation/);
+ const source=await content(project.folder+"/start.s");
+ assert.match(source,/li s2,0xffffffffffffffff/);
+ assert.match(source,/call sat_add[\s\S]*call sat_inc[\s\S]*inspect_result:/);
+});
