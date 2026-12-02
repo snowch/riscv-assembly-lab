@@ -1,0 +1,55 @@
+
+Running 6 tests using 1 worker
+
+[1A[2K(node:1379675) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1379675) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/6] [desktop] › tests/browser/published-helper-output.spec.js:43:1 › V5.1 helper genuine normal stdout, empty completion, named draft and export
+[1A[2K[desktop] › tests/browser/published-helper-output.spec.js:43:1 › V5.1 helper genuine normal stdout, empty completion, named draft and export
+119_PUBLISHED {"commit":"45484dc09a5756c35274136181a7acd2e7d28fe2","id":"8306503c7573b03eaa9debf59cffc7e5a099817de144154a446f16f356f11aba","files":362}
+
+[1A[2KHELPER_NORMAL {"project":"desktop","geometry":{"width":1440,"height":1000,"overflow":0,"gap":0,"resultTop":957.359375,"resultBottom":981.203125,"actionTop":812.546875},"outputs":["Lab ready\n","Code runs\n","","A"],"exactExport":233}
+
+[1A[2K[2/6] [desktop] › tests/browser/published-helper-output.spec.js:60:1 › V5.1 helper actual linked JAL and RET plus write return
+[1A[2K[desktop] › tests/browser/published-helper-output.spec.js:60:1 › V5.1 helper actual linked JAL and RET plus write return
+119_PUBLISHED {"commit":"45484dc09a5756c35274136181a7acd2e7d28fe2","id":"8306503c7573b03eaa9debf59cffc7e5a099817de144154a446f16f356f11aba","files":362}
+
+[1A[2KHELPER_RETURN {"project":"desktop","call":"10000","returned":"10004","actualCount":10}
+
+[1A[2K[3/6] [desktop] › tests/browser/published-helper-output.spec.js:86:1 › Published V5.1 helper current draft saved actual immutable release offline
+[1A[2K[desktop] › tests/browser/published-helper-output.spec.js:86:1 › Published V5.1 helper current draft saved actual immutable release offline
+119_PUBLISHED {"commit":"45484dc09a5756c35274136181a7acd2e7d28fe2","id":"8306503c7573b03eaa9debf59cffc7e5a099817de144154a446f16f356f11aba","files":362}
+
+[1A[2K119_OFFLINE {"bytes":233,"actual":"Actual stdout: \"A\" · 1 UTF-8 bytes displayed · no trailing LF","networkOffline":true,"release":"8306503c7573b03eaa9debf59cffc7e5a099817de144154a446f16f356f11aba","serviceWorker":true}
+
+[1A[2K(node:1380465) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1380465) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[4/6] [phone] › tests/browser/published-helper-output.spec.js:43:1 › V5.1 helper genuine normal stdout, empty completion, named draft and export
+[1A[2K[phone] › tests/browser/published-helper-output.spec.js:43:1 › V5.1 helper genuine normal stdout, empty completion, named draft and export
+119_PUBLISHED {"commit":"45484dc09a5756c35274136181a7acd2e7d28fe2","id":"8306503c7573b03eaa9debf59cffc7e5a099817de144154a446f16f356f11aba","files":362}
+
+[1A[2KHELPER_NORMAL {"project":"phone","geometry":{"width":360,"height":800,"overflow":0,"gap":0,"resultTop":545.015625,"resultBottom":616.546875,"actionTop":380.3125},"outputs":["Lab ready\n","Code runs\n","","A"],"exactExport":233}
+
+[1A[2K[5/6] [phone] › tests/browser/published-helper-output.spec.js:60:1 › V5.1 helper actual linked JAL and RET plus write return
+[1A[2K[phone] › tests/browser/published-helper-output.spec.js:60:1 › V5.1 helper actual linked JAL and RET plus write return
+119_PUBLISHED {"commit":"45484dc09a5756c35274136181a7acd2e7d28fe2","id":"8306503c7573b03eaa9debf59cffc7e5a099817de144154a446f16f356f11aba","files":362}
+
+[1A[2KHELPER_RETURN {"project":"phone","call":"10000","returned":"10004","actualCount":10}
+
+[1A[2K[6/6] [phone] › tests/browser/published-helper-output.spec.js:86:1 › Published V5.1 helper current draft saved actual immutable release offline
+[1A[2K[phone] › tests/browser/published-helper-output.spec.js:86:1 › Published V5.1 helper current draft saved actual immutable release offline
+119_PUBLISHED {"commit":"45484dc09a5756c35274136181a7acd2e7d28fe2","id":"8306503c7573b03eaa9debf59cffc7e5a099817de144154a446f16f356f11aba","files":362}
+
+[1A[2K  1 skipped
+  5 passed (1.6m)
