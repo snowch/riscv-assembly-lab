@@ -40,7 +40,7 @@ test("built header preserves System preference and follows the rendered device t
   page,
 }) => {
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto(base + "/lessons/addition/");
+  await page.goto(base + "/lessons/add-subtract/");
   await expect(page.locator("#header-theme-toggle")).toBeEnabled();
   await setTheme(page, "dark");
   const dark = await page
@@ -68,7 +68,7 @@ test("built header preserves System preference and follows the rendered device t
 test("runner settings close preserves focus already moved to the editor", async ({
   page,
 }) => {
-  await page.goto(base + "/lessons/addition/");
+  await page.goto(base + "/lessons/add-subtract/");
   const opener = page.locator("#code-runner-open");
   const dialog = page.locator("#code-runner-dialog");
   const editor = page.locator("#source-editor .cm-content");
@@ -104,7 +104,7 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   page.on("request", (r) => {
     if (r.url().endsWith(".wasm")) wasm.push(r.url());
   });
-  await page.goto(base + "/lessons/addition/");
+  await page.goto(base + "/lessons/addition-wraps/");
   await expect(page.locator("#run")).toBeEnabled();
   await expect(page.locator("#app-status-open")).toBeVisible();
   await expect(page.locator("#open-calculator")).toBeEnabled();
@@ -189,7 +189,7 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await page.locator("#app-status-close").click();
   await context.setOffline(true);
   const plane = await context.newPage();
-  await plane.goto(base + "/lessons/constants-and-inputs/");
+  await plane.goto(base + "/lessons/compare-values/");
   await expect(plane.locator("#run")).toBeEnabled();
   await plane.locator("#run").click();
   await expect(plane.locator("#state-badge")).toHaveText("Finished", {
@@ -312,7 +312,7 @@ test("first save before any run supports a cold unvisited lesson with the host u
   try {
     await context.setOffline(true);
     const plane = await context.newPage();
-    await plane.goto(base + "/lessons/addition/");
+    await plane.goto(base + "/lessons/add-subtract/");
     await expect(plane.locator("#run")).toBeEnabled();
     await plane.locator("#run").click();
     await expect(plane.locator("#runner-intro")).toBeVisible();

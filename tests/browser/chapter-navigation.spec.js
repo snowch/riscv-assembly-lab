@@ -100,7 +100,7 @@ test("Start follows all eight opening lessons, with the same compact menu and co
 });
 test("progress counts only catalogue IDs and refreshes across tabs",async({page,context})=>{
   await page.goto("/");
-  await page.evaluate(()=>localStorage.setItem("riscv-assembly-lab:complete:v1",JSON.stringify(["addition","retired-route"])));
+  await page.evaluate(()=>localStorage.setItem("riscv-assembly-lab:complete:v1",JSON.stringify(["add-subtract","retired-route"])));
   await page.reload();
   await expect(page.locator("#course-progress")).toHaveText("82 lessons · 1 marked complete in this browser.");
   const tab=await context.newPage();
