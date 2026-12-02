@@ -269,7 +269,7 @@ test("tab-only projects remain usable when browser storage is blocked", async ({
   await go(page);
   await expect(page.locator("#save-state")).toContainText("tab-only");
   await fillSource(page, "li t2, 42\n");
-  await example(page, "sum-array");
+  await example(page, "array-indexing");
   await openTools(page, "projects");
   await page
     .locator("#project-picker")

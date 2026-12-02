@@ -1,4 +1,8 @@
 import { callStackStartLine, callStackMissingSave } from "./call-stack-observation.js";
+import { loadStoreStartLine } from "./ldst-observation.js";
+import { fetchStartLine } from "./fetch-observation.js";
+import { pseudoStartLine } from "./pseudo-link-observation.js";
+import { encodingSourceLine } from "./encoding-observation.js";
 import { jumpSourceLine } from "./jump-observation.js";
 import { branchSourceLine } from "./branch-observation.js";
 import { chapterStartLine } from "./arithmetic-observation.js";
@@ -77,12 +81,12 @@ export function createWorkbench(
   let session = null;
   const tabDrafts = new Map();
   const independentEditorStates = new Map();
-  const attemptKey = `riscv-assembly-lab:${initialContext.projectAttemptGatedReference?initialContext.id:independentProgramId}:attempted:v1`;
+  const attemptKey = `riscv-assembly-lab:${initialContext.id}:attempted:v1`;
   let independentAttempted = false;
-  if (initialContext.id === independentProgramId || initialContext.projectAttemptGatedReference) {
+  if (initialContext.id === independentProgramId || initialContext.chapterFourMemory && initialContext.id === "array-string-library" || initialContext.projectAttemptGatedReference) {
     try { independentAttempted = localStorage.getItem(attemptKey) === "1"; } catch {}
-    if(initialContext.id === independentProgramId) $("broken-sum-task").textContent = initialContext.debugTask;
   }
+  if (initialContext.id === independentProgramId) $("broken-sum-task").textContent = initialContext.debugTask;
   // Stage B: only the actual complete Hello output configuration gets these
   // policies. All other generated lessons and independent projects keep
   // their existing cancellation and completion behavior.
@@ -90,6 +94,7 @@ export function createWorkbench(
   const isHelloOutput = () => curriculum && lesson.id === "hello-world" &&
     lesson.kind === "program" && lesson.referenceShell === "output";
   const isIndependent = () => curriculum && lesson.id === independentProgramId;
+  const hasAttemptGatedReference = () => curriculum && lesson.chapterFourMemory && lesson.id === "array-string-library";
   const isChapterDraft = () => curriculum && Boolean(lesson.chapterDrafts);
   const activeObjective = () => isChapterDraft() && lesson.chapterDrafts[activity]?.objectiveFollowup;
   const resultCheckpoint = () => activeObjective() ? resultLabel : lesson.chapterResultLabel??resultLabel;
@@ -164,11 +169,14 @@ export function createWorkbench(
     if(isProjectReference())return {symbols:[...projectDraft().boundaries,resultCheckpoint()],addresses:projectTracker?.addresses()??[]};
     if ((isIndependent() && $("independent-breakpoint").checked) || (isChapterDraft() && $("chapter-breakpoint").checked))
       return { ...selection, symbols: [resultCheckpoint()] };
-    if(isChapterDraft() && lesson.chapterStartBreakpoint && $("chapter-start-breakpoint")?.checked){
-      if (lesson.loopLabel)
+    const startBreakpoint=lesson.chapterDrafts?.[activity]?.startBreakpoint??lesson.chapterStartBreakpoint;
+    if(isChapterDraft() && startBreakpoint && $("chapter-start-breakpoint")?.checked){
+      if(startBreakpoint.symbol)
+        return {...selection,symbols:[startBreakpoint.symbol]};
+      if (lesson.loopLabel && !lesson.chapterDrafts?.[activity]?.startBreakpoint)
         return { ...selection, symbols: [lesson.loopLabel, lesson.chapterResultLabel] };
-      const line=lesson.callStackReference?callStackStartLine(source.value,lesson):lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
-      if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference||lesson.chapterStartBreakpoint.includeResult?{symbols:[resultCheckpoint()]}:{})};
+      const line=lesson.callStackReference?callStackStartLine(source.value,lesson):lesson.memoryReference?loadStoreStartLine(source.value):lesson.fetchModel?fetchStartLine(source.value):lesson.inspectObject?pseudoStartLine(source.value):lesson.encodingMode?encodingSourceLine(source.value,lesson.encodingMode):lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,startBreakpoint.instruction);
+      if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference||startBreakpoint.includeResult?{symbols:[resultCheckpoint()]}:{})};
     }
     return selection;
   }
@@ -189,6 +197,8 @@ export function createWorkbench(
       // ordinary successful drafts start with Run to result as primary.
       return !resultRun && (paused||busy||stepInFlight) ? "step" : "result";
     }
+    if (lesson.memoryReference) return "step";
+    if (isChapterDraft() && lesson.encodingMode) return "step";
     if (isChapterDraft() && lesson.arithmeticMode && activity !== "explore")
       return lesson.chapterDrafts[activity]?.startAtBranch ? "step" : "result";
     return lesson.referenceShell;
@@ -202,19 +212,24 @@ export function createWorkbench(
     const task = $("chapter-active-task");
     const draft = lesson.chapterDrafts[activity];
     const startLabel=$("chapter-start-breakpoint")?.closest("label");
-    if(startLabel)startLabel.hidden=Boolean(activeObjective());
+    if(startLabel){
+      startLabel.hidden=Boolean(activeObjective())&&!draft?.startBreakpoint;
+      if((lesson.chapterFourMemory?.alignment||draft?.startBreakpoint||lesson.chapterDrafts?.["early-zero-halving"]) && startLabel.lastChild?.nodeType===3)
+        startLabel.lastChild.textContent=" "+(draft?.startBreakpoint??lesson.chapterStartBreakpoint).label;
+    }
     const manualLabel=$("chapter-breakpoint")?.closest("label")?.querySelector("code");
     if(manualLabel)manualLabel.textContent=resultCheckpoint();
     task.hidden = !draft;
     task.textContent = draft?.task ?? "";
     const cases = $("chapter-active-cases");
     if (cases) {
-      cases.hidden = !draft?.cases || Boolean(activeObjective());
+      cases.hidden = !draft?.cases || Boolean(activeObjective()) || Boolean(lesson.chapterFourMemory);
       cases.textContent = draft?.cases && !activeObjective() ? (draft.caseColumns?.length>2 ? "Use the fresh cases in the activity table below. Run to result and compare the actual readings." : "Fresh cases (input t0 → expected t2): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case.") : "";
     }
     if($("project-reference-availability"))$("project-reference-availability").hidden=independentAttempted;
     for (const button of document.querySelectorAll("[data-chapter-draft]"))
-      button.disabled = button.dataset.chapterDraft === activity || (lesson.projectAttemptGatedReference===button.dataset.chapterDraft&&!independentAttempted);
+      button.disabled = button.dataset.chapterDraft === activity || (hasAttemptGatedReference() && button.dataset.chapterDraft === "reference" && !independentAttempted || lesson.projectAttemptGatedReference===button.dataset.chapterDraft&&!independentAttempted);
+    if ($("chapter-reference-availability")) $("chapter-reference-availability").hidden = independentAttempted;
   }
   function recordProjectAttempt(event){
     if(!lesson.projectAttemptGatedReference||activity!=="explore"||independentAttempted||builtFingerprint!==fingerprint())return;
@@ -225,10 +240,11 @@ export function createWorkbench(
     updateChapterDraft();
   }
   function recordIndependentAttempt() {
-    if (!isIndependent() || activity !== "explore" || independentAttempted || !builtSource?.trim()) return;
+    if (!(isIndependent() || hasAttemptGatedReference()) || activity !== "explore" || independentAttempted || !builtSource?.trim()) return;
     independentAttempted = true;
     try { localStorage.setItem(attemptKey, "1"); } catch {}
     updateIndependentDraft();
+    updateChapterDraft();
   }
   function clearIndependentCompletion() {
     if (!isIndependent() || activity !== "explore" || !$("lesson-complete").checked) return;
@@ -936,8 +952,9 @@ export function createWorkbench(
       // Optional branch inspection is a real Debug/Step path within a
       // result-first follow-up. Keep its actual next-PC feedback adjacent
       // without changing the ordinary Run-to-result or other lesson routes.
-      const objectiveBranchStep = !resultRun && ["priority-conditions","unsigned-maximum"].includes(activeObjective()?.id);
-      if (paused && curriculum && ($("workbench").dataset.referenceShell === "step" || objectiveBranchStep ||
+      const objectiveBranchStep = !resultRun && ["priority-conditions","unsigned-maximum","exclusive-count","early-zero-halving"].includes(activeObjective()?.id);
+      const memoryActivityStep = !resultRun && lesson.chapterDrafts?.[activity]?.memoryObservation?.widenedArray;
+      if (paused && curriculum && ($("workbench").dataset.referenceShell === "step" || objectiveBranchStep || memoryActivityStep ||
           (resultRun && resultReached && !resultRevealed))) {
         resultRevealed = resultReached;
         requestAnimationFrame(() => {
@@ -947,9 +964,10 @@ export function createWorkbench(
             : document.querySelector("#number-step-summary:not([hidden])")
               ?? document.querySelector("#chapter-live-step[data-opening-summary]:not([hidden]) [data-live-step=current]:not([hidden])")
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=destination]:not([hidden])")
+              ?? (lesson.chapterFourMemory ? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=inputs]:not([hidden])") : null)
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=current]")
               ?? $("number-observation");
-          revealReferenceFeedback(objectiveBranchStep ? $("step") : document.querySelector(".build-toolbar .primary"), target, $("source-editor"));
+          revealReferenceFeedback(objectiveBranchStep || memoryActivityStep ? $("step") : document.querySelector(".build-toolbar .primary"), target, $("source-editor"));
         });
       }
     } else if (event.type === "built") {
@@ -1570,7 +1588,7 @@ export function createWorkbench(
   function switchIndependentDraft(next) {
     const allowed = isIndependent() && independentAttempted || isChapterDraft() &&
       (next === "explore" || Object.hasOwn(lesson.chapterDrafts,next));
-    if (!allowed || next === activity || (lesson.projectAttemptGatedReference===next&&!independentAttempted)) return;
+    if (!allowed || next === activity || (hasAttemptGatedReference() && next === "reference" && !independentAttempted) || (lesson.projectAttemptGatedReference===next&&!independentAttempted)) return;
     workbench.preservePosition(() => {
       cancelExecution();
       saveDraft();
@@ -1578,7 +1596,7 @@ export function createWorkbench(
       activity = next;
       if(isProjectReference()){projectFile=projectDraft().entry;projectTracker=null;}
       if (isChapterDraft() && lesson.chapterStartBreakpoint) {
-        const start = (next === "explore" && lesson.chapterStartBreakpoint.startInExample !== false) || Boolean(lesson.chapterDrafts[next]?.startAtBranch) || Boolean(lesson.callStackReference);
+        const start = (next === "explore" && lesson.chapterStartBreakpoint.startInExample !== false) || Boolean(lesson.chapterDrafts[next]?.startAtBranch) || Boolean(lesson.memoryReference) || Boolean(lesson.callStackReference);
         $("chapter-start-breakpoint").checked = start;
         $("chapter-breakpoint").checked = !start;
       }

@@ -435,9 +435,10 @@ onmessage = async ({ data }) => {
     if(data.requiredResult && selectedBreakpoints.length!==1)throw new Error("No unique linked inspect_result instruction. Restore or repair the result label, then Run to result again.");
     send("built", {
       bytes: built.elf.length,
-      ...(bareMetal || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
+      ...(bareMetal || lesson.datapathModel || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
       objectBytes: built.objectBytes,
       ...(built.project ? { project: built.project } : {}),
+      ...(lesson.inspectObject ? {objectInspection:built.objectInspection,objectInspectionError:built.objectInspectionError,elf:built.elf} : {}),
       elfMetadata: built.elfMetadata,
       diagnostics: built.diagnostics,
       program: built.program,
@@ -452,6 +453,7 @@ onmessage = async ({ data }) => {
       end: built.end,
       data: built.data,
       hasDataSymbol: built.hasDataSymbol,
+      ...(built.dataSymbols?{dataSymbols:built.dataSymbols}:{}),
     });
     await runtime.default({
       module_or_path: assets.modules.runtime,

@@ -1,0 +1,123 @@
+{
+  "id": "multi-cycle-execution",
+  "module": "chapter-3",
+  "title": "One instruction, several model clock periods",
+  "summary": "Compare one specific non-overlapped multi-cycle design with a single-cycle design, without confusing model periods with actual debugger steps.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "zero"
+  ],
+  "result": "t5",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "zero"
+  ],
+  "foldSource": true,
+  "chapterStartBreakpoint": {
+    "instruction": "add t3,t1,t2",
+    "label": "Before ADD",
+    "includeResult": true
+  },
+  "before": [
+    "This is a simplified teaching design for ADD, LD and BEQ/BNE, not a trace of physical wires. A denotes the actual linked address of lesson_data; P denotes the actual linked ADD PC. The visible second data word is 12 in this starter."
+  ],
+  "firstRun": "Pause before ADD. Advance only the model clock periods; the actual PC and registers do not move. At model period 3 the ADD result is calculated but not yet written. Finish the model instruction, then choose Step instruction to compare the actual destination and PC. Repeat for LD and BEQ.",
+  "firstObservation": "Step the actual ADD and LD to observe t3 = 12 and t4 = 12. Step BEQ: the actual PC selects the taken target P + 20 and no integer register changes. Step the selected assignment to observe t5 = 1, then Continue to exit. The model's four, five and three periods are separate calculations; an actual debugger Step reports no intermediate latches.",
+  "explanation": [
+    "Our deliberately simplified design handles one instruction at a time with no overlap, no pipeline and no wait states. Instruction and data accesses each take one model period. Internal conceptual latches hold IR, source operands A/B, the ALU result and memory data. Each listed model action completes at the end of its model period. Architectural PC stays unchanged until final commit in this design; other hardware may update an internal PC earlier.",
+    "ADD uses four model periods: 1 fetch into IR; 2 decode and latch source operands; 3 add and latch the low XLEN bits; 4 write destination and commit PC+4.",
+    "LD uses five model periods: 1 fetch; 2 decode/latch base and signed immediate; 3 calculate and latch effective address; 4 conceptual memory read into memory-data latch; 5 writeback and commit PC+4. Use a known visible initial declaration only when the modeled data is applicable; otherwise it is unknown. Neither a declaration nor a conceptual latch is an actual bus observation.",
+    "BEQ/BNE uses three model periods: 1 fetch; 2 decode/latch register operands and signed displacement; 3 compare, select target or fall-through, commit next PC. Neither outcome writes a register, and both take three periods in this particular model.",
+    "For these three selected instructions only, the multi-cycle model uses 4+5+3=12 periods; the single-cycle model uses 3. Exclude startup, assignment paths and exit. A debugger Step instruction jumps between architectural boundaries and reports no intermediate latches or model clock count. Do not infer physical timing.",
+    "Illustrative clock comparison: single-cycle 10 ns gives 3 \u00d7 10 = 30 ns; multi-cycle 3 ns gives 12 \u00d7 3 = 36 ns. If the multi-cycle period is 2 ns the selected instructions instead take 24 ns. Neither design is always faster; compare assumed periods and counts, not measured silicon."
+  ],
+  "experiment": {
+    "task": "Change only t2 from 5 to 4, rebuild and repeat the model periods and actual steps. The real branch selects a different PC, but both outcomes use 3 model periods. Compare actual t3=11, t4=12 and t5=0.",
+    "hint": "The model clock controls and actual Step are different actions."
+  },
+  "followups": [
+    {
+      "title": "Compare illustrative periods",
+      "task": "Calculate selected-instruction model time with single-cycle period 12 ns and multi-cycle period 2.5 ns, then 4 ns. The model counts are still 3 and 12. Check 36 ns versus 30 ns, then 48 ns; no emulator measurement is needed.",
+      "hint": "Multiply model instruction-period count by the assumed period."
+    }
+  ],
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent model periods and branch repair",
+      "sourceFile": "multi-cycle-execution-exercise.s",
+      "startAtBranch": true,
+      "task": "Choose the path that sets t5=1 when the sum differs from the loaded word. Change only BEQ to the appropriate conditional branch and use visible input/data edits for each test. At each ADD, LD and branch, identify active writeback/PC selection, step, and compare actual result. Also identify when each conceptual latch becomes available and when architectural writeback or branch commit occurs.",
+      "hints": [
+        "Arithmetic/address latch is available after period 3; the conceptual load value is available after period 4. ADD commits at 4, LD at 5 and branch at 3.",
+        "Use BNE for the unequal path; the model and actual linked next PC are separate readings."
+      ],
+      "caseColumns": [
+        "t1",
+        "t2",
+        "Second .dword",
+        "Expected t3",
+        "Expected t4",
+        "Expected t5"
+      ],
+      "cases": [
+        [
+          "3",
+          "6",
+          "9",
+          "9",
+          "9",
+          "0"
+        ],
+        [
+          "3",
+          "6",
+          "8",
+          "9",
+          "8",
+          "1"
+        ],
+        [
+          "-7",
+          "2",
+          "-5",
+          "-5",
+          "-5",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ]
+      ],
+      "caseInstructions": "Preserve visible code, change only inputs/data and branch; verify actual t3/t4/t5 and actual next PC. Unchanged BEQ fails these cases. Check model period counts independently, not by assuming actual Continue counted the instructions. Finish each run."
+    }
+  },
+  "fetchModel": true,
+  "datapathModel": true,
+  "multicycleModel": true
+}

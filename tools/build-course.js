@@ -1,12 +1,18 @@
 import { projectReferenceMarkup } from "../site/course/project-reference.js";
 import { callStackMarkup } from "../site/course/call-stack-observation.js";
+import { chapterFourMarkup } from "../site/course/chapter4-observation.js";
+import { loadStoreMarkup } from "../site/course/ldst-observation.js";
+import { fetchModelMarkup } from "./fetch-markup.js";
+import { loopDecodeMarkup, loopTraceLiveMarkup } from "./loop-decode-markup.js";
+import { pseudoLinkMarkup } from "./pseudo-link-markup.js";
+import { encodingMarkup } from "./encoding-markup.js";
 import { liveStepSummaryMarkup, openingStepDetailMarkup } from "../site/course/live-step-summary.js";
 import { branchReferenceMarkup } from "./branch-reference-markup.js";
 import { scratchMarkup, scratchPracticeMarkup, chapterSourceControls, numberObservationMarkup, numberPracticeMarkup, caseTable } from "./number-readings-markup.js";
 import { addReferenceMarkup, addEncodingMarkup } from "./add-reference-markup.js";
 // Copyright © 2026 Christopher Snow
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
-import { loadLessons, MODULES, REFERENCES } from "./course-data.js";
+import { loadPublishedLegacyLessons, chapterFourRetiredLessons, MODULES, REFERENCES } from "./course-data.js";
 import { writeReference } from "./reference-data.js";
 import {
   workbenchMarkup,
@@ -20,8 +26,7 @@ import { programTransferMarkup } from "./program-transfer-markup.js";
 import { sourceZip } from "../site/course/zip.js";
 import { chapterOneId, createCourseNavigation } from "./course-navigation.js";
 const root = new URL("../site/", import.meta.url),
-  lessons = await loadLessons();
-await writeReference(lessons);
+  lessons = await loadPublishedLegacyLessons();
 import { escape, icon, resourceSummary } from "../site/course/html.js";
 export { escape };
 const inline = (value) =>
@@ -83,10 +88,95 @@ const chapterTwo = await Promise.all(["read-bits", "one-pattern-two-readings", "
       cases:f.cases,hint:[...editHints,"Use Restore starter to recover the original program."].join(" "),
       objectiveFollowup:{inputs:f.inputs,results:f.results,id:f.id}};
   }
+  if(id==="loop-sum"){
+    const f=JSON.parse(await readFile(new URL("followup-objectives/early-zero-halving.json",directory),"utf8"));
+    for(const [key,file,repair] of [[f.id,f.sourceFile,false],[f.id+"-repair",f.exerciseFile,true]])
+      lesson.chapterDrafts[key]={title:repair?"Independent early-zero repair":f.title,sourceFile:"followup-objectives/"+file,
+        task:repair?f.repairTask+" "+f.contract:f.copy+" "+f.contract,
+        caseColumns:["Input value","Input count","Expected value","Expected remaining","Expected shifts"],cases:f.cases,
+        caseInstructions:repair?"Inspect the first branch with Start debugging and Step; do not run the wrong huge-count source to completion. Use finite wrong cases, then repair the branch and run the fresh inputs.":"Edit the visible value and count. Run to result; inspect actual unsigned value, remaining count and shifts. For actual path inspection use manual Start debugging at the loop check and Step.",
+        hint:"The value-zero branch must occur before the count check.",
+        startAtBranch:repair,startBreakpoint:{instruction:repair?"beqz t1,inspect_result":"beqz t0,inspect_result",label:"Before the loop check",symbol:"loop",includeResult:true},
+        objectiveFollowup:{inputs:f.inputs,results:f.results,id:f.id}};
+  }
   for(const draft of Object.values(lesson.chapterDrafts))
     draft.starter = await readFile(new URL(draft.sourceFile,directory),"utf8");
   return lesson;
 }));
+const chapterThree = await Promise.all(["read-add-bits","read-immediate-offsets","read-pc-relative-offsets","read-upper-immediates","pseudo-instructions-and-linking","fetch-to-next-pc","single-cycle-datapath","multi-cycle-execution","independent-loop-decode"].map(async id => {
+  const directory = new URL("../content/chapter-3/", import.meta.url);
+  const lesson = JSON.parse(await readFile(new URL(id+".json",directory),"utf8"));
+  lesson.starter = await readFile(new URL(id+".s",directory),"utf8");
+  for(const draft of Object.values(lesson.chapterDrafts))
+    draft.starter = await readFile(new URL(draft.sourceFile,directory),"utf8");
+  return lesson;
+}));
+const chapterFour = [];
+// Canonical Chapter IV, owner-approved #73/7339860063. The inaccessible-page
+// experiment is relocated to required 11.7; no learner-facing fault activity here.
+const iv = [
+  ["addresses-and-values","4.1",{regions:[["first",8],["second",8]],results:["t2","t3","t4"],inputs:["t0","t1","t4"]}],
+  ["load-store-eight-bytes","4.2",null],
+  ["memory-widths-and-endian","4.3",{regions:[["block",8],["scratch",8],["whole",8],["guard",8]],results:["s2","s3","s4"],hexResults:true}],
+  ["alignment-and-target-behavior","4.4",{regions:[["bytes",24]],results:["t1","t2","t3","t4"],inputs:["t1","t3","t4","t6"],extra:["t6"],alignment:true}],
+  ["array-indexing","4.5",{regions:[["array",40],["count",8]],results:["t2","t4","t5","t6"],extra:["a3","a4"],inputs:["t2","a3"]}],
+  ["pointer-reversal","4.6",{regions:[["guard_left",8],["array",40],["guard_right",8],["count",8]],results:["t6"],resultMemory:{name:"array",kind:"dword"},inputs:["t0","t2"]}],
+  ["bounded-strings","4.7",{regions:[["source",8],["dest",8],["guard",1]],results:["t4","t6"],extra:["t0","t1"],resultMemory:{name:"dest"}}],
+  ["record-layout","4.8",{regions:[["records",48]],results:["t3","t4","t5"],inputs:["t0","t2"]}],
+  ["array-string-library","4.9",{regions:[["array",32],["src",4],["dst",4],["guard",1]],results:["s1","s2","s3"],resultMemory:{name:"dst"}}],
+];
+for(const [id,unit,cfg] of iv) {
+  const dir=new URL("lessons/"+id+"/",root),marker=new URL(".local-ldst-review",dir);
+  {
+    const directory=new URL("../content/chapter-4/",import.meta.url);
+    const lesson=JSON.parse(await readFile(new URL(id+".json",directory),"utf8"));
+    lesson.starter=await readFile(new URL(id+".s",directory),"utf8");
+    lesson.unit=unit;
+    if(cfg){
+      lesson.chapterFourMemory={...cfg,regions:cfg.regions.map(([name,length])=>({name,length}))};
+      if(lesson.chapterStartBreakpoint)for(const draft of Object.values(lesson.chapterDrafts))draft.startAtBranch=true;
+      if(cfg.alignment){
+        // The actual accessibility-fault activity is required in 11.7, not IV.
+        if(lesson.chapterDrafts.guard || lesson.relocatedActivity?.requiredUnit!=="11.7") throw new Error("4.4 must retain the relocated objective without exposing its activity");
+        delete lesson.relocatedActivity;
+        lesson.chapterStartBreakpoint={instruction:"ld t2, 0(t4)",label:"Before load (inspect_address)",includeResult:true,startInExample:false};
+        lesson.chapterDrafts.target.startAtBranch=true;
+        lesson.chapterDrafts.exercise.startAtBranch=true;
+        lesson.chapterDrafts.exercise.caseInstructions="Debug from the bounds check and Step to inspect actual t6 before the alignment branch. Repair the mask to 7; for each row edit the offset, inspect the actual path and compare t3 accepted-load flag and t2 at inspect_result. A rejected case must show no LD in the observed path.";
+        lesson.chapterDrafts.exercise.startBreakpoint={instruction:"bltu t5, t1, inspect_result",label:"Before bounds and alignment checks",includeResult:true};
+      }
+    }
+    if(id==="array-indexing"){
+      const manifest=JSON.parse(await readFile(new URL("followup-objectives/manifest.json",directory),"utf8"));
+      for(const f of manifest.followups){
+        lesson.chapterDrafts[f.id]={title:f.title,sourceFile:"followup-objectives/"+f.sourceFile,
+          task:f.copy,caseColumns:[...f.inputs,...f.results],cases:f.cases,
+          caseInstructions:"Open the follow-up draft. Edit the visible limit, Run to result and compare the actual counter and sum. For branch inspection select the real branch in the Debugger and Step instruction. Continue to finish.",
+          hint:[...f.faults.map(fault=>fault.editHint),"Restore starter to recover the original program."].join(" "),
+          objectiveFollowup:{inputs:f.inputs,results:f.results,id:f.id}};
+      }
+      const f=JSON.parse(await readFile(new URL("followup-objectives/widened-unsigned-array.json",directory),"utf8"));
+      lesson.chapterStartBreakpoint={instruction:"bgeu t2,t1,sum_loop",label:"Before the selected-index check",includeResult:true,startInExample:false};
+      for(const [key,file,repair] of [[f.id,f.sourceFile,false],[f.id+"-repair",f.exerciseFile,true]])
+        lesson.chapterDrafts[key]={title:repair?"Independent unsigned-word repair":f.title,sourceFile:"followup-objectives/"+file,
+          task:repair?f.repairTask+" "+f.contract:f.copy+" "+f.task+" "+f.contract,
+          caseColumns:["Eight words","Count","Index","Selected s1","Valid s2","Count t3","Total t4"],
+          cases:f.cases.map(c=>[c.words.join(", "),c.n,c.index,...c.expected]),
+          caseInstructions:"Edit the eight visible .word declarations, count and index. Run to result. For linked address evidence choose manual Start debugging before the selected-index check and Step to the result.",
+          hint:"LW sign-extends; LWU zero-extends the same word.",
+          startBreakpoint:{...lesson.chapterStartBreakpoint},
+          memoryObservation:{regions:[{name:"samples",length:32}],results:f.results,inputs:f.inputs,extra:f.observe,unsignedResults:true,widenedArray:true}};
+    }
+    for(const draft of Object.values(lesson.chapterDrafts))draft.starter=await readFile(new URL(draft.sourceFile,directory),"utf8");
+    chapterFour.push(lesson);await mkdir(dir,{recursive:true});
+    await rm(marker,{force:true});
+  }
+}
+// No aliases or duplicate active routes. Only the ten explicitly mapped superseded
+// learner pages are removed; source/case records remain available as fixtures.
+for(const id of Object.keys(chapterFourRetiredLessons)) await rm(new URL("lessons/"+id+"/",root),{recursive:true,force:true});
+await writeReference(lessons);
+const publishedModules=MODULES.filter(module=>lessons.some(lesson=>lesson.module===module.id));
 const localCallStack = [];
 for (const id of ["leaf-call","argument-return-convention","stack-frame","nested-call-repair","stack-arguments-recursion"]) {
   const dir = new URL("lessons/"+id+"/",root), marker=new URL(".local-callstack-review",dir);
@@ -159,7 +249,7 @@ if(process.argv.includes("--review-project")){
       lesson.chapterDrafts[key]={starter,...desc};
     };
     await addDraft("explore",null);
-    const memoryCopy=aggregate?"Use the actual linked record address in Build artifacts. In Tools → Debugger, use Program memory base and the linked byte offset to inspect tag, reading and total at their declared widths.":"Use the actual linked output and guard addresses in Build artifacts. In Tools → Debugger, select Program memory base and eight-byte watches within each declared output/guard. Compare actual observations.";
+    const memoryCopy=aggregate?"Open Actual build commands, objects and linked instructions, then Objects and symbols. In Tools → Debugger, select Program memory base. Byte offset = linked record label address minus Program memory base + field offset. Watch tag at offset 0 (1 byte), reading at offset 4 (4 bytes), total at offset 8 (8 bytes); inspect padding at offsets 1–3 separately.":"Open Actual build commands, objects and linked instructions, then Objects and symbols. In Tools → Debugger, select Program memory base. Byte offset = linked label address minus Program memory base + field offset. Watch three eight-byte cells at offsets 0, 8, 16 in each named output and one eight-byte cell at offset 0 in each guard. Compare actual observations.";
     if(aggregate){
       await addDraft("repair-a",project.exerciseReplacements,{title:"Repair the aggregate project",task:lesson.experiment.task+" "+memoryCopy,
         cases:lesson.projectCases.rows,caseColumns:lesson.projectCases.columns,caseInstructions:"Edit the five specified input declarations in start.s, then repair record.c. Run to result and compare actual s1–s4. "+memoryCopy,hint:lesson.experiment.hint});
@@ -196,7 +286,7 @@ if(process.argv.includes("--review-project")){
   if(old==="#81 local project review\n")await rm(projectReviewDir,{recursive:true,force:true});
 }
 }
-const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo, localCallStack);
+const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, localCallStack);
 function objectiveOverview(lesson, markup) {
   if(!Object.values(lesson.chapterDrafts??{}).some(d=>d.objectiveFollowup))return markup;
   const extra='<section id="objective-followup-readings" hidden aria-labelledby="objective-followup-heading"><h2 id="objective-followup-heading">Actual RV64 register readings</h2><p id="objective-followup-status" role="status">Choose Run to result to observe the current program.</p><table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody id="objective-followup-rows"></tbody></table><p id="objective-branch-trace" hidden></p></section>';
@@ -330,12 +420,12 @@ function validate() {
       }
     }
   }
-  for (const module of MODULES)
+  for (const module of publishedModules)
     if (!lessons.some((l) => l.module === module.id))
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...localCallStack]) {
+for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...localCallStack]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;
@@ -351,6 +441,7 @@ for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo
   if(lesson.arithmeticMode){lesson.referenceShell=lesson.arithmeticMode==="digit-counter"?"result":"step";lesson.referenceStart="debug";}
   if(lesson.projectReference){lesson.referenceShell="result";lesson.referenceStart="run";}
   if(lesson.callStackReference){lesson.referenceShell=lesson.id==="nested-call-repair"?"step":"result";lesson.referenceStart=lesson.referenceShell==="step"?"debug":"run";}
+  if(lesson.chapterFourMemory){lesson.referenceShell=lesson.chapterStartBreakpoint?.startInExample!==false&&lesson.chapterStartBreakpoint?"step":"result";lesson.referenceStart=lesson.referenceShell==="step"?"debug":"run";}
   if(addReference){lesson.referenceShell="step";lesson.referenceStart="debug";}
   if(machine || instructionLesson || focus){lesson.referenceShell="step";lesson.referenceStart="step";}
   if(programStructure){lesson.referenceShell="step";lesson.referenceStart="debug";}
@@ -362,8 +453,8 @@ for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo
   const notation = lesson.id === "read-bits";
   const signedReference = lesson.id === "one-pattern-two-readings";
   const numberModel = notation || signedReference;
-  const compactIntro = composition ? `<section class="reference-introduction${numberModel?' reference-introduction-model':''}" aria-label="Before you run"><div class="reference-introduction-copy">${notation?paragraphs(lesson.before)+'<p class="reference-worked-notation"><code>0010 1010 = 0x2A = 42</code></p>':signedReference?'<p>Same bits, two readings: the leftmost weight is +128 unsigned or −128 signed. To negate +5, flip the eight bits and add one.</p>':addReference?'<p>ADD reads t0 and t1, adds their values and writes the result to t2. The destination comes first.</p>':machine?'<p>Registers hold values inside the processor. The program counter (PC) is the address of the next instruction. Here t0 and t1 receive inputs; t2 receives their sum. Temporary registers may start nonzero: old t2 is not an input to ADD.</p>':instructionLesson?'<p>The assembler can turn one source line, a pseudo-instruction such as <code>li</code>, into several machine instructions.</p>':lesson.arithmeticMode?paragraphs(lesson.before):paragraphs([lesson.summary])}</div>${numberModel?scratchMarkup(lesson):""}</section>` : "";
-  const compactTask = lesson.arithmeticMode==="digit-counter"?"Write the calculation between entry and exit. Initialize every algorithm register; untouched t2 is incoming state, not the answer. Choose Run to result and compare actual t0 and t2.":lesson.arithmeticMode?lesson.firstRun:notation?lesson.firstRun:signedReference?"Choose Start stepping, then Step instruction three times. Compare the signed and full hex readings.":addReference?"Choose Start debugging (Before ADD). Predict t2, then Step instruction once and compare the actual sum.":machine?"Choose Start stepping, then Step instruction three times. Compare the PC and changed registers; x0 stays zero.":instructionLesson?"Choose Start stepping, then Step instruction. Compare the linked bytes for li t0, 4097 and the actual register readings.":focus?"Choose Start stepping, then Step instruction. Compare t0 and t2 with the source expanded or folded.":programStructure?"Choose Start debugging to pause before write. Step instruction to observe the actual output and a0. Continue to the exit call.":"Write a complete xv6 program: set t0=7, t1=5, t3=9; add them into t2. Label the next instruction inspect_result, then exit. Predict the sum and choose Run to result.";
+  const compactIntro = composition ? `<section class="reference-introduction${numberModel?' reference-introduction-model':''}" aria-label="Before you run"><div class="reference-introduction-copy">${notation?paragraphs(lesson.before)+'<p class="reference-worked-notation"><code>0010 1010 = 0x2A = 42</code></p>':signedReference?'<p>Same bits, two readings: the leftmost weight is +128 unsigned or −128 signed. To negate +5, flip the eight bits and add one.</p>':addReference?'<p>ADD reads t0 and t1, adds their values and writes the result to t2. The destination comes first.</p>':machine?'<p>Registers hold values inside the processor. The program counter (PC) is the address of the next instruction. Here t0 and t1 receive inputs; t2 receives their sum. Temporary registers may start nonzero: old t2 is not an input to ADD.</p>':instructionLesson?'<p>The assembler can turn one source line, a pseudo-instruction such as <code>li</code>, into several machine instructions.</p>':lesson.encodingMode?paragraphs([lesson.summary]):lesson.arithmeticMode?paragraphs(lesson.before):paragraphs([lesson.summary])}</div>${numberModel?scratchMarkup(lesson):""}</section>` : "";
+  const compactTask = lesson.encodingMode?`Choose Start debugging (${lesson.chapterStartBreakpoint.label}). Read the linked word; select a field under Detailed actual observations. Predict, then Step instruction and compare the actual result.`:lesson.arithmeticMode==="digit-counter"?"Write the calculation between entry and exit. Initialize every algorithm register; untouched t2 is incoming state, not the answer. Choose Run to result and compare actual t0 and t2.":lesson.arithmeticMode?lesson.firstRun:notation?lesson.firstRun:signedReference?"Choose Start stepping, then Step instruction three times. Compare the signed and full hex readings.":addReference?"Choose Start debugging (Before ADD). Predict t2, then Step instruction once and compare the actual sum.":machine?"Choose Start stepping, then Step instruction three times. Compare the PC and changed registers; x0 stays zero.":instructionLesson?"Choose Start stepping, then Step instruction. Compare the linked bytes for li t0, 4097 and the actual register readings.":focus?"Choose Start stepping, then Step instruction. Compare t0 and t2 with the source expanded or folded.":programStructure?"Choose Start debugging to pause before write. Step instruction to observe the actual output and a0. Continue to the exit call.":"Write a complete xv6 program: set t0=7, t1=5, t3=9; add them into t2. Label the next instruction inspect_result, then exit. Predict the sum and choose Run to result.";
   lesson.ui = {
     stack: index >= lessons.findIndex((l) => l.id === "calls-and-returns"),
     signed: numberReadings || index >= lessons.findIndex((l) => l.id === "signed-readings"),
@@ -380,7 +471,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
   <p>${inline(lesson.firstRun)}</p>${independent || lesson.algorithmHints || (numberReadings && !lesson.arithmeticMode) ? `<p>${inline(lesson.firstObservation)}</p>` : ""}${lesson.algorithmHints ? `<ol class="algorithm-hints" role="list">${lesson.algorithmHints.map((hint,i)=>`<li><details><summary>Hint ${i+1}</summary><p>${escape(hint)}</p></details></li>`).join("")}</ol>` : ""}
  </section>\n` : ""} ${workbenchMarkup(lesson, {
    identity: toolCopy.identity,
-   liveSummary: lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : openingReference ? liveStepSummaryMarkup(openingReference) : "",
+   liveSummary: lesson.loopTrace ? loopTraceLiveMarkup() : lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : openingReference ? liveStepSummaryMarkup(openingReference) : "",
    feedback: toolCopy.lessonFeedback,
    sourceControls: (focus || numberReadings&&!lesson.projectReference ? `<section id="source-folding" aria-label="Source folding">
     <button type="button" id="focus-source" aria-pressed="false" aria-controls="source-editor">Focus on instructions</button>
@@ -393,7 +484,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
     <p id="source-fold-status" role="status"></p>
    </section>` : independent ? independentSourceControls : "") + (numberReadings ? chapterSourceControls(lesson) : ""),
    sourceNotes: addReference ? addEncodingMarkup() : independent ? independentProgramHelp(lesson) : programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
-   overview: lesson.projectReference ? projectReferenceMarkup() : lesson.callStackReference ? callStackMarkup() : lesson.branchReference ? objectiveOverview(lesson,branchReferenceMarkup(lesson)) : numberReadings ? objectiveOverview(lesson,numberObservationMarkup(lesson)) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
+   overview: lesson.projectReference ? projectReferenceMarkup() : lesson.callStackReference ? callStackMarkup() : lesson.loopTrace ? loopDecodeMarkup(lesson) : lesson.fetchModel ? fetchModelMarkup(lesson.datapathModel,lesson.multicycleModel) : lesson.inspectObject ? pseudoLinkMarkup() : lesson.encodingMode ? encodingMarkup(lesson) : lesson.memoryReference ? loadStoreMarkup() : lesson.chapterFourMemory ? objectiveOverview(lesson,chapterFourMarkup(lesson)) : lesson.branchReference ? objectiveOverview(lesson,branchReferenceMarkup(lesson)) : numberReadings ? objectiveOverview(lesson,numberObservationMarkup(lesson)) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
     <h2 id="machine-state-heading">Processor and memory</h2>
     <p>This is a simplified machine model. The PC and register values come from the paused processor. Memory shows instruction addresses from the executable.</p>
     <div class="machine-state-grid">
@@ -437,7 +528,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
 
 </section>
 ` : addReference ? addReferenceMarkup() : "",
- })}${composition?"\n"+(numberModel?scratchPracticeMarkup(lesson):"")+ (notation?"":`<section class="reference-followup" aria-label="Explore the program"><h2>Explore the program</h2>${signedReference||independent?paragraphs([...lesson.before,lesson.firstRun,lesson.firstObservation]):lesson.arithmeticMode?paragraphs([lesson.firstObservation])+ (lesson.algorithmHints?'<ol class="algorithm-hints" role="list">'+lesson.algorithmHints.map((hint,i)=>'<li><details><summary>Hint '+(i+1)+'</summary><p>'+escape(hint)+'</p></details></li>').join("")+'</ol>':""):paragraphs([...lesson.before,lesson.firstRun])}</section>`):""}
+ })}${composition?"\n"+(numberModel?scratchPracticeMarkup(lesson):"")+ (notation?"":`<section class="reference-followup" aria-label="Explore the program"><h2>Explore the program</h2>${signedReference||independent?paragraphs([...lesson.before,lesson.firstRun,lesson.firstObservation]):lesson.encodingMode?paragraphs([...lesson.before,lesson.firstRun.replace(/^Leave .*? selected\. /,""),lesson.firstObservation]):lesson.arithmeticMode?paragraphs([lesson.firstObservation])+ (lesson.algorithmHints?'<ol class="algorithm-hints" role="list">'+lesson.algorithmHints.map((hint,i)=>'<li><details><summary>Hint '+(i+1)+'</summary><p>'+escape(hint)+'</p></details></li>').join("")+'</ol>':""):paragraphs([...lesson.before,lesson.firstRun])}</section>`):""}
 ${programStructure ? `  <figure id="program-boundary" class="program-boundary" aria-labelledby="program-boundary-caption">
     <figcaption id="program-boundary-caption">Conceptual explanation: user program and xv6 inside the emulated machine</figcaption>
     <div class="program-boundary-grid"><strong>User program</strong><span class="program-flow-spacer" aria-hidden="true"></span><strong>xv6 operating system</strong>
@@ -459,10 +550,10 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
  </figure>\n` : ""} ${independent ? independentProgramPractice(lesson,"debug") : `<section class="lesson-explanation" aria-labelledby="explanation-heading"><h2 id="explanation-heading">What the instructions do</h2>${paragraphs(lesson.explanation)}${lesson.id === "addition-wraps" ? counterWrapMarkup(counterWrapCopy) : ""}</section>
  ${numberReadings && lesson.chapterDrafts.comparison ? numberPracticeMarkup(lesson,"comparison") : ""}
  ${`<section id="experiment" class="next-step"><div><h2>Change it and run again</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}
- ${lesson.workedCases ? `<section class="next-step" id="arithmetic-worked-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.workedCases.columns,lesson.workedCases.rows,lesson.loopLabel?"Expected sums":lesson.branchReference?"Expected branch paths and readings":lesson.arithmeticMode==="jump"?"Expected jump results":"Expected arithmetic readings",lesson.arithmeticMode)}</div></section>` : ""}
+ ${lesson.workedCases ? `<section class="next-step" id="arithmetic-worked-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.workedCases.columns,lesson.workedCases.rows,lesson.loopLabel?"Expected sums":lesson.branchReference?"Expected branch paths and readings":lesson.arithmeticMode==="jump"?"Expected jump results":lesson.chapterFourMemory?"Expected memory and register readings":"Expected arithmetic readings",lesson.chapterFourMemory&&lesson.workedCases.columns.length>5?"chapter4-wide":lesson.arithmeticMode)}</div></section>` : ""}
  ${lesson.followups?.map((item,index)=>`<section class="next-step" id="arithmetic-followup-${index+1}"><div><h2>${inline(item.title)}</h2><p>${inline(item.task)}</p><details><summary>A hint</summary><p>${inline(item.hint)}</p></details><p><a href="#workbench">Return to the code workbench</a></p></div></section>`).join("")??""}
- ${numberReadings ? (lesson.algorithmHints || lesson.callStackReference || lesson.projectReference ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "") + Object.entries(lesson.chapterDrafts).filter(([,d])=>d.objectiveFollowup).map(([key])=>numberPracticeMarkup(lesson,key)).join("")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
- ${lesson.bootTransfer ? `<section id="boot-transfer" class="lesson-explanation">
+ ${numberReadings ? (lesson.algorithmHints || lesson.chapterFourMemory || lesson.callStackReference || lesson.projectReference ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "") + Object.entries(lesson.chapterDrafts).filter(([,d])=>d.objectiveFollowup).map(([key])=>numberPracticeMarkup(lesson,key)).join("")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
+ ${lesson.afterActivities ? `<section class="lesson-explanation" id="after-activities"><h2>Alignment, bounds and accessibility</h2>${paragraphs(lesson.afterActivities)}</section>` : ""}${lesson.bootTransfer ? `<section id="boot-transfer" class="lesson-explanation">
  <h2>Boot in QEMU</h2>
  <p>${inline(lesson.bootTransfer.qemuIntro)}</p>
  <pre><code>${escape(lesson.bootTransfer.qemuCommand)}</code></pre>
@@ -484,7 +575,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
     document(lesson.title, body, {
       composition,
       styles:
-        numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[]), ...(lesson.callStackReference?["../../course/call-stack-reference.css"]:[]), ...(lesson.projectReference?["../../course/project-reference.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css", "../../course/reference-workbench.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css", "../../course/reference-workbench.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css", "../../course/reference-workbench.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/reference-workbench.css"] : machine ? ["../../course/machine-state.css", "../../course/reference-workbench.css"] : lesson.id === "addition-wraps"
+        numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[]), ...(lesson.encodingMode?["../../course/encoding.css"]:[]), ...(lesson.inspectObject?["../../course/pseudo-link.css"]:[]), ...(lesson.fetchModel?["../../course/fetch-observation.css"]:[]), ...(lesson.datapathModel?["../../course/datapath-observation.css"]:[]), ...(lesson.multicycleModel?["../../course/multicycle-observation.css"]:[]), ...((lesson.memoryReference||lesson.chapterFourMemory)?["../../course/ldst-reference.css"]:[]), ...(lesson.callStackReference?["../../course/call-stack-reference.css"]:[]), ...(lesson.projectReference?["../../course/project-reference.css"]:[]), ...(lesson.loopTrace?["../../course/loop-decode-observation.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css", "../../course/reference-workbench.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css", "../../course/reference-workbench.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css", "../../course/reference-workbench.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/reference-workbench.css"] : machine ? ["../../course/machine-state.css", "../../course/reference-workbench.css"] : lesson.id === "addition-wraps"
           ? ["../../course/counter-wrap.css"]
           : lesson.id === "riscv-and-arm"
             ? ["../../course/transfer-guide.css"]
@@ -605,13 +696,13 @@ const defaultProject = newProject("asm", "Register addition");
 defaultProject.id = "default-project";
 const examples = [
   "addition",
-  "sum-array",
+  "array-indexing",
   "stack-frames",
   "c-return-values",
   "system-calls",
   "boot-trip-computer",
 ].map((id) => {
-  const lesson = lessons.find((l) => l.id === id);
+  const lesson = [...lessons,...chapterFour].find((l) => l.id === id);
   const project = fromLesson(lesson, lesson.starter);
   project.id = "example-" + id;
   return project;

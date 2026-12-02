@@ -37,6 +37,9 @@ export async function buildProgram(
   if (status) throw new Error(diagnostics.trim() || "Assembly failed.");
   const linker = await factories.ld({ ...options, wasmBinary: assets.ld });
   const object = assembler.FS.readFile("hello.o");
+  // Optional evidence captures the very bytes supplied to the linker. Other
+  // callers keep the existing size-only result and do not retain an object.
+  const retainedObject = assets.retainObject === true ? Uint8Array.from(object) : undefined;
   linker.FS.writeFile("hello.o", object);
   linker.FS.writeFile("user.ld", assets.script);
   const objects = Object.entries(assets.objects ?? {});
@@ -60,5 +63,6 @@ export async function buildProgram(
   const elf = linker.FS.readFile("hello.elf").slice();
   if (elf.length > 256 * 1024)
     throw new Error("The executable exceeds this prototype’s 256 KiB limit.");
-  return { elf, objectBytes: object.length, diagnostics: diagnostics.trim() };
+  return { elf, objectBytes: object.length, diagnostics: diagnostics.trim(),
+    ...(retainedObject ? { object: retainedObject } : {}) };
 }

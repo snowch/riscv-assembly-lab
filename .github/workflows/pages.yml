@@ -44,6 +44,22 @@ jobs:
         run: node tools/check-division-reference.js
       - name: Check digit counter with independent QEMU
         run: node tools/check-digit-counter-reference.js
+      - name: Check ADD encoding with independent QEMU
+        run: node tools/check-encoding-add-reference.js
+      - name: Check I/S encoding with independent QEMU
+        run: node tools/check-encoding-is-reference.js
+      - name: Check B/J encoding with independent QEMU
+        run: node tools/check-encoding-bj-reference.js
+      - name: Check U-format with independent QEMU
+        run: node tools/check-encoding-u-reference.js
+      - name: Check pseudo-instruction objects and linked execution with independent tools
+        run: node tools/check-pseudo-link-reference.js
+      - name: Check fetch and next-PC fixtures with independent QEMU
+        run: node tools/check-fetch-next-pc-reference.js
+      - name: Check datapath instruction fixtures with independent QEMU
+        run: node tools/check-datapath-reference.js
+      - name: Check independent loop fixtures with QEMU
+        run: node tools/check-independent-loop-reference.js
       - name: Check every lesson and challenge corpus
         run: npm run test:course
       - run: npx playwright install --with-deps chromium
