@@ -1,0 +1,102 @@
+✔ the canonical course catalogue contains ordered Chapters I, II, III, IV and every still-active legacy lesson (119.154421ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (91.975512ms)
+✔ addresses-and-values authored complete source and independent drafts (10.806173ms)
+✔ load-store-eight-bytes authored complete source and independent drafts (8.074148ms)
+✔ memory-widths-and-endian authored complete source and independent drafts (1.916661ms)
+✔ alignment-and-target-behavior authored complete source and independent drafts (2.277764ms)
+✔ array-indexing authored complete source and independent drafts (5.586573ms)
+✔ pointer-reversal authored complete source and independent drafts (1.966686ms)
+✔ bounded-strings authored complete source and independent drafts (1.198191ms)
+✔ record-layout authored complete source and independent drafts (1.355231ms)
+✔ array-string-library authored complete source and independent drafts (1.125002ms)
+✔ authored 4.5–4.9 fresh case tables match actual tested inputs (4.354793ms)
+✔ 4.4 relocation preserves mandatory XI objective and no active guard draft (1.340651ms)
+xv6 {"count":3,"increment":4,"product":12,"steps":13} SUB loop 1000c inspect_result 1001c observed steps 13 t2 -12
+observed 1 1000c 00028863 BEQ 3,0 → 3,0 next 10010
+observed 2 10010 406383b3 SUB 3,0 → 3,-4 next 10014
+observed 3 10014 fff28293 ADDI 3,-4 → 2,-4 next 10018
+observed 4 10018 ff5ff06f JAL 2,-4 → 2,-4 next 1000c
+observed 5 1000c 00028863 BEQ 2,-4 → 2,-4 next 10010
+observed 6 10010 406383b3 SUB 2,-4 → 2,-8 next 10014
+observed 7 10014 fff28293 ADDI 2,-8 → 1,-8 next 10018
+observed 8 10018 ff5ff06f JAL 1,-8 → 1,-8 next 1000c
+observed 9 1000c 00028863 BEQ 1,-8 → 1,-8 next 10010
+observed 10 10010 406383b3 SUB 1,-8 → 1,-12 next 10014
+observed 11 10014 fff28293 ADDI 1,-12 → 0,-12 next 10018
+observed 12 10018 ff5ff06f JAL 0,-12 → 0,-12 next 1000c
+observed 13 1000c 00028863 BEQ 0,-12 → 0,-12 next 1001c
+xv6 {"count":3,"increment":4,"product":12,"steps":13} ADD loop 1000c inspect_result 1001c observed steps 13 t2 12
+observed 1 1000c 00028863 BEQ 3,0 → 3,0 next 10010
+observed 2 10010 006383b3 ADD 3,0 → 3,4 next 10014
+observed 3 10014 fff28293 ADDI 3,4 → 2,4 next 10018
+observed 4 10018 ff5ff06f JAL 2,4 → 2,4 next 1000c
+observed 5 1000c 00028863 BEQ 2,4 → 2,4 next 10010
+observed 6 10010 006383b3 ADD 2,4 → 2,8 next 10014
+observed 7 10014 fff28293 ADDI 2,8 → 1,8 next 10018
+observed 8 10018 ff5ff06f JAL 1,8 → 1,8 next 1000c
+observed 9 1000c 00028863 BEQ 1,8 → 1,8 next 10010
+observed 10 10010 006383b3 ADD 1,8 → 1,12 next 10014
+observed 11 10014 fff28293 ADDI 1,12 → 0,12 next 10018
+observed 12 10018 ff5ff06f JAL 0,12 → 0,12 next 1000c
+observed 13 1000c 00028863 BEQ 0,12 → 0,12 next 1001c
+✔ real default faulty and repaired loops retain all 13 chronological observed instruction transitions (5922.073352ms)
+xv6 {"count":0,"increment":9,"product":0,"steps":1} ADD loop 1000c inspect_result 1001c observed steps 1 t2 0
+xv6 {"count":0,"increment":9,"product":0,"steps":1} SUB loop 1000c inspect_result 1001c observed steps 1 t2 0
+xv6 {"count":1,"increment":-8,"product":-8,"steps":5} ADD loop 1000c inspect_result 1001c observed steps 5 t2 -8
+xv6 {"count":1,"increment":-8,"product":-8,"steps":5} SUB loop 1000c inspect_result 1001c observed steps 5 t2 8
+xv6 {"count":4,"increment":5,"product":20,"steps":17} ADD loop 1000c inspect_result 1001c observed steps 17 t2 20
+xv6 {"count":4,"increment":5,"product":20,"steps":17} SUB loop 1000c inspect_result 1001c observed steps 17 t2 -20
+xv6 {"count":5,"increment":-3,"product":-15,"steps":21} ADD loop 1000c inspect_result 1001c observed steps 21 t2 -15
+xv6 {"count":5,"increment":-3,"product":-15,"steps":21} SUB loop 1000c inspect_result 1001c observed steps 21 t2 15
+xv6 {"count":3,"increment":0,"product":0,"steps":13} ADD loop 1000c inspect_result 1001c observed steps 13 t2 0
+xv6 {"count":3,"increment":0,"product":0,"steps":13} SUB loop 1000c inspect_result 1001c observed steps 13 t2 0
+xv6 {"count":20,"increment":2047,"product":40940,"steps":81} ADD loop 1000c inspect_result 1001c observed steps 81 t2 40940
+xv6 {"count":20,"increment":2047,"product":40940,"steps":81} SUB loop 1000c inspect_result 1001c observed steps 81 t2 -40940
+xv6 {"count":20,"increment":-2048,"product":-40960,"steps":81} ADD loop 1000c inspect_result 1001c observed steps 81 t2 -40960
+xv6 {"count":20,"increment":-2048,"product":-40960,"steps":81} SUB loop 1000c inspect_result 1001c observed steps 81 t2 40960
+✔ all fresh loop cases execute genuinely; zero count and zero increment can mask the SUB defect (35567.222492ms)
+✔ unsupported R instructions stay unsupported and existing ADD decoder still rejects SUB (0.834412ms)
+xv6 {"count":3,"increment":4,"product":12,"steps":13} ADD loop 1000c inspect_result 1001c observed steps 13 t2 12
+observed 1 1000c 00028863 BEQ 3,0 → 3,0 next 10010
+observed 2 10010 006383b3 ADD 3,0 → 3,4 next 10014
+observed 3 10014 fff28293 ADDI 3,4 → 2,4 next 10018
+observed 4 10018 ff5ff06f JAL 2,4 → 2,4 next 1000c
+observed 5 1000c 00028863 BEQ 2,4 → 2,4 next 10010
+observed 6 10010 006383b3 ADD 2,4 → 2,8 next 10014
+observed 7 10014 fff28293 ADDI 2,8 → 1,8 next 10018
+observed 8 10018 ff5ff06f JAL 1,8 → 1,8 next 1000c
+observed 9 1000c 00028863 BEQ 1,8 → 1,8 next 10010
+observed 10 10010 006383b3 ADD 1,8 → 1,12 next 10014
+observed 11 10014 fff28293 ADDI 1,12 → 0,12 next 10018
+observed 12 10018 ff5ff06f JAL 0,12 → 0,12 next 1000c
+observed 13 1000c 00028863 BEQ 0,12 → 0,12 next 1001c
+✔ real out-of-range ADDI diagnostic followed by a successful repaired rebuild (2656.949672ms)
+✔ ADD model latches the sum at period 3 and commits only at period 4 (2.527563ms)
+✔ LD model has separate address, data-read and writeback periods; absent or mismatched declarations stay unknown (0.628879ms)
+✔ BEQ/BNE model commits only on period 3, with the same cycle count for either path (0.713174ms)
+✔ fixed three-instruction timing comparison uses only supplied model periods (0.324519ms)
+Genuine xv6 pseudo/link {"first":2047,"second":2048,"datum":"datum_a","callee":"add_one"} LI counts 1 2 datum 11000 callee 10028 link 1001c final t0 2048
+Genuine xv6 pseudo/link {"first":2048,"second":2048,"datum":"datum_a","callee":"add_one"} LI counts 2 2 datum 11000 callee 1002c link 10020 final t0 2049
+Genuine xv6 pseudo/link {"first":-2048,"second":2048,"datum":"datum_a","callee":"add_one"} LI counts 1 2 datum 11000 callee 10028 link 1001c final t0 -2047
+Genuine xv6 pseudo/link {"first":-2049,"second":2048,"datum":"datum_a","callee":"add_one"} LI counts 2 2 datum 11000 callee 1002c link 10020 final t0 -2048
+Genuine xv6 pseudo/link {"first":2047,"second":2048,"datum":"datum_b","callee":"add_one"} LI counts 1 2 datum 11008 callee 10028 link 1001c final t0 2048
+Genuine xv6 pseudo/link {"first":2047,"second":2048,"datum":"datum_a","callee":"add_two"} LI counts 1 2 datum 11000 callee 10030 link 1001c final t0 2049
+Genuine xv6 pseudo/link {"first":2048,"second":-2049,"datum":"datum_b","callee":"add_two"} LI counts 2 2 datum 11008 callee 10034 link 10020 final t0 2050
+Genuine xv6 pseudo/link {"first":-2048,"second":2047,"datum":"datum_a","callee":"add_one"} LI counts 1 1 datum 11000 callee 10024 link 10018 final t0 -2047
+Genuine xv6 pseudo/link {"first":-2049,"second":0,"datum":"datum_b","callee":"add_one"} LI counts 2 1 datum 11008 callee 10028 link 1001c final t0 -2048
+Genuine xv6 pseudo/link {"first":0,"second":4097,"datum":"datum_a","callee":"add_two"} LI counts 1 2 datum 11000 callee 10030 link 1001c final t0 2
+✔ actual same-build object, linked GNU mapping and real xv6 steps for worked and all fresh cases (25547.669429ms)
+Genuine xv6 pseudo/link {"first":2048,"second":-2049,"datum":"datum_a","callee":"add_two"} LI counts 2 2 datum 11000 callee 10034 link 10020 final t0 2050
+Genuine xv6 pseudo/link {"first":2048,"second":-2049,"datum":"datum_b","callee":"add_one"} LI counts 2 2 datum 11008 callee 1002c link 10020 final t0 2049
+✔ defined wrong LA and CALL targets fail the relevant fresh checks, without changing other observed values (4937.77316ms)
+✔ undefined LA symbol really assembles to an unresolved relocation but link rejects it (105.079814ms)
+✔ object capture is opt-in; malformed ELF and invalid relocation references are explicitly rejected (249.417281ms)
+✔ unsupported or ambiguous instruction mapping remains explicit, never fabricates a correspondence (102.841601ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44383.690498

@@ -1,0 +1,11 @@
+read-add-bits embedded config exact
+read-immediate-offsets embedded config exact
+read-pc-relative-offsets embedded config exact
+read-upper-immediates embedded config exact
+pseudo-instructions-and-linking embedded config exact
+fetch-to-next-pc embedded config exact
+single-cycle-datapath embedded config exact
+multi-cycle-execution embedded config exact
+independent-loop-decode embedded config exact
+All nine III ledger rows preserved exact current main
+Catalogue 90 18 modules [('1.1', 'hello-world'), ('1.2', 'meet-the-machine'), ('1.3', 'source-to-machine'), ('1.4', 'program-structure'), ('1.5', 'add-inside-processor'), ('1.6', 'focus-on-instructions'), ('1.7', 'write-your-own-program'), ('1.8', 'take-program-outside'), ('2.1', 'read-bits'), ('2.2', 'one-pattern-two-readings'), ('2.3', 'add-subtract'), ('2.4', 'carry-overflow'), ('2.5', 'word-results'), ('2.6', 'change-selected-bits'), ('2.7', 'shift-and-sign'), ('2.8', 'compare-same-bits'), ('2.9', 'branch-next-pc'), ('2.10', 'jump-next-pc'), ('2.11', 'loop-sum'), ('2.12', 'multiply-halves'), ('2.13', 'divide-and-remainder'), ('2.14', 'decimal-digit-counter'), ('3.1', 'read-add-bits'), ('3.2', 'read-immediate-offsets'), ('3.3', 'read-pc-relative-offsets'), ('3.4', 'read-upper-immediates'), ('3.5', 'pseudo-instructions-and-linking'), ('3.6', 'fetch-to-next-pc'), ('3.7', 'single-cycle-datapath'), ('3.8', 'multi-cycle-execution'), ('3.9', 'independent-loop-decode'), ('4.1', 'addresses-and-values'), ('4.2', 'load-store-eight-bytes'), ('4.3', 'memory-widths-and-endian'), ('4.4', 'alignment-and-target-behavior'), ('4.5', 'array-indexing'), ('4.6', 'pointer-reversal'), ('4.7', 'bounded-strings'), ('4.8', 'record-layout'), ('4.9', 'array-string-library')]
