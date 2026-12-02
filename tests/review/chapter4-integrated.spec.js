@@ -59,6 +59,11 @@ test("4.5 bounded primary array and independent complete-source exclusive counte
  test.setTimeout(220000);await go(p,"array-indexing",info);const primary=await source("array-indexing");
  await resultRun(p);await regs(p,{t2:5,t4:21,t5:-3,t6:12});await capture(p,info,"4-5-array");await finish(p);
  const edited=primary.replace("7,-3,12,0,5","7,-3,-12,0,5");await fillSource(p,edited);await resultRun(p);await regs(p,{t2:5,t4:-3,t5:-12,t6:7});await finish(p);
+ const empty=primary.replace("count: .dword 5","count: .dword 0");
+ await fillSource(p,empty);await resultRun(p);await regs(p,{t1:0,t2:0,t4:0});
+ await expect(reg(p,"t5")).toHaveText("—");await expect(reg(p,"t6")).toHaveText("—");
+ await expect(l(p,"chapter4-meaning")).toContainText("no minimum or maximum");await finish(p);
+ await fillSource(p,edited);
  await p.locator('[data-chapter-draft="exclusive-count"]').click();
  const starter=await source("followup-objectives/exclusive-count");await expect(l(p,"source")).toHaveValue(starter);
  await expect(l(p,"chapter-active-task")).toContainText("The limit itself is not included.");
@@ -86,6 +91,9 @@ test("4.7 actual bounded string and capacity failure leaves all bytes untouched"
  test.setTimeout(180000);await go(p,"bounded-strings",info);const starter=await source("bounded-strings");
  await resultRun(p);await regs(p,{t4:2,t6:0});await observedMemory(p,"dest",0,"48 69 00 aa aa aa aa aa");await observedMemory(p,"guard",0,"cc");await capture(p,info,"4-7");await finish(p);
  await fillSource(p,starter.replace("li t3,8","li t3,2"));await resultRun(p);await regs(p,{t4:2,t6:2});await observedMemory(p,"dest",0,"aa aa aa aa aa aa aa aa");await observedMemory(p,"guard",0,"cc");await finish(p);
+ await fillSource(p,starter.replace("72,105,0,81","72,105,88,81"));await resultRun(p);await regs(p,{t4:8,t6:1});
+ await expect(l(p,"chapter4-meaning")).toContainText("number scanned, not a string length");
+ await observedMemory(p,"dest",0,"aa aa aa aa aa aa aa aa");await observedMemory(p,"guard",0,"cc");await finish(p);
 });
 test("4.8 linked selected record actual tag/reading/total and unchanged surrounding bytes",async({page:p},info)=>{
  test.setTimeout(180000);await go(p,"record-layout",info);const starter=await source("record-layout");
