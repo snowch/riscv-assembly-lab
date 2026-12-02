@@ -1,0 +1,27 @@
+
+> riscv-assembly-lab@0.1.0 build
+> npm run build:course && node tools/build-site.mjs
+
+
+> riscv-assembly-lab@0.1.0 build:course
+> node tools/build-course.js
+
+Built 82 lessons in 18 modules.
+Wrote 13 Pico 2 original instructional SVGs.
+Built 338 verified files, 55.2 MB.
+
+> riscv-assembly-lab@0.1.0 check:assets
+> node tools/check-assets.js && node tools/generate-boot-checkpoint.mjs --check
+
+Verified 46 pinned assets.
+Verified reproducible xv6 boot checkpoint
+✔ nested lesson assets pin to one release and every recorded byte hash matches (62.345699ms)
+✔ publication keeps current root bytes canonical while retaining verified modern immutable releases (160.288942ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 335.897549

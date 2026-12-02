@@ -1,0 +1,2 @@
+{"kind": "manifest", "commit": "607573215f69269adaf38b9ed37ee0d4fe2a34f2", "id": "9d2e8e9a3eba555ecb77068a82a6123d5166072dd05c073a63f905b85f6cb7f6", "files": 338, "legacyAssets": 143, "history": ["199c878db4c7436c9e81ea9b08008c590960711d8c49c6ce0dd71a9d023ab5c1", "b4e7706ffd97799c9f5442bf48e24f6ac177d3e1325263df12da36fecbf67cf8"]}
+BLOCKED: actual release commit is not the accepted #124 merge; do not claim current root integrity
