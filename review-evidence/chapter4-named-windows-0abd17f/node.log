@@ -1,0 +1,35 @@
+✔ the canonical course catalogue contains ordered Chapters I, II, III, IV and every still-active legacy lesson (122.887138ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (111.173747ms)
+✔ addresses-and-values authored complete source and independent drafts (18.384439ms)
+✔ load-store-eight-bytes authored complete source and independent drafts (4.279377ms)
+✔ memory-widths-and-endian authored complete source and independent drafts (2.4729ms)
+✔ alignment-and-target-behavior authored complete source and independent drafts (1.867427ms)
+✔ array-indexing authored complete source and independent drafts (2.12722ms)
+✔ pointer-reversal authored complete source and independent drafts (2.494532ms)
+✔ bounded-strings authored complete source and independent drafts (0.931926ms)
+✔ record-layout authored complete source and independent drafts (3.769921ms)
+✔ array-string-library authored complete source and independent drafts (1.839275ms)
+✔ authored 4.5–4.9 fresh case tables match actual tested inputs (4.543527ms)
+✔ 4.4 relocation preserves mandatory XI objective and no active guard draft (1.187223ms)
+✔ pinned current linked ELF metadata covers all scoped authored IV byte windows (953.252237ms)
+✔ pinned linked metadata tracks valid shortened and relocated current declarations (97.055211ms)
+✔ linked instruction width and signed immediate, independent of source spelling (3.493367ms)
+✔ named data requires actual linked symbol and exact captured file-backed bytes (2.920882ms)
+✔ consecutive observed step distinguishes loads, stores, unchanged bytes and stale data (0.795224ms)
+✔ only a contiguous actual branch-to-result path can establish observed load count (0.311831ms)
+✔ manual shift counts need actual consecutive linked steps and clear on stale/gap (2.935173ms)
+✔ linked binary width, direction, and signed offset only (6.177479ms)
+✔ symbol presence, exact address, and full verified range; unknown is never zero (0.784899ms)
+✔ only consecutive actual trace yields completed LD/SD; zero store separate from changes (1.604379ms)
+✔ gapped trace, unsupported width, out-of-range and activity change cannot invent a completed step (0.67037ms)
+✔ current neighboring labels cap unsized window; shorter array never includes neighboring guard (1.769592ms)
+✔ relocated and explicit-size object may have a shorter extent than its neighboring label (0.324539ms)
+✔ ambiguous names, aliases, overlapping typed objects, invalid sections and missing bounds withhold attribution (1.5784ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1246.29125
