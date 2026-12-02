@@ -1,0 +1,79 @@
+✔ the canonical course catalogue contains all eight ordered opening routes and every legacy lesson (79.3297ms)
+✔ pseudo-instructions-and-linking ships a complete source, scoped observation and separate editable drafts (6.214005ms)
+✔ fetch-to-next-pc ships a complete source, scoped observation and separate editable drafts (3.20001ms)
+✔ single-cycle-datapath ships a complete source, scoped observation and separate editable drafts (1.194786ms)
+✔ multi-cycle-execution ships a complete source, scoped observation and separate editable drafts (1.210198ms)
+✔ independent-loop-decode ships a complete source, scoped observation and separate editable drafts (3.156265ms)
+✔ 3.5 actual object-inspection starter and all four fresh tuples match authored exercise (1.859088ms)
+✔ 3.6 conditional-branch cases match tested fresh tuples, including optional wrap as separate case (0.902104ms)
+✔ single-cycle-datapath cases match executed inputs and both complete starter copies (0.813733ms)
+✔ multi-cycle-execution cases match executed inputs and both complete starter copies (1.064033ms)
+✔ 3.9 faulty starter, separate repaired reference and blank practice match qualified trace/case contract (1.174586ms)
+xv6 {"count":3,"increment":4,"product":12,"steps":13} SUB loop 1000c inspect_result 1001c observed steps 13 t2 -12
+observed 1 1000c 00028863 BEQ 3,0 → 3,0 next 10010
+observed 2 10010 406383b3 SUB 3,0 → 3,-4 next 10014
+observed 3 10014 fff28293 ADDI 3,-4 → 2,-4 next 10018
+observed 4 10018 ff5ff06f JAL 2,-4 → 2,-4 next 1000c
+observed 5 1000c 00028863 BEQ 2,-4 → 2,-4 next 10010
+observed 6 10010 406383b3 SUB 2,-4 → 2,-8 next 10014
+observed 7 10014 fff28293 ADDI 2,-8 → 1,-8 next 10018
+observed 8 10018 ff5ff06f JAL 1,-8 → 1,-8 next 1000c
+observed 9 1000c 00028863 BEQ 1,-8 → 1,-8 next 10010
+observed 10 10010 406383b3 SUB 1,-8 → 1,-12 next 10014
+observed 11 10014 fff28293 ADDI 1,-12 → 0,-12 next 10018
+observed 12 10018 ff5ff06f JAL 0,-12 → 0,-12 next 1000c
+observed 13 1000c 00028863 BEQ 0,-12 → 0,-12 next 1001c
+xv6 {"count":3,"increment":4,"product":12,"steps":13} ADD loop 1000c inspect_result 1001c observed steps 13 t2 12
+observed 1 1000c 00028863 BEQ 3,0 → 3,0 next 10010
+observed 2 10010 006383b3 ADD 3,0 → 3,4 next 10014
+observed 3 10014 fff28293 ADDI 3,4 → 2,4 next 10018
+observed 4 10018 ff5ff06f JAL 2,4 → 2,4 next 1000c
+observed 5 1000c 00028863 BEQ 2,4 → 2,4 next 10010
+observed 6 10010 006383b3 ADD 2,4 → 2,8 next 10014
+observed 7 10014 fff28293 ADDI 2,8 → 1,8 next 10018
+observed 8 10018 ff5ff06f JAL 1,8 → 1,8 next 1000c
+observed 9 1000c 00028863 BEQ 1,8 → 1,8 next 10010
+observed 10 10010 006383b3 ADD 1,8 → 1,12 next 10014
+observed 11 10014 fff28293 ADDI 1,12 → 0,12 next 10018
+observed 12 10018 ff5ff06f JAL 0,12 → 0,12 next 1000c
+observed 13 1000c 00028863 BEQ 0,12 → 0,12 next 1001c
+✔ real default faulty and repaired loops retain all 13 chronological observed instruction transitions (6245.846979ms)
+xv6 {"count":0,"increment":9,"product":0,"steps":1} ADD loop 1000c inspect_result 1001c observed steps 1 t2 0
+xv6 {"count":0,"increment":9,"product":0,"steps":1} SUB loop 1000c inspect_result 1001c observed steps 1 t2 0
+xv6 {"count":1,"increment":-8,"product":-8,"steps":5} ADD loop 1000c inspect_result 1001c observed steps 5 t2 -8
+xv6 {"count":1,"increment":-8,"product":-8,"steps":5} SUB loop 1000c inspect_result 1001c observed steps 5 t2 8
+xv6 {"count":4,"increment":5,"product":20,"steps":17} ADD loop 1000c inspect_result 1001c observed steps 17 t2 20
+xv6 {"count":4,"increment":5,"product":20,"steps":17} SUB loop 1000c inspect_result 1001c observed steps 17 t2 -20
+xv6 {"count":5,"increment":-3,"product":-15,"steps":21} ADD loop 1000c inspect_result 1001c observed steps 21 t2 -15
+xv6 {"count":5,"increment":-3,"product":-15,"steps":21} SUB loop 1000c inspect_result 1001c observed steps 21 t2 15
+xv6 {"count":3,"increment":0,"product":0,"steps":13} ADD loop 1000c inspect_result 1001c observed steps 13 t2 0
+xv6 {"count":3,"increment":0,"product":0,"steps":13} SUB loop 1000c inspect_result 1001c observed steps 13 t2 0
+xv6 {"count":20,"increment":2047,"product":40940,"steps":81} ADD loop 1000c inspect_result 1001c observed steps 81 t2 40940
+xv6 {"count":20,"increment":2047,"product":40940,"steps":81} SUB loop 1000c inspect_result 1001c observed steps 81 t2 -40940
+xv6 {"count":20,"increment":-2048,"product":-40960,"steps":81} ADD loop 1000c inspect_result 1001c observed steps 81 t2 -40960
+xv6 {"count":20,"increment":-2048,"product":-40960,"steps":81} SUB loop 1000c inspect_result 1001c observed steps 81 t2 40960
+✔ all fresh loop cases execute genuinely; zero count and zero increment can mask the SUB defect (39450.065763ms)
+✔ unsupported R instructions stay unsupported and existing ADD decoder still rejects SUB (1.218621ms)
+xv6 {"count":3,"increment":4,"product":12,"steps":13} ADD loop 1000c inspect_result 1001c observed steps 13 t2 12
+observed 1 1000c 00028863 BEQ 3,0 → 3,0 next 10010
+observed 2 10010 006383b3 ADD 3,0 → 3,4 next 10014
+observed 3 10014 fff28293 ADDI 3,4 → 2,4 next 10018
+observed 4 10018 ff5ff06f JAL 2,4 → 2,4 next 1000c
+observed 5 1000c 00028863 BEQ 2,4 → 2,4 next 10010
+observed 6 10010 006383b3 ADD 2,4 → 2,8 next 10014
+observed 7 10014 fff28293 ADDI 2,8 → 1,8 next 10018
+observed 8 10018 ff5ff06f JAL 1,8 → 1,8 next 1000c
+observed 9 1000c 00028863 BEQ 1,8 → 1,8 next 10010
+observed 10 10010 006383b3 ADD 1,8 → 1,12 next 10014
+observed 11 10014 fff28293 ADDI 1,12 → 0,12 next 10018
+observed 12 10018 ff5ff06f JAL 0,12 → 0,12 next 1000c
+observed 13 1000c 00028863 BEQ 0,12 → 0,12 next 1001c
+✔ real out-of-range ADDI diagnostic followed by a successful repaired rebuild (2324.804271ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48376.805401

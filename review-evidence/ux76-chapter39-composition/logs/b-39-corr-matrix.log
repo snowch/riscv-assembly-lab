@@ -1,0 +1,34 @@
+
+Running 13 tests using 1 worker
+
+(node:1017413) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1017413) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+FINAL_UNITS_OFFLINE {"multicycleAdd":12,"faultyLoopFirst":-4,"repairedLoop":12}
+  ✓   1 [desktop] › tests/browser/chapter3-final-units.spec.js:24:1 › 3.8 and 3.9 actual saved release offline model and trace (21.5s)
+FINAL_UNIT_CANCEL /lessons/multi-cycle-execution/
+  ✓   2 [desktop] › tests/browser/chapter3-final-units.spec.js:66:3 › final units cancellation, folding and undo › cancel actual preparation and restart /lessons/multi-cycle-execution/ (13.5s)
+FINAL_UNIT_CANCEL /lessons/independent-loop-decode/
+  ✓   3 [desktop] › tests/browser/chapter3-final-units.spec.js:66:3 › final units cancellation, folding and undo › cancel actual preparation and restart /lessons/independent-loop-decode/ (14.5s)
+IMPORTED_LOOP {"count":0,"increment":5,"result":20}
+  ✓   4 [desktop] › tests/browser/chapter3-final-units.spec.js:93:1 › 3.9 complete edited source download and actual imported Playground result (6.0s)
+LOOP {"label":"360-light","initial":{"width":360,"height":800,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":515.515625,"sourceActionGap":0,"overflow":0,"lines":12,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓   5 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 360-light (14.4s)
+LOOP {"label":"360-dark","initial":{"width":360,"height":800,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":515.515625,"sourceActionGap":0,"overflow":0,"lines":12,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓   6 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 360-dark (14.1s)
+LOOP {"label":"768-light","initial":{"width":768,"height":1024,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":394.9375,"sourceActionGap":0,"overflow":0,"lines":15,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓   7 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 768-light (14.0s)
+LOOP {"label":"768-dark","initial":{"width":768,"height":1024,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":394.9375,"sourceActionGap":0,"overflow":0,"lines":15,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓   8 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 768-dark (14.0s)
+LOOP {"label":"1024-light","initial":{"width":1024,"height":900,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":346.203125,"sourceActionGap":0,"overflow":0,"lines":15,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓   9 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 1024-light (15.0s)
+LOOP {"label":"1024-dark","initial":{"width":1024,"height":900,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":346.203125,"sourceActionGap":0,"overflow":0,"lines":15,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓  10 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 1024-dark (14.5s)
+LOOP {"label":"1440-light","initial":{"width":1440,"height":1000,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":352.53125,"sourceActionGap":0,"overflow":0,"lines":15,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓  11 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 1440-light (14.5s)
+LOOP {"label":"1440-dark","initial":{"width":1440,"height":1000,"scrollY":0,"header":41,"headingVisible":true,"editor":360,"editorTop":352.53125,"sourceActionGap":0,"overflow":0,"lines":15,"titleVisible":true,"contractAfterEditor":true},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faultyHeads":[[3,0],[2,-4],[1,-8],[0,-12]],"repairedHeads":[[3,0],[2,4],[1,8],[0,12]],"faulty":13,"repaired":13,"result":12}
+  ✓  12 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 1440-dark (14.2s)
+  ✓  13 [desktop] › tests/browser/independent-loop-reference.spec.js:273:1 › 3.9 actual Continue gaps, fresh results, diagnostics and independent drafts (43.4s)
+
+  13 passed (3.6m)
