@@ -28,13 +28,27 @@ async function installContrastProbe(page) {
       if (!a) return [0,0,0,0];
       return [...top.slice(0,3).map((v,i)=>(v*top[3]+bottom[i]*bottom[3]*(1-top[3]))/a),a];
     }
-    function background(element) {
+    // CSS brightness() multiplies each sRGB channel of the painted group.
+    // Only the actual flat opaque button's own pure brightness filter can
+    // be evaluated this way. Unknown filters, ancestor filters, translucent
+    // filtered backgrounds, opacity and images remain hard measurement errors.
+    function ownButtonBrightness(element) {
+      const style=getComputedStyle(element);
+      if(style.filter==="none")return null;
+      const match=/^brightness\((\d+(?:\.\d+)?)\)$/.exec(style.filter);
+      if(element.tagName==="BUTTON" && match && Number(match[1])>0 &&
+          Number(match[1])<=1 && rgba(style.backgroundColor)[3]===1)
+        return Number(match[1]);
+      return null;
+    }
+    function background(element, ownBrightness=null) {
       const ancestors=[];
       for(let e=element;e;e=e.parentElement)ancestors.unshift(e);
       return ancestors.reduce((base,e)=>{
         const style=getComputedStyle(e);
-        if(style.backgroundImage!=="none" || Number(style.opacity)!==1 || style.filter!=="none")
-          throw new Error("Cannot treat navigation ancestor as a flat opaque/composited surface: "+e.tagName);
+        if(style.backgroundImage!=="none" || Number(style.opacity)!==1 ||
+           (style.filter!=="none" && !(e===element && ownBrightness!==null)))
+          throw new Error("Cannot treat navigation ancestor as a flat opaque/composited surface: "+JSON.stringify({tag:e.tagName,id:e.id,label:e.textContent.trim().slice(0,100),backgroundImage:style.backgroundImage,opacity:style.opacity,filter:style.filter,hover:e.matches(":hover")}));
         return over(rgba(style.backgroundColor),base);
       },[255,255,255,1]);
     }
@@ -45,9 +59,12 @@ async function installContrastProbe(page) {
       return (values[0]+0.05)/(values[1]+0.05);
     };
     function textContrast(element) {
-      const bg=background(element);
-      const color=rgba(getComputedStyle(element).color);
-      return {ratio:ratio(over(color,bg),bg),color,bg};
+      const brightness=ownButtonBrightness(element);
+      const unfilteredBg=background(element,brightness);
+      const unfilteredText=over(rgba(getComputedStyle(element).color),unfilteredBg);
+      const paint=c=>c.map((channel,i)=>i===3?channel:Math.max(0,Math.min(255,channel*(brightness??1))));
+      const bg=paint(unfilteredBg),color=paint(unfilteredText);
+      return {ratio:ratio(color,bg),color,bg,brightness};
     }
     function sample(trigger) {
       const result={trigger,theme:document.documentElement.dataset.theme,systemDark:matchMedia("(prefers-color-scheme: dark)").matches,
@@ -61,7 +78,7 @@ async function installContrastProbe(page) {
         }),
         controls:[...document.querySelectorAll(".machine-lesson:has(#chapter-draft-controls) :is(#run,#debug,#step,#continue,#stop,#focus-source,#chapter-draft-controls button,.scratch-bits button,.scratch-actions button)")]
           .filter(button=>button.getClientRects().length&&!button.disabled&&button.getAttribute("aria-disabled")!=="true")
-          .map(button=>({label:button.textContent.trim(),reading:textContrast(button)}))};
+          .map(button=>({id:button.id,label:button.textContent.trim(),reading:textContrast(button)}))};
       window.navigationContrastMeasurements.push(result);
       return result;
     }
@@ -167,16 +184,37 @@ test("Chapter II source and debugger controls keep contrast during actual theme 
     await setTheme(page,"light");
     if(route==="decimal-digit-counter"){
       await fillSource(page,alternative);
-      await page.locator("#debug").click();
+      // The composed result activity has one primary action, not the
+      // old hidden advanced Debug button. Pause at the real linked result.
+      await page.getByRole("button",{name:"Run to result",exact:true}).click();
       await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+      await expect(page.locator("#chapter-live-step")).toContainText("t2 = 3");
     }
     await installContrastProbe(page);
     for(const theme of ["dark","light","dark"]){
       await setTheme(page,theme);
+      // Theme-change listener above still samples the actual immediate state.
+      // Move off the control for a separate, explicit non-hover sample.
+      await page.mouse.move(0,0);
       const sample=await page.evaluate(()=>window.navigationContrastSample("control-theme"));
       expect(sample.controls.length).toBeGreaterThan(0);
       for(const control of sample.controls)
         expect(control.reading.ratio,`${route} ${theme}: ${control.label}`).toBeGreaterThanOrEqual(4.5);
+      // Hover is a genuine primary-action state, not a reason to omit its
+      // painted foreground/background from the contrast assertion.
+      const primary=page.locator(".build-toolbar button.primary:visible");
+      await expect(primary).toHaveCount(1);
+      await primary.hover();
+      const hovered=await page.evaluate(()=>window.navigationContrastSample("control-hover"));
+      const id=await primary.getAttribute("id");
+      const normal=sample.controls.find(control=>control.id===id);
+      expect(normal).toBeTruthy();
+      expect(normal.reading.brightness).toBeNull();
+      const painted=hovered.controls.find(control=>control.id===id);
+      expect(painted,`${route} ${theme}: hovered ${id}`).toBeTruthy();
+      expect(painted.reading.brightness).toBe(0.94);
+      expect(painted.reading.ratio,`${route} ${theme} hovered: ${painted.label}`).toBeGreaterThanOrEqual(4.5);
+      console.log("CONTROL_CONTRAST",JSON.stringify({route,theme,id,normal:normal.reading,hovered:painted.reading}));
     }
     const changes=await page.evaluate(()=>window.navigationContrastChanges);
     expect(changes.filter(change=>change.trigger==="theme-change").length).toBeGreaterThanOrEqual(3);

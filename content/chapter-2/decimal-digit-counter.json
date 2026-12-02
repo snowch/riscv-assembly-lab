@@ -39,7 +39,7 @@
     "Given a nonnegative integer in t0, write a program that counts its base-10 digits into t2. Zero has one digit. Preserve t0. Use integer division, not printing or strings. The input domain is 0 through 2⁶⁴−1."
   ],
   "firstRun": "The starter contains valid entry and exit instructions. It leaves the calculation for you to write. Initialize every algorithm register you use, including your digit counter. An untouched t2 contains incoming register state and may be nonzero. At inspect_result, predict and observe t2.",
-  "firstObservation": "Keep At inspect_result selected for your own program. Choose Start debugging, compare the actual t2 with your prediction and confirm t0 is unchanged. Choose Continue to finish. Empty console output provides no evidence that your calculation is correct.",
+  "firstObservation": "Choose Run to result for your own program, compare the actual t2 with your prediction and confirm t0 is unchanged. Choose Continue to finish. Empty console output provides no evidence that your calculation is correct.",
   "stepTeaching": "The reference repeats an unsigned division and count increment before testing the working copy at its BNE instruction. At each actual branch pause, read t1 and t2. Continue reaches the next configured breakpoint.",
   "explanation": [
     "The starter provides the input and xv6 exit. You are responsible for the complete calculation between them. Test all the fresh cases manually by editing the visible input. Enter large values as full unsigned decimal or hexadecimal literals in the source.",
@@ -51,7 +51,7 @@
     "Use a loop that executes at least once. DIVU and BNE can implement it."
   ],
   "experiment": {
-    "task": "Test values immediately below and above powers of ten. Edit the LI instruction for each case, predict the count, and start debugging at inspect_result. Compare actual t2 with the expected count and actual t0 with the input. Continue to finish before the next case. Mark the lesson complete after your practical self-check.",
+    "task": "Test values immediately below and above powers of ten. Edit the LI instruction for each case, predict the count, and choose Run to result. Compare actual t2 with the expected count and actual t0 with the input. Continue to finish before the next case. Mark the lesson complete after your practical self-check.",
     "hint": "An empty console can accompany either a correct or an incomplete program. Use the actual paused registers. Test zero and the full unsigned range."
   },
   "workedCases": {
@@ -122,7 +122,7 @@
       "title": "Diagnose the zero boundary",
       "buttonLabel": "Open broken digit counter draft",
       "sourceFile": "decimal-digit-counter-exercise.s",
-      "task": "The broken program checks the working copy before entering the loop. Change t0 to 0 and debug at inspect_result. Predict the count, then compare actual t2 with your prediction. Repair the zero boundary while preserving t0.",
+      "task": "The broken program checks the working copy before entering the loop. Change t0 to 0 and choose Run to result. Predict the count, then compare actual t2 with your prediction. Repair the zero boundary while preserving t0.",
       "caseColumns": [
         "Input t0",
         "Expected digit count t2"
