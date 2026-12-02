@@ -116,3 +116,21 @@ lane. Resolve mapped candidate route removals without legacy aliases; preserve
 the required unmerged VI/XIV objectives. Coordinated V integration uses the
 approved 5.6 adjacent project shell and existing generic debugger watches, not
 an invented memory panel; use current actual linked addresses and field offsets.
+
+## P0 parallel verification (#128)
+
+The stable required hosted gate is **check**: deterministic build/assets/
+generated pages, Node/native background protocol, independent QEMU and
+reference checks, complete lesson/challenge corpus, and four native
+Playwright shards (two workers each, both projects). Every verification
+job and every shard must succeed, with exact executed inventory equivalence;
+green report collection alone is not approval. Record the reviewed
+head, tested workflow SHA, named shard outcomes (including the existing
+skips), exact aggregate check URL and actual acceptance evidence.
+No blanket retries/skips or waiver. See [parallel CI baseline and
+verification contract](ci-parallel-verification.md). Keep all chapter-added
+independent checks when restacking. Only green check may package the
+verified current main, after exact manifest verification/retention;
+main-only deployment requires successful packaging and a fresh remote
+main check. No PR/feature dispatch can deploy. Independent exact-head
+review/merge and published smoke remain mandatory.
