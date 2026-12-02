@@ -84,8 +84,8 @@ The exact 4.2 reference is reused without composition changes.
 | 4.1 | addresses-and-values | actual linked addresses and LD values, consecutive Step |
 | 4.2 | load-store-eight-bytes | independently accepted eight-byte reference |
 | 4.3 | memory-widths-and-endian | actual width, signed offset, load result and store byte differences |
-| 4.4 | alignment-and-target-behavior | authored; withheld from local catalogue pending architect runtime disposition |
-| 4.5 | array-indexing | actual count, sum, extrema; separate approved exclusive-count complete draft |
+| 4.4 | alignment-and-target-behavior | bounded baseline, in-object target Step and repaired mask/bounds path; inaccessible-address activity withheld |
+| 4.5 | array-indexing | actual count, sum, extrema; separate approved exclusive-count and widened unsigned word/read repair complete drafts |
 | 4.6 | pointer-reversal | actual named array and guards, reversed values from current captured bytes |
 | 4.7 | bounded-strings | actual scanned length/status and destination bytes |
 | 4.8 | record-layout | actual linked records and resolved selected fields |
@@ -96,5 +96,28 @@ are derived from the same linked ELF and current worker memory snapshot;
 unavailable bytes/ranges remain unknown. Current and last instruction
 readings use actual disassembly and consecutive real Step evidence. No
 new runtime artifacts or legacy-route retirement. This is an intermediate
-integration checkpoint; 4.4, full exact-head CI, an independent integrated
+integration checkpoint; 4.4 accessibility disposition, full exact-head CI, an independent integrated
 review and published smoke remain outstanding.
+
+## Bounded 4.4 and objective coverage amendment (7335274265)
+
+The independent architect [SPEC_READY](https://github.com/snowch/riscv-assembly-lab/issues/73#issuecomment-7335274265)
+cleared the selected current-main positive in-object 4.4 behavior only.
+The local review catalogue includes 4.4 baseline, normal target and repair.
+The inaccessible-address authored activity is not included in generated
+lesson data. Actual t3 alignment remainder is distinct from the repair
+accepted-load flag; actual mask result and a contiguous observed guard-to-result
+Step record establish load/no-load evidence. Run to result alone is not
+an instruction trace. Genuine alignment, bounds and accessibility remain
+separate; no general timing or runtime selection claims.
+
+The same amendment supplies the complete 4.5 widened unsigned array/indexed
+read and 2.11 early-zero halving worked and independent repair sources.
+The review-only generator includes these as separate named drafts, not
+routes. The normal catalogue does not activate them before integrated
+acceptance. For 4.5, actual selected and summation addresses are available
+only from consecutive real Step evidence; invalid selection flag and
+placeholder are distinct. For 2.11, inspect the wrong huge-count draft
+only through the first manual branch, stop, and use finite wrong cases or
+repair before completing. Actual shift count is from linked Step evidence,
+not elapsed wall time. 4.7 adds the specified UTF-8 byte-count case.

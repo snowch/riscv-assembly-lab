@@ -34,7 +34,8 @@
   "firstObservation": "Length 2, status 0, destination [72,105,0,170,170,170,170,170], guard 204.",
   "explanation": [
     "Status 1: no NUL in bounds; t4 is number scanned, not string length. Status 2: insufficient destination capacity. Both failures leave the destination untouched.",
-    "Do not display an unterminated sequence as a valid string. Capacity inputs are constrained to 0..8."
+    "Do not display an unterminated sequence as a valid string. Capacity inputs are constrained to 0..8.",
+    "This loop counts bytes, not Unicode characters. For example UTF-8 é uses bytes C3 A9, followed by 00 for NUL; length is 2 bytes, one character in this example."
   ],
   "experiment": {
     "task": "Set destination capacity to 2: status 2, all destination bytes untouched.",
@@ -112,6 +113,14 @@
           "0",
           "1",
           "170, 170, 170, 170, 170, 170, 170, 170"
+        ],
+        [
+          "195, 169, 0, 4, 5, 6, 7, 8",
+          "8",
+          "3",
+          "2",
+          "0",
+          "195, 169, 0, 170, 170, 170, 170, 170"
         ]
       ]
     }

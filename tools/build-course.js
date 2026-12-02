@@ -83,17 +83,29 @@ const chapterTwo = await Promise.all(["read-bits", "one-pattern-two-readings", "
       cases:f.cases,hint:[...editHints,"Use Restore starter to recover the original program."].join(" "),
       objectiveFollowup:{inputs:f.inputs,results:f.results,id:f.id}};
   }
+  if(id==="loop-sum"&&process.argv.includes("--review-chapter-iv")){
+    const f=JSON.parse(await readFile(new URL("followup-objectives/early-zero-halving.json",directory),"utf8"));
+    for(const [key,file,repair] of [[f.id,f.sourceFile,false],[f.id+"-repair",f.exerciseFile,true]])
+      lesson.chapterDrafts[key]={title:repair?"Independent early-zero repair":f.title,sourceFile:"followup-objectives/"+file,
+        task:repair?f.repairTask+" "+f.contract:f.copy+" "+f.contract,
+        caseColumns:["Input value","Input count","Expected value","Expected remaining","Expected shifts"],cases:f.cases,
+        caseInstructions:repair?"Inspect the first branch with Start debugging and Step; do not run the wrong huge-count source to completion. Use finite wrong cases, then repair the branch and run the fresh inputs.":"Edit the visible value and count. Run to result; inspect actual unsigned value, remaining count and shifts. For actual path inspection use manual Start debugging at the loop check and Step.",
+        hint:"The value-zero branch must occur before the count check.",
+        startAtBranch:repair,startBreakpoint:{instruction:repair?"beqz t1,inspect_result":"beqz t0,inspect_result",label:"Before the loop check",symbol:"loop",includeResult:true},
+        objectiveFollowup:{inputs:f.inputs,results:f.results,id:f.id}};
+  }
   for(const draft of Object.values(lesson.chapterDrafts))
     draft.starter = await readFile(new URL(draft.sourceFile,directory),"utf8");
   return lesson;
 }));
 const localLoadStore = [];
-// One draft review catalogue only: 4.4 remains authored but deliberately
-// excluded until independent selected-runtime disposition. No default route.
+// One draft review catalogue only. Architect cleared bounded 4.4 normal-data
+// activities; the inaccessible-address activity remains withheld. No default route.
 const iv = [
   ["addresses-and-values","4.1",{regions:[["first",8],["second",8]],results:["t2","t3","t4"],inputs:["t0","t1","t4"]}],
   ["load-store-eight-bytes","4.2",null],
   ["memory-widths-and-endian","4.3",{regions:[["block",8],["scratch",8],["whole",8],["guard",8]],results:["s2","s3","s4"],hexResults:true}],
+  ["alignment-and-target-behavior","4.4",{regions:[["bytes",24]],results:["t1","t2","t3","t4"],inputs:["t1","t3","t4","t6"],extra:["t6"],alignment:true}],
   ["array-indexing","4.5",{regions:[["array",40],["count",8]],results:["t2","t4","t5","t6"],extra:["a3","a4"],inputs:["t2","a3"]}],
   ["pointer-reversal","4.6",{regions:[["guard_left",8],["array",40],["guard_right",8],["count",8]],results:["t6"],resultMemory:{name:"array",kind:"dword"},inputs:["t0","t2"]}],
   ["bounded-strings","4.7",{regions:[["source",8],["dest",8],["guard",1]],results:["t4","t6"],extra:["t0","t1"],resultMemory:{name:"dest"}}],
@@ -110,6 +122,15 @@ for(const [id,unit,cfg] of iv) {
     if(cfg){
       lesson.chapterFourMemory={...cfg,regions:cfg.regions.map(([name,length])=>({name,length}))};
       if(lesson.chapterStartBreakpoint)for(const draft of Object.values(lesson.chapterDrafts))draft.startAtBranch=true;
+      if(cfg.alignment){
+        // Existing authored guard activity remains outside the generated UI.
+        delete lesson.chapterDrafts.guard;
+        lesson.chapterStartBreakpoint={instruction:"ld t2, 0(t4)",label:"Before load (inspect_address)",includeResult:true,startInExample:false};
+        lesson.chapterDrafts.target.startAtBranch=true;
+        lesson.chapterDrafts.exercise.startAtBranch=true;
+        lesson.chapterDrafts.exercise.caseInstructions="Debug from the bounds check and Step to inspect actual t6 before the alignment branch. Repair the mask to 7; for each row edit the offset, inspect the actual path and compare t3 accepted-load flag and t2 at inspect_result. A rejected case must show no LD in the observed path.";
+        lesson.chapterDrafts.exercise.startBreakpoint={instruction:"bltu t5, t1, inspect_result",label:"Before bounds and alignment checks",includeResult:true};
+      }
     }
     if(id==="array-indexing"){
       const manifest=JSON.parse(await readFile(new URL("followup-objectives/manifest.json",directory),"utf8"));
@@ -120,6 +141,17 @@ for(const [id,unit,cfg] of iv) {
           hint:[...f.faults.map(fault=>fault.editHint),"Restore starter to recover the original program."].join(" "),
           objectiveFollowup:{inputs:f.inputs,results:f.results,id:f.id}};
       }
+      const f=JSON.parse(await readFile(new URL("followup-objectives/widened-unsigned-array.json",directory),"utf8"));
+      lesson.chapterStartBreakpoint={instruction:"bgeu t2,t1,sum_loop",label:"Before the selected-index check",includeResult:true,startInExample:false};
+      for(const [key,file,repair] of [[f.id,f.sourceFile,false],[f.id+"-repair",f.exerciseFile,true]])
+        lesson.chapterDrafts[key]={title:repair?"Independent unsigned-word repair":f.title,sourceFile:"followup-objectives/"+file,
+          task:repair?f.repairTask+" "+f.contract:f.copy+" "+f.task+" "+f.contract,
+          caseColumns:["Eight words","Count","Index","Selected s1","Valid s2","Count t3","Total t4"],
+          cases:f.cases.map(c=>[c.words.join(", "),c.n,c.index,...c.expected]),
+          caseInstructions:"Edit the eight visible .word declarations, count and index. Run to result. For linked address evidence choose manual Start debugging before the selected-index check and Step to the result.",
+          hint:"LW sign-extends; LWU zero-extends the same word.",
+          startBreakpoint:{...lesson.chapterStartBreakpoint},
+          memoryObservation:{regions:[{name:"samples",length:32}],results:f.results,inputs:f.inputs,extra:f.observe,unsignedResults:true,widenedArray:true}};
     }
     for(const draft of Object.values(lesson.chapterDrafts))draft.starter=await readFile(new URL(draft.sourceFile,directory),"utf8");
     localLoadStore.push(lesson);await mkdir(dir,{recursive:true});await writeFile(marker,"#44 local reference preview\n");
@@ -281,7 +313,7 @@ for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo
   if(lesson.id==="read-bits")lesson.referenceShell="result";
   if(lesson.id==="one-pattern-two-readings"){lesson.referenceShell="step";lesson.referenceStart="step";}
   if(lesson.arithmeticMode){lesson.referenceShell=lesson.arithmeticMode==="digit-counter"?"result":"step";lesson.referenceStart="debug";}
-  if(lesson.chapterFourMemory){lesson.referenceShell=lesson.chapterStartBreakpoint?"step":"result";lesson.referenceStart=lesson.chapterStartBreakpoint?"debug":"run";}
+  if(lesson.chapterFourMemory){lesson.referenceShell=lesson.chapterStartBreakpoint?.startInExample!==false&&lesson.chapterStartBreakpoint?"step":"result";lesson.referenceStart=lesson.referenceShell==="step"?"debug":"run";}
   if(addReference){lesson.referenceShell="step";lesson.referenceStart="debug";}
   if(machine || instructionLesson || focus){lesson.referenceShell="step";lesson.referenceStart="step";}
   if(programStructure){lesson.referenceShell="step";lesson.referenceStart="debug";}

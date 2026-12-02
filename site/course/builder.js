@@ -67,7 +67,7 @@ export async function buildLesson(
     hasDataSymbol: symbol("lesson_data") !== undefined,
     // Chapter IV named ranges use actual linked data symbols, not fallback
     // segment names. The observer verifies they fit the captured writable range.
-    ...(lesson.chapterFourMemory?{dataSymbols:lesson.chapterFourMemory.regions.flatMap(({name})=>{
+    ...(lesson.chapterFourMemory?{dataSymbols:[...new Set([...lesson.chapterFourMemory.regions,...Object.values(lesson.chapterDrafts??{}).flatMap(d=>d.memoryObservation?.regions??[])].map(r=>r.name))].flatMap(name=>{
       const address=symbol(name);
       return Number.isSafeInteger(address)?[{name,address}]:[];
     })}:{}),

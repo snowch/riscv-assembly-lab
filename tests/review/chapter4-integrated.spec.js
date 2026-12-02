@@ -94,6 +94,8 @@ test("4.7 actual bounded string and capacity failure leaves all bytes untouched"
  await fillSource(p,starter.replace("72,105,0,81","72,105,88,81"));await resultRun(p);await regs(p,{t4:8,t6:1});
  await expect(l(p,"chapter4-meaning")).toContainText("number scanned, not a string length");
  await observedMemory(p,"dest",0,"aa aa aa aa aa aa aa aa");await observedMemory(p,"guard",0,"cc");await finish(p);
+ await fillSource(p,starter.replace("72,105,0,81,82,83,84,85","195,169,0,4,5,6,7,8").replace("li t3,8","li t3,3"));
+ await resultRun(p);await regs(p,{t4:2,t6:0});await observedMemory(p,"dest",0,"c3 a9 00 aa aa aa aa aa");await observedMemory(p,"guard",0,"cc");await finish(p);
 });
 test("4.8 linked selected record actual tag/reading/total and unchanged surrounding bytes",async({page:p},info)=>{
  test.setTimeout(180000);await go(p,"record-layout",info);const starter=await source("record-layout");
@@ -180,4 +182,183 @@ test("Chapter IV one saved release navigates and executes current complete sourc
     await resultRun(p);await regs(p,{t4:-1,t5:310});await finish(p);
     console.log("IV_OFFLINE",edited.length);
   } finally { await context.setOffline(false); }
+});
+
+test("4.4 actual in-object baseline and selected-target positive steps",async({page:p},info)=>{
+  test.setTimeout(180000);await go(p,"alignment-and-target-behavior",info);
+  const starter=await source("alignment-and-target-behavior");
+  for(const [offset,expected] of [[8,"0x100f0e0d0c0b0a09"],[0,"0x0807060504030201"],[16,"0x1817161514131211"]]){
+    await fillSource(p,starter.replace("li t1, 8","li t1, "+offset));await resultRun(p);await regs(p,{t1:offset,t2:expected,t3:0});
+    await expect(l(p,"chapter4-meaning")).toContainText("alignment remainder");
+    await observedMemory(p,"bytes",0,"01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f 10 11 12 13 14 15 16 17 18");await finish(p);
+  }
+  await p.locator('[data-chapter-draft="target"]').click();
+  const target=await source("alignment-and-target-behavior-target");await expect(l(p,"source")).toHaveValue(target);
+  await expect(p.locator('[data-chapter-draft="guard"]')).toHaveCount(0);
+  for(const [offset,expected] of [[1,"0x0908070605040302"],[4,"0x0c0b0a0908070605"],[7,"0x0f0e0d0c0b0a0908"],[8,"0x100f0e0d0c0b0a09"]]){
+    await fillSource(p,target.replace("li t1, 8","li t1, "+offset));await begin(p);
+    await regs(p,{t1:offset,t2:-1,t3:offset%8});
+    await expect(l(p,"chapter4-access")).toContainText("LD address");
+    await step(p);await result(p);await regs(p,{t1:offset,t2:expected,t3:offset%8});
+    await expect(l(p,"chapter4-last")).toContainText("Actual LD");
+    if(offset===4){await expect(p.locator('[data-live-step="destination"]')).toBeInViewport({ratio:1});await p.screenshot({path:".artifacts/chapter4-4-4-target-action.png"});}
+    await finish(p);
+  }
+});
+
+test("4.4 independent repaired bounds and mask observed guard-to-result path",async({page:p},info)=>{
+  test.setTimeout(180000);await go(p,"alignment-and-target-behavior",info);
+  await p.locator('[data-chapter-draft="exercise"]').click();
+  const starter=await source("alignment-and-target-behavior-exercise");await expect(l(p,"source")).toHaveValue(starter);
+  // Stop the unrepaired draft before any load. Observe the real mask result.
+  await begin(p);for(let i=0;i<3;i++)await step(p);
+  await regs(p,{t1:4,t6:0});await expect(p.locator('[data-live-step="inputs"]')).toContainText("mask result");await expect(l(p,"chapter4-status")).not.toContainText("inspect_result");
+  await l(p,"stop").press("Enter");await expect(l(p,"state-badge")).toHaveText("Stopped");
+  const repaired=starter.replace("andi t6, t4, 3","andi t6, t4, 7");
+  for(const [offset,flag,value] of [[0,1,"0x0807060504030201"],[8,1,"0x100f0e0d0c0b0a09"],[16,1,"0x1817161514131211"],[4,0,-1],[12,0,-1],[1,0,-1],[-8,0,-1],[24,0,-1]]){
+    await fillSource(p,repaired.replace("li t1, 4","li t1, "+offset));await begin(p);
+    let steps=0,loads=0;
+    while(!(await l(p,"chapter4-status").textContent()).includes("inspect_result")){
+      if(await l(p,"chapter4-access").isVisible())loads++;
+      expect(++steps).toBeLessThan(10);await step(p);
+    }
+    expect(loads).toBe(flag);await regs(p,{t1:offset,t2:value,t3:flag});
+    await expect(l(p,"chapter4-meaning")).toContainText(flag+" actual load instruction(s)");
+    await expect(l(p,"chapter4-meaning")).toContainText("accepted-load flag");
+    if(offset===4){await expect(p.locator('[data-live-step="destination"]')).toBeInViewport({ratio:1});await p.screenshot({path:".artifacts/chapter4-4-4-repair-reject-action.png"});}
+    await finish(p);
+  }
+  await exportExact(p,repaired.replace("li t1, 4","li t1, 24"));
+});
+
+test("4.4 direct positive target action viewport matrix",async({page:p},info)=>{
+  test.skip(info.project.name!=="desktop","explicit viewport dimensions");
+  test.setTimeout(180000);
+  const starter=await source("alignment-and-target-behavior-target");
+  for(const width of [360,768,1024,1440])for(const theme of ["light","dark"]){
+    await p.setViewportSize({width,height:width===360?800:1000});await p.goto("/lessons/alignment-and-target-behavior/");await setTheme(p,theme);
+    await expect(l(p,"workspace-tools-toggle")).toBeVisible();await p.locator('[data-chapter-draft="target"]').click();
+    await fillSource(p,starter.replace("li t1, 8","li t1, 4"));
+    await l(p,"debug").scrollIntoViewIfNeeded();await l(p,"debug").press("Enter");await paused(p);
+    await expect(p.locator('[data-live-step="inputs"]')).toBeInViewport({ratio:1});
+    await step(p);await result(p);await regs(p,{t3:4,t2:"0x0c0b0a0908070605"});
+    await expect(p.locator('[data-live-step="destination"]')).toBeInViewport({ratio:1});
+    const g=await p.evaluate(()=>{const e=document.querySelector("#source-editor").getBoundingClientRect(),a=document.querySelector(".build-toolbar").getBoundingClientRect(),r=document.querySelector("#chapter-live-step").getBoundingClientRect(),d=document.querySelector('[data-live-step="destination"]').getBoundingClientRect();return {sourceGap:a.top-e.bottom,feedbackGap:r.top-a.bottom,overflow:document.documentElement.scrollWidth-innerWidth,actionTop:a.top,actionBottom:a.bottom,destinationBottom:d.bottom,editorVisible:Math.min(e.bottom,innerHeight)-Math.max(e.top,0),height:innerHeight};});
+    expect(Math.abs(g.sourceGap)).toBeLessThanOrEqual(16);expect(Math.abs(g.feedbackGap)).toBeLessThanOrEqual(16);expect(g.overflow).toBe(0);expect(g.editorVisible).toBeGreaterThanOrEqual(60);expect(g.actionTop).toBeGreaterThanOrEqual(0);expect(g.actionBottom).toBeLessThanOrEqual(g.height);expect(g.destinationBottom).toBeLessThanOrEqual(g.height);
+    console.log("IV44_DIRECT",JSON.stringify({width,theme,...g}));await p.screenshot({path:`.artifacts/chapter4-4-4-direct-${width}-${theme}.png`});await finish(p);
+  }
+});
+
+test("4.5 widened unsigned complete drafts, actual loads and separate repair",async({page:p},info)=>{
+  test.setTimeout(240000);await go(p,"array-indexing",info);
+  const open=key=>p.locator(`[data-chapter-draft="${key}"]`).click();
+  const starter=await source("followup-objectives/widened-unsigned-array"),fault=await source("followup-objectives/widened-unsigned-array-exercise");
+  const manifest=JSON.parse(await readFile(new URL("followup-objectives/widened-unsigned-array.json",root),"utf8"));
+  const generate=(s,c)=>{let index=0;return s.replace(/\.word [^\n]+/g,()=>".word "+c.words[index++]).replace("li t1,4","li t1,"+c.n).replace("li t2,2","li t2,"+c.index);};
+  await open("widened-unsigned-array");await expect(l(p,"source")).toHaveValue(starter);
+  for(const c of manifest.cases){
+    await fillSource(p,generate(starter,c));await resultRun(p);await regs(p,Object.fromEntries(manifest.results.map((r,i)=>[r,c.expected[i]])));
+    if(c.expected[1]==="0")await expect(l(p,"chapter4-meaning")).toContainText("placeholder");
+    await finish(p);
+  }
+  for(const c of [manifest.cases[0],manifest.cases[3]]){
+    await fillSource(p,generate(starter,c));await openTools(p,"debugger");
+    await l(p,"chapter-start-breakpoint").check();
+    await p.getByRole("button",{name:"Start debugging",exact:true}).click();await paused(p);
+    if(await l(p,"workspace-tools-toggle").getAttribute("aria-expanded")==="true")await l(p,"workspace-tools-toggle").click();
+    const A=BigInt(await reg(p,"t0").textContent());let steps=0;
+    while(!(await l(p,"chapter4-status").textContent()).includes("inspect_result")){expect(++steps).toBeLessThan(100);await step(p);}
+    await expect(l(p,"chapter4-path")).toContainText("Actual selected load(s): "+(c.expected[1]==="1"?hex(A+4n*BigInt(c.index)):"none"));
+    await expect(l(p,"chapter4-path")).toContainText("Actual sum load addresses ("+c.n+")");
+    await expect(l(p,"chapter4-path")).toContainText("Total observed loads: "+(Number(c.n)+Number(c.expected[1])));
+    for(let j=0;j<Number(c.n);j++)await expect(l(p,"chapter4-path")).toContainText(hex(A+4n*BigInt(j)));
+    await finish(p);
+  }
+  await open("widened-unsigned-array-repair");await expect(l(p,"source")).toHaveValue(fault);
+  const c=manifest.cases[2],wrong=generate(fault,c),repaired=generate(starter,c);
+  await fillSource(p,wrong);await resultRun(p);await regs(p,{s1:-1,s2:1,t3:8,t4:-8});await finish(p);
+  await fillSource(p,repaired);await resultRun(p);await regs(p,{s1:4294967295,s2:1,t3:8,t4:34359738360n});
+  await expect(p.locator('[data-live-step="destination"]')).toContainText("34359738360");
+  await expect(p.locator('[data-live-step="destination"]')).toBeInViewport();await p.screenshot({path:".artifacts/chapter4-4-5-wide-repaired.png"});
+  await finish(p);await exportExact(p,repaired);
+  await open("widened-unsigned-array");await expect(l(p,"source")).toHaveValue(generate(starter,manifest.cases[3]));
+});
+
+test("2.11 early-zero complete drafts, huge corrected count and finite wrong path",async({page:p},info)=>{
+  test.setTimeout(180000);await p.goto("/lessons/loop-sum/");await expect(l(p,"workspace-tools-toggle")).toBeVisible();
+  const dir=new URL("../../content/chapter-2/followup-objectives/",import.meta.url);
+  const starter=await readFile(new URL("early-zero-halving.s",dir),"utf8"),fault=await readFile(new URL("early-zero-halving-exercise.s",dir),"utf8");
+  const manifest=JSON.parse(await readFile(new URL("early-zero-halving.json",dir),"utf8"));
+  const open=key=>p.locator(`[data-chapter-draft="${key}"]`).click();
+  const generate=(s,v,n)=>s.replace("li t0,8","li t0,"+v).replace("li t1,-1","li t1,"+n);
+  const check=async values=>{await expect(l(p,"objective-followup-status")).toContainText("Paused at inspect_result");for(const [i,r] of ["t0","t1","t2"].entries())await expect(p.locator(`[data-objective-register="${r}"]`)).toContainText(hex(values[i]));};
+  await open("early-zero-halving");await expect(l(p,"source")).toHaveValue(starter);
+  for(const row of manifest.cases){
+    await fillSource(p,generate(starter,row[0],row[1]));await l(p,"run").press("Enter");await paused(p);await check(row.slice(2));await finish(p);
+  }
+  await open("early-zero-halving-repair");await expect(l(p,"source")).toHaveValue(fault);
+  // Huge incorrect case is only inspected at the first check. Never execute to completion.
+  await fillSource(p,generate(fault,"0","-1"));await begin(p);await expect(l(p,"objective-branch-trace")).toContainText("Before BEQ");await step(p);
+  await expect(l(p,"objective-branch-trace")).toContainText("fall-through");
+  await expect(l(p,"objective-branch-trace")).toContainText("0 linked SRLI");
+  await l(p,"stop").press("Enter");await expect(l(p,"state-badge")).toHaveText("Stopped");
+  await fillSource(p,generate(fault,"0","3"));await begin(p);
+  let steps=0;while(!(await l(p,"objective-followup-status").textContent()).includes("inspect_result")){expect(++steps).toBeLessThan(25);await step(p);}
+  await check([0,0,3]);await expect(l(p,"objective-branch-trace")).toContainText("3 linked SRLI");await finish(p);
+  const repaired=generate(starter,"1","3");await fillSource(p,repaired);
+  await openTools(p,"debugger");await l(p,"chapter-breakpoint").check();await p.getByRole("button",{name:"Start debugging",exact:true}).click();await paused(p);await check([0,2,1]);await finish(p);await exportExact(p,repaired);
+});
+
+test("4.4 current target stale/error/reset, exact export and saved offline replay",async({page:p,context},info)=>{
+  test.skip(info.project.name!=="desktop","one saved release suffices");
+  test.setTimeout(180000);
+  await p.goto("/");await l(p,"app-status-open").click();await l(p,"download-update").click();
+  await expect(l(p,"version-status")).toContainText("Downloaded and ready",{timeout:110000});
+  await context.setOffline(true);
+  try{
+    await go(p,"alignment-and-target-behavior",info);await p.locator('[data-chapter-draft="target"]').click();
+    const starter=await source("alignment-and-target-behavior-target"),edited=starter.replace("li t1, 8","li t1, 4");
+    await fillSource(p,edited);await begin(p);await step(p);await result(p);await regs(p,{t2:"0x0c0b0a0908070605",t3:4});await finish(p);await exportExact(p,edited);
+    await p.reload();await p.locator('[data-chapter-draft="target"]').click();await expect(l(p,"source")).toHaveValue(edited);
+    await begin(p);await step(p);await regs(p,{t2:"0x0c0b0a0908070605"});
+    await fillSource(p,edited.replace("ld t2, 0(t4)","not_an_instruction t2, 0(t4)"));
+    await expect(l(p,"chapter-live-step")).toBeHidden();await expect(l(p,"chapter4-status")).toContainText("Source changed");
+    await openTools(p,"debugger");await p.getByRole("button",{name:"Start debugging",exact:true}).click();
+    await expect(l(p,"state-badge")).toHaveText("Error",{timeout:45000});await expect(l(p,"chapter-live-step")).toBeHidden();
+    await l(p,"restore").click();await expect(l(p,"source")).toHaveValue(starter);
+    if(await l(p,"workspace-tools-toggle").getAttribute("aria-expanded")==="true")await l(p,"workspace-tools-toggle").click();
+    await begin(p);await step(p);await result(p);await regs(p,{t2:"0x100f0e0d0c0b0a09",t3:0});await finish(p);
+    console.log("IV44_OFFLINE",edited.length);
+    await p.goto("/lessons/array-indexing/");await expect(l(p,"workspace-tools-toggle")).toBeVisible();
+    await p.locator('[data-chapter-draft="widened-unsigned-array"]').click();
+    const wide=(await source("followup-objectives/widened-unsigned-array")).replace(/\.word [^\n]+/g,".word 0xffffffff").replace("li t1,4","li t1,8").replace("li t2,2","li t2,7");
+    await fillSource(p,wide);await resultRun(p);await regs(p,{s1:4294967295,s2:1,t3:8,t4:34359738360n});await finish(p);await exportExact(p,wide);
+    await p.goto("/lessons/loop-sum/");await expect(l(p,"workspace-tools-toggle")).toBeVisible();await p.locator('[data-chapter-draft="early-zero-halving"]').click();
+    const early=await readFile(new URL("../../content/chapter-2/followup-objectives/early-zero-halving.s",import.meta.url),"utf8");
+    await fillSource(p,early);await l(p,"run").press("Enter");await paused(p);
+    await expect(l(p,"objective-followup-status")).toContainText("Paused at inspect_result");
+    await expect(p.locator('[data-live-step="destination"]')).toContainText("18446744073709551611");await finish(p);await exportExact(p,early);
+    console.log("IV_FOLLOWUP_OFFLINE",JSON.stringify({wide:wide.length,early:early.length}));
+  }finally{await context.setOffline(false);}
+});
+
+test("approved objective follow-ups direct corrected results at all viewport themes",async({page:p},info)=>{
+  test.skip(info.project.name!=="desktop","explicit viewport dimensions");
+  test.setTimeout(240000);
+  const wide=await source("followup-objectives/widened-unsigned-array");
+  const completeWide=wide.replace(/\.word [^\n]+/g,".word 0xffffffff").replace("li t1,4","li t1,8").replace("li t2,2","li t2,7");
+  const early=await readFile(new URL("../../content/chapter-2/followup-objectives/early-zero-halving.s",import.meta.url),"utf8");
+  for(const [route,key,program,expected] of [
+    ["array-indexing","widened-unsigned-array",completeWide,"34359738360"],
+    ["loop-sum","early-zero-halving",early,"18446744073709551611"]
+  ])for(const width of [360,768,1024,1440])for(const theme of ["light","dark"]){
+    await p.setViewportSize({width,height:width===360?800:1000});await p.goto("/lessons/"+route+"/");await setTheme(p,theme);
+    await expect(l(p,"workspace-tools-toggle")).toBeVisible();await p.locator(`[data-chapter-draft="${key}"]`).click();await fillSource(p,program);
+    await l(p,"run").scrollIntoViewIfNeeded();await l(p,"run").press("Enter");await paused(p);
+    const target=p.locator('[data-live-step="destination"]');await expect(target).toContainText(expected);await expect(target).toBeInViewport({ratio:1});
+    const g=await p.evaluate(()=>{const e=document.querySelector("#source-editor").getBoundingClientRect(),a=document.querySelector(".build-toolbar").getBoundingClientRect(),r=document.querySelector("#chapter-live-step").getBoundingClientRect(),d=document.querySelector('[data-live-step="destination"]').getBoundingClientRect();return {sourceGap:a.top-e.bottom,feedbackGap:r.top-a.bottom,overflow:document.documentElement.scrollWidth-innerWidth,actionTop:a.top,actionBottom:a.bottom,destinationBottom:d.bottom,editorVisible:Math.min(e.bottom,innerHeight)-Math.max(e.top,0),height:innerHeight};});
+    expect(Math.abs(g.sourceGap)).toBeLessThanOrEqual(16);expect(Math.abs(g.feedbackGap)).toBeLessThanOrEqual(16);expect(g.overflow).toBe(0);expect(g.editorVisible).toBeGreaterThanOrEqual(60);expect(g.actionTop).toBeGreaterThanOrEqual(0);expect(g.actionBottom).toBeLessThanOrEqual(g.height);expect(g.destinationBottom).toBeLessThanOrEqual(g.height);
+    console.log("IV_FOLLOWUP_DIRECT",JSON.stringify({key,width,theme,...g}));
+    await p.screenshot({path:`.artifacts/chapter4-${key}-direct-${width}-${theme}.png`});await finish(p);
+  }
 });

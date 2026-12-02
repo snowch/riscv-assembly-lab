@@ -148,11 +148,14 @@ export function createWorkbench(
   function selectedBreakpoints(selection = debuggerPanel.getBreakpoints()) {
     if ((isIndependent() && $("independent-breakpoint").checked) || (isChapterDraft() && $("chapter-breakpoint").checked))
       return { ...selection, symbols: [resultCheckpoint()] };
-    if(isChapterDraft() && lesson.chapterStartBreakpoint && $("chapter-start-breakpoint")?.checked){
-      if (lesson.loopLabel)
+    const startBreakpoint=lesson.chapterDrafts?.[activity]?.startBreakpoint??lesson.chapterStartBreakpoint;
+    if(isChapterDraft() && startBreakpoint && $("chapter-start-breakpoint")?.checked){
+      if(startBreakpoint.symbol)
+        return {...selection,symbols:[startBreakpoint.symbol]};
+      if (lesson.loopLabel && !lesson.chapterDrafts?.[activity]?.startBreakpoint)
         return { ...selection, symbols: [lesson.loopLabel, lesson.chapterResultLabel] };
-      const line=lesson.memoryReference?loadStoreStartLine(source.value):lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,lesson.chapterStartBreakpoint.instruction);
-      if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference||lesson.chapterStartBreakpoint.includeResult?{symbols:[resultCheckpoint()]}:{})};
+      const line=lesson.memoryReference?loadStoreStartLine(source.value):lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,startBreakpoint.instruction);
+      if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference||startBreakpoint.includeResult?{symbols:[resultCheckpoint()]}:{})};
     }
     return selection;
   }
@@ -180,14 +183,18 @@ export function createWorkbench(
     const task = $("chapter-active-task");
     const draft = lesson.chapterDrafts[activity];
     const startLabel=$("chapter-start-breakpoint")?.closest("label");
-    if(startLabel)startLabel.hidden=Boolean(activeObjective());
+    if(startLabel){
+      startLabel.hidden=Boolean(activeObjective())&&!draft?.startBreakpoint;
+      if((lesson.chapterFourMemory?.alignment||draft?.startBreakpoint||lesson.chapterDrafts?.["early-zero-halving"]) && startLabel.lastChild?.nodeType===3)
+        startLabel.lastChild.textContent=" "+(draft?.startBreakpoint??lesson.chapterStartBreakpoint).label;
+    }
     const manualLabel=$("chapter-breakpoint")?.closest("label")?.querySelector("code");
     if(manualLabel)manualLabel.textContent=resultCheckpoint();
     task.hidden = !draft;
     task.textContent = draft?.task ?? "";
     const cases = $("chapter-active-cases");
     if (cases) {
-      cases.hidden = !draft?.cases || Boolean(activeObjective());
+      cases.hidden = !draft?.cases || Boolean(activeObjective()) || Boolean(lesson.chapterFourMemory);
       cases.textContent = draft?.cases && !activeObjective() ? "Fresh cases (input t0 → expected t2): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case." : "";
     }
     for (const button of document.querySelectorAll("[data-chapter-draft]"))
@@ -873,8 +880,9 @@ export function createWorkbench(
       // Optional branch inspection is a real Debug/Step path within a
       // result-first follow-up. Keep its actual next-PC feedback adjacent
       // without changing the ordinary Run-to-result or other lesson routes.
-      const objectiveBranchStep = !resultRun && ["priority-conditions","unsigned-maximum","exclusive-count"].includes(activeObjective()?.id);
-      if (paused && curriculum && ($("workbench").dataset.referenceShell === "step" || objectiveBranchStep ||
+      const objectiveBranchStep = !resultRun && ["priority-conditions","unsigned-maximum","exclusive-count","early-zero-halving"].includes(activeObjective()?.id);
+      const memoryActivityStep = !resultRun && lesson.chapterDrafts?.[activity]?.memoryObservation?.widenedArray;
+      if (paused && curriculum && ($("workbench").dataset.referenceShell === "step" || objectiveBranchStep || memoryActivityStep ||
           (resultRun && resultReached && !resultRevealed))) {
         resultRevealed = resultReached;
         requestAnimationFrame(() => {
@@ -887,7 +895,7 @@ export function createWorkbench(
               ?? (lesson.chapterFourMemory ? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=inputs]:not([hidden])") : null)
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=current]")
               ?? $("number-observation");
-          revealReferenceFeedback(objectiveBranchStep ? $("step") : document.querySelector(".build-toolbar .primary"), target, $("source-editor"));
+          revealReferenceFeedback(objectiveBranchStep || memoryActivityStep ? $("step") : document.querySelector(".build-toolbar .primary"), target, $("source-editor"));
         });
       }
     } else if (event.type === "built") {

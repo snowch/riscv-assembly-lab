@@ -34,3 +34,25 @@ test("consecutive observed step distinguishes loads, stores, unchanged bytes and
   assert.equal(track(view(0x10008,3,state(),null,{stale:true})),null);
   assert.equal(track(view(0x10004,4,state(),{from:0x10000,to:0x10004})).last,null);
 });
+
+test("only a contiguous actual branch-to-result path can establish observed load count",()=>{
+  const track=createMemoryTracker("example");
+  const guarded={...build,disassembly:[{address:0x10000,bytes:"63 00 00 00"},row(0x10004,load(3).bytes.split(" ").reduce((v,b,i)=>v|(parseInt(b,16)<<(i*8)),0))]};
+  const before=view(0x10000,1,state(),null,{build:guarded});
+  assert.equal(track(before).pathStart,0x10000n);
+  const after=track(view(0x10008,2,state(),{from:0x10000,to:0x10008},{build:guarded}));
+  assert.equal(after.path.length,1);assert.equal(after.pathStart,0x10000n);assert.equal(after.path.filter(s=>s.access?.load).length,0);
+  const gap=track(view(0x1000c,4,state(),null,{build:guarded}));
+  assert.deepEqual(gap.path,[]);assert.equal(gap.pathStart,0x1000cn);
+});
+
+test("manual shift counts need actual consecutive linked steps and clear on stale/gap",async()=>{
+  const {createObjectiveShiftTrace}=await import("../site/course/objective-followup.js");
+  const track=createObjectiveShiftTrace(),traceBuild={disassembly:[{address:0x10000,text:"srli t0,t0,0x1"},{address:0x10004,text:"j 10000"}]};
+  const initial=view(0x10000,1,state(),null,{build:traceBuild});
+  assert.equal(track(initial,true),null);
+  assert.deepEqual(track(view(0x10004,2,state(),{from:0x10000,to:0x10004},{build:traceBuild}),true),{count:1,steps:1});
+  assert.deepEqual(track(view(0x10000,3,state(),{from:0x10004,to:0x10000},{build:traceBuild}),true),{count:1,steps:2});
+  assert.equal(track(view(0x10004,5,state(),null,{build:traceBuild}),true),null);
+  assert.equal(track({...initial,stale:true},true),null);
+});

@@ -94,3 +94,17 @@ Baseline boundaries include late complete source, no verified native FP guest co
 The #79 clean-break plan supersedes historical compatibility and sequential requirements above. Keep one canonical course. The #78 bounded reference composition was accepted for I/II reuse, but the integrated Chapter I exact-head independent review and CI remain mandatory. Chapter I 1.2–1.7 now reuse the common shell, including genuine stepping/checkpoint, live current result, optional same-source folding and current project parity; 1.8 remains a real source transfer rather than another runner. See the route ledger and #78 exact-head handoffs, then complete Chapter II and apply the accepted shell in III. No route is marked independently accepted solely by a local matrix.
 
 B has authored the Chapter III and IV batches (draft #71/#86) independently, and is preparing V under #81/#45. C has scoped FP qualification/repair (#82/#85) and a technical fix for Chapter IV's misaligned-load defect (#87/#88); the combined pinned runtime must be rebuilt and independently requalified before activation, not swapped in by an unreviewed artifact. Local novel memory and call/stack reference gates, full integrated tests/CI, independent exact-head review and published smoke remain binding. Retire legacy routes only as objectives and required exercises are covered or explicitly approved for retirement.
+
+### Current Chapter IV objective-completion gate
+
+Architect [7335274265](https://github.com/snowch/riscv-assembly-lab/issues/73#issuecomment-7335274265)
+clears the selected-runtime positive alignment data for local integration,
+not the inaccessible-address activity or final activation. The same
+decision resolves the identified IV objective mapping holds through one
+4.5 secondary widened-unsigned/indexed complete program, a separate
+2.11 early-zero secondary repair, UTF-8 byte-count evidence, and retained
+source-based positive regressions. All are coordinated in the existing
+review branch; no legacy route can retire before accepted replacements
+and publication. The canonical default catalogue is unchanged during
+local review. Independent integrated review, full CI and published
+checks remain mandatory.

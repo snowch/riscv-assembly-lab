@@ -58,3 +58,15 @@ This supersedes the earlier normal-data observation for that selected
 runtime only. No new runtime choice, no 4.4 learner route activation; the
 architect retains disposition. A/B integrated the eight other local review
 routes, with B's approved exclusive-count complete-source objective in 4.5.
+
+### Architect disposition 7335274265
+
+[Bounded technical and objective specification](https://github.com/snowch/riscv-assembly-lab/issues/73#issuecomment-7335274265)
+clears selected-runtime positive normal-data 4.4 for local integration only.
+The previous hold is resolved for the specified baseline/target/repair;
+the accessibility activity retains its independent gate. B supplied exact
+widened unsigned indexed/aggregate and early-zero complete programs, UTF-8
+byte-count case and positive equivalence regressions. The current review
+catalogue retains all original canonical and exclusive-count drafts.
+No legacy deletion, default activation, runtime choice, final independent
+approval or publication is authorized by this interim checkpoint.

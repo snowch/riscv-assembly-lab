@@ -18,5 +18,5 @@
    overflow. A labelled, keyboard-scrollable region preserves table semantics. */
 .chapter4-wide-cases { max-width:100%; overflow-x:auto; }
 .chapter4-wide-cases .chapter-cases { min-width:42rem; }
-#arithmetic-worked-cases:has(.chapter4-wide-cases)>div { width:100%; min-width:0; }
+.next-step:has(.chapter4-wide-cases)>div { width:100%; min-width:0; }
 .chapter4-wide-cases { width:100%; min-width:0; }

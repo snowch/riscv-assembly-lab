@@ -11,7 +11,7 @@ export function createCourseNavigation(opening, lessons, legacyModules, chapterT
       lessons: opening.map((lesson,index) => ({ ...lesson, module: chapterOneId, unit: `1.${index+1}` })),
     },
     ...(chapterTwo.length ? [{ id: "chapter-2", title: "Chapter 2 — Integer assembly", summary: "Read register bits, then work with integer instructions.", lessons: chapterTwo.map((lesson,index)=>({...lesson,module:"chapter-2",unit:`2.${index+1}`})) }] : []),
-    ...(localLoadStore.length ? [{id:"chapter-4", title:"Chapter 4 — Memory", summary:"Local Chapter IV reference integration; 4.4 selected-runtime gate pending.", lessons:localLoadStore.map(lesson=>({...lesson,unit:lesson.unit??"4.2"}))}] : []),
+    ...(localLoadStore.length ? [{id:"chapter-4", title:"Chapter 4 — Memory", summary:"Local Chapter IV reference integration; 4.4 accessibility experiment withheld.", lessons:localLoadStore.map(lesson=>({...lesson,unit:lesson.unit??"4.2"}))}] : []),
     ...legacyModules.map(module => ({
       ...module,
       legacy: true,
