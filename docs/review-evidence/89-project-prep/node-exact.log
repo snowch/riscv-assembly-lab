@@ -1,0 +1,12 @@
+✔ project snapshot validation refuses absent entry, duplicate object names and unknown path (1.851024ms)
+✔ actual explicit separate object build and linked result interop-asm-calls-c (2864.353492ms)
+✔ actual explicit separate object build and linked result interop-c-calls-asm (2300.139011ms)
+✔ explicit fresh C edit changes actual result, absent named symbol fails linking (2314.774113ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7715.177503
