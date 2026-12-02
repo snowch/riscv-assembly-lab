@@ -63,14 +63,33 @@ independentLesson.debugSource = independentLesson.referenceSource.replace("add t
 const openingLesson = { id: "hello-world", module: chapterOneId, title: "Run your first RISC-V program", summary: "Build a complete program, see its output and change its message." };
 const transferLesson = JSON.parse(await readFile(new URL("../content/opening/take-program-outside.json", import.meta.url), "utf8"));
 const openingSequence = [openingLesson, machineLesson, sourceLesson, programLesson, addLesson, focusLesson, independentLesson, transferLesson];
+// Architect-approved complete-source objective follow-ups use the existing
+// named chapter draft mechanism and existing practice sections.
+const objectiveFollowups = JSON.parse(await readFile(new URL("../content/chapter-2/followup-objectives/manifest.json",import.meta.url),"utf8")).followups;
+const objectiveRoute = {"2.3":"add-subtract","2.7":"shift-and-sign","2.9":"branch-next-pc","2.11":"loop-sum","2.12":"multiply-halves","2.13":"divide-and-remainder"};
+const objectiveTitle = {"direct-negation":"Negate using x0","packed-field":"Replace a packed bit field","priority-conditions":"Order overlapping conditions","unsigned-maximum":"Select an unsigned maximum","product-accumulation":"Accumulate a product","guarded-scaling":"Scale with a zero-divisor guard","countdown-halving":"Count down and halve"};
 const chapterTwo = await Promise.all(["read-bits", "one-pattern-two-readings", "add-subtract", "carry-overflow", "word-results", "change-selected-bits", "shift-and-sign", "compare-same-bits", "branch-next-pc", "jump-next-pc", "loop-sum", "multiply-halves", "divide-and-remainder", "decimal-digit-counter"].map(async id => {
   const directory = new URL("../content/chapter-2/", import.meta.url);
   const lesson = JSON.parse(await readFile(new URL(id+".json",directory),"utf8"));
   lesson.starter = await readFile(new URL(id+".s",directory),"utf8");
+  for(const f of objectiveFollowups.filter(f=>objectiveRoute[f.unit]===id)){
+    const editHints = f.faults.filter(fault => fault.editHint && !fault.technicalOnly).map(fault => fault.editHint);
+    lesson.chapterDrafts[f.id]={title:objectiveTitle[f.id],sourceFile:"followup-objectives/"+f.sourceFile,
+      task:f.copy+(f.contract?" "+f.contract:""),
+      caseColumns:[...f.inputs.map(r=>"Input "+r),...f.results.map(r=>"Expected "+r)],
+      caseInstructions:"Open the complete follow-up program. Edit the visible LI inputs for each case. Choose Run to result and compare the actual register readings. Choose Continue to finish before the next case."+(f.branchInspection?" "+f.branchInspection:""),
+      cases:f.cases,hint:[...editHints,"Use Restore starter to recover the original program."].join(" "),
+      objectiveFollowup:{inputs:f.inputs,results:f.results,id:f.id}};
+  }
   for(const draft of Object.values(lesson.chapterDrafts))
     draft.starter = await readFile(new URL(draft.sourceFile,directory),"utf8");
   return lesson;
 }));
+function objectiveOverview(lesson, markup) {
+  if(!Object.values(lesson.chapterDrafts??{}).some(d=>d.objectiveFollowup))return markup;
+  const extra='<section id="objective-followup-readings" hidden aria-labelledby="objective-followup-heading"><h2 id="objective-followup-heading">Actual RV64 register readings</h2><p id="objective-followup-status" role="status">Choose Run to result to observe the current program.</p><table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody id="objective-followup-rows"></tbody></table><p id="objective-branch-trace" hidden></p></section>';
+  return markup.replace(/(<section id="number-observation"[^>]*>)/,'$1'+extra);
+}
 const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo);
 const counterWrapCopy = JSON.parse(
   await readFile(
@@ -261,7 +280,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
     <p id="source-fold-status" role="status"></p>
    </section>` : independent ? independentSourceControls : "") + (numberReadings ? chapterSourceControls(lesson) : ""),
    sourceNotes: addReference ? addEncodingMarkup() : independent ? independentProgramHelp(lesson) : programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
-   overview: lesson.branchReference ? branchReferenceMarkup(lesson) : numberReadings ? numberObservationMarkup(lesson) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
+   overview: lesson.branchReference ? objectiveOverview(lesson,branchReferenceMarkup(lesson)) : numberReadings ? objectiveOverview(lesson,numberObservationMarkup(lesson)) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
     <h2 id="machine-state-heading">Processor and memory</h2>
     <p>This is a simplified machine model. The PC and register values come from the paused processor. Memory shows instruction addresses from the executable.</p>
     <div class="machine-state-grid">
@@ -329,7 +348,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
  ${`<section id="experiment" class="next-step"><div><h2>Change it and run again</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}
  ${lesson.workedCases ? `<section class="next-step" id="arithmetic-worked-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.workedCases.columns,lesson.workedCases.rows,lesson.loopLabel?"Expected sums":lesson.branchReference?"Expected branch paths and readings":lesson.arithmeticMode==="jump"?"Expected jump results":"Expected arithmetic readings",lesson.arithmeticMode)}</div></section>` : ""}
  ${lesson.followups?.map((item,index)=>`<section class="next-step" id="arithmetic-followup-${index+1}"><div><h2>${inline(item.title)}</h2><p>${inline(item.task)}</p><details><summary>A hint</summary><p>${inline(item.hint)}</p></details><p><a href="#workbench">Return to the code workbench</a></p></div></section>`).join("")??""}
- ${numberReadings ? (lesson.algorithmHints ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
+ ${numberReadings ? (lesson.algorithmHints ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "") + Object.entries(lesson.chapterDrafts).filter(([,d])=>d.objectiveFollowup).map(([key])=>numberPracticeMarkup(lesson,key)).join("")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
  ${lesson.bootTransfer ? `<section id="boot-transfer" class="lesson-explanation">
  <h2>Boot in QEMU</h2>
  <p>${inline(lesson.bootTransfer.qemuIntro)}</p>
