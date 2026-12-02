@@ -90,12 +90,12 @@ export function renderSourceInstructions(view, lessonId = "source-to-machine") {
     $("instruction-checkpoint").textContent = checkpoint == null ? "—" : hex(checkpoint.address);
   const atCheckpoint = pc !== null && checkpoint != null && pc === BigInt(checkpoint.address);
   const message = view.stale
-    ? independent ? "Source changed. Start debugging again to resolve inspect_result." : "Source changed. Start stepping to rebuild the listing."
+    ? independent ? "Source changed. Run to result again to resolve inspect_result." : "Source changed. Start stepping to rebuild the listing."
     : independent && view.badge === "Finished"
       ? "Program finished. Live register fields are cleared after termination. Empty console output does not prove the sum is correct."
     : live ? `Paused ${atCheckpoint ? "at inspect_result, " : "at "}${hex(pc)}. ${current?.closest(".instruction-source-group").firstElementChild.textContent ?? "Source mapping unavailable"}.`
     : build ? "Listing from the current executable. Start stepping to observe the processor."
-    : independent ? "Start debugging or start stepping to observe the current program."
+    : independent ? "Choose Run to result to observe your sum before exit."
     : "Start stepping to build and observe the current program.";
   if ($("instruction-observation").textContent !== message)
     $("instruction-observation").textContent = message;

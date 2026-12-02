@@ -24,8 +24,14 @@ async function start(page) {
 }
 
 async function step(page) {
+  // The keyboard control intentionally retains its label and focus while an
+  // actual step is in flight. Wait for the new real PC and completed pause,
+  // not for the unchanged button label (which can admit a duplicate press).
+  const before=await field(page,"pc").textContent();
   await page.locator("#step").press("Enter");
-  await expect(page.locator("#step")).toHaveText("Step instruction");
+  await expect(field(page,"pc")).not.toHaveText(before,{timeout:45000});
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+  await expect(page.locator("#step")).toBeEnabled();
 }
 
 test("source-to-machine follows real mapped instructions, exports and rebuilds", async ({ page }, info) => {

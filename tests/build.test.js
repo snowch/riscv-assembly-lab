@@ -65,7 +65,7 @@ test('opening lesson sources and generated pages have no Mermaid content', async
     'site/course/catalog.json',
     'content/opening/meet-the-machine.json',
     'site/lessons/meet-the-machine/index.html',
-    'site/app.js',
+    'site/course/lesson.js',
     'site/index.html',
     'site/lessons/hello-world/index.html',
     'site/lessons/hello-world/lesson.css',
@@ -98,5 +98,15 @@ test('opening lesson sources and generated pages have no Mermaid content', async
   ]) {
     const text = await readFile(new URL('../' + file, import.meta.url), 'utf8');
     assert.doesNotMatch(text, /(?:mermaid|\.mmd\b)/i, file);
+  }
+});
+
+test('Hello uses only the current shared workbench in the generated site', async () => {
+  const html = await readFile(new URL('../site/lessons/hello-world/index.html', import.meta.url), 'utf8');
+  assert.match(html, /src="\.\.\/\.\.\/course\/lesson\.js"/);
+  assert.doesNotMatch(html, /src="\.\.\/\.\.\/app\.js"/);
+  assert.equal((html.match(/id="workbench"/g) || []).length, 1);
+  for (const name of ['app.js','workbench.js','worker.js']) {
+    await assert.rejects(readFile(new URL('../site/'+name, import.meta.url)), {code:'ENOENT'});
   }
 });

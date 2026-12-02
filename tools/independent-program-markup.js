@@ -11,22 +11,23 @@ export function independentProgramHelp(lesson) {
   </section>`;
 }
 
-export function independentProgramPractice(lesson) {
-  return `<section id="independent-cases" class="lesson-explanation">
-    <h2>Check fresh inputs</h2>
+export function independentProgramPractice(lesson, part) {
+  const cases = `<details id="independent-cases" class="lesson-explanation">
+    <summary>Check fresh inputs</summary>
     <p>${escape(lesson.fresh)}</p>
     <ul>
       ${lesson.cases.map(([left, middle, right, sum]) => `<li><code>t0=${left}, t1=${middle}, t3=${right}</code> → <code>t2=${sum}</code></li>`).join("")}
     </ul>
     <p>Check those three input registers and t2 at the breakpoint, then choose Continue and confirm that the program finishes. Record completion after you have checked your own program. These cases help catch mistakes in your code.</p>
     <p><a href="#workbench">Return to the code workbench</a></p>
-  </section>
-  <section id="independent-debug" class="lesson-explanation">
+  </details>`;
+  const debug = `<section id="independent-debug" class="lesson-explanation">
     <h2>Debug a broken sum</h2>
     <p>Try your own program first. Then open a separate draft to find and fix an incorrect sum.</p>
     <button type="button" id="open-broken-sum" aria-controls="source-editor" disabled>Open the broken sum draft</button>
     <p id="broken-sum-availability">Build or step your own program once to open this draft.</p>
   </section>`;
+  return part==="cases"?cases:debug;
 }
 
 export const independentSourceControls = `<div id="independent-source-controls">

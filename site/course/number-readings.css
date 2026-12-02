@@ -96,8 +96,8 @@
 #arithmetic-stage-teaching{font-size:.9rem;margin-block:.6rem;}
 #arithmetic-stage-teaching p{margin:.4rem 0;}
 @media(max-width:950px){
-  .machine-workbench.unified-workbench .workspace:has(#number-observation[data-at-result])>#number-observation{grid-row:1;}
-  .machine-workbench.unified-workbench .workspace:has(#number-observation[data-at-result])>.editor-panel{grid-row:2;}
+  .machine-workbench.unified-workbench:not(.reference-workbench) .workspace:has(#number-observation[data-at-result])>#number-observation{grid-row:1;}
+  .machine-workbench.unified-workbench:not(.reference-workbench) .workspace:has(#number-observation[data-at-result])>.editor-panel{grid-row:2;}
 }
 
 #arithmetic-result .arith-register-table th:first-child{width:42%;}
