@@ -23,6 +23,7 @@ import {
   checkState,
   diagnosticLocation,
 } from "./model.js";
+import { sourceZip } from "./zip.js";
 import { projectOptions, projectArchive, readProjectArchive, projectDiagnosticLocation } from "./project-workspace.js";
 import { createProjectCallTracker } from "./project-reference.js";
 import { createSourceEditor } from "./editor.js";

@@ -1,0 +1,7 @@
+# C complete-source export regression correction
+
+Hosted exact 169068c candidate run 46970154268 browser shard 3 job 143783427904 failed existing phone course.spec.js "C really compiles, exports complete source and reports source-line errors": 60 s waiting for download after actual C completed. On review of the new shared workspace refactor, the non-project C complete export path still calls sourceZip for C, support assembly, linker script and README; the import was inadvertently removed when explicit project archive functions were introduced. Restore the one existing import, not any new downloader, timeout, retry or test adjustment.
+
+Actual unchanged existing browser regression passed 2/2 (desktop and phone) in 17.3 s using the actual pinned C compiler and source-site workbench, exact ZIP names, source bytes/support/linker, and real compiler diagnostic/repair focus. No assertions removed. No new route activation or UX propagation. Local prior explicit VI offline regression/evidence d104b5e is included in this necessary correction cycle instead of a separate push. Its product evidence remains scoped to 169068c; the only new product change restores the unrelated C archive import.
+
+Reproduction: CHROMIUM_PATH=/usr/bin/chromium node node_modules/playwright/cli.js test --config=.playwright-v-regression.config.js --workers=1 --reporter=line tests/browser/course.spec.js --grep 'C really compiles, exports complete source' (config is the same existing Playwright settings, source site at 4331 for isolated local server; normal CI defaults also applicable).
