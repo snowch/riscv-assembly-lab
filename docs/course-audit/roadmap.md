@@ -123,3 +123,6 @@ The architect accepted the 3.7 local datapath at #71 comment 7328314141 and perm
 ### Chapter III accepted-main integration
 
 The independent architect merged #94 at `607573215f69269adaf38b9ed37ee0d4fe2a34f2` ([handoff](https://github.com/snowch/riscv-assembly-lab/issues/39#issuecomment-7329890705)). Draft #71 integrates that exact main: the newly accepted Chapter II arithmetic observation and tests coexist with the nine canonical Chapter III routes. Generation remains one catalogue. Published Chapter II smoke is a separate A activity; no Chapter III merge, independent local 3.8/3.9 approval or final acceptance is claimed here. The full integrated current-head evidence and exact hosted CI are independently reviewed before merge.
+
+
+The bounded initial 3.9 composition correction at 3008ba6 was independently accepted. Draft #71 now integrates accepted #124 main f58a0cec preserving the current release-integrity publisher and fourteen Chapter II published-smoke ledger entries. This is an integration checkpoint only; broader 3.8–3.9 and full chapter exact-head review remain. Separate A publication smoke remains independently scoped.
