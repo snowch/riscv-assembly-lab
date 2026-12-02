@@ -1,0 +1,23 @@
+✔ leaf-call complete authored source(s) and visible draft(s) (15.805956ms)
+✔ argument-return-convention complete authored source(s) and visible draft(s) (4.908306ms)
+✔ stack-frame complete authored source(s) and visible draft(s) (1.48143ms)
+✔ nested-call-repair complete authored source(s) and visible draft(s) (2.057612ms)
+✔ stack-arguments-recursion complete authored source(s) and visible draft(s) (1.65085ms)
+✔ c-assembly-interoperability complete authored source(s) and visible draft(s) (3.332261ms)
+✔ aggregate-layout-abi complete authored source(s) and visible draft(s) (1.828363ms)
+✔ stats-library complete authored source(s) and visible draft(s) (1.671922ms)
+✔ all declared fresh case rows match technical fixture inputs and expected results (4.12681ms)
+✔ preserve #45 approved leaf and nested source and #81 explicit project/repair boundaries (4.703433ms)
+✔ project snapshot validation refuses absent entry, duplicate object names and unknown path (1.423775ms)
+✔ actual explicit separate object build and linked result interop-asm-calls-c (3065.895992ms)
+✔ actual explicit separate object build and linked result interop-c-calls-asm (2740.940332ms)
+✔ explicit fresh C edit changes actual result, absent named symbol fails linking (2652.691564ms)
+✔ exact source ZIP roundtrip and invalid archive rejection (3.233185ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8710.315331
