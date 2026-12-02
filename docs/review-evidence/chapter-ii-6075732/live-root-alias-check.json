@@ -1,0 +1,366 @@
+{
+  "commit": "607573215f69269adaf38b9ed37ee0d4fe2a34f2",
+  "id": "9d2e8e9a3eba555ecb77068a82a6123d5166072dd05c073a63f905b85f6cb7f6",
+  "checks": [
+    {
+      "path": "course/arithmetic-observation.js",
+      "match": true,
+      "expectedBytes": 27159,
+      "actualBytes": 27159,
+      "expectedSha256": "e7caab66c86b6c8b955131476bf4ca9563706dd58b9fb285ac956ef6f38bfbcb",
+      "actualSha256": "e7caab66c86b6c8b955131476bf4ca9563706dd58b9fb285ac956ef6f38bfbcb",
+      "etag": "\"6b0f681e-6a17\"",
+      "age": "0"
+    },
+    {
+      "path": "course/catalog.json",
+      "match": false,
+      "expectedBytes": 22156,
+      "actualBytes": 6243,
+      "expectedSha256": "42ab165b93bd30684464db60ba986c6d555c7bc9ff6d7dfa04eb0b4b312e3221",
+      "actualSha256": "6981066422de90ac05d7c1310b9d8bb4959e7ec65c39022a11ad81a6735b7ff3",
+      "etag": "\"6b0f681e-1863\"",
+      "age": "64"
+    },
+    {
+      "path": "course/lesson.js",
+      "match": false,
+      "expectedBytes": 4627,
+      "actualBytes": 1730,
+      "expectedSha256": "74513fce380853140372ff1b2f0aede91daf5ff544f4656d5f9c7839097ba7c8",
+      "actualSha256": "110c9d38ba8acba17e8fba0127d45703352c25d5cff2b436bf3702d1d579cb6c",
+      "etag": "\"6b0f681e-6c2\"",
+      "age": "0"
+    },
+    {
+      "path": "course/live-step-summary.js",
+      "match": true,
+      "expectedBytes": 9656,
+      "actualBytes": 9656,
+      "expectedSha256": "a6bde9abe4f15f1118bbbde4af05a37fce66c732db0149a73ac9ff99dac07c1d",
+      "actualSha256": "a6bde9abe4f15f1118bbbde4af05a37fce66c732db0149a73ac9ff99dac07c1d",
+      "etag": "\"6b0f681e-25b8\"",
+      "age": "0"
+    },
+    {
+      "path": "index.html",
+      "match": true,
+      "expectedBytes": 39377,
+      "actualBytes": 39377,
+      "expectedSha256": "b7e96fdfb8c3318a3124221303c3a02dcead87f80c936c64fd38ad7de6fad2b9",
+      "actualSha256": "b7e96fdfb8c3318a3124221303c3a02dcead87f80c936c64fd38ad7de6fad2b9",
+      "etag": "\"6b0f681f-99d1\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/add-subtract/index.html",
+      "match": true,
+      "expectedBytes": 98740,
+      "actualBytes": 98740,
+      "expectedSha256": "8a367a2efcdf8c454bf6d209b3b57efe1c46818b7e1eed328857d3c5d2d75107",
+      "actualSha256": "8a367a2efcdf8c454bf6d209b3b57efe1c46818b7e1eed328857d3c5d2d75107",
+      "etag": "\"6b0f681e-181b4\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/add-subtract/lesson.s",
+      "match": true,
+      "expectedBytes": 209,
+      "actualBytes": 209,
+      "expectedSha256": "f8ca39fee004b295c2ea21241ea15e41bc208953f8872bc08036dca3c842cb9d",
+      "actualSha256": "f8ca39fee004b295c2ea21241ea15e41bc208953f8872bc08036dca3c842cb9d",
+      "etag": "\"6b0f681e-d1\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/branch-next-pc/index.html",
+      "match": true,
+      "expectedBytes": 100676,
+      "actualBytes": 100676,
+      "expectedSha256": "fbf6a0044f51b7ebf49dcecfc0d4806e8ab5bdf5a8871a16679e626cce9041e4",
+      "actualSha256": "fbf6a0044f51b7ebf49dcecfc0d4806e8ab5bdf5a8871a16679e626cce9041e4",
+      "etag": "\"6b0f681e-18944\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/branch-next-pc/lesson.s",
+      "match": true,
+      "expectedBytes": 232,
+      "actualBytes": 232,
+      "expectedSha256": "19374478fedb86decb25b1d7ca622445b49af86808ad58031c98570140017965",
+      "actualSha256": "19374478fedb86decb25b1d7ca622445b49af86808ad58031c98570140017965",
+      "etag": "\"6b0f681f-e8\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/carry-overflow/index.html",
+      "match": true,
+      "expectedBytes": 102233,
+      "actualBytes": 102233,
+      "expectedSha256": "d833c2faa3d5d8466934f28b3b10b46dbc18861b07fb1264605ee298bc0c5388",
+      "actualSha256": "d833c2faa3d5d8466934f28b3b10b46dbc18861b07fb1264605ee298bc0c5388",
+      "etag": "\"6b0f681f-18f59\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/carry-overflow/lesson.s",
+      "match": true,
+      "expectedBytes": 302,
+      "actualBytes": 302,
+      "expectedSha256": "760e7324796182ce6b3d1e0cd8c1bad555d341d1255cd10225874037d07ca941",
+      "actualSha256": "760e7324796182ce6b3d1e0cd8c1bad555d341d1255cd10225874037d07ca941",
+      "etag": "\"6b0f681f-12e\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/change-selected-bits/index.html",
+      "match": true,
+      "expectedBytes": 98418,
+      "actualBytes": 98418,
+      "expectedSha256": "5bd54e3c6a976762223b18e613199143e6606457f07fca8386935fdec772bb51",
+      "actualSha256": "5bd54e3c6a976762223b18e613199143e6606457f07fca8386935fdec772bb51",
+      "etag": "\"6b0f681f-18072\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/change-selected-bits/lesson.s",
+      "match": true,
+      "expectedBytes": 243,
+      "actualBytes": 243,
+      "expectedSha256": "c3a5c4f3ade0fe5b467de26675bb4f7a0c1ab6d1bc65d9137a89c093de368824",
+      "actualSha256": "c3a5c4f3ade0fe5b467de26675bb4f7a0c1ab6d1bc65d9137a89c093de368824",
+      "etag": "\"6b0f681f-f3\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/compare-same-bits/index.html",
+      "match": true,
+      "expectedBytes": 97872,
+      "actualBytes": 97872,
+      "expectedSha256": "e2fca20694094346a91c9e0e23f4a862b905661530d1898a0bfb530d94fb3928",
+      "actualSha256": "e2fca20694094346a91c9e0e23f4a862b905661530d1898a0bfb530d94fb3928",
+      "etag": "\"6b0f681f-17e50\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/compare-same-bits/lesson.s",
+      "match": true,
+      "expectedBytes": 212,
+      "actualBytes": 212,
+      "expectedSha256": "19c589071e4b40ed3883f09f95e9fae7627e9007e34067acb7819e7274826f7c",
+      "actualSha256": "19c589071e4b40ed3883f09f95e9fae7627e9007e34067acb7819e7274826f7c",
+      "etag": "\"6b0f681e-d4\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/decimal-digit-counter/index.html",
+      "match": true,
+      "expectedBytes": 101288,
+      "actualBytes": 101288,
+      "expectedSha256": "dd11e135da553a2b911803552b72dd4c2c48f723fcf2320f94af754aa1d3fef7",
+      "actualSha256": "dd11e135da553a2b911803552b72dd4c2c48f723fcf2320f94af754aa1d3fef7",
+      "etag": "\"6b0f681f-18ba8\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/decimal-digit-counter/lesson.s",
+      "match": true,
+      "expectedBytes": 149,
+      "actualBytes": 149,
+      "expectedSha256": "77c13799ae94e5901e9869d3ae9114515e687334f3a08e96b45ff8425744652d",
+      "actualSha256": "77c13799ae94e5901e9869d3ae9114515e687334f3a08e96b45ff8425744652d",
+      "etag": "\"6b0f681e-95\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/divide-and-remainder/index.html",
+      "match": true,
+      "expectedBytes": 116979,
+      "actualBytes": 116979,
+      "expectedSha256": "7e3b71d0abd54a9f4064ce181cfe2e2c1a348aab1379e04a2c353c9d952ba48b",
+      "actualSha256": "7e3b71d0abd54a9f4064ce181cfe2e2c1a348aab1379e04a2c353c9d952ba48b",
+      "etag": "\"6b0f681e-1c8f3\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/divide-and-remainder/lesson.s",
+      "match": true,
+      "expectedBytes": 271,
+      "actualBytes": 271,
+      "expectedSha256": "dbaf24545cecc03d8e4a1b5521758723d96f1590f25b7ed762fde15a3295db33",
+      "actualSha256": "dbaf24545cecc03d8e4a1b5521758723d96f1590f25b7ed762fde15a3295db33",
+      "etag": "\"6b0f681f-10f\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/jump-next-pc/index.html",
+      "match": true,
+      "expectedBytes": 96723,
+      "actualBytes": 96723,
+      "expectedSha256": "d89ea7f5d7e3cecc071bdc68ff0d3e56d44d87f01eaa6fe99c80bc46ad11d61d",
+      "actualSha256": "d89ea7f5d7e3cecc071bdc68ff0d3e56d44d87f01eaa6fe99c80bc46ad11d61d",
+      "etag": "\"6b0f681e-179d3\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/jump-next-pc/lesson.s",
+      "match": true,
+      "expectedBytes": 235,
+      "actualBytes": 235,
+      "expectedSha256": "922787cecb0c5b6cce22f1c84277e0cc194b57cdc718fc703a2945a6561af2f0",
+      "actualSha256": "922787cecb0c5b6cce22f1c84277e0cc194b57cdc718fc703a2945a6561af2f0",
+      "etag": "\"6b0f681f-eb\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/loop-sum/index.html",
+      "match": true,
+      "expectedBytes": 95785,
+      "actualBytes": 95785,
+      "expectedSha256": "b3f0aa91eb46c967db6eb12bb17a25059a356b10210306b8c3dfac9dcf9dd0be",
+      "actualSha256": "b3f0aa91eb46c967db6eb12bb17a25059a356b10210306b8c3dfac9dcf9dd0be",
+      "etag": "\"6b0f681f-17629\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/loop-sum/lesson.s",
+      "match": true,
+      "expectedBytes": 235,
+      "actualBytes": 235,
+      "expectedSha256": "b654f85e6e5e5e8b464bb5df5aa2de305b00877363d58aae7a7f10eb9a62e103",
+      "actualSha256": "b654f85e6e5e5e8b464bb5df5aa2de305b00877363d58aae7a7f10eb9a62e103",
+      "etag": "\"6b0f681e-eb\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/multiply-halves/index.html",
+      "match": true,
+      "expectedBytes": 107853,
+      "actualBytes": 107853,
+      "expectedSha256": "484c2effdd119c2cd291735b8531a0f666bf54a2d641babf2aad93bc69828dae",
+      "actualSha256": "484c2effdd119c2cd291735b8531a0f666bf54a2d641babf2aad93bc69828dae",
+      "etag": "\"6b0f681f-1a54d\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/multiply-halves/lesson.s",
+      "match": true,
+      "expectedBytes": 219,
+      "actualBytes": 219,
+      "expectedSha256": "6750b68f78c35910a69e5cbe76478b12eba57b7e9200a4c7ed61d65a1da0ed2e",
+      "actualSha256": "6750b68f78c35910a69e5cbe76478b12eba57b7e9200a4c7ed61d65a1da0ed2e",
+      "etag": "\"6b0f681f-db\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/one-pattern-two-readings/index.html",
+      "match": true,
+      "expectedBytes": 96671,
+      "actualBytes": 96671,
+      "expectedSha256": "cd1d628b00ca98a691d1da58b5d6b20418f4dad63ffd135d4c8d296c4b189ccc",
+      "actualSha256": "cd1d628b00ca98a691d1da58b5d6b20418f4dad63ffd135d4c8d296c4b189ccc",
+      "etag": "\"6b0f681e-1799f\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/one-pattern-two-readings/lesson.s",
+      "match": true,
+      "expectedBytes": 159,
+      "actualBytes": 159,
+      "expectedSha256": "affbccde6888fe8fd314c777b17f70e2e6c4700977a7c1d71e391ce9203ee7aa",
+      "actualSha256": "affbccde6888fe8fd314c777b17f70e2e6c4700977a7c1d71e391ce9203ee7aa",
+      "etag": "\"6b0f681e-9f\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/read-bits/index.html",
+      "match": true,
+      "expectedBytes": 92504,
+      "actualBytes": 92504,
+      "expectedSha256": "469fdc3f104176e6d2aa2578aaa757584f09dcab4b9bf1e53f41719fd1627b78",
+      "actualSha256": "469fdc3f104176e6d2aa2578aaa757584f09dcab4b9bf1e53f41719fd1627b78",
+      "etag": "\"6b0f681f-16958\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/read-bits/lesson.s",
+      "match": true,
+      "expectedBytes": 150,
+      "actualBytes": 150,
+      "expectedSha256": "a5cce0c7cb184b48bcf6fe5513d6554e2d7b089e6479f56fb78eab8f92bb4c18",
+      "actualSha256": "a5cce0c7cb184b48bcf6fe5513d6554e2d7b089e6479f56fb78eab8f92bb4c18",
+      "etag": "\"6b0f681f-96\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/shift-and-sign/index.html",
+      "match": true,
+      "expectedBytes": 99653,
+      "actualBytes": 99653,
+      "expectedSha256": "bc86e85a5518224b6eb1fca25b36dfe25ed8142222799bbdd8a9ae1efc740857",
+      "actualSha256": "bc86e85a5518224b6eb1fca25b36dfe25ed8142222799bbdd8a9ae1efc740857",
+      "etag": "\"6b0f681f-18545\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/shift-and-sign/lesson.s",
+      "match": true,
+      "expectedBytes": 228,
+      "actualBytes": 228,
+      "expectedSha256": "ca5fd1ac411bd1c05a700289e2ec53265e88b228036e415e21a9a0318d50c307",
+      "actualSha256": "ca5fd1ac411bd1c05a700289e2ec53265e88b228036e415e21a9a0318d50c307",
+      "etag": "\"6b0f681f-e4\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/word-results/index.html",
+      "match": true,
+      "expectedBytes": 98812,
+      "actualBytes": 98812,
+      "expectedSha256": "9646f5790a99dc2df0f83113b9d731838e8329117bba8573e8196caa549be507",
+      "actualSha256": "9646f5790a99dc2df0f83113b9d731838e8329117bba8573e8196caa549be507",
+      "etag": "\"6b0f681f-181fc\"",
+      "age": "0"
+    },
+    {
+      "path": "lessons/word-results/lesson.s",
+      "match": true,
+      "expectedBytes": 229,
+      "actualBytes": 229,
+      "expectedSha256": "4036e9406fc2fe378b098f9c4934cb71555471d5306978d8e36d5e056b5b6823",
+      "actualSha256": "4036e9406fc2fe378b098f9c4934cb71555471d5306978d8e36d5e056b5b6823",
+      "etag": "\"6b0f681f-e5\"",
+      "age": "0"
+    },
+    {
+      "path": "runner-host.js",
+      "match": true,
+      "expectedBytes": 6904,
+      "actualBytes": 6904,
+      "expectedSha256": "a650acb6058f792bd7f4b3c02d53446541d6c8116e7740f6d1f8d74d1161f8dd",
+      "actualSha256": "a650acb6058f792bd7f4b3c02d53446541d6c8116e7740f6d1f8d74d1161f8dd",
+      "etag": "\"6b0f681f-1af8\"",
+      "age": "0"
+    },
+    {
+      "path": "vendor/runtime/riscv_emu_rust_wasm.js",
+      "match": false,
+      "expectedBytes": 18110,
+      "actualBytes": 16721,
+      "expectedSha256": "16907bd03561b33a7f06f8e846f6fc9edaf214c65e7514b880ceec653800d31c",
+      "actualSha256": "f18ff9cce28f75bae6673d99ea52d164dfc50ed1d5e29eb53a1e0aca99a7c694",
+      "etag": "\"6b0f681e-4151\"",
+      "age": "0"
+    },
+    {
+      "path": "vendor/runtime/riscv_emu_rust_wasm_bg.wasm",
+      "match": false,
+      "expectedBytes": 289952,
+      "actualBytes": 148719,
+      "expectedSha256": "cd7b6dea1a60592e8d50905b72ec791f72730fd7d33de926b8be2981b1db3976",
+      "actualSha256": "acecbb32bb10570246f74889001c06f85d307fa4a24395e1bf85cfb2eb34b5c7",
+      "etag": "\"6b0f681e-244ef\"",
+      "age": "0"
+    }
+  ]
+}
