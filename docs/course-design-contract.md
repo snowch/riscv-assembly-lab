@@ -45,3 +45,24 @@ After independently accepted 3.5, the 3.6 candidate retains the approved adjacen
 ### Chapter III 3.8–3.9 scoped candidate checkpoint
 
 The 3.7 local model was independently accepted in [#71](https://github.com/snowch/riscv-assembly-lab/pull/71#issuecomment-7328314141). Reuse its linked-word prediction and actual paused observation, not physical timing semantics. 3.8's model-only period selection and labelled conceptual latches never execute or alter source; real Step remains separate. Unknown operands/data remain unknown. 3.9 starts with unfilled learner predictions; explicit answer reveal decodes actual linked words, not source regex. Actual chronological rows require consecutive captured paused steps and preserve repeated PCs; any unseen interval is marked unobserved, never reconstructed. Current source remains complete; stale model/trace clears and completed historical trace is labelled. These specified local candidates do not constitute independent acceptance or permission for wider propagation.
+
+Chapter IV canonical activation follows the independently approved #44
+reference and architect #73/7339860063. Use complete visible programs,
+the existing adjacent actual result/Step shell, and only captured current
+bytes/registers. A text distinction after 4.4's normal-data and guarded
+repair activities separates alignment, object bounds and accessibility;
+it is not a predicted fault or new experiment. The actual inaccessible-page
+investigation is a required later 11.7 activity, not accepted or retired by
+IV. No duplicate canonical route or old-route alias; preserve the approved
+objective mappings and technical fixtures in the ledger. Keep independent
+current-head chapter review and published replacement verification.
+
+For current Chapter IV named memory evidence (#86): use actual linked
+file-backed writable section, ELF symbol identity and explicit object size
+or conservative next-label/section-end bound, in addition to the actual
+paused byte capture. A zero-size assembly label does not declare the size
+of a semantic object: identify untyped or capped windows as linked byte
+windows, never count an adjacent labelled guard as part of an array. If
+the extent is ambiguous, withhold the named model and preserve the actual
+generic debugger readings. Do not infer edited bounds from starter source
+or use observation/window metadata to authorize execution memory accesses.

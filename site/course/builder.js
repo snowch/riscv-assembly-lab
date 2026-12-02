@@ -4,6 +4,7 @@ import { compileObject } from "./compiler.js";
 import { makeProgram } from "./model.js";
 import { readElf } from "./elf.js";
 import { inspectObjectBuild } from "./object-inspection.js";
+import { linkedDataWindows } from "./named-data-window.js";
 import { independentProgramId } from "./independent-program.js";
 export async function buildLesson(
   fragment,
@@ -76,6 +77,13 @@ export async function buildLesson(
       text[0]?.start ??
       0,
     hasDataSymbol: symbol("lesson_data") !== undefined,
+    // Current linked metadata for the named byte windows used by Chapter IV
+    // and its LD/ST reference. It never determines actual execution access.
+    ...(lesson.chapterFourMemory||lesson.memoryReference?{dataSymbols:linkedDataWindows(elf,[
+      ...(lesson.memoryReference?["lesson_data"]:[]),
+      ...(lesson.chapterFourMemory?.regions??[]).map(r=>r.name),
+      ...Object.values(lesson.chapterDrafts??{}).flatMap(d=>(d.memoryObservation?.regions??[]).map(r=>r.name)),
+    ])}:{}),
     messageAddress: symbol("message"),
     messageLength: symbol("message_length"),
     symbols: [...elf.symbols.values()]

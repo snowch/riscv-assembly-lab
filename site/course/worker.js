@@ -454,6 +454,7 @@ onmessage = async ({ data }) => {
       end: built.end,
       data: built.data,
       hasDataSymbol: built.hasDataSymbol,
+      ...(built.dataSymbols?{dataSymbols:built.dataSymbols}:{}),
     });
     await runtime.default({
       module_or_path: assets.modules.runtime,

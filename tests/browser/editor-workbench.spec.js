@@ -48,36 +48,28 @@ test("the visible editor supports highlighting, indentation, undo, find and focu
   await expect(page.locator("#source")).toHaveValue(challenge);
 });
 
-test("inspector tabs use keyboard navigation and preserve before/after memory", async ({
-  page,
-}) => {
-  await go(page, "loads-and-stores");
-  await openTools(page, "registers");
-  await page.getByRole("tab", { name: "Registers", exact: true }).focus();
+test("inspector tabs use keyboard navigation and preserve canonical actual memory", async ({page}) => {
+  await page.goto("/lessons/load-store-eight-bytes/");
+  await openTools(page,"registers");
+  await page.getByRole("tab",{name:"Registers",exact:true}).focus();
   await page.keyboard.press("ArrowRight");
-  await expect(
-    page.getByRole("tab", { name: "Memory", exact: true }),
-  ).toBeFocused();
+  await expect(page.getByRole("tab",{name:"Memory",exact:true})).toBeFocused();
   await expect(page.locator("#inspect-memory")).toBeVisible();
   await expect(page.locator("#inspect-registers")).not.toBeVisible();
-  await expect(page.locator("#memory-note")).toContainText("before execution");
   await page.keyboard.press("End");
-  await expect(
-    page.getByRole("tab", { name: "Projects", exact: true }),
-  ).toBeFocused();
+  await expect(page.getByRole("tab",{name:"Projects",exact:true})).toBeFocused();
   await page.keyboard.press("Home");
-  await expect(
-    page.getByRole("tab", { name: "Registers", exact: true }),
-  ).toBeFocused();
-  await page.getByRole("tab", { name: "Memory", exact: true }).click();
-  await page.locator("#run").click();
-  await expect(page.locator("#state-badge")).toHaveText("Finished", {
-    timeout: 45000,
-  });
-  await expect(page.locator("#inspect-memory")).toBeVisible();
-  await expect(page.locator("#memory-note")).toContainText("observed at 0x");
-  await page.locator("#memory-before").click();
-  await expect(page.locator("#memory-note")).toContainText("before execution");
+  await expect(page.getByRole("tab",{name:"Registers",exact:true})).toBeFocused();
+  await page.locator("#workspace-tools-toggle").click();
+  await page.locator("#debug").click();
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+  await expect(page.locator("#ldst-bytes .ldst-byte-value").nth(16)).toHaveText("00");
+  await page.locator("#step").click();
+  await page.locator("#step").click();
+  await expect(page.locator("#ldst-bytes .ldst-byte-value").nth(16)).toHaveText("88");
+  await page.locator("#ldst-last summary").click();
+  await expect(page.locator("#ldst-before")).toContainText("00");
+  await expect(page.locator("#ldst-after")).toContainText("88");
 });
 
 test("resizing and fullscreen preserve a paused machine and return focus", async ({

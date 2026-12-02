@@ -1,0 +1,25 @@
+.option norvc
+.data
+.balign 8
+bytes:
+    .byte 1,2,3,4,5,6,7,8
+    .byte 9,10,11,12,13,14,15,16
+    .byte 17,18,19,20,21,22,23,24
+.text
+.globl _start
+_start:
+    la t0, bytes
+    li t1, 4
+    li t2, -1
+    li t3, 0
+    li t5, 16
+    bltu t5, t1, inspect_result
+    add t4, t0, t1
+    andi t6, t4, 3
+    bne t6, x0, inspect_result
+    ld t2, 0(t4)
+    li t3, 1
+inspect_result:
+    li a0, 0
+    li a7, 2
+    ecall

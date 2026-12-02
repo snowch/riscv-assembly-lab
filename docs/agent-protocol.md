@@ -93,3 +93,15 @@ For Chapter III live encoding observations, the actual captured executed word re
 Chapter III 3.5 is the local object/linked reference candidate only. Pass actual optional objectInspection from the same successful worker build, never infer object or relocation records from the source; select unique actual mapped source rows by learner click/keyboard without changing source or CPU. Distinguish ET_REL section offsets, actual linked PC/word, calculated target and actual adjacent trace observation. Unsupported mapping is unavailable and generic linked state remains truthful. Exercise result checkpoint, exact export and stale/Stop/error clearing remain mandatory. No wider object/trace/model rollout until independent local reference review.
 
 For #70 3.6 use linked actual instruction bytes and actual paused integer operands for conceptual Fetch/Decode/Execute/Commit predictions. Model navigation is local state only. Actual step evidence requires consecutive pause identity plus worker trace; branch has no destination, never infer a step from PC alone. Unsupported/stale/build/stop/finish state must not present a live prediction. Local model and datapath reviews remain binding for any novel propagation beyond their independently accepted scoped uses.
+
+Completion-first #79/#73 7339860063: Chapter IV's canonical candidate uses
+the approved 4.1–4.9 shell, existing 2.11 early-zero follow-up and only the
+ten explicitly mapped superseded learner-route removals. Preserve source
+and technical regression cases as fixtures, not active aliases. The
+required actual inaccessible-page experiment is relocated to #104/11.7;
+4.4 retains genuine in-object alignment and guarded repair and the exact
+conceptual distinction, with no new fault-run UI or inferred accessibility.
+Keep that XI objective required and pending until its own qualification and
+independent acceptance. Final III predecessor integration, exact full CI,
+independent chapter review, guarded merge and actual published smoke remain
+binding; do not conflate candidate activation with accepted retirement.

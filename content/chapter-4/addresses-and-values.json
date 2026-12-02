@@ -1,0 +1,98 @@
+{
+  "id": "addresses-and-values",
+  "module": "chapter-4",
+  "title": "An address is not the value stored there",
+  "summary": "Compare the addresses of two data labels and the values loaded from those addresses.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "foldSource": true,
+  "before": [
+    "A label is a name for an address. The assembler and linker resolve first and second to locations in the executable. The .dword directive places an eight-byte value at each location; it is not an instruction the CPU executes. la loads the address into a register. LD reads eight bytes from the location whose address is in that register. The 0 in 0(t0) means zero additional bytes."
+  ],
+  "firstRun": "Leave Pause at before_load selected. Choose Start debugging. Compare the actual linked addresses with t0 and t1. Read t4: the two locations are eight bytes apart. Predict which registers change. Choose Step instruction twice, checking t2 after the first step and t3 after the second. Choose Continue to finish.",
+  "firstObservation": "At before_load, t0 and t1 are the actual addresses A and B; t4=8. After the first LD, t2=42; after the second, t3=-7. The addresses do not change. Before each load the destination is simply its actual prior register content, not a promised zero.",
+  "explanation": [
+    "The two data items occupy separate locations even if their values match.",
+    "la resolves an address, not the data at that address. No console output is expected."
+  ],
+  "experiment": {
+    "task": "Change .dword 42 to 99; observe t2=99. Set both declarations to 42; addresses remain eight bytes apart. Restore and change the second la to name first: both addresses are now A and t4=0, both loaded values 42.",
+    "hint": "Restore starter after each experiment and rebuild."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent repair",
+      "sourceFile": "addresses-and-values-exercise.s",
+      "task": "Repair only the second la. Edit both visible .dword declarations for each case and debug both loads. Confirm t0=A, t1=B, B=A+8.",
+      "hints": [
+        "la chooses an address, not data.",
+        "Make the second la name second."
+      ],
+      "caseColumns": [
+        "first",
+        "second",
+        "t2",
+        "t3",
+        "t4"
+      ],
+      "cases": [
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "8"
+        ],
+        [
+          "-1",
+          "1",
+          "-1",
+          "1",
+          "8"
+        ],
+        [
+          "17",
+          "-32",
+          "17",
+          "-32",
+          "8"
+        ],
+        [
+          "9223372036854775807",
+          "-9223372036854775808",
+          "9223372036854775807",
+          "-9223372036854775808",
+          "8"
+        ]
+      ]
+    }
+  },
+  "chapterStartBreakpoint": {
+    "instruction": "ld t2, 0(t0)",
+    "label": "Before load",
+    "includeResult": true
+  }
+}
