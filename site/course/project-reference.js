@@ -30,8 +30,10 @@ export function createProjectCallTracker(boundaries) {
     rows:()=>rows.map(r=>({...r})),
   };
 }
-export function projectReferenceMarkup(){
- return '<section id="number-observation" class="number-observation project-reference-observation" aria-labelledby="number-observation-heading"><h2 id="number-observation-heading">Actual linked project observations</h2><p id="project-observation-status" role="status">Run to result or Start debugging to observe the current project.</p><p id="project-result" hidden></p><details id="project-boundaries" hidden><summary>Actual call entries and returns</summary><ol id="project-boundary-rows"></ol><p>Each row is an observed worker pause, not an inferred C source line.</p></details><details id="project-artifacts" hidden><summary>Actual build commands, objects and linked instructions</summary><p>Every object comes from a visible project file. TinyCC does not provide reliable C line mappings in this build.</p><h3>Invocations</h3><pre id="project-commands" tabindex="0"></pre><h3>Objects and symbols</h3><pre id="project-objects" tabindex="0"></pre><h3>Actual pinned linker script (tool input)</h3><pre id="project-linker-script" tabindex="0"></pre><h3>Linked machine instructions</h3><pre id="project-disassembly" tabindex="0"></pre></details></section>';
+export function projectReferenceMarkup(lesson){
+ const explicit=Boolean(lesson?.projectDrafts?.explore?.buildOptions);
+ const controls=explicit?'<details id="project-build-details"><summary>Build options and artifact inspection</summary><p>RV64GC · LP64D. The editable linker script is <code id="project-script-name"></code> in the file list.</p><label><input id="project-assembler-relax" type="checkbox"> Assembler relaxation</label> <label><input id="project-linker-relax" type="checkbox"> Linker relaxation</label> <button id="project-options-restore" class="text-button" type="button">Restore build options</button><p>Secondary build-only actions do not run the CPU.</p><button id="project-assemble" type="button">Assemble objects only</button> <button id="project-link" type="button">Assemble and link only</button><p id="project-build-summary" role="status">No current artifacts.</p><details id="project-assembly-artifacts" hidden><summary>Actual object sections, symbols and relocations</summary><pre id="project-assembly-records" tabindex="0"></pre></details><details id="project-linked-artifacts" hidden><summary>Actual ELF header, sections and load segments</summary><pre id="project-linked-records" tabindex="0"></pre></details></details>':'';
+ return '<section id="number-observation" class="number-observation project-reference-observation" aria-labelledby="number-observation-heading"><h2 id="number-observation-heading">Actual linked project observations</h2><p id="project-observation-status" role="status">Run to result or Start debugging to observe the current project.</p><p id="project-result" hidden></p>'+controls+'<details id="project-boundaries" hidden><summary>Actual call entries and returns</summary><ol id="project-boundary-rows"></ol><p>Each row is an observed worker pause, not an inferred C source line.</p></details><details id="project-artifacts" hidden><summary>Actual build commands, objects and linked instructions</summary><p>Every object comes from a visible project file. TinyCC does not provide reliable C line mappings in this build.</p><h3>Invocations</h3><pre id="project-commands" tabindex="0"></pre><h3>Objects and symbols</h3><pre id="project-objects" tabindex="0"></pre><h3>Actual '+(explicit?"editable":"pinned")+' linker script (tool input)</h3><pre id="project-linker-script" tabindex="0"></pre><h3>Linked machine instructions</h3><pre id="project-disassembly" tabindex="0"></pre></details></section>';
 }
 export function mountProjectReference(root,lesson){
  const $=id=>root.querySelector("#"+id);let rendered=null;
@@ -40,6 +42,22 @@ export function mountProjectReference(root,lesson){
   if(view.context.id!==lesson.id)return;
   const cfg=lesson.projectDrafts?.[view.activity]??{};
   const valid=!view.stale&&view.build?.project&&view.badge!=="Error";
+  if($("project-build-summary")){
+   const assembly=!view.stale&&view.badge!=="Error"&&view.badge!=="Stopped"?view.projectAssembly:null;
+   const elf=valid?view.build.project.artifact?.elf:null;
+   $("project-assembly-artifacts").hidden=!assembly;
+   $("project-linked-artifacts").hidden=!elf;
+   const defined=s=>s.sectionIndex===0?"undefined":s.sectionName??"section "+s.sectionIndex;
+   const symbol=s=>s.name+" · binding "+s.binding+" · "+defined(s)+" · value "+s.value+" · size "+s.size;
+   const section=s=>s.name+" · type "+(s.type===8?"NOBITS (no initialized bytes)":s.type)+" · offset "+s.offset+" · size "+s.size;
+   set("project-build-summary",view.stale?"Files or options changed; earlier artifacts are not current.":assembly?assembly.objects.length+" actual assembled objects"+(elf?" · linked ELF "+elf.bytes+" bytes":" · no linked executable"):"No current artifacts.");
+   set("project-assembly-records",assembly?[
+    ...assembly.files.map(f=>f.name+" SHA-256 "+f.sha256),
+    ...assembly.commands.map(c=>c.tool+" "+c.args.join(" ")),
+    ...assembly.objects.map(o=>o.name+" · ET_REL type "+o.type+" · "+o.bytes+" bytes\nSHA-256 "+o.sha256+"\nSections\n"+o.sections.map(section).join("\n")+"\nSymbols\n"+o.symbols.map(symbol).join("\n")+"\nRelocations\n"+(o.relocations.length?o.relocations.map(r=>r.section+" + "+r.offset+" · "+r.typeName+" · "+r.symbol.name+" · addend "+r.addend).join("\n"):"No relocation records"))
+   ].join("\n\n"):"");
+   set("project-linked-records",elf?["ELF type "+elf.type+", class "+elf.elfClass+", machine "+elf.machine+", entry "+hex(elf.entry),"SHA-256 "+elf.sha256,"Sections",...elf.sections.map(s=>section(s)+" · linked address "+hex(s.address)),"Symbols",...elf.symbols.map(symbol),"Load segments",...elf.segments.map(s=>"Type "+s.type+" · flags "+s.flags+" · virtual address "+hex(s.vaddr)+" · file bytes "+s.filesz+" · memory bytes "+s.memsz)].join("\n"):"");
+  }
   $("project-artifacts").hidden=!valid;
   if(valid&&rendered!==view.build){
    rendered=view.build;
@@ -69,7 +87,7 @@ export function mountProjectReference(root,lesson){
   }));
   $("project-result").hidden=!current;
   if(!current){
-   set("project-result","");set("project-observation-status",view.stale?"Source changed; rebuild the complete project.":view.badge==="Error"?"Build or execution failed; see diagnostics.":view.badge==="Stopped"?"Stopped; live readings cleared.":view.badge==="Finished"?"Finished; live readings cleared.":"Run to result or Start debugging to observe the current project.");
+   set("project-result","");set("project-observation-status",view.stale?"Source changed; rebuild the complete project.":view.badge==="Error"?"Build or execution failed; see diagnostics.":view.badge==="Stopped"?"Stopped; live readings cleared.":view.badge==="Assembled"?"Actual objects assembled; no executable or CPU observation.":view.badge==="Linked"?"Actual linked executable; no CPU observation yet.":view.badge==="Finished"?"Finished; live readings cleared.":"Run to result or Start debugging to observe the current project.");
    renderLiveStepSummary();return;
   }
   const r=view.state.registers,checkpoint=view.build.symbols.find(s=>s.name==="inspect_result");

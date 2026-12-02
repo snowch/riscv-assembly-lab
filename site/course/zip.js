@@ -55,7 +55,7 @@ export function sourceZip(files) {
 // Read exactly the bounded, uncompressed source archives this writer emits.
 // Never extract to a filesystem; the caller validates the selected project's
 // filename set before replacing any draft.
-export async function readSourceZip(blob) {
+export async function readSourceZip(blob, { explicitProject = false } = {}) {
   if (!blob || blob.size < 22 || blob.size > 600000)
     throw new Error("Choose a source ZIP exported by this project (at most 600 KB).");
   const bytes = new Uint8Array(await blob.arrayBuffer()), v = new DataView(bytes.buffer);
@@ -64,7 +64,7 @@ export async function readSourceZip(blob) {
   if (u32(end)!==0x06054b50 || u16(end+4)||u16(end+6)||u16(end+20))
     throw new Error("Expected a plain exported source ZIP.");
   const count=u16(end+10), directory=u32(end+16);
-  if (count<2||count>8||u16(end+8)!==count||directory+u32(end+12)!==end)
+  if (count<(explicitProject?3:2)||count>(explicitProject?9:8)||u16(end+8)!==count||directory+u32(end+12)!==end)
     throw new Error("Invalid or unsupported source archive directory.");
   const decode=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}), files=Object.create(null);
   let p=0,d=directory;
@@ -77,9 +77,9 @@ export async function readSourceZip(blob) {
        d+46+n>end||u16(d+28)!==n||u32(d+20)!==size||u32(d+24)!==size||
        u32(d+16)!==u32(p+14))throw new Error("Invalid source archive entry.");
     const name=decode.decode(bytes.subarray(p+30,start));
-    if(!/^[a-zA-Z0-9_-]+\.[sc]$/.test(name)||Object.hasOwn(files,name)||
+    if(!(explicitProject ? (/^[a-zA-Z0-9_-]+\.(?:s|c|ld)$/.test(name)||name==="project-options.json") : /^[a-zA-Z0-9_-]+\.[sc]$/.test(name))||Object.hasOwn(files,name)||
        decode.decode(bytes.subarray(d+46,d+46+n))!==name)
-      throw new Error("Source filenames must be unique simple .s or .c names.");
+      throw new Error(explicitProject ? "Expected unique simple .s, .c, .ld files and project-options.json." : "Source filenames must be unique simple .s or .c names.");
     const data=bytes.subarray(start,finish);
     if(crc32(data)!==u32(p+14))throw new Error("Source archive checksum mismatch.");
     files[name]=decode.decode(data);

@@ -223,7 +223,7 @@ export async function linkProject(handle, settings = {}) {
   const allSymbols=[...elf.tables.values()].flat().filter(s=>s.name);
   const dataSymbols=allSymbols.filter(s=>{
     const section=elf.sections[s.section];
-    return section?.type===1&&(section.flags&3)===3&&s.value>=section.address&&s.value<section.address+section.size&&
+    return (section?.type===1||project.buildOptions&&section?.type===8)&&(section.flags&3)===3&&s.value>=section.address&&s.value<section.address+section.size&&
       allSymbols.filter(other=>other.name===s.name).length===1;
   }).map(s=>({name:s.name,address:s.value}));
   let artifact = null;

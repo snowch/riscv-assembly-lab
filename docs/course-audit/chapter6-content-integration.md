@@ -96,3 +96,37 @@ stale lifecycle, local 6.1/6.2 artifact UX reference, then approved remaining
 activities, genuine export/import/offline/cancel/viewports and canonical
 route/objective ledger. No route activation, broader runtime support,
 whole-chapter readiness or merge at this scoped backend checkpoint.
+
+## Local shared artifact reference integration (6.1 / 6.2 only)
+
+One common project editor now uses the shared backend and actual dedicated worker
+session. Named .ld files are editable in the same file picker and plain-text
+editor; GNU as and GNU ld relaxation choices are explicitly boolean, while
+the qualified RV64GC/LP64D profile is fixed. Each activity stores its own
+file drafts and option draft/restore history, and the current fingerprint
+includes all named files and options. Explicit ZIP export contains the exact
+file set plus project-options.json (schema/entry/typed options); the same
+existing bounded ZIP reader validates the full set before any draft changes.
+Fixed V projects retain their exact source-only archive shape. Named
+file:line diagnostics focus the actual corresponding file; object offsets
+are not presented as C/source-line mappings.
+
+Actual secondary Assemble objects only and link/relink actions use the same
+session and captured object handles, not a competing editor or VM. An
+assembled-only stage shows real ET_REL sections, symbols, relocation records
+and source/object digests, without a linked executable or CPU observation.
+The link-only stage adds actual ELF header/sections/segments/symbols and
+exact linked ELF download; no CPU observation. Run to result preserves
+the approved primary adjacent action. A same-session relink may preserve
+identical captured objects when only linker relaxation changes; any source
+or assembler setting change discards the capture. Stale artifacts cannot be
+represented as current. Actual local label addresses for writable NOBITS
+sections are included for explicit projects, without inferring memory extent.
+
+Local-only previews: COURSE_CHAPTER6_PREVIEW=1 npm run build:course creates
+only the two reference routes; default build removes those preview routes
+and restores the unchanged 89-route canonical catalogue. No wider rollout
+or independent approval claim. See docs/review-evidence/vi-artifact-reference
+for actual local browser observations. Full approved 6.1/6.2 reference
+decision, actual immutable/offline proof and Chapter VI 6.3–6.8 integration,
+coverage ledger and full exact-head independent acceptance are still required.

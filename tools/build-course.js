@@ -280,7 +280,42 @@ const projectReviewDir=new URL("lessons/"+projectReviewId+"/",root),projectRevie
   await mkdir(projectReviewDir,{recursive:true});await rm(projectReviewMarker,{force:true});
 }
 }
-const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive);
+// Bounded local 6.1/6.2 artifact reference; default release is unchanged
+// until independent composition acceptance. Every script is explicit source.
+const chapterSix=[];
+for(const id of ["directives-sections-symbols","object-unresolved-symbols"]){
+  const dir=new URL("lessons/"+id+"/",root);
+  if(process.env.COURSE_CHAPTER6_PREVIEW!=="1"){
+    await rm(dir,{recursive:true,force:true});
+    continue;
+  }
+  const sources=new URL("../content/chapter-6/",import.meta.url);
+  const lesson=JSON.parse(await readFile(new URL(id+".json",sources),"utf8"));
+  const script=await readFile(new URL("course/user.ld",root),"utf8");
+  lesson.projectReference=true;lesson.foldSource=false;lesson.chapterResultLabel="inspect_result";
+  // Keep the authored explanation and detailed instructions unchanged, but
+  // use existing compact introduction plus progressive detail for the reference.
+  lesson.explanation=[...lesson.before,lesson.firstRun,...lesson.explanation];
+  lesson.before=[lesson.summary];
+  lesson.firstRun="Run to result, or open Build options and artifact inspection.";
+  lesson.projectDrafts={};lesson.chapterDrafts={};
+  for(const [projectId,spec] of Object.entries(lesson.projects)){
+    for(const [draftKey,replacements] of [["explore",{}],...Object.entries(spec.drafts)]){
+      const key=projectId==="a"?draftKey:projectId+(draftKey==="explore"?"":"-"+draftKey);
+      const files=await Promise.all(spec.files.map(async name=>({name,source:await readFile(new URL(spec.folder+"/"+(replacements[name]??name),sources),"utf8")})));
+      files.push({name:"user.ld",source:script});
+      const buildOptions={...spec.options,linkerScript:"user.ld"};
+      lesson.projectDrafts[key]={entry:spec.entry,files,buildOptions,boundaries:[projectId==="triple"?"triple_value":"double_value"],dataLabels:["input","scratch"],results:["s1"]};
+      const starter=files.find(f=>f.name===spec.entry).source;
+      if(key==="explore"){lesson.starter=starter;continue;}
+      const title={exercise:"Repair the specified source",missing:"Missing symbol",local:"Local definition",triple:"Triple value"}[key]??key;
+      lesson.chapterDrafts[key]={title,starter,task:lesson.experiment.task,hint:lesson.experiment.hint,
+        ...(key==="exercise"&&id==="directives-sections-symbols"||key==="triple"?{cases:lesson.projectCases.rows,caseColumns:lesson.projectCases.columns,caseInstructions:"Edit the visible input, build and run to result. Compare actual s1."}:{})};
+    }
+  }
+  chapterSix.push(lesson);
+}
+const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix);
 function objectiveOverview(lesson, markup) {
   if(!Object.values(lesson.chapterDrafts??{}).some(d=>d.objectiveFollowup))return markup;
   const extra='<section id="objective-followup-readings" hidden aria-labelledby="objective-followup-heading"><h2 id="objective-followup-heading">Actual RV64 register readings</h2><p id="objective-followup-status" role="status">Choose Run to result to observe the current program.</p><table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody id="objective-followup-rows"></tbody></table><p id="objective-branch-trace" hidden></p></section>';
@@ -419,7 +454,7 @@ function validate() {
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive]) {
+for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive, ...chapterSix]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;
@@ -478,7 +513,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
     <p id="source-fold-status" role="status"></p>
    </section>` : independent ? independentSourceControls : "") + (numberReadings ? chapterSourceControls(lesson) : ""),
    sourceNotes: addReference ? addEncodingMarkup() : independent ? independentProgramHelp(lesson) : programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
-   overview: lesson.projectReference ? projectReferenceMarkup() : lesson.callStackReference ? callStackMarkup() : lesson.loopTrace ? loopDecodeMarkup(lesson) : lesson.fetchModel ? fetchModelMarkup(lesson.datapathModel,lesson.multicycleModel) : lesson.inspectObject ? pseudoLinkMarkup() : lesson.encodingMode ? encodingMarkup(lesson) : lesson.memoryReference ? loadStoreMarkup() : lesson.chapterFourMemory ? objectiveOverview(lesson,chapterFourMarkup(lesson)) : lesson.branchReference ? objectiveOverview(lesson,branchReferenceMarkup(lesson)) : numberReadings ? objectiveOverview(lesson,numberObservationMarkup(lesson)) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
+   overview: lesson.projectReference ? projectReferenceMarkup(lesson) : lesson.callStackReference ? callStackMarkup() : lesson.loopTrace ? loopDecodeMarkup(lesson) : lesson.fetchModel ? fetchModelMarkup(lesson.datapathModel,lesson.multicycleModel) : lesson.inspectObject ? pseudoLinkMarkup() : lesson.encodingMode ? encodingMarkup(lesson) : lesson.memoryReference ? loadStoreMarkup() : lesson.chapterFourMemory ? objectiveOverview(lesson,chapterFourMarkup(lesson)) : lesson.branchReference ? objectiveOverview(lesson,branchReferenceMarkup(lesson)) : numberReadings ? objectiveOverview(lesson,numberObservationMarkup(lesson)) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
     <h2 id="machine-state-heading">Processor and memory</h2>
     <p>This is a simplified machine model. The PC and register values come from the paused processor. Memory shows instruction addresses from the executable.</p>
     <div class="machine-state-grid">
