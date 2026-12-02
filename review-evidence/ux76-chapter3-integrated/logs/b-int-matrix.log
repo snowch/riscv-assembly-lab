@@ -1,0 +1,253 @@
+
+Running 100 tests using 2 workers
+
+(node:946068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:946067) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:946067) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:946068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓    1 [desktop] › tests/browser/chapter-navigation.spec.js:49:1 › Start follows all eight opening lessons, with the same compact menu and completion state (21.8s)
+  ✓    3 [desktop] › tests/browser/chapter-navigation.spec.js:101:1 › progress counts only catalogue IDs and refreshes across tabs (1.6s)
+  ✓    4 [desktop] › tests/browser/chapter-navigation.spec.js:118:1 › tab-only completion marks remain visible in the same menu when persistence fails (1.2s)
+FINAL_UNITS_OFFLINE {"multicycleAdd":12,"faultyLoopFirst":-4,"repairedLoop":12}
+  ✓    2 [desktop] › tests/browser/chapter3-final-units.spec.js:24:1 › 3.8 and 3.9 actual saved release offline model and trace (36.3s)
+OFFLINE_JOURNEY downloaded and disconnected
+OFFLINE_JOURNEY opening hello-world
+OFFLINE_JOURNEY opening meet-the-machine
+OFFLINE_JOURNEY opening source-to-machine
+OFFLINE_JOURNEY opening program-structure
+OFFLINE_JOURNEY opening add-inside-processor
+OFFLINE_JOURNEY opening focus-on-instructions
+OFFLINE_JOURNEY opening write-your-own-program
+OFFLINE_JOURNEY opening take-program-outside
+OFFLINE_JOURNEY read-bits
+OFFLINE_JOURNEY one-pattern-two-readings
+OFFLINE_JOURNEY add-subtract
+OFFLINE_JOURNEY selected result breakpoint true
+OFFLINE_JOURNEY clicked start Ready
+FINAL_UNIT_CANCEL /lessons/multi-cycle-execution/
+  ✓    6 [desktop] › tests/browser/chapter3-final-units.spec.js:66:3 › final units cancellation, folding and undo › cancel actual preparation and restart /lessons/multi-cycle-execution/ (19.9s)
+OFFLINE_JOURNEY carry-overflow
+OFFLINE_JOURNEY selected result breakpoint true
+OFFLINE_JOURNEY clicked start Ready
+FINAL_UNIT_CANCEL /lessons/independent-loop-decode/
+  ✓    7 [desktop] › tests/browser/chapter3-final-units.spec.js:66:3 › final units cancellation, folding and undo › cancel actual preparation and restart /lessons/independent-loop-decode/ (23.3s)
+OFFLINE_JOURNEY word-results
+IMPORTED_LOOP {"count":0,"increment":5,"result":20}
+  ✓    8 [desktop] › tests/browser/chapter3-final-units.spec.js:93:1 › 3.9 complete edited source download and actual imported Playground result (12.3s)
+OFFLINE_JOURNEY change-selected-bits
+CH3 {"route":"read-add-bits","viewport":{"width":360,"height":800,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":11},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":528},"actual":"Live machine step\n\nNext instruction at PC 0x10018 · addi a0,zero,0 · word 0x00000513\n\nExecuted: ADD at 0x10014 · word 0x006283b3\n\nActual t2 = 16\n\nThe current PC is now at ADDI. The captured ADD's bytes remain below.\n\nDetailed actual observations"}
+  ✓    9 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-add-bits 360 light (11.3s)
+OFFLINE_JOURNEY shift-and-sign
+OFFLINE_JOURNEY compare-same-bits
+CH3 {"route":"read-add-bits","viewport":{"width":360,"height":800,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":11},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":528},"actual":"Live machine step\n\nNext instruction at PC 0x10018 · addi a0,zero,0 · word 0x00000513\n\nExecuted: ADD at 0x10014 · word 0x006283b3\n\nActual t2 = 16\n\nThe current PC is now at ADDI. The captured ADD's bytes remain below.\n\nDetailed actual observations"}
+  ✓   10 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-add-bits 360 dark (11.9s)
+OFFLINE_JOURNEY branch-next-pc
+CH3 {"route":"read-add-bits","viewport":{"width":768,"height":1024,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":14},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":272},"actual":"Live machine step\n\nNext instruction at PC 0x10018 · addi a0,zero,0 · word 0x00000513\n\nExecuted: ADD at 0x10014 · word 0x006283b3\n\nActual t2 = 16\n\nThe current PC is now at ADDI. The captured ADD's bytes remain below.\n\nDetailed actual observations"}
+  ✓   11 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-add-bits 768 light (15.1s)
+OFFLINE_JOURNEY jump-next-pc
+CH3 {"route":"read-add-bits","viewport":{"width":768,"height":1024,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":14},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":272},"actual":"Live machine step\n\nNext instruction at PC 0x10018 · addi a0,zero,0 · word 0x00000513\n\nExecuted: ADD at 0x10014 · word 0x006283b3\n\nActual t2 = 16\n\nThe current PC is now at ADDI. The captured ADD's bytes remain below.\n\nDetailed actual observations"}
+  ✓   12 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-add-bits 768 dark (15.3s)
+OFFLINE_JOURNEY loop-sum
+CH3 {"route":"read-add-bits","viewport":{"width":1024,"height":900,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":14},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":22},"actual":"Live machine step\n\nNext instruction at PC 0x10018 · addi a0,zero,0 · word 0x00000513\n\nExecuted: ADD at 0x10014 · word 0x006283b3\n\nActual t2 = 16\n\nThe current PC is now at ADDI. The captured ADD's bytes remain below.\n\nDetailed actual observations"}
+  ✓   13 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-add-bits 1024 light (13.5s)
+OFFLINE_JOURNEY multiply-halves
+CH3 {"route":"read-add-bits","viewport":{"width":1024,"height":900,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":14},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":22},"actual":"Live machine step\n\nNext instruction at PC 0x10018 · addi a0,zero,0 · word 0x00000513\n\nExecuted: ADD at 0x10014 · word 0x006283b3\n\nActual t2 = 16\n\nThe current PC is now at ADDI. The captured ADD's bytes remain below.\n\nDetailed actual observations"}
+  ✓   14 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-add-bits 1024 dark (12.2s)
+OFFLINE_JOURNEY divide-and-remainder
+CH3 {"route":"read-add-bits","viewport":{"width":1440,"height":1000,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":14},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":0},"actual":"Live machine step\n\nNext instruction at PC 0x10018 · addi a0,zero,0 · word 0x00000513\n\nExecuted: ADD at 0x10014 · word 0x006283b3\n\nActual t2 = 16\n\nThe current PC is now at ADDI. The captured ADD's bytes remain below.\n\nDetailed actual observations"}
+  ✓   15 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-add-bits 1440 light (11.3s)
+OFFLINE_JOURNEY decimal-digit-counter
+CH3 {"route":"read-add-bits","viewport":{"width":1440,"height":1000,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":14},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":0},"actual":"Live machine step\n\nNext instruction at PC 0x10018 · addi a0,zero,0 · word 0x00000513\n\nExecuted: ADD at 0x10014 · word 0x006283b3\n\nActual t2 = 16\n\nThe current PC is now at ADDI. The captured ADD's bytes remain below.\n\nDetailed actual observations"}
+  ✓   16 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-add-bits 1440 dark (12.4s)
+CH3 {"route":"read-immediate-offsets","viewport":{"width":360,"height":800,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":11},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":528},"actual":"Live machine step\n\nNext instruction at PC 0x10010 · ld t2,-8(t0) · word 0xff82b383\n\nExecuted: ADDI at 0x1000c · word 0xffc00313\n\nActual t1 = -4\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   17 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-immediate-offsets 360 light (10.1s)
+CH3 {"route":"read-immediate-offsets","viewport":{"width":360,"height":800,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":11},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":528},"actual":"Live machine step\n\nNext instruction at PC 0x10010 · ld t2,-8(t0) · word 0xff82b383\n\nExecuted: ADDI at 0x1000c · word 0xffc00313\n\nActual t1 = -4\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   18 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-immediate-offsets 360 dark (10.0s)
+OFFLINE_JOURNEY addition
+  ✓    5 [desktop] › tests/browser/chapter-navigation.spec.js:136:1 › the saved release keeps the canonical chapter, navigation, and catalogue available offline (3.2m)
+CH3 {"route":"read-immediate-offsets","viewport":{"width":768,"height":1024,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":272},"actual":"Live machine step\n\nNext instruction at PC 0x10010 · ld t2,-8(t0) · word 0xff82b383\n\nExecuted: ADDI at 0x1000c · word 0xffc00313\n\nActual t1 = -4\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   19 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-immediate-offsets 768 light (14.3s)
+BRANCH_CANDIDATES {"taken":true,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+CH3 {"route":"read-immediate-offsets","viewport":{"width":768,"height":1024,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":272},"actual":"Live machine step\n\nNext instruction at PC 0x10010 · ld t2,-8(t0) · word 0xff82b383\n\nExecuted: ADDI at 0x1000c · word 0xffc00313\n\nActual t1 = -4\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   21 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-immediate-offsets 768 dark (11.3s)
+BRANCH_CANDIDATES {"taken":false,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+DATAPATH {"label":"360 light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"stacked","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   20 [desktop] › tests/browser/datapath-reference.spec.js:114:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 360 light (26.2s)
+CH3 {"route":"read-immediate-offsets","viewport":{"width":1024,"height":900,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":22},"actual":"Live machine step\n\nNext instruction at PC 0x10010 · ld t2,-8(t0) · word 0xff82b383\n\nExecuted: ADDI at 0x1000c · word 0xffc00313\n\nActual t1 = -4\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   22 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-immediate-offsets 1024 light (11.9s)
+BRANCH_CANDIDATES {"taken":true,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+CH3 {"route":"read-immediate-offsets","viewport":{"width":1024,"height":900,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":22},"actual":"Live machine step\n\nNext instruction at PC 0x10010 · ld t2,-8(t0) · word 0xff82b383\n\nExecuted: ADDI at 0x1000c · word 0xffc00313\n\nActual t1 = -4\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   24 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-immediate-offsets 1024 dark (10.2s)
+BRANCH_CANDIDATES {"taken":false,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+DATAPATH {"label":"360 dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"stacked","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   23 [desktop] › tests/browser/datapath-reference.spec.js:114:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 360 dark (22.8s)
+CH3 {"route":"read-immediate-offsets","viewport":{"width":1440,"height":1000,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":0},"actual":"Live machine step\n\nNext instruction at PC 0x10010 · ld t2,-8(t0) · word 0xff82b383\n\nExecuted: ADDI at 0x1000c · word 0xffc00313\n\nActual t1 = -4\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   25 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-immediate-offsets 1440 light (10.5s)
+BRANCH_CANDIDATES {"taken":true,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+CH3 {"route":"read-immediate-offsets","viewport":{"width":1440,"height":1000,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":0},"actual":"Live machine step\n\nNext instruction at PC 0x10010 · ld t2,-8(t0) · word 0xff82b383\n\nExecuted: ADDI at 0x1000c · word 0xffc00313\n\nActual t1 = -4\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   27 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-immediate-offsets 1440 dark (10.0s)
+BRANCH_CANDIDATES {"taken":false,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+DATAPATH {"label":"768 light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"wide","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   26 [desktop] › tests/browser/datapath-reference.spec.js:114:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 768 light (24.4s)
+CH3 {"route":"read-pc-relative-offsets","viewport":{"width":360,"height":800,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":9},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":553},"actual":"Live machine step\n\nNext instruction at PC 0x10020 · jal t2,10028 <inspect_result> · word 0x008003ef\n\nExecuted: BEQ at 0x10010 · word 0x00028863\n\nNo destination register; actual next PC 0x10020 (matches decoded target)\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   28 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-pc-relative-offsets 360 light (9.7s)
+BRANCH_CANDIDATES {"taken":true,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+CH3 {"route":"read-pc-relative-offsets","viewport":{"width":360,"height":800,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":9},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":553},"actual":"Live machine step\n\nNext instruction at PC 0x10020 · jal t2,10028 <inspect_result> · word 0x008003ef\n\nExecuted: BEQ at 0x10010 · word 0x00028863\n\nNo destination register; actual next PC 0x10020 (matches decoded target)\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   30 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-pc-relative-offsets 360 dark (8.2s)
+CH3 {"route":"read-pc-relative-offsets","viewport":{"width":768,"height":1024,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":272},"actual":"Live machine step\n\nNext instruction at PC 0x10020 · jal t2,10028 <inspect_result> · word 0x008003ef\n\nExecuted: BEQ at 0x10010 · word 0x00028863\n\nNo destination register; actual next PC 0x10020 (matches decoded target)\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+BRANCH_CANDIDATES {"taken":false,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+  ✓   31 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-pc-relative-offsets 768 light (7.7s)
+DATAPATH {"label":"768 dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"wide","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   29 [desktop] › tests/browser/datapath-reference.spec.js:114:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 768 dark (18.5s)
+CH3 {"route":"read-pc-relative-offsets","viewport":{"width":768,"height":1024,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":272},"actual":"Live machine step\n\nNext instruction at PC 0x10020 · jal t2,10028 <inspect_result> · word 0x008003ef\n\nExecuted: BEQ at 0x10010 · word 0x00028863\n\nNo destination register; actual next PC 0x10020 (matches decoded target)\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   32 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-pc-relative-offsets 768 dark (7.6s)
+BRANCH_CANDIDATES {"taken":true,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+CH3 {"route":"read-pc-relative-offsets","viewport":{"width":1024,"height":900,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":69},"actual":"Live machine step\n\nNext instruction at PC 0x10020 · jal t2,10028 <inspect_result> · word 0x008003ef\n\nExecuted: BEQ at 0x10010 · word 0x00028863\n\nNo destination register; actual next PC 0x10020 (matches decoded target)\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   34 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-pc-relative-offsets 1024 light (7.6s)
+BRANCH_CANDIDATES {"taken":false,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+DATAPATH {"label":"1024 light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"wide","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   33 [desktop] › tests/browser/datapath-reference.spec.js:114:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 1024 light (17.8s)
+CH3 {"route":"read-pc-relative-offsets","viewport":{"width":1024,"height":900,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":69},"actual":"Live machine step\n\nNext instruction at PC 0x10020 · jal t2,10028 <inspect_result> · word 0x008003ef\n\nExecuted: BEQ at 0x10010 · word 0x00028863\n\nNo destination register; actual next PC 0x10020 (matches decoded target)\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   35 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-pc-relative-offsets 1024 dark (8.5s)
+BRANCH_CANDIDATES {"taken":true,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+CH3 {"route":"read-pc-relative-offsets","viewport":{"width":1440,"height":1000,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":0},"actual":"Live machine step\n\nNext instruction at PC 0x10020 · jal t2,10028 <inspect_result> · word 0x008003ef\n\nExecuted: BEQ at 0x10010 · word 0x00028863\n\nNo destination register; actual next PC 0x10020 (matches decoded target)\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   37 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-pc-relative-offsets 1440 light (7.1s)
+BRANCH_CANDIDATES {"taken":false,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+DATAPATH {"label":"1024 dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"wide","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   36 [desktop] › tests/browser/datapath-reference.spec.js:114:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 1024 dark (17.8s)
+CH3 {"route":"read-pc-relative-offsets","viewport":{"width":1440,"height":1000,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":0},"actual":"Live machine step\n\nNext instruction at PC 0x10020 · jal t2,10028 <inspect_result> · word 0x008003ef\n\nExecuted: BEQ at 0x10010 · word 0x00028863\n\nNo destination register; actual next PC 0x10020 (matches decoded target)\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   38 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-pc-relative-offsets 1440 dark (8.3s)
+BRANCH_CANDIDATES {"taken":true,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+CH3 {"route":"read-upper-immediates","viewport":{"width":360,"height":800,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":8},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":587},"actual":"Live machine step\n\nNext instruction at PC 0x10014 · auipc t1,0x1 · word 0x00001317\n\nExecuted: LUI at 0x10010 · word 0x123462b7\n\nActual t0 = 305422336\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   40 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-upper-immediates 360 light (8.3s)
+CH3 {"route":"read-upper-immediates","viewport":{"width":360,"height":800,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":8},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":587},"actual":"Live machine step\n\nNext instruction at PC 0x10014 · auipc t1,0x1 · word 0x00001317\n\nExecuted: LUI at 0x10010 · word 0x123462b7\n\nActual t0 = 305422336\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   41 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-upper-immediates 360 dark (8.4s)
+BRANCH_CANDIDATES {"taken":false,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+DATAPATH {"label":"1440 light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"wide","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   39 [desktop] › tests/browser/datapath-reference.spec.js:114:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 1440 light (20.6s)
+CH3 {"route":"read-upper-immediates","viewport":{"width":768,"height":1024,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":272},"actual":"Live machine step\n\nNext instruction at PC 0x10014 · auipc t1,0x1 · word 0x00001317\n\nExecuted: LUI at 0x10010 · word 0x123462b7\n\nActual t0 = 305422336\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   42 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-upper-immediates 768 light (8.7s)
+BRANCH_CANDIDATES {"taken":true,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+CH3 {"route":"read-upper-immediates","viewport":{"width":768,"height":1024,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":272},"actual":"Live machine step\n\nNext instruction at PC 0x10014 · auipc t1,0x1 · word 0x00001317\n\nExecuted: LUI at 0x10010 · word 0x123462b7\n\nActual t0 = 305422336\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   44 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-upper-immediates 768 dark (11.7s)
+BRANCH_CANDIDATES {"taken":false,"pc":"0x10024","offset":12,"target":"0x10030","sequential":"0x10028","beforePause":3,"afterModel":3}
+DATAPATH {"label":"1440 dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"presentation":"wide","actualPC":"65576","beforePause":1,"afterModel":1,"afterStep":2}
+  ✓   43 [desktop] › tests/browser/datapath-reference.spec.js:114:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step 1440 dark (23.6s)
+CH3 {"route":"read-upper-immediates","viewport":{"width":1024,"height":900,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":22},"actual":"Live machine step\n\nNext instruction at PC 0x10014 · auipc t1,0x1 · word 0x00001317\n\nExecuted: LUI at 0x10010 · word 0x123462b7\n\nActual t0 = 305422336\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   45 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-upper-immediates 1024 light (9.7s)
+CH3 {"route":"read-upper-immediates","viewport":{"width":1024,"height":900,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":22},"actual":"Live machine step\n\nNext instruction at PC 0x10014 · auipc t1,0x1 · word 0x00001317\n\nExecuted: LUI at 0x10010 · word 0x123462b7\n\nActual t0 = 305422336\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   47 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-upper-immediates 1024 dark (7.3s)
+CH3 {"route":"read-upper-immediates","viewport":{"width":1440,"height":1000,"theme":"light"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":0},"actual":"Live machine step\n\nNext instruction at PC 0x10014 · auipc t1,0x1 · word 0x00001317\n\nExecuted: LUI at 0x10010 · word 0x123462b7\n\nActual t0 = 305422336\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   48 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-upper-immediates 1440 light (8.3s)
+  ✓   46 [desktop] › tests/browser/datapath-reference.spec.js:293:1 › 3.7 actual edited LD offsets, separate BNE repair, stale source and exact export (28.1s)
+CH3 {"route":"read-upper-immediates","viewport":{"width":1440,"height":1000,"theme":"dark"},"initial":{"header":41,"editor":360,"gap":0,"overflow":0,"lines":15},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0,"scrollY":0},"actual":"Live machine step\n\nNext instruction at PC 0x10014 · auipc t1,0x1 · word 0x00001317\n\nExecuted: LUI at 0x10010 · word 0x123462b7\n\nActual t0 = 305422336\n\nSelect an instruction field; it does not change the processor.\n\nDetailed actual observations"}
+  ✓   49 [desktop] › tests/browser/chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-upper-immediates 1440 dark (8.9s)
+  ✓   51 [desktop] › tests/browser/chapter3-reference.spec.js:137:1 › Editing current source clears both actual executed and next words (5.9s)
+  ✓   50 [desktop] › tests/browser/datapath-reference.spec.js:349:3 › 3.7 fresh preparation cancellation and undo with reduced motion › cancel actual preparation, step an edit, restore and undo without stale readings (14.0s)
+FETCH {"viewport":{"width":360,"height":800,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+  ✓   52 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 360 light (9.2s)
+FETCH {"viewport":{"width":360,"height":800,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+  ✓   54 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 360 dark (9.8s)
+  ✓   53 [desktop] › tests/browser/datapath-reference.spec.js:420:1 › 3.7 actual saved release steps offline with a non-file-backed data label (20.6s)
+FETCH {"viewport":{"width":768,"height":1024,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+  ✓   55 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 768 light (9.7s)
+FETCH {"viewport":{"width":768,"height":1024,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+  ✓   57 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 768 dark (9.0s)
+FETCH {"viewport":{"width":1024,"height":900,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+LOOP {"label":"360-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓   56 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 360-light (19.8s)
+  ✓   58 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 1024 light (9.0s)
+FETCH {"viewport":{"width":1024,"height":900,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+  ✓   60 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 1024 dark (10.2s)
+FETCH {"viewport":{"width":1440,"height":1000,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+  ✓   61 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 1440 light (8.2s)
+LOOP {"label":"360-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓   59 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 360-dark (20.6s)
+FETCH {"viewport":{"width":1440,"height":1000,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"result":"Actual t4 = 1 · actual next PC 0x10028"}
+  ✓   62 [desktop] › tests/browser/fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence 1440 dark (11.1s)
+LOOP {"label":"768-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓   63 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 768-light (20.0s)
+  ✓   64 [desktop] › tests/browser/fetch-reference.spec.js:46:1 › 3.6 actual edited fall-through and independent BNE repair (13.5s)
+LOOP {"label":"768-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓   65 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 768-dark (20.6s)
+  ✓   66 [desktop] › tests/browser/fetch-reference.spec.js:57:1 › 3.6 packaged offline actual stage prediction and Step (21.6s)
+  ✓   68 [desktop] › tests/browser/fetch-reference.spec.js:68:1 › 3.6 same-source folding and actual invalid/ambiguous selection never present stale model (14.0s)
+LOOP {"label":"1024-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓   67 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 1024-light (20.2s)
+FETCH_INVARIANCE {"elf":"deddad2714b1921c07d09b9862d3eeefd0a4b10bd1f2dd8d1e16c62ed6783fc8","pause":1,"afterModel":1,"afterStep":2,"breakpoints":["65556","65576"]}
+  ✓   69 [desktop] › tests/browser/fetch-reference.spec.js:97:1 › 3.6 model navigation leaves actual worker ELF, run revision, PC, registers and breakpoints unchanged (8.2s)
+FETCH_FRESH {"branch":"bne","input":[7,5,12],"sum":12,"t4":0,"addPC":"10014","branchPC":"1001c","resultPC":"10028","elf":"c36e2cd5bb746aa5473a5358743c4a649d75144738c695ab292acca7a7b90da6"}
+LOOP {"label":"1024-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓   70 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 1024-dark (19.3s)
+FETCH_FRESH {"branch":"bne","input":[7,4,12],"sum":11,"t4":1,"addPC":"10014","branchPC":"10024","resultPC":"10028","elf":"471e423dd3222ad501746dc3ff93d36df36807261faed0d77904f55709966d20"}
+FETCH_FRESH {"branch":"bne","input":[0,0,0],"sum":0,"t4":0,"addPC":"10014","branchPC":"1001c","resultPC":"10028","elf":"03e0fa00e44cc3f17d52488a23227f5ea51cc4a3322a7d46e6fe8b459df5fbe5"}
+FETCH_FRESH {"branch":"bne","input":[-4,2,-2],"sum":-2,"t4":0,"addPC":"10014","branchPC":"1001c","resultPC":"10028","elf":"e735b530153d6af9989021542966ebb5ccbd727a7d8492c55e9128b86473258e"}
+LOOP {"label":"1440-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓   72 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 1440-light (25.3s)
+FETCH_FRESH {"branch":"bne","input":[-4,2,-1],"sum":-2,"t4":1,"addPC":"10014","branchPC":"10024","resultPC":"10028","elf":"364c79bb79e7eeeb469ff0d666fb25457ae128555096aed0ceca03011a3ee968"}
+FETCH_FRESH {"branch":"bne","input":[2047,1,-2048],"sum":2048,"t4":1,"addPC":"10014","branchPC":"10024","resultPC":"10028","elf":"0a5e0df7f4f9b529c9d2814ea484387f588150f906ae7ff66063961c07038c97"}
+FETCH_FRESH {"branch":"bne","input":[-1,1,0],"sum":0,"t4":0,"addPC":"10014","branchPC":"1001c","resultPC":"10028","elf":"d692ede6c53287cd4f9e458bad10e0b45ce0184027245392e7a075950353b78c"}
+LOOP {"label":"1440-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"loop":"0x1000c","faulty":13,"repaired":13,"result":12}
+  ✓   73 [desktop] › tests/browser/independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces 1440-dark (22.1s)
+FETCH_FRESH {"branch":"beq","input":[7,5,12],"sum":12,"t4":1,"addPC":"10014","branchPC":"10024","resultPC":"10028","elf":"deddad2714b1921c07d09b9862d3eeefd0a4b10bd1f2dd8d1e16c62ed6783fc8"}
+FETCH_FRESH {"branch":"beq","input":[7,4,12],"sum":11,"t4":0,"addPC":"10014","branchPC":"1001c","resultPC":"10028","elf":"7531a42ce87b40bf4606b5919d83aeb2c3aec980af093166e2a8e7ce1351e650"}
+FETCH_FRESH {"branch":"beq","input":[0,0,0],"sum":0,"t4":1,"addPC":"10014","branchPC":"10024","resultPC":"10028","elf":"65415c482ec777676efa2e99bec2c221cf244926aab319a553886e1214e48d09"}
+FETCH_FRESH {"branch":"beq","input":[-4,2,-2],"sum":-2,"t4":1,"addPC":"10014","branchPC":"10024","resultPC":"10028","elf":"8769fbb667484073d99edb6aca5967c67161168490568d38d7707819fbdb4fc7"}
+FETCH_FRESH {"branch":"beq","input":[-4,2,-1],"sum":-2,"t4":0,"addPC":"10014","branchPC":"1001c","resultPC":"10028","elf":"b5bb3842e198ddbbd7211be28d6d4c57252261757c74a412d1f3ff1c00508d38"}
+FETCH_FRESH {"branch":"beq","input":[2047,1,-2048],"sum":2048,"t4":0,"addPC":"10014","branchPC":"1001c","resultPC":"10028","elf":"511d523272fbca2e3c7f59cde6c9e43d6c93f19ea84c7b91ff90e6e5a96f0ddb"}
+  ✓   71 [desktop] › tests/browser/fetch-reference.spec.js:116:1 › 3.6 all fresh independent BNE and unchanged BEQ variants execute actual register and PC paths (1.6m)
+  ✓   75 [desktop] › tests/browser/fetch-reference.spec.js:148:2 › 3.6 fresh preparation cancellation › Stop retires actual preparation, preserves newest complete source and fresh restart (7.1s)
+FETCH_RETURN {"width":360,"height":800,"theme":"light","keyboard":false,"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"pauseBefore":1,"pauseReturned":1,"pauseAfter":2,"pcAfter":"65560"}
+  ✓   76 [desktop] › tests/browser/fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 360 light (8.5s)
+FETCH_RETURN {"width":360,"height":800,"theme":"dark","keyboard":true,"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"pauseBefore":1,"pauseReturned":1,"pauseAfter":2,"pcAfter":"65560"}
+  ✓   77 [desktop] › tests/browser/fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 360 dark (11.0s)
+  ✓   74 [desktop] › tests/browser/independent-loop-reference.spec.js:222:1 › 3.9 actual Continue gaps, fresh results, diagnostics and independent drafts (1.1m)
+FETCH_RETURN {"width":768,"height":1024,"theme":"light","keyboard":false,"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"pauseBefore":1,"pauseReturned":1,"pauseAfter":2,"pcAfter":"65560"}
+  ✓   78 [desktop] › tests/browser/fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 768 light (8.4s)
+FETCH_RETURN {"width":768,"height":1024,"theme":"dark","keyboard":true,"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"pauseBefore":1,"pauseReturned":1,"pauseAfter":2,"pcAfter":"65560"}
+  ✓   80 [desktop] › tests/browser/fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 768 dark (10.1s)
+MULTICYCLE {"label":"360-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓   79 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 360-light (20.2s)
+PSEUDO {"viewport":{"width":360,"height":800,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actual":"Actual t0 = 2048 · t1 = 2048 · t2 = 0x11000 · ra = 0x1001c","call":"Last observed after this statement · pause 8 / PC 0x10028 — Actual ra = 0x1001c · actual next PC 0x10028"}
+  ✓   81 [desktop] › tests/browser/pseudo-link-reference.spec.js:19:29 › 3.5 actual linked LI LA CALL and object selection 360 light (9.1s)
+PSEUDO {"viewport":{"width":360,"height":800,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actual":"Actual t0 = 2048 · t1 = 2048 · t2 = 0x11000 · ra = 0x1001c","call":"Last observed after this statement · pause 8 / PC 0x10028 — Actual ra = 0x1001c · actual next PC 0x10028"}
+  ✓   83 [desktop] › tests/browser/pseudo-link-reference.spec.js:19:29 › 3.5 actual linked LI LA CALL and object selection 360 dark (8.1s)
+MULTICYCLE {"label":"360-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓   82 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 360-dark (15.3s)
+PSEUDO {"viewport":{"width":768,"height":1024,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actual":"Actual t0 = 2048 · t1 = 2048 · t2 = 0x11000 · ra = 0x1001c","call":"Last observed after this statement · pause 8 / PC 0x10028 — Actual ra = 0x1001c · actual next PC 0x10028"}
+  ✓   84 [desktop] › tests/browser/pseudo-link-reference.spec.js:19:29 › 3.5 actual linked LI LA CALL and object selection 768 light (9.6s)
+MULTICYCLE {"label":"768-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓   85 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 768-light (17.9s)
+PSEUDO {"viewport":{"width":768,"height":1024,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actual":"Actual t0 = 2048 · t1 = 2048 · t2 = 0x11000 · ra = 0x1001c","call":"Last observed after this statement · pause 8 / PC 0x10028 — Actual ra = 0x1001c · actual next PC 0x10028"}
+  ✓   86 [desktop] › tests/browser/pseudo-link-reference.spec.js:19:29 › 3.5 actual linked LI LA CALL and object selection 768 dark (11.2s)
+PSEUDO {"viewport":{"width":1024,"height":900,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actual":"Actual t0 = 2048 · t1 = 2048 · t2 = 0x11000 · ra = 0x1001c","call":"Last observed after this statement · pause 8 / PC 0x10028 — Actual ra = 0x1001c · actual next PC 0x10028"}
+  ✓   88 [desktop] › tests/browser/pseudo-link-reference.spec.js:19:29 › 3.5 actual linked LI LA CALL and object selection 1024 light (8.8s)
+MULTICYCLE {"label":"768-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓   87 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 768-dark (14.9s)
+PSEUDO {"viewport":{"width":1024,"height":900,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actual":"Actual t0 = 2048 · t1 = 2048 · t2 = 0x11000 · ra = 0x1001c","call":"Last observed after this statement · pause 8 / PC 0x10028 — Actual ra = 0x1001c · actual next PC 0x10028"}
+  ✓   89 [desktop] › tests/browser/pseudo-link-reference.spec.js:19:29 › 3.5 actual linked LI LA CALL and object selection 1024 dark (8.9s)
+PSEUDO {"viewport":{"width":1440,"height":1000,"theme":"light"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actual":"Actual t0 = 2048 · t1 = 2048 · t2 = 0x11000 · ra = 0x1001c","call":"Last observed after this statement · pause 8 / PC 0x10028 — Actual ra = 0x1001c · actual next PC 0x10028"}
+  ✓   91 [desktop] › tests/browser/pseudo-link-reference.spec.js:19:29 › 3.5 actual linked LI LA CALL and object selection 1440 light (8.6s)
+MULTICYCLE {"label":"1024-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓   90 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 1024-light (14.9s)
+PSEUDO {"viewport":{"width":1440,"height":1000,"theme":"dark"},"geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actual":"Actual t0 = 2048 · t1 = 2048 · t2 = 0x11000 · ra = 0x1001c","call":"Last observed after this statement · pause 8 / PC 0x10028 — Actual ra = 0x1001c · actual next PC 0x10028"}
+  ✓   92 [desktop] › tests/browser/pseudo-link-reference.spec.js:19:29 › 3.5 actual linked LI LA CALL and object selection 1440 dark (8.2s)
+  ✓   94 [desktop] › tests/browser/pseudo-link-reference.spec.js:69:1 › 3.5 repeated linked LA PC records a new actual pause identity (8.0s)
+MULTICYCLE {"label":"1024-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓   93 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 1024-dark (16.2s)
+MULTICYCLE {"label":"1440-light","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓   96 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 1440-light (14.9s)
+  ✓   95 [desktop] › tests/browser/pseudo-link-reference.spec.js:86:1 › 3.5 edited actual build, independent result, linker error and stale clearing (18.2s)
+  ✓   98 [desktop] › tests/browser/pseudo-link-reference.spec.js:105:1 › 3.5 unsupported source selection retains honest actual linked state (5.6s)
+MULTICYCLE {"label":"1440-dark","geometry":{"sourceActionGap":0,"feedbackGap":0,"overflow":0},"actualPC":"65588","modelCount":[4,5,3],"pauseBefore":1}
+  ✓   97 [desktop] › tests/browser/multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods 1440-dark (15.0s)
+  ✓   99 [desktop] › tests/browser/pseudo-link-reference.spec.js:109:1 › 3.5 saved release inspects actual object and linked words offline (16.2s)
+  ✓  100 [desktop] › tests/browser/multicycle-reference.spec.js:214:1 › 3.8 unknown edited memory, actual BNE drafts and source recovery (18.5s)
+
+  Slow test file: [desktop] › tests/browser/chapter3-reference.spec.js (5.6m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  100 passed (13.9m)

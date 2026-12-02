@@ -1,0 +1,13 @@
+# Accepted-main Chapter III integrated checkpoint
+
+Product SHA 58e5b22f8480084fadab5443c1aa88f048ea7714 on draft #71, exactly retargeted to the independently accepted #94 merge at main 607573215f69269adaf38b9ed37ee0d4fe2a34f2. Zero merge conflicts and zero generated diff: 91 canonical lessons, 19 modules, 370 verified files. Product diff from e6cb53c is the five accepted arithmetic/test files plus two Chapter III roadmap/integration documents.
+
+**No CHAPTER_READY claim:** independent local 3.8–3.9 review, full hosted CI, and the bounded 3.9 phone initial visibility finding remain. See [INITIAL-REVIEW.md](INITIAL-REVIEW.md) for exact measured finding, including actual screenshots and scripts. No visual gate waived on the strength of result screenshots or green CI.
+
+## Current exact integrated tests
+
+- 100/100 targeted Chromium cases passed in 13.9 min. The suite ran all nine direct viewport/action matrices, 72 actual width/theme cases. 360×800, 768×1024, 1024×900, 1440×1000 both light/dark: source/action gap 0 CSS px; action/feedback gap 0; horizontal overflow 0 in all 72. Actual edited source, real linked and paused worker observations, same-build state, model/actual distinction, diagnostics, stale, cancellation/undo, draft and transfer where specified. 3.1–3.4 initial geometry assertions passed; supplemental 3.5–3.9 initial captures find one bounded 3.9 phone layout issue in both themes, as stated above.
+- The actual saved-release canonical offline navigation journey passed all opening/II actions and all nine III links to Addition. 3.5–3.9 separate offline actual model/decoder checks passed, including both final units; independent edited source export/import produced actual Playground result 20. No novel model is presumed independent-approved.
+- Exact focused Node 56/56 passed. Eight independent QEMU suites pass 144 cases (15 ADD, 24 I/S, 16 B/J, 21 U, 12 pseudo, 16 fetch, 24 datapath, 16 independent loop, including expected wrong cases), plus 24 independent native object/linked comparisons. Native QEMU 10.0.13, actual tests use full authored bodies and explicit test-only Linux epilogue, not learner source modifications or hidden reporters.
+- Hosted full CI exact run 46775171917 remains in progress at handoff. Bundled editor/assets/generated course/full Node and independent QEMU steps have passed; full lesson corpus and browser stages pending.
+- Raw screenshots are unmodified original captures. Captured only current-execution timestamps since 00:01:35 UTC. Exact local source-site configuration used the same static serving and real packaged offline tests; runner intro acknowledged except new saved-release origins. Capture scripts for supplemental initial checks are included for reproducibility.
