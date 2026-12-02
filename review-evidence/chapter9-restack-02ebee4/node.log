@@ -1,0 +1,18 @@
+✔ compressed-mixed-width complete explicit source and scoped target manifest (92.754492ms)
+✔ zbb-bit-operations complete explicit source and scoped target manifest (64.756338ms)
+✔ vector-length complete explicit source and scoped target manifest (58.697975ms)
+✔ vector-load-add-store complete explicit source and scoped target manifest (55.350582ms)
+✔ vector-mask-strip-mining complete explicit source and scoped target manifest (49.290086ms)
+✔ scalar-vector-add complete explicit source and scoped target manifest (51.830246ms)
+✔ 9.1 actual mixed-width PC, source breakpoint boundaries and fresh outputs (11612.506063ms)
+✔ 9.1 actual invalid compressed immediate diagnostic and full-width repaired path (2898.817015ms)
+✔ nested lesson assets pin to one release and every recorded byte hash matches (22.641042ms)
+✔ publication keeps current root bytes canonical while retaining verified modern immutable releases (48.165699ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15265.156854
