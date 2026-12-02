@@ -60,6 +60,8 @@ jobs:
         run: node tools/check-datapath-reference.js
       - name: Check independent loop fixtures with QEMU
         run: node tools/check-independent-loop-reference.js
+      - name: Verify independent Chapter V complete bodies and ABI
+        run: node tests/fixtures/chapter5-qemu.mjs
       - name: Check every lesson and challenge corpus
         run: npm run test:course
       - run: npx playwright install --with-deps chromium
