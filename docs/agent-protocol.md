@@ -106,6 +106,17 @@ independent acceptance. Final III predecessor integration, exact full CI,
 independent chapter review, guarded merge and actual published smoke remain
 binding; do not conflate candidate activation with accepted retirement.
 
+Completion-first 2 December (#79/7338428092): finish one coherent integration
+batch per lane, reusing applicable independent exact-scope evidence. Do not
+produce new branches/checkpoints merely to repeat unchanged demonstrations.
+After the current exact candidate's full CI and implementation gates, mark
+non-draft and submit CHAPTER_READY/READY_FOR_REVIEW; independent architect alone
+owns guarded merge and publication acceptance. A retains one shared generator
+lane. Resolve mapped candidate route removals without legacy aliases; preserve
+the required unmerged VI/XIV objectives. Coordinated V integration uses the
+approved 5.6 adjacent project shell and existing generic debugger watches, not
+an invented memory panel; use current actual linked addresses and field offsets.
+
 ## P0 parallel verification (#128)
 
 The stable required hosted gate is **check**: deterministic build/assets/

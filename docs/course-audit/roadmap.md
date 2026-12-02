@@ -155,3 +155,19 @@ diagnostic is introduced in IV. Final predecessor III integration, exact
 independent review/CI, guarded merge and published replacement evidence
 remain required. Candidate activation is not publication or final retirement
 acceptance.
+
+### Completion-first Chapter V canonical candidate (2 December)
+
+#86 independently merged at main `8e2877d5`; its publication remains pending.
+Architect [7349042011](https://github.com/snowch/riscv-assembly-lab/pull/89#issuecomment-7349042011)
+permits coordinated current-base V integration. Reuse the independently approved
+5.6 project reference, and the accepted bounded 5.7 repair composition from
+[7349082464](https://github.com/snowch/riscv-assembly-lab/pull/89#issuecomment-7349082464).
+All eight V units activate together in the candidate; the explicit #81 objective
+map replaces nine old active learner routes, with technical fixtures retained.
+The required debug-return-address objective and C-loop/saturation routes remain
+active until their separately required XIV and VI outcomes are accepted.
+Current standalone Playground C function functionality retains an explicit
+independent example, without a link or alias to the retired lesson.
+Exact candidate tests, independent integrated acceptance, guarded merge and actual
+published smoke remain mandatory; no final acceptance is claimed here.

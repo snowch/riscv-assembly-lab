@@ -115,6 +115,8 @@ jobs:
         run: node tools/check-datapath-reference.js
       - name: Check independent loop fixtures with QEMU
         run: node tools/check-independent-loop-reference.js
+      - name: Verify independent Chapter V complete bodies and ABI
+        run: node tests/fixtures/chapter5-qemu.mjs
   corpus:
     name: Complete lesson and challenge corpus
     runs-on: ubuntu-24.04

@@ -1,0 +1,139 @@
+{
+  "id": "stats-library",
+  "module": "chapter-5",
+  "title": "Independent min/max/sum library",
+  "summary": "Implement a leaf routine in a separate explicit object and verify ABI and actual bounded memory outputs.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "a0",
+    "a1",
+    "a2",
+    "sp",
+    "ra",
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+  ],
+  "result": "s2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "a0",
+    "a1",
+    "a2",
+    "sp",
+    "ra",
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+  ],
+  "foldSource": true,
+  "before": [
+    "Implement a leaf function stats(a0=pointer,a1=count). Return sum in a0; the caller passes a2 pointing to three eight-byte outputs: minimum, maximum, count-valid flag. For count zero, write zero placeholders for min/max and flag0. For positive count, write actual signed min/max and flag1."
+  ],
+  "firstRun": "Open the two complete project sources; implement TODO in stats.s, then link both. Verify actual distinct return addresses, sums, output cells, unchanged guards, preserved sp and s registers.",
+  "firstObservation": "Reference starter result after attempt: s2=16,s3=7,s4=0,s1=99; out1[-3,12,1], out2[7,7,1]. The untouched TODO draft does not compute these values.",
+  "explanation": [
+    "Use modulo-2^64 sum; preserve sp and all s registers. Inputs count within the declared four-element array; no writes outside the three output cells for each call.",
+    "The explicit caller has two actual call sites and output objects. The test-only independent ABI caller initializes s0–s11 sentinels; it is not a hidden part of the learner project."
+  ],
+  "experiment": {
+    "task": "Implement from contract, then test diverse case rows including empty inputs and modulo wraparound. Confirm all outputs and guards via actual observations.",
+    "hint": "Use the signed comparisons from 4.5, bounds and leaf call convention already introduced."
+  },
+  "chapterDrafts": {},
+  "projects": {
+    "a": {
+      "title": "Independent stats implementation",
+      "folder": "stats-library",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "stats.s"
+      ],
+      "referenceReplacements": {
+        "stats.s": "stats-reference.s"
+      },
+      "referenceDisclosure": "Deliberate reveal after attempt only"
+    }
+  },
+  "projectCases": {
+    "columns": [
+      "Array",
+      "Count1",
+      "Count2",
+      "Sum1",
+      "Sum2",
+      "Out1",
+      "Out2"
+    ],
+    "rows": [
+      [
+        "9, 8, 7, 6",
+        "0",
+        "4",
+        "0",
+        "30",
+        "0, 0, 0",
+        "6, 9, 1"
+      ],
+      [
+        "-9, -2, -5, 0",
+        "3",
+        "1",
+        "-16",
+        "-9",
+        "-9, -2, 1",
+        "-9, -9, 1"
+      ],
+      [
+        "3, 3, 3, 3",
+        "4",
+        "2",
+        "12",
+        "6",
+        "3, 3, 1",
+        "3, 3, 1"
+      ],
+      [
+        "0, -1, 8, 0",
+        "2",
+        "3",
+        "-1",
+        "7",
+        "-1, 0, 1",
+        "-1, 8, 1"
+      ],
+      [
+        "9223372036854775807, 1, -1, 0",
+        "2",
+        "3",
+        "-9223372036854775808",
+        "9223372036854775807",
+        "1, 9223372036854775807, 1",
+        "-1, 9223372036854775807, 1"
+      ],
+      [
+        "1, 2, 3, 4",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0, 0, 0",
+        "0, 0, 0"
+      ]
+    ]
+  },
+  "integrationGate": "Actual technical separate-object toolchain tests are distinct from visible browser project editor/worker capability."
+}

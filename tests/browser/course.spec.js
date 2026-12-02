@@ -6,6 +6,8 @@ import {
   loadExercise,
   returnToExample,
   openTools,
+  openPlaygroundExample,
+  choosePlaygroundExample,
 } from "./editor-helpers.js";
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
@@ -135,7 +137,8 @@ test("canonical memory view preserves actual source and addressed byte observati
 test("C really compiles, exports complete source and reports source-line errors", async ({
   page,
 }) => {
-  await go(page, "c-return-values");
+  await openPlaygroundExample(page, "c-return-values");
+  const projectId=await page.locator("#project-picker").inputValue();
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished", {
     timeout: 45000,
@@ -146,11 +149,12 @@ test("C really compiles, exports complete source and reports source-line errors"
   await expect(page.locator("#compiled-source")).toHaveText(
     await page.locator("#source").inputValue(),
   );
-  await page.locator("#complete-program > summary").click();
+  await openTools(page,"program");
+  if(!await page.locator("#complete-program").evaluate(el=>el.open))await page.locator("#complete-program > summary").click();
   const pending = page.waitForEvent("download");
   await page.locator("#download-complete").click();
   const download = await pending;
-  expect(download.suggestedFilename()).toBe("c-return-values-complete.zip");
+  expect(download.suggestedFilename()).toBe(projectId+"-complete.zip");
   const bytes = await readFile(await download.path());
   const files = {};
   let offset = 0;
@@ -174,7 +178,7 @@ test("C really compiles, exports complete source and reports source-line errors"
   await expect(page.locator("#state-badge")).toHaveText("Error", {
     timeout: 30000,
   });
-  await expect(page.locator("#diagnostic-lines")).toContainText("lesson.c:2:");
+  await expect(page.locator("#diagnostic-lines")).toContainText("main.c:2:");
   await page.locator(".diagnostic-link").first().click();
   expect(await selectedSource(page)).toContain("missing_name");
   await expect(page.locator("#a0-decimal")).toHaveText("—");
@@ -320,11 +324,13 @@ test("compiler warnings and download failures remain visible, tab drafts survive
       throw new Error("blocked");
     };
   });
-  await go(page, "c-return-values");
+  await openPlaygroundExample(page, "c-return-values");
   const code = "long lesson(long a,long b){long *p=a;return a+b;}";
   await fillSource(page, code);
-  await loadExercise(page);
-  await returnToExample(page);
+  const projectId=await page.locator("#project-picker").inputValue();
+  await choosePlaygroundExample(page,"addition");
+  await openTools(page,"projects");
+  await page.locator("#project-picker").selectOption(projectId);
   await expect(page.locator("#source")).toHaveValue(code);
   await page.locator("#run").click();
   await page.locator("#runner-intro [data-continue]").click();
@@ -333,7 +339,8 @@ test("compiler warnings and download failures remain visible, tab drafts survive
   });
   await expect(page.locator("#diagnostic-lines")).toContainText("warning:");
   await page.route("**/course/user.ld", (route) => route.abort());
-  await page.locator("#complete-program > summary").click();
+  await openTools(page,"program");
+  if(!await page.locator("#complete-program").evaluate(el=>el.open))await page.locator("#complete-program > summary").click();
   await page.locator("#download-complete").click();
   await expect(page.locator("#run-status")).toContainText("Could not download");
 });

@@ -1,3 +1,5 @@
+import { projectReferenceMarkup } from "../site/course/project-reference.js";
+import { callStackMarkup } from "../site/course/call-stack-observation.js";
 import { chapterFourMarkup } from "../site/course/chapter4-observation.js";
 import { loadStoreMarkup } from "../site/course/ldst-observation.js";
 import { fetchModelMarkup } from "./fetch-markup.js";
@@ -10,7 +12,7 @@ import { scratchMarkup, scratchPracticeMarkup, chapterSourceControls, numberObse
 import { addReferenceMarkup, addEncodingMarkup } from "./add-reference-markup.js";
 // Copyright © 2026 Christopher Snow
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
-import { loadPublishedLegacyLessons, chapterFourRetiredLessons, MODULES, REFERENCES } from "./course-data.js";
+import { loadPublishedLegacyLessons, chapterFourRetiredLessons, chapterFiveRetiredLessons, loadLessons, MODULES, REFERENCES } from "./course-data.js";
 import { writeReference } from "./reference-data.js";
 import {
   workbenchMarkup,
@@ -172,10 +174,113 @@ for(const [id,unit,cfg] of iv) {
 }
 // No aliases or duplicate active routes. Only the ten explicitly mapped superseded
 // learner pages are removed; source/case records remain available as fixtures.
-for(const id of Object.keys(chapterFourRetiredLessons)) await rm(new URL("lessons/"+id+"/",root),{recursive:true,force:true});
+for(const id of Object.keys({...chapterFourRetiredLessons,...chapterFiveRetiredLessons})) await rm(new URL("lessons/"+id+"/",root),{recursive:true,force:true});
 await writeReference(lessons);
 const publishedModules=MODULES.filter(module=>lessons.some(lesson=>lesson.module===module.id));
-const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour);
+const chapterFive = [];
+for (const id of ["leaf-call","argument-return-convention","stack-frame","nested-call-repair","stack-arguments-recursion"]) {
+  const dir = new URL("lessons/"+id+"/",root), marker=new URL(".local-callstack-review",dir);
+  {
+    const sourceDir=new URL("../content/chapter-5/",import.meta.url);
+    const lesson=JSON.parse(await readFile(new URL(id+".json",sourceDir),"utf8"));
+    lesson.starter=await readFile(new URL(id+".s",sourceDir),"utf8");
+    for(const draft of Object.values(lesson.chapterDrafts))
+      draft.starter=await readFile(new URL(draft.sourceFile,sourceDir),"utf8");
+    chapterFive.push(lesson);await mkdir(dir,{recursive:true});await rm(marker,{force:true});
+  }
+}
+for(const projectReviewId of ["c-assembly-interoperability","aggregate-layout-abi","stats-library"]){
+const projectReviewDir=new URL("lessons/"+projectReviewId+"/",root),projectReviewMarker=new URL(".local-project-review",projectReviewDir);
+{
+  const sourceDir=new URL("../content/chapter-5/",import.meta.url);
+  const lesson=JSON.parse(await readFile(new URL(projectReviewId+".json",sourceDir),"utf8"));
+  lesson.projectReference=true;lesson.foldSource=false;lesson.chapterResultLabel="inspect_result";
+  lesson.projectDrafts={};lesson.chapterDrafts={};
+  if(projectReviewId==="c-assembly-interoperability"){
+  lesson.chapterExploreLabel="C calls assembly";
+  const labels={a:"C calls assembly",b:"Assembly calls C"};
+  for(const [id,project] of Object.entries(lesson.projects)){
+    for(const exercise of [false,true]){
+      const key=id==="a"&&!exercise?"explore":exercise?"repair-"+id:"project-"+id;
+      const files=await Promise.all(project.files.map(async name=>({name,source:await readFile(new URL(project.folder+"/"+(exercise?project.exerciseReplacements?.[name]??name:name),sourceDir),"utf8")})));
+      lesson.projectDrafts[key]={entry:project.entry,files,boundaries:id==="a"?["c_calculate","asm_add"]:["c_add"]};
+      if(key==="explore"){lesson.starter=files.find(f=>f.name===project.entry).source;continue;}
+      lesson.chapterDrafts[key]={title:exercise?"Repair · "+labels[id]:labels[id],starter:files.find(f=>f.name===project.entry).source,
+        task:exercise?"Repair the specified subtract in the named source file, then compare actual s1 with the fresh case table.": "Open every explicit source file, build the complete project and observe actual call entry/return and s1.",
+        ...(exercise?{cases:lesson.projectCases.rows,caseColumns:lesson.projectCases.columns,caseInstructions:"Edit the actual inputs in start.s; edit the faulty function in its own source file. Run to result and compare s1.",hint:"The result should be twice the sum. Use the actual linked call observations."}:{})};
+    }
+  }
+  for(const name of ["clamp","affine"]){
+    const folder="followup-objectives/"+name+"/";
+    const spec=JSON.parse(await readFile(new URL(folder+"cases.json",sourceDir),"utf8"));
+    const affine=name==="affine";
+    for(const repair of [false,true]){
+      const key=repair?name+"-repair":name;
+      const files=await Promise.all((repair?spec.repairFiles:spec.files).map(async f=>({name:f.path,source:await readFile(new URL(folder+f.sourceFile,sourceDir),"utf8")})));
+      lesson.projectDrafts[key]={entry:spec.entry,files,boundaries:[name],results:spec.results,entryRegisters:spec.inputs,returnRegisters:["a0"],checkSaved:true,
+        ...(affine?{unsignedResults:["s1"],hexResults:["s1"],unsignedBoundaryRegisters:["a0","a1"],hexReturnRegisters:["a0"]}:{})};
+      lesson.chapterDrafts[key]={starter:files.find(f=>f.name===spec.entry).source,projectSecondary:true,
+        title:(repair?"Repair · ":"")+(affine?"Unsigned affine wrap":"Signed clamp"),
+        task:spec.copy+" "+(repair?spec.repairTask:spec.task)+" "+spec.contract,
+        cases:spec.cases,caseColumns:[...spec.inputs,...spec.results],
+        caseInstructions:"Edit the visible input lines in start.s. Run to result, compare the actual s1 reading, and inspect the actual linked C function and call entry/return. "+(affine?"Read the unsigned decimal and hexadecimal returned bits.":"Inspect the compiler's signed comparison and selection; its instruction choice may vary."),
+        hint:spec.repairTask};
+    }
+  }
+  }else{
+    const project=lesson.projects.a,aggregate=projectReviewId==="aggregate-layout-abi";
+    lesson.chapterExploreLabel=aggregate?"Aggregate layout and ABI":"Your independent stats implementation";
+    const boundaries=aggregate?["record_score","record_layout","pair_shift","memset"]:["stats"];
+    const config={
+      boundaries,results:aggregate?["s1","s2","s3","s4"]:["s2","s3","s4","s1"],
+      returnRegisters:["a0"],
+      ...(aggregate?{returnRegistersByFunction:{pair_shift:["a0","a1"]},entryRegistersByFunction:{record_score:["a0"],record_layout:[],pair_shift:["a0","a1"]}}:{}),
+      entryRegisters:aggregate?["a0","a1","a2"]:["a0","a1","a2"],checkSaved:true,
+      dataLabels:aggregate?["record"]:["array","out1","out2","guard_left","guard_right"],
+    };
+    const addDraft=async(key,replacements,desc)=>{
+      const files=await Promise.all(project.files.map(async name=>({name,source:await readFile(new URL(project.folder+"/"+(replacements?.[name]??name),sourceDir),"utf8")})));
+      lesson.projectDrafts[key]={entry:project.entry,files,...config};
+      const starter=files.find(f=>f.name===project.entry).source;
+      if(key==="explore"){lesson.starter=starter;return;}
+      lesson.chapterDrafts[key]={starter,...desc};
+    };
+    await addDraft("explore",null);
+    const memoryCopy=aggregate?"Open Actual build commands, objects and linked instructions, then Objects and symbols. In Tools → Debugger, select Program memory base. Byte offset = linked record label address minus Program memory base + field offset. Watch tag at offset 0 (1 byte), reading at offset 4 (4 bytes), total at offset 8 (8 bytes); inspect padding at offsets 1–3 separately.":"Open Actual build commands, objects and linked instructions, then Objects and symbols. In Tools → Debugger, select Program memory base. Byte offset = linked label address minus Program memory base + field offset. Watch three eight-byte cells at offsets 0, 8, 16 in each named output and one eight-byte cell at offset 0 in each guard. Compare actual observations.";
+    if(aggregate){
+      await addDraft("repair-a",project.exerciseReplacements,{title:"Repair the aggregate project",task:lesson.experiment.task+" "+memoryCopy,
+        cases:lesson.projectCases.rows,caseColumns:lesson.projectCases.columns,caseInstructions:"Edit the five specified input declarations in start.s, then repair record.c. Run to result and compare actual s1–s4. "+memoryCopy,hint:lesson.experiment.hint});
+      for(const name of ["weighted","narrow"]){
+        const folder="followup-objectives/"+name+"/";
+        const spec=JSON.parse(await readFile(new URL(folder+"cases.json",sourceDir),"utf8"));
+        for(const repair of [false,true]){
+          const key=repair?name+"-repair":name;
+          const files=await Promise.all((repair?spec.repairFiles:spec.files).map(async f=>({name:f.path,source:await readFile(new URL(folder+f.sourceFile,sourceDir),"utf8")})));
+          const labels=name==="weighted"?["values"]:[];
+          lesson.projectDrafts[key]={entry:spec.entry,files,boundaries:[name],results:spec.results,unsignedResults:spec.results,
+            entryRegisters:["a0"],returnRegisters:["a0"],unsignedBoundaryRegisters:["a0"],checkSaved:true,dataLabels:labels};
+          lesson.chapterDrafts[key]={starter:files.find(f=>f.name===spec.entry).source,
+            title:(repair?"Repair · ":"")+(name==="weighted"?"Weighted unsigned array":"Narrowing to an unsigned byte"),
+            task:spec.copy+" "+(repair?spec.repairTask:spec.task)+" "+spec.contract,
+            cases:spec.cases,caseColumns:[...spec.inputs,...spec.results],
+            caseInstructions:"Edit the explicitly named inputs in stand-alone start.s, Run to result, compare actual unsigned s1, then use the existing linked instruction and actual call readings. "+(name==="weighted"?"Use linked values label and Program memory base for three eight-byte watches within the declared array.":""),
+            hint:spec.repairTask};
+        }
+      }
+    }else{
+      lesson.projectAttemptGatedReference="reference";
+      await addDraft("reference",project.referenceReplacements,{title:"Separate reference after your attempt",buttonLabel:"Open separate reference draft",
+        task:"Review this complete implementation after your own actual attempt. It is a separate draft. "+lesson.experiment.task+" "+memoryCopy,
+        cases:lesson.projectCases.rows,caseColumns:lesson.projectCases.columns,caseInstructions:"Edit only the visible allocated array and in-range counts, Run to result and compare the actual output cells and guards. "+memoryCopy,hint:lesson.experiment.hint});
+      lesson.workedCases=undefined;
+    }
+    lesson.firstRun+=" "+memoryCopy;
+  }
+  chapterFive.push(lesson);
+  await mkdir(projectReviewDir,{recursive:true});await rm(projectReviewMarker,{force:true});
+}
+}
+const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive);
 function objectiveOverview(lesson, markup) {
   if(!Object.values(lesson.chapterDrafts??{}).some(d=>d.objectiveFollowup))return markup;
   const extra='<section id="objective-followup-readings" hidden aria-labelledby="objective-followup-heading"><h2 id="objective-followup-heading">Actual RV64 register readings</h2><p id="objective-followup-status" role="status">Choose Run to result to observe the current program.</p><table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody id="objective-followup-rows"></tbody></table><p id="objective-branch-trace" hidden></p></section>';
@@ -314,7 +419,7 @@ function validate() {
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour]) {
+for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;
@@ -328,6 +433,8 @@ for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo
   if(lesson.id==="read-bits")lesson.referenceShell="result";
   if(lesson.id==="one-pattern-two-readings"){lesson.referenceShell="step";lesson.referenceStart="step";}
   if(lesson.arithmeticMode){lesson.referenceShell=lesson.arithmeticMode==="digit-counter"?"result":"step";lesson.referenceStart="debug";}
+  if(lesson.projectReference){lesson.referenceShell="result";lesson.referenceStart="run";}
+  if(lesson.callStackReference){lesson.referenceShell=lesson.id==="nested-call-repair"?"step":"result";lesson.referenceStart=lesson.referenceShell==="step"?"debug":"run";}
   if(lesson.chapterFourMemory){lesson.referenceShell=lesson.chapterStartBreakpoint?.startInExample!==false&&lesson.chapterStartBreakpoint?"step":"result";lesson.referenceStart=lesson.referenceShell==="step"?"debug":"run";}
   if(addReference){lesson.referenceShell="step";lesson.referenceStart="debug";}
   if(machine || instructionLesson || focus){lesson.referenceShell="step";lesson.referenceStart="step";}
@@ -360,7 +467,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
    identity: toolCopy.identity,
    liveSummary: lesson.loopTrace ? loopTraceLiveMarkup() : lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : openingReference ? liveStepSummaryMarkup(openingReference) : "",
    feedback: toolCopy.lessonFeedback,
-   sourceControls: (focus || numberReadings ? `<section id="source-folding" aria-label="Source folding">
+   sourceControls: (focus || numberReadings&&!lesson.projectReference ? `<section id="source-folding" aria-label="Source folding">
     <button type="button" id="focus-source" aria-pressed="false" aria-controls="source-editor">Focus on instructions</button>
     <div class="source-fold-regions" role="group" aria-label="Source regions">
       <button type="button" id="fold-entry" aria-expanded="true" aria-controls="source-editor">Fold entry and setup</button>
@@ -371,7 +478,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
     <p id="source-fold-status" role="status"></p>
    </section>` : independent ? independentSourceControls : "") + (numberReadings ? chapterSourceControls(lesson) : ""),
    sourceNotes: addReference ? addEncodingMarkup() : independent ? independentProgramHelp(lesson) : programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
-   overview: lesson.loopTrace ? loopDecodeMarkup(lesson) : lesson.fetchModel ? fetchModelMarkup(lesson.datapathModel,lesson.multicycleModel) : lesson.inspectObject ? pseudoLinkMarkup() : lesson.encodingMode ? encodingMarkup(lesson) : lesson.memoryReference ? loadStoreMarkup() : lesson.chapterFourMemory ? objectiveOverview(lesson,chapterFourMarkup(lesson)) : lesson.branchReference ? objectiveOverview(lesson,branchReferenceMarkup(lesson)) : numberReadings ? objectiveOverview(lesson,numberObservationMarkup(lesson)) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
+   overview: lesson.projectReference ? projectReferenceMarkup() : lesson.callStackReference ? callStackMarkup() : lesson.loopTrace ? loopDecodeMarkup(lesson) : lesson.fetchModel ? fetchModelMarkup(lesson.datapathModel,lesson.multicycleModel) : lesson.inspectObject ? pseudoLinkMarkup() : lesson.encodingMode ? encodingMarkup(lesson) : lesson.memoryReference ? loadStoreMarkup() : lesson.chapterFourMemory ? objectiveOverview(lesson,chapterFourMarkup(lesson)) : lesson.branchReference ? objectiveOverview(lesson,branchReferenceMarkup(lesson)) : numberReadings ? objectiveOverview(lesson,numberObservationMarkup(lesson)) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
     <h2 id="machine-state-heading">Processor and memory</h2>
     <p>This is a simplified machine model. The PC and register values come from the paused processor. Memory shows instruction addresses from the executable.</p>
     <div class="machine-state-grid">
@@ -439,7 +546,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
  ${`<section id="experiment" class="next-step"><div><h2>Change it and run again</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}
  ${lesson.workedCases ? `<section class="next-step" id="arithmetic-worked-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.workedCases.columns,lesson.workedCases.rows,lesson.loopLabel?"Expected sums":lesson.branchReference?"Expected branch paths and readings":lesson.arithmeticMode==="jump"?"Expected jump results":lesson.chapterFourMemory?"Expected memory and register readings":"Expected arithmetic readings",lesson.chapterFourMemory&&lesson.workedCases.columns.length>5?"chapter4-wide":lesson.arithmeticMode)}</div></section>` : ""}
  ${lesson.followups?.map((item,index)=>`<section class="next-step" id="arithmetic-followup-${index+1}"><div><h2>${inline(item.title)}</h2><p>${inline(item.task)}</p><details><summary>A hint</summary><p>${inline(item.hint)}</p></details><p><a href="#workbench">Return to the code workbench</a></p></div></section>`).join("")??""}
- ${numberReadings ? (lesson.algorithmHints || lesson.chapterFourMemory ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "") + Object.entries(lesson.chapterDrafts).filter(([,d])=>d.objectiveFollowup).map(([key])=>numberPracticeMarkup(lesson,key)).join("")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
+ ${numberReadings ? (lesson.algorithmHints || lesson.chapterFourMemory || lesson.callStackReference || lesson.projectReference ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "") + Object.entries(lesson.chapterDrafts).filter(([,d])=>d.objectiveFollowup).map(([key])=>numberPracticeMarkup(lesson,key)).join("")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
  ${lesson.afterActivities ? `<section class="lesson-explanation" id="after-activities"><h2>Alignment, bounds and accessibility</h2>${paragraphs(lesson.afterActivities)}</section>` : ""}${lesson.bootTransfer ? `<section id="boot-transfer" class="lesson-explanation">
  <h2>Boot in QEMU</h2>
  <p>${inline(lesson.bootTransfer.qemuIntro)}</p>
@@ -462,7 +569,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
     document(lesson.title, body, {
       composition,
       styles:
-        numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[]), ...(lesson.encodingMode?["../../course/encoding.css"]:[]), ...(lesson.inspectObject?["../../course/pseudo-link.css"]:[]), ...(lesson.fetchModel?["../../course/fetch-observation.css"]:[]), ...(lesson.datapathModel?["../../course/datapath-observation.css"]:[]), ...(lesson.multicycleModel?["../../course/multicycle-observation.css"]:[]), ...((lesson.memoryReference||lesson.chapterFourMemory)?["../../course/ldst-reference.css"]:[]), ...(lesson.loopTrace?["../../course/loop-decode-observation.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css", "../../course/reference-workbench.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css", "../../course/reference-workbench.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css", "../../course/reference-workbench.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/reference-workbench.css"] : machine ? ["../../course/machine-state.css", "../../course/reference-workbench.css"] : lesson.id === "addition-wraps"
+        numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[]), ...(lesson.encodingMode?["../../course/encoding.css"]:[]), ...(lesson.inspectObject?["../../course/pseudo-link.css"]:[]), ...(lesson.fetchModel?["../../course/fetch-observation.css"]:[]), ...(lesson.datapathModel?["../../course/datapath-observation.css"]:[]), ...(lesson.multicycleModel?["../../course/multicycle-observation.css"]:[]), ...((lesson.memoryReference||lesson.chapterFourMemory)?["../../course/ldst-reference.css"]:[]), ...(lesson.callStackReference?["../../course/call-stack-reference.css"]:[]), ...(lesson.projectReference?["../../course/project-reference.css"]:[]), ...(lesson.loopTrace?["../../course/loop-decode-observation.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css", "../../course/reference-workbench.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css", "../../course/reference-workbench.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css", "../../course/reference-workbench.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/reference-workbench.css"] : machine ? ["../../course/machine-state.css", "../../course/reference-workbench.css"] : lesson.id === "addition-wraps"
           ? ["../../course/counter-wrap.css"]
           : lesson.id === "riscv-and-arm"
             ? ["../../course/transfer-guide.css"]
@@ -581,17 +688,19 @@ const { fromLesson, newProject, projectContext } =
   await import("../site/playground/projects.js");
 const defaultProject = newProject("asm", "Register addition");
 defaultProject.id = "default-project";
+const independentCExample = (await loadLessons()).find(lesson=>lesson.id==="c-return-values");
 const examples = [
   "addition",
   "array-indexing",
-  "stack-frames",
+  "stack-frame",
   "c-return-values",
   "system-calls",
   "boot-trip-computer",
 ].map((id) => {
-  const lesson = [...lessons,...chapterFour].find((l) => l.id === id);
+  const lesson = id==="c-return-values" ? independentCExample : [...lessons,...chapterFour,...chapterFive].find((l) => l.id === id);
   const project = fromLesson(lesson, lesson.starter);
   project.id = "example-" + id;
+  if(id==="c-return-values")delete project.origin;
   return project;
 });
 const completeExample = newProject("program", "Hello World");
