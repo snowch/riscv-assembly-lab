@@ -1,0 +1,22 @@
+
+Running 2 tests using 1 worker
+
+[1A[2K(node:1333586) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1333586) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/2] [desktop] › tests/browser/published-chapter4-integrated.spec.js:404:1 › Chapter IV actual public saved release edited source replay offline
+[1A[2K[desktop] › tests/browser/published-chapter4-integrated.spec.js:404:1 › Chapter IV actual public saved release edited source replay offline
+PUBLISHED_CHAPTER4_RELEASE {"commit":"eb377774e03ae0fbad54211fc44bfc124274ddc1","id":"93c72dd1472b3f3d737fe86f66121232147b5eda9949ec899feba5deb134bd10","files":373}
+
+[1A[2K[2/2] [desktop] › tests/browser/published-chapter4-integrated.spec.js:442:1 › 4.5 approved widened unsigned secondary actual edited result
+[1A[2K[desktop] › tests/browser/published-chapter4-integrated.spec.js:442:1 › 4.5 approved widened unsigned secondary actual edited result
+PUBLISHED_CHAPTER4_RELEASE {"commit":"eb377774e03ae0fbad54211fc44bfc124274ddc1","id":"93c72dd1472b3f3d737fe86f66121232147b5eda9949ec899feba5deb134bd10","files":373}
+
+[1A[2KPUBLISHED_IV_WIDENED {"unsignedSelected":"4294967295","count":8,"total":"34359738360"}
+
+[1A[2K  2 passed (1.1m)
