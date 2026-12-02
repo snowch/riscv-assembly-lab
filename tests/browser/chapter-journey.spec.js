@@ -16,8 +16,8 @@ const stepInstruction = async (page, field, value) => {
   await expect(field).toHaveText(String(value));
 };
 const openResult = async (page, value) => {
-  await page.locator("#independent-breakpoint").check();
-  await page.locator("#debug").click();
+  if (!(await page.locator("#run").isVisible())) await openTools(page,"debugger");
+  await page.locator("#run").click();
   await expect(page.locator("#instruction-observation")).toContainText("Paused at inspect_result", {timeout:45000});
   await expect(register(page,"t2")).toHaveText(String(value));
   await expect(page.locator(".cm-execution-line")).toContainText("addi a0, x0, 0");
@@ -163,7 +163,11 @@ test("first-time Chapter I journey runs complete programs, repairs source and tr
     await expect(page.locator("#step")).toHaveText("Step instruction",{timeout:45000});
     await stepInstruction(page,register(page,"t0"),4096);
     const pc=await register(page,"pc").textContent();
+    // Individual fold controls are in Tools; use the real visible keyboard target.
+    await openTools(page,"setup");
+    await expect(page.locator("#fold-entry")).toBeVisible();
     await page.locator("#fold-entry").press("Space");
+    await page.getByRole("button",{name:"Tools",exact:true}).click();
     await expect(register(page,"pc")).toHaveText(pc);
     await expect(source(page)).toHaveValue(full);
     for(const [name,value] of [["t0",4097],["t1",5],["t2",4102]])await stepInstruction(page,register(page,name),value);

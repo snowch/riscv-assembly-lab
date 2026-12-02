@@ -57,7 +57,7 @@ test("2.1 scratch notation toggles do not change the genuine program; separate e
   await expect(field(page,"t2","hex")).toHaveText("—");
   await debug(page);
   await expect(field(page,"t2","hex")).toHaveText("0x000000000000010f");
-  await page.locator('#chapter-draft-controls [data-chapter-draft="exercise"]').click();
+  await page.locator('#chapter-exercise [data-chapter-draft="exercise"]').click();
   await expect(source(page)).toHaveValue(/addi t0, x0, 0x2f/);
   await expect(field(page,"t2","hex")).toHaveText("—");
   const exercise=await source(page).inputValue();
@@ -68,7 +68,7 @@ test("2.1 scratch notation toggles do not change the genuine program; separate e
   await expect(source(page)).toHaveValue(starter.replace("0x2a","0xff"));
   await page.reload();
   await expect(source(page)).toHaveValue(starter.replace("0x2a","0xff"));
-  await page.locator('#chapter-draft-controls [data-chapter-draft="exercise"]').click();
+  await page.locator('#chapter-exercise [data-chapter-draft="exercise"]').click();
   await expect(source(page)).toHaveValue(exercise.replace("t0, 10","t0, 0x10"));
 });
 test("2.2 model stages, actual 64-bit signed readings, comparison and independent exercise",async({page},info)=>{
@@ -94,7 +94,7 @@ test("2.2 model stages, actual 64-bit signed readings, comparison and independen
   await expect(field(page,"t2","unsigned")).toHaveText("18446744073709551611");
   await expect(page.locator("#number-disassembly")).toContainText(/xori\s+t1,t0,-1/);
   await evidence(page,"signed",info);
-  await page.locator('#chapter-draft-controls [data-chapter-draft="comparison"]').click();
+  await page.locator('#chapter-comparison [data-chapter-draft="comparison"]').click();
   const compare=await source(page).inputValue();
   await expect(compare).toContain("0xfb");
   await debug(page);
@@ -113,7 +113,7 @@ test("2.2 model stages, actual 64-bit signed readings, comparison and independen
   await expect(source(page)).toHaveValue(starter);
   await page.locator("#focus-source").click();
   await expect(page.locator("#focus-source")).toHaveAttribute("aria-pressed","false");
-  await page.locator('#chapter-draft-controls [data-chapter-draft="exercise"]').click();
+  await page.locator('#chapter-exercise [data-chapter-draft="exercise"]').click();
   const exercise=await source(page).inputValue();
   await debug(page);
   await expect(field(page,"t2","signed")).toHaveText("-6");

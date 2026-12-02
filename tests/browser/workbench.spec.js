@@ -2,6 +2,8 @@ import { setTheme } from "./theme-control.js";
 import { fillSource, selectedSource } from "./editor-helpers.js";
 import { test, expect } from "@playwright/test";
 
+test.use({serviceWorkers:"block"});
+
 test("Hello World can undo restoring the starter after reload", async ({
   page,
 }) => {
@@ -158,9 +160,10 @@ test("asset failure preserves the earlier genuine result and edited source, then
   await fillSource(page, edited);
   const requested = Promise.withResolvers();
   const release = Promise.withResolvers();
-  // The complete-program linker script is loaded in the execution worker.
-  // SharedWorker tool downloads are tested with a real failing host elsewhere.
-  await page.route("**/user.ld", async (route) => {
+  // The common runner retains prepared linker assets; fail the actual fresh
+  // execution worker request instead of waiting for an already cached asset.
+  const workerRequest = /\/course\/worker\.js(?:\?.*)?$/;
+  await page.route(workerRequest, async (route) => {
     requested.resolve();
     await release.promise;
     return route.fulfill({ status: 503, body: "Unavailable" });
@@ -185,7 +188,7 @@ test("asset failure preserves the earlier genuine result and edited source, then
   await page.keyboard.press("Escape");
   await expect(page.locator("#runtime-recovery-dialog")).toBeHidden();
   await expect(page.locator("#run")).toBeFocused();
-  await page.unroute("**/user.ld");
+  await page.unroute(workerRequest);
   await page.locator("#run").click();
   await expect(page.locator("#run")).toBeEnabled({ timeout: 45000 });
   await expect(page.locator("#state-badge")).toHaveText("Finished", {
