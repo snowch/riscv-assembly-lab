@@ -1,0 +1,11 @@
+LDST_FORMAT {"base":"0x11000","bytes":[8,7,6,5,4,3,2,1,136,119,102,85,68,51,34,17,0,0,0,0,0,0,0,0],"ld":"0x10008","sd":"0x1000c","loadableBytesIdentical":true}
+✔ 4.2 separate editable declarations preserve linked data, instructions and addresses (131.340124ms)
+✔ 4.2 actual LD/SD steps, source and guard, signed offsets and fresh values (41922.949875ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42393.321735

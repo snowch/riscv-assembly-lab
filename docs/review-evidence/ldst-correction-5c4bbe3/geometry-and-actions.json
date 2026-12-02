@@ -1,0 +1,1428 @@
+{
+  "LDST_BEFORE_ACTION": [
+    {
+      "capture": "360-light-edited",
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 800
+      }
+    },
+    {
+      "capture": "360-light-starter",
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 800
+      }
+    },
+    {
+      "capture": "360-dark-edited",
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 800
+      }
+    },
+    {
+      "capture": "360-dark-starter",
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 800
+      }
+    },
+    {
+      "capture": "768-light-edited",
+      "geometry": {
+        "editorTop": 392.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 761.9375,
+        "primaryBottom": 801.9375,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 1024
+      }
+    },
+    {
+      "capture": "768-light-starter",
+      "geometry": {
+        "editorTop": 372.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 741.9375,
+        "primaryBottom": 781.9375,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 1024
+      }
+    },
+    {
+      "capture": "768-dark-edited",
+      "geometry": {
+        "editorTop": 392.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 761.9375,
+        "primaryBottom": 801.9375,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 1024
+      }
+    },
+    {
+      "capture": "768-dark-starter",
+      "geometry": {
+        "editorTop": 372.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 741.9375,
+        "primaryBottom": 781.9375,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 1024
+      }
+    },
+    {
+      "capture": "1024-light-edited",
+      "geometry": {
+        "editorTop": 319.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 688.5625,
+        "primaryBottom": 728.5625,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 900
+      }
+    },
+    {
+      "capture": "1024-light-starter",
+      "geometry": {
+        "editorTop": 225.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 594.5625,
+        "primaryBottom": 634.5625,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 900
+      }
+    },
+    {
+      "capture": "1024-dark-edited",
+      "geometry": {
+        "editorTop": 319.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 688.5625,
+        "primaryBottom": 728.5625,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 900
+      }
+    },
+    {
+      "capture": "1024-dark-starter",
+      "geometry": {
+        "editorTop": 225.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 594.5625,
+        "primaryBottom": 634.5625,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 900
+      }
+    },
+    {
+      "capture": "1440-light-edited",
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 1000
+      }
+    },
+    {
+      "capture": "1440-light-starter",
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 1000
+      }
+    },
+    {
+      "capture": "1440-dark-edited",
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 1000
+      }
+    },
+    {
+      "capture": "1440-dark-starter",
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 1000
+      }
+    }
+  ],
+  "LDST_AFTER_LD": [
+    {
+      "capture": "360-light-edited",
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 745.03125,
+        "destinationBottom": 768.875,
+        "editorVisible": 360,
+        "view": 800
+      }
+    },
+    {
+      "capture": "360-light-starter",
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 745.03125,
+        "destinationBottom": 768.875,
+        "editorVisible": 360,
+        "view": 800
+      }
+    },
+    {
+      "capture": "360-dark-edited",
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 745.03125,
+        "destinationBottom": 768.875,
+        "editorVisible": 360,
+        "view": 800
+      }
+    },
+    {
+      "capture": "360-dark-starter",
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 745.03125,
+        "destinationBottom": 768.875,
+        "editorVisible": 360,
+        "view": 800
+      }
+    },
+    {
+      "capture": "768-light-edited",
+      "geometry": {
+        "editorTop": 372.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 741.9375,
+        "primaryBottom": 781.9375,
+        "destinationTop": 991.65625,
+        "destinationBottom": 1015.5,
+        "editorVisible": 360,
+        "view": 1024
+      }
+    },
+    {
+      "capture": "768-light-starter",
+      "geometry": {
+        "editorTop": 372.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 741.9375,
+        "primaryBottom": 781.9375,
+        "destinationTop": 991.65625,
+        "destinationBottom": 1015.5,
+        "editorVisible": 360,
+        "view": 1024
+      }
+    },
+    {
+      "capture": "768-dark-edited",
+      "geometry": {
+        "editorTop": 372.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 741.9375,
+        "primaryBottom": 781.9375,
+        "destinationTop": 991.65625,
+        "destinationBottom": 1015.5,
+        "editorVisible": 360,
+        "view": 1024
+      }
+    },
+    {
+      "capture": "768-dark-starter",
+      "geometry": {
+        "editorTop": 372.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 741.9375,
+        "primaryBottom": 781.9375,
+        "destinationTop": 991.65625,
+        "destinationBottom": 1015.5,
+        "editorVisible": 360,
+        "view": 1024
+      }
+    },
+    {
+      "capture": "1024-light-edited",
+      "geometry": {
+        "editorTop": 225.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 594.5625,
+        "primaryBottom": 634.5625,
+        "destinationTop": 868.125,
+        "destinationBottom": 891.96875,
+        "editorVisible": 360,
+        "view": 900
+      }
+    },
+    {
+      "capture": "1024-light-starter",
+      "geometry": {
+        "editorTop": 225.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 594.5625,
+        "primaryBottom": 634.5625,
+        "destinationTop": 868.125,
+        "destinationBottom": 891.96875,
+        "editorVisible": 360,
+        "view": 900
+      }
+    },
+    {
+      "capture": "1024-dark-edited",
+      "geometry": {
+        "editorTop": 225.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 594.5625,
+        "primaryBottom": 634.5625,
+        "destinationTop": 868.125,
+        "destinationBottom": 891.96875,
+        "editorVisible": 360,
+        "view": 900
+      }
+    },
+    {
+      "capture": "1024-dark-starter",
+      "geometry": {
+        "editorTop": 225.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 594.5625,
+        "primaryBottom": 634.5625,
+        "destinationTop": 868.125,
+        "destinationBottom": 891.96875,
+        "editorVisible": 360,
+        "view": 900
+      }
+    },
+    {
+      "capture": "1440-light-edited",
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 944.609375,
+        "destinationBottom": 968.453125,
+        "editorVisible": 360,
+        "view": 1000
+      }
+    },
+    {
+      "capture": "1440-light-starter",
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 944.609375,
+        "destinationBottom": 968.453125,
+        "editorVisible": 360,
+        "view": 1000
+      }
+    },
+    {
+      "capture": "1440-dark-edited",
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 944.609375,
+        "destinationBottom": 968.453125,
+        "editorVisible": 360,
+        "view": 1000
+      }
+    },
+    {
+      "capture": "1440-dark-starter",
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 944.609375,
+        "destinationBottom": 968.453125,
+        "editorVisible": 360,
+        "view": 1000
+      }
+    }
+  ],
+  "LDST_AFTER_SD": [
+    {
+      "capture": "360-light-edited",
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 697.34375,
+        "destinationBottom": 745.03125,
+        "editorVisible": 360,
+        "view": 800
+      }
+    },
+    {
+      "capture": "360-light-starter",
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 697.34375,
+        "destinationBottom": 745.03125,
+        "editorVisible": 360,
+        "view": 800
+      }
+    },
+    {
+      "capture": "360-dark-edited",
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 697.34375,
+        "destinationBottom": 745.03125,
+        "editorVisible": 360,
+        "view": 800
+      }
+    },
+    {
+      "capture": "360-dark-starter",
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 697.34375,
+        "destinationBottom": 745.03125,
+        "editorVisible": 360,
+        "view": 800
+      }
+    },
+    {
+      "capture": "768-light-edited",
+      "geometry": {
+        "editorTop": 372.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 741.9375,
+        "primaryBottom": 781.9375,
+        "destinationTop": 967.8125,
+        "destinationBottom": 991.65625,
+        "editorVisible": 360,
+        "view": 1024
+      }
+    },
+    {
+      "capture": "768-light-starter",
+      "geometry": {
+        "editorTop": 372.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 741.9375,
+        "primaryBottom": 781.9375,
+        "destinationTop": 967.8125,
+        "destinationBottom": 991.65625,
+        "editorVisible": 360,
+        "view": 1024
+      }
+    },
+    {
+      "capture": "768-dark-edited",
+      "geometry": {
+        "editorTop": 372.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 741.9375,
+        "primaryBottom": 781.9375,
+        "destinationTop": 967.8125,
+        "destinationBottom": 991.65625,
+        "editorVisible": 360,
+        "view": 1024
+      }
+    },
+    {
+      "capture": "768-dark-starter",
+      "geometry": {
+        "editorTop": 372.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 741.9375,
+        "primaryBottom": 781.9375,
+        "destinationTop": 967.8125,
+        "destinationBottom": 991.65625,
+        "editorVisible": 360,
+        "view": 1024
+      }
+    },
+    {
+      "capture": "1024-light-edited",
+      "geometry": {
+        "editorTop": 225.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 594.5625,
+        "primaryBottom": 634.5625,
+        "destinationTop": 820.4375,
+        "destinationBottom": 844.28125,
+        "editorVisible": 360,
+        "view": 900
+      }
+    },
+    {
+      "capture": "1024-light-starter",
+      "geometry": {
+        "editorTop": 225.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 594.5625,
+        "primaryBottom": 634.5625,
+        "destinationTop": 820.4375,
+        "destinationBottom": 844.28125,
+        "editorVisible": 360,
+        "view": 900
+      }
+    },
+    {
+      "capture": "1024-dark-edited",
+      "geometry": {
+        "editorTop": 225.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 594.5625,
+        "primaryBottom": 634.5625,
+        "destinationTop": 820.4375,
+        "destinationBottom": 844.28125,
+        "editorVisible": 360,
+        "view": 900
+      }
+    },
+    {
+      "capture": "1024-dark-starter",
+      "geometry": {
+        "editorTop": 225.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 594.5625,
+        "primaryBottom": 634.5625,
+        "destinationTop": 820.4375,
+        "destinationBottom": 844.28125,
+        "editorVisible": 360,
+        "view": 900
+      }
+    },
+    {
+      "capture": "1440-light-edited",
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 920.765625,
+        "destinationBottom": 944.609375,
+        "editorVisible": 360,
+        "view": 1000
+      }
+    },
+    {
+      "capture": "1440-light-starter",
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 920.765625,
+        "destinationBottom": 944.609375,
+        "editorVisible": 360,
+        "view": 1000
+      }
+    },
+    {
+      "capture": "1440-dark-edited",
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 920.765625,
+        "destinationBottom": 944.609375,
+        "editorVisible": 360,
+        "view": 1000
+      }
+    },
+    {
+      "capture": "1440-dark-starter",
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 920.765625,
+        "destinationBottom": 944.609375,
+        "editorVisible": 360,
+        "view": 1000
+      }
+    }
+  ],
+  "LDST_EDITED_VIEW": [
+    {
+      "width": 360,
+      "height": 800,
+      "theme": "light",
+      "literal": {
+        "literal": "0x1122334455667788",
+        "left": 158.515625,
+        "right": 331.34375,
+        "top": 577.546875,
+        "bottom": 595.546875,
+        "editorLeft": 15,
+        "editorRight": 345,
+        "editorTop": 447.546875,
+        "editorBottom": 807.546875,
+        "viewport": 360,
+        "height": 800,
+        "scrollLeft": 0
+      },
+      "editedLiteral": {
+        "literal": "0xff",
+        "left": 158.515625,
+        "right": 196.921875,
+        "top": 577.546875,
+        "bottom": 595.546875,
+        "editorLeft": 15,
+        "editorRight": 345,
+        "editorTop": 447.546875,
+        "editorBottom": 807.546875,
+        "viewport": 360,
+        "height": 800,
+        "scrollLeft": 0
+      },
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 697.34375,
+        "destinationBottom": 745.03125,
+        "editorVisible": 360,
+        "view": 800
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x00000000000000ff\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: ff 00 00 00 00 00 00 00\n\nDetailed actual observations"
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "theme": "dark",
+      "literal": {
+        "literal": "0x1122334455667788",
+        "left": 158.515625,
+        "right": 331.34375,
+        "top": 577.546875,
+        "bottom": 595.546875,
+        "editorLeft": 15,
+        "editorRight": 345,
+        "editorTop": 447.546875,
+        "editorBottom": 807.546875,
+        "viewport": 360,
+        "height": 800,
+        "scrollLeft": 0
+      },
+      "editedLiteral": {
+        "literal": "0xff",
+        "left": 158.515625,
+        "right": 196.921875,
+        "top": 577.546875,
+        "bottom": 595.546875,
+        "editorLeft": 15,
+        "editorRight": 345,
+        "editorTop": 447.546875,
+        "editorBottom": 807.546875,
+        "viewport": 360,
+        "height": 800,
+        "scrollLeft": 0
+      },
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 697.34375,
+        "destinationBottom": 745.03125,
+        "editorVisible": 360,
+        "view": 800
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x00000000000000ff\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: ff 00 00 00 00 00 00 00\n\nDetailed actual observations"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "literal": {
+        "literal": "0x1122334455667788",
+        "left": 152.84375,
+        "right": 308.296875,
+        "top": 523.9375,
+        "bottom": 539.9375,
+        "editorLeft": 18,
+        "editorRight": 750,
+        "editorTop": 392.9375,
+        "editorBottom": 752.9375,
+        "viewport": 768,
+        "height": 1024,
+        "scrollLeft": 0
+      },
+      "editedLiteral": {
+        "literal": "0xff",
+        "left": 152.84375,
+        "right": 187.390625,
+        "top": 523.9375,
+        "bottom": 539.9375,
+        "editorLeft": 18,
+        "editorRight": 750,
+        "editorTop": 392.9375,
+        "editorBottom": 752.9375,
+        "viewport": 768,
+        "height": 1024,
+        "scrollLeft": 0
+      },
+      "geometry": {
+        "editorTop": 372.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 741.9375,
+        "primaryBottom": 781.9375,
+        "destinationTop": 967.8125,
+        "destinationBottom": 991.65625,
+        "editorVisible": 360,
+        "view": 1024
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x00000000000000ff\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: ff 00 00 00 00 00 00 00\n\nDetailed actual observations"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "literal": {
+        "literal": "0x1122334455667788",
+        "left": 152.84375,
+        "right": 308.296875,
+        "top": 523.9375,
+        "bottom": 539.9375,
+        "editorLeft": 18,
+        "editorRight": 750,
+        "editorTop": 392.9375,
+        "editorBottom": 752.9375,
+        "viewport": 768,
+        "height": 1024,
+        "scrollLeft": 0
+      },
+      "editedLiteral": {
+        "literal": "0xff",
+        "left": 152.84375,
+        "right": 187.390625,
+        "top": 523.9375,
+        "bottom": 539.9375,
+        "editorLeft": 18,
+        "editorRight": 750,
+        "editorTop": 392.9375,
+        "editorBottom": 752.9375,
+        "viewport": 768,
+        "height": 1024,
+        "scrollLeft": 0
+      },
+      "geometry": {
+        "editorTop": 372.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 741.9375,
+        "primaryBottom": 781.9375,
+        "destinationTop": 967.8125,
+        "destinationBottom": 991.65625,
+        "editorVisible": 360,
+        "view": 1024
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x00000000000000ff\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: ff 00 00 00 00 00 00 00\n\nDetailed actual observations"
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "theme": "light",
+      "literal": {
+        "literal": "0x1122334455667788",
+        "left": 156.234375,
+        "right": 311.6875,
+        "top": 450.5625,
+        "bottom": 466.5625,
+        "editorLeft": 21.390625,
+        "editorRight": 561.046875,
+        "editorTop": 319.5625,
+        "editorBottom": 679.5625,
+        "viewport": 1024,
+        "height": 900,
+        "scrollLeft": 0
+      },
+      "editedLiteral": {
+        "literal": "0xff",
+        "left": 156.234375,
+        "right": 190.78125,
+        "top": 450.5625,
+        "bottom": 466.5625,
+        "editorLeft": 21.390625,
+        "editorRight": 561.046875,
+        "editorTop": 319.5625,
+        "editorBottom": 679.5625,
+        "viewport": 1024,
+        "height": 900,
+        "scrollLeft": 0
+      },
+      "geometry": {
+        "editorTop": 225.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 594.5625,
+        "primaryBottom": 634.5625,
+        "destinationTop": 820.4375,
+        "destinationBottom": 844.28125,
+        "editorVisible": 360,
+        "view": 900
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x00000000000000ff\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: ff 00 00 00 00 00 00 00\n\nDetailed actual observations"
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark",
+      "literal": {
+        "literal": "0x1122334455667788",
+        "left": 156.234375,
+        "right": 311.6875,
+        "top": 450.5625,
+        "bottom": 466.5625,
+        "editorLeft": 21.390625,
+        "editorRight": 561.046875,
+        "editorTop": 319.5625,
+        "editorBottom": 679.5625,
+        "viewport": 1024,
+        "height": 900,
+        "scrollLeft": 0
+      },
+      "editedLiteral": {
+        "literal": "0xff",
+        "left": 156.234375,
+        "right": 190.78125,
+        "top": 450.5625,
+        "bottom": 466.5625,
+        "editorLeft": 21.390625,
+        "editorRight": 561.046875,
+        "editorTop": 319.5625,
+        "editorBottom": 679.5625,
+        "viewport": 1024,
+        "height": 900,
+        "scrollLeft": 0
+      },
+      "geometry": {
+        "editorTop": 225.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 594.5625,
+        "primaryBottom": 634.5625,
+        "destinationTop": 820.4375,
+        "destinationBottom": 844.28125,
+        "editorVisible": 360,
+        "view": 900
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x00000000000000ff\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: ff 00 00 00 00 00 00 00\n\nDetailed actual observations"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "literal": {
+        "literal": "0x1122334455667788",
+        "left": 239.84375,
+        "right": 395.296875,
+        "top": 456.890625,
+        "bottom": 472.890625,
+        "editorLeft": 105,
+        "editorRight": 781.5,
+        "editorTop": 325.890625,
+        "editorBottom": 685.890625,
+        "viewport": 1440,
+        "height": 1000,
+        "scrollLeft": 0
+      },
+      "editedLiteral": {
+        "literal": "0xff",
+        "left": 239.84375,
+        "right": 274.390625,
+        "top": 456.890625,
+        "bottom": 472.890625,
+        "editorLeft": 105,
+        "editorRight": 781.5,
+        "editorTop": 325.890625,
+        "editorBottom": 685.890625,
+        "viewport": 1440,
+        "height": 1000,
+        "scrollLeft": 0
+      },
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 920.765625,
+        "destinationBottom": 944.609375,
+        "editorVisible": 360,
+        "view": 1000
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x00000000000000ff\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: ff 00 00 00 00 00 00 00\n\nDetailed actual observations"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "literal": {
+        "literal": "0x1122334455667788",
+        "left": 239.84375,
+        "right": 395.296875,
+        "top": 456.890625,
+        "bottom": 472.890625,
+        "editorLeft": 105,
+        "editorRight": 781.5,
+        "editorTop": 325.890625,
+        "editorBottom": 685.890625,
+        "viewport": 1440,
+        "height": 1000,
+        "scrollLeft": 0
+      },
+      "editedLiteral": {
+        "literal": "0xff",
+        "left": 239.84375,
+        "right": 274.390625,
+        "top": 456.890625,
+        "bottom": 472.890625,
+        "editorLeft": 105,
+        "editorRight": 781.5,
+        "editorTop": 325.890625,
+        "editorBottom": 685.890625,
+        "viewport": 1440,
+        "height": 1000,
+        "scrollLeft": 0
+      },
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 920.765625,
+        "destinationBottom": 944.609375,
+        "editorVisible": 360,
+        "view": 1000
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x00000000000000ff\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: ff 00 00 00 00 00 00 00\n\nDetailed actual observations"
+    }
+  ],
+  "LDST_VIEW": [
+    {
+      "width": 360,
+      "height": 800,
+      "theme": "light",
+      "initial": {
+        "editorTop": 447.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": -888.4375,
+        "overflow": 0,
+        "primaryTop": 816.546875,
+        "primaryBottom": 856.546875,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 352.453125,
+        "view": 800
+      },
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 697.34375,
+        "destinationBottom": 745.03125,
+        "editorVisible": 360,
+        "view": 800
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x1122334455667788\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: 88 77 66 55 44 33 22 11\n\nDetailed actual observations"
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "theme": "dark",
+      "initial": {
+        "editorTop": 447.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": -888.4375,
+        "overflow": 0,
+        "primaryTop": 816.546875,
+        "primaryBottom": 856.546875,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 352.453125,
+        "view": 800
+      },
+      "geometry": {
+        "editorTop": 10.546875,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 379.546875,
+        "primaryBottom": 419.546875,
+        "destinationTop": 697.34375,
+        "destinationBottom": 745.03125,
+        "editorVisible": 360,
+        "view": 800
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x1122334455667788\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: 88 77 66 55 44 33 22 11\n\nDetailed actual observations"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "initial": {
+        "editorTop": 392.9375,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": -833.828125,
+        "overflow": 0,
+        "primaryTop": 761.9375,
+        "primaryBottom": 801.9375,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 1024
+      },
+      "geometry": {
+        "editorTop": 372.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 741.9375,
+        "primaryBottom": 781.9375,
+        "destinationTop": 967.8125,
+        "destinationBottom": 991.65625,
+        "editorVisible": 360,
+        "view": 1024
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x1122334455667788\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: 88 77 66 55 44 33 22 11\n\nDetailed actual observations"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "initial": {
+        "editorTop": 392.9375,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": -833.828125,
+        "overflow": 0,
+        "primaryTop": 761.9375,
+        "primaryBottom": 801.9375,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 1024
+      },
+      "geometry": {
+        "editorTop": 372.9375,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 741.9375,
+        "primaryBottom": 781.9375,
+        "destinationTop": 967.8125,
+        "destinationBottom": 991.65625,
+        "editorVisible": 360,
+        "view": 1024
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x1122334455667788\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: 88 77 66 55 44 33 22 11\n\nDetailed actual observations"
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "theme": "light",
+      "initial": {
+        "editorTop": 319.5625,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": -760.453125,
+        "overflow": 0,
+        "primaryTop": 688.5625,
+        "primaryBottom": 728.5625,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 900
+      },
+      "geometry": {
+        "editorTop": 225.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 594.5625,
+        "primaryBottom": 634.5625,
+        "destinationTop": 820.4375,
+        "destinationBottom": 844.28125,
+        "editorVisible": 360,
+        "view": 900
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x1122334455667788\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: 88 77 66 55 44 33 22 11\n\nDetailed actual observations"
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "theme": "dark",
+      "initial": {
+        "editorTop": 319.5625,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": -760.453125,
+        "overflow": 0,
+        "primaryTop": 688.5625,
+        "primaryBottom": 728.5625,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 900
+      },
+      "geometry": {
+        "editorTop": 225.5625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 594.5625,
+        "primaryBottom": 634.5625,
+        "destinationTop": 820.4375,
+        "destinationBottom": 844.28125,
+        "editorVisible": 360,
+        "view": 900
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x1122334455667788\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: 88 77 66 55 44 33 22 11\n\nDetailed actual observations"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "light",
+      "initial": {
+        "editorTop": 325.890625,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": -766.78125,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 1000
+      },
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 920.765625,
+        "destinationBottom": 944.609375,
+        "editorVisible": 360,
+        "view": 1000
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x1122334455667788\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: 88 77 66 55 44 33 22 11\n\nDetailed actual observations"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "theme": "dark",
+      "initial": {
+        "editorTop": 325.890625,
+        "lines": 15,
+        "gap": 0,
+        "feedbackGap": -766.78125,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 0,
+        "destinationBottom": 0,
+        "editorVisible": 360,
+        "view": 1000
+      },
+      "geometry": {
+        "editorTop": 325.890625,
+        "lines": 16,
+        "gap": 0,
+        "feedbackGap": 0,
+        "overflow": 0,
+        "primaryTop": 694.890625,
+        "primaryBottom": 734.890625,
+        "destinationTop": 920.765625,
+        "destinationBottom": 944.609375,
+        "editorVisible": 360,
+        "view": 1000
+      },
+      "address": "11000",
+      "actual": "Live machine step\n\nCurrent PC 0x0000000000010010 \u00b7 addi a0,zero,0\n\nActual t0 = 0x0000000000011000 \u00b7 t1 = 0x1122334455667788\n\nLast actual step: SD \u00b7 0x0000000000011010\n\nActual stored bytes: 88 77 66 55 44 33 22 11\n\nDetailed actual observations"
+    }
+  ]
+}

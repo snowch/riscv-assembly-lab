@@ -1,0 +1,7 @@
+QEMU offset 0 completed with correct bytes
+QEMU offset 8 completed with correct bytes
+QEMU offset 16 completed with correct bytes
+QEMU offset 1 completed with correct bytes
+QEMU offset 4 completed with correct bytes
+QEMU offset 7 completed with correct bytes
+78 independent QEMU complete-body cases passed.

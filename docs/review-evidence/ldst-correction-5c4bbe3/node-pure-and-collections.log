@@ -1,0 +1,27 @@
+✔ addresses-and-values authored complete source and independent drafts (27.803444ms)
+✔ load-store-eight-bytes authored complete source and independent drafts (12.275956ms)
+✔ memory-widths-and-endian authored complete source and independent drafts (1.756343ms)
+✔ alignment-and-target-behavior authored complete source and independent drafts (9.827666ms)
+✔ array-indexing authored complete source and independent drafts (1.105853ms)
+✔ pointer-reversal authored complete source and independent drafts (1.418254ms)
+✔ bounded-strings authored complete source and independent drafts (0.899328ms)
+✔ record-layout authored complete source and independent drafts (2.184511ms)
+✔ array-string-library authored complete source and independent drafts (2.270763ms)
+✔ authored 4.5–4.9 fresh case tables match actual tested inputs (8.115984ms)
+✔ 4.5 bounds checked before each actual array LD, all fresh inputs (24008.634374ms)
+✔ 4.6 actual first swap and reversal on all counts, guards and wrong store (20282.758594ms)
+✔ 4.7 all bounded string outcomes including NUL and no destination writes on failure (22007.526562ms)
+✔ 4.8 exact selected layout, modular total, padding and unselected records (17845.379016ms)
+✔ 4.9 real call/return, all caller cases and unfinished scaffold (19282.193793ms)
+✔ linked binary width, direction, and signed offset only (4.037101ms)
+✔ symbol presence, exact address, and full verified range; unknown is never zero (0.44707ms)
+✔ only consecutive actual trace yields completed LD/SD; zero store separate from changes (0.831597ms)
+✔ gapped trace, unsupported width, out-of-range and activity change cannot invent a completed step (0.392019ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103609.670204
