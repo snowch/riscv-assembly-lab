@@ -170,8 +170,57 @@ async function zipExact(p,expected){
  const pending=p.waitForEvent("download");await p.locator("#download").click();const archive=await (await pending).path();
  expect({...await readSourceZip(new Blob([await readFile(archive)]))}).toEqual(expected);return archive;
 }
+// Read-only test observation of real production worker messages. The Paused
+// badge alone can still name the preceding pause immediately after Continue.
+// Correlate its rendered PC/history with a new worker pause identity instead.
+async function observeAggregateWorker(p){
+ await p.addInitScript(()=>{
+   const Worker=window.Worker;
+   window.aggregateWorkerTrace={generation:0};
+   window.Worker=class extends Worker{
+     constructor(...args){
+       super(...args);
+       const trace={generation:window.aggregateWorkerTrace.generation+1};
+       window.aggregateWorkerTrace=trace;
+       this.addEventListener("message",({data})=>{
+         if(data.type==="built")trace.linked={entry:data.entry,symbols:Object.fromEntries(data.symbols.map(s=>[s.name,s.address]))};
+         if(data.type==="snapshot")trace.snapshot={pc:data.pc,pauseId:data.pauseId,when:data.when,registers:data.state.registers,initial:data.state.initial};
+         if(data.type==="phase")trace.phase=data.phase;
+         if(data.type==="done"||data.type==="error")trace.phase=data.type;
+       });
+     }
+   };
+ });
+}
+async function aggregatePauseState(p){
+ return p.evaluate(()=>({
+   ...window.aggregateWorkerTrace,
+   badge:document.querySelector("#state-badge").textContent,
+   current:document.querySelector("[data-live-step=current]").textContent,
+   destination:document.querySelector("[data-live-step=destination]").textContent,
+   history:[...document.querySelectorAll("#project-boundary-rows li")].map(x=>x.textContent),
+   live:!document.querySelector("#chapter-live-step").hidden
+ }));
+}
+async function freshAggregatePause(p,generation,afterPauseId){
+ let state;
+ await expect.poll(async()=>{
+   state=await aggregatePauseState(p);
+   return state.generation===generation&&state.snapshot?.pauseId>afterPauseId&&
+     state.phase==="paused"&&state.badge==="Paused"&&state.live&&state.current.includes(state.snapshot.pc);
+ },{timeout:45000,message:"new actual worker pause and matching rendered PC"}).toBe(true);
+ console.log("V_AGGREGATE_PAUSE",JSON.stringify(state));
+ return state;
+}
+async function continueAggregate(p,previous){
+ await p.locator("#continue").click();
+ const immediate=await aggregatePauseState(p);
+ console.log("V_AGGREGATE_CONTINUE",JSON.stringify({previousPause:previous.snapshot.pauseId,immediatePause:immediate.snapshot?.pauseId,badge:immediate.badge,phase:immediate.phase}));
+ return freshAggregatePause(p,previous.generation,previous.snapshot.pauseId);
+}
 test("5.7 exact three-file project positive actual aggregate results, objects, call returns and record bytes",async({page:p},info)=>{
  test.skip(info.project.name!=="desktop","one real ABI replay");test.setTimeout(180000);
+ await observeAggregateWorker(p);
  await openNew(p,"aggregate-layout-abi");await expect(picker(p).locator("option")).toHaveText(Object.keys(aggregate));
  await choose(p,"record.c",aggregate["record.c"]);await choose(p,"memset.s",aggregate["memset.s"]);
  await runRegisters(p,{s1:95,s2:160408,s3:4,s4:8});
@@ -181,17 +230,64 @@ test("5.7 exact three-file project positive actual aggregate results, objects, c
  const labels=await currentLabels(p);
  for(const [offset,width,value] of [[0,1,7],[0,4,7],[4,4,-12],[8,8,100]])await watch(p,labels,"record",offset,width,value);
  await finish(p);await zipExact(p,aggregate);
- await p.locator("#debug").click();await pause(p);
- const observed=[];
- for(let count=0;count<12;count++){
-   if((await dest(p).textContent()).includes("s1 = 95"))break;
-   await details(p,"project-boundaries");const row=await p.locator("#project-boundary-rows li").last().textContent();
-   observed.push(row);if(row.includes("actual return")){expect(row).toContain("matches entry SP");expect(row).toContain("s0–s11 match entry");}
-   await p.locator("#continue").click();await pause(p);
+ const generation=(await aggregatePauseState(p)).generation+1;
+ await p.locator("#debug").click();
+ let state=await freshAggregatePause(p,generation,0);
+ // An explicitly observed initial program-entry pause is not a call boundary.
+ // If present, advance via the visible Continue action and require all rows.
+ if(BigInt(state.snapshot.pc)===BigInt(state.linked.entry)){
+   expect(state.snapshot.when).toBe("Before the program entry instruction");
+   expect(state.history).toEqual([]);
+   state=await continueAggregate(p,state);
  }
- expect(observed.some(r=>r.includes("pair_shift entry")&&r.includes("a0 = 3")&&r.includes("a1 = 9"))).toBeTruthy();
- expect(observed.some(r=>r.includes("pair_shift actual return")&&r.includes("a0 = 4")&&r.includes("a1 = 8"))).toBeTruthy();
- expect(observed.some(r=>r.includes("memset entry"))).toBeTruthy();expect(observed.some(r=>r.includes("memset actual return"))).toBeTruthy();
+ const expected=[
+   ["record_score","entry",["a0 = "+labels.record]],
+   ["record_score","return",["a0 = 95"]],
+   ["record_layout","entry",[]],
+   ["record_layout","return",["a0 = 160408"]],
+   ["pair_shift","entry",["a0 = 3","a1 = 9"]],
+   ["memset","entry",["a1 = 0","a2 = 16"]],
+   ["memset","return",[]],
+   ["pair_shift","return",["a0 = 4","a1 = 8"]]
+ ];
+ const observed=[],entries=new Map();
+ for(const [name,kind,readings] of expected){
+   const {snapshot,linked,history}=state;
+   expect(history).toHaveLength(observed.length+1);
+   expect(history.slice(0,-1)).toEqual(observed);
+   const row=history.at(-1);
+   if(kind==="entry"){
+     expect(BigInt(snapshot.pc)).toBe(BigInt(linked.symbols[name]));
+     expect(row).toContain(name+" entry at "+snapshot.pc);
+     expect(row).toContain("ra = "+snapshot.registers.ra);
+     entries.set(name,snapshot.registers);
+   }else{
+     const entry=entries.get(name);
+     expect(snapshot.pc).toBe(entry.ra);
+     expect(snapshot.registers.sp).toBe(entry.sp);
+     expect(row).toContain(name+" actual return at "+snapshot.pc);
+     expect(row).toContain("matches entry SP");
+     expect(row).toContain("s0–s11 match entry");
+     for(let i=0;i<12;i++)expect(snapshot.registers["s"+i]).toBe(entry["s"+i]);
+     if(name==="memset"){
+       expect(snapshot.registers.a0).toBe(entry.a0);
+       expect(row).toContain("a0 = "+BigInt(entry.a0));
+     }
+   }
+   for(const reading of readings)expect(row).toContain(reading);
+   await details(p,"project-boundaries");
+   await expect(p.locator("#project-boundary-rows li")).toHaveText(history);
+   observed.push(row);
+   state=await continueAggregate(p,state);
+ }
+ expect(BigInt(state.snapshot.pc)).toBe(BigInt(state.linked.symbols.inspect_result));
+ expect(state.history).toEqual(observed);
+ for(const [name,value] of Object.entries({s1:95,s2:160408,s3:4,s4:8})){
+   expect(BigInt(state.snapshot.registers[name])).toBe(BigInt(value));
+   await expect(dest(p)).toContainText(name+" = "+value);
+ }
+ expect(state.snapshot.registers.sp).toBe(state.snapshot.initial.sp);
+ await expect(dest(p)).toContainText("sp matches actual entry");
  console.log("V_AGGREGATE_BOUNDARIES",JSON.stringify(observed));await finish(p);
 });
 test("5.7 separate repaired project actual fresh results and exact archive",async({page:p},info)=>{
