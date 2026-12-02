@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { readFile } from "node:fs/promises";
 import { build,execute } from "../tools/course-runner.js";
 import { linkedInstruction,resolveBreakpoints } from "../site/course/debugging.js";
-import { actualArithmeticStep, chapterStartLine, mathematicalAddition,overflowRoles } from "../site/course/arithmetic-observation.js";
+import { actualArithmeticStep, chapterStartLine, mathematicalAddition,overflowRoles,checkpointRegisters,compactArithmeticResult } from "../site/course/arithmetic-observation.js";
 import { REGISTERS,registerIndex } from "../site/course/model.js";
 const dir=new URL("../content/chapter-2/",import.meta.url),read=name=>readFile(new URL(name,dir),"utf8");
 const addLesson=JSON.parse(await read("add-subtract.json")), carryLesson=JSON.parse(await read("carry-overflow.json"));
@@ -112,4 +112,29 @@ test("new lessons are complete editable source, no Mermaid",async()=>{
       const source=await read(file);assert.match(source,/\.globl _start/);assert.match(source,/inspect_result:[\s\S]*ecall/);
     }
   }
+});
+
+test("compact arithmetic displays only actual current task destinations and distinguishes same-value and discarded writes",async()=>{
+  const checks={
+    "add-subtract":[["t2","t3","t4","zero"],["t2"]],
+    "carry-overflow":[["t2","t3","t4"],["t2","t3","t4"]],
+    "word-results":[["t2","t3","t4","t5"],["t2"]],
+    "change-selected-bits":[["t1","t2","t3","t4","t6"],["t2"]],
+    "shift-and-sign":[["t2","t3","t4","t5","t6"],["t2","t3"]],
+    "compare-same-bits":[["t2","t3","t4","t5"],["t2","t3"]],
+    "multiply-halves":[["t2","t3","t4","t5","t6"],["t2","t3","t4","t5","t6"]],
+    "divide-and-remainder":[["t2","t3","t4","t5","t6","a1","a2","a3"],["t2","t3","t4","t5"]],
+    "decimal-digit-counter":[["t0","t2"],["t0","t2"]],
+  };
+  for(const [id,[example,exercise]] of Object.entries(checks)){
+    const lesson=JSON.parse(await read(id+".json"));
+    assert.deepEqual(checkpointRegisters(lesson,"explore"),example);
+    assert.deepEqual(checkpointRegisters(lesson,"exercise"),exercise);
+  }
+  assert.deepEqual(checkpointRegisters(carryLesson,"elapsed"),["t2"]);
+  assert.equal(compactArithmeticResult(null),"");
+  assert.equal(compactArithmeticResult({destination:"t2",before:"0x01",after:null}),"");
+  assert.equal(compactArithmeticResult({destination:"t2",before:"0x01",after:"0x0c"}),"Actual t2 = 0x0c");
+  assert.equal(compactArithmeticResult({destination:"t2",before:"0x0c",after:"0x0c"}),"Actual t2 = 0x0c (unchanged)");
+  assert.equal(compactArithmeticResult({destination:"zero",before:"0x00",after:"0x00"}),"Write discarded: x0 remains 0x00.");
 });

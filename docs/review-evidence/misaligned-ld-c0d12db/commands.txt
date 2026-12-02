@@ -1,0 +1,11 @@
+REPRODUCTION: baseline with original main runtime: RISCV_QEMU=/tmp/riscv-qemu.qvV4FR/usr/bin/qemu-riscv64 node tools/check-misaligned-ld.js (expected failure: offsets 4/12 wrong)
+Native memory-only pre-correction test (expected failure): cargo test --locked -p riscv_emu_rust --lib memory::tests
+Native post-correction: cargo test --locked -p riscv_emu_rust --lib
+Archive Rust 1.85.1, wasm-bindgen 0.2.100 rebuild records in wasm.log and rebuild.log.
+Runtime test: RISCV_QEMU=/tmp/riscv-qemu.qvV4FR/usr/bin/qemu-riscv64 node tools/check-misaligned-ld.js
+Browser test: node tools/check-misaligned-ld-browser.js
+Initial browser replay reached correct first guest reading but test assertion incorrectly expected lowercase LD. Fixed case-insensitive disassembly regex and reran all five; only final replay counted.
+B original #86 fixture and helper extracted unmodified from cb9c256315bac856ed70324631ec53cc279a8cd5 into isolated scratch, linked C candidate tools/site, no edits to B branch.
+CI smoke: node --test tests/misaligned-ld.test.js
+Existing regressions: node --test tests/debugging.test.js tests/add-reference.test.js tests/jump-observation.test.js tests/xv6-checkpoint.test.js tests/course-model.test.js tests/playground-execution.test.js tests/multiply-halves.test.js
+Release: npm run check:assets; npm run build; node --test tests/offline-release.test.js

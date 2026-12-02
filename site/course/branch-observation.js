@@ -128,7 +128,7 @@ export function mountBranchReference(root,lesson){
     lastView = view;
     const observation = observe(view);root.hidden=!observation.active;if(root.hidden){renderLiveStepSummary();return;}
     const done=Boolean(observation.atDone);
-    if(done!==atDone){atDone=done;root.toggleAttribute('data-at-result',done);$('branch-path-detail').open=!done;const editor=root.parentElement.querySelector('.editor-panel');if(done)root.parentElement.insertBefore(root,editor);else editor.after(root);}
+    if(done!==atDone){atDone=done;root.toggleAttribute('data-at-result',done);$('branch-path-detail').open=!done;if(!lesson.referenceShell){const editor=root.parentElement.querySelector('.editor-panel');if(done)root.parentElement.insertBefore(root,editor);else editor.after(root);}}
     $('branch-result').hidden=!done;
     set('branch-result-value',done?registerReading(observation.state.registers.t2).hex:'—');
     set('branch-result-signed',done?registerReading(observation.state.registers.t2).signed:'—');
@@ -215,7 +215,7 @@ export function mountBranchReference(root,lesson){
         branchInputs = `Visit ${liveCapture.ordinal} · counter t1 = ${registerReading(registers.t1).signed} · accumulator t2 = ${registerReading(registers.t2).signed}. ` + branchInputs;
       }
     }
-    renderLiveStepSummary(observation.live&&!done?{
+    renderLiveStepSummary(observation.live&&done&&lesson.referenceShell?{current:`Paused at done · PC ${address(observation.pc)}`,destination:`Actual t2 = ${registerReading(observation.state.registers.t2).signed} · ${registerReading(observation.state.registers.t2).hex}`}:observation.live&&!done?{
       current:`Current PC ${address(observation.pc)} · ${current?.text??"No mapped instruction"}`,
       inputs:branchInputs,
       last:liveAfter?"Last captured branch: "+liveCapture.instruction.ins.text:"",

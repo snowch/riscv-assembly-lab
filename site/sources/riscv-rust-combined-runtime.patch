@@ -1,0 +1,80 @@
+--- a/src/memory.rs
++++ b/src/memory.rs
+@@ -72,7 +72,8 @@
+ 			let index = (address >> 3) as usize;
+ 			self.data[index]
+ 		} else if (address % 4) == 0 {
+-			(self.read_word(address) as u64) | ((self.read_word(address.wrapping_add(4)) as u64) << 4)
++			// The next word contributes bytes 4–7 (bits 32–63).
++			(self.read_word(address) as u64) | ((self.read_word(address.wrapping_add(4)) as u64) << 32)
+ 		} else {
+ 			self.read_bytes(address, 8)
+ 		}
+@@ -203,3 +204,47 @@
+         Ok(words)
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::Memory;
++
++    #[test]
++    fn doubleword_reads_match_little_endian_bytes_at_all_offsets() {
++        let mut memory = Memory::new();
++        let bytes: [u8; 24] = [
++            0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08,
++            0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f, 0x10,
++            0x80, 0xff, 0x00, 0x7f, 0x12, 0x34, 0x56, 0x78,
++        ];
++        memory.init(bytes.len() as u64);
++        for (i, byte) in bytes.iter().enumerate() {
++            memory.write_byte(i as u64, *byte);
++        }
++        for offset in 0..=16 {
++            let mut expected = [0u8; 8];
++            expected.copy_from_slice(&bytes[offset..offset + 8]);
++            assert_eq!(
++                memory.read_doubleword(offset as u64),
++                u64::from_le_bytes(expected),
++                "doubleword at byte offset {}", offset
++            );
++        }
++    }
++
++    #[test]
++    fn doubleword_writes_preserve_neighbor_bytes_at_all_offsets() {
++        let value: u64 = 0x8877665544332211;
++        for offset in 0..=16 {
++            let mut memory = Memory::new();
++            memory.init(24);
++            for i in 0..24 { memory.write_byte(i, 0xcd); }
++            memory.write_doubleword(offset as u64, value);
++            let mut expected = [0xcd; 24];
++            expected[offset..offset + 8].copy_from_slice(&value.to_le_bytes());
++            for (i, byte) in expected.iter().enumerate() {
++                assert_eq!(memory.read_byte(i as u64), *byte, "offset {}, byte {}", offset, i);
++            }
++        }
++    }
++}
+--- a/REBUILD.md
++++ b/REBUILD.md
+@@ -102,3 +102,17 @@
+ Use the stage 1 build commands and regenerate the real lab checkpoint. Keep
+ the separate #88 memory correction independent; integration must combine
+ patched source and regenerate binary/checkpoint from it, never choose a binary.
++
++## Combined FP + misaligned doubleword source candidate (#96)
++
++This archive starts from the FP stage-2 archive (#85 exact
++097a9ad81abf84b6dd8f87707ca1ead5ab89b71e), applies the exact memory.rs
++patch from #88 exact dd754e41fc71c494bf538da43ddcf83ca0cf6b41, and retains
++both immutable patch/source archives for provenance. The resulting cpu.rs,
++Cargo manifests/lock and notices are byte-identical to FP stage 2; memory.rs
++is byte-identical to the separately reviewed misaligned LD source. Only
++these source changes are combined: no other operation or guest behavior
++is claimed qualified. Rebuild the locked combined source with Rust 1.85.1
++and wasm-bindgen 0.2.100 as above, then regenerate the genuine runtime-bound
++boot checkpoint with `node tools/generate-boot-checkpoint.mjs` in the lab.
++Do not choose either earlier WASM artifact or checkpoint instead.

@@ -1,0 +1,237 @@
+--- a/src/cpu.rs
++++ b/src/cpu.rs
+@@ -4,7 +4,7 @@
+ 
+ use mmu::{AddressingMode, Mmu};
+ use terminal::Terminal;
+-use rustc_apfloat::{Float, FloatConvert, Round, Status};
++use rustc_apfloat::{Float, FloatConvert, Round, Status, StatusAnd};
+ use rustc_apfloat::ieee::{Single, Double};
+ 
+ const BOX32: u64 = 0xffffffff00000000;
+@@ -22,6 +22,51 @@
+ 	if value.is_nan() { CANONICAL_NAN64 } else { value.to_bits() as u64 }
+ }
+ 
++// APFloat returns INEXACT alone when its exponent-overflow path saturates
++// to the largest finite value in a directed rounding mode. RISC-V/IEEE
++// requires OF as well. Determine whether the exact quotient's exponent
++// exceeds the format range using only exact normalized significands.
++fn riscv_div<T: Float>(a: T, b: T, round: Round) -> StatusAnd<T> {
++	let mut result = a.div_r(b, round);
++	if result.status == Status::INEXACT && a.is_finite_non_zero() && b.is_finite_non_zero() {
++		let a = a.abs();
++		let b = b.abs();
++		let ae = a.ilogb();
++		let be = b.ilogb();
++		let diff = ae - be;
++		if result.value.abs().bitwise_eq(T::largest()) {
++			let limit = T::MAX_EXP + 1;
++			if diff > limit || (diff == limit && a.scalbn(-ae) >= b.scalbn(-be)) {
++				result.status |= Status::OVERFLOW;
++			}
++		}
++		// Tininess after rounding uses full precision with an unbounded
++		// exponent, not just the final subnormal-grid encoding. A quotient
++		// rounded up to min normal on that grid can still be tiny. Compare
++		// the exact quotient against the boundary using integer products.
++		if result.value.abs().bitwise_eq(T::smallest_normalized()) {
++			let magnitude_round = if result.value.is_negative() { -round } else { round };
++			let boundary = match magnitude_round {
++				Round::TowardPositive => Some((T::PRECISION, true)),
++				Round::NearestTiesToEven | Round::NearestTiesToAway => Some((T::PRECISION + 1, false)),
++				_ => None,
++			};
++			if let Some((bits, inclusive)) = boundary {
++				let exp = diff - T::MIN_EXP;
++				let tiny = if exp < -1 { true } else if exp > 0 { false } else {
++					let a_sig = a.scalbn((T::PRECISION as i32 - 1) - ae).to_u128(T::PRECISION + 1).value;
++					let b_sig = b.scalbn((T::PRECISION as i32 - 1) - be).to_u128(T::PRECISION + 1).value;
++					let lhs = a_sig << ((bits as i32 + exp) as usize);
++					let rhs = b_sig * ((1u128 << bits) - 1);
++					lhs < rhs || (inclusive && lhs == rhs)
++				};
++				if tiny { result.status |= Status::UNDERFLOW; }
++			}
++		}
++	}
++	result
++}
++
+ 
+ const CSR_CAPACITY: usize = 4096;
+ 
+@@ -801,10 +846,6 @@
+ 		self.csr[CSR_FCSR_ADDRESS as usize] |= 0x10;
+ 	}
+ 
+-	fn set_fcsr_dz(&mut self) {
+-		self.csr[CSR_FCSR_ADDRESS as usize] |= 0x8;
+-	}
+-
+ 	fn _set_fcsr_of(&mut self) {
+ 		self.csr[CSR_FCSR_ADDRESS as usize] |= 0x4;
+ 	}
+@@ -1730,7 +1771,7 @@
+ 	}
+ }
+ 
+-const INSTRUCTION_NUM: usize = 117;
++const INSTRUCTION_NUM: usize = 118;
+ 
+ // @TODO: Reorder in often used order as 
+ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+@@ -2413,18 +2454,24 @@
+ 		name: "FDIV.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			let dividend = f64::from_bits(cpu.f[f.rs1]);
+-			let divisor = f64::from_bits(cpu.f[f.rs2]);
+-			// Is this implementation correct?
+-			if divisor == 0.0 {
+-				cpu.f[f.rd] = std::f64::INFINITY.to_bits();
+-				cpu.set_fcsr_dz();
+-			} else if divisor == -0.0 {
+-				cpu.f[f.rd] = std::f64::NEG_INFINITY.to_bits();
+-				cpu.set_fcsr_dz();
+-			} else {
+-				cpu.f[f.rd] = (dividend / divisor).to_bits();
+-			}
++			let round = cpu.fp_round(word)?;
++			let result = riscv_div(Double::from_bits(cpu.f[f.rs1] as u128), Double::from_bits(cpu.f[f.rs2] as u128), round);
++			cpu.f[f.rd] = canonical64(result.value);
++			cpu.accrue_fp_flags(result.status);
++			Ok(())
++		},
++		disassemble: dump_format_r
++	},
++	Instruction {
++		mask: 0xfe00007f,
++		data: 0x18000053,
++		name: "FDIV.S",
++		operation: |cpu, word, _address| {
++			let f = parse_format_r(word);
++			let round = cpu.fp_round(word)?;
++			let result = riscv_div(Single::from_bits(narrow32(cpu.f[f.rs1]) as u128), Single::from_bits(narrow32(cpu.f[f.rs2]) as u128), round);
++			cpu.f[f.rd] = boxed32(canonical32(result.value));
++			cpu.accrue_fp_flags(result.status);
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -3803,6 +3850,94 @@
+ 			}
+ 		}
+ 	}
++
++
++	#[test]
++	fn fp_div_special_cases_and_boxing() {
++		for &(single,sign,one,inf,nan,qnan,snan) in &[
++			(false,0x8000000000000000u64,0x3ff0000000000000u64,0x7ff0000000000000u64,0x7ff8000000000000u64,0x7ff8000000001234u64,0x7ff0000000001234u64),
++			(true,0x80000000,0x3f800000,0x7f800000,0x7fc00000,0x7fc12345,0x7f812345),
++		] {
++			let encode=|x| if single { boxed32(x as u32) } else { x };
++			let word=if single {0x18100153} else {0x1a100153};
++			for &(a,b,expected,flags) in &[
++				(one,0,inf,8),(one,sign,sign|inf,8),(sign|one,0,sign|inf,8),(sign|one,sign,inf,8),
++				(0,0,nan,16),(sign,0,nan,16),(inf,inf,nan,16),(inf,sign,sign|inf,0),
++				(0,sign|one,sign,0),(sign,one,sign,0),(one,sign|inf,sign,0),
++				(qnan,one,nan,0),(one,snan,nan,16),(qnan,snan,nan,16),
++			] {
++				let mut cpu=create_cpu(); cpu.get_mut_mmu().init_memory(4);
++				cpu.f[0]=encode(a); cpu.f[1]=encode(b);
++				execute_test_word(&mut cpu,word);
++				assert_eq!(encode(expected),cpu.f[2],"single {} a {:x} b {:x}",single,a,b);
++				assert_eq!(flags,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++			}
++			if single {
++				let mut cpu=create_cpu();cpu.get_mut_mmu().init_memory(4);cpu.f[0]=one;cpu.f[1]=encode(one);
++				execute_test_word(&mut cpu,word);assert_eq!(encode(nan),cpu.f[2]);assert_eq!(0,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++			}
++		}
++	}
++
++	#[test]
++	fn fp_div_all_modes_flags_and_underflow() {
++		for &(single,sign,one,two,three,lo,nearest_hi,half) in &[
++			(false,0x8000000000000000u64,0x3ff0000000000000u64,0x4000000000000000u64,0x4008000000000000u64,0x3fd5555555555555u64,false,0x3fe0000000000000u64),
++			(true,0x80000000,0x3f800000,0x40000000,0x40400000,0x3eaaaaaa,true,0x3f000000),
++		] {
++			let encode=|x| if single { boxed32(x as u32) } else { x };
++			let word=if single {0x18100153} else {0x1a100153};
++			for negative in [false,true] {for rm in 0..=4 {for encoded in [rm,7] {
++				let s=if negative {sign} else {0};
++				let mut cpu=create_cpu();cpu.get_mut_mmu().init_memory(4);
++				cpu.f[0]=encode(s|one);cpu.f[1]=encode(three);
++				cpu.write_csr_raw(CSR_FRM_ADDRESS,rm as u64);cpu.write_csr_raw(CSR_FFLAGS_ADDRESS,16);
++				execute_test_word(&mut cpu,word|(encoded<<12));
++				let high=if rm==0||rm==4 {nearest_hi} else if negative {rm==2} else {rm==3};
++				assert_eq!(encode(s|(lo+high as u64)),cpu.f[2]);
++				assert_eq!(17,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++				cpu.write_csr_raw(CSR_FFLAGS_ADDRESS,0);cpu.f[0]=encode(s|1);cpu.f[1]=encode(two);
++				execute_test_word(&mut cpu,word|(encoded<<12));
++				let high=rm==4||(if negative {rm==2} else {rm==3});
++				assert_eq!(encode(s|high as u64),cpu.f[2]);
++				assert_eq!(3,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++				cpu.write_csr_raw(CSR_FFLAGS_ADDRESS,0);cpu.f[0]=encode(one);cpu.f[1]=encode(two);
++				execute_test_word(&mut cpu,word);
++				assert_eq!(encode(half),cpu.f[2]);assert_eq!(0,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++			}}}
++		}
++	}
++
++
++	#[test]
++	fn fp_div_overflow_directed_and_tininess() {
++		for &(single,sign,max,half,one,inf,min_normal,max_sub,below_one) in &[
++			(false,0x8000000000000000u64,0x7fefffffffffffffu64,0x3fe0000000000000u64,0x3ff0000000000000u64,0x7ff0000000000000u64,0x0010000000000000u64,0x000fffffffffffffu64,0x3fefffffffffffffu64),
++			(true,0x80000000,0x7f7fffff,0x3f000000,0x3f800000,0x7f800000,0x00800000,0x007fffff,0x3f7fffff),
++		] {
++			let encode=|x| if single {boxed32(x as u32)} else {x};
++			let word=if single {0x18100153} else {0x1a100153};
++			for negative in [false,true] {for rm in 0..=4 {
++				let s=if negative {sign} else {0};
++				let mut cpu=create_cpu();cpu.get_mut_mmu().init_memory(4);
++				cpu.f[0]=encode(s|max);cpu.f[1]=encode(half);
++				execute_test_word(&mut cpu,word|(rm<<12));
++				let to_inf=rm==0||rm==4||if negative {rm==2} else {rm==3};
++				assert_eq!(encode(s|if to_inf {inf} else {max}),cpu.f[2]);
++				assert_eq!(5,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++				cpu.write_csr_raw(CSR_FFLAGS_ADDRESS,0);cpu.f[1]=encode(one);
++				execute_test_word(&mut cpu,word|(rm<<12));
++				assert_eq!(encode(s|max),cpu.f[2]);assert_eq!(0,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++			}}
++			for &(rm,expected,flags) in &[(3,min_normal,3),(1,max_sub,3)] {
++				let mut cpu=create_cpu();cpu.get_mut_mmu().init_memory(4);
++				cpu.f[0]=encode(max_sub);cpu.f[1]=encode(below_one);
++				execute_test_word(&mut cpu,word|(rm<<12));
++				assert_eq!(encode(expected),cpu.f[2]);
++				assert_eq!(flags,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++			}
++		}
++	}
+ 
+ 	#[test]
+ 	fn jalr_clears_bit_zero_and_preserves_link() {
+--- a/REBUILD.md
++++ b/REBUILD.md
+@@ -86,3 +86,19 @@
+ ```
+ 
+ New locked dependencies: rustc_apfloat 0.2.3+llvm-462a31f5a5ab (LLVM APFloat port; Apache-2.0 with LLVM exception), bitflags 2.13.2 and smallvec 1.16.6 (MIT or Apache-2.0). Their crate checksums are locked in Cargo.lock, and their licences are in THIRD_PARTY_NOTICES.txt. The release checkpoint must be regenerated against the new WASM with the lab's tools/generate-boot-checkpoint.mjs, not reused from the earlier binary.
++
++## FP division stage 2 (#84)
++
++Incremental patch relative to the stage 1 archive. FDIV.S/D use the same
++locked deterministic APFloat representation, rounding and sticky flags; narrow
++inputs/outputs obey NaN boxing. Two scoped flag corrections compensate for
++observed APFloat edge behavior: directed exponent overflow saturated to max
++finite must accrue OF, and full-precision tiny quotient can accrue UF even
++when subnormal-grid rounding encodes min normal. The exact boundary tests use
++normalized significands and integer comparisons, without host FP arithmetic.
++Other instructions' edge/rounding behavior remains unqualified.
++
++The dependency lock, licences, Rust 1.85.1 and wasm-bindgen 0.2.100 are unchanged.
++Use the stage 1 build commands and regenerate the real lab checkpoint. Keep
++the separate #88 memory correction independent; integration must combine
++patched source and regenerate binary/checkpoint from it, never choose a binary.

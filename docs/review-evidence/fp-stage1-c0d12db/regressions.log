@@ -1,0 +1,30 @@
+✔ complete canonical ADD executes real before/after snapshots on all six input pairs (17579.292789ms)
+✔ unsupported operand changes, unrelated operation and ambiguous source cannot use the canonical model (290.589202ms)
+✔ real ADD overwrites a separately initialized destination and leaves both sources unchanged (5733.766676ms)
+✔ complete catalogue has stable unique routes, exercises and provenance (1.25143ms)
+✔ general snapshot captures registers, word wrap, memory and stack preservation (20764.99199ms)
+✔ real C compilation, aggregate initialisers and disassembly are executable (4050.577242ms)
+✔ breakpoint and stepping read actual CPU state before and after each instruction (2469.663659ms)
+✔ guard checks reject read-before-check and writes while allowing the reference (9222.231445ms)
+✔ fragment diagnostics map correctly and partial or duplicate reports have no observation (1.145622ms)
+✔ owned state-report filtering keeps learner output and incomplete reports (3985.681556ms)
+✔ line breakpoints resolve exact emitted instructions and repeated loop hits advance on the CPU (3044.051488ms)
+✔ memory watches and stack slots read actual bytes and mark inaccessible addresses (3308.457504ms)
+✔ adjacent breakpoints and the final checkpoint never skip an instruction boundary (3059.326716ms)
+✔ 2.10 actual three jumps, edited constants and bit-zero clearing (10225.073566ms)
+✔ all four independent link repairs discriminate actual wrong and correct results (22274.556655ms)
+✔ jump selection handles wrong starter and rejects missing/ambiguous target; unmapped op not fabricated (31.833089ms)
+cold-to-shell ms 1624
+checkpoint-to-shell ms 797
+checkpoint-to-shell ms 909
+✔ restored and cold xv6 execute edited complete ELFs and isolate disk writes (13341.154628ms)
+✔ restored machines produce the same real instruction checkpoint as cold boot (3572.526327ms)
+✔ missing or incompatible snapshot falls back to a pristine cold machine (252.888485ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42275.918712
