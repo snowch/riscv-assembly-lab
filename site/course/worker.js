@@ -55,6 +55,30 @@ function finish(error) {
     send("done");
   }
 }
+// #108 12.1 explicit project: the pinned UART can still have one byte in
+// its holding register when the real code first reaches park. Tick only
+// after that actual park boundary, bounded, and forward only emitted bytes.
+// This is not a hardware timing guarantee or a guest OS exit.
+function finishPark() {
+  if (built.buildOptions && lesson.id === "boot-print") {
+    const arrivalPC = vm.read_pc();
+    // The authored 12.1 park is exactly the visible WFI/self-loop. Do not
+    // continue running arbitrary edited code beyond a declared park label.
+    const at = address => built.allInstructions.find(i => BigInt(i.address) === address)?.text.trim();
+    const jump = at(arrivalPC + 4n)?.match(/^j\s+([0-9a-f]+)(?:\s+<[^>]+>)?$/i);
+    if (at(arrivalPC) !== "wfi" || !jump || BigInt("0x" + jump[1]) !== arrivalPC)
+      throw new Error("The visible park must wait and loop back to park to finish UART output.");
+    const drainCycles = 1000;
+    vm.run_cycles(drainCycles);
+    consume();
+    if (stopped) return;
+    const afterPC = vm.read_pc();
+    if (afterPC !== arrivalPC && afterPC !== arrivalPC + 4n)
+      throw new Error("Execution did not remain in the visible park loop.");
+    send("park", { arrivalPC: text(arrivalPC), afterPC: text(afterPC), drainCycles });
+  }
+  finish();
+}
 function consume() {
   const chunk = drain();
   if (!chunk) return;
@@ -200,7 +224,7 @@ function step() {
       vm.run_until_breakpoints(new BigUint64Array(built.breakpoints), 1000000);
     consume();
     if (stopped) return;
-    if (built.park !== undefined && vm.read_pc() === BigInt(built.park)) finish();
+    if (built.park !== undefined && vm.read_pc() === BigInt(built.park)) finishPark();
     else observeStep(before, instruction, syscall);
   } catch (error) {
     finish(error);
@@ -296,7 +320,7 @@ function tick() {
           "Execution left the program’s code. Check the startup, addresses and jumps.",
         );
       if (vm.read_pc() === park) {
-        finish();
+        finishPark();
         return;
       }
       if (found) {
