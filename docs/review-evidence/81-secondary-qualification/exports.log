@@ -1,0 +1,15 @@
+AUTHORED_EXPORT {"name":"clamp","drafts":[{"repair":false,"manifest":{"start.s":"1097cfae5e5c1c239442a9878f2dc4284ac0b80f299577f86657b70578ae2719","clamp.c":"0a2baf6c66302f1b0abb327785a874e789ecddd5707047dc5a641863bfd5854a"}},{"repair":true,"manifest":{"start.s":"1097cfae5e5c1c239442a9878f2dc4284ac0b80f299577f86657b70578ae2719","clamp.c":"71422016f2c40c8e40983397688e288af64d7d91a57913043e9fc2e9b6c7e7eb"}}]}
+AUTHORED_EXPORT {"name":"affine","drafts":[{"repair":false,"manifest":{"start.s":"7335a2c02bae5b052a1f22c01c36e0c0c910d8548da3588526c66b72ebf5a4e7","affine.c":"48650f59e30709c0c4ed6e22358c73a31f6dea808d99e18a92ba3b6543201679"}},{"repair":true,"manifest":{"start.s":"7335a2c02bae5b052a1f22c01c36e0c0c910d8548da3588526c66b72ebf5a4e7","affine.c":"6d5d4efacd54faa3cbdb08fb02f1a46cb6a958f9be2b6030f16aa4e50bb803b7"}}]}
+AUTHORED_EXPORT {"name":"weighted","drafts":[{"repair":false,"manifest":{"start.s":"1b4a2f83428b492247bb0b4faa34b24cbb089ef4d88194641da34722acbd821d","weighted.c":"64bbbf70160c74757a4a283f4db752a91fe4389e1474a9c879a5d5702a66f86b"}},{"repair":true,"manifest":{"start.s":"1b4a2f83428b492247bb0b4faa34b24cbb089ef4d88194641da34722acbd821d","weighted.c":"b026d3c72c37840cbb363c30e1d21301653c7734bcea392864d6f00ee164c5d6"}}]}
+AUTHORED_EXPORT {"name":"narrow","drafts":[{"repair":false,"manifest":{"start.s":"1dab17b268f9edeaaeb9b700091e402497458144237295e0422af011c48a6230","narrow.c":"266faa92c6ff5075460aba939c960494043b9fdff84f7998d71ee7c39504e560"}},{"repair":true,"manifest":{"start.s":"1dab17b268f9edeaaeb9b700091e402497458144237295e0422af011c48a6230","narrow.c":"6223fc049d140cf9ecd2cab4c21b8ba39fce10d6734b5b7bdfcaf81adb4559a1"}}]}
+✔ authored V two-file manifest round-trip (technical file identity, not browser export) (53.684233ms)
+AUTHORED_EXPORT {"name":"saturation-policy","drafts":[{"repair":false,"manifest":{"start.s":"b3794acb18ae72a82148dabc562a7541dc90487693ee332889507010fd6a1131","policy.c":"a666cd0e361d72b4ff72e7a53ba1e47ad59057231b8d469d269f95e977998901"}},{"repair":true,"manifest":{"start.s":"b3794acb18ae72a82148dabc562a7541dc90487693ee332889507010fd6a1131","policy.c":"28fb95d768b29c9c4ebbdfec4d81a6ccabc483e263f8c9d2f4305dbfbcd67629"}}]}
+✔ authored VI two-file manifest round-trip (technical file identity, not browser export) (23.556017ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 737.99298
