@@ -241,7 +241,7 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   expect(errors).toEqual([]);
 });
 
-test("standalone Hello World reuses prepared tools, runs edited source and restores its observed output", async ({
+test("common Hello World reuses prepared tools, runs edited source and restores its observed output", async ({
   page,
   context,
 }) => {
@@ -257,7 +257,7 @@ test("standalone Hello World reuses prepared tools, runs edited source and resto
     "Hello, RISC-V!",
     "Hello, learner!",
   );
-  await page.locator(".hello-editor .cm-content").fill(source);
+  await page.locator("#source-editor .cm-content").fill(source);
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished", {
     timeout: 60000,

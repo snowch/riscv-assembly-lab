@@ -1,0 +1,34 @@
+✔ complete canonical ADD executes real before/after snapshots on all six input pairs (42071.814244ms)
+✔ unsupported operand changes, unrelated operation and ambiguous source cannot use the canonical model (709.472021ms)
+✔ real ADD overwrites a separately initialized destination and leaves both sources unchanged (16412.63604ms)
+✔ complete catalogue has stable unique routes, exercises and provenance (1.235306ms)
+✔ general snapshot captures registers, word wrap, memory and stack preservation (42479.554698ms)
+✔ real C compilation, aggregate initialisers and disassembly are executable (9808.700516ms)
+✔ breakpoint and stepping read actual CPU state before and after each instruction (13983.854588ms)
+✔ guard checks reject read-before-check and writes while allowing the reference (38395.904206ms)
+✔ fragment diagnostics map correctly and partial or duplicate reports have no observation (11.226392ms)
+✔ owned state-report filtering keeps learner output and incomplete reports (11095.411681ms)
+✔ line breakpoints resolve exact emitted instructions and repeated loop hits advance on the CPU (8164.869384ms)
+✔ memory watches and stack slots read actual bytes and mark inaccessible addresses (4872.289378ms)
+✔ adjacent breakpoints and the final checkpoint never skip an instruction boundary (5350.101251ms)
+✔ actual FP WASM guest regression: check-fp-representation.js (7931.772443ms)
+✔ actual FP WASM guest regression: check-fp-division.js (13602.401558ms)
+✔ 2.10 actual three jumps, edited constants and bit-zero clearing (25379.531364ms)
+✔ all four independent link repairs discriminate actual wrong and correct results (61961.215511ms)
+✔ jump selection handles wrong starter and rejects missing/ambiguous target; unmapped op not fabricated (125.08547ms)
+✔ nested lesson assets pin to one release and every recorded byte hash matches (341.825487ms)
+✔ initial publication keeps even unchanged older lazy assets; later publication verifies their exact bytes (315.93136ms)
+cold-to-shell ms 8339
+checkpoint-to-shell ms 5210
+checkpoint-to-shell ms 1093
+✔ restored and cold xv6 execute edited complete ELFs and isolate disk writes (46652.589327ms)
+✔ restored machines produce the same real instruction checkpoint as cold boot (9107.478975ms)
+✔ missing or incompatible snapshot falls back to a pristine cold machine (659.319065ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129026.639031

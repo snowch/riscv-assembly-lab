@@ -44,6 +44,18 @@ The current runtime adds a release-bound, typed checkpoint created by executing 
 
 The current runtime clears bit zero of the effective JALR target after adding the sign-extended immediate, as required by the RISC-V ISA. The correction was found by actually stepping the Chapter II odd-address experiment. Link writes and x0 behavior are unchanged. The [current locked source](sources/riscv-rust-jalr-source.tar.gz), [additional patch](sources/riscv-rust-jalr.patch) and original MIT licences retain the checkpoint and earlier permission corrections; the same Rust and wasm-bindgen versions reproduce the binaries. The checkpoint manifest binds to the corrected WASM. This is not a claim of general instruction alignment or complete ISA conformance.
 
+## Scoped FP representation and addition repair (stage 1)
+
+The [stage 1 locked source](sources/riscv-rust-fp-stage1-source.tar.gz), [patch relative to the JALR archive](sources/riscv-rust-fp-stage1.patch) and [updated dependency notices](vendor/runtime/THIRD_PARTY_NOTICES.txt) include raw 64-bit floating-point register representation, binary32 NaN boxing, and software FADD.S/D and FCVT.S.D/D.S with rounding modes and accrued flags. The implementation uses locked rustc_apfloat (Apache-2.0 with LLVM exception), bitflags and smallvec (MIT or Apache-2.0). The actual xv6 boot checkpoint is regenerated for the binary. This scoped repair is not qualification of other FP instructions, guest FP context, hard-float ABI or an FP debugger, and does not enable FP curriculum activities.
+
+## Scoped FP division repair (stage 2)
+
+The [stage 2 locked source](sources/riscv-rust-fp-stage2-division-source.tar.gz) and [incremental patch](sources/riscv-rust-fp-stage2-division.patch) extend stage 1 with deterministic FDIV.S/D, NaN boxing and canonical NaN, explicit/dynamic rounding and accrued flags. Two scoped boundary-status corrections cover directed overflow and tininess at the normal/subnormal boundary. Dependencies, lock and licences are unchanged; the real boot checkpoint is regenerated. General F/D, other operations, guest FP context, hard-float ABI and architectural FPR debugger are still unqualified.
+
+## Misaligned doubleword read correction and combined source
+
+The separately reviewed [misaligned LD source archive](sources/riscv-rust-misaligned-ld-source.tar.gz) and [incremental patch](sources/riscv-rust-misaligned-ld.patch) document the main-memory correction for addresses divisible by four but not eight. The **current [combined locked source](sources/riscv-rust-combined-runtime-source.tar.gz)** and [incremental combined patch](sources/riscv-rust-combined-runtime.patch) apply that exact memory correction to FP stage 2. Both source patches and their original archives are retained for provenance. Rust 1.85.1 and wasm-bindgen 0.2.100 reproduce the combined binary, and the actual xv6 checkpoint is regenerated for it. No broader misalignment, atomicity, physical-target, F/D, guest FP-context/ABI or FP debugger claim is made.
+
 ## Browser C compiler and disassembler
 
 C lessons use the unchanged RV64 TinyCC WebAssembly binary from [lupyuen/tcc-riscv32-wasm](https://github.com/lupyuen/tcc-riscv32-wasm/tree/8cffa69ed303d80206b7cb6e6e3737506243777c), commit `8cffa69ed303d80206b7cb6e6e3737506243777c`. Despite its repository name, it targets 64-bit RISC-V. TinyCC is LGPL-2.1-or-later: [licence](vendor/compiler/COPYING-LGPL-2.1.txt), [complete corresponding source](sources/tcc-source.tar.gz). Its MIT-licensed adapter is reused from xv6-lab.

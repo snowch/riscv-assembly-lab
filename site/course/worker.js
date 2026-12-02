@@ -408,27 +408,25 @@ onmessage = async ({ data }) => {
     send("phase", {
       phase: "building",
       message:
-        lesson.language === "c"
+        data.project ? "Building explicit project objects and linking…" : lesson.language === "c"
           ? "Compiling C, assembling and linking…"
           : "Assembling and linking…",
     });
-    built = await builder.buildLesson(
-      data.source,
-      lesson,
-      data.fixture ?? {},
-      {
-        as,
-        ld,
-        objdump,
-        compiler,
-        script: bareMetal ? await loadLinkerScript("./bare-metal.ld") : script,
-      },
-      {
-        as: cached(createAssembler, assets.modules.as),
-        ld: cached(createLinker, assets.modules.ld),
-        objdump: cached(createObjdump, assets.modules.objdump),
-      },
-    );
+    const buildAssets = {
+      as, ld, objdump, compiler,
+      script: bareMetal ? await loadLinkerScript("./bare-metal.ld") : script,
+    };
+    const buildFactories = {
+      as: cached(createAssembler, assets.modules.as),
+      ld: cached(createLinker, assets.modules.ld),
+      objdump: cached(createObjdump, assets.modules.objdump),
+    };
+    if (data.project) {
+      if (bareMetal || lesson.kind !== "program")
+        throw new Error("The explicit project reference is a complete freestanding xv6 program.");
+      const { buildProject } = await import("./project-builder.js");
+      built = await buildProject(data.project, buildAssets, buildFactories);
+    } else built = await builder.buildLesson(data.source, lesson, data.fixture ?? {}, buildAssets, buildFactories);
     built.breakpoints = built.allInstructions.map((i) => BigInt(i.address));
     selectedBreakpoints = inspection.resolveBreakpoints(
       built,
@@ -437,8 +435,10 @@ onmessage = async ({ data }) => {
     if(data.requiredResult && selectedBreakpoints.length!==1)throw new Error("No unique linked inspect_result instruction. Restore or repair the result label, then Run to result again.");
     send("built", {
       bytes: built.elf.length,
-      ...(bareMetal || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
+      ...(bareMetal || lesson.datapathModel || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
       objectBytes: built.objectBytes,
+      ...(built.project ? { project: built.project } : {}),
+      ...(lesson.inspectObject ? {objectInspection:built.objectInspection,objectInspectionError:built.objectInspectionError,elf:built.elf} : {}),
       elfMetadata: built.elfMetadata,
       diagnostics: built.diagnostics,
       program: built.program,
@@ -453,6 +453,7 @@ onmessage = async ({ data }) => {
       end: built.end,
       data: built.data,
       hasDataSymbol: built.hasDataSymbol,
+      ...(built.dataSymbols?{dataSymbols:built.dataSymbols}:{}),
     });
     await runtime.default({
       module_or_path: assets.modules.runtime,

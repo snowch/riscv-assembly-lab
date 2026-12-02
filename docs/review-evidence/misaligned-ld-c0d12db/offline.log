@@ -1,0 +1,10 @@
+✔ nested lesson assets pin to one release and every recorded byte hash matches (135.027704ms)
+✔ initial publication keeps even unchanged older lazy assets; later publication verifies their exact bytes (183.517434ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 714.271736

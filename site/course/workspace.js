@@ -4,6 +4,11 @@ export function setupWorkbench() {
   const root = document.getElementById("workbench");
   const tabs = [...root.querySelectorAll('.inspection-tabs [role="tab"]')];
   function inspect(name, focus = false) {
+    if (root.dataset.referenceShell === "output") {
+      if (name === "output") document.getElementById("program-output").open = true;
+      if (name === "diagnostics") document.getElementById("diagnostics").open = true;
+      return;
+    }
     const next = tabs.find((tab) => tab.id === `tab-${name}`);
     if (!next) return;
     for (const tab of tabs) {

@@ -1,0 +1,13 @@
+Tue Dec  1 00:14:28 UTC 2026
+c0d12db6cd4d50792afec82a07ee68488d0087e6
+rustc 1.85.1 (4eb161250 2025-03-15)
+cargo 1.85.1 (d73d2caf9 2024-12-31)
+wasm-bindgen 0.2.100
+v24.22.3
+qemu-riscv64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+ea011a2a96e56941f8a686eb89bd4279fe8945ee15e0358c733f006725b86080  site/sources/riscv-rust-fp-stage1-source.tar.gz
+34cda49575354ef332ae2a8c1f86bcfcc09b510ca7b8f4d01f35b6aa86de2b2e  site/sources/riscv-rust-fp-stage1.patch
+16907bd03561b33a7f06f8e846f6fc9edaf214c65e7514b880ceec653800d31c  site/vendor/runtime/riscv_emu_rust_wasm.js
+8493478d4002c2472ba96eb5eff7edb101eeb9c9ba81a7a7b83253cac9ec4b00  site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm
+857d7d52f8c5225cd05ac776620d77c6e59af13dd4b52d01ceb56ae795ce9b29  site/images/boot-checkpoint.bin
+0117f83254a7e099c2e2955ce551230ed38f22f21e3a0063b9ddf3cd045b73c1  site/images/boot-checkpoint.json

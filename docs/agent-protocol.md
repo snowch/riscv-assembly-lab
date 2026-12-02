@@ -27,7 +27,7 @@ Latest applicable architect decision governs; approval is never transferred to a
 
 ## Continuous process
 
-Each invocation reads #39, linked issues, all relevant PR conversations and current head/CI, then resumes from GitHub. Codex prioritizes requested changes, requests missing specifications, and may run up to three non-conflicting approved workstreams. No parallel dependent or overlapping work without explicit coordination. Commit/push and post state before ending a session; resume by reading GitHub rather than conversation memory. Architect prioritizes SPEC_REQUIRED and current READY_FOR_REVIEW, provides detailed specs, independently reviews changed source, canonical content, UX, tests and execution evidence, posts actionable feedback, verifies fixes and merges only approved work. Avoid duplicate comments if unchanged. Keep #39 open until all mandatory dependencies, verification and final audit are complete. Do not close child issues prematurely. Continue independent work when blocked; no unattended assumptions about hardware or user research.
+Each invocation reads #79 and #39, linked issues, all relevant PR conversations and current head/CI, then resumes from GitHub. Codex prioritizes requested changes, requests missing specifications, and may run up to three non-conflicting approved workstreams. No parallel dependent or overlapping work without explicit coordination. Commit/push and post state before ending a session; resume by reading GitHub rather than conversation memory. Architect prioritizes SPEC_REQUIRED and current READY_FOR_REVIEW, provides detailed specs, independently reviews changed source, canonical content, UX, tests and execution evidence, posts actionable feedback, verifies fixes and merges only approved work. Avoid duplicate comments if unchanged. Keep #39 open until all mandatory dependencies, verification and final audit are complete. Do not close child issues prematurely. Continue independent work when blocked; no unattended assumptions about hardware or user research.
 
 ## Owner-approved chapter delivery (29 November 2026)
 
@@ -58,3 +58,79 @@ The final Chapter II unit 2.14 is an independent practical assessment with a com
 Read #39/#76 first. New learner-facing pattern rollout and #71 merge are held until UX_REFERENCE_APPROVED at exact reference SHA; keep technical evidence and independent maintenance. Phase A coordinates #75, 2.1, ADD and 2.2/3.1 validation in one remediation workstream. See [course design contract](course-design-contract.md) and [route ledger](course-audit/ux-route-ledger.csv). Record actual action and current-build evidence, viewport crops and geometry in UX_CHECKPOINT; independent architect must review hierarchy and task completion, not just CI. No self-approval or broad reuse before reference acceptance. Update ledger per coherent batch and validate published behavior.
 
 Phase A #76 review evidence: actual edits and visible primary actions at each required viewport/theme, with action, source and task-specific outcome in the same viewport without post-action test-side scrolling. Resizing an old result is not direct interaction evidence. Keep manual-debug controls distinct from the required linked Run to result, and preserve detailed technical observations behind explicit disclosures.
+
+Phase B #75: use the canonical common draft/undo keys for Hello, remove the separate obsolete controller, and verify current source persistence including empty drafts. No old-profile migration or upgrade gate under #79.
+
+Bounded #76 composition refinement ([architect SPEC_READY](https://github.com/snowch/riscv-assembly-lab/issues/76#issuecomment-7292674484)): use existing draft #78, capture actual initial viewport (scroll=0) editor heading, source lines and layout in both themes and all four required sizes, plus real edit/action/outcome/error and model behavior. Post COMPOSITION_CHECKPOINT at exact head; no broader Chapter I/II/III propagation or incomplete chapter merge pending independent composition approval. Validate 3.1 in an isolated preview, not by mutating #71 before its integrated gate.
+
+Stage B output-only qualification: use the actual Session/worker and complete Hello source, the specific output completion policy, and real preparation edit/stop/failure and reading-record restoration tests. A test fixture may configure the common controller with the unchanged Hello source to establish technical parity; fixture renders are not learner-facing UX acceptance. Verify current fresh-release offline, current saved draft/reset/undo, current reading snapshots and actual output/cancellation. No old-to-new upgrade tests; draft #78 is the canonical common output-only route while wider rollout awaits independent acceptance.
+
+For the bounded #75/#76 review correction ([CHANGES_REQUESTED](https://github.com/snowch/riscv-assembly-lab/pull/78#issuecomment-7294231672)), distinguish historical saved completion from an exact successful current stdout run. Test real edit, error, recovery, nonmatching stdout, restart and current draft persistence without clearing achievement or other current drafts. Check the actual visible error disclosure, saved-draft route to Restore/Undo, next-edit cue and final shared reference matrix at all four sizes/themes before requesting independent acceptance.
+
+## Latest binding clean-break and accelerated delivery (#79, 30 November 2026)
+
+[#79](https://github.com/snowch/riscv-assembly-lab/issues/79) supersedes every earlier conflicting legacy-compatibility, old URL/draft/progress/schema, upgrade-only and sequential predecessor requirement above. Assume no existing users. Retire legacy fragments and obsolete controllers/routes/storage adapters as objectives receive canonical replacements or architect-approved retirement; retain required coverage, current product functionality, actual tests, accessibility, current draft/undo/export/import/offline and safe cancellation. Do not retain obsolete paths solely for compatibility. Git history is archival. Clean fresh release and coherent cache are product gates.
+
+A owns #78 shared workbench, Hello and I–II retrofit plus the generator/catalogue integration lane. B owns separately claimed III–VI and later authored chapter configs/fixtures/content and targeted actual tests; C owns isolated runtime/ISA qualification. Use up to three observed independent workers in separate worktrees, with one writer per shared path; otherwise interleave independent queues. Claim stream, branch, paths and exact UTC start/finish on GitHub, share integration requirements and never claim unobserved concurrency. No wider A composition/UX rollout until UX_REFERENCE_APPROVED at exact head; B/C nonconflicting independent work proceeds without global predecessor merge wait. Novel LD/ST and call/stack patterns have local review gates only. Full CI and independently reviewed integrated exact head, no self-merge or fake results; actual viewport and published smoke required. No Mermaid or hidden wrappers/reporters. Keep the objective/route ledger, update status before handoff, and batch tests/CI at meaningful chapter integration heads.
+
+Chapter I reference reuse on #78 follows bounded #76 composition approval, not chapter acceptance. Record the exact head, actual learner action and current-build observation per route; do not mark the ledger accepted until independently reviewed. Use the common controller and adjacent live summary; do not introduce a second shell. The 1.8 transfer has no fake execution task. Keep C runtime and B curriculum source ownership isolated, with A alone integrating the catalogue/generator.
+
+Chapter I composition/project parity: a reference lesson may move its task summary out of the title block, but switching to a current project must still supply its separate project description and restore the original lesson/source on return. Keep the single Step control keyboard-focused through initial build and real subsequent pauses, mark the waiting action unavailable, and reject repeated commands until the actual pause. Folding through Tools must never execute an instruction; use the actual visible optional control in tests. Capture the viewport with real edited execution, measured source/action/feedback edges and error/recovery, not screenshot-only approval.
+
+For the #78 focused first-use review, actual prior contents must remain inspectable but never dominate the beginner's compact result. Label next instruction/PC and executed trace distinctly; test initial definitions, first and second actual steps, edited and explicitly initialized previous register, and stale/error/fold recovery with measured source/action/result geometry.
+
+For opening single-step observations, a tracked register can be written without changing its value. Recognize only supported linked instruction bytes and real adjacent trace/pause evidence; report the actual destination reading with “unchanged” where applicable and keep the separate changed-register evidence and previous/current detail. Unknown/branch/store/x0 instructions must not invent a destination. Retain existing alias display while capturing linked bytes. Requalify equal-value, changed-value, no-write and stale/restart actual steps in the shared stack.
+
+The Chapter II batch may be staged separately on the exact Chapter I remediation head under #79, with one A generator/controller writer. Retain authored branch/loop/step reference semantics; result-only practice uses the actual linked Run to result checkpoint, never hidden capture. Manual breakpoint changes are optional Tools controls. Preserve every real detailed observation and existing numerical/technical assertion, with new geometry checking the adjacent compact result rather than the former result-first reordering. Full exact integrated CI, independent review and guarded architect merge remain mandatory.
+
+
+Current publication under #79: learner HTML pins assets to the current immutable release, and the published root files must also match that release's manifest. Retire the pre-manifest legacy root alias overwrite, which intentionally published older catalogue/controller/runtime bytes at mutable paths. Retain the verified prior **modern immutable** release copies only for the current update/offline lifecycle; never overwrite current root bytes to preserve a superseded pre-manifest page. Verify root and immutable hashes after retention and before upload. This is coherent current-release integrity, not an old-user upgrade gate. Exact published action/offline evidence and independent merge acceptance remain distinct from maintenance PR review.
+
+Chapter III stacked integration (#71) reuses the independently accepted shared shell from #78/#94, without treating earlier unit field-selection approval as chapter release acceptance. All 3.1–3.4 activity drafts retain real linked Start debugging and Step instruction (not Run to result); actual field selections never mutate source/CPU. Compact adjacent feedback prioritizes the actual current result or actual next PC; detailed real previous register, encoding and candidate calculations remain in the existing observer. The nine required Chapter III routes now exist on the draft; local 3.5–3.7 reference decisions and the bounded 3.9 initial composition correction are independently accepted, not a declaration that 3.8–3.9 broader interactions or whole chapter are final-approved. No further propagation before applicable local decisions. Recheck integrated exact-head CI and actual viewport/step evidence; no merge by implementation.
+
+For Chapter III live encoding observations, the actual captured executed word remains explicit after Step, distinctly labelled from the next PC/word (including a different linked successor). Both are read from exact current-build linked bytes, and stop/stale must clear both. The existing detailed field controls remain unchanged.
+
+Chapter III 3.5 is the local object/linked reference candidate only. Pass actual optional objectInspection from the same successful worker build, never infer object or relocation records from the source; select unique actual mapped source rows by learner click/keyboard without changing source or CPU. Distinguish ET_REL section offsets, actual linked PC/word, calculated target and actual adjacent trace observation. Unsupported mapping is unavailable and generic linked state remains truthful. Exercise result checkpoint, exact export and stale/Stop/error clearing remain mandatory. No wider object/trace/model rollout until independent local reference review.
+
+For #70 3.6 use linked actual instruction bytes and actual paused integer operands for conceptual Fetch/Decode/Execute/Commit predictions. Model navigation is local state only. Actual step evidence requires consecutive pause identity plus worker trace; branch has no destination, never infer a step from PC alone. Unsupported/stale/build/stop/finish state must not present a live prediction. Local model and datapath reviews remain binding for any novel propagation beyond their independently accepted scoped uses.
+
+Completion-first #79/#73 7339860063: Chapter IV's canonical candidate uses
+the approved 4.1–4.9 shell, existing 2.11 early-zero follow-up and only the
+ten explicitly mapped superseded learner-route removals. Preserve source
+and technical regression cases as fixtures, not active aliases. The
+required actual inaccessible-page experiment is relocated to #104/11.7;
+4.4 retains genuine in-object alignment and guarded repair and the exact
+conceptual distinction, with no new fault-run UI or inferred accessibility.
+Keep that XI objective required and pending until its own qualification and
+independent acceptance. Final III predecessor integration, exact full CI,
+independent chapter review, guarded merge and actual published smoke remain
+binding; do not conflate candidate activation with accepted retirement.
+
+Completion-first 2 December (#79/7338428092): finish one coherent integration
+batch per lane, reusing applicable independent exact-scope evidence. Do not
+produce new branches/checkpoints merely to repeat unchanged demonstrations.
+After the current exact candidate's full CI and implementation gates, mark
+non-draft and submit CHAPTER_READY/READY_FOR_REVIEW; independent architect alone
+owns guarded merge and publication acceptance. A retains one shared generator
+lane. Resolve mapped candidate route removals without legacy aliases; preserve
+the required unmerged VI/XIV objectives. Coordinated V integration uses the
+approved 5.6 adjacent project shell and existing generic debugger watches, not
+an invented memory panel; use current actual linked addresses and field offsets.
+
+## P0 parallel verification (#128)
+
+The stable required hosted gate is **check**: deterministic build/assets/
+generated pages, Node/native background protocol, independent QEMU and
+reference checks, complete lesson/challenge corpus, and four native
+Playwright shards (two workers each, both projects). Every verification
+job and every shard must succeed, with exact executed inventory equivalence;
+green report collection alone is not approval. Record the reviewed
+head, tested workflow SHA, named shard outcomes (including the existing
+skips), exact aggregate check URL and actual acceptance evidence.
+No blanket retries/skips or waiver. See [parallel CI baseline and
+verification contract](ci-parallel-verification.md). Keep all chapter-added
+independent checks when restacking. Only green check may package the
+verified current main, after exact manifest verification/retention;
+main-only deployment requires successful packaging and a fresh remote
+main check. No PR/feature dispatch can deploy. Independent exact-head
+review/merge and published smoke remain mandatory.

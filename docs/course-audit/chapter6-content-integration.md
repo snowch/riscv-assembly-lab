@@ -50,3 +50,49 @@ No unsupported underlying project cases found in this bounded set; invalid cases
 Secondary 6.7 uses the exact two visible files and separate exercise/reference C drafts approved on #83. The actual pinned compiler emits one unsigned branch in counted_total and two backward jump edges; tests identify real linked word, actual branch target/fall-through, repeated PC visits and return edge, without assuming a register assignment or one source line per instruction. Starter (4,3) yields s1=12 (4 taken condition branches plus one not taken) and <= edit yields 15. At bound (1000,1), correct/repaired result 1000 vs incorrect 1001, distinct captured branch counts follow actual linked paths; inclusive sum corrected 500500 vs faulty 499500. All actual caller entry/return and normal exit checked. Native GCC is independently rebuilt and checked for results/actual artifacts, not asserted to generate the same loop form or instruction counts.
 
 No shared browser worker/project editor, generator activation, retirement, compatibility-only adapter, or hidden learner support. Novel multi-file UI, actual current-file export/import/offline and full integrated chapter acceptance remain gated.
+
+## Shared Chapter V backend extension (post-merge #129)
+Accepted Chapter V #89 remains the single project backend; this scoped VI
+adapter extends `site/course/project-builder.js`, not a second worker/editor.
+Call the existing `buildProject({ entry, files, buildOptions }, assets, factories)`
+with complete named visible .s/.c files and exactly one named .ld included in
+`files`. Typed options are `{march:"rv64gc",mabi:"lp64d",assemblerRelax:boolean,
+linkerRelax:boolean,linkerScript:<exact .ld filename>}`; the two fixed
+architecture names may be omitted and default to the named profile. The
+assembler setting applies to GNU as (TinyCC keeps its actual fixed flags).
+For current pinned script exercises, include the exact current user.ld
+text as a visible file, not an injected replacement. The fixed V input
+without buildOptions keeps its existing script and metadata/command contract.
+
+`assembleProject(input, assets, factories)` returns a private in-session handle
+over one snapshot and its captured actual objects; `inspectAssembledProject(handle)`
+reads actual ELF64 ET_REL section/symbol/RELA metadata and SHA-256 from those
+objects, before there is any executable or runtime PC. `linkProject(handle,
+{linkerRelax:true|false})` relinks those identical captured objects with the
+visible script. No global object reuse across project edits. Link results
+include `project.artifact` with exact per-file/source and per-object hashes,
+actual header/section/segment/symbol/relocation records and ELF hash;
+full commands are already in `project.commands`. Existing worker
+`built.project` transport can carry this metadata when explicit options
+are supplied; no learner activity currently supplies them. Header integer
+fields are exact decimal strings, not inferred addresses or permissions.
+No file-aware C source mapping is claimed.
+
+Targeted normal shared-backend qualification exercises actual 6.1/6.2
+build-only metadata against earlier pinned-object outputs, 6.3 actual
+HI/LO relocation and linked register reading/replay, 6.4 same captured
+objects linked twice with observed 8-byte versus 4-byte call, true ra/PC
+return and s1, 6.6 starter/edited layout script with actual PT_LOAD
+metadata and before/after memory, and 6.7 mixed C/assembly. Existing V
+normal builder checks are retained. The earlier independent VI native
+and QEMU evidence remains distinct; no new native/toolchain qualification
+claim is made here.
+
+Remaining A integration: a single shared editor/file+options draft,
+fingerprint and exact source archive including the .ld/options, explicit
+normal build-only/relink worker action (opaque handle must remain in that
+worker/generation), actual selected build/result observations/error and
+stale lifecycle, local 6.1/6.2 artifact UX reference, then approved remaining
+activities, genuine export/import/offline/cancel/viewports and canonical
+route/objective ledger. No route activation, broader runtime support,
+whole-chapter readiness or merge at this scoped backend checkpoint.

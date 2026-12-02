@@ -1,0 +1,194 @@
+{
+  "id": "widened-unsigned-array",
+  "unit": "4.5",
+  "title": "Accumulate unsigned words in a wide register",
+  "spec": "https://github.com/snowch/riscv-assembly-lab/issues/73#issuecomment-7335274265",
+  "legacyObjectives": [
+    "sum-array",
+    "array-addresses"
+  ],
+  "sourceFile": "widened-unsigned-array.s",
+  "exerciseFile": "widened-unsigned-array-exercise.s",
+  "copy": "Each .word occupies four bytes. Shift the index left by two to calculate its byte offset. LWU reads a 32-bit unsigned value and fills the upper 32 register bits with zero. Adding in a 64-bit register preserves totals larger than 2^32−1. The selected read is skipped when the index is outside the first n elements; the sum loop checks the count before every read.",
+  "task": "Run to result. Find the selected value s1, valid flag s2, count t3 and total t4. Open the actual memory trace to compare the selected address with samples + 4 × index. Then edit the eight .word values and the count and index in li t1/t2.",
+  "contract": "Count 0..8, index unsigned 0..7, eight visible .word declarations. s2 = 1 means valid selected index; s1 = 0 is a placeholder if invalid, not a read. t2 is unchanged. The sum is an unsigned 64-bit total.",
+  "repairTask": "Repair both LW instructions to LWU. Compare the actual selected value and aggregate before and after repair on the top-bit cases.",
+  "inputs": [
+    "t1",
+    "t2"
+  ],
+  "results": [
+    "s1",
+    "s2",
+    "t3",
+    "t4"
+  ],
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "s1",
+    "s2"
+  ],
+  "memory": [
+    {
+      "symbol": "samples",
+      "bytes": 32
+    }
+  ],
+  "worked": {
+    "words": [
+      "0xffffffff",
+      "1",
+      "0x80000000",
+      "7",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "n": "4",
+    "index": "2",
+    "expected": [
+      "2147483648",
+      "1",
+      "4",
+      "6442450951"
+    ]
+  },
+  "caseColumns": [
+    "Eight .word values (pad with 0)",
+    "Count n",
+    "Index",
+    "Selected s1",
+    "Valid s2",
+    "Count t3",
+    "Sum t4"
+  ],
+  "cases": [
+    {
+      "words": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "n": "0",
+      "index": "0",
+      "expected": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "words": [
+        "0xffffffff",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "n": "1",
+      "index": "0",
+      "expected": [
+        "4294967295",
+        "1",
+        "1",
+        "4294967295"
+      ]
+    },
+    {
+      "words": [
+        "0xffffffff",
+        "0xffffffff",
+        "0xffffffff",
+        "0xffffffff",
+        "0xffffffff",
+        "0xffffffff",
+        "0xffffffff",
+        "0xffffffff"
+      ],
+      "n": "8",
+      "index": "7",
+      "expected": [
+        "4294967295",
+        "1",
+        "8",
+        "34359738360"
+      ]
+    },
+    {
+      "words": [
+        "3",
+        "5",
+        "7",
+        "11",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "n": "4",
+      "index": "2",
+      "expected": [
+        "7",
+        "1",
+        "4",
+        "26"
+      ]
+    },
+    {
+      "words": [
+        "0",
+        "0x80000000",
+        "1",
+        "0xffffffff",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "n": "4",
+      "index": "3",
+      "expected": [
+        "4294967295",
+        "1",
+        "4",
+        "6442450944"
+      ]
+    },
+    {
+      "words": [
+        "9",
+        "8",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "n": "2",
+      "index": "2",
+      "expected": [
+        "0",
+        "0",
+        "2",
+        "17"
+      ]
+    }
+  ]
+}

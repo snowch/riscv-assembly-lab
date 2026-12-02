@@ -142,7 +142,7 @@
         "MULHSU t5",
         "MULW t6"
       ],
-      "caseInstructions": "Open the independent exercise. Repair the instructions, then edit the two visible LI operands for each fresh case. Select At inspect_result, start debugging and compare the actual registers with the expected results. Choose Continue to finish each run. Negative expected numbers describe 64-bit two’s-complement patterns.",
+      "caseInstructions": "Open the independent exercise. Repair the instructions, then edit the two visible LI operands for each fresh case. In Tools → Debugger, select At inspect_result, start debugging and compare the actual registers with the expected results. Choose Continue to finish each run. Negative expected numbers describe 64-bit two’s-complement patterns.",
       "cases": [
         [
           "-1",

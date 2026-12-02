@@ -88,3 +88,86 @@ Baseline boundaries include late complete source, no verified native FP guest co
 - #66 unit 2.13 adds complete divide/remainder programs with eight qualified instructions, actual signed/unsigned and word pairs, mathematical relation checks and a distinct signed-pair repair exercise. Qualification includes zero divisors and 32-bit and 64-bit signed overflow. The branch remains in draft for unit 2.14 and integrated independent acceptance.
 
 - #66 unit 2.14 completes the specified fourteen-unit Chapter II sequence. The independent scaffold, optional blank draft, separate reference and zero-boundary repair share the existing source editor, exact linked breakpoints and manual register checks. The runtime evidence exercises all twelve inputs, alternative loop, actual faulty variants and branch visits. The saved-release journey includes the repair, exact source export and next preserved route. Integrated exact-head CI and independent chapter acceptance remain required.
+
+## Chapter III implementation checkpoint
+
+- Chapter II independently approved, merged and published at `317e19c4aa28665cf61a76b7f4811e61f6e7ce23`; [#66 published acceptance](https://github.com/snowch/riscv-assembly-lab/issues/66#issuecomment-7280242515) closes its gate. [#70](https://github.com/snowch/riscv-assembly-lab/issues/70) specifies units 3.1–3.9 in that order on one chapter branch; #44/#45 remain binding.
+- 3.1 `read-add-bits`: complete editable ADD program and separate independent target-word exercise. Decoder takes actual GNU linked bytes at the current PC, checks single mapped instruction and R-format ADD opcode/function fields, exposes all 32 bits, address-ordered bytes, register index/alias mapping, actual before/after register readings and current next PC. Unsupported instruction or ambiguous mapping uses actual generic state, not an invented decode. Source edit, stop, finish and new build clear observations. Qualification uses independently encoded expected words, genuine xv6 step and completion, wrong/correct fresh cases, QEMU Linux assertion epilogue, accessible field selection and packaged offline runtime. Field-selection pattern independently accepted; current-PC summary and restart wording refined.
+- 3.2 `read-immediate-offsets`: complete I/S encoding source and separate independent repair draft. ADDI/LD/SD only; signed 12-bit reconstruction and linked S fragments, decoded address from observed base, actual readbacks and unchanged SD source. No memory datapath or width/alignment instruction beyond this bounded preview. No broad pattern rollout.
+- 3.3 `read-pc-relative-offsets`: complete forward-tested count, separate backward-BNE comparison and independent repair drafts; read linked B/J bit fragments, signed displacement including implicit zero, calculated PC-relative target/link, actual next PC/link and final guards.
+- 3.4 `read-upper-immediates`: linked LUI/AUIPC word, upper immediate/sign bit and marked appended zeros, calculated direct or current-PC-relative destination compared with actual before/after registers and PC. Separate complete repair draft. Units 3.5–3.9 were authored independently; all five are now canonical draft routes (see newer checkpoint below).
+- 3.5 runtime qualification and authored content (`pseudo-instructions-and-linking`): opt-in capture of the real same-build relocatable object, ELF64 section/symbol/RELA parsing and bounded GNU object-to-linked instruction correspondence; exact LI/LA/CALL fixtures and actual xv6 steps. See [runtime qualification](runtime.md#chapter-iii-pseudo-instruction-and-object-qualification). The #79 owner decision permits independent authored content and runtime work now; shared UI integration remains gated by the relevant reference decision.
+- 3.6 runtime qualification exercises linked ADD, BEQ/BNE, both branch paths, all specified fresh inputs and optional wrap, with genuine xv6 steps and independent QEMU fixture execution. Authored content `fetch-to-next-pc` staged; model and route integration remain pending. See [runtime qualification](runtime.md#chapter-iii-instruction-fetch-and-next-pc).
+- 3.7 runtime qualification covers actual linked ADD, LD and BEQ/BNE steps, source preservation, actual data samples at positive and negative load offsets, and the specified fresh/wrong cases. Authored content `single-cycle-datapath` staged; model activation and integrated UX work pending. The #44/#45 reference gates remain local to novel patterns. See [runtime qualification](runtime.md#chapter-iii-37-datapath-instruction-qualification).
+- 3.8 technical qualification supplies the pure conceptual model schedules (4/5/3 periods), unknown-load handling, timing arithmetic and fresh architectural fixtures reusing 3.7. Authored content `multi-cycle-execution` staged with separate complete sources; timeline/model controls and actual viewport review remain pending. See [runtime qualification](runtime.md#chapter-iii-38-multi-cycle-schedule-qualification).
+- 3.9 technical qualification covers actual linked ADD/SUB, R/I/B/J decode, chronological single-step loops with repeated PCs, seven fresh repair/fault cases and independent ISA execution. Authored content `independent-loop-decode` staged, including faulty, repaired reference and blank practice. Prediction/trace UI and complete integrated UX remain pending for 3.5–3.9. See [content integration handoff](chapter3-content-integration.md). See [runtime qualification](runtime.md#chapter-iii-39-independent-loop-qualification).
+
+## Current delivery checkpoint — 1 December 2026
+
+The #79 clean-break plan supersedes historical compatibility and sequential requirements above. Keep one canonical course. The #78 bounded reference composition was accepted for I/II reuse, but the integrated Chapter I exact-head independent review and CI remain mandatory. Chapter I 1.2–1.7 now reuse the common shell, including genuine stepping/checkpoint, live current result, optional same-source folding and current project parity; 1.8 remains a real source transfer rather than another runner. See the route ledger and #78 exact-head handoffs, then complete Chapter II and apply the accepted shell in III. No route is marked independently accepted solely by a local matrix.
+
+B has authored the Chapter III and IV batches (draft #71/#86) independently, and is preparing V under #81/#45. C has scoped FP qualification/repair (#82/#85) and a technical fix for Chapter IV's misaligned-load defect (#87/#88); the combined pinned runtime must be rebuilt and independently requalified before activation, not swapped in by an unreviewed artifact. Local novel memory and call/stack reference gates, full integrated tests/CI, independent exact-head review and published smoke remain binding. Retire legacy routes only as objectives and required exercises are covered or explicitly approved for retirement.
+
+The Chapter III draft #71 now stacks the approved reference shell integration on #94 and uses the shared adjacent action/live result for the four existing field-selection routes (3.1–3.4). The remaining five staged authored units are not active routes; local novel model/observer decisions and integrated review remain mandatory. The generated course has 86 routes at this intermediate head; earlier legacy objective retirement still follows the #79 ledger rather than compatibility retention.
+
+The 3.5 local reference draft activates only the specified pseudo-instruction/object-linking route (87 catalogue routes), using actual same-build decoded records and the common adjacent workbench. Novel local independent review plus exact integrated acceptance remain pending. 3.6–3.9 authored technical content stays staged and no model/trace controls are propagated.
+
+3.5 local object/linked reference was independently accepted at #71 87e308c. 3.6 now activates the canonical fetch-to-next-PC route as a local candidate, using actual linked instruction and paused register state plus separate conceptual stage predictions. The shared shell is unchanged; independent local model gate and complete chapter integrated evidence remain before 3.7–3.9 propagation/merge.
+
+
+### Chapter III 3.8–3.9 local checkpoint
+
+The architect accepted the 3.7 local datapath at #71 comment 7328314141 and permitted specified 3.8–3.9 work. The chapter draft now activates all nine canonical units (91 generated course routes). 3.8 models non-overlapped periods and conceptual latches without advancing the real machine; actual Step evidence is separate. 3.9 provides an independent prediction/reveal activity and bounded chronological actual paused trace, recording Continue gaps as unobserved. Both are local candidates, pending independent exact-head review; no newer #94 integration, publish or merge is claimed.
+
+
+### Chapter III accepted-main integration
+
+The independent architect merged #94 at `607573215f69269adaf38b9ed37ee0d4fe2a34f2` ([handoff](https://github.com/snowch/riscv-assembly-lab/issues/39#issuecomment-7329890705)). Draft #71 integrates that exact main: the newly accepted Chapter II arithmetic observation and tests coexist with the nine canonical Chapter III routes. Generation remains one catalogue. Published Chapter II smoke is a separate A activity; no Chapter III merge, independent local 3.8/3.9 approval or final acceptance is claimed here. The full integrated current-head evidence and exact hosted CI are independently reviewed before merge.
+
+
+The bounded initial 3.9 composition correction at 3008ba6 was independently accepted. Draft #71 now integrates accepted #124 main f58a0cec preserving the current release-integrity publisher and fourteen Chapter II published-smoke ledger entries. This is an integration checkpoint only; broader 3.8–3.9 and full chapter exact-head review remain. Separate A publication smoke remains independently scoped.
+
+### Current Chapter IV objective-completion gate
+
+Architect [7335274265](https://github.com/snowch/riscv-assembly-lab/issues/73#issuecomment-7335274265)
+clears the selected-runtime positive alignment data for local integration,
+not the inaccessible-address activity or final activation. The same
+decision resolves the identified IV objective mapping holds through one
+4.5 secondary widened-unsigned/indexed complete program, a separate
+2.11 early-zero secondary repair, UTF-8 byte-count evidence, and retained
+source-based positive regressions. All are coordinated in the existing
+review branch; no legacy route can retire before accepted replacements
+and publication. The canonical default catalogue is unchanged during
+local review. Independent integrated review, full CI and published
+checks remain mandatory.
+
+### Completion-first Chapter IV canonical candidate (2 December)
+
+Architect [7339860063](https://github.com/snowch/riscv-assembly-lab/issues/73#issuecomment-7339860063)
+authorizes the coordinated 4.1–4.9/2.11 canonical activation and mapped
+route removals, superseding the local-only IV hold above. All ten named
+legacy route dispositions are in the route ledger, with technical corpus
+retained. **Required #104/11.7 actual inaccessible-page investigation** is
+relocated from 4.4, not accepted or retired; 4.4 teaches the specified
+alignment/bounds/accessibility distinction and existing genuine normal-data
+alignment and guarded repair. No new fault-result activity or fabricated
+diagnostic is introduced in IV. Final predecessor III integration, exact
+independent review/CI, guarded merge and published replacement evidence
+remain required. Candidate activation is not publication or final retirement
+acceptance.
+
+### Completion-first Chapter V canonical candidate (2 December)
+
+#86 independently merged at main `8e2877d5`; its publication remains pending.
+Architect [7349042011](https://github.com/snowch/riscv-assembly-lab/pull/89#issuecomment-7349042011)
+permits coordinated current-base V integration. Reuse the independently approved
+5.6 project reference, and the accepted bounded 5.7 repair composition from
+[7349082464](https://github.com/snowch/riscv-assembly-lab/pull/89#issuecomment-7349082464).
+All eight V units activate together in the candidate; the explicit #81 objective
+map replaces nine old active learner routes, with technical fixtures retained.
+The required debug-return-address objective and C-loop/saturation routes remain
+active until their separately required XIV and VI outcomes are accepted.
+Current standalone Playground C function functionality retains an explicit
+independent example, without a link or alias to the retired lesson.
+Exact candidate tests, independent integrated acceptance, guarded merge and actual
+published smoke remain mandatory; no final acceptance is claimed here.

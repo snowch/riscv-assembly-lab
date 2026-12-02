@@ -1,0 +1,77 @@
+{
+  "id": "load-store-eight-bytes",
+  "module": "chapter-4",
+  "title": "Load and store eight bytes",
+  "summary": "Follow one real load and store at linked addresses.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1"
+  ],
+  "result": "t1",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1"
+  ],
+  "foldSource": true,
+  "before": [
+    "t0 holds an address, not the stored value. LD copies eight bytes from memory into t1; SD copies t1 to a different memory address. Neither clears its source."
+  ],
+  "firstRun": "Choose Start debugging before LD. Step LD, then SD; compare actual t1 and the eight addressed bytes.",
+  "firstObservation": "t1=0x1122334455667788. At A+8 and A+16, bytes in increasing address order are 88 77 66 55 44 33 22 11; the first eight guard bytes and source remain unchanged.",
+  "explanation": [
+    "The processor adds the signed offset (in bytes) to the address in the base register. LD copies from the effective address to the destination register; SD copies from the source register to the effective address.",
+    "The least-significant byte occupies the lowest address on this little-endian target.",
+    "An address offset is signed and counts bytes, not doublewords. The source remains unchanged by both operations."
+  ],
+  "experiment": {
+    "task": "Change LD offset 8 to 0 and rebuild; predict 0x0102030405060708 and copied destination bytes.",
+    "hint": "The offset identifies the start of an eight-byte access."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent base-and-offset exercise",
+      "sourceFile": "load-store-eight-bytes-exercise.s",
+      "task": "Preserve the same load address A+8 and store address A+16 while changing the base and offsets. Insert addi t0,t0,8 to change the base to A+8, then use load offset 0 and store offset 8. Make all three edits before running. Edit the second .dword declaration for all cases, preserving guard and destination initialization.",
+      "hints": [
+        "Offsets are relative to the current base register."
+      ],
+      "caseColumns": [
+        "Second .dword",
+        "t1 and stored doubleword"
+      ],
+      "cases": [
+        [
+          "0x00000000000000ff",
+          "0x00000000000000ff"
+        ],
+        [
+          "0x8000000000000001",
+          "0x8000000000000001"
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ],
+      "caseInstructions": "Open the exercise draft. Edit the second .dword declaration for each case, choose Start debugging before the load, and Step LD and SD. Compare the actual t1 and eight destination bytes; Continue to finish before the next case.",
+      "hint": "Offsets count bytes from the current base register.",
+      "startAtBranch": true
+    }
+  },
+  "chapterStartBreakpoint": {
+    "instruction": "ld t1, 8(t0)",
+    "label": "Before LD",
+    "includeResult": false
+  },
+  "memoryReference": true
+}
