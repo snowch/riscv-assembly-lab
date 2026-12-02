@@ -1,0 +1,17 @@
+=== encoding-add
+Independent QEMU ADD encoding checks: 15 passed
+=== encoding-is
+Independent QEMU I/S encoding checks: 24 passed
+=== encoding-bj
+Independent QEMU B/J encoding checks: 16 passed
+=== encoding-u
+Independent QEMU U-format checks: 21 passed
+=== pseudo-link
+Independent native readelf object/linked comparisons: 24 passed
+Independent QEMU pseudo/link executions (including two expected wrong-target exits): 12 passed
+=== fetch-next-pc
+Independent QEMU fetch/next-PC fixtures: 16 passed (7 expected wrong-path exits)
+=== datapath
+Independent QEMU datapath fixtures: 24 passed (10 expected wrong-path exits)
+=== independent-loop
+Independent QEMU loop fixtures: 16 passed (6 expected wrong-result exits)
