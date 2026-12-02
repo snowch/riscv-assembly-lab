@@ -50,11 +50,12 @@ export function verifyInventories(sha,unsharded,shards) {
     throw Error("Both desktop and phone projects required");
   const total={expected:0,skipped:0,unexpected:0,flaky:0}, projects={desktop:0,phone:0}, rows=[];
   for (let i=0;i<shardCount;i++) {
-    const {listed,executed}=shards[i]??{};
+    const {listed,executed,completion}=shards[i]??{};
     const list=inventory(listed,sha,i+1,"listed"), actual=inventory(executed,sha,i+1,"executed");
     if (list.size!==actual.size || [...list.keys()].some(key=>!actual.has(key)))
       throw Error("Executed inventory differs from listed shard "+(i+1));
-    const counts={shard:i+1,status:executed.status,listed:list.size,desktop:0,phone:0,expected:0,skipped:0,unexpected:0,flaky:0};
+    const complete=completion?.sha===sha && completion.shard===i+1 && completion.completed===true;
+    const counts={shard:i+1,status:executed.status,complete,listed:list.size,desktop:0,phone:0,expected:0,skipped:0,unexpected:0,flaky:0};
     for (const [key,test] of actual) {
       if (!full.has(key)) throw Error("Unexpected shard test "+key);
       if (union.has(key)) throw Error("Duplicate test across shards "+key);
@@ -67,10 +68,13 @@ export function verifyInventories(sha,unsharded,shards) {
   return {sha,listed:full.size,projects,outcomes:total,shards:rows};
 }
 export function assertBrowserResults(result) {
-  if (result.shards.some(r=>r.status!=="passed" || r.unexpected || r.flaky))
+  if (result.shards.some(r=>r.status!=="passed" || !r.complete || r.unexpected || r.flaky))
     throw Error("Browser execution was not wholly successful: "+JSON.stringify(result));
 }
 async function json(path){return JSON.parse(await readFile(path,"utf8"));}
+async function optionalCompletion(path) {
+  try { return await json(path); } catch(e) { if (e.code==="ENOENT") return null; throw e; }
+}
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const mode=process.argv[2], sha=process.env.CI_EXACT_SHA;
   if (execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim()!==sha)
@@ -88,13 +92,13 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
       const full=await json(".ci/unsharded/browser.json"), shards=[];
       for(let i=1;i<=shardCount;i++){
         const dir=join(".ci/shards","browser-verification-"+i+"-"+sha);
-        shards.push({listed:await json(join(dir,"listed.json")),executed:await json(join(dir,"executed.json"))});
+        shards.push({listed:await json(join(dir,"listed.json")),executed:await json(join(dir,"executed.json")),completion:await optionalCompletion(join(dir,"complete.json"))});
       }
       const result=verifyInventories(sha,full,shards);
       const summary="Exact checked-out SHA: "+sha+"\n\nNative Playwright identity union and outcomes:\n\n"+
-        "| Shard | Status | Listed | Desktop | Phone | Expected | Skipped | Unexpected | Flaky |\n|---|---|---:|---:|---:|---:|---:|---:|---:|\n"+
-        result.shards.map(r=>"| "+[r.shard,r.status,r.listed,r.desktop,r.phone,r.expected,r.skipped,r.unexpected,r.flaky].join(" | ")+" |").join("\n")+
-        "\n| Total | "+["",result.listed,result.projects.desktop,result.projects.phone,result.outcomes.expected,result.outcomes.skipped,result.outcomes.unexpected,result.outcomes.flaky].join(" | ")+" |\n";
+        "| Shard | Status | Completed | Listed | Desktop | Phone | Expected | Skipped | Unexpected | Flaky |\n|---|---|---|---:|---:|---:|---:|---:|---:|---:|\n"+
+        result.shards.map(r=>"| "+[r.shard,r.status,r.complete?"Yes":"No",r.listed,r.desktop,r.phone,r.expected,r.skipped,r.unexpected,r.flaky].join(" | ")+" |").join("\n")+
+        "\n| Total | "+["","",result.listed,result.projects.desktop,result.projects.phone,result.outcomes.expected,result.outcomes.skipped,result.outcomes.unexpected,result.outcomes.flaky].join(" | ")+" |\n";
       console.log(JSON.stringify(result));
       if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY,summary);
       assertBrowserResults(result);

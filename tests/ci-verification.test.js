@@ -18,7 +18,7 @@ const inventoryFixture=()=>{
   const inv=(tests,shard,mode="listed",status="passed")=>({sha,shard,mode,status,tests});
   return {all:inv(base,0),shards:Array.from({length:4},(_,i)=>{
     const selected=base.slice(i*2,i*2+2);
-    return {listed:inv(selected,i+1),executed:inv(selected.map((t,j)=>({...t,outcome:j?"skipped":"expected",attempts:1})),i+1,"executed")};
+    return {listed:inv(selected,i+1),executed:inv(selected.map((t,j)=>({...t,outcome:j?"skipped":"expected",attempts:1})),i+1,"executed"),completion:{sha,shard:i+1,completed:true}};
   })};
 };
 test("required aggregate accepts only all five successful verification jobs",()=>{
@@ -64,6 +64,15 @@ test("actual shard failures and interrupted runs cannot pass via artifact succes
     assert.throws(()=>assertBrowserResults(report),/not wholly successful/);
   }
 });
+test("all four successful shard completion markers are required after evidence upload",()=>{
+  for(const corrupt of [null,{sha:other,shard:3,completed:true},{sha,shard:2,completed:true},{sha,shard:3,completed:false}]){
+    const {all,shards}=inventoryFixture();
+    shards[2].completion=corrupt;
+    const report=verifyInventories(sha,all,shards);
+    assert.equal(report.shards[2].complete,false);
+    assert.throws(()=>assertBrowserResults(report),/not wholly successful/);
+  }
+});
 test("package and deployment require verified exact current main, never PR or other ref",()=>{
   for(const required of [["check","deterministic"],["check","package"]]){
     const good={ref:"refs/heads/main",eventName:"push",sha,currentMain:sha,needs:successes(required),required};
@@ -81,7 +90,9 @@ test("workflow retains stable check and both publication jobs depend on success 
   const section=name=>workflow.split("\n  "+name+":\n")[1].split(/\n  [a-z]+:\n/)[0];
   assert.match(section("check"),/name: check\s+needs: \[deterministic, node, qemu, corpus, browser\]\s+if: always\(\)/);
   assert.match(section("browser"),/fail-fast: false\s+max-parallel: 4\s+matrix:\s+shard: \[1, 2, 3, 4\]/);
-  assert.match(section("browser"),/playwright test --shard=\$\{\{ matrix\.shard \}\}\/4 --workers=2/);
+  const browser=section("browser");
+  assert.match(browser,/name: browser-previews-[^]*name: Record successful completion of this shard\s+if: success\(\)[^]*name: browser-verification-/);
+  assert.match(browser,/playwright test --shard=\$\{\{ matrix\.shard \}\}\/4 --workers=2/);
   assert.match(section("package"),/if: github\.ref == 'refs\/heads\/main' && github\.event_name != 'pull_request'\s+needs: \[check, deterministic\]/);
   assert.match(section("deploy"),/if: github\.ref == 'refs\/heads\/main' && github\.event_name != 'pull_request'\s+needs: \[check, package\]/);
 });

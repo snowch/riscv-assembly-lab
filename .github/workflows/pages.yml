@@ -177,19 +177,25 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: browser-verification-${{ matrix.shard }}-${{ github.sha }}
-          path: .ci/verification/
-          include-hidden-files: true
-          if-no-files-found: error
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
           name: browser-previews-${{ matrix.shard }}-${{ github.sha }}
           path: |
             .artifacts/
             test-results/
             blob-report/
             .ci/shard.log
+          include-hidden-files: true
+          if-no-files-found: error
+      - name: Record successful completion of this shard
+        if: success()
+        run: |
+          node -e 'const fs=require("node:fs");fs.writeFileSync(".ci/verification/complete.json",JSON.stringify({sha:process.env.CI_EXACT_SHA,shard:Number(process.env.CI_BROWSER_SHARD),completed:true}))'
+        env:
+          CI_BROWSER_SHARD: ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-verification-${{ matrix.shard }}-${{ github.sha }}
+          path: .ci/verification/
           include-hidden-files: true
           if-no-files-found: error
   check:

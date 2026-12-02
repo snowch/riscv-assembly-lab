@@ -90,7 +90,9 @@ discovery identities and test outcomes (expected/skipped/unexpected/
 flaky). Shard evidence includes console log, blob report, previews,
 test results and retained failure traces, even on test failure. Download
 `browser-previews-N-<sha>` artifacts separately to avoid path collisions.
-The tiny `browser-verification-N-<sha>` artifacts and full unsharded
+A shard completion marker is written only after successful test execution
+and evidence upload; verification artifacts are uploaded last even on
+failure. The tiny `browser-verification-N-<sha>` artifacts and full unsharded
 inventory feed the aggregate job; the gate publishes per-shard outcome
 counts, including existing skips. No rerun or retry is added.
 
@@ -98,7 +100,8 @@ The stable required job remains **check**. It runs with `always()` and
 rejects any non-successful/missing dependency (deterministic, Node,
 QEMU, corpus, the four-shard browser matrix). It independently validates
 all four executed and listed inventories against unsharded discovery,
-requires each test exactly once, rejects absent artifacts, unexpected
+requires each test exactly once and an exact success marker for every
+shard, rejects absent artifacts, unexpected
 outcomes, flaky results and interrupted/canceled/failed shards. Report
 collection is not a substitute for tests. The focused CI unit tests
 exercise failure, cancellation, missing/skipped dependency, duplicate/
