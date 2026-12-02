@@ -1,0 +1,11 @@
+Merge made by the 'ort' strategy.
+ .github/workflows/pages.yml                     |  2 +-
+ docs/agent-protocol.md                          |  3 +
+ docs/course-audit/chapter-ii-published-smoke.md | 12 ++++
+ docs/course-audit/ux-route-ledger.csv           | 28 ++++-----
+ tests/offline-release.test.js                   | 84 ++++++++++++++-----------
+ tools/retain-for-publish.mjs                    | 43 ++++++++-----
+ tools/retain-legacy-assets.mjs                  | 77 -----------------------
+ 7 files changed, 105 insertions(+), 144 deletions(-)
+ create mode 100644 docs/course-audit/chapter-ii-published-smoke.md
+ delete mode 100644 tools/retain-legacy-assets.mjs
