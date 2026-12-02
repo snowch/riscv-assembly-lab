@@ -87,7 +87,7 @@ const chapterTwo = await Promise.all(["read-bits", "one-pattern-two-readings", "
   return lesson;
 }));
 const localCallStack = [];
-for (const id of ["leaf-call","argument-return-convention","stack-frame","nested-call-repair"]) {
+for (const id of ["leaf-call","argument-return-convention","stack-frame","nested-call-repair","stack-arguments-recursion"]) {
   const dir = new URL("lessons/"+id+"/",root), marker=new URL(".local-callstack-review",dir);
   if (process.argv.includes("--review-callstack")) {
     const sourceDir=new URL("../content/chapter-5/",import.meta.url);

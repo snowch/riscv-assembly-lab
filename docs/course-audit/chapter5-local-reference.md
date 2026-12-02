@@ -1,11 +1,11 @@
-# Chapter V local 5.1–5.4 call and stack reference — #45
+# Chapter V local 5.1–5.5 call and stack reference — #45
 
 Draft-only local review following the independently accepted bounded actual
 production worker proof ([#45 checkpoint](https://github.com/snowch/riscv-assembly-lab/issues/45#issuecomment-7305839509)).
 No new default catalogue routes, no activation of the remainder of Chapter V,
 no independent UX acceptance or Chapter IV prerequisite claim. All original executable instructions in the six complete authored assembly drafts
 are unchanged; the normal-result correction adds a visible `inspect_result:`
-label after the actual result copy and before exit. The four local review
+label after the actual result copy and before exit. The five local review
 routes use the common adjacent production workbench, full editable source,
 actual Session/worker, normal drafts, restore/undo and exact download. The
 temporary preview selection is removed when integrating the whole approved
@@ -22,7 +22,7 @@ CHROMIUM_PATH=/usr/bin/chromium npx playwright test \
 npm run build && npm run check:assets
 ```
 
-Normal build removes only the four generated local-preview directories
+Normal build removes only the five generated local-preview directories
 carrying their explicit marker, and restores the normal course catalogue.
 It must not publish the local preview package.
 
@@ -57,8 +57,20 @@ ambiguous labels, source edits, Stop and exit cannot leave stale live results.
 The direct edited-result viewport matrix complements rather than replaces
 the manual instruction trace evidence.
 
+The independent bounded #45 approval of 84e7ebb after hosted CI permits local
+single-file integration only. The new 5.4 secondary complete worked/repair
+drafts use explicit JAL instructions. Unlike the original nested example,
+sp+0 is not padding: classify the actual saved s0 only after a consecutive
+linked SD and matching observed bytes. For 5.5 the caller's actual ninth
+argument and recursive saved n use separate observed offset-zero stores;
+the observer counts consecutive confirmed reservations/releases, never
+inferred stack metadata. Direct Run reports actual s1/s0/s3 for the
+secondary 5.4 and actual s1/s2/s3 for 5.5, with entry/current SP equality.
+Earlier captured bytes remain explicitly historical. Existing manual and
+normal result reference behavior is retained.
+
 Chapter V's 5.7 authored support is separately qualified; explicit multi-file
-UX, all remaining 5.5–5.8, Chapter IV and #45 local independent review,
+UX, remaining 5.6–5.8, Chapter IV and integrated independent review,
 coherent canonical catalogue, independent integration CI/review and actual
 published smoke remain mandatory. No default learner-facing propagation
 or final READY_FOR_REVIEW claimed here.

@@ -50,6 +50,116 @@
       "sourceFile": "nested-call-repair-reference.s",
       "task": "Deliberately reveal the repaired complete program after attempting the repair.",
       "startAtBranch": true
+    },
+    "keep-value-across-call": {
+      "title": "Keep a value across a call",
+      "sourceFile": "followup-objectives/keep-value-across-call.s",
+      "task": "The caller cannot assume that a-registers or t-registers survive a call. Here the helper returns twice its argument and deliberately changes t0 and a1. Keep the original first input in s0 across that call. Because our routine itself changes s0, it must save the caller's original s0 and restore it before returning. Caller-saved means a callee is allowed to change it, not that it always does. Actual saved s0 at frame offset 0, saved ra at +8, changed s0 inside frame, actual t0/a1 after helper, historic bytes labeled after deallocation; real returned PC, sp. The explicit JAL instructions are the actual linked calls. Do not claim a saved slot or previous frame from unexecuted source; after deallocation these are historical read-only bytes. The worked starter gives s1=17, s0=77, s3=0.",
+      "caseColumns": [
+        "First",
+        "Second",
+        "Returned value",
+        "Caller s0",
+        "Stack delta"
+      ],
+      "cases": [
+        [
+          "0",
+          "9",
+          "18",
+          "77",
+          "0"
+        ],
+        [
+          "-4",
+          "2",
+          "0",
+          "77",
+          "0"
+        ],
+        [
+          "13",
+          "13",
+          "39",
+          "77",
+          "0"
+        ],
+        [
+          "5",
+          "-8",
+          "-11",
+          "77",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "77",
+          "0"
+        ]
+      ],
+      "caseInstructions": "Edit the visible inputs, Run to result, then Start debugging to observe actual saved bytes and returns.",
+      "hints": [
+        "Compare caller s0 before and after the call.",
+        "Only actual executed stores establish saved-slot observations."
+      ],
+      "hint": "Compare caller s0 before and after the call. Only actual executed stores establish saved-slot observations."
+    },
+    "keep-value-repair": {
+      "title": "Repair the preserved value and register",
+      "sourceFile": "followup-objectives/keep-value-across-call-exercise.s",
+      "task": "Use s0 instead of t0 to keep the original first input across the helper call; restore the original s0 before returning. Actual saved s0 at frame offset 0, saved ra at +8, changed s0 inside frame, actual t0/a1 after helper, historic bytes labeled after deallocation; real returned PC, sp. The explicit JAL instructions are the actual linked calls. Do not claim a saved slot or previous frame from unexecuted source; after deallocation these are historical read-only bytes.",
+      "caseColumns": [
+        "First",
+        "Second",
+        "Returned value",
+        "Caller s0",
+        "Stack delta"
+      ],
+      "cases": [
+        [
+          "0",
+          "9",
+          "18",
+          "77",
+          "0"
+        ],
+        [
+          "-4",
+          "2",
+          "0",
+          "77",
+          "0"
+        ],
+        [
+          "13",
+          "13",
+          "39",
+          "77",
+          "0"
+        ],
+        [
+          "5",
+          "-8",
+          "-11",
+          "77",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "77",
+          "0"
+        ]
+      ],
+      "caseInstructions": "Edit the visible inputs, Run to result, then Start debugging to observe actual saved bytes and returns.",
+      "hints": [
+        "Compare caller s0 before and after the call.",
+        "Only actual executed stores establish saved-slot observations."
+      ],
+      "hint": "Compare caller s0 before and after the call. Only actual executed stores establish saved-slot observations."
     }
   },
   "chapterStartBreakpoint": {

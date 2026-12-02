@@ -24,7 +24,12 @@ export function decodeCallStack(instruction) {
   }
   if(opcode===0x23&&f3===3&&rs1===2&&rs2===1&&imm12(((w>>>25)<<5)|rd)===8)return {kind:"save"};
   if(opcode===3&&f3===3&&rs1===2&&rd===1&&imm12(w>>>20)===8)return {kind:"restore"};
-  const destination=openingDestination(instruction,["a0","a1","t2","t3","s0"]);
+  const slotRegisters={5:"t0",8:"s0",10:"a0"};
+  if(opcode===0x23&&f3===3&&rs1===2&&slotRegisters[rs2]&&imm12(((w>>>25)<<5)|rd)===0)
+    return {kind:"save0",register:slotRegisters[rs2]};
+  if(opcode===3&&f3===3&&rs1===2&&slotRegisters[rd]&&imm12(w>>>20)===0)
+    return {kind:"restore0",register:slotRegisters[rd]};
+  const destination=openingDestination(instruction,["a0","a1","t0","t2","t3","s0","s1","s2","s3"]);
   return destination?{kind:"register",destination}:null;
 }
 
@@ -43,32 +48,37 @@ export function callStackMissingSave(source,lesson) {
 export function callStackStartLine(source,lesson) {
   const lines=sourceLines(source),missing=callStackMissingSave(source,lesson);
   if(missing!==null)return missing;
-  const target=lesson.id==="leaf-call"||lesson.id==="argument-return-convention"?"add_pair":"add_then_double";
+  if(lesson.id==="stack-arguments-recursion"){
+    const boundary=lines.indexOf("ninth_plus_first:");
+    const reservations=lines.flatMap((line,i)=>i<boundary&&line==="addi sp,sp,-16"?[i+1]:[]);
+    return reservations.length===1?reservations[0]:null;
+  }
+  const target=lines.includes("combine:")?"combine":lesson.id==="leaf-call"||lesson.id==="argument-return-convention"?"add_pair":"add_then_double";
   const matches=lines.flatMap((line,i)=>line==="jal ra,"+target?[i+1]:[]);
   return matches.length===1?matches[0]:null;
 }
-export function currentStackSlot(state) {
+export function currentStackSlot(state,offset=8) {
   const sp=reg(state,"sp"),stack=state?.stack;
   if(sp===null||!stack||u(stack.address)!==sp||!Array.isArray(stack.bytes)||stack.bytes.length<16)return null;
-  const bytes=stack.bytes.slice(8,16);
+  const bytes=stack.bytes.slice(offset,offset+8);
   if(!bytes.every(b=>b===null||Number.isInteger(b)&&b>=0&&b<=255))return null;
-  return {address:u(sp+8n),bytes};
+  return {address:u(sp+BigInt(offset)),bytes};
 }
 const unpack=bytes=>bytes.includes(null)?null:bytes.reduce((x,b,i)=>x|(BigInt(b)<<BigInt(i*8)),0n);
 function linkedName(build,address) {
   return build.symbols?.find(s=>BigInt(s.address)===address)?.name??null;
 }
 export function createCallStackTracker(lessonId) {
-  let build=null,previous=null,last=null,frame=null,saved=null,activity=null;
+  let build=null,previous=null,last=null,frames=[],saved=null,saved0=null,activity=null;
   return view=>{
     const valid=view.context?.id===lessonId&&!view.stale&&!["Stopped","Error","Finished","Earlier result","No snapshot"].includes(view.badge);
     const next=valid?view.build:null;
-    if(!next||build!==next||activity!==view.activity){build=next;activity=view.activity;previous=last=frame=saved=null;}
+    if(!next||build!==next||activity!==view.activity){build=next;activity=view.activity;previous=last=saved=saved0=null;frames=[];}
     if(!build||view.busy||!view.paused||!view.state||view.pc==null){
-      if(!view.busy)previous=last=frame=saved=null;
+      if(!view.busy){previous=last=saved=saved0=null;frames=[];}
       return null;
     }
-    const pc=u(view.pc),state=view.state,sp=reg(state,"sp"),ra=reg(state,"ra"),slot=currentStackSlot(state);
+    const pc=u(view.pc),state=view.state,sp=reg(state,"sp"),ra=reg(state,"ra"),slot=currentStackSlot(state),slot0=currentStackSlot(state,0);
     const instruction=build.disassembly?.find(i=>BigInt(i.address)===pc);
     if(previous&&previous.pauseId!==view.pauseId){
       const op=decodeCallStack(previous.instruction),trace=view.lastStep;
@@ -76,7 +86,7 @@ export function createCallStackTracker(lessonId) {
       last=null;
       // Do not claim intermediate frame or call history across Continue or a
       // missed observation. Retained saved bytes remain an earlier snapshot.
-      if(!exact)frame=null;
+      if(!exact)frames=[];
       if(exact&&op){
         const oldSp=reg(previous.state,"sp"),oldRa=reg(previous.state,"ra");
         if(op.kind==="call")last={...op,from:previous.pc,to:pc,ra,expectedLink:u(previous.pc+4n),
@@ -84,24 +94,33 @@ export function createCallStackTracker(lessonId) {
         else if(op.kind==="return")last={...op,from:previous.pc,to:pc,expectedTarget:oldRa===null?null:oldRa&~1n,name:linkedName(build,pc)};
         else if(pc===u(previous.pc+4n)){
           if(op.kind==="allocate"&&oldSp!==null&&sp===u(oldSp-16n)){
-            frame={base:sp,originalSp:oldSp,entryRa:oldRa,pauseId:view.pauseId};saved=null;
+            frames.push({base:sp,originalSp:oldSp,entryRa:oldRa,pauseId:view.pauseId,save0:null,save8:null});saved=null;saved0=null;
             last={...op,sp,previousSp:oldSp};
           }else if(op.kind==="release"&&oldSp!==null&&sp===u(oldSp+16n)){
-            last={...op,sp,previousSp:oldSp};frame=null;
+            last={...op,sp,previousSp:oldSp};if(frames.at(-1)?.base===oldSp&&frames.at(-1)?.originalSp===sp)frames.pop();else frames=[];
           }else if(op.kind==="save"&&sp===oldSp&&slot){
             saved={...slot,pc,pauseId:view.pauseId,sourceRa:oldRa};
             last={...op,slot,savedValue:unpack(slot.bytes),sourceRa:oldRa};
+            if(frames.at(-1)?.base===sp&&unpack(slot.bytes)===oldRa)frames.at(-1).save8=saved;
           }else if(op.kind==="restore"&&sp===oldSp&&previous.slot){
             last={...op,slot:previous.slot,ra,loadedValue:unpack(previous.slot.bytes)};
+          }else if(op.kind==="save0"&&sp===oldSp&&slot0){
+            const sourceValue=reg(previous.state,op.register);
+            saved0={...slot0,pc,pauseId:view.pauseId,register:op.register,sourceValue};
+            last={...op,slot:slot0,sourceValue,storedValue:unpack(slot0.bytes)};
+            if(frames.at(-1)?.base===sp&&sourceValue!==null&&unpack(slot0.bytes)===sourceValue)frames.at(-1).save0=saved0;
+          }else if(op.kind==="restore0"&&sp===oldSp&&previous.slot0){
+            last={...op,slot:previous.slot0,value:reg(state,op.register),loadedValue:unpack(previous.slot0.bytes)};
           }else if(op.kind==="register"&&reg(state,op.destination)!==null)
             last={...op,value:reg(state,op.destination)};
         }
       }
     }
-    if(frame&&sp!==frame.base)frame=null;
+    if(frames.length&&sp!==frames.at(-1).base)frames=[];
+    const frame=frames.at(-1)??null;
     if(!previous||previous.pauseId!==view.pauseId||previous.state!==state)
-      previous={pc,pauseId:view.pauseId,state,instruction,slot};
-    return {pc,state,sp,ra,slot,instruction,last,frame,saved,pauseId:view.pauseId,name:linkedName(build,pc)};
+      previous={pc,pauseId:view.pauseId,state,instruction,slot,slot0};
+    return {pc,state,sp,ra,slot,slot0,instruction,last,frame,saved,saved0,depth:frames.length,pauseId:view.pauseId,name:linkedName(build,pc)};
   };
 }
 
@@ -117,9 +136,12 @@ export function callStackMarkup(){
         <p id="callstack-frame"></p><div id="callstack-frame-padding" class="callstack-frame-padding" hidden></div><p id="callstack-slot-address"></p>
         <div id="callstack-slot-bytes" class="callstack-byte-row" role="list"></div>
         <p>These are actual bytes at sp + 8, not necessarily an initialized return address. ? = unavailable.</p>
+        <div id="callstack-slot0" hidden><p id="callstack-slot0-label"></p><div id="callstack-slot0-bytes" class="callstack-byte-row" role="list"></div></div>
+        <p id="callstack-depth" hidden></p>
       </details>
       <details id="callstack-history" hidden><summary>Earlier captured save (read-only)</summary>
         <p id="callstack-history-label"></p><div id="callstack-history-bytes" class="callstack-byte-row" role="list"></div>
+        <div id="callstack-history0" hidden><p id="callstack-history0-label"></p><div id="callstack-history0-bytes" class="callstack-byte-row" role="list"></div></div>
         <p>Opening this record does not execute or change the current worker pause.</p>
       </details>
     </div>
@@ -140,8 +162,9 @@ export function mountCallStack(root,lesson){
   const set=(id,text)=>{const node=$(id);if(node.textContent!==text)node.textContent=text;};
   const clear=()=>{
     $("callstack-detail").hidden=true;$("callstack-slot-details").hidden=true;$("callstack-history").hidden=true;$("callstack-frame-padding").hidden=true;
-    $("callstack-values").replaceChildren();renderBytes($("callstack-slot-bytes"),null);renderBytes($("callstack-history-bytes"),null);
-    for(const id of ["callstack-pc","callstack-registers","callstack-initial","callstack-last","callstack-derived","callstack-frame","callstack-slot-address","callstack-history-label"])set(id,"");
+    $("callstack-slot0").hidden=true;$("callstack-depth").hidden=true;$("callstack-history0").hidden=true;
+    $("callstack-values").replaceChildren();renderBytes($("callstack-slot0-bytes"),null);renderBytes($("callstack-history0-bytes"),null);renderBytes($("callstack-slot-bytes"),null);renderBytes($("callstack-history-bytes"),null);
+    for(const id of ["callstack-pc","callstack-registers","callstack-initial","callstack-last","callstack-derived","callstack-frame","callstack-slot-address","callstack-history-label","callstack-slot0-label","callstack-history0-label","callstack-depth"])set(id,"");
   };
   return view=>{
     root.hidden=view.context.id!==lesson.id;
@@ -157,7 +180,9 @@ export function mountCallStack(root,lesson){
       set("callstack-status",view.stale?"Source changed. Start debugging again for current observations.":view.badge==="Finished"?"Program finished; live readings cleared.":view.badge==="Stopped"?"Stopped; live readings cleared.":view.badge==="Error"?"Execution or build error; no current pause. See diagnostics.":callStackMissingSave(view.source??"",lesson)!==null?"Start debugging the missing save; no result is promised before repair.":"Run to result or Start debugging to observe the current program.");
       return;
     }
-    const {pc,state,ra,sp,slot,last,frame,saved,pauseId,instruction,name}=data;
+    const {pc,state,ra,sp,slot,slot0,last,frame,saved,saved0,depth,pauseId,instruction,name}=data;
+    const keep=sourceLines(view.buildSource??"").includes("combine:");
+    const recursion=lesson.id==="stack-arguments-recursion",extended=keep||recursion;
     $("callstack-detail").hidden=false;
     const current="Current PC "+hex(pc)+(name?" · "+name:"")+" · "+(instruction?.text??"Instruction unavailable");
     const atResult=checkpoint&&pc===BigInt(checkpoint.address);
@@ -167,7 +192,7 @@ export function mountCallStack(root,lesson){
     set("callstack-status",atResult&&view.resultRun?"Paused at inspect_result. Readings are from the current worker.":"Paused at actual instruction. Readings are from the current worker.");
     set("callstack-initial",initialSp==null?"Actual entry stack pointer unavailable.": "Actual entry sp = "+hex(initialSp)+" · current sp = "+hex(sp)+" · "+(balanced?"same":"different"));
     set("callstack-pc",current);set("callstack-registers","Actual ra = "+hex(ra)+" · sp = "+hex(sp));
-    $("callstack-values").replaceChildren(...Array.from(new Set([...lesson.observe,...(sentinel?["t3"]:[])])).filter(x=>!["ra","sp"].includes(x)&&state.registers[x]!=null).flatMap(x=>{
+    $("callstack-values").replaceChildren(...Array.from(new Set([...lesson.observe,...(sentinel?["t3"]:[]),...(extended?["s0","s1","s2","s3","t0"]:[])])).filter(x=>!["ra","sp"].includes(x)&&state.registers[x]!=null).flatMap(x=>{
       const dt=document.createElement("dt"),dd=document.createElement("dd"),code=document.createElement("code");
       dt.textContent=x;code.dataset.callRegister=x;code.textContent=signed(state.registers[x]);dd.append(code);return [dt,dd];
     }));
@@ -191,28 +216,52 @@ export function mountCallStack(root,lesson){
       }else if(last.kind==="restore"){
         lastText="Last actual step: LD ra at 8(sp)";
         destination="Actual ra = "+hex(last.ra);derived="Previous actual bytes at "+hex(last.slot.address)+": "+bytesText(last.slot.bytes);
+      }else if(last.kind==="save0"){
+        lastText="Last actual step: SD "+last.register+" at 0(sp)";
+        destination="Actual stored bytes: "+bytesText(last.slot.bytes);
+        derived="Actual address "+hex(last.slot.address)+" · captured "+last.register+" = "+(last.sourceValue==null?"unavailable":signed(last.sourceValue));
+      }else if(last.kind==="restore0"){
+        lastText="Last actual step: LD "+last.register+" at 0(sp)";
+        destination="Actual "+last.register+" = "+(last.value==null?"unavailable":signed(last.value));
+        derived="Previous actual bytes at "+hex(last.slot.address)+": "+bytesText(last.slot.bytes);
       }else{
         lastText="Last actual register-writing instruction";
         destination="Actual "+last.destination+" = "+signed(last.value);
       }
     }
     set("callstack-last",[lastText,destination].filter(Boolean).join(" · "));set("callstack-derived",derived);
-    const showSlot=Boolean(slot&&(lesson.id==="stack-frame"||lesson.id==="nested-call-repair"));
+    const showSlot=Boolean(slot&&(lesson.id==="stack-frame"||lesson.id==="nested-call-repair"||recursion));
     $("callstack-slot-details").hidden=!showSlot;
     if(showSlot){
-      set("callstack-frame",frame?"Observed 16-byte reservation: "+hex(frame.base)+" through "+hex(frame.base+15n)+". Padding is unspecified.":"Current sp-relative observation only; no active frame inferred.");
-      $("callstack-frame-padding").hidden=!frame;
-      set("callstack-frame-padding",frame?"Frame annotation: "+hex(frame.base)+"–"+hex(frame.base+7n)+" · padding/unused, unspecified":"");
-      set("callstack-slot-address","Actual address "+hex(slot.address));renderBytes($("callstack-slot-bytes"),slot);
-    }else renderBytes($("callstack-slot-bytes"),null);
-    $("callstack-history").hidden=!saved;
+      set("callstack-frame",frame?"Observed 16-byte reservation: "+hex(frame.base)+" through "+hex(frame.base+15n)+(extended?". Classify each slot only after its actual store.":". Padding is unspecified."):"Current sp-relative observation only; no active frame inferred.");
+      $("callstack-frame-padding").hidden=!frame||extended;
+      set("callstack-frame-padding",frame&&!extended?"Frame annotation: "+hex(frame.base)+"–"+hex(frame.base+7n)+" · padding/unused, unspecified":"");
+      const savedRaHere=frame?.save8;
+      const raNote=extended?(savedRaHere?(unpack(slot.bytes)===savedRaHere.sourceRa?" · observed store of ra":" · prior observed ra store; current bytes differ"):recursion&&frame?.save0?.register==="t0"?" · caller’s second slot unspecified":" · not classified as a saved slot"):"";
+      set("callstack-slot-address","Actual address "+hex(slot.address)+raNote);renderBytes($("callstack-slot-bytes"),slot);
+      $("callstack-slot0").hidden=!extended||!slot0;
+      $("callstack-depth").hidden=!extended;
+      if(extended&&slot0){
+        const savedHere=frame?.save0;
+        set("callstack-slot0-label","Actual sp+0 address "+hex(slot0.address)+(savedHere?(unpack(slot0.bytes)===savedHere.sourceValue?" · observed store of "+savedHere.register:" · prior observed store of "+savedHere.register+"; current bytes differ"):" · not classified as a saved slot"));
+        renderBytes($("callstack-slot0-bytes"),slot0);
+        set("callstack-depth","Observed active 16-byte reservations: "+depth+" (only consecutive actual allocation/release steps).");
+      }else renderBytes($("callstack-slot0-bytes"),null);
+    }else {renderBytes($("callstack-slot-bytes"),null);$("callstack-slot0").hidden=true;$("callstack-depth").hidden=true;}
+    $("callstack-history").hidden=!saved&&!(extended&&saved0);
+    $("callstack-history-label").hidden=!saved;$("callstack-history-bytes").hidden=!saved;
     if(saved){
       set("callstack-history-label","Earlier pause "+saved.pauseId+" at PC "+hex(saved.pc)+" · saved address "+hex(saved.address)+(slot?.address===saved.address&&frame?" (same current address)":" (not presented as current frame)"));
       renderBytes($("callstack-history-bytes"),saved);
     }else renderBytes($("callstack-history-bytes"),null);
+    $("callstack-history0").hidden=!extended||!saved0;
+    if(extended&&saved0){
+      set("callstack-history0-label","Earlier pause "+saved0.pauseId+" · observed "+saved0.register+" at "+hex(saved0.address)+" (historical bytes, not a live slot)");
+      renderBytes($("callstack-history0-bytes"),saved0);
+    }else renderBytes($("callstack-history0-bytes"),null);
     if(atResult&&view.resultRun){
-      const t2=reg(state,"t2"),t3=reg(state,"t3");
-      destination="Actual t2 = "+(t2==null?"—":signed(t2))+(sentinel&&t3!=null?" · t3 = "+signed(t3):"")+(balanced==null?" · entry sp unavailable":balanced?" · sp matches actual entry":" · sp differs from actual entry");
+      const observed=keep?["s1","s0","s3"]:recursion?["s1","s2","s3"]:["t2",...(sentinel?["t3"]:[])];
+      destination="Actual "+observed.map(r=>r+" = "+(reg(state,r)==null?"—":signed(reg(state,r)))).join(" · ")+(balanced==null?" · entry sp unavailable":balanced?" · sp matches actual entry":" · sp differs from actual entry");
     }
     renderLiveStepSummary({current:atResult&&view.resultRun?"Paused at inspect_result · "+hex(pc):current,inputs:atResult&&view.resultRun?"":last?"Actual sp = "+hex(sp):"Actual ra = "+hex(ra)+" · sp = "+hex(sp),last:lastText,destination,interpretation:null});
   };
