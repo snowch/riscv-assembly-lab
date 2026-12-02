@@ -884,6 +884,7 @@ export function createWorkbench(
             : document.querySelector("#number-step-summary:not([hidden])")
               ?? document.querySelector("#chapter-live-step[data-opening-summary]:not([hidden]) [data-live-step=current]:not([hidden])")
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=destination]:not([hidden])")
+              ?? (lesson.chapterFourMemory ? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=inputs]:not([hidden])") : null)
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=current]")
               ?? $("number-observation");
           revealReferenceFeedback(objectiveBranchStep ? $("step") : document.querySelector(".build-toolbar .primary"), target, $("source-editor"));

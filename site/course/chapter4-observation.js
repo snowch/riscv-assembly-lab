@@ -161,7 +161,7 @@ export function mountChapterFour(root,lesson) {
       const r=region(cfg.resultMemory.name),values=cfg.resultMemory.kind==="dword"?signedDoublewords(r?.bytes):r?.bytes?.map(byteText);
       if(values)destination+=" · "+cfg.resultMemory.name+" = ["+values.join(", ")+"]";
     }
-    const inputs=access?access.operation+" address "+hex(access.address)+" · "+access.base+" signed offset "+access.offset+" · "+access.width+" byte(s)":
+    const inputs=access?access.operation+" address "+hex(access.address)+" · "+access.base+" signed offset "+access.offset+" · "+access.width+" byte(s)"+(lesson.id==="addresses-and-values"?" · Actual "+pair("t0",registers,"hex")+" · "+pair("t1",registers,"hex")+" · "+pair("t4",registers):""):
       (!atResult&&cfg.inputs?.length?"Actual "+cfg.inputs.map(reg=>pair(reg,registers,"hex")).join(" · "):"");
     renderLiveStepSummary({current:(atResult?"Paused at inspect_result · ":"Current PC ")+hex(pc)+(instruction?" · "+instruction.text:""),
       inputs,last:last?"Last actual step: "+last.operation+" · "+hex(last.address):"",destination,interpretation:meaning??(atResult?"Choose Continue to finish.":"Read the actual current pause; detailed bytes below.")});

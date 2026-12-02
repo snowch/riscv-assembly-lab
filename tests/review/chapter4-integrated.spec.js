@@ -146,6 +146,8 @@ test("Chapter IV representative immediate actual action viewport matrix",async({
     await expect(l(p,"workspace-tools-toggle")).toBeVisible();
     const action=l(p,id==="addresses-and-values"?"debug":"run");
     await action.scrollIntoViewIfNeeded();await action.press("Enter");await paused(p);
+    const target=p.locator(id==="addresses-and-values"?'[data-live-step="inputs"]':'[data-live-step="destination"]');
+    await expect(target).toBeInViewport({ratio:1});
     const g=await p.evaluate(()=>{
       const e=document.querySelector("#source-editor").getBoundingClientRect(),a=document.querySelector(".build-toolbar").getBoundingClientRect(),r=document.querySelector("#chapter-live-step").getBoundingClientRect(),d=document.querySelector('[data-live-step="destination"]').getBoundingClientRect();
       return {sourceGap:a.top-e.bottom,feedbackGap:r.top-a.bottom,overflow:document.documentElement.scrollWidth-innerWidth,actionTop:a.top,actionBottom:a.bottom,resultTop:r.top,resultBottom:r.bottom,destinationBottom:d.bottom,editorVisible:Math.min(e.bottom,innerHeight)-Math.max(e.top,0),height:innerHeight};
@@ -154,7 +156,7 @@ test("Chapter IV representative immediate actual action viewport matrix",async({
     expect(g.actionTop).toBeGreaterThanOrEqual(0);expect(g.actionBottom).toBeLessThanOrEqual(g.height);expect(g.resultTop).toBeGreaterThanOrEqual(0);
     await expect(l(p,"chapter-live-step")).toBeInViewport();
     if(id==="pointer-reversal"){await result(p);await expect(p.locator('[data-live-step="destination"]')).toContainText("5, 4, 3, 2, 1");expect(g.destinationBottom).toBeLessThanOrEqual(g.height);}
-    else{await regs(p,{t4:8});await expect(l(p,"chapter4-access")).toContainText("LD address");}
+    else{await regs(p,{t4:8});await expect(l(p,"chapter4-access")).toContainText("LD address");await expect(target).toContainText("t0 = ");await expect(target).toContainText("t1 = ");await expect(target).toContainText("t4 = 8");}
     console.log("IV_DIRECT",JSON.stringify({id,width,theme,...g}));
     await p.screenshot({path:`.artifacts/chapter4-direct-${id}-${width}-${theme}.png`});
     if(id==="addresses-and-values"){await step(p);await step(p);await result(p);}
