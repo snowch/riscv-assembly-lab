@@ -625,7 +625,7 @@ if (standaloneData) {
     const stored = new ProjectStore(localStorage);
     initial = stored.current;
   } catch {}
-  const layout = createPlaygroundLayout(config.copy.workspace);
+  const layout = createPlaygroundLayout(config.copy.workspace, { standalone: true });
   let manager;
   const controller = createWorkbench(
     projectContext(initial ?? config.defaultProject),
