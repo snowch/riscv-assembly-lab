@@ -112,3 +112,43 @@ test("saved immutable release offline project file drafts and real execution",as
   console.log("PROJECT_OFFLINE",JSON.stringify(result));await p.screenshot({path:".artifacts/project-offline.png"});await finish(p);
  }finally{await context.setOffline(false);}
 });
+
+test("360px visible C repair target, direct keyboard and real result",async({page:p},info)=>{
+ test.skip(info.project.name!=="desktop","explicit phone sizes and themes");test.setTimeout(180000);
+ const faulty=await file("interop-asm-calls-c","add-exercise.c");
+ async function visibleReturn(text){
+  const line=p.locator(".cm-line").filter({hasText:text});
+  await expect(line).toHaveCount(1);await line.scrollIntoViewIfNeeded();
+  const g=await line.evaluate(el=>{
+   const s=el.closest(".cm-scroller"),r=s.getBoundingClientRect();
+   const range=document.createRange();range.selectNodeContents(el);const t=range.getBoundingClientRect();
+   return {text:el.textContent,scrollLeft:s.scrollLeft,left:t.left,right:t.right,top:t.top,bottom:t.bottom,editorLeft:r.left,editorRight:r.right,editorTop:r.top,editorBottom:r.bottom,width:innerWidth};
+  });
+  expect(g.scrollLeft).toBe(0);expect(g.left).toBeGreaterThanOrEqual(g.editorLeft);expect(g.right).toBeLessThanOrEqual(Math.min(g.editorRight,g.width));
+  expect(g.top).toBeGreaterThanOrEqual(Math.max(g.editorTop,0));expect(g.bottom).toBeLessThanOrEqual(g.editorBottom);
+  return {line,g};
+ }
+ for(const theme of ["light","dark"]){
+  await p.setViewportSize({width:360,height:800});await open(p,"repair-b");await setTheme(p,theme);
+  await choose(p,"add.c",faulty);
+  const before=await visibleReturn("return a-b;");
+  await p.screenshot({path:".artifacts/project-c-repair-"+theme+"-initial.png"});
+  const bad=await run(p,4);await p.screenshot({path:".artifacts/project-c-repair-"+theme+"-faulty.png"});await finish(p);
+  const edit=await visibleReturn("return a-b;");
+  await edit.line.click();await p.keyboard.press("End");await p.keyboard.press("ArrowLeft");await p.keyboard.press("ArrowLeft");await p.keyboard.press("Backspace");await p.keyboard.type("+");
+  await expect(source(p)).toHaveValue(B["add.c"]);
+  const after=await visibleReturn("return a+b;");
+  await p.screenshot({path:".artifacts/project-c-repair-"+theme+"-edited.png"});
+  const good=await run(p,24);await p.screenshot({path:".artifacts/project-c-repair-"+theme+"-corrected.png"});await finish(p);
+  await choose(p,"start.s",B["start.s"]);await choose(p,"add.c",B["add.c"]);
+  const download=p.waitForEvent("download");await p.locator("#download").click();
+  const archive=await (await download).path();const actual=await readSourceZip(new Blob([await readFile(archive)]));
+  expect({...actual}).toEqual(B);
+  await fillSource(p,faulty);await p.locator("#project-import-input").setInputFiles(archive);
+  await expect(p.locator("#project-import-status")).toContainText("All project files imported");await expect(source(p)).toHaveValue(B["add.c"]);
+  await p.reload();await selected(p,"repair-b").click();await choose(p,"add.c",B["add.c"]);await choose(p,"start.s",B["start.s"]);
+  console.log("PROJECT_C_REPAIR",JSON.stringify({theme,before:before.g,edited:after.g,bad,good,archiveBytes:Object.entries(actual).map(([name,text])=>[name,Buffer.byteLength(text)])}));
+  // Restore the same repair draft for the next actual direct theme test.
+  await choose(p,"add.c",B["add.c"]);await fillSource(p,faulty);
+ }
+});
