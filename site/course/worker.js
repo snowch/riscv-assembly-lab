@@ -328,7 +328,17 @@ function publishBuild(data) {
     built,
     breakpointSelection,
   );
-  if(data.requiredResult && selectedBreakpoints.length!==1)throw new Error("No unique linked inspect_result instruction. Restore or repair the result label, then Run to result again.");
+  if (data.requiredResult) {
+    // The single-file learner's visible result label must also be unique.
+    // The real assembler may accept repeated labels at the same address; its
+    // ELF symbol table alone cannot distinguish those direct definitions.
+    const resultName = breakpointSelection.symbols?.[0];
+    const repeated = !data.project && lesson.kind === "program" && lesson.language === "asm" &&
+      inspection.directAssemblyLabelCount(data.source, resultName) > 1;
+    if (repeated) throw new Error("No unique linked inspect_result instruction. More than one direct source definition of the result label. Keep one definition, then Run to result again.");
+    if (selectedBreakpoints.length !== 1)
+      throw new Error("No unique linked inspect_result instruction. Restore or repair the result label, then Run to result again.");
+  }
   send("built", {
     ...(projectCapture ? {retainProjectCapture:true} : {}),
     bytes: built.elf.length,
