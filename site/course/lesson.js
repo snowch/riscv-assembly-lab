@@ -2,6 +2,7 @@ import { mountFetchModel } from "./fetch-observation.js";
 import { mountLoopDecode } from "./loop-decode-observation.js";
 import { mountPseudoLink } from "./pseudo-link-observation.js";
 import { mountEncoding } from "./encoding-observation.js";
+import { mountObjectiveFollowup } from "./objective-followup.js";
 import { mountBranchReference } from "./branch-observation.js";
 // Copyright © 2026 Christopher Snow
 import { createWorkbench } from "./workbench-controller.js";
@@ -56,6 +57,7 @@ const independentProgram = lesson.id === independentProgramId;
 const instructionLesson = independentProgram || ["source-to-machine", "focus-on-instructions"].includes(lesson.id);
 const programStructure = lesson.id === "program-structure";
 const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
+const objectiveObserver=mountObjectiveFollowup(document.getElementById("number-observation"),lesson);
 const branchObserver = lesson.branchReference ? mountBranchReference(document.getElementById("number-observation"), lesson) : null;
 const encodingObserver = lesson.encodingMode ? mountEncoding(document.getElementById("number-observation"),lesson) : null;
 const loopDecodeObserver=lesson.loopTrace?mountLoopDecode(document.getElementById("number-observation"),lesson):null;
@@ -76,6 +78,7 @@ const controller = createWorkbench(lesson, {
     if (programStructure) renderProgramStructure(view);
     openingStep?.(view);
     renderAdd?.(view);
+    if (objectiveObserver(view)) return;
     if (loopDecodeObserver) loopDecodeObserver(view);
     else if (fetchObserver) fetchObserver(view);
     else if (pseudoObserver) pseudoObserver(view);

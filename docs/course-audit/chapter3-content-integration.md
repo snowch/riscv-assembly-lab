@@ -37,3 +37,8 @@ The exact integrated initial viewport audit found zero source lines at 360×800.
 ### Accepted #124 maintenance integration
 
 The [bounded 3.9 initial composition correction](https://github.com/snowch/riscv-assembly-lab/pull/71#issuecomment-7332050779) was independently accepted at 3008ba6. Broader 3.8–3.9 interaction and complete chapter review remain. The independently merged main f58a0cec68e8a27573f7d2e60c82dd5a83f24602 is integrated, preserving the #124 current-root/modern-immutable publisher change, its tests, procedure and all fourteen accepted Chapter II ledger rows. The ledger has the nine current draft Chapter III rows exactly once; no non-III main rows were modified. This is not a claim of published root correction smoke or final chapter readiness. Fresh exact targeted and integrated evidence plus full hosted CI and independent review remain required.
+
+
+### Accepted #118 objective-followup integration
+
+The seven accepted Chapter II follow-ups (six routes) and independently merged main f1d2b62a6711dadc10dbded32c6c0250d7c1ef71 are integrated into the existing #71 draft. Narrow reconciled shared hunks retain the accepted objective observer's early return, active objective result checkpoint, and generated overview wrapper, alongside unchanged Chapter III local observer / source selection / canonical navigation. All six accepted generated pages are byte-identical except the existing added III menu group, and the nine current III authored configs/pages remain byte-identical to the prior approved-base candidate. No new shared behavior or separate generator ownership claim; fresh exact tests, full hosted CI and independent review remain required.
