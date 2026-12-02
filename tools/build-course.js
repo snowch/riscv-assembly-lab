@@ -123,6 +123,23 @@ if(process.argv.includes("--review-project")){
         ...(exercise?{cases:lesson.projectCases.rows,caseColumns:lesson.projectCases.columns,caseInstructions:"Edit the actual inputs in start.s; edit the faulty function in its own source file. Run to result and compare s1.",hint:"The result should be twice the sum. Use the actual linked call observations."}:{})};
     }
   }
+  for(const name of ["clamp","affine"]){
+    const folder="followup-objectives/"+name+"/";
+    const spec=JSON.parse(await readFile(new URL(folder+"cases.json",sourceDir),"utf8"));
+    const affine=name==="affine";
+    for(const repair of [false,true]){
+      const key=repair?name+"-repair":name;
+      const files=await Promise.all((repair?spec.repairFiles:spec.files).map(async f=>({name:f.path,source:await readFile(new URL(folder+f.sourceFile,sourceDir),"utf8")})));
+      lesson.projectDrafts[key]={entry:spec.entry,files,boundaries:[name],results:spec.results,entryRegisters:spec.inputs,returnRegisters:["a0"],checkSaved:true,
+        ...(affine?{unsignedResults:["s1"],hexResults:["s1"],unsignedBoundaryRegisters:["a0","a1"],hexReturnRegisters:["a0"]}:{})};
+      lesson.chapterDrafts[key]={starter:files.find(f=>f.name===spec.entry).source,projectSecondary:true,
+        title:(repair?"Repair · ":"")+(affine?"Unsigned affine wrap":"Signed clamp"),
+        task:spec.copy+" "+(repair?spec.repairTask:spec.task)+" "+spec.contract,
+        cases:spec.cases,caseColumns:[...spec.inputs,...spec.results],
+        caseInstructions:"Edit the visible input lines in start.s. Run to result, compare the actual s1 reading, and inspect the actual linked C function and call entry/return. "+(affine?"Read the unsigned decimal and hexadecimal returned bits.":"Inspect the compiler's signed comparison and selection; its instruction choice may vary."),
+        hint:spec.repairTask};
+    }
+  }
   }else{
     const project=lesson.projects.a,aggregate=projectReviewId==="aggregate-layout-abi";
     lesson.chapterExploreLabel=aggregate?"Aggregate layout and ABI":"Your independent stats implementation";

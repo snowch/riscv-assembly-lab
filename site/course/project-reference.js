@@ -2,7 +2,7 @@
 import { renderLiveStepSummary } from "./live-step-summary.js";
 const unsigned = value => value == null ? "unavailable" : BigInt.asUintN(64,BigInt(value)).toString();
 const signed = value => value == null ? "unavailable" : BigInt.asIntN(64,BigInt(value)).toString();
-const hex = value => value == null ? "unavailable" : "0x"+BigInt(value).toString(16).padStart(16,"0");
+const hex = value => value == null ? "unavailable" : "0x"+BigInt.asUintN(64,BigInt(value)).toString(16).padStart(16,"0");
 const savedNames=Array.from({length:12},(_,i)=>"s"+i);
 const same = (a,b) => a!=null&&b!=null&&BigInt(a)===BigInt(b);
 export function createProjectCallTracker(boundaries) {
@@ -60,7 +60,8 @@ export function mountProjectReference(root,lesson){
   $("project-boundary-rows").replaceChildren(...rows.map(r=>{
    const li=document.createElement("li");
    const entryFields=cfg.entryRegistersByFunction?.[r.name]??cfg.entryRegisters??["a0","a1"],returnFields=cfg.returnRegistersByFunction?.[r.name]??cfg.returnRegisters??["a0"];
-   const readings=fields=>fields.map(n=>n+" = "+(cfg.unsignedBoundaryRegisters?.includes(n)?unsigned(r[n]):signed(r[n]))).join(" · ");
+   const readings=fields=>fields.map(n=>n+" = "+(cfg.unsignedBoundaryRegisters?.includes(n)?unsigned(r[n]):signed(r[n]))+
+      (r.kind==="return"&&cfg.hexReturnRegisters?.includes(n)?" unsigned · "+hex(r[n]):"")).join(" · ");
    const saved=cfg.checkSaved&&r.kind==="return"?" · "+(r.savedMatch==null?"saved register comparison unavailable":r.savedMatch?"s0–s11 match entry":"saved registers differ from entry"):"";
    li.textContent=r.kind==="entry"?r.name+" entry at "+hex(r.pc)+(entryFields.length?" · "+readings(entryFields):"")+" · sp = "+hex(r.sp)+" · ra = "+hex(r.returnPC):
     r.name+" actual return at "+hex(r.pc)+" · "+readings(returnFields)+" · sp = "+hex(r.sp)+(same(r.sp,r.entrySp)?" (matches entry SP)":" (differs from entry SP)")+saved;
@@ -75,10 +76,10 @@ export function mountProjectReference(root,lesson){
   const atResult=checkpoint&&same(checkpoint.address,view.pc);
   const latest=rows.at(-1),entry=latest&&same(latest.pc,view.pc)&&latest.kind==="entry",returned=latest&&same(latest.pc,view.pc)&&latest.kind==="return";
   const boundaryReading=n=>cfg.unsignedBoundaryRegisters?.includes(n)?unsigned(r[n]):signed(r[n]);
-  const reading=n=>(cfg.unsignedResults?.includes(n)?(r[n]==null?"unavailable":BigInt.asUintN(64,BigInt(r[n])).toString()):signed(r[n]));
+  const reading=n=>(cfg.unsignedResults?.includes(n)?unsigned(r[n]):signed(r[n]))+(cfg.hexResults?.includes(n)?" unsigned · "+hex(r[n]):"");
   const destination=atResult?"Actual "+(cfg.results??["s1"]).map(n=>n+" = "+reading(n)).join(" · ")+(same(view.state.initial?.sp,r.sp)?" · sp matches actual entry":" · compare entry/current sp"):
    entry?"Actual "+latest.name+" entry"+(cfg.entryRegistersByFunction?.[latest.name]??cfg.entryRegisters??["a0","a1"]).map(n=>" · "+n+" = "+boundaryReading(n)).join(""):
-   returned?"Actual "+latest.name+" return · "+(cfg.returnRegistersByFunction?.[latest.name]??cfg.returnRegisters??["a0"]).map(n=>n+" = "+boundaryReading(n)).join(" · "):"Actual a0 = "+signed(r.a0)+" · a1 = "+signed(r.a1);
+   returned?"Actual "+latest.name+" return · "+(cfg.returnRegistersByFunction?.[latest.name]??cfg.returnRegisters??["a0"]).map(n=>n+" = "+boundaryReading(n)+(cfg.hexReturnRegisters?.includes(n)?" unsigned · "+hex(r[n]):"")).join(" · "):"Actual a0 = "+signed(r.a0)+" · a1 = "+signed(r.a1);
   set("project-result",destination+" · current sp "+hex(r.sp));set("project-observation-status",atResult?"Paused at actual inspect_result.":"Paused at actual linked instruction.");
   renderLiveStepSummary({current:"Paused at "+(atResult?"inspect_result · ":"")+hex(view.pc),inputs:"",last:"",destination,interpretation:null});
  };

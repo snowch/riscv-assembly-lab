@@ -305,3 +305,91 @@ test("5.7 approved secondary weighted and narrowing exact complete files, actual
  await runRegisters(p,{s1:255});await finish(p);await zipExact(p,{...narrow,"start.s":high});
  console.log("V_WEIGHTED_NARROW","actual unsigned results and exact archives");
 });
+
+const semanticFiles=async name=>{
+ const manifest=JSON.parse(await file("followup-objectives/"+name,"cases.json"));
+ const read=async entries=>Object.fromEntries(await Promise.all(entries.map(async f=>[f.path,await file("followup-objectives/"+name,f.sourceFile)])));
+ return {manifest,worked:await read(manifest.files),repair:await read(manifest.repairFiles)};
+};
+function semanticInputs(source,manifest,inputs){
+ const edits=new Map(manifest.sourceEdits["start.s"].map((line,i)=>[line,line.slice(0,line.lastIndexOf(",")+1)+inputs[i]]));
+ let found=0;
+ const edited=source.split("\n").map(line=>{
+  const value=edits.get(line.trim());
+  if(value===undefined)return line;
+  found++;return line.match(/^\s*/)[0]+value;
+ }).join("\n");
+ expect(found).toBe(edits.size);
+ return edited;
+}
+const hex64=value=>"0x"+BigInt.asUintN(64,BigInt(value)).toString(16).padStart(16,"0");
+async function openSemantic(p,key){
+ await open(p,null);
+ const optional=p.locator("#project-secondary-activities");
+ await expect(optional).not.toHaveAttribute("open","");
+ await expect(selected(p,key)).toBeHidden();
+ await optional.locator(":scope > summary").press("Enter");
+ await expect(selected(p,key)).toBeVisible();
+ await selected(p,key).click();
+}
+async function checkSemanticResult(p,value,affine){
+ const g=await runRegisters(p,{s1:value});
+ if(affine)await expect(dest(p)).toContainText("s1 = "+value+" unsigned · "+hex64(value));
+ return g;
+}
+for(const name of ["clamp","affine"])test("5.6 secondary "+name+" actual full boundary cases repair and exact archive",async({page:p},info)=>{
+ test.skip(info.project.name!=="desktop","one explicit positive full case suite");test.setTimeout(180000);
+ const {manifest,worked,repair}=await semanticFiles(name),c=name+".c",affine=name==="affine";
+ await openSemantic(p,name);
+ await expect(picker(p).locator("option")).toHaveText(Object.keys(worked));
+ await choose(p,c,worked[c]);await checkSemanticResult(p,manifest.worked.at(-1),affine);
+ await details(p,"project-artifacts");await expect(p.locator("#project-commands")).toContainText("start.o "+name+".o");
+ await expect(p.locator("#project-disassembly")).toContainText(name);
+ await finish(p);await zipExact(p,worked);
+ // This is a valid program computing an incorrectly chosen arithmetic value,
+ // not a malformed memory access or simulated run.
+ await selected(p,name+"-repair").click();await choose(p,c,repair[c]);
+ const first=manifest.discriminatingRepairCases[0];
+ await choose(p,"start.s",repair["start.s"]);await fillSource(p,semanticInputs(repair["start.s"],manifest,first.inputs));
+ await checkSemanticResult(p,first.wrong[0],affine);await finish(p);
+ await choose(p,c,repair[c]);await fillSource(p,worked[c]);
+ // Distinct repaired file and all architect-approved fresh inputs, as exact
+ // strings including the full 64-bit hexadecimal literals.
+ for(const row of manifest.cases){
+  const inputs=row.slice(0,-1),expected=row.at(-1);
+  await choose(p,"start.s");const edited=semanticInputs(worked["start.s"],manifest,inputs);
+  await fillSource(p,edited);await choose(p,c,worked[c]);const g=await checkSemanticResult(p,expected,affine);
+  console.log("V56_CASE",JSON.stringify({name,inputs,expected,actual:await dest(p).textContent(),geometry:g}));await finish(p);
+ }
+ const last=manifest.cases.at(-1),lastSource=semanticInputs(worked["start.s"],manifest,last.slice(0,-1));
+ const archive=await zipExact(p,{...worked,"start.s":lastSource});
+ await choose(p,"start.s",lastSource);await fillSource(p,worked["start.s"]);
+ await p.locator("#project-import-input").setInputFiles(archive);await expect(p.locator("#project-import-status")).toContainText("All project files imported");await expect(source(p)).toHaveValue(lastSource);
+ await choose(p,c,worked[c]);await p.locator("#debug").click();await pause(p);
+ await details(p,"project-boundaries");const entry=p.locator("#project-boundary-rows li").last();await expect(entry).toContainText(name+" entry");
+ for(const [i,input] of last.slice(0,-1).entries())await expect(entry).toContainText("a"+i+" = "+(affine?BigInt.asUintN(64,BigInt(input)).toString():input));
+ console.log("V56_ENTRY",name,await entry.textContent());
+ await p.locator("#continue").click();await pause(p);const returned=p.locator("#project-boundary-rows li").last();
+ await expect(returned).toContainText("a0 = "+last.at(-1));await expect(returned).toContainText("matches entry SP");await expect(returned).toContainText("s0–s11 match entry");
+ if(affine)await expect(returned).toContainText(hex64(last.at(-1)));
+ console.log("V56_RETURN",name,await returned.textContent());
+ await p.locator("#continue").click();await pause(p);await expect(dest(p)).toContainText("s1 = "+last.at(-1));await finish(p);
+ await selected(p,name).click();await choose(p,"start.s",worked["start.s"]);await choose(p,c,worked[c]);
+});
+test("5.6 secondary 360px repair targets visible; real keyboard arithmetic correction and unsigned hex",async({page:p},info)=>{
+ test.skip(info.project.name!=="desktop","explicit phone viewport and themes");test.setTimeout(180000);
+ for(const theme of ["light","dark"])for(const name of ["clamp","affine"]){
+  await p.setViewportSize({width:360,height:800});await openSemantic(p,name+"-repair");await setTheme(p,theme);
+  const {manifest,worked,repair}=await semanticFiles(name),c=name+".c",affine=name==="affine";
+  await choose(p,c,repair[c]);const target=affine?"+ 2UL;":"if (x < lo) return hi;";
+  const corrected=affine?"        + 3UL;":"    if (x < lo) return lo;";
+  const line=p.locator(".cm-line").filter({hasText:target});await expect(line).toHaveCount(1);await line.scrollIntoViewIfNeeded();
+  const g=await line.evaluate(el=>{const s=el.closest(".cm-scroller"),e=s.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(el);const r=range.getBoundingClientRect();return {text:el.textContent,scrollLeft:s.scrollLeft,left:r.left,right:r.right,top:r.top,bottom:r.bottom,editorLeft:e.left,editorRight:e.right,editorTop:e.top,editorBottom:e.bottom,width:innerWidth};});
+  expect(g.scrollLeft).toBe(0);expect(g.left).toBeGreaterThanOrEqual(g.editorLeft);expect(g.right).toBeLessThanOrEqual(Math.min(g.editorRight,g.width));expect(g.top).toBeGreaterThanOrEqual(Math.max(0,g.editorTop));expect(g.bottom).toBeLessThanOrEqual(g.editorBottom);
+  await p.screenshot({path:".artifacts/project-"+name+"-"+theme+"-source.png"});
+  await line.click();await p.keyboard.press("End");await p.keyboard.press("Home");await p.keyboard.press("Home");await p.keyboard.press("Shift+End");await p.keyboard.insertText(corrected);
+  await expect(source(p)).toHaveValue(worked[c]);const geometry=await checkSemanticResult(p,manifest.worked.at(-1),affine);
+  console.log("V56_DIRECT",JSON.stringify({name,theme,source:g,geometry,actual:await dest(p).textContent()}));
+  await p.screenshot({path:".artifacts/project-"+name+"-"+theme+"-result.png"});await finish(p);await fillSource(p,repair[c]);
+ }
+});
