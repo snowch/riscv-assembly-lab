@@ -172,6 +172,7 @@ test("expanding a paused editor preserves the machine, breakpoint and source", a
   });
   const pc = await page.locator("#step-location").textContent();
   const initialHeight = await height(page.locator("#source-editor"));
+  await openTools(page,"setup");
   await page.locator("#expand-editor").click();
   await expect(page.locator("#source")).toHaveValue(source);
   await expect(page.locator("#step-location")).toHaveText(pc);
