@@ -76,12 +76,12 @@ export function createWorkbench(
   let session = null;
   const tabDrafts = new Map();
   const independentEditorStates = new Map();
-  const attemptKey = `riscv-assembly-lab:${independentProgramId}:attempted:v1`;
+  const attemptKey = `riscv-assembly-lab:${initialContext.id}:attempted:v1`;
   let independentAttempted = false;
-  if (initialContext.id === independentProgramId) {
+  if (initialContext.id === independentProgramId || initialContext.chapterFourMemory && initialContext.id === "array-string-library") {
     try { independentAttempted = localStorage.getItem(attemptKey) === "1"; } catch {}
-    $("broken-sum-task").textContent = initialContext.debugTask;
   }
+  if (initialContext.id === independentProgramId) $("broken-sum-task").textContent = initialContext.debugTask;
   // Stage B: only the actual complete Hello output configuration gets these
   // policies. All other generated lessons and independent projects keep
   // their existing cancellation and completion behavior.
@@ -89,6 +89,7 @@ export function createWorkbench(
   const isHelloOutput = () => curriculum && lesson.id === "hello-world" &&
     lesson.kind === "program" && lesson.referenceShell === "output";
   const isIndependent = () => curriculum && lesson.id === independentProgramId;
+  const hasAttemptGatedReference = () => curriculum && lesson.chapterFourMemory && lesson.id === "array-string-library";
   const isChapterDraft = () => curriculum && Boolean(lesson.chapterDrafts);
   const activeObjective = () => isChapterDraft() && lesson.chapterDrafts[activity]?.objectiveFollowup;
   const resultCheckpoint = () => activeObjective() ? resultLabel : lesson.chapterResultLabel??resultLabel;
@@ -190,13 +191,15 @@ export function createWorkbench(
       cases.textContent = draft?.cases && !activeObjective() ? "Fresh cases (input t0 → expected t2): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case." : "";
     }
     for (const button of document.querySelectorAll("[data-chapter-draft]"))
-      button.disabled = button.dataset.chapterDraft === activity;
+      button.disabled = button.dataset.chapterDraft === activity || (hasAttemptGatedReference() && button.dataset.chapterDraft === "reference" && !independentAttempted);
+    if ($("chapter-reference-availability")) $("chapter-reference-availability").hidden = independentAttempted;
   }
   function recordIndependentAttempt() {
-    if (!isIndependent() || activity !== "explore" || independentAttempted || !builtSource?.trim()) return;
+    if (!(isIndependent() || hasAttemptGatedReference()) || activity !== "explore" || independentAttempted || !builtSource?.trim()) return;
     independentAttempted = true;
     try { localStorage.setItem(attemptKey, "1"); } catch {}
     updateIndependentDraft();
+    updateChapterDraft();
   }
   function clearIndependentCompletion() {
     if (!isIndependent() || activity !== "explore" || !$("lesson-complete").checked) return;
@@ -870,7 +873,7 @@ export function createWorkbench(
       // Optional branch inspection is a real Debug/Step path within a
       // result-first follow-up. Keep its actual next-PC feedback adjacent
       // without changing the ordinary Run-to-result or other lesson routes.
-      const objectiveBranchStep = !resultRun && ["priority-conditions","unsigned-maximum"].includes(activeObjective()?.id);
+      const objectiveBranchStep = !resultRun && ["priority-conditions","unsigned-maximum","exclusive-count"].includes(activeObjective()?.id);
       if (paused && curriculum && ($("workbench").dataset.referenceShell === "step" || objectiveBranchStep ||
           (resultRun && resultReached && !resultRevealed))) {
         resultRevealed = resultReached;
@@ -1494,7 +1497,7 @@ export function createWorkbench(
   function switchIndependentDraft(next) {
     const allowed = isIndependent() && independentAttempted || isChapterDraft() &&
       (next === "explore" || Object.hasOwn(lesson.chapterDrafts,next));
-    if (!allowed || next === activity) return;
+    if (!allowed || next === activity || (hasAttemptGatedReference() && next === "reference" && !independentAttempted)) return;
     workbench.preservePosition(() => {
       cancelExecution();
       saveDraft();

@@ -1,3 +1,4 @@
+import { chapterFourMarkup } from "../site/course/chapter4-observation.js";
 import { loadStoreMarkup } from "../site/course/ldst-observation.js";
 import { liveStepSummaryMarkup, openingStepDetailMarkup } from "../site/course/live-step-summary.js";
 import { branchReferenceMarkup } from "./branch-reference-markup.js";
@@ -87,23 +88,45 @@ const chapterTwo = await Promise.all(["read-bits", "one-pattern-two-readings", "
   return lesson;
 }));
 const localLoadStore = [];
-if (process.argv.includes("--review-ldst")) {
-  const directory = new URL("../content/chapter-4/", import.meta.url);
-  const id = "load-store-eight-bytes";
-  const lesson = JSON.parse(await readFile(new URL(id+".json",directory),"utf8"));
-  lesson.starter = await readFile(new URL(id+".s",directory),"utf8");
-  for (const draft of Object.values(lesson.chapterDrafts))
-    draft.starter = await readFile(new URL(draft.sourceFile,directory),"utf8");
-  localLoadStore.push(lesson);
-  await mkdir(new URL("lessons/load-store-eight-bytes/",root),{recursive:true});
-  await writeFile(new URL("lessons/load-store-eight-bytes/.local-ldst-review",root),"#44 local reference preview\n");
-} else {
-  // Only the opt-in local reference produces this route until chapter activation.
-  // Remove previously generated preview output before any normal package.
-  const marker = new URL("lessons/load-store-eight-bytes/.local-ldst-review",root);
-  const previous = await readFile(marker,"utf8").catch(error=>{if(error.code==="ENOENT")return null;throw error;});
-  if(previous==="#44 local reference preview\n")
-    await rm(new URL("lessons/load-store-eight-bytes/",root),{recursive:true,force:true});
+// One draft review catalogue only: 4.4 remains authored but deliberately
+// excluded until independent selected-runtime disposition. No default route.
+const iv = [
+  ["addresses-and-values","4.1",{regions:[["first",8],["second",8]],results:["t2","t3","t4"],inputs:["t0","t1","t4"]}],
+  ["load-store-eight-bytes","4.2",null],
+  ["memory-widths-and-endian","4.3",{regions:[["block",8],["scratch",8],["whole",8],["guard",8]],results:["s2","s3","s4"],hexResults:true}],
+  ["array-indexing","4.5",{regions:[["array",40],["count",8]],results:["t4","t5","t6"],extra:["a3","a4"],inputs:["t2","a3"]}],
+  ["pointer-reversal","4.6",{regions:[["guard_left",8],["array",40],["guard_right",8],["count",8]],results:["t6"],resultMemory:{name:"array",kind:"dword"},inputs:["t0","t2"]}],
+  ["bounded-strings","4.7",{regions:[["source",8],["dest",8],["guard",1]],results:["t4","t6"],extra:["t0","t1"],resultMemory:{name:"dest"}}],
+  ["record-layout","4.8",{regions:[["records",48]],results:["t3","t4","t5"],inputs:["t0","t2"]}],
+  ["array-string-library","4.9",{regions:[["array",32],["src",4],["dst",4],["guard",1]],results:["s1","s2","s3"],resultMemory:{name:"dst"}}],
+];
+for(const [id,unit,cfg] of iv) {
+  const dir=new URL("lessons/"+id+"/",root),marker=new URL(".local-ldst-review",dir);
+  if(process.argv.includes("--review-chapter-iv")||id==="load-store-eight-bytes"&&process.argv.includes("--review-ldst")){
+    const directory=new URL("../content/chapter-4/",import.meta.url);
+    const lesson=JSON.parse(await readFile(new URL(id+".json",directory),"utf8"));
+    lesson.starter=await readFile(new URL(id+".s",directory),"utf8");
+    lesson.unit=unit;
+    if(cfg){
+      lesson.chapterFourMemory={...cfg,regions:cfg.regions.map(([name,length])=>({name,length}))};
+      if(lesson.chapterStartBreakpoint)for(const draft of Object.values(lesson.chapterDrafts))draft.startAtBranch=true;
+    }
+    if(id==="array-indexing"){
+      const manifest=JSON.parse(await readFile(new URL("followup-objectives/manifest.json",directory),"utf8"));
+      for(const f of manifest.followups){
+        lesson.chapterDrafts[f.id]={title:f.title,sourceFile:"followup-objectives/"+f.sourceFile,
+          task:f.copy,caseColumns:[...f.inputs,...f.results],cases:f.cases,
+          caseInstructions:"Open the follow-up draft. Edit the visible limit, Run to result and compare the actual counter and sum. For branch inspection select the real branch in the Debugger and Step instruction. Continue to finish.",
+          hint:[...f.faults.map(fault=>fault.editHint),"Restore starter to recover the original program."].join(" "),
+          objectiveFollowup:{inputs:f.inputs,results:f.results,id:f.id}};
+      }
+    }
+    for(const draft of Object.values(lesson.chapterDrafts))draft.starter=await readFile(new URL(draft.sourceFile,directory),"utf8");
+    localLoadStore.push(lesson);await mkdir(dir,{recursive:true});await writeFile(marker,"#44 local reference preview\n");
+  } else {
+    const previous=await readFile(marker,"utf8").catch(error=>{if(error.code==="ENOENT")return null;throw error;});
+    if(previous==="#44 local reference preview\n")await rm(dir,{recursive:true,force:true});
+  }
 }
 const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo, localLoadStore);
 function objectiveOverview(lesson, markup) {
@@ -258,6 +281,7 @@ for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo
   if(lesson.id==="read-bits")lesson.referenceShell="result";
   if(lesson.id==="one-pattern-two-readings"){lesson.referenceShell="step";lesson.referenceStart="step";}
   if(lesson.arithmeticMode){lesson.referenceShell=lesson.arithmeticMode==="digit-counter"?"result":"step";lesson.referenceStart="debug";}
+  if(lesson.chapterFourMemory){lesson.referenceShell=lesson.chapterStartBreakpoint?"step":"result";lesson.referenceStart=lesson.chapterStartBreakpoint?"debug":"run";}
   if(addReference){lesson.referenceShell="step";lesson.referenceStart="debug";}
   if(machine || instructionLesson || focus){lesson.referenceShell="step";lesson.referenceStart="step";}
   if(programStructure){lesson.referenceShell="step";lesson.referenceStart="debug";}
@@ -300,7 +324,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
     <p id="source-fold-status" role="status"></p>
    </section>` : independent ? independentSourceControls : "") + (numberReadings ? chapterSourceControls(lesson) : ""),
    sourceNotes: addReference ? addEncodingMarkup() : independent ? independentProgramHelp(lesson) : programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
-   overview: lesson.memoryReference ? loadStoreMarkup() : lesson.branchReference ? objectiveOverview(lesson,branchReferenceMarkup(lesson)) : numberReadings ? objectiveOverview(lesson,numberObservationMarkup(lesson)) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
+   overview: lesson.memoryReference ? loadStoreMarkup() : lesson.chapterFourMemory ? objectiveOverview(lesson,chapterFourMarkup(lesson)) : lesson.branchReference ? objectiveOverview(lesson,branchReferenceMarkup(lesson)) : numberReadings ? objectiveOverview(lesson,numberObservationMarkup(lesson)) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
     <h2 id="machine-state-heading">Processor and memory</h2>
     <p>This is a simplified machine model. The PC and register values come from the paused processor. Memory shows instruction addresses from the executable.</p>
     <div class="machine-state-grid">
@@ -366,9 +390,9 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
  </figure>\n` : ""} ${independent ? independentProgramPractice(lesson,"debug") : `<section class="lesson-explanation" aria-labelledby="explanation-heading"><h2 id="explanation-heading">What the instructions do</h2>${paragraphs(lesson.explanation)}${lesson.id === "addition-wraps" ? counterWrapMarkup(counterWrapCopy) : ""}</section>
  ${numberReadings && lesson.chapterDrafts.comparison ? numberPracticeMarkup(lesson,"comparison") : ""}
  ${`<section id="experiment" class="next-step"><div><h2>Change it and run again</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}
- ${lesson.workedCases ? `<section class="next-step" id="arithmetic-worked-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.workedCases.columns,lesson.workedCases.rows,lesson.loopLabel?"Expected sums":lesson.branchReference?"Expected branch paths and readings":lesson.arithmeticMode==="jump"?"Expected jump results":"Expected arithmetic readings",lesson.arithmeticMode)}</div></section>` : ""}
+ ${lesson.workedCases ? `<section class="next-step" id="arithmetic-worked-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.workedCases.columns,lesson.workedCases.rows,lesson.loopLabel?"Expected sums":lesson.branchReference?"Expected branch paths and readings":lesson.arithmeticMode==="jump"?"Expected jump results":lesson.chapterFourMemory?"Expected memory and register readings":"Expected arithmetic readings",lesson.chapterFourMemory&&lesson.workedCases.columns.length>5?"chapter4-wide":lesson.arithmeticMode)}</div></section>` : ""}
  ${lesson.followups?.map((item,index)=>`<section class="next-step" id="arithmetic-followup-${index+1}"><div><h2>${inline(item.title)}</h2><p>${inline(item.task)}</p><details><summary>A hint</summary><p>${inline(item.hint)}</p></details><p><a href="#workbench">Return to the code workbench</a></p></div></section>`).join("")??""}
- ${numberReadings ? (lesson.algorithmHints ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "") + Object.entries(lesson.chapterDrafts).filter(([,d])=>d.objectiveFollowup).map(([key])=>numberPracticeMarkup(lesson,key)).join("")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
+ ${numberReadings ? (lesson.algorithmHints || lesson.chapterFourMemory ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "") + Object.entries(lesson.chapterDrafts).filter(([,d])=>d.objectiveFollowup).map(([key])=>numberPracticeMarkup(lesson,key)).join("")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
  ${lesson.bootTransfer ? `<section id="boot-transfer" class="lesson-explanation">
  <h2>Boot in QEMU</h2>
  <p>${inline(lesson.bootTransfer.qemuIntro)}</p>
@@ -391,7 +415,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
     document(lesson.title, body, {
       composition,
       styles:
-        numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[]), ...(lesson.memoryReference?["../../course/ldst-reference.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css", "../../course/reference-workbench.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css", "../../course/reference-workbench.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css", "../../course/reference-workbench.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/reference-workbench.css"] : machine ? ["../../course/machine-state.css", "../../course/reference-workbench.css"] : lesson.id === "addition-wraps"
+        numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[]), ...((lesson.memoryReference||lesson.chapterFourMemory)?["../../course/ldst-reference.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css", "../../course/reference-workbench.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css", "../../course/reference-workbench.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css", "../../course/reference-workbench.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/reference-workbench.css"] : machine ? ["../../course/machine-state.css", "../../course/reference-workbench.css"] : lesson.id === "addition-wraps"
           ? ["../../course/counter-wrap.css"]
           : lesson.id === "riscv-and-arm"
             ? ["../../course/transfer-guide.css"]

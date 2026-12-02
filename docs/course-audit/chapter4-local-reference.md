@@ -67,3 +67,34 @@ focused pure tests, run `node --test --test-name-pattern='4.2' tests/chapter4-me
 to independently check actual equivalent ELF loadable sections, symbol
 and linked instruction addresses, and the sixteen actual fresh LD/SD
 cases. Exact current proof and screenshots are linked in the PR handoff.
+
+## Integrated local-only Chapter IV checkpoint
+
+Architect handoff [7334299629](https://github.com/snowch/riscv-assembly-lab/issues/39#issuecomment-7334299629)
+accepts the 4.2 local reference at 5c4bbe3934e13be0e7582e594a7d654a12b95fe9.
+The A-owned generator flag `--review-chapter-iv` now creates one local
+chapter navigation group in the same canonical catalogue model; ordinary
+production generation does not activate any Chapter IV route. Use
+`node tools/build-course.js --review-chapter-iv` and the existing release
+packaging/verification flow, then `playwright.chapter4-review.config.js`.
+The exact 4.2 reference is reused without composition changes.
+
+| Unit | Route slug | Current local observation |
+|---|---|---|
+| 4.1 | addresses-and-values | actual linked addresses and LD values, consecutive Step |
+| 4.2 | load-store-eight-bytes | independently accepted eight-byte reference |
+| 4.3 | memory-widths-and-endian | actual width, signed offset, load result and store byte differences |
+| 4.4 | alignment-and-target-behavior | authored; withheld from local catalogue pending architect runtime disposition |
+| 4.5 | array-indexing | actual count, sum, extrema; separate approved exclusive-count complete draft |
+| 4.6 | pointer-reversal | actual named array and guards, reversed values from current captured bytes |
+| 4.7 | bounded-strings | actual scanned length/status and destination bytes |
+| 4.8 | record-layout | actual linked records and resolved selected fields |
+| 4.9 | array-string-library | actual caller state/destination; deliberate complete reference draft unlocked after execution attempt |
+
+No separate snippet/reporter, no theoretical fallback values. Named ranges
+are derived from the same linked ELF and current worker memory snapshot;
+unavailable bytes/ranges remain unknown. Current and last instruction
+readings use actual disassembly and consecutive real Step evidence. No
+new runtime artifacts or legacy-route retirement. This is an intermediate
+integration checkpoint; 4.4, full exact-head CI, an independent integrated
+review and published smoke remain outstanding.

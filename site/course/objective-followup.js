@@ -96,7 +96,7 @@ export function mountObjectiveFollowup(root,lesson){
    row.append(heading,cell);rows.append(row);
   }
   const current=live?view.build.disassembly.find(i=>BigInt(i.address)===BigInt(view.pc)):null;
-  const branches=observeBranches(view,["priority-conditions","unsigned-maximum"].includes(draft.id));
+  const branches=observeBranches(view,["priority-conditions","unsigned-maximum","exclusive-count"].includes(draft.id));
   branchTrace.hidden=!branches.records.length&&!branches.pending;
   branchTrace.textContent=[branches.records.length?"Observed branches in this run: "+branches.records.map(branchReading).join(" · "):"",
     branches.pending?"Before "+branches.pending.op.toUpperCase()+": "+branchCandidates(branches.pending):""].filter(Boolean).join(" · ");

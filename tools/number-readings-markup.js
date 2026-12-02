@@ -165,6 +165,7 @@ function divisionEvidenceMarkup() {
 }
 
 export function caseTable(columns,rows,caption="Try these fresh inputs", mode = "") {
+  if (mode==="chapter4-wide") return `<div class="chapter4-wide-cases" role="region" aria-label="${escape(caption)}" tabindex="0">${caseTable(columns,rows,caption)}</div>`;
   if (["multiply","division"].includes(mode)) {
     return `<table class="chapter-cases ${mode}-cases" role="table"><caption>${escape(caption)}</caption><thead role="rowgroup"><tr role="row">${columns.map(c=>`<th scope="col" role="columnheader">${escape(c)}</th>`).join("")}</tr></thead><tbody role="rowgroup">${rows.map(row=>`<tr role="row">${row.map((cell, i)=>`<td role="cell"><span class="${mode}-case-label" aria-hidden="true">${escape(columns[i])}</span><code>${escape(cell)}</code></td>`).join("")}</tr>`).join("")}</tbody></table>`;
   }
@@ -174,6 +175,6 @@ export function numberPracticeMarkup(lesson, keyFilter) {
   return Object.entries(lesson.chapterDrafts).filter(([key])=>keyFilter===undefined || key===keyFilter).map(([key,draft])=>`<section class="next-step" id="chapter-${key}"><div><h2>${escape(draft.title)}</h2><p>${escape(draft.task)}</p>
     ${draft.cases?`<p>${escape(draft.caseInstructions??"Open the exercise draft. Edit the explicit first immediate for each case, then leave Pause at inspect_result selected and choose Start debugging. At the pause, compare t0 to the input and t2 to the full expected result. Choose Continue to finish before the next case.")}</p>
     ${caseTable(draft.caseColumns??["Input t0 (unchanged)","Expected t2"],draft.cases,"Try these fresh inputs",lesson.arithmeticMode)}<details><summary>A hint</summary><p>${escape(draft.hint)}</p></details>`:""}
-    <p><button type="button" data-chapter-draft="${key}">${escape(draft.buttonLabel ?? "Open "+draft.title.toLowerCase())}</button> <a href="#workbench">Return to the code workbench</a></p></div>
+    ${lesson.chapterFourMemory && lesson.id==="array-string-library" && key==="reference"?'<p id="chapter-reference-availability">Run your own program first to unlock the deliberate reference reveal.</p>\n    ':""}<p><button type="button" data-chapter-draft="${key}">${escape(draft.buttonLabel ?? "Open "+draft.title.toLowerCase())}</button> <a href="#workbench">Return to the code workbench</a></p></div>
   </section>`).join("");
 }

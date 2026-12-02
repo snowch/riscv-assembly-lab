@@ -47,3 +47,14 @@ Documented guard-fault layout reproduced with explicit full alignment-and-target
     sepc=0x0000000000010008 stval=0x0000000000012000
 
 Same linker and guest guard arrangement is documented in [technical review](../course-technical-review.md). No guessed zero address, injected trap or hidden wrapper. Distinct from misalignment and not generalized to Linux QEMU. Safe aligned cases and repaired mask/bounds cases include actual no-LD traces on rejected inputs.
+
+### Selected-current-main qualification checkpoint (2 December)
+
+C independently retested ordinary in-bounds positive data on the current
+selected main f1d2b62a6711dadc10dbded32c6c0250d7c1ef71: 14/14 actual WASM
+cold/restored and 6/6 independent QEMU cases; offset 4 now reads
+0x0c0b0a0908070605. See [C technical checkpoint](https://github.com/snowch/riscv-assembly-lab/issues/73#issuecomment-7334597117).
+This supersedes the earlier normal-data observation for that selected
+runtime only. No new runtime choice, no 4.4 learner route activation; the
+architect retains disposition. A/B integrated the eight other local review
+routes, with B's approved exclusive-count complete-source objective in 4.5.

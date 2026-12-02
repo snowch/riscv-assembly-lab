@@ -1,3 +1,4 @@
+import { mountChapterFour } from "./chapter4-observation.js";
 import { mountLoadStore } from "./ldst-observation.js";
 import { mountObjectiveFollowup } from "./objective-followup.js";
 import { mountBranchReference } from "./branch-observation.js";
@@ -56,6 +57,7 @@ const programStructure = lesson.id === "program-structure";
 const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
 const objectiveObserver=mountObjectiveFollowup(document.getElementById("number-observation"),lesson);
 const branchObserver = lesson.branchReference ? mountBranchReference(document.getElementById("number-observation"), lesson) : null;
+const chapterFourObserver = lesson.chapterFourMemory ? mountChapterFour(document.getElementById("number-observation"),lesson) : null;
 const loadStoreObserver = lesson.memoryReference ? mountLoadStore(document.getElementById("number-observation"), lesson) : null;
 const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference && !lesson.memoryReference ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
 const openingStep = lesson.referenceComposition && (machineLesson || instructionLesson || programStructure) ? createOpeningStepObserver(lesson.id) : null;
@@ -75,6 +77,7 @@ const controller = createWorkbench(lesson, {
     if (objectiveObserver(view)) return;
     if (branchObserver) branchObserver(view);
     else if (loadStoreObserver) loadStoreObserver(view);
+    else if (chapterFourObserver) chapterFourObserver(view);
     else if (arithmeticObserver) arithmeticObserver(view);
     else if (lesson.numberReadings) renderNumberObservation(document.getElementById("number-observation"),view,lesson);
   },
