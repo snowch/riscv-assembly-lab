@@ -33,7 +33,10 @@ async function assertActionVisible(page){
   expect(g.editorVisible).toBeGreaterThanOrEqual(60);
 }
 async function act(page,value=pattern,loadOffset=8,capture=null){
+  await expect(page.locator("#step")).toBeHidden();
   await start(page);
+  await expect(page.locator("#debug")).toBeHidden();
+  await expect(page.locator(".build-toolbar .primary:visible")).toHaveCount(1);
   await expect(actual(page)).toContainText("LD address");
   const A=BigInt((await page.locator("#ldst-address").innerText()).split(": ").at(-1));
   await expect(page.locator("#ldst-calc")).toContainText("("+loadOffset+")");
@@ -59,6 +62,7 @@ for(const [width,height] of [[360,800],[768,1024],[1024,900],[1440,1000]])for(co
   test("LDST viewport "+width+" "+theme,async({page},info)=>{
     test.skip(info.project.name!=="desktop","Explicit eight viewport/theme matrix");
     await page.setViewportSize({width,height});await page.goto(route);await setTheme(page,theme);
+    await expect(page.locator(".build-toolbar .primary:visible")).toHaveCount(1);
     await page.evaluate(()=>scrollTo(0,0));await expect(page.locator("#source")).toHaveValue(starter);
     const initial=await geometry(page);expect(initial.lines).toBeGreaterThanOrEqual(width===360?1:3);expect(initial.overflow).toBe(0);
     await page.screenshot({path:".artifacts/ldst-"+width+"-"+theme+"-initial.png"});

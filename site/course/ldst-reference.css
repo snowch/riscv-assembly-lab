@@ -10,3 +10,6 @@
 .ldst-byte-address { font-size:.66rem; }
 .ldst-byte-value { font-weight:bold; font-size:.82rem; overflow-wrap:anywhere; }
 .ldst-byte-delta { font-size:.62rem; margin-left:1px; font-weight:400; }
+/* Reuse the approved step reference's single active action discipline. */
+.reference-workbench:has(.ldst-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-start="debug"]:not([data-reference-paused="true"]):not([data-tools-open="true"]) #step {display:none!important;}
+.reference-workbench:has(.ldst-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-paused="true"]:not([data-tools-open="true"]) #debug {display:none!important;}
