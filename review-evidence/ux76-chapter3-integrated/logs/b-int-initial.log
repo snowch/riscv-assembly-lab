@@ -1,0 +1,16 @@
+{"route":"multi-cycle-execution","width":360,"height":800,"theme":"light","metric":{"header":41,"editor":360,"editorTop":660.828125,"actionGap":0,"overflow":0,"lines":5,"scrollY":0,"theme":"light"}}
+{"route":"independent-loop-decode","width":360,"height":800,"theme":"light","metric":{"header":41,"editor":360,"editorTop":830.78125,"actionGap":0,"overflow":0,"lines":0,"scrollY":0,"theme":"light"}}
+{"route":"multi-cycle-execution","width":360,"height":800,"theme":"dark","metric":{"header":41,"editor":360,"editorTop":660.828125,"actionGap":0,"overflow":0,"lines":5,"scrollY":0,"theme":"dark"}}
+{"route":"independent-loop-decode","width":360,"height":800,"theme":"dark","metric":{"header":41,"editor":360,"editorTop":830.78125,"actionGap":0,"overflow":0,"lines":0,"scrollY":0,"theme":"dark"}}
+{"route":"multi-cycle-execution","width":768,"height":1024,"theme":"light","metric":{"header":41,"editor":360,"editorTop":470.5625,"actionGap":0,"overflow":0,"lines":15,"scrollY":0,"theme":"light"}}
+{"route":"independent-loop-decode","width":768,"height":1024,"theme":"light","metric":{"header":41,"editor":360,"editorTop":547.890625,"actionGap":0,"overflow":0,"lines":15,"scrollY":0,"theme":"light"}}
+{"route":"multi-cycle-execution","width":768,"height":1024,"theme":"dark","metric":{"header":41,"editor":360,"editorTop":470.5625,"actionGap":0,"overflow":0,"lines":15,"scrollY":0,"theme":"dark"}}
+{"route":"independent-loop-decode","width":768,"height":1024,"theme":"dark","metric":{"header":41,"editor":360,"editorTop":547.890625,"actionGap":0,"overflow":0,"lines":15,"scrollY":0,"theme":"dark"}}
+{"route":"multi-cycle-execution","width":1024,"height":900,"theme":"light","metric":{"header":41,"editor":360,"editorTop":397.1875,"actionGap":0,"overflow":0,"lines":15,"scrollY":0,"theme":"light"}}
+{"route":"independent-loop-decode","width":1024,"height":900,"theme":"light","metric":{"header":41,"editor":360,"editorTop":474.515625,"actionGap":0,"overflow":0,"lines":15,"scrollY":0,"theme":"light"}}
+{"route":"multi-cycle-execution","width":1024,"height":900,"theme":"dark","metric":{"header":41,"editor":360,"editorTop":397.1875,"actionGap":0,"overflow":0,"lines":15,"scrollY":0,"theme":"dark"}}
+{"route":"independent-loop-decode","width":1024,"height":900,"theme":"dark","metric":{"header":41,"editor":360,"editorTop":474.515625,"actionGap":0,"overflow":0,"lines":15,"scrollY":0,"theme":"dark"}}
+{"route":"multi-cycle-execution","width":1440,"height":1000,"theme":"light","metric":{"header":41,"editor":360,"editorTop":403.515625,"actionGap":0,"overflow":0,"lines":15,"scrollY":0,"theme":"light"}}
+{"route":"independent-loop-decode","width":1440,"height":1000,"theme":"light","metric":{"header":41,"editor":360,"editorTop":480.84375,"actionGap":0,"overflow":0,"lines":15,"scrollY":0,"theme":"light"}}
+{"route":"multi-cycle-execution","width":1440,"height":1000,"theme":"dark","metric":{"header":41,"editor":360,"editorTop":403.515625,"actionGap":0,"overflow":0,"lines":15,"scrollY":0,"theme":"dark"}}
+{"route":"independent-loop-decode","width":1440,"height":1000,"theme":"dark","metric":{"header":41,"editor":360,"editorTop":480.84375,"actionGap":0,"overflow":0,"lines":15,"scrollY":0,"theme":"dark"}}

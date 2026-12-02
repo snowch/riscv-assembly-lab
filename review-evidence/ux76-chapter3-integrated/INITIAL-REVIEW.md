@@ -1,0 +1,7 @@
+# Initial scroll=0 geometry checkpoint
+
+Exact product head 58e5b22f8480084fadab5443c1aa88f048ea7714; current source-site browser server on port 4307. These supplemental independent implementation checks use actual theme controls, width/height, code editor and measured source lines. They are not independent architect acceptance. Raw capture scripts and metrics are included.
+
+**Bounded unresolved 3.9 phone initial visibility**. At 360×800 in both themes, editor top is 830.78125 CSS px, 0 nonblank readable source lines (against #76 target ≥1); heading 41 px, editor 360 px, source/action gap 0, horizontal overflow 0. See viewports/final-units-initial/independent-loop-decode-360-{light,dark}.png. The two long opening paragraphs entirely occupy the usable learner viewport before source; compacting initial copy and placing the full detail in the existing after-editor teaching flow is a proposal for architect authorization, not an implemented change. No teaching detail is proposed for deletion. 3.9 passes 768/1024/1440 both themes at 15 readable nonblank lines.
+
+3.5–3.8 phone initial readable source lines are 5, 7, 8 and 5 respectively, all both themes; all 768/1024/1440 initial cases for 3.5–3.8 have ≥3 readable nonblank source lines. All 40 supplemental 3.5–3.9 initial cases have header 41 CSS px, editor 360 CSS px, 0 action gap, 0 horizontal overflow. The separate 3.1–3.4 matrix checks initial geometry, real source edit and actual result. No waived gate.
