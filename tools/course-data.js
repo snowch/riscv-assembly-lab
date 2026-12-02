@@ -147,8 +147,26 @@ export const chapterFiveRetiredLessons = Object.freeze({
   "c-integer-widths": ["5.7"],
   "c-overflow-contracts": ["5.6"],
 });
+// #76/7354415948: published I–III replacement scope. Preserve the complete
+// historical source and challenge records in the independent technical corpus.
+// Addition and constants-and-inputs still anchor live shared-workbench regression
+// cases; retire those only with actual replacement assertions, not lost coverage.
+export const earlyRetiredLessons = Object.freeze({
+  "register-reuse": ["2.3"],
+  "instruction-order": ["1.2", "2.3", "3.6"],
+  "zero-register": ["1.2", "2.3"],
+  "hexadecimal": ["2.1"],
+  "signed-readings": ["2.2", "2.8"],
+  "building-constants": ["3.4", "3.5"],
+  "word-arithmetic": ["2.5"],
+});
+export const retiredLessonIds = new Set([
+  ...Object.keys(earlyRetiredLessons),
+  ...Object.keys(chapterFourRetiredLessons),
+  ...Object.keys(chapterFiveRetiredLessons),
+]);
 export async function loadPublishedLegacyLessons() {
-  return (await loadLessons()).filter(lesson => !Object.hasOwn(chapterFourRetiredLessons, lesson.id) && !Object.hasOwn(chapterFiveRetiredLessons, lesson.id));
+  return (await loadLessons()).filter(lesson => !retiredLessonIds.has(lesson.id));
 }
 export const REFERENCES = {
   integer: [

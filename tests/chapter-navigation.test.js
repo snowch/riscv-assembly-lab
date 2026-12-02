@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { test } from "node:test";
-import { loadLessons, loadPublishedLegacyLessons, chapterFourRetiredLessons, chapterFiveRetiredLessons } from "../tools/course-data.js";
+import { loadLessons, loadPublishedLegacyLessons, earlyRetiredLessons, retiredLessonIds } from "../tools/course-data.js";
 const site=new URL("../site/",import.meta.url);
 const read=path => readFile(new URL(path,site),"utf8");
 const chapterTwo=["read-bits","one-pattern-two-readings","add-subtract","carry-overflow","word-results","change-selected-bits","shift-and-sign","compare-same-bits","branch-next-pc","jump-next-pc","loop-sum","multiply-halves","divide-and-remainder","decimal-digit-counter"];
@@ -31,7 +31,7 @@ test("the canonical course catalogue contains ordered Chapters I, II, III, IV, V
   assert.deepEqual(five.map(x=>x.unit),chapterFive.map((_,i)=>`5.${i+1}`));
   assert.ok(five.every(x=>x.module==="chapter-5"&&!x.legacy));
   assert.ok(catalogue.slice(startFive+chapterFive.length).every(x=>x.legacy));
-  assert.ok(catalogue.every(x=>!Object.hasOwn(chapterFourRetiredLessons,x.id)&&!Object.hasOwn(chapterFiveRetiredLessons,x.id)));
+  assert.ok(catalogue.every(x=>!retiredLessonIds.has(x.id)));
   const routeDirs=(await readdir(new URL("lessons/",site),{withFileTypes:true})).filter(x=>x.isDirectory()).map(x=>x.name);
   assert.deepEqual(routeDirs.sort(),catalogue.map(x=>x.id).sort());
   const home=await read("index.html");
@@ -54,10 +54,22 @@ test("the canonical course catalogue contains ordered Chapters I, II, III, IV, V
 });
 
 test("retired mapped routes are not active pages, aliases or links; technical corpus retained",async()=>{
- const retired=[...Object.keys(chapterFourRetiredLessons),...Object.keys(chapterFiveRetiredLessons)];
+ const retired=[...retiredLessonIds];
+ assert.equal(Object.keys(earlyRetiredLessons).length,7);
+ assert.equal((await loadPublishedLegacyLessons()).length,34);
  const fixture=await loadLessons();
  assert.equal(fixture.length,60);
  for(const id of retired)assert.ok(fixture.some(l=>l.id===id),id);
+ for(const id of Object.keys(earlyRetiredLessons)) {
+  const old=fixture.find(l=>l.id===id);
+  assert.equal(old.challenge.cases.length,3,id);
+  assert.ok(old.starter && old.challenge.reference,id);
+ }
+ const catalogue=JSON.parse(await read("course/catalog.json"));
+ for(const replacements of Object.values(earlyRetiredLessons)) for(const unit of replacements) assert.ok(catalogue.some(l=>l.unit===unit),unit);
+ assert.equal(catalogue.filter(l=>!l.legacy).length,48);
+ assert.equal(catalogue.length,82);
+ assert.ok(catalogue.some(l=>l.id==="addition") && catalogue.some(l=>l.id==="constants-and-inputs"));
  const files=await readdir(site,{recursive:true,withFileTypes:true});
  const retiredHref=new RegExp('href="[^"]*\\/(?:'+retired.join('|')+')\\/');
  for(const f of files.filter(x=>x.isFile()&&x.name.endsWith(".html"))){

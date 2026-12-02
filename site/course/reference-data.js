@@ -2095,42 +2095,6 @@ export default {
       "addi",
       "add"
     ],
-    "register-reuse": [
-      "li",
-      "add",
-      "sub"
-    ],
-    "instruction-order": [
-      "li",
-      "add",
-      "addi"
-    ],
-    "zero-register": [
-      "li",
-      "add",
-      "sub",
-      "addi"
-    ],
-    "hexadecimal": [
-      "li",
-      "addi"
-    ],
-    "signed-readings": [
-      "li",
-      "addi"
-    ],
-    "building-constants": [
-      "lui",
-      "addi",
-      "add"
-    ],
-    "word-arithmetic": [
-      "li",
-      "add",
-      "addw",
-      "subw",
-      "addiw"
-    ],
     "addition-wraps": [
       "li",
       "add",

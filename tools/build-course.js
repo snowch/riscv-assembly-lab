@@ -12,7 +12,7 @@ import { scratchMarkup, scratchPracticeMarkup, chapterSourceControls, numberObse
 import { addReferenceMarkup, addEncodingMarkup } from "./add-reference-markup.js";
 // Copyright © 2026 Christopher Snow
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
-import { loadPublishedLegacyLessons, chapterFourRetiredLessons, chapterFiveRetiredLessons, loadLessons, MODULES, REFERENCES } from "./course-data.js";
+import { loadPublishedLegacyLessons, retiredLessonIds, loadLessons, MODULES, REFERENCES } from "./course-data.js";
 import { writeReference } from "./reference-data.js";
 import {
   workbenchMarkup,
@@ -172,9 +172,9 @@ for(const [id,unit,cfg] of iv) {
     await rm(marker,{force:true});
   }
 }
-// No aliases or duplicate active routes. Only the ten explicitly mapped superseded
-// learner pages are removed; source/case records remain available as fixtures.
-for(const id of Object.keys({...chapterFourRetiredLessons,...chapterFiveRetiredLessons})) await rm(new URL("lessons/"+id+"/",root),{recursive:true,force:true});
+// No aliases or duplicate active routes. Mapped superseded learner pages
+// disappear from the current package; source/case records remain fixtures.
+for(const id of retiredLessonIds) await rm(new URL("lessons/"+id+"/",root),{recursive:true,force:true});
 await writeReference(lessons);
 const publishedModules=MODULES.filter(module=>lessons.some(lesson=>lesson.module===module.id));
 const chapterFive = [];
@@ -451,8 +451,11 @@ for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo
   const compactTask = lesson.encodingMode?`Choose Start debugging (${lesson.chapterStartBreakpoint.label}). Read the linked word; select a field under Detailed actual observations. Predict, then Step instruction and compare the actual result.`:lesson.arithmeticMode==="digit-counter"?"Write the calculation between entry and exit. Initialize every algorithm register; untouched t2 is incoming state, not the answer. Choose Run to result and compare actual t0 and t2.":lesson.arithmeticMode?lesson.firstRun:notation?lesson.firstRun:signedReference?"Choose Start stepping, then Step instruction three times. Compare the signed and full hex readings.":addReference?"Choose Start debugging (Before ADD). Predict t2, then Step instruction once and compare the actual sum.":machine?"Choose Start stepping, then Step instruction three times. Compare the PC and changed registers; x0 stays zero.":instructionLesson?"Choose Start stepping, then Step instruction. Compare the linked bytes for li t0, 4097 and the actual register readings.":focus?"Choose Start stepping, then Step instruction. Compare t0 and t2 with the source expanded or folded.":programStructure?"Choose Start debugging to pause before write. Step instruction to observe the actual output and a0. Continue to the exit call.":"Write a complete xv6 program: set t0=7, t1=5, t3=9; add them into t2. Label the next instruction inspect_result, then exit. Predict the sum and choose Run to result.";
   lesson.ui = {
     stack: index >= lessons.findIndex((l) => l.id === "calls-and-returns"),
-    signed: numberReadings || index >= lessons.findIndex((l) => l.id === "signed-readings"),
-    hex: numberReadings || index >= lessons.findIndex((l) => l.id === "hexadecimal"),
+    // The historical readings routes are retired. Keep their already-established
+    // legacy progression: First instructions uses compact decimal readings;
+    // subsequent remaining legacy modules expose signed/hex controls.
+    signed: numberReadings || (index >= 0 && lesson.module !== "fundamentals"),
+    hex: numberReadings || (index >= 0 && lesson.module !== "fundamentals"),
   };
   const body = `<div class="course-layout"><main id="main"${opening ? ' class="machine-lesson"' : ""}>${courseNavigation.navigation(lesson.id)}<div class="intro"><h1>${escape(lesson.title)}</h1>${composition?"":`<p>${inline(lesson.summary)}</p>`}${lesson.id === "addition" ? '<p class="optional-guide">Optional guide: <a href="../../using-the-workbench/">Using the workbench</a></p>' : ""}</div>
  ${lesson.id === "riscv-and-arm" ? transferGuideMarkup(transferGuide) : ""}
