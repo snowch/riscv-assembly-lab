@@ -393,3 +393,40 @@ test("5.8 direct 360px actual normal result and existing bounded watch disclosur
    await p.locator('[data-chapter-draft="explore"]').first().click();
  }
 });
+
+test("5.7 all approved fresh aggregate, weighted and narrow actual current-source results",async({page:p},info)=>{
+ test.skip(info.project.name!=="desktop","one complete fresh case sweep");test.setTimeout(240000);
+ const aggregateSpec=JSON.parse(await readFile(new URL("../../content/chapter-5/aggregate-layout-abi.json",import.meta.url),"utf8"));
+ await openNew(p,"aggregate-layout-abi");
+ await choose(p,"start.s",aggregate["start.s"]);
+ for(const [tag,reading,total,x,y,score,nx,ny] of aggregateSpec.projectCases.rows){
+   const edited=aggregate["start.s"].replace(".byte 7",".byte "+tag).replace(".word -12",".word "+reading).replace(".dword 100",".dword "+total).replace("li a0,3","li a0,"+x).replace("li a1,9","li a1,"+y);
+   await fillSource(p,edited);await runRegisters(p,{s1:score,s2:160408,s3:nx,s4:ny});await finish(p);
+ }
+ for(const name of ["weighted","narrow"]){
+   await selected(p,name).click();const {manifest,worked}=await semanticFiles(name);
+   await choose(p,"start.s",worked["start.s"]);
+   for(const row of manifest.cases){
+     const inputs=row.slice(0,manifest.inputs.length),result=row.at(-1);
+     const edited=name==="weighted"?worked["start.s"].split("\n").map(line=>{
+       const i=manifest.sourceEdits["start.s"].indexOf(line.trim());
+       return i<0?line:line.match(/^\s*/)[0]+".dword "+inputs[i];
+     }).join("\n"):semanticInputs(worked["start.s"],manifest,inputs);
+     await fillSource(p,edited);await runRegisters(p,{s1:result});await finish(p);
+   }
+ }
+ console.log("V_FRESH_AGGREGATE_WEIGHTED_NARROW",5+7+6);
+});
+
+test("5.8 all approved bounded fresh stats actual two result values",async({page:p},info)=>{
+ test.skip(info.project.name!=="desktop","one complete fresh case sweep");test.setTimeout(180000);
+ const spec=JSON.parse(await readFile(new URL("../../content/chapter-5/stats-library.json",import.meta.url),"utf8"));
+ await openNew(p,"stats-library");await runRegisters(p,{s2:0,s3:0,s4:0,s1:99});await finish(p);
+ await selected(p,"reference").click();await choose(p,"start.s",stats["start.s"]);
+ for(const [array,n1,n2,sum1,sum2] of spec.projectCases.rows){
+   // Replace both count lines independently; the first replacement must not be touched by the second.
+   const exact=stats["start.s"].split("\n").map(line=>line.trim()==="li a1,4"?line.replace("li a1,4","li a1,"+n1):line.trim()==="li a1,1"?line.replace("li a1,1","li a1,"+n2):line).join("\n").replace("array: .dword 7,-3,12,0","array: .dword "+array);
+   await fillSource(p,exact);await runRegisters(p,{s2:sum1,s3:sum2,s4:0,s1:99});await finish(p);
+ }
+ console.log("V_FRESH_STATS",spec.projectCases.rows.length);
+});

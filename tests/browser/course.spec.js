@@ -178,7 +178,7 @@ test("C really compiles, exports complete source and reports source-line errors"
   await expect(page.locator("#state-badge")).toHaveText("Error", {
     timeout: 30000,
   });
-  await expect(page.locator("#diagnostic-lines")).toContainText("lesson.c:2:");
+  await expect(page.locator("#diagnostic-lines")).toContainText("main.c:2:");
   await page.locator(".diagnostic-link").first().click();
   expect(await selectedSource(page)).toContain("missing_name");
   await expect(page.locator("#a0-decimal")).toHaveText("—");
