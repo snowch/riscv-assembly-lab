@@ -400,62 +400,6 @@
     "legacy": true
   },
   {
-    "id": "register-reuse",
-    "title": "Read and replace a register",
-    "summary": "Use an old register value as the input to the instruction that replaces it.",
-    "module": "fundamentals",
-    "moduleTitle": "First instructions",
-    "legacy": true
-  },
-  {
-    "id": "instruction-order",
-    "title": "Follow instructions in order",
-    "summary": "Carry each instruction’s result into the next instruction that reads it.",
-    "module": "fundamentals",
-    "moduleTitle": "First instructions",
-    "legacy": true
-  },
-  {
-    "id": "zero-register",
-    "title": "Use the zero register",
-    "summary": "Read a fixed zero and recognise writes that are deliberately discarded.",
-    "module": "fundamentals",
-    "moduleTitle": "First instructions",
-    "legacy": true
-  },
-  {
-    "id": "hexadecimal",
-    "title": "Read hexadecimal",
-    "summary": "Use one hexadecimal digit to describe each group of four bits.",
-    "module": "bits",
-    "moduleTitle": "Registers and readings",
-    "legacy": true
-  },
-  {
-    "id": "signed-readings",
-    "title": "Read one pattern two ways",
-    "summary": "Give the same 64 bits an unsigned or a signed interpretation.",
-    "module": "bits",
-    "moduleTitle": "Registers and readings",
-    "legacy": true
-  },
-  {
-    "id": "building-constants",
-    "title": "Build a larger constant",
-    "summary": "Combine an upper part with a small adjustment to construct a larger pattern.",
-    "module": "bits",
-    "moduleTitle": "Registers and readings",
-    "legacy": true
-  },
-  {
-    "id": "word-arithmetic",
-    "title": "Calculate with the low 32 bits",
-    "summary": "Distinguish a full-width result from a sign-extended word result.",
-    "module": "bits",
-    "moduleTitle": "Registers and readings",
-    "legacy": true
-  },
-  {
     "id": "addition-wraps",
     "title": "Keep the bits that fit",
     "summary": "Observe a sum that exceeds a 64-bit register’s unsigned range.",

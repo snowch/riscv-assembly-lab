@@ -8,18 +8,18 @@ Baseline main commit `4babf918345b53b868f7be7e392bf739ecd5d4de`. The generator o
 | --- | ---: | --- | --- | --- |
 | [Add two register values](../../site/lessons/addition/index.html) | 3 | rewrite | 1.5; 2.3 | Use exact full-source reference first; retain fresh fixture concepts. |
 | [Add a constant](../../site/lessons/constants-and-inputs/index.html) | 3 | merge | 2.3 | ADDI and input setup overlap with base arithmetic. |
-| [Read and replace a register](../../site/lessons/register-reuse/index.html) | 3 | merge | 2.3 | Read-before-write belongs with operand order. |
-| [Follow instructions in order](../../site/lessons/instruction-order/index.html) | 3 | merge | 1.2; 3.6 | Reuse state progression after full source is introduced. |
-| [Use the zero register](../../site/lessons/zero-register/index.html) | 3 | move | 1.2; 2.3 | Introduce x0 before relying on it in operands. |
+| Read and replace a register (retirement candidate; technical fixture retained) | 3 | merge | 2.3 | Read-before-write belongs with operand order. |
+| Follow instructions in order (retirement candidate; technical fixture retained) | 3 | merge | 1.2; 3.6 | Reuse state progression after full source is introduced. |
+| Use the zero register (retirement candidate; technical fixture retained) | 3 | move | 1.2; 2.3 | Introduce x0 before relying on it in operands. |
 
 ## Registers and readings
 
 | Current lesson | Cases | Proposed disposition | Epic units | Reason |
 | --- | ---: | --- | --- | --- |
-| [Read hexadecimal](../../site/lessons/hexadecimal/index.html) | 3 | rewrite | 2.1 | Use specified scratch width and explain XLEN separately. |
-| [Read one pattern two ways](../../site/lessons/signed-readings/index.html) | 3 | merge | 2.2; 2.8 | Separate interpretation from comparison. |
-| [Build a larger constant](../../site/lessons/building-constants/index.html) | 3 | move | 3.4–3.5 | Retain constant construction for U format and pseudo-expansion. |
-| [Calculate with the low 32 bits](../../site/lessons/word-arithmetic/index.html) | 3 | rewrite | 2.5 | Check all required W operations and sign extension. |
+| Read hexadecimal (retirement candidate; technical fixture retained) | 3 | rewrite | 2.1 | Use specified scratch width and explain XLEN separately. |
+| Read one pattern two ways (retirement candidate; technical fixture retained) | 3 | merge | 2.2; 2.8 | Separate interpretation from comparison. |
+| Build a larger constant (retirement candidate; technical fixture retained) | 3 | move | 3.4–3.5 | Retain constant construction for U format and pseudo-expansion. |
+| Calculate with the low 32 bits (retirement candidate; technical fixture retained) | 3 | rewrite | 2.5 | Check all required W operations and sign extension. |
 
 ## Arithmetic and range
 
@@ -143,3 +143,20 @@ Baseline main commit `4babf918345b53b868f7be7e392bf739ecd5d4de`. The generator o
 | [Inspect a floating-point encoding as bits](../../site/lessons/floating-point-bits/index.html) | 4 | rewrite | 8.1 | Retain integer interpretation as representation teaching; require native FP separately. |
 
 Optional or supporting surfaces outside the count include Hello World, the workbench and Pico 2 guides, the independent Playground, the instruction reference and calculator. The home page and guide sources are also generated. Each legacy lesson’s original code, objectives, provenance, and fixtures are in [the canonical content](../../content/).
+
+
+## Early legacy retirement batch after accepted Chapter V (#76)
+
+Owner navigation feedback [7354415948](https://github.com/snowch/riscv-assembly-lab/issues/76#issuecomment-7354415948) and [Chapter V merge](https://github.com/snowch/riscv-assembly-lab/pull/89#issuecomment-7357435275) authorize removing covered duplicates, not missing objectives. On accepted main 77915ffc there were 48 canonical and 41 earlier routes. This candidate retains all 48 canonical units and removes seven redundant earlier routes (34 earlier, 82 total); no route alias. The entire independent 60-lesson technical corpus remains, including all 21 original exercise cases in the seven removed records in [state-arithmetic.json](../../content/state-arithmetic.json).
+
+| Removed early route | Accepted reference / retained objective |
+| --- | --- |
+| `register-reuse` | 2.3 SUB operand order and same-destination ADDI read-before-write |
+| `instruction-order` | 1.2 genuine initial/step state; 2.3 two-instruction result; 3.6 actual PC/register transitions |
+| `zero-register` | 1.2 discarded x0 write; 2.3 explicit direct-negation follow-up (#118) |
+| `hexadecimal` | 2.1 compact nibble notation and actual 0x10 addition with all three old exercise cases |
+| `signed-readings` | 2.2 actual unchanged-pattern comparison plus 2.8 SLT/SLTU outcomes |
+| `building-constants` | 3.4 U immediate/linked target and 3.5 actual LI expansion and signed low adjustment |
+| `word-arithmetic` | 2.5 actual ADDW/SUBW/ADDIW sign extension, low wrap and high-input bits |
+
+Two early duplicate routes remain temporarily: `addition` and `constants-and-inputs`. Their teaching objectives are already mapped to 1.5/2.3, but live full-CI regressions still depend on their actual example/challenge, paused-state, same editor, prediction, calculator/reference, fullscreen, fallback, transfer, current draft and offline/update flows. The workbench guide and Playground noscript link also point to addition. Removing these pages before retargeting the still-relevant assertions would lose real coverage or break current functionality. Do not add aliases or test-only fake published routes; next batch explicitly migrate those shared-regression assertions to accepted complete-source or remaining actual workbench activities and update the guide/link, then retire both together. No claim of completed #76 or publication. Other legacy objective retirements must follow their own accepted replacements.
