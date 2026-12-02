@@ -66,7 +66,7 @@ export function createPlaygroundLayout(copy, { standalone = false } = {}) {
   let lastFeedback = null;
   let referenceActive = false, presentedPause = false;
   let restoreReference = [];
-  let debugActivation = false;
+  let stepFocusPending = false;
   let selected = "code",
     lastLeft = "code",
     lastContext = null,
@@ -435,10 +435,15 @@ export function createPlaygroundLayout(copy, { standalone = false } = {}) {
     if (!compact) return;
     $("run").classList.toggle("primary", !view.paused);
     $("step").classList.toggle("primary", view.paused);
-    if (view.paused && debugActivation && [document.body, $("debug")].includes(document.activeElement)) {
-      $("step").focus({ preventScroll: true });
+    // A real Step temporarily disables its focused button. Chromium may
+    // move focus to the body before the next worker pause. Return focus to
+    // the same available action, but never steal it from another control.
+    if (view.paused && !view.busy && !$("step").disabled && stepFocusPending) {
+      if ([document.body, $("debug"), $("step")].includes(document.activeElement))
+        $("step").focus({ preventScroll: true });
+      stepFocusPending = false;
     }
-    if (view.paused || ["Stopped", "Error", "Finished", "No snapshot"].includes(view.badge)) debugActivation = false;
+    if (["Stopped", "Error", "Finished", "No snapshot", "Could not start"].includes(view.badge)) stepFocusPending = false;
     const feedback = view.paused ? view.pauseId : view.badge;
     const completed = view.paused || ["Finished", "Error", "No snapshot"].includes(view.badge);
     const firstPause = view.paused && !presentedPause;
@@ -497,7 +502,7 @@ export function createPlaygroundLayout(copy, { standalone = false } = {}) {
     referenceActive = active;
     root.classList.toggle("playground-reference", active);
     lastFeedback = null;
-    presentedPause = debugActivation = false;
+    presentedPause = stepFocusPending = false;
     if (active) {
       moveForReference(toolbar.querySelector(".workspace-tools"), node => header.append(node));
       moveForReference(toolbar.querySelector(".workspace-identity"), node => workspace.after(node));
@@ -512,7 +517,7 @@ export function createPlaygroundLayout(copy, { standalone = false } = {}) {
       $("step").classList.remove("primary");
     }
   }
-  $("debug").addEventListener("click", () => { if (referenceActive) debugActivation = true; });
+  for (const id of ["debug","step"]) $(id).addEventListener("click", () => { if (referenceActive) stepFocusPending = true; });
   root.addEventListener("workbench:inspect", (event) => {
     if (referenceActive && $("workspace-tools-dock").hidden) event.stopImmediatePropagation();
   }, { capture: true });

@@ -525,6 +525,7 @@ test("complete Playground stepping preserves outer scroll and scope across proje
   await page.screenshot({path:".artifacts/playground-distant-"+info.project.name+".png"});
   await page.locator("#step").press("Enter");
   await expect(page.locator("#phone-observation-next")).toContainText(/Next: (?:li|addi)/);
+  await expect(page.locator("#step")).toBeFocused();
   expect(await page.evaluate(()=>scrollY)).toBe(initial);
   await page.locator("#stop").click();
   await expect(page.locator("#phone-observation-moment")).toContainText("Run stopped");
