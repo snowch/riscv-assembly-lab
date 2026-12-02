@@ -30,3 +30,14 @@ test("authored 4.5–4.9 fresh case tables match actual tested inputs",async()=>
  const starter=await file("array-string-library.s"),reference=await file("array-string-library-reference.s");
  assert.equal(starter.split("sum_array:\n")[0],reference.split("sum_array:\n")[0]);assert.equal((starter.match(/TODO/g)||[]).length,2);assert.doesNotMatch(starter,/sum_loop:|copy_loop:/);
 });
+
+test("4.4 relocation preserves mandatory XI objective and no active guard draft",async()=>{
+ const c=await config("alignment-and-target-behavior");
+ assert.equal(c.chapterDrafts.guard,undefined);
+ assert.deepEqual(Object.keys(c.chapterDrafts).sort(),["exercise","target"]);
+ assert.equal(c.relocatedActivity.requiredUnit,"11.7");assert.equal(c.relocatedActivity.issue,104);
+ assert.equal(c.relocatedActivity.sourceFile,"alignment-and-target-behavior-guard.s");
+ assert.ok((await file(c.relocatedActivity.sourceFile)).length>0);
+ assert.match(c.afterActivities.join(" "),/Alignment, object bounds and accessibility are different checks/);
+ assert.match(c.afterActivities.join(" "),/A\+24 = aligned but outside this object, accessibility unknown/);
+});

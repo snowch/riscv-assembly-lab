@@ -6,7 +6,7 @@ import { scratchMarkup, scratchPracticeMarkup, chapterSourceControls, numberObse
 import { addReferenceMarkup, addEncodingMarkup } from "./add-reference-markup.js";
 // Copyright © 2026 Christopher Snow
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
-import { loadLessons, MODULES, REFERENCES } from "./course-data.js";
+import { loadPublishedLegacyLessons, chapterFourRetiredLessons, MODULES, REFERENCES } from "./course-data.js";
 import { writeReference } from "./reference-data.js";
 import {
   workbenchMarkup,
@@ -20,8 +20,7 @@ import { programTransferMarkup } from "./program-transfer-markup.js";
 import { sourceZip } from "../site/course/zip.js";
 import { chapterOneId, createCourseNavigation } from "./course-navigation.js";
 const root = new URL("../site/", import.meta.url),
-  lessons = await loadLessons();
-await writeReference(lessons);
+  lessons = await loadPublishedLegacyLessons();
 import { escape, icon, resourceSummary } from "../site/course/html.js";
 export { escape };
 const inline = (value) =>
@@ -83,7 +82,7 @@ const chapterTwo = await Promise.all(["read-bits", "one-pattern-two-readings", "
       cases:f.cases,hint:[...editHints,"Use Restore starter to recover the original program."].join(" "),
       objectiveFollowup:{inputs:f.inputs,results:f.results,id:f.id}};
   }
-  if(id==="loop-sum"&&process.argv.includes("--review-chapter-iv")){
+  if(id==="loop-sum"){
     const f=JSON.parse(await readFile(new URL("followup-objectives/early-zero-halving.json",directory),"utf8"));
     for(const [key,file,repair] of [[f.id,f.sourceFile,false],[f.id+"-repair",f.exerciseFile,true]])
       lesson.chapterDrafts[key]={title:repair?"Independent early-zero repair":f.title,sourceFile:"followup-objectives/"+file,
@@ -98,9 +97,9 @@ const chapterTwo = await Promise.all(["read-bits", "one-pattern-two-readings", "
     draft.starter = await readFile(new URL(draft.sourceFile,directory),"utf8");
   return lesson;
 }));
-const localLoadStore = [];
-// One draft review catalogue only. Architect cleared bounded 4.4 normal-data
-// activities; the inaccessible-address activity remains withheld. No default route.
+const chapterFour = [];
+// Canonical Chapter IV, owner-approved #73/7339860063. The inaccessible-page
+// experiment is relocated to required 11.7; no learner-facing fault activity here.
 const iv = [
   ["addresses-and-values","4.1",{regions:[["first",8],["second",8]],results:["t2","t3","t4"],inputs:["t0","t1","t4"]}],
   ["load-store-eight-bytes","4.2",null],
@@ -114,7 +113,7 @@ const iv = [
 ];
 for(const [id,unit,cfg] of iv) {
   const dir=new URL("lessons/"+id+"/",root),marker=new URL(".local-ldst-review",dir);
-  if(process.argv.includes("--review-chapter-iv")||id==="load-store-eight-bytes"&&process.argv.includes("--review-ldst")){
+  {
     const directory=new URL("../content/chapter-4/",import.meta.url);
     const lesson=JSON.parse(await readFile(new URL(id+".json",directory),"utf8"));
     lesson.starter=await readFile(new URL(id+".s",directory),"utf8");
@@ -123,8 +122,9 @@ for(const [id,unit,cfg] of iv) {
       lesson.chapterFourMemory={...cfg,regions:cfg.regions.map(([name,length])=>({name,length}))};
       if(lesson.chapterStartBreakpoint)for(const draft of Object.values(lesson.chapterDrafts))draft.startAtBranch=true;
       if(cfg.alignment){
-        // Existing authored guard activity remains outside the generated UI.
-        delete lesson.chapterDrafts.guard;
+        // The actual accessibility-fault activity is required in 11.7, not IV.
+        if(lesson.chapterDrafts.guard || lesson.relocatedActivity?.requiredUnit!=="11.7") throw new Error("4.4 must retain the relocated objective without exposing its activity");
+        delete lesson.relocatedActivity;
         lesson.chapterStartBreakpoint={instruction:"ld t2, 0(t4)",label:"Before load (inspect_address)",includeResult:true,startInExample:false};
         lesson.chapterDrafts.target.startAtBranch=true;
         lesson.chapterDrafts.exercise.startAtBranch=true;
@@ -154,13 +154,16 @@ for(const [id,unit,cfg] of iv) {
           memoryObservation:{regions:[{name:"samples",length:32}],results:f.results,inputs:f.inputs,extra:f.observe,unsignedResults:true,widenedArray:true}};
     }
     for(const draft of Object.values(lesson.chapterDrafts))draft.starter=await readFile(new URL(draft.sourceFile,directory),"utf8");
-    localLoadStore.push(lesson);await mkdir(dir,{recursive:true});await writeFile(marker,"#44 local reference preview\n");
-  } else {
-    const previous=await readFile(marker,"utf8").catch(error=>{if(error.code==="ENOENT")return null;throw error;});
-    if(previous==="#44 local reference preview\n")await rm(dir,{recursive:true,force:true});
+    chapterFour.push(lesson);await mkdir(dir,{recursive:true});
+    await rm(marker,{force:true});
   }
 }
-const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo, localLoadStore);
+// No aliases or duplicate active routes. Only the ten explicitly mapped superseded
+// learner pages are removed; source/case records remain available as fixtures.
+for(const id of Object.keys(chapterFourRetiredLessons)) await rm(new URL("lessons/"+id+"/",root),{recursive:true,force:true});
+await writeReference(lessons);
+const publishedModules=MODULES.filter(module=>lessons.some(lesson=>lesson.module===module.id));
+const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterFour);
 function objectiveOverview(lesson, markup) {
   if(!Object.values(lesson.chapterDrafts??{}).some(d=>d.objectiveFollowup))return markup;
   const extra='<section id="objective-followup-readings" hidden aria-labelledby="objective-followup-heading"><h2 id="objective-followup-heading">Actual RV64 register readings</h2><p id="objective-followup-status" role="status">Choose Run to result to observe the current program.</p><table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody id="objective-followup-rows"></tbody></table><p id="objective-branch-trace" hidden></p></section>';
@@ -294,12 +297,12 @@ function validate() {
       }
     }
   }
-  for (const module of MODULES)
+  for (const module of publishedModules)
     if (!lessons.some((l) => l.module === module.id))
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...localLoadStore]) {
+for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterFour]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;
@@ -425,6 +428,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
  ${lesson.workedCases ? `<section class="next-step" id="arithmetic-worked-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.workedCases.columns,lesson.workedCases.rows,lesson.loopLabel?"Expected sums":lesson.branchReference?"Expected branch paths and readings":lesson.arithmeticMode==="jump"?"Expected jump results":lesson.chapterFourMemory?"Expected memory and register readings":"Expected arithmetic readings",lesson.chapterFourMemory&&lesson.workedCases.columns.length>5?"chapter4-wide":lesson.arithmeticMode)}</div></section>` : ""}
  ${lesson.followups?.map((item,index)=>`<section class="next-step" id="arithmetic-followup-${index+1}"><div><h2>${inline(item.title)}</h2><p>${inline(item.task)}</p><details><summary>A hint</summary><p>${inline(item.hint)}</p></details><p><a href="#workbench">Return to the code workbench</a></p></div></section>`).join("")??""}
  ${numberReadings ? (lesson.algorithmHints || lesson.chapterFourMemory ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "") + Object.entries(lesson.chapterDrafts).filter(([,d])=>d.objectiveFollowup).map(([key])=>numberPracticeMarkup(lesson,key)).join("")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
+ ${lesson.afterActivities ? `<section class="lesson-explanation" id="after-activities"><h2>Alignment, bounds and accessibility</h2>${paragraphs(lesson.afterActivities)}</section>` : ""}
  ${lesson.bootTransfer ? `<section id="boot-transfer" class="lesson-explanation">
  <h2>Boot in QEMU</h2>
  <p>${inline(lesson.bootTransfer.qemuIntro)}</p>
@@ -568,13 +572,13 @@ const defaultProject = newProject("asm", "Register addition");
 defaultProject.id = "default-project";
 const examples = [
   "addition",
-  "sum-array",
+  "array-indexing",
   "stack-frames",
   "c-return-values",
   "system-calls",
   "boot-trip-computer",
 ].map((id) => {
-  const lesson = lessons.find((l) => l.id === id);
+  const lesson = [...lessons,...chapterFour].find((l) => l.id === id);
   const project = fromLesson(lesson, lesson.starter);
   project.id = "example-" + id;
   return project;

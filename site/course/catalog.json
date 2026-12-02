@@ -176,6 +176,78 @@
     "unit": "2.14"
   },
   {
+    "id": "addresses-and-values",
+    "title": "An address is not the value stored there",
+    "summary": "Compare the addresses of two data labels and the values loaded from those addresses.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.1"
+  },
+  {
+    "id": "load-store-eight-bytes",
+    "title": "Load and store eight bytes",
+    "summary": "Follow one real load and store at linked addresses.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.2"
+  },
+  {
+    "id": "memory-widths-and-endian",
+    "title": "Read and write bytes, halfwords, words and doublewords",
+    "summary": "Observe little-endian byte order, extension and affected-byte ranges.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.3"
+  },
+  {
+    "id": "alignment-and-target-behavior",
+    "title": "Natural alignment and actual target behavior",
+    "summary": "Distinguish alignment, bounds and execution-environment behavior.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.4"
+  },
+  {
+    "id": "array-indexing",
+    "title": "Array indexing, sum, minimum and maximum",
+    "summary": "Compute a signed sum and extrema while checking the element count before each load.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.5"
+  },
+  {
+    "id": "pointer-reversal",
+    "title": "Pointer traversal and in-place reversal",
+    "summary": "Reverse a bounded prefix using two pointers and observe both guards.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.6"
+  },
+  {
+    "id": "bounded-strings",
+    "title": "Bounded NUL string length and copy",
+    "summary": "Find a terminator within capacity before copying it and the bytes before it.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.7"
+  },
+  {
+    "id": "record-layout",
+    "title": "Record layout, padding and arrays of records",
+    "summary": "Read explicit field offsets and update only one record.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.8"
+  },
+  {
+    "id": "array-string-library",
+    "title": "Independent array and string routine library",
+    "summary": "Implement two leaf routines in a complete visible caller program.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.9"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",
@@ -368,70 +440,6 @@
     "legacy": true
   },
   {
-    "id": "stopping-sentinel",
-    "title": "Stop when further work cannot help",
-    "summary": "Use zero brightness as a stopping value as well as checking the remaining count.",
-    "module": "loops",
-    "moduleTitle": "Loops",
-    "legacy": true
-  },
-  {
-    "id": "memory-bytes",
-    "title": "Read bytes by address",
-    "summary": "Separate the address of a byte from the value stored at that address.",
-    "module": "memory",
-    "moduleTitle": "Memory and transfer widths",
-    "legacy": true
-  },
-  {
-    "id": "loads-and-stores",
-    "title": "Move a complete value through memory",
-    "summary": "Load and copy eight bytes while keeping byte order visible.",
-    "module": "memory",
-    "moduleTitle": "Memory and transfer widths",
-    "legacy": true
-  },
-  {
-    "id": "load-widths",
-    "title": "Choose how a narrow load fills a register",
-    "summary": "Compare sign extension and zero extension of the same memory bits.",
-    "module": "memory",
-    "moduleTitle": "Memory and transfer widths",
-    "legacy": true
-  },
-  {
-    "id": "narrowing-stores",
-    "title": "Store only the low bits",
-    "summary": "Use a narrow store without overwriting neighbouring bytes.",
-    "module": "memory",
-    "moduleTitle": "Memory and transfer widths",
-    "legacy": true
-  },
-  {
-    "id": "array-addresses",
-    "title": "Scale an array index",
-    "summary": "Turn an element index into a byte address before loading.",
-    "module": "arrays",
-    "moduleTitle": "Arrays, strings and pointers",
-    "legacy": true
-  },
-  {
-    "id": "sum-array",
-    "title": "Walk an array without crossing its end",
-    "summary": "Advance a pointer by one element while accumulating unsigned samples.",
-    "module": "arrays",
-    "moduleTitle": "Arrays, strings and pointers",
-    "legacy": true
-  },
-  {
-    "id": "zero-terminated-strings",
-    "title": "Count bytes up to a terminator",
-    "summary": "Combine a zero-byte stopping value with an explicit capacity bound.",
-    "module": "arrays",
-    "moduleTitle": "Arrays, strings and pointers",
-    "legacy": true
-  },
-  {
     "id": "products",
     "title": "Keep the product bits you need",
     "summary": "Multiply a pulse count by its scale and inspect the low 64 bits that survive.",
@@ -504,25 +512,9 @@
     "legacy": true
   },
   {
-    "id": "debug-load-width",
-    "title": "Find the wrong byte reading",
-    "summary": "Watch a loaded sensor byte before a later multiplication hides where its signed reading began.",
-    "module": "debugging",
-    "moduleTitle": "Debugging working code",
-    "legacy": true
-  },
-  {
     "id": "debug-return-address",
     "title": "Follow the saved return address",
     "summary": "Inspect a helper’s stack slot and find why a nested call can return to the wrong instruction.",
-    "module": "debugging",
-    "moduleTitle": "Debugging working code",
-    "legacy": true
-  },
-  {
-    "id": "debug-memory-boundary",
-    "title": "Stop an access before it leaves the range",
-    "summary": "Separate a readable address from an element that belongs to the requested byte range.",
     "module": "debugging",
     "moduleTitle": "Debugging working code",
     "legacy": true

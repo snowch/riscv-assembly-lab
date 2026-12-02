@@ -70,3 +70,26 @@ byte-count case and positive equivalence regressions. The current review
 catalogue retains all original canonical and exclusive-count drafts.
 No legacy deletion, default activation, runtime choice, final independent
 approval or publication is authorized by this interim checkpoint.
+
+### Canonical activation disposition (2 December, 7339860063)
+
+The architect cleared one candidate canonical IV batch, including existing
+2.11 early-zero secondary activities and the approved objective mappings.
+The normal-data alignment and guarded-repair activity remains complete and
+genuine. Its new after-activity bridge explains alignment, object bounds
+and accessibility as distinct conditions without claiming an inaccessible
+page result. The actual inaccessible-page learner experiment is **relocated
+to required #104 unit 11.7**, not dropped or accepted. The separate existing
+guard fixture and historical records above remain unchanged; no new fault
+experiment is exposed or executed in this activation work.
+
+The ten mapped superseded legacy learner routes are absent from the
+canonical candidate; their original source/case records remain technical
+corpus fixtures, not alternate active lessons or aliases. See the exact
+route ledger for each replacement and the pending required XI objective.
+The standalone Playground's superseded sum-array example now points to
+the canonical complete array-indexing example. No legacy draft migration
+or alias is required. Current normal catalogue I/II/IV is a candidate
+against accepted main; III #71 remains the predecessor for coordinated
+final restack/navigation. Final independent exact-head review, full CI,
+guarded merge and actual published smoke remain mandatory.

@@ -1,8 +1,8 @@
 // Copyright © 2026 Christopher Snow
 import {expect,test} from "@playwright/test";
 import {readFile} from "node:fs/promises";
-import {fillSource,openTools} from "../browser/editor-helpers.js";
-import {setTheme} from "../browser/theme-control.js";
+import {fillSource,openTools} from "./editor-helpers.js";
+import {setTheme} from "./theme-control.js";
 const starter=await readFile(new URL("../../content/chapter-4/load-store-eight-bytes.s",import.meta.url),"utf8");
 const route="/lessons/load-store-eight-bytes/";
 const pattern="0x1122334455667788";

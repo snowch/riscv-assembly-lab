@@ -1,11 +1,13 @@
 // Copyright © 2026 Christopher Snow
-// B independent acceptance, integrated by A; run with playwright.chapter4-review.config.js.
-// Run only after A integrates the chapter routes. No 4.4 execution claim.
+// Canonical IV acceptance; 4.4 covers only approved normal data and guarded repair.
+// The inaccessible-page experiment is required in XI, not executed here.
 import {expect,test} from "@playwright/test";
 import {readFile} from "node:fs/promises";
-import {fillSource,openTools} from "../browser/editor-helpers.js";
-import {startChapterActivity} from "../browser/chapter2-actions.js";
-import {setTheme} from "../browser/theme-control.js";
+import http from "node:http";
+import path from "node:path";
+import {fillSource,openTools} from "./editor-helpers.js";
+import {startChapterActivity} from "./chapter2-actions.js";
+import {setTheme} from "./theme-control.js";
 const root=new URL("../../content/chapter-4/",import.meta.url);
 const source=(id)=>readFile(new URL(id+".s",root),"utf8");
 const l=(p,id)=>p.locator("#"+id);
@@ -17,7 +19,7 @@ async function step(p){await l(p,"step").press("Enter");await paused(p);}
 async function begin(p){await startChapterActivity(p);await paused(p);}
 async function result(p){await expect(l(p,"chapter4-status")).toContainText("inspect_result");}
 async function finish(p){await l(p,"continue").press("Enter");await expect(l(p,"state-badge")).toHaveText("Finished",{timeout:45000});await expect(l(p,"chapter-live-step")).toBeHidden();}
-async function go(p,id,info){await p.setViewportSize(info.project.name==="phone"?{width:360,height:800}:{width:768,height:1024});await p.goto("/lessons/"+id+"/");await expect(l(p,"workspace-tools-toggle")).toBeVisible();await expect(l(p,"source")).toHaveValue(await source(id));}
+async function go(p,id,info,base=""){await p.setViewportSize(info.project.name==="phone"?{width:360,height:800}:{width:768,height:1024});await p.goto(base+"/lessons/"+id+"/");await expect(l(p,"workspace-tools-toggle")).toBeVisible();await expect(l(p,"source")).toHaveValue(await source(id));}
 async function resultRun(p){await expect(l(p,"run")).toHaveText("Run to result");await l(p,"run").press("Enter");await paused(p);await result(p);}
 async function capture(p,info,name){
  if(info.project.name!=="desktop")return;
@@ -166,22 +168,35 @@ test("Chapter IV representative immediate actual action viewport matrix",async({
   }
 });
 
+async function packagedRelease(context){
+  const root=path.resolve(".build/site"),mime={".html":"text/html",".js":"text/javascript",".mjs":"text/javascript",".json":"application/json",".css":"text/css",".wasm":"application/wasm"};
+  const server=http.createServer(async(req,res)=>{
+    try{const pathname=new URL(req.url,"http://local").pathname,file=pathname.endsWith("/")?pathname+"index.html":pathname;
+      res.setHeader("Content-Type",mime[path.extname(file)]??"application/octet-stream");res.end(await readFile(path.join(root,file)));
+    }catch{res.statusCode=404;res.end();}
+  });
+  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
+  await context.addInitScript(()=>localStorage.setItem("riscv-assembly-lab:runner-intro:1","1"));
+  return {base:"http://127.0.0.1:"+server.address().port,close:async()=>{await context.setOffline(false);server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}};
+}
 test("Chapter IV one saved release navigates and executes current complete source offline",async({page:p,context},info)=>{
   test.skip(info.project.name!=="desktop","one saved release suffices");
   test.setTimeout(180000);
-  await p.goto("/");
+  const pack=await packagedRelease(context);
+  const base=pack.base;
+  try {
+  await p.goto(base+"/");
   await l(p,"app-status-open").click();await l(p,"download-update").click();
   await expect(l(p,"version-status")).toContainText("Downloaded and ready",{timeout:110000});
   await context.setOffline(true);
-  try {
-    await go(p,"record-layout",info);
+    await go(p,"record-layout",info,base);
     const edited=(await source("record-layout")).replace("li t1,1","li t1,2");
     await fillSource(p,edited);await resultRun(p);await regs(p,{t3:3,t4:-1,t5:310});
     await observedMemory(p,"records",40,"36 01 00 00 00 00 00 00");await finish(p);await exportExact(p,edited);
     await p.reload();await expect(l(p,"source")).toHaveValue(edited);
     await resultRun(p);await regs(p,{t4:-1,t5:310});await finish(p);
     console.log("IV_OFFLINE",edited.length);
-  } finally { await context.setOffline(false); }
+  } finally { await pack.close(); }
 });
 
 test("4.4 actual in-object baseline and selected-target positive steps",async({page:p},info)=>{
@@ -312,11 +327,12 @@ test("2.11 early-zero complete drafts, huge corrected count and finite wrong pat
 test("4.4 current target stale/error/reset, exact export and saved offline replay",async({page:p,context},info)=>{
   test.skip(info.project.name!=="desktop","one saved release suffices");
   test.setTimeout(180000);
-  await p.goto("/");await l(p,"app-status-open").click();await l(p,"download-update").click();
+  const pack=await packagedRelease(context),base=pack.base;
+  try {
+  await p.goto(base+"/");await l(p,"app-status-open").click();await l(p,"download-update").click();
   await expect(l(p,"version-status")).toContainText("Downloaded and ready",{timeout:110000});
   await context.setOffline(true);
-  try{
-    await go(p,"alignment-and-target-behavior",info);await p.locator('[data-chapter-draft="target"]').click();
+    await go(p,"alignment-and-target-behavior",info,base);await p.locator('[data-chapter-draft="target"]').click();
     const starter=await source("alignment-and-target-behavior-target"),edited=starter.replace("li t1, 8","li t1, 4");
     await fillSource(p,edited);await begin(p);await step(p);await result(p);await regs(p,{t2:"0x0c0b0a0908070605",t3:4});await finish(p);await exportExact(p,edited);
     await p.reload();await p.locator('[data-chapter-draft="target"]').click();await expect(l(p,"source")).toHaveValue(edited);
@@ -329,17 +345,17 @@ test("4.4 current target stale/error/reset, exact export and saved offline repla
     if(await l(p,"workspace-tools-toggle").getAttribute("aria-expanded")==="true")await l(p,"workspace-tools-toggle").click();
     await begin(p);await step(p);await result(p);await regs(p,{t2:"0x100f0e0d0c0b0a09",t3:0});await finish(p);
     console.log("IV44_OFFLINE",edited.length);
-    await p.goto("/lessons/array-indexing/");await expect(l(p,"workspace-tools-toggle")).toBeVisible();
+    await p.goto(base+"/lessons/array-indexing/");await expect(l(p,"workspace-tools-toggle")).toBeVisible();
     await p.locator('[data-chapter-draft="widened-unsigned-array"]').click();
     const wide=(await source("followup-objectives/widened-unsigned-array")).replace(/\.word [^\n]+/g,".word 0xffffffff").replace("li t1,4","li t1,8").replace("li t2,2","li t2,7");
     await fillSource(p,wide);await resultRun(p);await regs(p,{s1:4294967295,s2:1,t3:8,t4:34359738360n});await finish(p);await exportExact(p,wide);
-    await p.goto("/lessons/loop-sum/");await expect(l(p,"workspace-tools-toggle")).toBeVisible();await p.locator('[data-chapter-draft="early-zero-halving"]').click();
+    await p.goto(base+"/lessons/loop-sum/");await expect(l(p,"workspace-tools-toggle")).toBeVisible();await p.locator('[data-chapter-draft="early-zero-halving"]').click();
     const early=await readFile(new URL("../../content/chapter-2/followup-objectives/early-zero-halving.s",import.meta.url),"utf8");
     await fillSource(p,early);await l(p,"run").press("Enter");await paused(p);
     await expect(l(p,"objective-followup-status")).toContainText("Paused at inspect_result");
     await expect(p.locator('[data-live-step="destination"]')).toContainText("18446744073709551611");await finish(p);await exportExact(p,early);
     console.log("IV_FOLLOWUP_OFFLINE",JSON.stringify({wide:wide.length,early:early.length}));
-  }finally{await context.setOffline(false);}
+  }finally{await pack.close();}
 });
 
 test("approved objective follow-ups direct corrected results at all viewport themes",async({page:p},info)=>{
@@ -361,4 +377,17 @@ test("approved objective follow-ups direct corrected results at all viewport the
     console.log("IV_FOLLOWUP_DIRECT",JSON.stringify({key,width,theme,...g}));
     await p.screenshot({path:`.artifacts/chapter4-${key}-direct-${width}-${theme}.png`});await finish(p);
   }
+});
+
+test("4.4 canonical bridge distinguishes alignment, bounds, accessibility without activating XI fault",async({page:p},info)=>{
+ await go(p,"alignment-and-target-behavior",info);
+ const bridge=l(p,"after-activities");
+ await expect(bridge).toContainText("Alignment, object bounds and accessibility are different checks.");
+ await expect(bridge).toContainText("A+8 = aligned and inside; A+4 = misaligned but inside; A+24 = aligned but outside this object, accessibility unknown.");
+ await expect(bridge).toContainText("In Chapter XI, lesson 11.7");
+ await expect(bridge.locator("a")).toHaveCount(0);
+ await expect(p.locator('[data-chapter-draft="guard"]')).toHaveCount(0);
+ await expect(p.locator("body")).not.toContainText("Inaccessible guest guard experiment");
+ // Use only the existing normal in-object baseline.
+ await resultRun(p);await regs(p,{t3:0,t2:"0x100f0e0d0c0b0a09"});await finish(p);
 });

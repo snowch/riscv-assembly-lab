@@ -85,3 +85,15 @@ The Chapter II batch may be staged separately on the exact Chapter I remediation
 
 
 Current publication under #79: learner HTML pins assets to the current immutable release, and the published root files must also match that release's manifest. Retire the pre-manifest legacy root alias overwrite, which intentionally published older catalogue/controller/runtime bytes at mutable paths. Retain the verified prior **modern immutable** release copies only for the current update/offline lifecycle; never overwrite current root bytes to preserve a superseded pre-manifest page. Verify root and immutable hashes after retention and before upload. This is coherent current-release integrity, not an old-user upgrade gate. Exact published action/offline evidence and independent merge acceptance remain distinct from maintenance PR review.
+
+Completion-first #79/#73 7339860063: Chapter IV's canonical candidate uses
+the approved 4.1–4.9 shell, existing 2.11 early-zero follow-up and only the
+ten explicitly mapped superseded learner-route removals. Preserve source
+and technical regression cases as fixtures, not active aliases. The
+required actual inaccessible-page experiment is relocated to #104/11.7;
+4.4 retains genuine in-object alignment and guarded repair and the exact
+conceptual distinction, with no new fault-run UI or inferred accessibility.
+Keep that XI objective required and pending until its own qualification and
+independent acceptance. Final III predecessor integration, exact full CI,
+independent chapter review, guarded merge and actual published smoke remain
+binding; do not conflate candidate activation with accepted retirement.

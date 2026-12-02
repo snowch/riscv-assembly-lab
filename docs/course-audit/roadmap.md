@@ -108,3 +108,18 @@ review branch; no legacy route can retire before accepted replacements
 and publication. The canonical default catalogue is unchanged during
 local review. Independent integrated review, full CI and published
 checks remain mandatory.
+
+### Completion-first Chapter IV canonical candidate (2 December)
+
+Architect [7339860063](https://github.com/snowch/riscv-assembly-lab/issues/73#issuecomment-7339860063)
+authorizes the coordinated 4.1–4.9/2.11 canonical activation and mapped
+route removals, superseding the local-only IV hold above. All ten named
+legacy route dispositions are in the route ledger, with technical corpus
+retained. **Required #104/11.7 actual inaccessible-page investigation** is
+relocated from 4.4, not accepted or retired; 4.4 teaches the specified
+alignment/bounds/accessibility distinction and existing genuine normal-data
+alignment and guarded repair. No new fault-result activity or fabricated
+diagnostic is introduced in IV. Final predecessor III integration, exact
+independent review/CI, guarded merge and published replacement evidence
+remain required. Candidate activation is not publication or final retirement
+acceptance.
