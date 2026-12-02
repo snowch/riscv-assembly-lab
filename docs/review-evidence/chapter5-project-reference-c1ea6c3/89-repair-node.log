@@ -1,0 +1,30 @@
+✔ leaf-call complete authored source(s) and visible draft(s) (20.441319ms)
+✔ argument-return-convention complete authored source(s) and visible draft(s) (14.453274ms)
+✔ stack-frame complete authored source(s) and visible draft(s) (1.340086ms)
+✔ nested-call-repair complete authored source(s) and visible draft(s) (4.648883ms)
+✔ stack-arguments-recursion complete authored source(s) and visible draft(s) (2.22579ms)
+✔ c-assembly-interoperability complete authored source(s) and visible draft(s) (3.363618ms)
+✔ aggregate-layout-abi complete authored source(s) and visible draft(s) (2.647703ms)
+✔ stats-library complete authored source(s) and visible draft(s) (5.313633ms)
+✔ all declared fresh case rows match technical fixture inputs and expected results (5.674454ms)
+✔ preserve #45 approved leaf and nested source and #81 explicit project/repair boundaries (6.045891ms)
+✔ 5.6 actual separate GNU/TinyCC objects, call boundaries and result in both directions (43345.945603ms)
+✔ 5.7 historical two-file omission is a real technical link diagnostic (158.161843ms)
+✔ 5.7 exact approved three visible objects and genuine layout/aggregate call boundaries (19540.886281ms)
+✔ 5.7 approved support ABI: count 0,1,3, low byte, guards, return pointer and all saved registers (8544.921008ms)
+✔ 5.7 explicit authored export/import file manifest keeps the support source in worked and exercise (5550.635868ms)
+✔ 5.8 actual linked separate stats object, two distinct caller returns and fresh cases (20946.503481ms)
+✔ 5.8 independent explicitly disclosed ABI caller verifies every s register and both returns (21487.074484ms)
+✔ project snapshot validation refuses absent entry, duplicate object names and unknown path (1.813503ms)
+✔ actual explicit separate object build and linked result interop-asm-calls-c (3896.791677ms)
+✔ actual explicit separate object build and linked result interop-c-calls-asm (2610.550637ms)
+✔ explicit fresh C edit changes actual result, absent named symbol fails linking (2743.234251ms)
+✔ exact source ZIP roundtrip and invalid archive rejection (4.540958ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119750.175006
