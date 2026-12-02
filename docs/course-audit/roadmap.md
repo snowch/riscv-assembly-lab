@@ -118,3 +118,8 @@ The 3.5 local reference draft activates only the specified pseudo-instruction/ob
 ### Chapter III 3.8–3.9 local checkpoint
 
 The architect accepted the 3.7 local datapath at #71 comment 7328314141 and permitted specified 3.8–3.9 work. The chapter draft now activates all nine canonical units (91 generated course routes). 3.8 models non-overlapped periods and conceptual latches without advancing the real machine; actual Step evidence is separate. 3.9 provides an independent prediction/reveal activity and bounded chronological actual paused trace, recording Continue gaps as unobserved. Both are local candidates, pending independent exact-head review; no newer #94 integration, publish or merge is claimed.
+
+
+### Chapter III accepted-main integration
+
+The independent architect merged #94 at `607573215f69269adaf38b9ed37ee0d4fe2a34f2` ([handoff](https://github.com/snowch/riscv-assembly-lab/issues/39#issuecomment-7329890705)). Draft #71 integrates that exact main: the newly accepted Chapter II arithmetic observation and tests coexist with the nine canonical Chapter III routes. Generation remains one catalogue. Published Chapter II smoke is a separate A activity; no Chapter III merge, independent local 3.8/3.9 approval or final acceptance is claimed here. The full integrated current-head evidence and exact hosted CI are independently reviewed before merge.
