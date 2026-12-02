@@ -1,4 +1,5 @@
 import { trapPlan } from "./trap-reference.js";
+import { callStackStartLine, callStackMissingSave } from "./call-stack-observation.js";
 import { loadStoreStartLine } from "./ldst-observation.js";
 import { fetchStartLine } from "./fetch-observation.js";
 import { pseudoStartLine } from "./pseudo-link-observation.js";
@@ -24,6 +25,7 @@ import {
   diagnosticLocation,
 } from "./model.js";
 import { sourceZip, readSourceZip } from "./zip.js";
+import { createProjectCallTracker } from "./project-reference.js";
 import { createSourceEditor } from "./editor.js";
 import { setupWorkbench } from "./workspace.js";
 import { debuggerMarkup } from "./debugger.js";
@@ -82,7 +84,7 @@ export function createWorkbench(
   const independentEditorStates = new Map();
   const attemptKey = `riscv-assembly-lab:${initialContext.id}:attempted:v1`;
   let independentAttempted = false;
-  if (initialContext.id === independentProgramId || initialContext.chapterFourMemory && initialContext.id === "array-string-library") {
+  if (initialContext.id === independentProgramId || initialContext.chapterFourMemory && initialContext.id === "array-string-library" || initialContext.projectAttemptGatedReference) {
     try { independentAttempted = localStorage.getItem(attemptKey) === "1"; } catch {}
   }
   if (initialContext.id === independentProgramId) $("broken-sum-task").textContent = initialContext.debugTask;
@@ -104,7 +106,7 @@ export function createWorkbench(
     activity === "broken-sum" ? lesson.debugSource : lesson.projectDrafts?.[activity]?.files.find(f=>f.name===projectFile)?.source ?? lesson.chapterDrafts?.[activity]?.starter ?? lesson.starter;
   const isProjectReference = () => curriculum && Boolean(lesson.projectDrafts);
   const projectDraft = () => lesson.projectDrafts?.[activity];
-  let projectFile=initialContext.projectDrafts?.explore?.entry??null, parkObservation=null,uartObservation=null;
+  let projectFile=initialContext.projectDrafts?.explore?.entry??null, parkObservation=null,uartObservation=null,projectTracker=null;
   const projectKey=(name,which=activity)=>lessonDraftKeys(lesson.id,which+":file:"+name);
   const editorStateKey=()=>isProjectReference()?activity+":"+projectFile:activity;
   const currentLanguage=()=>isProjectReference()?(projectFile?.endsWith(".ld")?"ld":projectFile?.endsWith(".c")?"c":"asm"):lesson.language;
@@ -171,7 +173,7 @@ export function createWorkbench(
         const plan=trapPlan(projectSnapshot().files.find(f=>f.name==="lesson.s").source,lesson.starter);
         return {symbols,...(plan?{lines:[plan.frame,plan.mret]}:{})};
       }
-      return {symbols};
+      return {symbols,addresses:projectTracker?.addresses()??[]};
     }
     if ((isIndependent() && $("independent-breakpoint").checked) || (isChapterDraft() && $("chapter-breakpoint").checked))
       return { ...selection, symbols: [resultCheckpoint()] };
@@ -181,7 +183,7 @@ export function createWorkbench(
         return {...selection,symbols:[startBreakpoint.symbol]};
       if (lesson.loopLabel && !lesson.chapterDrafts?.[activity]?.startBreakpoint)
         return { ...selection, symbols: [lesson.loopLabel, lesson.chapterResultLabel] };
-      const line=lesson.memoryReference?loadStoreStartLine(source.value):lesson.fetchModel?fetchStartLine(source.value):lesson.inspectObject?pseudoStartLine(source.value):lesson.encodingMode?encodingSourceLine(source.value,lesson.encodingMode):lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,startBreakpoint.instruction);
+      const line=lesson.callStackReference?callStackStartLine(source.value,lesson):lesson.memoryReference?loadStoreStartLine(source.value):lesson.fetchModel?fetchStartLine(source.value):lesson.inspectObject?pseudoStartLine(source.value):lesson.encodingMode?encodingSourceLine(source.value,lesson.encodingMode):lesson.branchReference?branchSourceLine(source.value):lesson.arithmeticMode==="jump"?jumpSourceLine(source.value):chapterStartLine(source.value,startBreakpoint.instruction);
       if(line!==null)return {...selection,lines:[...(selection.lines??[]),line],...(lesson.branchReference||startBreakpoint.includeResult?{symbols:[resultCheckpoint()]}:{})};
     }
     return selection;
@@ -197,6 +199,12 @@ export function createWorkbench(
     if (!curriculum || !lesson.referenceComposition) return lesson.referenceShell;
     if(isProjectReference())return !resultRun&&(paused||busy||stepInFlight)?"step":"result";
     if (isIndependent()) return activity === "broken-sum" ? "step" : "result";
+    if (lesson.callStackReference) {
+      if(callStackMissingSave(source.value,lesson)!==null)return "step";
+      // An intentional manual Debug/Step session keeps the Step-primary row;
+      // ordinary successful drafts start with Run to result as primary.
+      return !resultRun && (paused||busy||stepInFlight) ? "step" : "result";
+    }
     if (lesson.memoryReference) return "step";
     if (isChapterDraft() && lesson.encodingMode) return "step";
     if (isChapterDraft() && lesson.arithmeticMode && activity !== "explore")
@@ -224,11 +232,20 @@ export function createWorkbench(
     const cases = $("chapter-active-cases");
     if (cases) {
       cases.hidden = !draft?.cases || Boolean(activeObjective()) || Boolean(lesson.chapterFourMemory);
-      cases.textContent = draft?.cases && !activeObjective() ? "Fresh cases (input t0 → expected t2): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case." : "";
+      cases.textContent = draft?.cases && !activeObjective() ? (draft.caseColumns?.length>2 ? "Use the fresh cases in the activity table below. Run to result and compare the actual readings." : "Fresh cases (input t0 → expected t2): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case.") : "";
     }
+    if($("project-reference-availability"))$("project-reference-availability").hidden=independentAttempted;
     for (const button of document.querySelectorAll("[data-chapter-draft]"))
-      button.disabled = button.dataset.chapterDraft === activity || (hasAttemptGatedReference() && button.dataset.chapterDraft === "reference" && !independentAttempted);
+      button.disabled = button.dataset.chapterDraft === activity || (hasAttemptGatedReference() && button.dataset.chapterDraft === "reference" && !independentAttempted || lesson.projectAttemptGatedReference===button.dataset.chapterDraft&&!independentAttempted);
     if ($("chapter-reference-availability")) $("chapter-reference-availability").hidden = independentAttempted;
+  }
+  function recordProjectAttempt(event){
+    if(!lesson.projectAttemptGatedReference||activity!=="explore"||independentAttempted||builtFingerprint!==fingerprint())return;
+    const checkpoint=linkedInstruction(builtInfo,resultCheckpoint());
+    if(!checkpoint||BigInt(event.pc)!==BigInt(checkpoint.address))return;
+    independentAttempted=true;
+    try{localStorage.setItem(attemptKey,"1");}catch{}
+    updateChapterDraft();
   }
   function recordIndependentAttempt() {
     if (!(isIndependent() || hasAttemptGatedReference()) || activity !== "explore" || independentAttempted || !builtSource?.trim()) return;
@@ -323,8 +340,8 @@ export function createWorkbench(
     picker.replaceChildren(...files.map(f=>{const option=document.createElement("option");option.value=f.name;option.textContent=f.name;return option;}));
     picker.value=projectFile;
     $("source-heading").textContent=projectFile;
-    $("project-language").textContent=currentLanguage()==="ld"?"GNU linker · lab.ld":"RV64IMA · LP64";
-    $("source-help").textContent=currentLanguage()==="ld"?"Editable complete linker script":"Editable complete assembly source";
+    $("project-language").textContent=currentLanguage()==="ld"?"GNU linker · lab.ld":lesson.baremetalReference?"RV64IMA · LP64":currentLanguage()==="c"?"TinyCC · RV64":"RV64GC · xv6";
+    if(lesson.baremetalReference)$("source-help").textContent=currentLanguage()==="ld"?"Editable complete linker script":"Editable complete assembly source";
     $("source").setAttribute("aria-label","Project source: "+projectFile);
     $("download").textContent="Download project ZIP";
   }
@@ -408,7 +425,8 @@ export function createWorkbench(
       program,
       source: source.value,
       activity,
-      ...(isProjectReference()?{projectFile,parkObservation,uartObservation}:{}),
+      ...(isProjectReference()?{projectFile,projectTrace:projectTracker?.rows()??[],...(lesson.baremetalReference?{parkObservation,uartObservation}:{})}:{}),
+      resultRun,
       chapterStart: Boolean(isChapterDraft() && $("chapter-start-breakpoint")?.checked),
       context: lesson,
       build: builtInfo,
@@ -487,7 +505,7 @@ export function createWorkbench(
     }
     // The separate broken-sum activity teaches stepping, not the primary
     // independent result check. Reuse the same approved step action row.
-    if (curriculum && lesson.referenceComposition && (isProjectReference() || isIndependent() || (isChapterDraft() && lesson.arithmeticMode))) {
+    if (curriculum && lesson.referenceComposition && ((isProjectReference()&&lesson.baremetalReference) || isIndependent() || (isChapterDraft() && lesson.arithmeticMode))) {
       const shell = referenceActivityShell();
       $("workbench").dataset.referenceShell = shell;
       $("workbench").dataset.referenceStart = shell === "step" ? (isIndependent() ? "step" : "debug") : "run";
@@ -991,11 +1009,16 @@ export function createWorkbench(
       if(isProjectReference()){parkObservation=event;publishView();}
     } else if (event.type === "snapshot") {
       currentPc = event.pc;
+      if(isProjectReference()&&!resultRun&&projectTracker){
+        projectTracker.observe(event,builtInfo);
+        session.setBreakpoints(selectedBreakpoints());
+      }
       pauseId = event.pauseId;
       lastStep = event.trace ?? null;
       const target=resultRun?linkedInstruction(builtInfo,resultCheckpoint()):null;
       const atResult=Boolean(target&&BigInt(event.pc)===BigInt(target.address));
       if(atResult)resultReached=true;
+      if(isProjectReference())recordProjectAttempt(event);
       if (event.complete) debugFinalState = event.state;
       showState(event.state, event.when);
       $("step-observations").hidden = false;
@@ -1188,6 +1211,7 @@ export function createWorkbench(
     const submittedProject=isProjectReference()?projectSnapshot():null;
     parkObservation=null;
     uartObservation=submittedProject?{observedBytes:0,supported:true}:null;
+    projectTracker=submittedProject&&!lesson.baremetalReference?createProjectCallTracker(projectDraft().boundaries):null;
     builtSource = submittedProject?submittedProject.files.find(f=>f.name===submittedProject.entry).source:code;
     builtFingerprint = fingerprint();
     initialFixture = test;
@@ -1226,7 +1250,7 @@ export function createWorkbench(
     }
     await session.start({
       source: builtSource,
-      ...(submittedProject?{linkerSource:submittedProject.files.find(f=>f.name==="lab.ld").source}:{}),
+      ...(submittedProject?lesson.baremetalReference?{linkerSource:submittedProject.files.find(f=>f.name==="lab.ld").source}:{project:submittedProject}:{}),
       lesson,
       fixture: test,
       debug,
@@ -1394,6 +1418,7 @@ export function createWorkbench(
     updateRestoreLabel();
     saveDraft();
     completeSource();
+    if(lesson.callStackReference)controls();
     if ($("prediction-feedback"))
       $("prediction-feedback").textContent =
         "Run the edited code to check a fresh prediction.";
@@ -1578,15 +1603,15 @@ export function createWorkbench(
   function switchIndependentDraft(next) {
     const allowed = isIndependent() && independentAttempted || isChapterDraft() &&
       (next === "explore" || Object.hasOwn(lesson.chapterDrafts,next));
-    if (!allowed || next === activity || (hasAttemptGatedReference() && next === "reference" && !independentAttempted)) return;
+    if (!allowed || next === activity || (hasAttemptGatedReference() && next === "reference" && !independentAttempted) || (lesson.projectAttemptGatedReference===next&&!independentAttempted)) return;
     workbench.preservePosition(() => {
       cancelExecution();
       saveDraft();
       independentEditorStates.set(editorStateKey(), source.draftState);
       activity = next;
-      if(isProjectReference()){projectFile=projectDraft().entry;parkObservation=null;}
+      if(isProjectReference()){projectFile=projectDraft().entry;parkObservation=null;projectTracker=null;}
       if (isChapterDraft() && lesson.chapterStartBreakpoint) {
-        const start = (next === "explore" && lesson.chapterStartBreakpoint.startInExample !== false) || Boolean(lesson.chapterDrafts[next]?.startAtBranch) || Boolean(lesson.memoryReference);
+        const start = (next === "explore" && lesson.chapterStartBreakpoint.startInExample !== false) || Boolean(lesson.chapterDrafts[next]?.startAtBranch) || Boolean(lesson.memoryReference) || Boolean(lesson.callStackReference);
         $("chapter-start-breakpoint").checked = start;
         $("chapter-breakpoint").checked = !start;
       }
@@ -1738,7 +1763,7 @@ export function createWorkbench(
       if(which!==activity||importLesson!==lesson)throw new Error("Project changed while the archive was read.");
       const names=draft.files.map(f=>f.name);
       if(Object.keys(imported).length!==names.length||names.some(name=>!Object.hasOwn(imported,name)))throw new Error("This archive must contain every source file of the selected project, with exact names.");
-      cancelExecution();saveDraft();parkObservation=null;uartObservation=null;
+      cancelExecution();saveDraft();parkObservation=null;uartObservation=null;projectTracker=null;
       for(const f of projectSnapshot().files){
         const k=projectKey(f.name);
         if(f.source===imported[f.name])continue;
@@ -1755,7 +1780,7 @@ export function createWorkbench(
     if (builtInfo?.elf && fingerprint() === builtFingerprint)
       download(
         new Blob([builtInfo.elf], { type: "application/octet-stream" }),
-        isProjectReference() ? "lab.elf" : lesson.target === "bare-metal" ? "trip.elf" : lesson.id + ".elf",
+        (isProjectReference()&&lesson.baremetalReference) ? "lab.elf" : lesson.target === "bare-metal" ? "trip.elf" : lesson.id + ".elf",
       );
   });
   $("download-complete").addEventListener("click", async () => {

@@ -1,0 +1,107 @@
+{
+  "id": "narrow",
+  "unit": "5.7",
+  "spec": "https://github.com/snowch/riscv-assembly-lab/issues/81#issuecomment-7336351158",
+  "copy": "Converting to unsigned char keeps the value modulo 256 on this target. Widening that byte back to unsigned long does not recover discarded bits.",
+  "task": "Edit x; inspect input and actual output and compiled instructions.",
+  "contract": "Unsigned long RV64 LP64; unsigned char modulo 256.",
+  "repairTask": "Return the converted low byte instead of x.",
+  "files": [
+    {
+      "path": "start.s",
+      "sourceFile": "start.s"
+    },
+    {
+      "path": "narrow.c",
+      "sourceFile": "narrow.c"
+    }
+  ],
+  "repairFiles": [
+    {
+      "path": "start.s",
+      "sourceFile": "start.s"
+    },
+    {
+      "path": "narrow.c",
+      "sourceFile": "narrow-exercise.c"
+    }
+  ],
+  "inputs": [
+    "a0"
+  ],
+  "results": [
+    "s1"
+  ],
+  "worked": [
+    "256",
+    "0"
+  ],
+  "cases": [
+    [
+      "0",
+      "0"
+    ],
+    [
+      "1",
+      "1"
+    ],
+    [
+      "255",
+      "255"
+    ],
+    [
+      "256",
+      "0"
+    ],
+    [
+      "511",
+      "255"
+    ],
+    [
+      "0xffffffffffffffff",
+      "255"
+    ]
+  ],
+  "target": "rv64 xv6 LP64; exact visible GNU assembly and freestanding C objects linked together before inspect_result; no hidden support file",
+  "sourceEdits": {
+    "start.s": [
+      "li a0,256"
+    ]
+  },
+  "entry": "start.s",
+  "exportFiles": [
+    "start.s",
+    "narrow.c"
+  ],
+  "toolchainCommands": [
+    "Pinned GNU as: -march=rv64gc -mabi=lp64d -mno-relax -g start.s -o hello.o",
+    "Pinned TinyCC compile_program adapter: -c -nostdinc -fno-common narrow.c (object named narrow.o)",
+    "Pinned GNU ld: --no-relax --require-defined=_start -T user.ld hello.o narrow.o -o hello.elf",
+    "xv6 guest: run the linked RV64 ELF; inspect inspect_result before visible xv6 exit ecall (a7=2)."
+  ],
+  "integrationGate": "Complete two-file worked and repair drafts must persist/export exact visible file bytes; actual browser multi-object build/link/observations and project UX remain independently gated. No activation by this authored fixture.",
+  "discriminatingRepairCases": [
+    {
+      "inputs": [
+        "256"
+      ],
+      "wrong": [
+        "256"
+      ],
+      "repaired": [
+        "0"
+      ]
+    },
+    {
+      "inputs": [
+        "0xffffffffffffffff"
+      ],
+      "wrong": [
+        "18446744073709551615"
+      ],
+      "repaired": [
+        "255"
+      ]
+    }
+  ]
+}

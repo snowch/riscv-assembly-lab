@@ -487,30 +487,28 @@ onmessage = async ({ data }) => {
     send("phase", {
       phase: "building",
       message:
-        lesson.language === "c"
+        data.project ? "Building explicit project objects and linking…" : lesson.language === "c"
           ? "Compiling C, assembling and linking…"
           : "Assembling and linking…",
     });
     const linkerScript = explicitBareMetal ? data.linkerSource :
       bareMetal ? await loadLinkerScript("./bare-metal.ld") : script;
-    built = await builder.buildLesson(
-      data.source,
-      lesson,
-      data.fixture ?? {},
-      {
-        as,
-        ld,
-        objdump,
-        compiler,
-        script: linkerScript,
-        ...(explicitBareMetal ? { target: "bare-metal" } : {}),
-      },
-      {
-        as: cached(createAssembler, assets.modules.as),
-        ld: cached(createLinker, assets.modules.ld),
-        objdump: cached(createObjdump, assets.modules.objdump),
-      },
-    );
+    const buildAssets = {
+      as, ld, objdump, compiler,
+      script: linkerScript,
+      ...(explicitBareMetal ? { target: "bare-metal" } : {}),
+    };
+    const buildFactories = {
+      as: cached(createAssembler, assets.modules.as),
+      ld: cached(createLinker, assets.modules.ld),
+      objdump: cached(createObjdump, assets.modules.objdump),
+    };
+    if (data.project) {
+      if (bareMetal || lesson.kind !== "program")
+        throw new Error("The explicit project reference is a complete freestanding xv6 program.");
+      const { buildProject } = await import("./project-builder.js");
+      built = await buildProject(data.project, buildAssets, buildFactories);
+    } else built = await builder.buildLesson(data.source, lesson, data.fixture ?? {}, buildAssets, buildFactories);
     built.breakpoints = built.allInstructions.map((i) => BigInt(i.address));
     selectedBreakpoints = inspection.resolveBreakpoints(
       built,
@@ -532,6 +530,7 @@ onmessage = async ({ data }) => {
       bytes: built.elf.length,
       ...(bareMetal || lesson.datapathModel || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
       objectBytes: built.objectBytes,
+      ...(built.project ? { project: built.project } : {}),
       ...(lesson.inspectObject ? {objectInspection:built.objectInspection,objectInspectionError:built.objectInspectionError,elf:built.elf} : {}),
       elfMetadata: built.elfMetadata,
       diagnostics: built.diagnostics,

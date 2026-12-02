@@ -1,0 +1,196 @@
+{
+  "id": "nested-call-repair",
+  "module": "chapter-5",
+  "title": "Repair a nested call",
+  "summary": "Repair a missing saved return address and verify actual independent callers.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "ra",
+    "sp",
+    "a0",
+    "a1",
+    "t2",
+    "s0"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "ra",
+    "sp",
+    "a0",
+    "a1",
+    "t2",
+    "s0"
+  ],
+  "foldSource": true,
+  "before": [
+    "The outer function calls add_pair, which replaces ra. This complete program deliberately has a nop instead of the save. It still tries to restore the original return address."
+  ],
+  "firstRun": "Start debugging the missing save; bound the investigation with Stop. Repair it, then choose Run to result; Start debugging remains available to trace the repaired calls.",
+  "firstObservation": "The repaired starter returns to actual after_call, restores original sp, and copies 24 into t2. Before repair there is no promised final result or prescribed fault address.",
+  "explanation": [
+    "The save and restore must use the same actual stack slot. The function's original ra must be saved before making another call.",
+    "Use distinct visible caller sites for fresh cases; initialize s0=99 and copy it to t3 after return if using the sentinel check. Confirm sp and s0 are preserved."
+  ],
+  "experiment": {
+    "task": "Replace the nop with the missing save. For each fresh input pair make a distinct visible caller call site (insert zero, one, or two nop instructions before the JAL), set s0=99 before the call and record it in t3 after return. Verify actual return PC and stack balance.",
+    "hint": "Allocate first, save ra at 8(sp), then call the leaf."
+  },
+  "chapterDrafts": {
+    "reference": {
+      "title": "Reference after attempt",
+      "sourceFile": "nested-call-repair-reference.s",
+      "task": "Deliberately reveal the repaired complete program after attempting the repair.",
+      "startAtBranch": true
+    },
+    "keep-value-across-call": {
+      "title": "Keep a value across a call",
+      "sourceFile": "followup-objectives/keep-value-across-call.s",
+      "task": "The caller cannot assume that a-registers or t-registers survive a call. Here the helper returns twice its argument and deliberately changes t0 and a1. Keep the original first input in s0 across that call. Because our routine itself changes s0, it must save the caller's original s0 and restore it before returning. Caller-saved means a callee is allowed to change it, not that it always does. Actual saved s0 at frame offset 0, saved ra at +8, changed s0 inside frame, actual t0/a1 after helper, historic bytes labeled after deallocation; real returned PC, sp. The explicit JAL instructions are the actual linked calls. Do not claim a saved slot or previous frame from unexecuted source; after deallocation these are historical read-only bytes. The worked starter gives s1=17, s0=77, s3=0.",
+      "caseColumns": [
+        "First",
+        "Second",
+        "Returned value",
+        "Caller s0",
+        "Stack delta"
+      ],
+      "cases": [
+        [
+          "0",
+          "9",
+          "18",
+          "77",
+          "0"
+        ],
+        [
+          "-4",
+          "2",
+          "0",
+          "77",
+          "0"
+        ],
+        [
+          "13",
+          "13",
+          "39",
+          "77",
+          "0"
+        ],
+        [
+          "5",
+          "-8",
+          "-11",
+          "77",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "77",
+          "0"
+        ]
+      ],
+      "caseInstructions": "Edit the visible inputs, Run to result, then Start debugging to observe actual saved bytes and returns.",
+      "hints": [
+        "Compare caller s0 before and after the call.",
+        "Only actual executed stores establish saved-slot observations."
+      ],
+      "hint": "Compare caller s0 before and after the call. Only actual executed stores establish saved-slot observations."
+    },
+    "keep-value-repair": {
+      "title": "Repair the preserved value and register",
+      "sourceFile": "followup-objectives/keep-value-across-call-exercise.s",
+      "task": "Use s0 instead of t0 to keep the original first input across the helper call; restore the original s0 before returning. Actual saved s0 at frame offset 0, saved ra at +8, changed s0 inside frame, actual t0/a1 after helper, historic bytes labeled after deallocation; real returned PC, sp. The explicit JAL instructions are the actual linked calls. Do not claim a saved slot or previous frame from unexecuted source; after deallocation these are historical read-only bytes.",
+      "caseColumns": [
+        "First",
+        "Second",
+        "Returned value",
+        "Caller s0",
+        "Stack delta"
+      ],
+      "cases": [
+        [
+          "0",
+          "9",
+          "18",
+          "77",
+          "0"
+        ],
+        [
+          "-4",
+          "2",
+          "0",
+          "77",
+          "0"
+        ],
+        [
+          "13",
+          "13",
+          "39",
+          "77",
+          "0"
+        ],
+        [
+          "5",
+          "-8",
+          "-11",
+          "77",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "77",
+          "0"
+        ]
+      ],
+      "caseInstructions": "Edit the visible inputs, Run to result, then Start debugging to observe actual saved bytes and returns.",
+      "hints": [
+        "Compare caller s0 before and after the call.",
+        "Only actual executed stores establish saved-slot observations."
+      ],
+      "hint": "Compare caller s0 before and after the call. Only actual executed stores establish saved-slot observations."
+    }
+  },
+  "chapterStartBreakpoint": {
+    "instruction": "nop",
+    "label": "Before missing save",
+    "includeResult": true
+  },
+  "workedCases": {
+    "columns": [
+      "a0",
+      "a1",
+      "t2 after repair"
+    ],
+    "rows": [
+      [
+        "0",
+        "9",
+        "18"
+      ],
+      [
+        "-4",
+        "2",
+        "-4"
+      ],
+      [
+        "13",
+        "13",
+        "52"
+      ]
+    ]
+  },
+  "callStackReference": true,
+  "chapterResultLabel": "inspect_result"
+}

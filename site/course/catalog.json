@@ -320,6 +320,70 @@
     "unit": "4.9"
   },
   {
+    "id": "leaf-call",
+    "title": "Call and return from a leaf function",
+    "summary": "Follow the actual program counter and return address through JAL and JALR.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.1"
+  },
+  {
+    "id": "argument-return-convention",
+    "title": "Agree on argument and return registers",
+    "summary": "Compare the integer calling convention and a callee-saved sentinel.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.2"
+  },
+  {
+    "id": "stack-frame",
+    "title": "Allocate a stack frame and save return bytes",
+    "summary": "Trace actual nested calls, stack allocation and return-address preservation.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.3"
+  },
+  {
+    "id": "nested-call-repair",
+    "title": "Repair a nested call",
+    "summary": "Repair a missing saved return address and verify actual independent callers.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.4"
+  },
+  {
+    "id": "stack-arguments-recursion",
+    "title": "Stack arguments and bounded recursion",
+    "summary": "Follow the ninth integer argument and actual recursively allocated stack frames.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.5"
+  },
+  {
+    "id": "c-assembly-interoperability",
+    "title": "Call assembly from C, and C from assembly",
+    "summary": "Build two complete multi-file projects and observe the actual integer ABI.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.6"
+  },
+  {
+    "id": "aggregate-layout-abi",
+    "title": "Aggregate layout and ABI",
+    "summary": "Inspect actual compiler layout and by-value aggregate calling convention.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.7"
+  },
+  {
+    "id": "stats-library",
+    "title": "Independent min/max/sum library",
+    "summary": "Implement a leaf routine in a separate explicit object and verify ABI and actual bounded memory outputs.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.8"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",
@@ -544,38 +608,6 @@
     "legacy": true
   },
   {
-    "id": "calls-and-returns",
-    "title": "Call a helper and come back",
-    "summary": "Pass an argument to a helper, receive its result and resume the caller.",
-    "module": "functions",
-    "moduleTitle": "Functions and the stack",
-    "legacy": true
-  },
-  {
-    "id": "preserving-return-address",
-    "title": "Keep the return address across a call",
-    "summary": "Save a function’s incoming return address before it calls another helper.",
-    "module": "functions",
-    "moduleTitle": "Functions and the stack",
-    "legacy": true
-  },
-  {
-    "id": "stack-frames",
-    "title": "Keep values in a stack frame",
-    "summary": "Inspect an active frame and preserve a saved register while a helper changes its argument registers.",
-    "module": "functions",
-    "moduleTitle": "Functions and the stack",
-    "legacy": true
-  },
-  {
-    "id": "recursive-progress",
-    "title": "Make progress towards the base case",
-    "summary": "Use a fading display to follow saved values and a decreasing argument through recursive calls.",
-    "module": "functions",
-    "moduleTitle": "Functions and the stack",
-    "legacy": true
-  },
-  {
     "id": "debug-loop-boundary",
     "title": "Stop before the extra iteration",
     "summary": "Use a breakpoint to find a loop that includes one reading beyond its count.",
@@ -592,51 +624,11 @@
     "legacy": true
   },
   {
-    "id": "c-return-values",
-    "title": "Follow a C return value",
-    "summary": "Compile a trip charge locally and follow its returned value into a0.",
-    "module": "c",
-    "moduleTitle": "C and real instructions",
-    "legacy": true
-  },
-  {
-    "id": "c-decisions",
-    "title": "Choose a result in C",
-    "summary": "Compile a limit check and test both paths of the returned result.",
-    "module": "c",
-    "moduleTitle": "C and real instructions",
-    "legacy": true
-  },
-  {
     "id": "c-loops",
     "title": "Compile a counted loop",
     "summary": "Connect a C loop’s test, body and update to a returned total.",
     "module": "c",
     "moduleTitle": "C and real instructions",
-    "legacy": true
-  },
-  {
-    "id": "c-memory",
-    "title": "Use a local array in C",
-    "summary": "Compile array access and distinguish element offsets from byte offsets.",
-    "module": "c",
-    "moduleTitle": "C and real instructions",
-    "legacy": true
-  },
-  {
-    "id": "c-integer-widths",
-    "title": "Keep a type’s width separate from a register’s width",
-    "summary": "Measure this C target’s integer sizes and test a defined narrowing conversion.",
-    "module": "c-edges",
-    "moduleTitle": "C at the boundaries",
-    "legacy": true
-  },
-  {
-    "id": "c-overflow-contracts",
-    "title": "Separate C overflow from machine wrapping",
-    "summary": "Run defined unsigned wrapping and protect a bounded increment before it wraps.",
-    "module": "c-edges",
-    "moduleTitle": "C at the boundaries",
     "legacy": true
   },
   {

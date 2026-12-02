@@ -1,6 +1,6 @@
 // Copyright © 2026 Christopher Snow
 import { test, expect } from "@playwright/test";
-import { fillSource, loadExercise, openTools } from "./editor-helpers.js";
+import { fillSource, loadExercise, openTools, openPlaygroundExample } from "./editor-helpers.js";
 
 const go = async (page, id = "addition") => {
   await page.goto(`/lessons/${id}/`);
@@ -146,7 +146,7 @@ test("resizing and fullscreen preserve a paused machine and return focus", async
 test("C source gets bracket matching and real diagnostics without source breakpoints", async ({
   page,
 }) => {
-  await go(page, "c-return-values");
+  await openPlaygroundExample(page, "c-return-values");
   await fillSource(page, "long lesson(long a, long b) {\n    return a + b;\n}");
   await page.locator(".cm-content").focus();
   await page.keyboard.press("Control+End");

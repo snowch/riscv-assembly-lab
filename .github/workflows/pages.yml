@@ -9,14 +9,18 @@ permissions:
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
+env:
+  CI_EXACT_SHA: ${{ github.sha }}
 jobs:
-  check:
-    permissions:
-      contents: read
-      pages: read
+  deterministic:
+    name: Deterministic build and full browser inventory
     runs-on: ubuntu-24.04
+    outputs:
+      package_digest: ${{ steps.package.outputs.manifest_sha }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -27,7 +31,58 @@ jobs:
       - run: npm run check:assets
       - name: Verify generated course pages
         run: npm run build:course && git diff --exit-code -- site/index.html site/lessons/ site/using-the-workbench/ site/playground/index.html site/course/catalog.json site/course/tool-context-copy.js site/course/project-tools-config.js site/course/reference-data.js site/pico2/index.html site/pico2/diagrams/
+      - name: Build exact immutable release
+        run: npm run build
+      - name: Verify generated source remains identical
+        run: git diff --exit-code -- site/
+      - name: Verify current and immutable release identity
+        id: package
+        run: node tools/ci-package.js create
+      - name: List complete native Playwright inventory
+        run: |
+          mkdir -p .ci/unsharded
+          npx playwright test --list --reporter=./tools/ci-browser-inventory-reporter.js
+        env:
+          CI_BROWSER_INVENTORY: .ci/unsharded/browser.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-package-${{ github.sha }}
+          path: |
+            .build/site/
+            .build/ci-site.json
+          include-hidden-files: true
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-unsharded-${{ github.sha }}
+          path: .ci/unsharded/
+          include-hidden-files: true
+          if-no-files-found: error
+  node:
+    name: Node and native background protocol
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
       - run: npm test
+  qemu:
+    name: Independent QEMU and reference checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
       - name: Install independent RISC-V execution checker
         run: sudo apt-get update && sudo apt-get install -y qemu-user qemu-system-misc binutils-riscv64-linux-gnu
       - name: Verify external xv6 reference build and shell return
@@ -60,37 +115,187 @@ jobs:
         run: node tools/check-datapath-reference.js
       - name: Check independent loop fixtures with QEMU
         run: node tools/check-independent-loop-reference.js
+      - name: Verify independent Chapter V complete bodies and ABI
+        run: node tests/fixtures/chapter5-qemu.mjs
+  corpus:
+    name: Complete lesson and challenge corpus
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install independent RISC-V execution checker
+        run: sudo apt-get update && sudo apt-get install -y qemu-user qemu-system-misc binutils-riscv64-linux-gnu
       - name: Check every lesson and challenge corpus
         run: npm run test:course
+  browser:
+    name: Browser shard ${{ matrix.shard }}/4
+    needs: deterministic
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-package-${{ github.sha }}
+          path: .build/
+      - name: Verify exact tested package identity
+        run: node tools/ci-package.js verify
+        env:
+          CI_PACKAGE_DIGEST: ${{ needs.deterministic.outputs.package_digest }}
       - run: npx playwright install --with-deps chromium
-      - run: npm run test:browser
+      - name: List native shard inventory
+        run: |
+          mkdir -p .ci/verification
+          npx playwright test --list --shard=${{ matrix.shard }}/4 --reporter=./tools/ci-browser-inventory-reporter.js
+        env:
+          CI_BROWSER_SHARD: ${{ matrix.shard }}
+          CI_BROWSER_INVENTORY: .ci/verification/listed.json
+      - name: Run complete native browser shard
+        shell: bash
+        run: |
+          set -o pipefail
+          npx playwright test --shard=${{ matrix.shard }}/4 --workers=2 --trace=retain-on-failure --reporter=line,blob,./tools/ci-browser-inventory-reporter.js 2>&1 | tee .ci/shard.log
+        env:
+          CI_BROWSER_MODE: executed
+          CI_BROWSER_SHARD: ${{ matrix.shard }}
+          CI_BROWSER_INVENTORY: .ci/verification/executed.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: browser-previews
-          path: .artifacts/
+          name: browser-previews-${{ matrix.shard }}-${{ github.sha }}
+          path: |
+            .artifacts/
+            test-results/
+            blob-report/
+            .ci/shard.log
           include-hidden-files: true
+          if-no-files-found: error
+      - name: Record successful completion of this shard
+        if: success()
+        run: |
+          node -e 'const fs=require("node:fs");fs.writeFileSync(".ci/verification/complete.json",JSON.stringify({sha:process.env.CI_EXACT_SHA,shard:Number(process.env.CI_BROWSER_SHARD),completed:true}))'
+        env:
+          CI_BROWSER_SHARD: ${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-verification-${{ matrix.shard }}-${{ github.sha }}
+          path: .ci/verification/
+          include-hidden-files: true
+          if-no-files-found: error
+  check:
+    name: check
+    needs: [deterministic, node, qemu, corpus, browser]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        if: always()
+        with:
+          name: browser-unsharded-${{ github.sha }}
+          path: .ci/unsharded/
+      - uses: actions/download-artifact@v4
+        if: always()
+        with:
+          pattern: browser-verification-*-${{ github.sha }}
+          path: .ci/shards/
+      - name: Fail closed and aggregate all exact native inventories
+        if: always()
+        run: node tools/ci-verification.js check
+        env:
+          CI_JOB_RESULTS: ${{ toJSON(needs) }}
+  package:
+    name: Package exact tested main release
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [check, deterministic]
+    permissions:
+      contents: read
+      pages: read
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Guard exact current main and verification success
+        shell: bash
+        run: |
+          export CI_CURRENT_MAIN="$(git ls-remote origin refs/heads/main | cut -f1)"
+          node tools/ci-verification.js publish check deterministic
+        env:
+          CI_JOB_RESULTS: ${{ toJSON(needs) }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: exact-package-${{ github.sha }}
+          path: .build/
+      - name: Verify release identity before retention
+        run: node tools/ci-package.js verify
+        env:
+          CI_PACKAGE_DIGEST: ${{ needs.deterministic.outputs.package_digest }}
       - name: Retain immutable releases and verify current published assets
-        if: github.event_name != 'pull_request'
         run: node tools/retain-for-publish.mjs
         env:
           PUBLISHED_COURSE_URL: https://snowch.github.io/riscv-assembly-lab/
+      - name: Recheck exact current main before upload
+        shell: bash
+        run: |
+          export CI_CURRENT_MAIN="$(git ls-remote origin refs/heads/main | cut -f1)"
+          node tools/ci-verification.js publish check deterministic
+        env:
+          CI_JOB_RESULTS: ${{ toJSON(needs) }}
       - uses: actions/configure-pages@v5
-        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
         with:
           path: .build/site
   deploy:
-    if: github.event_name != 'pull_request'
-    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [check, package]
     runs-on: ubuntu-24.04
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Refuse stale or unchecked publication
+        shell: bash
+        run: |
+          export CI_CURRENT_MAIN="$(git ls-remote origin refs/heads/main | cut -f1)"
+          node tools/ci-verification.js publish check package
+        env:
+          CI_JOB_RESULTS: ${{ toJSON(needs) }}
       - uses: actions/deploy-pages@v4
         id: deployment

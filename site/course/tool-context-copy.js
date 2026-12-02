@@ -140,7 +140,7 @@ export default {
       },
       {
         "label": "Calls and returns",
-        "href": "../lessons/calls-and-returns/"
+        "href": "../lessons/leaf-call/"
       },
       {
         "label": "xv6 system calls",
