@@ -1,0 +1,81 @@
+/* #76 bounded composition reference: opt-in only, pending independent review. */
+body.reference-composition > header {
+  padding: 8px max(16px, calc((100vw - 1320px) / 2));
+  gap: 4px 12px;
+  align-items: center;
+}
+body.reference-composition > header .brand { min-height: 48px; font-size: 20px; gap: 8px; }
+body.reference-composition > header .brand-subtitle { font-size: 12px; }
+body.reference-composition > header > nav { gap: 0 4px; width: auto; font-size: 15px; }
+body.reference-composition > header button:is(.lab-header-control,.lab-header-runner) { padding: 4px 8px !important; gap: 6px !important; }
+body.reference-composition main { padding-block-start: 10px; }
+body.reference-composition .course-navigation { padding-block-end: 4px; margin-block-end: 8px; }
+body.reference-composition .course-row { gap: 0 12px; }
+body.reference-composition main .intro { margin: 0 0 8px; }
+body.reference-composition main .intro h1 { font-size: clamp(28px, 3vw, 36px); margin: 0 0 8px; line-height: 1.2; }
+body.reference-composition main .intro > p:not(.eyebrow) { font-size: 1rem; margin: 4px 0; }
+.reference-introduction { margin-block: 8px 12px; }
+.reference-introduction-copy { min-width: 0; font-size: 1rem; line-height: 1.55; max-width: 68ch; }
+.reference-introduction-copy p { margin: 0 0 8px; }
+.reference-introduction .reference-worked-notation { margin: 8px 0 0; font-weight: 650; font-size: 1.1rem; }
+.reference-introduction .compact-reference-scratch { margin: 0; width: 100%; }
+.reference-introduction .scratch-heading-row { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.reference-introduction .scratch-heading-row h2 { margin: 0; font-size: 1rem; }
+.reference-introduction .scratch-heading-row button { padding: 4px 8px; font-size: .78rem; min-height: 40px; }
+.reference-introduction .compact-reference-scratch p { margin: 2px 0; }
+.reference-introduction .scratch-readings { margin: 4px 0; gap: 4px 10px; }
+.reference-introduction .scratch-bits span { line-height: 1.25; }
+.reference-introduction .scratch-bits button { min-height: 40px; }
+.reference-introduction .scratch-actions:empty, .reference-introduction #scratch-boundary:empty { display: none; }
+.reference-introduction .scratch-actions button { min-height: 40px; }
+.reference-first-action { margin: 8px 0; font-size: 1rem; line-height: 1.45; max-width: 80ch; }
+body.reference-composition .unified-workbench { margin-top: 0; }
+.reference-composition .chapter-draft-buttons button:disabled { display: none; }
+.reference-scratch-practice,.reference-followup { margin-block: 12px; max-width: 78ch; }
+.project-active .reference-introduction,.project-active .reference-scratch-practice,.project-active .reference-first-action,.project-active main > section[aria-label="Try it"] { display: none; }
+@media(min-width:768px) {
+  .reference-introduction-model { display: grid; align-items: center; grid-template-columns: minmax(0,1fr) minmax(0,360px); gap: clamp(16px,3vw,40px); }
+}
+@media(max-width:950px) {
+  body.reference-composition .course-row .lesson-breadcrumbs { flex-basis: auto; }
+  body.reference-composition .lesson-breadcrumbs li:has([aria-current="page"]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body.reference-composition .lesson-breadcrumbs li:has([aria-current="page"])::before { content: none; }
+}
+@media(max-width:767px) {
+  body.reference-composition > header { padding: 6px 12px; }
+  body.reference-composition > header > nav { width: 100%; gap: 0 4px; justify-content: space-between; }
+  body.reference-composition main { padding-inline: 14px; }
+  body.reference-composition main .intro h1 { font-size: 28px; }
+  .reference-introduction-model { display: grid; gap: 8px; }
+  .reference-introduction-copy { line-height: 1.45; }
+}
+@media(max-width:520px) {
+  body.reference-composition > header .brand-subtitle { display: none; }
+  body.reference-composition > header .brand { font-size: 18px; }
+  body.reference-composition > header .lab-header-label,
+  body.reference-composition > header .header-tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body.reference-composition > header button { min-width: 48px; min-height: 48px; }
+  body.reference-composition > header .lab-header-runner { font-size: 13px !important; }
+  body.reference-composition > header > nav { font-size: 14px; }
+}
+.reference-introduction .scratch-actions:not(:has(button)) { display: none; }
+@media(max-width:520px) {
+  body.reference-composition .course-row { gap: 0 6px; }
+  body.reference-composition .course-row #course-toggle { font-size: .83rem; gap: 2px; }
+  body.reference-composition .lesson-breadcrumbs { font-size: .73rem; }
+  body.reference-composition .lesson-breadcrumbs li { gap: 4px; }
+  body.reference-composition .course-navigation { margin-block-end: 6px; }
+  .reference-introduction { margin-block: 4px 8px; }
+  .reference-introduction .scratch-readings { margin-block: 3px; }
+  .reference-introduction .scratch-readings:has(#scratch-signed) > div { flex: 1 1 42%; }
+  .reference-introduction .scratch-readings:has(#scratch-signed) strong { display: inline; margin-inline-end: 4px; }
+}
+.reference-introduction .scratch-actions { align-items: center; gap: 4px; }
+.reference-introduction .scratch-actions #scratch-stage { flex: 1 1 110px; line-height: 1.3; }
+@media(max-width:950px) {
+  body.reference-composition .course-row .lesson-breadcrumbs { width: auto; min-width: 0; }
+}
+@media(max-width:520px) {
+  .reference-introduction-copy p { margin-block-end: 4px; }
+  .reference-first-action { line-height: 1.4; }
+}
