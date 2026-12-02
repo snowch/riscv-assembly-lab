@@ -1,0 +1,64 @@
+
+Running 12 tests using 1 worker
+
+[1A[2K(node:1318090) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1318090) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/12] [desktop] › tests/browser/published-chapter4-integrated.spec.js:95:1 › 4.1 actual addresses vs values, equal values, alias repair
+[1A[2K[desktop] › tests/browser/published-chapter4-integrated.spec.js:95:1 › 4.1 actual addresses vs values, equal values, alias repair
+PUBLISHED_CHAPTER4_RELEASE {"commit":"8e2877d5c5b91df478caf90541fe6faf018663e1","id":"93c72dd1472b3f3d737fe86f66121232147b5eda9949ec899feba5deb134bd10","files":373}
+
+[1A[2K[2/12] [desktop] › tests/browser/published-chapter4-integrated.spec.js:147:1 › 4.3 actual load width/sign and store bytes through consecutive steps
+[1A[2K[desktop] › tests/browser/published-chapter4-integrated.spec.js:147:1 › 4.3 actual load width/sign and store bytes through consecutive steps
+PUBLISHED_CHAPTER4_RELEASE {"commit":"8e2877d5c5b91df478caf90541fe6faf018663e1","id":"93c72dd1472b3f3d737fe86f66121232147b5eda9949ec899feba5deb134bd10","files":373}
+
+[1A[2K[3/12] [desktop] › tests/browser/published-chapter4-integrated.spec.js:173:1 › 4.5 bounded primary array and independent complete-source exclusive counter
+[1A[2K[desktop] › tests/browser/published-chapter4-integrated.spec.js:173:1 › 4.5 bounded primary array and independent complete-source exclusive counter
+PUBLISHED_CHAPTER4_RELEASE {"commit":"8e2877d5c5b91df478caf90541fe6faf018663e1","id":"93c72dd1472b3f3d737fe86f66121232147b5eda9949ec899feba5deb134bd10","files":373}
+
+[1A[2K[4/12] [desktop] › tests/browser/published-chapter4-integrated.spec.js:233:1 › 4.6 shortened linked array observes exactly four values and separate unchanged guards
+[1A[2K[desktop] › tests/browser/published-chapter4-integrated.spec.js:233:1 › 4.6 shortened linked array observes exactly four values and separate unchanged guards
+PUBLISHED_CHAPTER4_RELEASE {"commit":"8e2877d5c5b91df478caf90541fe6faf018663e1","id":"93c72dd1472b3f3d737fe86f66121232147b5eda9949ec899feba5deb134bd10","files":373}
+
+[1A[2KIV_SHORTENED_ARRAY desktop [33m526[39m
+
+[1A[2K[5/12] [desktop] › tests/browser/published-chapter4-integrated.spec.js:263:1 › 4.7 actual bounded string and capacity failure leaves all bytes untouched
+[1A[2K[desktop] › tests/browser/published-chapter4-integrated.spec.js:263:1 › 4.7 actual bounded string and capacity failure leaves all bytes untouched
+PUBLISHED_CHAPTER4_RELEASE {"commit":"8e2877d5c5b91df478caf90541fe6faf018663e1","id":"93c72dd1472b3f3d737fe86f66121232147b5eda9949ec899feba5deb134bd10","files":373}
+
+[1A[2K[6/12] [desktop] › tests/browser/published-chapter4-integrated.spec.js:307:1 › 4.8 linked selected record actual tag/reading/total and unchanged surrounding bytes
+[1A[2K[desktop] › tests/browser/published-chapter4-integrated.spec.js:307:1 › 4.8 linked selected record actual tag/reading/total and unchanged surrounding bytes
+PUBLISHED_CHAPTER4_RELEASE {"commit":"8e2877d5c5b91df478caf90541fe6faf018663e1","id":"93c72dd1472b3f3d737fe86f66121232147b5eda9949ec899feba5deb134bd10","files":373}
+
+[1A[2K[7/12] [desktop] › tests/browser/published-chapter4-integrated.spec.js:334:1 › 4.9 supplied TODOs do not fabricate success; complete deliberate solution runs actual caller
+[1A[2K[desktop] › tests/browser/published-chapter4-integrated.spec.js:334:1 › 4.9 supplied TODOs do not fabricate success; complete deliberate solution runs actual caller
+PUBLISHED_CHAPTER4_RELEASE {"commit":"8e2877d5c5b91df478caf90541fe6faf018663e1","id":"93c72dd1472b3f3d737fe86f66121232147b5eda9949ec899feba5deb134bd10","files":373}
+
+[1A[2K[8/12] [desktop] › tests/browser/published-chapter4-integrated.spec.js:369:1 › 4.4 actual aligned in-object edited source
+[1A[2K[desktop] › tests/browser/published-chapter4-integrated.spec.js:369:1 › 4.4 actual aligned in-object edited source
+PUBLISHED_CHAPTER4_RELEASE {"commit":"8e2877d5c5b91df478caf90541fe6faf018663e1","id":"93c72dd1472b3f3d737fe86f66121232147b5eda9949ec899feba5deb134bd10","files":373}
+
+[1A[2K[9/12] [desktop] › tests/browser/published-chapter4-integrated.spec.js:387:1 › 2.11 approved early-zero secondary edited result
+[1A[2K[desktop] › tests/browser/published-chapter4-integrated.spec.js:387:1 › 2.11 approved early-zero secondary edited result
+PUBLISHED_CHAPTER4_RELEASE {"commit":"8e2877d5c5b91df478caf90541fe6faf018663e1","id":"93c72dd1472b3f3d737fe86f66121232147b5eda9949ec899feba5deb134bd10","files":373}
+
+[1A[2K[10/12] [desktop] › tests/browser/published-chapter4-integrated.spec.js:404:1 › Chapter IV actual public saved release edited source replay offline
+[1A[2K[desktop] › tests/browser/published-chapter4-integrated.spec.js:404:1 › Chapter IV actual public saved release edited source replay offline
+PUBLISHED_CHAPTER4_RELEASE {"commit":"8e2877d5c5b91df478caf90541fe6faf018663e1","id":"93c72dd1472b3f3d737fe86f66121232147b5eda9949ec899feba5deb134bd10","files":373}
+
+[1A[2K[11/12] [desktop] › tests/browser/published-chapter4-ldst.spec.js:147:1 › 4.2 actual edited eight-byte LD/SD
+[1A[2K[desktop] › tests/browser/published-chapter4-ldst.spec.js:147:1 › 4.2 actual edited eight-byte LD/SD
+PUBLISHED_CHAPTER4_RELEASE {"commit":"8e2877d5c5b91df478caf90541fe6faf018663e1","id":"93c72dd1472b3f3d737fe86f66121232147b5eda9949ec899feba5deb134bd10","files":373}
+
+[1A[2K[12/12] [desktop] › tests/browser/published-chapter4-navigation.spec.js:24:1 › published ordered Chapter IV route journey
+[1A[2K[desktop] › tests/browser/published-chapter4-navigation.spec.js:24:1 › published ordered Chapter IV route journey
+PUBLISHED_CHAPTER4_RELEASE {"commit":"8e2877d5c5b91df478caf90541fe6faf018663e1","id":"93c72dd1472b3f3d737fe86f66121232147b5eda9949ec899feba5deb134bd10","files":373}
+
+[1A[2KPUBLISHED_CHAPTER4_JOURNEY ["addresses-and-values","load-store-eight-bytes","memory-widths-and-endian","alignment-and-target-behavior","array-indexing","pointer-reversal","bounded-strings","record-layout","array-string-library"]
+
+[1A[2K  12 passed (3.4m)
