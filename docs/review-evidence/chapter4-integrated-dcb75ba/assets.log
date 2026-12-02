@@ -1,0 +1,6 @@
+
+> riscv-assembly-lab@0.1.0 check:assets
+> node tools/check-assets.js && node tools/generate-boot-checkpoint.mjs --check
+
+Verified 46 pinned assets.
+Verified reproducible xv6 boot checkpoint

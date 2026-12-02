@@ -1,0 +1,25 @@
+✔ addresses-and-values authored complete source and independent drafts (9.164663ms)
+✔ load-store-eight-bytes authored complete source and independent drafts (4.604119ms)
+✔ memory-widths-and-endian authored complete source and independent drafts (3.790097ms)
+✔ alignment-and-target-behavior authored complete source and independent drafts (4.770424ms)
+✔ array-indexing authored complete source and independent drafts (1.478933ms)
+✔ pointer-reversal authored complete source and independent drafts (2.550811ms)
+✔ bounded-strings authored complete source and independent drafts (1.04952ms)
+✔ record-layout authored complete source and independent drafts (0.992536ms)
+✔ array-string-library authored complete source and independent drafts (2.029647ms)
+✔ authored 4.5–4.9 fresh case tables match actual tested inputs (11.484889ms)
+✔ linked instruction width and signed immediate, independent of source spelling (3.042974ms)
+✔ named data requires actual linked symbol and exact captured file-backed bytes (0.811578ms)
+✔ consecutive observed step distinguishes loads, stores, unchanged bytes and stale data (0.865108ms)
+✔ linked binary width, direction, and signed offset only (2.036548ms)
+✔ symbol presence, exact address, and full verified range; unknown is never zero (0.483014ms)
+✔ only consecutive actual trace yields completed LD/SD; zero store separate from changes (1.028779ms)
+✔ gapped trace, unsupported width, out-of-range and activity change cannot invent a completed step (0.543322ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 149.197507

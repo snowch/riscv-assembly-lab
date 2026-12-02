@@ -1,0 +1,788 @@
+{
+  "IV_GEOMETRY": [
+    {
+      "name": "4-1",
+      "width": 360,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-1",
+      "width": 360,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-1",
+      "width": 768,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-1",
+      "width": 768,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-1",
+      "width": 1024,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-1",
+      "width": 1024,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-1",
+      "width": 1440,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-1",
+      "width": 1440,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-3",
+      "width": 360,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-3",
+      "width": 360,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-3",
+      "width": 768,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-3",
+      "width": 768,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-3",
+      "width": 1024,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-3",
+      "width": 1024,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-3",
+      "width": 1440,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-3",
+      "width": 1440,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-array",
+      "width": 360,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-array",
+      "width": 360,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-array",
+      "width": 768,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-array",
+      "width": 768,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-array",
+      "width": 1024,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-array",
+      "width": 1024,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-array",
+      "width": 1440,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-array",
+      "width": 1440,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-count-wrong",
+      "width": 360,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-count-wrong",
+      "width": 360,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-count-wrong",
+      "width": 768,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-count-wrong",
+      "width": 768,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-count-wrong",
+      "width": 1024,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-count-wrong",
+      "width": 1024,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-count-wrong",
+      "width": 1440,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-5-count-wrong",
+      "width": 1440,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-6",
+      "width": 360,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-6",
+      "width": 360,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-6",
+      "width": 768,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-6",
+      "width": 768,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-6",
+      "width": 1024,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-6",
+      "width": 1024,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-6",
+      "width": 1440,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-6",
+      "width": 1440,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-7",
+      "width": 360,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-7",
+      "width": 360,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-7",
+      "width": 768,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-7",
+      "width": 768,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-7",
+      "width": 1024,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-7",
+      "width": 1024,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-7",
+      "width": 1440,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-7",
+      "width": 1440,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-8",
+      "width": 360,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-8",
+      "width": 360,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-8",
+      "width": 768,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-8",
+      "width": 768,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-8",
+      "width": 1024,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-8",
+      "width": 1024,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-8",
+      "width": 1440,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-8",
+      "width": 1440,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-9",
+      "width": 360,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-9",
+      "width": 360,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-9",
+      "width": 768,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-9",
+      "width": 768,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-9",
+      "width": 1024,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-9",
+      "width": 1024,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-9",
+      "width": 1440,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    },
+    {
+      "name": "4-9",
+      "width": 1440,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0
+    }
+  ],
+  "IV_DIRECT": [
+    {
+      "id": "addresses-and-values",
+      "width": 360,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 371.328125,
+      "actionBottom": 497,
+      "resultTop": 497,
+      "resultBottom": 797.96875,
+      "destinationBottom": 0,
+      "editorVisible": 360,
+      "height": 800
+    },
+    {
+      "id": "addresses-and-values",
+      "width": 360,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 371.328125,
+      "actionBottom": 497,
+      "resultTop": 497,
+      "resultBottom": 797.96875,
+      "destinationBottom": 0,
+      "editorVisible": 360,
+      "height": 800
+    },
+    {
+      "id": "addresses-and-values",
+      "width": 768,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 766.25,
+      "actionBottom": 871.53125,
+      "resultTop": 871.53125,
+      "resultBottom": 1077.125,
+      "destinationBottom": 0,
+      "editorVisible": 360,
+      "height": 1000
+    },
+    {
+      "id": "addresses-and-values",
+      "width": 768,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 766.25,
+      "actionBottom": 871.53125,
+      "resultTop": 871.53125,
+      "resultBottom": 1077.125,
+      "destinationBottom": 0,
+      "editorVisible": 360,
+      "height": 1000
+    },
+    {
+      "id": "addresses-and-values",
+      "width": 1024,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 741.875,
+      "actionBottom": 847.15625,
+      "resultTop": 847.15625,
+      "resultBottom": 1076.59375,
+      "destinationBottom": 0,
+      "editorVisible": 360,
+      "height": 1000
+    },
+    {
+      "id": "addresses-and-values",
+      "width": 1024,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 741.875,
+      "actionBottom": 847.15625,
+      "resultTop": 847.15625,
+      "resultBottom": 1076.59375,
+      "destinationBottom": 0,
+      "editorVisible": 360,
+      "height": 1000
+    },
+    {
+      "id": "addresses-and-values",
+      "width": 1440,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 766.203125,
+      "actionBottom": 871.484375,
+      "resultTop": 871.484375,
+      "resultBottom": 1077.078125,
+      "destinationBottom": 0,
+      "editorVisible": 360,
+      "height": 1000
+    },
+    {
+      "id": "addresses-and-values",
+      "width": 1440,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 766.203125,
+      "actionBottom": 871.484375,
+      "resultTop": 871.484375,
+      "resultBottom": 1077.078125,
+      "destinationBottom": 0,
+      "editorVisible": 360,
+      "height": 1000
+    },
+    {
+      "id": "pointer-reversal",
+      "width": 360,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 371.421875,
+      "actionBottom": 496.3125,
+      "resultTop": 496.3125,
+      "resultBottom": 725.75,
+      "destinationBottom": 640.765625,
+      "editorVisible": 360,
+      "height": 800
+    },
+    {
+      "id": "pointer-reversal",
+      "width": 360,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 371.421875,
+      "actionBottom": 496.3125,
+      "resultTop": 496.3125,
+      "resultBottom": 725.75,
+      "destinationBottom": 640.765625,
+      "editorVisible": 360,
+      "height": 800
+    },
+    {
+      "id": "pointer-reversal",
+      "width": 768,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 779.28125,
+      "actionBottom": 860.171875,
+      "resultTop": 860.171875,
+      "resultBottom": 1041.921875,
+      "destinationBottom": 956.9375,
+      "editorVisible": 360,
+      "height": 1000
+    },
+    {
+      "id": "pointer-reversal",
+      "width": 768,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 779.28125,
+      "actionBottom": 860.171875,
+      "resultTop": 860.171875,
+      "resultBottom": 1041.921875,
+      "destinationBottom": 956.9375,
+      "editorVisible": 360,
+      "height": 1000
+    },
+    {
+      "id": "pointer-reversal",
+      "width": 1024,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 705.90625,
+      "actionBottom": 786.796875,
+      "resultTop": 786.796875,
+      "resultBottom": 968.546875,
+      "destinationBottom": 883.5625,
+      "editorVisible": 360,
+      "height": 1000
+    },
+    {
+      "id": "pointer-reversal",
+      "width": 1024,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 705.90625,
+      "actionBottom": 786.796875,
+      "resultTop": 786.796875,
+      "resultBottom": 968.546875,
+      "destinationBottom": 883.5625,
+      "editorVisible": 360,
+      "height": 1000
+    },
+    {
+      "id": "pointer-reversal",
+      "width": 1440,
+      "theme": "light",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 712.234375,
+      "actionBottom": 793.125,
+      "resultTop": 793.125,
+      "resultBottom": 974.875,
+      "destinationBottom": 889.890625,
+      "editorVisible": 360,
+      "height": 1000
+    },
+    {
+      "id": "pointer-reversal",
+      "width": 1440,
+      "theme": "dark",
+      "sourceGap": 0,
+      "feedbackGap": 0,
+      "overflow": 0,
+      "actionTop": 712.234375,
+      "actionBottom": 793.125,
+      "resultTop": 793.125,
+      "resultBottom": 974.875,
+      "destinationBottom": 889.890625,
+      "editorVisible": 360,
+      "height": 1000
+    }
+  ],
+  "IV_EXCLUSIVE_BRANCH": [
+    {
+      "n": 0,
+      "bad": false,
+      "expectedBodies": 0,
+      "sum": 0,
+      "actualTrace": "Observed branches in this run: BGEU at 0x1000c: actual next PC 0x1001c \u00b7 taken \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010"
+    },
+    {
+      "n": 0,
+      "bad": true,
+      "expectedBodies": 1,
+      "sum": 0,
+      "actualTrace": "Observed branches in this run: BLTU at 0x1000c: actual next PC 0x10010 \u00b7 fall-through \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010 \u00b7 BLTU at 0x1000c: actual next PC 0x1001c \u00b7 taken \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010"
+    },
+    {
+      "n": 5,
+      "bad": false,
+      "expectedBodies": 5,
+      "sum": 10,
+      "actualTrace": "Observed branches in this run: BGEU at 0x1000c: actual next PC 0x10010 \u00b7 fall-through \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010 \u00b7 BGEU at 0x1000c: actual next PC 0x10010 \u00b7 fall-through \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010 \u00b7 BGEU at 0x1000c: actual next PC 0x10010 \u00b7 fall-through \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010 \u00b7 BGEU at 0x1000c: actual next PC 0x10010 \u00b7 fall-through \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010 \u00b7 BGEU at 0x1000c: actual next PC 0x10010 \u00b7 fall-through \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010 \u00b7 BGEU at 0x1000c: actual next PC 0x1001c \u00b7 taken \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010"
+    },
+    {
+      "n": 5,
+      "bad": true,
+      "expectedBodies": 6,
+      "sum": 15,
+      "actualTrace": "Observed branches in this run: BLTU at 0x1000c: actual next PC 0x10010 \u00b7 fall-through \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010 \u00b7 BLTU at 0x1000c: actual next PC 0x10010 \u00b7 fall-through \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010 \u00b7 BLTU at 0x1000c: actual next PC 0x10010 \u00b7 fall-through \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010 \u00b7 BLTU at 0x1000c: actual next PC 0x10010 \u00b7 fall-through \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010 \u00b7 BLTU at 0x1000c: actual next PC 0x10010 \u00b7 fall-through \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010 \u00b7 BLTU at 0x1000c: actual next PC 0x10010 \u00b7 fall-through \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010 \u00b7 BLTU at 0x1000c: actual next PC 0x1001c \u00b7 taken \u00b7 Linked target 0x1001c \u00b7 fall-through 0x10010"
+    }
+  ]
+}

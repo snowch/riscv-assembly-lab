@@ -1,0 +1,17 @@
+IV4.5 actual {"n":0,"index":0,"sum":0,"adds":0,"path":["stop"],"wrong":false,"pc":"1001c","sourceSHA256":"7dd987f52764414a54b9bffc81f023f77cab90ddb28e0e706a964b118c11c969","elfSHA256":"c31a59e2ce47873f3d2831047d49d2cada093c300e3fb6a6d4901609cf26c5fa"}
+IV4.5 actual {"n":1,"index":1,"sum":0,"adds":1,"path":["body","stop"],"wrong":false,"pc":"1001c","sourceSHA256":"b75ec7a7f6d46750e8915be08ca3da9562825b717f83e9893c283f78750c9229","elfSHA256":"18d8731c1d0c51487cfad5a0f4f21a0dd20044eb63cbf87b4950b11ac3c4740d"}
+IV4.5 actual {"n":5,"index":5,"sum":10,"adds":5,"path":["body","body","body","body","body","stop"],"wrong":false,"pc":"1001c","sourceSHA256":"5cc179b28d7234c525929a2861466438cbaa9f80ae905a5e453085aca3397aff","elfSHA256":"ea13a1465fb52174e7e5898db45be68fa4cce7321e978491394acf907704aef7"}
+IV4.5 actual {"n":8,"index":8,"sum":28,"adds":8,"path":["body","body","body","body","body","body","body","body","stop"],"wrong":false,"pc":"1001c","sourceSHA256":"37e9b5a07a1a9ff464aeb9828628e21fa61f46f23ca63bc393c92c22c0c93c18","elfSHA256":"e3af57f26477e063138a799518374f34aab204cbbf51c355cb5adc0d9704ad2e"}
+IV4.5 actual {"n":0,"index":1,"sum":0,"adds":1,"path":["body","stop"],"wrong":true,"pc":"1001c","sourceSHA256":"123eab67f7f571a3b98b4aa819f14a1580f311016e589366302b48a305028d99","elfSHA256":"78cd2d0569b4fb7bd866a9563cfbb24c6338e37978f4643ab0209b668cecd92f"}
+IV4.5 actual {"n":0,"index":0,"sum":0,"adds":0,"path":["stop"],"wrong":false,"pc":"1001c","sourceSHA256":"7dd987f52764414a54b9bffc81f023f77cab90ddb28e0e706a964b118c11c969","elfSHA256":"c31a59e2ce47873f3d2831047d49d2cada093c300e3fb6a6d4901609cf26c5fa"}
+IV4.5 actual {"n":5,"index":6,"sum":15,"adds":6,"path":["body","body","body","body","body","body","stop"],"wrong":true,"pc":"1001c","sourceSHA256":"c9266550414aa968fd7cfc9b5f178175acac2c11b311dfe1e29d055246a62abd","elfSHA256":"cb0ec5e7775d9d2c033c474364e309f0fe76477947ce90ae4855e90d8b5c6430"}
+IV4.5 actual {"n":5,"index":5,"sum":10,"adds":5,"path":["body","body","body","body","body","stop"],"wrong":false,"pc":"1001c","sourceSHA256":"5cc179b28d7234c525929a2861466438cbaa9f80ae905a5e453085aca3397aff","elfSHA256":"ea13a1465fb52174e7e5898db45be68fa4cce7321e978491394acf907704aef7"}
+✔ IV 4.5 exact exclusive old count cases and inclusive wrong/recovery actual traces (19570.691033ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19899.963655
