@@ -8,3 +8,8 @@
 .reference-workbench:has(.project-reference-observation)[data-reference-shell="step"]:not([data-reference-paused="true"]):not([data-tools-open="true"]) #step{display:none!important}
 .reference-workbench:has(.project-reference-observation)[data-reference-shell="step"][data-reference-paused="true"]:not([data-tools-open="true"]) #debug{display:none!important}
 @media(max-width:600px){.reference-workbench:has(.project-reference-observation) #project-language{display:none}.reference-workbench:has(.project-reference-observation) .panel-heading{gap:4px}.project-file-control select{max-width:130px}}
+
+/* Wide existing case tables remain an explicitly scrollable region, never
+   widen the lesson or displace the adjacent code/action/result composition. */
+.project-case-region{max-width:100%;overflow:auto}
+.project-case-region .chapter-cases{width:max-content;min-width:100%}

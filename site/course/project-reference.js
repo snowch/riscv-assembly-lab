@@ -1,7 +1,9 @@
 // Copyright © 2026 Christopher Snow
 import { renderLiveStepSummary } from "./live-step-summary.js";
+const unsigned = value => value == null ? "unavailable" : BigInt.asUintN(64,BigInt(value)).toString();
 const signed = value => value == null ? "unavailable" : BigInt.asIntN(64,BigInt(value)).toString();
 const hex = value => value == null ? "unavailable" : "0x"+BigInt(value).toString(16).padStart(16,"0");
+const savedNames=Array.from({length:12},(_,i)=>"s"+i);
 const same = (a,b) => a!=null&&b!=null&&BigInt(a)===BigInt(b);
 export function createProjectCallTracker(boundaries) {
   const frames=[], rows=[];let lastPause=null;
@@ -12,13 +14,15 @@ export function createProjectCallTracker(boundaries) {
       const r=event.state.registers,pc=event.pc;
       const top=frames.at(-1);
       if(top&&same(top.returnPC,pc)){
-        frames.pop();rows.push({kind:"return",name:top.name,pc,a0:r.a0,sp:r.sp,entrySp:top.sp});
+        frames.pop();const savedPresent=savedNames.every(n=>r[n]!=null&&top.saved[n]!=null);
+        rows.push({kind:"return",name:top.name,pc,a0:r.a0,a1:r.a1,a2:r.a2,sp:r.sp,entrySp:top.sp,
+          savedMatch:savedPresent?savedNames.every(n=>same(r[n],top.saved[n])):null});
       }
       const entry=build.symbols.find(s=>boundaries.includes(s.name)&&same(s.address,pc));
       // Only a real linked function entry and actual observed ra can establish
       // a return target. Never guess a C prologue, a call offset or source line.
       if(entry&&build.disassembly.some(i=>same(i.address,r.ra))){
-        const frame={kind:"entry",name:entry.name,pc,returnPC:r.ra,a0:r.a0,a1:r.a1,sp:r.sp};
+        const frame={kind:"entry",name:entry.name,pc,returnPC:r.ra,a0:r.a0,a1:r.a1,a2:r.a2,sp:r.sp,saved:Object.fromEntries(savedNames.map(n=>[n,r[n]]))};
         frames.push(frame);rows.push(frame);
       }
     },
@@ -34,13 +38,19 @@ export function mountProjectReference(root,lesson){
  const set=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text;};
  return view=>{
   if(view.context.id!==lesson.id)return;
+  const cfg=lesson.projectDrafts?.[view.activity]??{};
   const valid=!view.stale&&view.build?.project&&view.badge!=="Error";
   $("project-artifacts").hidden=!valid;
   if(valid&&rendered!==view.build){
    rendered=view.build;
    const p=view.build.project;
    set("project-commands",p.commands.map(c=>c.tool+" "+c.args.join(" ")).join("\n"));
-   set("project-objects",p.objects.map(o=>o.name+" · "+o.bytes+" bytes\n"+o.symbols.map(s=>s.name+" · "+(s.section===0?"undefined":"defined, section "+s.section)).join("\n")).join("\n\n"));
+   const objects=p.objects.map(o=>o.name+" · "+o.bytes+" bytes\n"+o.symbols.map(s=>s.name+" · "+(s.section===0?"undefined":"defined, section "+s.section)).join("\n")).join("\n\n");
+   const labels=cfg.dataLabels?.map(name=>{
+     const symbol=p.dataSymbols?.find(s=>s.name===name);
+     return name+" · "+(symbol?hex(symbol.address):"unavailable");
+   });
+   set("project-objects",objects+(labels?.length?"\n\nCurrent linked data labels (addresses, not declared extent)\nProgram memory base · "+hex(view.build.data)+"\n"+labels.join("\n"):""));
    set("project-linker-script",p.linkerScript);
    set("project-disassembly",view.build.disassembly.map(i=>hex(i.address)+"  "+i.text).join("\n"));
   }else if(!valid){rendered=null;for(const id of ["project-commands","project-objects","project-linker-script","project-disassembly"])set(id,"");}
@@ -49,8 +59,11 @@ export function mountProjectReference(root,lesson){
   $("project-boundaries").hidden=!rows.length;
   $("project-boundary-rows").replaceChildren(...rows.map(r=>{
    const li=document.createElement("li");
-   li.textContent=r.kind==="entry"?r.name+" entry at "+hex(r.pc)+" · a0 = "+signed(r.a0)+" · a1 = "+signed(r.a1)+" · sp = "+hex(r.sp)+" · ra = "+hex(r.returnPC):
-    r.name+" actual return at "+hex(r.pc)+" · a0 = "+signed(r.a0)+" · sp = "+hex(r.sp)+(same(r.sp,r.entrySp)?" (matches entry SP)":" (differs from entry SP)");
+   const entryFields=cfg.entryRegistersByFunction?.[r.name]??cfg.entryRegisters??["a0","a1"],returnFields=cfg.returnRegistersByFunction?.[r.name]??cfg.returnRegisters??["a0"];
+   const readings=fields=>fields.map(n=>n+" = "+(cfg.unsignedBoundaryRegisters?.includes(n)?unsigned(r[n]):signed(r[n]))).join(" · ");
+   const saved=cfg.checkSaved&&r.kind==="return"?" · "+(r.savedMatch==null?"saved register comparison unavailable":r.savedMatch?"s0–s11 match entry":"saved registers differ from entry"):"";
+   li.textContent=r.kind==="entry"?r.name+" entry at "+hex(r.pc)+(entryFields.length?" · "+readings(entryFields):"")+" · sp = "+hex(r.sp)+" · ra = "+hex(r.returnPC):
+    r.name+" actual return at "+hex(r.pc)+" · "+readings(returnFields)+" · sp = "+hex(r.sp)+(same(r.sp,r.entrySp)?" (matches entry SP)":" (differs from entry SP)")+saved;
    return li;
   }));
   $("project-result").hidden=!current;
@@ -61,9 +74,11 @@ export function mountProjectReference(root,lesson){
   const r=view.state.registers,checkpoint=view.build.symbols.find(s=>s.name==="inspect_result");
   const atResult=checkpoint&&same(checkpoint.address,view.pc);
   const latest=rows.at(-1),entry=latest&&same(latest.pc,view.pc)&&latest.kind==="entry",returned=latest&&same(latest.pc,view.pc)&&latest.kind==="return";
-  const destination=atResult?"Actual s1 = "+signed(r.s1)+(same(view.state.initial?.sp,r.sp)?" · sp matches actual entry":" · compare entry/current sp"):
-   entry?"Actual "+latest.name+" entry · a0 = "+signed(r.a0)+" · a1 = "+signed(r.a1):
-   returned?"Actual "+latest.name+" return · a0 = "+signed(r.a0):"Actual a0 = "+signed(r.a0)+" · a1 = "+signed(r.a1);
+  const boundaryReading=n=>cfg.unsignedBoundaryRegisters?.includes(n)?unsigned(r[n]):signed(r[n]);
+  const reading=n=>(cfg.unsignedResults?.includes(n)?(r[n]==null?"unavailable":BigInt.asUintN(64,BigInt(r[n])).toString()):signed(r[n]));
+  const destination=atResult?"Actual "+(cfg.results??["s1"]).map(n=>n+" = "+reading(n)).join(" · ")+(same(view.state.initial?.sp,r.sp)?" · sp matches actual entry":" · compare entry/current sp"):
+   entry?"Actual "+latest.name+" entry"+(cfg.entryRegistersByFunction?.[latest.name]??cfg.entryRegisters??["a0","a1"]).map(n=>" · "+n+" = "+boundaryReading(n)).join(""):
+   returned?"Actual "+latest.name+" return · "+(cfg.returnRegistersByFunction?.[latest.name]??cfg.returnRegisters??["a0"]).map(n=>n+" = "+boundaryReading(n)).join(" · "):"Actual a0 = "+signed(r.a0)+" · a1 = "+signed(r.a1);
   set("project-result",destination+" · current sp "+hex(r.sp));set("project-observation-status",atResult?"Paused at actual inspect_result.":"Paused at actual linked instruction.");
   renderLiveStepSummary({current:"Paused at "+(atResult?"inspect_result · ":"")+hex(view.pc),inputs:"",last:"",destination,interpretation:null});
  };

@@ -77,11 +77,11 @@ export function createWorkbench(
   let session = null;
   const tabDrafts = new Map();
   const independentEditorStates = new Map();
-  const attemptKey = `riscv-assembly-lab:${independentProgramId}:attempted:v1`;
+  const attemptKey = `riscv-assembly-lab:${initialContext.projectAttemptGatedReference?initialContext.id:independentProgramId}:attempted:v1`;
   let independentAttempted = false;
-  if (initialContext.id === independentProgramId) {
+  if (initialContext.id === independentProgramId || initialContext.projectAttemptGatedReference) {
     try { independentAttempted = localStorage.getItem(attemptKey) === "1"; } catch {}
-    $("broken-sum-task").textContent = initialContext.debugTask;
+    if(initialContext.id === independentProgramId) $("broken-sum-task").textContent = initialContext.debugTask;
   }
   // Stage B: only the actual complete Hello output configuration gets these
   // policies. All other generated lessons and independent projects keep
@@ -212,8 +212,17 @@ export function createWorkbench(
       cases.hidden = !draft?.cases || Boolean(activeObjective());
       cases.textContent = draft?.cases && !activeObjective() ? (draft.caseColumns?.length>2 ? "Use the fresh cases in the activity table below. Run to result and compare the actual readings." : "Fresh cases (input t0 → expected t2): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case.") : "";
     }
+    if($("project-reference-availability"))$("project-reference-availability").hidden=independentAttempted;
     for (const button of document.querySelectorAll("[data-chapter-draft]"))
-      button.disabled = button.dataset.chapterDraft === activity;
+      button.disabled = button.dataset.chapterDraft === activity || (lesson.projectAttemptGatedReference===button.dataset.chapterDraft&&!independentAttempted);
+  }
+  function recordProjectAttempt(event){
+    if(!lesson.projectAttemptGatedReference||activity!=="explore"||independentAttempted||builtFingerprint!==fingerprint())return;
+    const checkpoint=linkedInstruction(builtInfo,resultCheckpoint());
+    if(!checkpoint||BigInt(event.pc)!==BigInt(checkpoint.address))return;
+    independentAttempted=true;
+    try{localStorage.setItem(attemptKey,"1");}catch{}
+    updateChapterDraft();
   }
   function recordIndependentAttempt() {
     if (!isIndependent() || activity !== "explore" || independentAttempted || !builtSource?.trim()) return;
@@ -979,6 +988,7 @@ export function createWorkbench(
       const target=resultRun?linkedInstruction(builtInfo,resultCheckpoint()):null;
       const atResult=Boolean(target&&BigInt(event.pc)===BigInt(target.address));
       if(atResult)resultReached=true;
+      if(isProjectReference())recordProjectAttempt(event);
       if (event.complete) debugFinalState = event.state;
       showState(event.state, event.when);
       $("step-observations").hidden = false;
@@ -1560,7 +1570,7 @@ export function createWorkbench(
   function switchIndependentDraft(next) {
     const allowed = isIndependent() && independentAttempted || isChapterDraft() &&
       (next === "explore" || Object.hasOwn(lesson.chapterDrafts,next));
-    if (!allowed || next === activity) return;
+    if (!allowed || next === activity || (lesson.projectAttemptGatedReference===next&&!independentAttempted)) return;
     workbench.preservePosition(() => {
       cancelExecution();
       saveDraft();

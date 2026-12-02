@@ -103,6 +103,14 @@ export async function buildProject(input, assets, factories) {
     row.sourceLine = null; row.sourceFile = null;
   }
   const data = elf.symbols.get("lesson_data")?.value ?? segments.find(s => s.flags & 2)?.address ?? text[0].start;
+  // Linked data labels are address evidence only, never object extent or
+  // permission to read. Existing generic Debugger watches remain explicit.
+  const allSymbols=[...elf.tables.values()].flat().filter(s=>s.name);
+  const dataSymbols=allSymbols.filter(s=>{
+    const section=elf.sections[s.section];
+    return section?.type===1&&(section.flags&3)===3&&s.value>=section.address&&s.value<section.address+section.size&&
+      allSymbols.filter(other=>other.name===s.name).length===1;
+  }).map(s=>({name:s.name,address:s.value}));
   return {
     elf: bytes, objectBytes: objects.reduce((n, o) => n + o.bytes.length, 0),
     diagnostics: diagnostics.join("\n").trim(), program: source, lineOffset: 0,
@@ -110,7 +118,7 @@ export async function buildProject(input, assets, factories) {
     entry, end: 0, data, hasDataSymbol: elf.symbols.has("lesson_data"),
     symbols: textSymbols(elf, text), text, segments, ...linked,
     project: { entry: project.entry, files: project.files.map(f => f.name),
-      commands, objects: objects.map(o => objectMetadata(o.name, o.bytes)), linkedBytes: bytes.length,
+      commands, objects: objects.map(o => objectMetadata(o.name, o.bytes)), linkedBytes: bytes.length, dataSymbols,
       linkerScript: typeof assets.script==="string"?assets.script:new TextDecoder().decode(assets.script) },
   };
 }

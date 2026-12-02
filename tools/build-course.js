@@ -102,14 +102,15 @@ for (const id of ["leaf-call","argument-return-convention","stack-frame","nested
     if(previous==="#45 local reference preview\n")await rm(dir,{recursive:true,force:true});
   }
 }
-const projectReviewId="c-assembly-interoperability";
+for(const projectReviewId of ["c-assembly-interoperability","aggregate-layout-abi","stats-library"]){
 const projectReviewDir=new URL("lessons/"+projectReviewId+"/",root),projectReviewMarker=new URL(".local-project-review",projectReviewDir);
 if(process.argv.includes("--review-project")){
   const sourceDir=new URL("../content/chapter-5/",import.meta.url);
   const lesson=JSON.parse(await readFile(new URL(projectReviewId+".json",sourceDir),"utf8"));
   lesson.projectReference=true;lesson.foldSource=false;lesson.chapterResultLabel="inspect_result";
-  lesson.chapterExploreLabel="C calls assembly";
   lesson.projectDrafts={};lesson.chapterDrafts={};
+  if(projectReviewId==="c-assembly-interoperability"){
+  lesson.chapterExploreLabel="C calls assembly";
   const labels={a:"C calls assembly",b:"Assembly calls C"};
   for(const [id,project] of Object.entries(lesson.projects)){
     for(const exercise of [false,true]){
@@ -122,11 +123,61 @@ if(process.argv.includes("--review-project")){
         ...(exercise?{cases:lesson.projectCases.rows,caseColumns:lesson.projectCases.columns,caseInstructions:"Edit the actual inputs in start.s; edit the faulty function in its own source file. Run to result and compare s1.",hint:"The result should be twice the sum. Use the actual linked call observations."}:{})};
     }
   }
+  }else{
+    const project=lesson.projects.a,aggregate=projectReviewId==="aggregate-layout-abi";
+    lesson.chapterExploreLabel=aggregate?"Aggregate layout and ABI":"Your independent stats implementation";
+    const boundaries=aggregate?["record_score","record_layout","pair_shift","memset"]:["stats"];
+    const config={
+      boundaries,results:aggregate?["s1","s2","s3","s4"]:["s2","s3","s4","s1"],
+      returnRegisters:["a0"],
+      ...(aggregate?{returnRegistersByFunction:{pair_shift:["a0","a1"]},entryRegistersByFunction:{record_score:["a0"],record_layout:[],pair_shift:["a0","a1"]}}:{}),
+      entryRegisters:aggregate?["a0","a1","a2"]:["a0","a1","a2"],checkSaved:true,
+      dataLabels:aggregate?["record"]:["array","out1","out2","guard_left","guard_right"],
+    };
+    const addDraft=async(key,replacements,desc)=>{
+      const files=await Promise.all(project.files.map(async name=>({name,source:await readFile(new URL(project.folder+"/"+(replacements?.[name]??name),sourceDir),"utf8")})));
+      lesson.projectDrafts[key]={entry:project.entry,files,...config};
+      const starter=files.find(f=>f.name===project.entry).source;
+      if(key==="explore"){lesson.starter=starter;return;}
+      lesson.chapterDrafts[key]={starter,...desc};
+    };
+    await addDraft("explore",null);
+    const memoryCopy=aggregate?"Use the actual linked record address in Build artifacts. In Tools → Debugger, use Program memory base and the linked byte offset to inspect tag, reading and total at their declared widths.":"Use the actual linked output and guard addresses in Build artifacts. In Tools → Debugger, select Program memory base and eight-byte watches within each declared output/guard. Compare actual observations.";
+    if(aggregate){
+      await addDraft("repair-a",project.exerciseReplacements,{title:"Repair the aggregate project",task:lesson.experiment.task+" "+memoryCopy,
+        cases:lesson.projectCases.rows,caseColumns:lesson.projectCases.columns,caseInstructions:"Edit the five specified input declarations in start.s, then repair record.c. Run to result and compare actual s1–s4. "+memoryCopy,hint:lesson.experiment.hint});
+      for(const name of ["weighted","narrow"]){
+        const folder="followup-objectives/"+name+"/";
+        const spec=JSON.parse(await readFile(new URL(folder+"cases.json",sourceDir),"utf8"));
+        for(const repair of [false,true]){
+          const key=repair?name+"-repair":name;
+          const files=await Promise.all((repair?spec.repairFiles:spec.files).map(async f=>({name:f.path,source:await readFile(new URL(folder+f.sourceFile,sourceDir),"utf8")})));
+          const labels=name==="weighted"?["values"]:[];
+          lesson.projectDrafts[key]={entry:spec.entry,files,boundaries:[name],results:spec.results,unsignedResults:spec.results,
+            entryRegisters:["a0"],returnRegisters:["a0"],unsignedBoundaryRegisters:["a0"],checkSaved:true,dataLabels:labels};
+          lesson.chapterDrafts[key]={starter:files.find(f=>f.name===spec.entry).source,
+            title:(repair?"Repair · ":"")+(name==="weighted"?"Weighted unsigned array":"Narrowing to an unsigned byte"),
+            task:spec.copy+" "+(repair?spec.repairTask:spec.task)+" "+spec.contract,
+            cases:spec.cases,caseColumns:[...spec.inputs,...spec.results],
+            caseInstructions:"Edit the explicitly named inputs in stand-alone start.s, Run to result, compare actual unsigned s1, then use the existing linked instruction and actual call readings. "+(name==="weighted"?"Use linked values label and Program memory base for three eight-byte watches within the declared array.":""),
+            hint:spec.repairTask};
+        }
+      }
+    }else{
+      lesson.projectAttemptGatedReference="reference";
+      await addDraft("reference",project.referenceReplacements,{title:"Separate reference after your attempt",buttonLabel:"Open separate reference draft",
+        task:"Review this complete implementation after your own actual attempt. It is a separate draft. "+lesson.experiment.task+" "+memoryCopy,
+        cases:lesson.projectCases.rows,caseColumns:lesson.projectCases.columns,caseInstructions:"Edit only the visible allocated array and in-range counts, Run to result and compare the actual output cells and guards. "+memoryCopy,hint:lesson.experiment.hint});
+      lesson.workedCases=undefined;
+    }
+    lesson.firstRun+=" "+memoryCopy;
+  }
   localCallStack.push(lesson);
   await mkdir(projectReviewDir,{recursive:true});await writeFile(projectReviewMarker,"#81 local project review\n");
 }else{
   const old=await readFile(projectReviewMarker,"utf8").catch(error=>{if(error.code==="ENOENT")return null;throw error;});
   if(old==="#81 local project review\n")await rm(projectReviewDir,{recursive:true,force:true});
+}
 }
 const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo, localCallStack);
 function objectiveOverview(lesson, markup) {

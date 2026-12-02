@@ -152,3 +152,154 @@ test("360px visible C repair target, direct keyboard and real result",async({pag
   await choose(p,"add.c",B["add.c"]);await fillSource(p,faulty);
  }
 });
+
+const aggregate=Object.fromEntries(await Promise.all(["start.s","record.c","memset.s"].map(async n=>[n,await file("aggregate-layout",n)])));
+const stats=Object.fromEntries(await Promise.all(["start.s","stats.s"].map(async n=>[n,await file("stats-library",n)])));
+const statsReference=await file("stats-library","stats-reference.s");
+async function openNew(p,id,key){await p.goto("/lessons/"+id+"/");await expect(picker(p)).toBeVisible();if(key)await selected(p,key).click();}
+async function runRegisters(p,expected){
+ const button=p.locator("#run");await button.scrollIntoViewIfNeeded();await button.press("Enter");await pause(p);
+ for(const [name,value] of Object.entries(expected))await expect(dest(p)).toContainText(name+" = "+value);
+ await expect(dest(p)).toContainText("sp matches actual entry");await expect(dest(p)).toBeInViewport({ratio:1});
+ const g=await p.evaluate(()=>{
+  const r=s=>document.querySelector(s).getBoundingClientRect(),e=r("#source-editor"),a=r(".build-toolbar"),o=r("[data-live-step=destination]"),live=r("#chapter-live-step");
+  return {gap:a.top-e.bottom,feedback:live.top-a.bottom,overflow:document.documentElement.scrollWidth-innerWidth,visible:Math.min(e.bottom,innerHeight)-Math.max(e.top,0),actionTop:a.top,actionBottom:a.bottom,destTop:o.top,destBottom:o.bottom,height:innerHeight};
+ });
+ expect(g.gap).toBe(0);expect(g.feedback).toBe(0);expect(g.overflow).toBe(0);expect(g.visible).toBeGreaterThanOrEqual(60);expect(g.actionTop).toBeGreaterThanOrEqual(0);expect(g.actionBottom).toBeLessThanOrEqual(g.height);expect(g.destBottom).toBeLessThanOrEqual(g.height);
+ return g;
+}
+async function currentLabels(p){
+ await details(p,"project-artifacts");const text=await p.locator("#project-objects").textContent();
+ const block=text.split("Current linked data labels (addresses, not declared extent)\n")[1];
+ expect(block).toBeTruthy();
+ return Object.fromEntries(block.trim().split("\n").map(row=>{const [name,address]=row.split(" · ");return [name,BigInt(address)];}));
+}
+async function watch(p,labels,name,offset,width,expected){
+ const {openTools}=await import("../browser/editor-helpers.js");await openTools(p,"debugger");
+ await p.locator("#debug-memory-base").selectOption("lesson_data");
+ const actualOffset=Number(labels[name]-labels["Program memory base"])+offset;
+ await p.locator("#debug-memory-offset").fill(String(actualOffset));await p.locator("#debug-memory-width").selectOption(String(width));
+ const card=p.locator("#debug-memory-watches .debug-watch-card").filter({hasText:"Program memory base + "+actualOffset+" · "+width});
+ if(!await card.count())await p.locator("#debug-memory-add").click();
+ await expect(card).toContainText("signed "+expected,{timeout:10000});
+ const text=await card.textContent();console.log("V_WATCH",JSON.stringify({name,offset,width,expected:String(expected),text}));
+}
+async function zipExact(p,expected){
+ const pending=p.waitForEvent("download");await p.locator("#download").click();const archive=await (await pending).path();
+ expect({...await readSourceZip(new Blob([await readFile(archive)]))}).toEqual(expected);return archive;
+}
+test("5.7 exact three-file project positive actual aggregate results, objects, call returns and record bytes",async({page:p},info)=>{
+ test.skip(info.project.name!=="desktop","one real ABI replay");test.setTimeout(180000);
+ await openNew(p,"aggregate-layout-abi");await expect(picker(p).locator("option")).toHaveText(Object.keys(aggregate));
+ await choose(p,"record.c",aggregate["record.c"]);await choose(p,"memset.s",aggregate["memset.s"]);
+ await runRegisters(p,{s1:95,s2:160408,s3:4,s4:8});
+ await details(p,"project-artifacts");const artifact=p.locator("#project-objects");
+ await expect(artifact).toContainText("record.o");await expect(artifact).toContainText("memset · undefined");await expect(artifact).toContainText("memset.o");await expect(artifact).toContainText("memset · defined");
+ await expect(p.locator("#project-commands")).toContainText("start.o record.o memset.o");
+ const labels=await currentLabels(p);
+ for(const [offset,width,value] of [[0,1,7],[0,4,7],[4,4,-12],[8,8,100]])await watch(p,labels,"record",offset,width,value);
+ await finish(p);await zipExact(p,aggregate);
+ await p.locator("#debug").click();await pause(p);
+ const observed=[];
+ for(let count=0;count<12;count++){
+   if((await dest(p).textContent()).includes("s1 = 95"))break;
+   await details(p,"project-boundaries");const row=await p.locator("#project-boundary-rows li").last().textContent();
+   observed.push(row);if(row.includes("actual return")){expect(row).toContain("matches entry SP");expect(row).toContain("s0–s11 match entry");}
+   await p.locator("#continue").click();await pause(p);
+ }
+ expect(observed.some(r=>r.includes("pair_shift entry")&&r.includes("a0 = 3")&&r.includes("a1 = 9"))).toBeTruthy();
+ expect(observed.some(r=>r.includes("pair_shift actual return")&&r.includes("a0 = 4")&&r.includes("a1 = 8"))).toBeTruthy();
+ expect(observed.some(r=>r.includes("memset entry"))).toBeTruthy();expect(observed.some(r=>r.includes("memset actual return"))).toBeTruthy();
+ console.log("V_AGGREGATE_BOUNDARIES",JSON.stringify(observed));await finish(p);
+});
+test("5.7 separate repaired project actual fresh results and exact archive",async({page:p},info)=>{
+ test.setTimeout(120000);await openNew(p,"aggregate-layout-abi","repair-a");
+ const wrong=await file("aggregate-layout","record-exercise.c");await choose(p,"record.c",wrong);
+ // Repair two arithmetic expressions in the visible C file; no hidden file.
+ await fillSource(p,aggregate["record.c"]);await choose(p,"start.s",aggregate["start.s"]);
+ const edited=aggregate["start.s"].replace(".byte 7",".byte 255").replace(".word -12",".word -2147483648").replace(".dword 100",".dword 10").replace("li a0,3","li a0,-4").replace("li a1,9","li a1,2");
+ await fillSource(p,edited);await choose(p,"record.c",aggregate["record.c"]);await runRegisters(p,{s1:-2147483383,s2:160408,s3:-3,s4:1});
+ await finish(p);const archive=await zipExact(p,{...aggregate,"start.s":edited});
+ await choose(p,"start.s",edited);await fillSource(p,aggregate["start.s"]);await p.locator("#project-import-input").setInputFiles(archive);
+ await expect(p.locator("#project-import-status")).toContainText("All project files imported");await expect(source(p)).toHaveValue(edited);
+ await runRegisters(p,{s1:-2147483383,s2:160408,s3:-3,s4:1});await finish(p);
+ console.log("V_AGGREGATE_FRESH",info.project.name);
+});
+test("5.8 actual attempt gates separate reference; real outputs and unchanged guards via current linked watches",async({page:p},info)=>{
+ test.skip(info.project.name!=="desktop","one full positive bounded watch proof");test.setTimeout(180000);
+ await openNew(p,"stats-library");await expect(selected(p,"reference")).toBeDisabled();await choose(p,"stats.s",stats["stats.s"]);
+ // Real TODO execution is an attempt, not success.
+ await runRegisters(p,{s2:0,s3:0,s4:0,s1:99});await expect(selected(p,"reference")).toBeEnabled();await finish(p);
+ await selected(p,"reference").click();await choose(p,"stats.s",statsReference);await runRegisters(p,{s2:16,s3:7,s4:0,s1:99});
+ const labels=await currentLabels(p);
+ for(const [name,offset,value] of [["out1",0,-3],["out1",8,12],["out1",16,1],["out2",0,7],["out2",8,7],["out2",16,1],["guard_left",0,0x1234],["guard_right",0,0x5678]])await watch(p,labels,name,offset,8,value);
+ await finish(p);await zipExact(p,{"start.s":stats["start.s"],"stats.s":statsReference});
+ const {openTools}=await import("../browser/editor-helpers.js");await openTools(p,"debugger");
+ await p.locator("#debug").click();await pause(p);const rows=[];
+ for(let i=0;i<4;i++){
+   await details(p,"project-boundaries");const row=await p.locator("#project-boundary-rows li").last().textContent();rows.push(row);
+   if(i%2)expect(row).toContain("s0–s11 match entry");
+   await p.locator("#continue").click();await pause(p);
+ }
+ expect(rows[0]).toContain("stats entry");expect(rows[0]).toContain("a1 = 4");expect(rows[2]).toContain("a1 = 1");
+ expect(rows[1]).toContain("a0 = 16");expect(rows[3]).toContain("a0 = 7");
+ expect(rows[1].match(/return at (0x[0-9a-f]+)/)[1]).not.toBe(rows[3].match(/return at (0x[0-9a-f]+)/)[1]);
+ await finish(p);console.log("V_STATS_BOUNDARIES",JSON.stringify(rows));
+ await p.locator('[data-chapter-draft="explore"]').first().click();await choose(p,"stats.s",stats["stats.s"]);
+});
+test("5.8 fresh actual zero and bounded positive count; retained separate draft and exact ZIP",async({page:p},info)=>{
+ test.setTimeout(120000);await openNew(p,"stats-library");await runRegisters(p,{s2:0,s3:0,s4:0,s1:99});await finish(p);
+ await selected(p,"reference").click();await choose(p,"start.s",stats["start.s"]);
+ const edited=stats["start.s"].replace("array: .dword 7,-3,12,0","array: .dword 9,8,7,6").replace("li a1,4","li a1,0").replace("li a1,1","li a1,4");
+ await fillSource(p,edited);await choose(p,"stats.s",statsReference);await runRegisters(p,{s2:0,s3:30,s4:0,s1:99});
+ const labels=await currentLabels(p);
+ for(const [name,offset,value] of [["out1",0,0],["out1",8,0],["out1",16,0],["out2",0,6],["out2",8,9],["out2",16,1],["guard_left",0,0x1234],["guard_right",0,0x5678]])await watch(p,labels,name,offset,8,value);
+ await finish(p);await zipExact(p,{"start.s":edited,"stats.s":statsReference});
+ console.log("V_STATS_FRESH",info.project.name);
+});
+test("5.7 360px aggregate C repair expressions fit and real keyboard edits recover",async({page:p},info)=>{
+ test.skip(info.project.name!=="desktop","explicit viewport themes");test.setTimeout(180000);
+ const original=await file("aggregate-layout","record-exercise.c");
+ async function changeLine(from,to,theme){
+   const line=p.locator(".cm-line").filter({hasText:from});await expect(line).toHaveCount(1);await line.scrollIntoViewIfNeeded();
+   const g=await line.evaluate(el=>{
+     const scroller=el.closest(".cm-scroller"),editor=scroller.getBoundingClientRect(),range=document.createRange();range.selectNodeContents(el);const text=range.getBoundingClientRect();
+     return {text:el.textContent,scrollLeft:scroller.scrollLeft,left:text.left,right:text.right,top:text.top,bottom:text.bottom,editorLeft:editor.left,editorRight:editor.right,editorTop:editor.top,editorBottom:editor.bottom,width:innerWidth};
+   });
+   expect(g.scrollLeft).toBe(0);expect(g.left).toBeGreaterThanOrEqual(g.editorLeft);expect(g.right).toBeLessThanOrEqual(Math.min(g.editorRight,g.width));expect(g.top).toBeGreaterThanOrEqual(Math.max(0,g.editorTop));expect(g.bottom).toBeLessThanOrEqual(g.editorBottom);
+   console.log("V_AGGREGATE_C_RANGE",JSON.stringify({theme,...g}));
+   await p.screenshot({path:".artifacts/aggregate-"+theme+"-"+(from.includes("reading")?"score":"pair")+".png"});
+   await line.click();await p.keyboard.press("End");await p.keyboard.press("Home");await p.keyboard.press("Home");await p.keyboard.press("Shift+End");
+   await p.keyboard.insertText(to);
+ }
+ for(const theme of ["light","dark"]){
+   await p.setViewportSize({width:360,height:800});await openNew(p,"aggregate-layout-abi","repair-a");await setTheme(p,theme);
+   await choose(p,"record.c",original);
+   await runRegisters(p,{s1:119,s2:160408,s3:4,s4:10});await finish(p);
+   await changeLine("- r->reading","        + r->reading",theme);
+   await changeLine("p.y+1","        p.y-1",theme);
+   await expect(source(p)).toHaveValue(aggregate["record.c"]);
+   const g=await runRegisters(p,{s1:95,s2:160408,s3:4,s4:8});console.log("V_AGGREGATE_DIRECT",JSON.stringify({theme,geometry:g}));
+   await p.screenshot({path:".artifacts/aggregate-"+theme+"-corrected.png"});await finish(p);
+   await zipExact(p,aggregate);await fillSource(p,original);
+ }
+});
+test("5.7 approved secondary weighted and narrowing exact complete files, actual unsigned values",async({page:p},info)=>{
+ test.skip(info.project.name!=="desktop","one scoped replay");test.setTimeout(180000);
+ const secondary=async(id,name)=>file("followup-objectives/"+id,name);
+ await openNew(p,"aggregate-layout-abi","weighted");
+ const weighted={"start.s":await secondary("weighted","start.s"),"weighted.c":await secondary("weighted","weighted.c")};
+ await choose(p,"weighted.c",weighted["weighted.c"]);await runRegisters(p,{s1:20});
+ const labels=await currentLabels(p);for(const [i,v] of [2,3,4].entries())await watch(p,labels,"values",8*i,8,v);
+ await finish(p);await zipExact(p,weighted);
+ await selected(p,"weighted-repair").click();await choose(p,"weighted.c",await secondary("weighted","weighted-exercise.c"));
+ await fillSource(p,weighted["weighted.c"]);await choose(p,"start.s",weighted["start.s"]);
+ const edited=weighted["start.s"].replace(".dword 2",".dword 0").replace(".dword 3",".dword 0").replace(".dword 4",".dword 0x8000000000000000");
+ await fillSource(p,edited);await runRegisters(p,{s1:"9223372036854775808"});await finish(p);await zipExact(p,{...weighted,"start.s":edited});
+ await selected(p,"narrow").click();const narrow={"start.s":await secondary("narrow","start.s"),"narrow.c":await secondary("narrow","narrow.c")};
+ await choose(p,"narrow.c",narrow["narrow.c"]);await runRegisters(p,{s1:0});await finish(p);
+ await selected(p,"narrow-repair").click();await choose(p,"narrow.c",await secondary("narrow","narrow-exercise.c"));await fillSource(p,narrow["narrow.c"]);
+ await choose(p,"start.s",narrow["start.s"]);const high=narrow["start.s"].replace("li a0,256","li a0,0xffffffffffffffff");await fillSource(p,high);
+ await runRegisters(p,{s1:255});await finish(p);await zipExact(p,{...narrow,"start.s":high});
+ console.log("V_WEIGHTED_NARROW","actual unsigned results and exact archives");
+});
