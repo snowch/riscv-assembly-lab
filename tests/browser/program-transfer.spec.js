@@ -309,3 +309,234 @@ test("transfer uses compact course navigation and downloads the actual complete 
     }
   }
 });
+
+async function openEditedTransfer(page) {
+  await page.goto(route);
+  const sourceDownload = page.waitForEvent("download");
+  await page.getByRole("link", {name: "Download the reference source"}).click();
+  const sourceBytes = await readFile(await (await sourceDownload).path());
+  expect(sourceBytes.toString()).toBe(reference);
+  await page.goto("/playground/");
+  await importFile(page, "sum.s", sourceBytes);
+  await page.getByRole("button", {name: "Open imported project"}).click();
+  await expect(page.locator("#source")).toHaveValue(reference);
+  await fillSource(page, edited);
+}
+
+const playgroundSummary = ".phone-observation";
+const playgroundResult = "#phone-observation-registers .observation-result > span";
+const toolsToggle = "#workspace-tools-toggle";
+
+async function playgroundGeometry(page) {
+  return page.evaluate(() => {
+    const box = selector => document.querySelector(selector).getBoundingClientRect();
+    const editor = box("#source-editor"), toolbar = box(".build-toolbar");
+    const summary = box(".phone-observation"), pane = box(".editor-panel");
+    const action = document.querySelector(".run-actions .primary");
+    const inside = bounds => bounds.left >= -1 && bounds.right <= innerWidth + 1
+      && bounds.top >= -1 && bounds.bottom <= innerHeight + 1;
+    return {
+      action: action.id,
+      actionVisible: inside(action.getBoundingClientRect()),
+      feedbackVisible: inside(summary),
+      editorVisiblePixels: Math.max(0, Math.min(editor.bottom, innerHeight) - Math.max(editor.top, 0)),
+      editorHeight: Math.round(editor.height),
+      editorHeader: Math.round(box(".editor-panel .panel-heading").height),
+      actionGap: toolbar.top - editor.bottom,
+      feedbackGap: innerWidth <= 950 ? summary.top - toolbar.bottom : summary.left - pane.right,
+      overflow: document.documentElement.scrollWidth - innerWidth,
+    };
+  });
+}
+
+for (const [width, height] of [[360, 800], [768, 1024], [1024, 900], [1440, 1000]]) {
+  for (const theme of ["light", "dark"]) {
+    test(`Playground reference runs the imported sum at ${width} ${theme}`, async ({page}, info) => {
+      test.skip(info.project.name !== "desktop", "Explicit viewport/theme matrix");
+      test.setTimeout(90000);
+      await page.setViewportSize({width, height});
+      await openEditedTransfer(page);
+      await setTheme(page, theme);
+      const resultLine = edited.split("\n").indexOf("inspect_result:") + 2;
+      await page.locator(`[data-breakpoint-line="${resultLine}"]`).click();
+      if (await page.locator(toolsToggle).getAttribute("aria-expanded") === "true")
+        await page.locator(toolsToggle).click();
+      await expect(page.locator("#workspace-tools-dock")).toBeHidden();
+      await expect(page.locator(".build-toolbar")).toHaveCount(1);
+      await expect(page.locator(".run-actions .primary")).toHaveCount(1);
+      await page.locator("#debug").evaluate(node => node.scrollIntoView({block: "nearest"}));
+      const checkpoint = `${width}-${theme}`;
+      const before = await playgroundGeometry(page);
+      await page.screenshot({path: `.artifacts/playground-reference-${checkpoint}-before.png`});
+      if (theme === "dark") await page.locator("#debug").press("Enter");
+      else await page.locator("#debug").click();
+      await expect(page.locator("#state-badge")).toHaveText("Paused", {timeout: 45000});
+      await expect(page.locator(playgroundResult)).toHaveText("15");
+      await expect(page.locator("#phone-observation-next")).toContainText(/Next: (?:li|addi)\s+a0/);
+      await expect(page.locator("#workspace-tools-dock")).toBeHidden();
+      await expect(page.locator(".run-actions .primary")).toHaveCount(1);
+      await expect.poll(async () => {
+        const geometry = await playgroundGeometry(page);
+        return geometry.actionVisible && geometry.feedbackVisible && geometry.editorVisiblePixels >= 48;
+      }).toBe(true);
+      const result = await playgroundGeometry(page);
+      expect(before.action).toBe("run");
+      expect(result.action).toBe("step");
+      for (const geometry of [before, result]) {
+        expect(geometry.editorHeight).toBeGreaterThanOrEqual(220);
+        expect(geometry.editorHeader).toBeLessThanOrEqual(56);
+        expect(geometry.overflow).toBe(0);
+        expect(geometry.actionGap).toBeGreaterThanOrEqual(0);
+        expect(geometry.actionGap).toBeLessThanOrEqual(16);
+        expect(geometry.feedbackGap).toBeGreaterThanOrEqual(0);
+        expect(geometry.feedbackGap).toBeLessThanOrEqual(16);
+      }
+      console.log("PLAYGROUND_REFERENCE", JSON.stringify({checkpoint, before, result}));
+      await page.screenshot({path: `.artifacts/playground-reference-${checkpoint}-actual.png`});
+      const pcBefore = await page.locator("#phone-observation-next").textContent();
+      await page.locator("#step").click();
+      await expect(page.locator("#state-badge")).toHaveText("Paused", {timeout: 45000});
+      await expect(page.locator("#phone-observation-next")).not.toHaveText(pcBefore);
+      await expect(page.locator(playgroundResult)).toHaveText("15");
+      await page.locator("#continue").click();
+      await expect(page.locator("#state-badge")).toHaveText("Finished", {timeout: 45000});
+      await expect(page.locator(playgroundSummary)).toContainText("not exit register values");
+    });
+  }
+}
+
+test("Playground reference labels stale state and exposes current build errors without opening Tools", async ({page}, info) => {
+  test.skip(info.project.name !== "desktop", "Same execution and error behavior in the viewport matrix");
+  test.setTimeout(120000);
+  await openEditedTransfer(page);
+  const resultLine = edited.split("\n").indexOf("inspect_result:") + 2;
+  await page.locator(`[data-breakpoint-line="${resultLine}"]`).click();
+  if (await page.locator(toolsToggle).getAttribute("aria-expanded") === "true")
+    await page.locator(toolsToggle).click();
+  await page.locator("#debug").click();
+  await expect(page.locator("#state-badge")).toHaveText("Paused", {timeout: 45000});
+  await expect(page.locator(playgroundResult)).toHaveText("15");
+  await fillSource(page, edited.replace("addi t0, x0, 4", "addi t0, x0, 5"));
+  await expect(page.locator("#snapshot-note")).toBeVisible();
+  await expect(page.locator("#state-badge")).toHaveText("Stopped", {timeout: 45000});
+  await expect(page.locator(playgroundResult)).toHaveText("—");
+  await expect(page.locator("#phone-observation-moment")).toHaveText("Source changed. Run again to observe the current program.");
+  await page.screenshot({path:".artifacts/playground-correction-stale.png"});
+  await fillSource(page, ".invalid_directive\n" + edited);
+  await page.locator("#run").click();
+  await expect(page.locator("#state-badge")).toHaveText("Error", {timeout: 45000});
+  await expect(page.locator("#workspace-tools-dock")).toBeHidden();
+  await expect(page.locator(playgroundSummary)).toContainText("No current result");
+  await expect(page.locator(playgroundResult)).toHaveText("—");
+  await page.screenshot({path:".artifacts/playground-correction-error.png"});
+  await page.getByRole("button", {name: "Build and execution messages"}).press("Enter");
+  await expect(page.locator("#diagnostic-lines")).toContainText("invalid_directive");
+  await expect(page.locator("#tab-diagnostics")).toBeFocused();
+  const diagnostic = page.locator(".diagnostic-link").first();
+  await expect(diagnostic).toBeVisible();
+  await diagnostic.press("Enter");
+  await expect(page.locator(".cm-content")).toBeFocused();
+  await page.screenshot({path:".artifacts/playground-correction-diagnostic-focus.png"});
+  await fillSource(page, edited);
+  if(await page.locator(toolsToggle).getAttribute("aria-expanded")==="true") await page.locator(toolsToggle).click();
+  await page.locator("#run").click();
+  await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+  await actions(page);
+  const file = page.waitForEvent("download");
+  await page.locator("#export-project").click();
+  const exported = JSON.parse(await readFile(await (await file).path(), "utf8"));
+  expect(exported.kind).toBe("program");
+  expect(exported.source).toBe(edited);
+  await page.reload();
+  await expect(page.locator("#source")).toHaveValue(edited);
+  await expect(page.locator("#workspace-tools-dock")).toBeHidden();
+});
+
+test.describe("Playground preparation cancellation", () => {
+  // Route the real assembler download through Playwright, outside offline-cache handling.
+  test.use({serviceWorkers: "block"});
+  test("Playground reference cancels preparation and previews only current complete-program stdout", async ({page, context}, info) => {
+    test.skip(info.project.name !== "desktop", "The same cancellation path serves both layouts");
+    test.setTimeout(90000);
+    await page.addInitScript(() => { window.SharedWorker = undefined; });
+    const request = Promise.withResolvers(), release = Promise.withResolvers();
+    await context.route("**/as-new.wasm", async route => {
+      request.resolve();
+      await release.promise;
+      await route.continue().catch(() => {});
+    });
+    await page.goto("/playground/");
+    const hello = await readFile(new URL("../../site/hello.s", import.meta.url), "utf8");
+    await importFile(page, "hello.s", Buffer.from(hello));
+    await page.getByRole("button", {name: "Open imported project"}).click();
+    if (await page.locator(toolsToggle).getAttribute("aria-expanded") === "true")
+      await page.locator(toolsToggle).click();
+    await page.locator("#run").click();
+    try {
+      await request.promise;
+      await page.locator("#stop").click();
+      await expect(page.locator("#state-badge")).toHaveText("Stopped");
+      await expect(page.locator("#playground-output-preview")).toBeHidden();
+      await expect(page.locator("#source")).toHaveValue(hello);
+    } finally {
+      release.resolve();
+    }
+    await page.locator("#run").click();
+    await expect(page.locator("#state-badge")).toHaveText("Finished", {timeout: 45000});
+    await expect(page.locator("#playground-output-preview")).toHaveJSProperty("textContent", "Hello, RISC-V!\n");
+    await expect(page.locator("#workspace-tools-dock")).toBeHidden();
+    await fillSource(page, hello.replace("Hello, RISC-V!", "New playground output"));
+    await expect(page.locator("#playground-output-preview")).toBeHidden();
+    await page.locator("#run").click();
+    await expect(page.locator("#state-badge")).toHaveText("Finished", {timeout: 45000});
+    await expect(page.locator("#playground-output-preview")).toHaveJSProperty("textContent", "New playground output\n");
+  });
+});
+
+
+// The scope follows the complete project, not the shared workbench or the
+// entire standalone route. A genuine distant jump must scroll the editor
+// only on the second Step, when the first paused result is already visible.
+test("complete Playground stepping preserves outer scroll and scope across project switches",async({page},info)=>{
+  test.setTimeout(120000);
+  await page.goto("/playground/");
+  await expect(page.locator("#workbench")).not.toHaveClass(/playground-reference/);
+  const source=".option norvc\n.text\n.globl _start\n_start:\n    j last\n"+"    addi t0,t0,1\n".repeat(70)+"last:\n    addi t1,t1,1\n    li a0,0\n    li a7,2\n    ecall\n";
+  await importFile(page,"distant.s",Buffer.from(source));
+  await page.locator("#import-project-name").fill("Distant source");
+  await page.getByRole("button",{name:"Open imported project"}).click();
+  await expect(page.locator("#workbench")).toHaveClass(/playground-reference/);
+  if(await page.locator(toolsToggle).getAttribute("aria-expanded")==="true") await page.locator(toolsToggle).click();
+  await page.locator("#step").click();
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+  await expect.poll(async()=>{
+    const geometry=await playgroundGeometry(page);
+    return geometry.actionVisible&&geometry.feedbackVisible;
+  }).toBe(true);
+  const initial=await page.evaluate(()=>scrollY);
+  await page.locator("#step").press("Enter");
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+  await expect.poll(()=>page.locator(".cm-scroller").evaluate(el=>el.scrollTop)).toBeGreaterThan(100);
+  await expect(page.locator("#step-location")).toContainText("source line 77");
+  expect(await page.evaluate(()=>scrollY)).toBe(initial);
+  await expect(page.locator("#step")).toBeFocused();
+  await expect(page.locator("#workspace-tools-dock")).toBeHidden();
+  console.log("PLAYGROUND_DISTANT",JSON.stringify({project:info.project.name,outerBefore:initial,outerAfter:await page.evaluate(()=>scrollY),editorScroll:await page.locator(".cm-scroller").evaluate(el=>el.scrollTop)}));
+  await page.screenshot({path:".artifacts/playground-distant-"+info.project.name+".png"});
+  await page.locator("#step").press("Enter");
+  await expect(page.locator("#phone-observation-next")).toContainText(/Next: (?:li|addi)/);
+  await expect(page.locator("#step")).toBeFocused();
+  expect(await page.evaluate(()=>scrollY)).toBe(initial);
+  await page.locator("#stop").click();
+  await expect(page.locator("#phone-observation-moment")).toContainText("Run stopped");
+  await actions(page);
+  await page.locator("#project-picker").selectOption({label:"Register addition"});
+  await expect(page.locator("#workbench")).not.toHaveClass(/playground-reference/);
+  await expect(page.locator("#state-badge")).toBeVisible();
+  await actions(page);
+  await page.locator("#project-picker").selectOption({label:"Distant source"});
+  await expect(page.locator("#workbench")).toHaveClass(/playground-reference/);
+  await expect(page.locator("#source")).toHaveValue(source);
+  await expect(page.locator(".build-toolbar")).toHaveCount(1);
+  await expect(page.locator(".run-actions .primary")).toHaveCount(1);
+});

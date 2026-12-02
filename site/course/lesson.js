@@ -1,3 +1,4 @@
+import { mountObjectiveFollowup } from "./objective-followup.js";
 import { mountBranchReference } from "./branch-observation.js";
 // Copyright © 2026 Christopher Snow
 import { createWorkbench } from "./workbench-controller.js";
@@ -52,6 +53,7 @@ const independentProgram = lesson.id === independentProgramId;
 const instructionLesson = independentProgram || ["source-to-machine", "focus-on-instructions"].includes(lesson.id);
 const programStructure = lesson.id === "program-structure";
 const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
+const objectiveObserver=mountObjectiveFollowup(document.getElementById("number-observation"),lesson);
 const branchObserver = lesson.branchReference ? mountBranchReference(document.getElementById("number-observation"), lesson) : null;
 const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
 const openingStep = lesson.referenceComposition && (machineLesson || instructionLesson || programStructure) ? createOpeningStepObserver(lesson.id) : null;
@@ -68,6 +70,7 @@ const controller = createWorkbench(lesson, {
     if (programStructure) renderProgramStructure(view);
     openingStep?.(view);
     renderAdd?.(view);
+    if (objectiveObserver(view)) return;
     if (branchObserver) branchObserver(view);
     else if (arithmeticObserver) arithmeticObserver(view);
     else if (lesson.numberReadings) renderNumberObservation(document.getElementById("number-observation"),view,lesson);
