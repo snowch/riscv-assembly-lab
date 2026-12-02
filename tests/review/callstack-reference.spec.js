@@ -4,7 +4,7 @@ import {readFile} from "node:fs/promises";
 import {fillSource,openTools} from "../browser/editor-helpers.js";
 import {setTheme} from "../browser/theme-control.js";
 const read=id=>readFile(new URL("../../content/chapter-5/"+id+".s",import.meta.url),"utf8");
-const leaf=await read("leaf-call"),stack=await read("stack-frame"),fault=await read("nested-call-repair"),sentinel=await read("argument-return-convention-sentinel");
+const leaf=await read("leaf-call"),stack=await read("stack-frame"),fault=await read("nested-call-repair"),reference=await read("nested-call-repair-reference"),sentinel=await read("argument-return-convention-sentinel");
 const route=id=>"/lessons/"+id+"/";
 const summary=p=>p.locator("#chapter-live-step");
 const hex=x=>"0x"+BigInt(x).toString(16).padStart(16,"0");
@@ -65,7 +65,7 @@ async function nestedTrace(p,sum,label){
  const afterRelease=await PC(p);await expand(p,"callstack-history");expect(await PC(p)).toBe(afterRelease);expect(await reg(p,"sp")).toBe(S);
  if(label){await p.locator("#callstack-history").scrollIntoViewIfNeeded();await p.screenshot({path:".artifacts/callstack-"+label+"-history.png"});}
  await step(p,"Last actual step: JALR return");expect(await PC(p)).toBe(R);
- await step(p,"Actual t2 = "+sum);await expect(val(p,"t2")).toHaveText(String(sum));expect(await reg(p,"sp")).toBe(S);
+ await step(p,"Actual t2 = "+sum);await expect(val(p,"t2")).toHaveText(String(sum));expect(await reg(p,"sp")).toBe(S);if(label)await visible(p);
  if(label)await p.screenshot({path:".artifacts/callstack-"+label+"-result.png"});return {C:String(C),R:String(R),I:String(I),S:String(S),geometry:g};
 }
 for(const [width,height] of [[360,800],[768,1024],[1024,900],[1440,1000]])for(const theme of ["light","dark"])for(const id of ["leaf-call","stack-frame"]){
@@ -74,8 +74,13 @@ for(const [width,height] of [[360,800],[768,1024],[1024,900],[1440,1000]])for(co
   await page.setViewportSize({width,height});await page.goto(route(id));await setTheme(page,theme);await page.evaluate(()=>scrollTo(0,0));
   const g=await geometry(page);expect(g.lines).toBeGreaterThanOrEqual(width===360?1:3);expect(g.header).toBeLessThanOrEqual(56);expect(g.editorHeight).toBeLessThanOrEqual(361);expect(g.overflow).toBe(0);expect(g.folds).toBe(0);expect(g.gap).toBe(0);
   const label=id+"-"+width+"-"+theme;await page.screenshot({path:".artifacts/callstack-"+label+"-initial.png"});
-  const [a,b]=id==="leaf-call"?(width===360?[7,5]:width===768?[3,8]:[-4,2]):[7,5];
-  const src=sourceFor(id==="leaf-call"?leaf:stack,a,b);await fillSource(page,src);
+  const [a,b]=id==="leaf-call"?(width===360?[3,8]:width===768?[-4,2]:[7,5]):(width===360?[3,8]:width===768?[-4,2]:width===1024?[7,5]:[0,9]);
+  const original=id==="leaf-call"?leaf:stack;
+  let src=sourceFor(original,a,b);
+  // Preserve the worked 7,5 case while making a real visible caller-site edit.
+  if(src===original)src=src.replace("    jal ra, ","    nop\n    jal ra, ");
+  expect(src).not.toBe(original);await fillSource(page,src);
+  await page.screenshot({path:".artifacts/callstack-"+label+"-edited.png"});
   const actual=id==="leaf-call"?await leafTrace(page,a+b,label):await nestedTrace(page,2*(a+b),label);
   console.log("CALLSTACK_VIEW",JSON.stringify({id,width,height,theme,initial:g,actual}));
  });
@@ -104,25 +109,37 @@ test("callstack missing save bounded and repaired distinct real callers",async({
  // Attempt the real return once, then bound the investigation without
  // assuming a precise failure PC or trap. The actual caller must not be reached.
  const returnPC=await PC(page);await page.locator("#step").click();
- await expect.poll(async()=>{const badge=await page.locator("#state-badge").textContent();if(["Error","Finished","No snapshot","Stopped"].includes(badge))return true;return await summary(page).isVisible()&&(await PC(page))!==returnPC;},{timeout:45000}).toBe(true);
+ await expect.poll(()=>page.evaluate(prior=>{
+  // Sample status and current PC atomically: the real observer clears while
+  // the worker runs, so two separate reads could race with terminal error.
+  const badge=document.querySelector("#state-badge").textContent;
+  const pc=document.querySelector("#callstack-pc").textContent.match(/0x[0-9a-f]+/);
+  if(["Error","Finished","No snapshot","Stopped"].includes(badge))return true;
+  return badge==="Paused"&&!document.querySelector("#chapter-live-step").hidden&&pc!==null&&BigInt(pc[0])!==BigInt(prior);
+ },String(returnPC)),{timeout:45000}).toBe(true);
  const outcome=await page.locator("#state-badge").textContent();
  if(outcome==="Paused"){expect(await PC(page)).not.toBe(expectedReturn);await page.locator("#stop").click();}
  await expect(summary(page)).toBeHidden();
  if(outcome==="Error"){await expect(page.locator("#workspace-tools-dock")).toBeVisible();await page.screenshot({path:".artifacts/callstack-"+info.project.name+"-missing-save-error.png"});}
  console.log("CALLSTACK_MISSING_SAVE",info.project.name,outcome,"expected caller",String(expectedReturn));
- const returns=new Set();
+ const returns=new Set();let lastRepaired;
  for(const [index,a,b,wanted] of [[0,0,9,18],[1,-4,2,-4],[2,13,13,52]]){
   const repaired=sourceFor(fault.replace("    nop\n","    sd ra, 8(sp)\n"),a,b)
     .replace("_start:\n","_start:\n    li s0, 99\n"+"    nop\n".repeat(index))
     .replace("    addi t2, a0, 0\n","    addi t2, a0, 0\n    mv t3, s0\n");
-  await fillSource(page,repaired);
+  lastRepaired=repaired;await fillSource(page,repaired);
   if(await page.locator("#workspace-tools-dock").isVisible())await page.getByRole("button",{name:"Tools",exact:true}).click();
   const actual=await nestedTrace(page,wanted);
   returns.add(actual.R);await step(page,"Actual t3 = 99");await expect(val(page,"s0")).toHaveText("99");
   if(index===2)await page.screenshot({path:".artifacts/callstack-"+info.project.name+"-repaired.png"});
   await page.locator("#continue").click();await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
  }
- expect(returns.size).toBe(3);console.log("CALLSTACK_REPAIRED",info.project.name,[...returns]);
+ expect(returns.size).toBe(3);
+ const download=page.waitForEvent("download");await page.locator("#download").click();expect(await readFile(await (await download).path(),"utf8")).toBe(lastRepaired);
+ await page.locator('#chapter-reference button[data-chapter-draft="reference"]').click();await expect(page.locator("#source")).toHaveValue(reference);
+ await nestedTrace(page,24);await page.locator("#continue").click();await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+ await page.locator('[data-chapter-draft="explore"]').first().click();await expect(page.locator("#source")).toHaveValue(lastRepaired);
+ console.log("CALLSTACK_REPAIRED",info.project.name,[...returns]);
 });
 test("callstack edited save clears stale, real error/recovery and saved offline",async({page,context},info)=>{
  test.skip(info.project.name!=="desktop","One saved release suffices");test.setTimeout(180000);
