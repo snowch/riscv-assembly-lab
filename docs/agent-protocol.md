@@ -148,5 +148,7 @@ changes invalidate it, and a linker-only option edit explicitly invalidates
 the previous linked result. Never infer source mapping from an object
 offset. C owns target qualification; A owns common project API/editor and
 catalogue; B owns authored chapter adapters. Local novel artifact reference
-review for 6.1/6.2 gates wider VI propagation. No alternate editor,
+review for 6.1/6.2 was independently accepted at 45c33f2 (7359768322); wider VI may reuse this pattern, subject to integrated exact-head review. No alternate editor,
 hidden linker, unqualified targets, or waiver of exact integrated CI.
+
+Build evidence for VI 6.8 is a separate current-fingerprint archive of actual captured object bytes, ELF, visible source/options, invocations and loaded tool hashes; source ZIP remains the only importable project. No binary is substituted into current execution.

@@ -240,7 +240,9 @@ test("completion and independent drafts survive navigation without forcing progr
     "li t0,8\nli t1,9\nadd t2,t0,t1",
   );
   await expect(page.locator("#lesson-complete")).toBeChecked();
-  await go(page, "signed-readings");
+  // Same still-active general legacy register view; the canonical signed
+  // lesson has its own actual state tests and the retired source/cases stay in the corpus.
+  await go(page, "addition-wraps");
   await openTools(page, "registers");
   await expect(page.locator("#reading")).toBeVisible();
   await expect(page.locator("#bit-view")).toBeVisible();

@@ -162,13 +162,14 @@ export async function inspectAssembledProject(handle) {
   const prepared = preparedProjects.get(handle);
   if (!prepared?.project.buildOptions)
     throw new Error("Assemble a current explicit project before inspecting its objects.");
-  const {project, objects, commands} = prepared;
+  const {project, objects, commands, assets} = prepared;
   prepared.inspection ??= Promise.all([
     Promise.all(project.files.map(async file => ({name: file.name, sha256: await sha256(file.source)}))),
     Promise.all(objects.map(relocatableMetadata)),
+    Promise.all([["GNU as",assets.as],["GNU ld",assets.ld],["GNU objdump",assets.objdump],["TinyCC",assets.compiler]].filter(([,bytes])=>bytes).map(async ([name,bytes])=>({name,sha256:await sha256(bytes)}))),
   ]);
-  const [files, metadata] = await prepared.inspection;
-  return structuredClone({files, buildOptions: project.buildOptions, objects: metadata, commands});
+  const [files, metadata, tools] = await prepared.inspection;
+  return structuredClone({files, buildOptions: project.buildOptions, objects: metadata, commands, tools});
 }
 export async function linkProject(handle, settings = {}) {
   const prepared = preparedProjects.get(handle);
@@ -210,7 +211,7 @@ export async function linkProject(handle, settings = {}) {
     throw new Error("The explicit script must select the linked _start as the ELF entry.");
   const source = ordered[0].source;
   const linked = await disassemble(bytes, source, source, factories.objdump, assets.objdump,
-    { id: "project-reference", kind: "program", language: "asm" }, elf);
+    { id: "project-reference", kind: "program", language: "asm", ...(project.buildOptions?{numberReadings:true}:{}) }, elf);
   // A project can be inspected by actual linked symbol/address. Until a
   // file-aware line-breakpoint design is accepted, never claim a source-line
   // mapping (especially C) or map a secondary file onto the active editor.
@@ -230,7 +231,7 @@ export async function linkProject(handle, settings = {}) {
   if (project.buildOptions) {
     const assembled = await inspectAssembledProject(handle);
     artifact = { files: assembled.files, buildOptions: {...assembled.buildOptions, linkerRelax},
-      objects: assembled.objects, elf: await executableMetadata(bytes, elf) };
+      objects: assembled.objects, tools: assembled.tools, elf: await executableMetadata(bytes, elf) };
   }
   return {
     elf: bytes, objectBytes: objects.reduce((n, o) => n + o.bytes.length, 0),
@@ -241,7 +242,7 @@ export async function linkProject(handle, settings = {}) {
     project: { entry: project.entry, files: project.files.map(f => f.name),
       commands, objects: objects.map(o => objectMetadata(o.name, o.bytes)), linkedBytes: bytes.length, dataSymbols,
       linkerScript: script,
-      ...(artifact ? {artifact} : {}) },
+      ...(artifact ? {artifact,...(objects.reduce((n,o)=>n+o.bytes.length,0)<=2*1024*1024?{artifactObjects:objects.map(o=>({name:o.name,bytes:o.bytes.slice()}))}:{})} : {}) },
   };
 }
 

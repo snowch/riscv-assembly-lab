@@ -24,7 +24,7 @@ import {
   diagnosticLocation,
 } from "./model.js";
 import { sourceZip } from "./zip.js";
-import { projectOptions, projectArchive, readProjectArchive, projectDiagnosticLocation } from "./project-workspace.js";
+import { projectOptions, projectArchive, projectEvidenceArchive, readProjectArchive, projectDiagnosticLocation } from "./project-workspace.js";
 import { createProjectCallTracker } from "./project-reference.js";
 import { createSourceEditor } from "./editor.js";
 import { setupWorkbench } from "./workspace.js";
@@ -216,7 +216,7 @@ export function createWorkbench(
 
   const fingerprint = () => JSON.stringify([isProjectReference()?projectSnapshot():source.value, activity, caseIndex]);
   function selectedBreakpoints(selection = debuggerPanel.getBreakpoints()) {
-    if(isProjectReference())return {symbols:[...projectDraft().boundaries,resultCheckpoint()],addresses:projectTracker?.addresses()??[]};
+    if(isProjectReference())return {symbols:[...(projectDraft().debugLabels??[]),...projectDraft().boundaries,resultCheckpoint()],addresses:[...(explicitOptions()?(selection.addresses??[]):[]),...(projectTracker?.addresses()??[])]};
     if ((isIndependent() && $("independent-breakpoint").checked) || (isChapterDraft() && $("chapter-breakpoint").checked))
       return { ...selection, symbols: [resultCheckpoint()] };
     const startBreakpoint=lesson.chapterDrafts?.[activity]?.startBreakpoint??lesson.chapterStartBreakpoint;
@@ -1842,6 +1842,11 @@ export function createWorkbench(
       builtInfo=builtFingerprint=builtSource=null;clearState();completeSource();controls();
       $("project-import-status").textContent="All project files imported. Undo restore can recover each previous file."+(buildOptions?" Build options imported; undo options restore is available.":"");
     }catch(error){$("project-import-status").textContent=error.message;}
+  });
+  $("project-download-evidence")?.addEventListener("click",()=>{
+    if(!isProjectReference()||!builtInfo?.project?.artifact||fingerprint()!==builtFingerprint)return;
+    try{download(projectEvidenceArchive(projectSnapshot(),builtInfo,lesson.toolchainPins),lesson.id+"-build-evidence.zip");}
+    catch(error){$("project-evidence-status").textContent=error.message;}
   });
   $("download-elf").addEventListener("click", () => {
     if (builtInfo?.elf && fingerprint() === builtFingerprint)

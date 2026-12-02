@@ -12,7 +12,7 @@ import { scratchMarkup, scratchPracticeMarkup, chapterSourceControls, numberObse
 import { addReferenceMarkup, addEncodingMarkup } from "./add-reference-markup.js";
 // Copyright © 2026 Christopher Snow
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
-import { loadPublishedLegacyLessons, chapterFourRetiredLessons, chapterFiveRetiredLessons, loadLessons, MODULES, REFERENCES } from "./course-data.js";
+import { loadPublishedLegacyLessons, retiredLessonIds, loadLessons, MODULES, REFERENCES } from "./course-data.js";
 import { writeReference } from "./reference-data.js";
 import {
   workbenchMarkup,
@@ -172,9 +172,9 @@ for(const [id,unit,cfg] of iv) {
     await rm(marker,{force:true});
   }
 }
-// No aliases or duplicate active routes. Only the ten explicitly mapped superseded
-// learner pages are removed; source/case records remain available as fixtures.
-for(const id of Object.keys({...chapterFourRetiredLessons,...chapterFiveRetiredLessons})) await rm(new URL("lessons/"+id+"/",root),{recursive:true,force:true});
+// No aliases or duplicate active routes. Mapped superseded learner pages
+// disappear from the current package; source/case records remain fixtures.
+for(const id of retiredLessonIds) await rm(new URL("lessons/"+id+"/",root),{recursive:true,force:true});
 await writeReference(lessons);
 const publishedModules=MODULES.filter(module=>lessons.some(lesson=>lesson.module===module.id));
 const chapterFive = [];
@@ -280,37 +280,63 @@ const projectReviewDir=new URL("lessons/"+projectReviewId+"/",root),projectRevie
   await mkdir(projectReviewDir,{recursive:true});await rm(projectReviewMarker,{force:true});
 }
 }
-// Bounded local 6.1/6.2 artifact reference; default release is unchanged
-// until independent composition acceptance. Every script is explicit source.
+// Chapter VI uses the independently approved common artifact reference.
+// All eight units activate together in the integrated chapter candidate.
 const chapterSix=[];
-for(const id of ["directives-sections-symbols","object-unresolved-symbols"]){
-  const dir=new URL("lessons/"+id+"/",root);
-  if(process.env.COURSE_CHAPTER6_PREVIEW!=="1"){
-    await rm(dir,{recursive:true,force:true});
-    continue;
-  }
+const viIds=["directives-sections-symbols","object-unresolved-symbols","pc-relative-relocations","linker-relaxation","elf-headers-segments","linker-scripts-placement","mixed-project-repair","rebuild-exported-source"];
+const viCue={
+ "directives-sections-symbols":"Assemble objects only. Find double_value in start.o (undefined) and double.o (defined). Then link and inspect the executable.",
+ "object-unresolved-symbols":"Assemble objects only. Find double_value in start.o (undefined) and double.o (defined). Then link. Change the call to double_missing; assemble again, then link. Assembly succeeds; linking fails.",
+ "pc-relative-relocations":"Assemble objects only; find the PC-relative high and low relocations. Link, compare actual anchor and item addresses, then debug and Step the two instructions.",
+ "linker-relaxation":"Assemble once, then link. Compare the actual call span. Change only Linker relaxation and link the captured objects again; compare the actual return and result.",
+ "elf-headers-segments":"Link and inspect the ELF entry, sections and load segments. Debug before the store; observe scratch bytes, then Step and compare.",
+ "linker-scripts-placement":"Link using the visible layout.ld. Inspect actual value and buffer addresses. Debug before the store, observe the buffer, then Step.",
+ "mixed-project-repair":"Assemble the three visible source files, then link. Run to result and debug the actual calls. Open the separate repair and C-loop/policy activities below.",
+ "rebuild-exported-source":"Assemble and link the complete project. Inspect actual artifacts, download the source/options and ELF, then reimport and Run to result."
+};
+for(const id of viIds){
   const sources=new URL("../content/chapter-6/",import.meta.url);
   const lesson=JSON.parse(await readFile(new URL(id+".json",sources),"utf8"));
   const script=await readFile(new URL("course/user.ld",root),"utf8");
   lesson.projectReference=true;lesson.foldSource=false;lesson.chapterResultLabel="inspect_result";
-  // Keep the authored explanation and detailed instructions unchanged, but
-  // use existing compact introduction plus progressive detail for the reference.
+  if(id==="rebuild-exported-source"){
+    const pins=JSON.parse(await readFile(new URL("../asset-manifest.json",import.meta.url),"utf8"));
+    lesson.toolchainPins=Object.fromEntries([["GNU as","site/vendor/binutils/as-new.wasm","GNU Binutils "+pins.binutils.version],["GNU ld","site/vendor/binutils/ld-new.wasm","GNU Binutils "+pins.binutils.version],["GNU objdump","site/vendor/binutils/objdump.wasm","GNU Binutils "+pins.binutils.version],["TinyCC","site/vendor/compiler/tcc.wasm","Pinned TinyCC source "+pins.compiler.commit]].map(([name,path,identity])=>[name,{sha256:pins.sha256[path],identity}]));
+    lesson.explanation.push("After Link, open Details — ELF hash and all records and download build evidence ZIP. It contains the exact current source/options, actual linked objects and ELF, loaded tool hashes and invocations. Use the source-only project ZIP to reimport. In a compatible GNU RISC-V toolchain, inspect the exported ELF with readelf -h -S -l and the exported objects with readelf -r; rebuild from the explicit files and linker script using the recorded options and compatible compiler. Compare actual sections/symbols and program behavior, not assumed binary identity across tool versions.");
+  }
   lesson.explanation=[...lesson.before,lesson.firstRun,...lesson.explanation];
-  lesson.before=[];
-  lesson.firstRun=id==="directives-sections-symbols"?"Assemble objects only. Find double_value in start.o (undefined) and double.o (defined). Then link and inspect the executable.":"Assemble objects only. Find double_value in start.o (undefined) and double.o (defined). Then link. Change the call to double_missing; assemble again, then link. Assembly succeeds; linking fails.";
+  lesson.before=[];lesson.firstRun=viCue[id];
   lesson.projectDrafts={};lesson.chapterDrafts={};
   for(const [projectId,spec] of Object.entries(lesson.projects)){
     for(const [draftKey,replacements] of [["explore",{}],...Object.entries(spec.drafts)]){
       const key=projectId==="a"?draftKey:projectId+(draftKey==="explore"?"":"-"+draftKey);
       const files=await Promise.all(spec.files.map(async name=>({name,source:await readFile(new URL(spec.folder+"/"+(replacements[name]??name),sources),"utf8")})));
-      files.push({name:"user.ld",source:script});
-      const buildOptions={...spec.options,linkerScript:"user.ld"};
-      lesson.projectDrafts[key]={entry:spec.entry,files,buildOptions,boundaries:[projectId==="triple"?"triple_value":"double_value"],dataLabels:["input","scratch"],results:["s1"]};
+      const linkerScript=files.find(f=>f.name.endsWith(".ld"))?.name??"user.ld";
+      if(!files.some(f=>f.name.endsWith(".ld")))files.push({name:linkerScript,source:script});
+      const {march,mabi,assemblerRelax,linkerRelax}=spec.options;
+      const buildOptions={march,mabi,assemblerRelax,linkerRelax,linkerScript};
+      let boundaries=[],dataLabels=[],results=["s1"],debugLabels=[],stepRegisters=[],artifactFocus;
+      if(["directives-sections-symbols","object-unresolved-symbols","elf-headers-segments"].includes(id)){boundaries=[projectId==="triple"?"triple_value":"double_value"];dataLabels=["input","scratch"];}
+      if(id==="pc-relative-relocations"){dataLabels=["item"];debugLabels=["anchor"];stepRegisters=["t0","s1"];artifactFocus="pcrel";}
+      if(id==="linker-relaxation"){boundaries=["increment"];debugLabels=["call_site"];stepRegisters=["a0","ra"];artifactFocus="relax";}
+      if(id==="elf-headers-segments"){debugLabels=["_start"];stepRegisters=["t0","t1","s1"];artifactFocus="elf";}
+      if(id==="linker-scripts-placement"){dataLabels=["value","buffer"];debugLabels=["before_store"];stepRegisters=["t0","t1","s1"];artifactFocus="placement";}
+      if(id==="mixed-project-repair"||id==="rebuild-exported-source"){boundaries=projectId==="countedLoop"?["counted_total"]:projectId==="saturationPolicy"?["sat_add","sat_inc"]:["calculate","add_pair"];artifactFocus=id==="rebuild-exported-source"?"rebuild":undefined;}
+      if(projectId==="saturationPolicy")results=["s1","s4"];
+      lesson.projectDrafts[key]={entry:spec.entry,files,buildOptions,boundaries,dataLabels,results,
+        ...(debugLabels.length?{debugLabels}:{}),...(stepRegisters.length?{stepRegisters}:{}),...(artifactFocus?{artifactFocus}:{}),
+        ...(projectId==="saturationPolicy"?{unsignedResults:results,unsignedBoundaryRegisters:["a0","a1"],checkSaved:true}:{}),
+        ...(["mixed-project-repair","rebuild-exported-source"].includes(id)?{checkSaved:true}:{})};
       const starter=files.find(f=>f.name===spec.entry).source;
       if(key==="explore"){lesson.starter=starter;continue;}
-      const title={exercise:"Repair the specified source",missing:"Missing symbol",local:"Local definition",triple:"Triple value"}[key]??key;
-      lesson.chapterDrafts[key]={title,starter,task:lesson.experiment.task,hint:lesson.experiment.hint,
-        ...(key==="exercise"&&id==="directives-sections-symbols"||key==="triple"?{cases:lesson.projectCases.rows,caseColumns:lesson.projectCases.columns,caseInstructions:"Edit the visible input, build and run to result. Compare actual s1."}:{})};
+      const secondary=projectId==="countedLoop"?lesson.countedLoopActivity??lesson.secondaryActivity??lesson.followupActivity:projectId==="saturationPolicy"?lesson.secondaryActivities?.saturationPolicy:null;
+      const counted=projectId==="countedLoop",saturation=projectId==="saturationPolicy";
+      const title=counted?(draftKey==="explore"?"Follow a compiled C loop":draftKey==="reference"?"Inclusive-sum reference":"Repair the counted C loop"):saturation?(draftKey==="explore"?"Choose an unsigned saturation policy":"Repair the saturation policy"):{exercise:"Repair or extend the specified source",missing:"Missing symbol",local:"Local definition",triple:"Triple value",sourceNoRelax:"Source disables relaxation",linkError:"Repair the external name",wrongResult:"Repair the arithmetic"}[key]??key;
+      const cases=saturation?(draftKey==="exercise"?secondary?.exerciseCases:secondary?.workedCases):counted?(draftKey==="explore"?secondary?.workedCases:secondary?.exerciseCases):lesson.projectCases;
+      const task=saturation?(draftKey==="exercise"?secondary?.exercise:secondary?.before):counted?(draftKey==="explore"?secondary?.before+" "+secondary?.firstObservation:draftKey==="reference"?"Compare the separate inclusive-sum reference with the actual linked path.":secondary?.exercise):lesson.experiment.task;
+      lesson.chapterDrafts[key]={title,starter,task:task??lesson.experiment.task,hint:lesson.experiment.hint,
+        ...(counted||saturation?{projectSecondary:true}:{}),
+        ...(cases?.rows?{cases:cases.rows,caseColumns:cases.columns,caseInstructions:"Edit the visible project inputs, build and run to result. Compare the actual current readings."}:{})};
     }
   }
   chapterSix.push(lesson);
@@ -486,8 +512,11 @@ for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo
   const compactTask = lesson.projectDrafts?.explore?.buildOptions?lesson.firstRun:lesson.encodingMode?`Choose Start debugging (${lesson.chapterStartBreakpoint.label}). Read the linked word; select a field under Detailed actual observations. Predict, then Step instruction and compare the actual result.`:lesson.arithmeticMode==="digit-counter"?"Write the calculation between entry and exit. Initialize every algorithm register; untouched t2 is incoming state, not the answer. Choose Run to result and compare actual t0 and t2.":lesson.arithmeticMode?lesson.firstRun:notation?lesson.firstRun:signedReference?"Choose Start stepping, then Step instruction three times. Compare the signed and full hex readings.":addReference?"Choose Start debugging (Before ADD). Predict t2, then Step instruction once and compare the actual sum.":machine?"Choose Start stepping, then Step instruction three times. Compare the PC and changed registers; x0 stays zero.":instructionLesson?"Choose Start stepping, then Step instruction. Compare the linked bytes for li t0, 4097 and the actual register readings.":focus?"Choose Start stepping, then Step instruction. Compare t0 and t2 with the source expanded or folded.":programStructure?"Choose Start debugging to pause before write. Step instruction to observe the actual output and a0. Continue to the exit call.":"Write a complete xv6 program: set t0=7, t1=5, t3=9; add them into t2. Label the next instruction inspect_result, then exit. Predict the sum and choose Run to result.";
   lesson.ui = {
     stack: index >= lessons.findIndex((l) => l.id === "calls-and-returns"),
-    signed: numberReadings || index >= lessons.findIndex((l) => l.id === "signed-readings"),
-    hex: numberReadings || index >= lessons.findIndex((l) => l.id === "hexadecimal"),
+    // The historical readings routes are retired. Keep their already-established
+    // legacy progression: First instructions uses compact decimal readings;
+    // subsequent remaining legacy modules expose signed/hex controls.
+    signed: numberReadings || (index >= 0 && lesson.module !== "fundamentals"),
+    hex: numberReadings || (index >= 0 && lesson.module !== "fundamentals"),
   };
   const body = `<div class="course-layout"><main id="main"${opening ? ' class="machine-lesson"' : ""}>${courseNavigation.navigation(lesson.id)}<div class="intro"><h1>${escape(lesson.title)}</h1>${composition?"":`<p>${inline(lesson.summary)}</p>`}${lesson.id === "addition" ? '<p class="optional-guide">Optional guide: <a href="../../using-the-workbench/">Using the workbench</a></p>' : ""}</div>
  ${lesson.id === "riscv-and-arm" ? transferGuideMarkup(transferGuide) : ""}

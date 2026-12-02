@@ -123,10 +123,8 @@ or assembler setting change discards the capture. Stale artifacts cannot be
 represented as current. Actual local label addresses for writable NOBITS
 sections are included for explicit projects, without inferring memory extent.
 
-Local-only previews: COURSE_CHAPTER6_PREVIEW=1 npm run build:course creates
-only the two reference routes; default build removes those preview routes
-and restores the unchanged 89-route canonical catalogue. No wider rollout
-or independent approval claim. See docs/review-evidence/vi-artifact-reference
-for actual local browser observations. Full approved 6.1/6.2 reference
-decision, actual immutable/offline proof and Chapter VI 6.3–6.8 integration,
-coverage ledger and full exact-head independent acceptance are still required.
+The historical two-route preview above was approved in 7359768322. The current integrated candidate defaults to all eight VI routes; no public activation until independent guarded merge.
+
+## Integrated chapter candidate
+
+Independent 6.1/6.2 bounded UX_REFERENCE_APPROVED (7359768322) authorizes the existing shared artifact pattern across VI. All eight ordered units now activate together in this PR candidate on #131 accepted main. The catalogue retains all seven retirements and all current legacy objectives; elf-entry and c-loops remain until separately accepted replacement/retirement disposition. Actual visible .ld files and typed build options are current source, not hidden wrappers. The 6.8 build-evidence ZIP includes actual source/options, object bytes, ELF, commands and actually loaded tool hashes; it is not the source import format. Current linked labels and actual run/step remain distinct from computed PC-relative readings. All new browser checks are included in the native full CI inventory. No publication or independent chapter acceptance is claimed until exact full CI, independent review and deployment smoke.

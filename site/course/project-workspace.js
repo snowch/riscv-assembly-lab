@@ -1,6 +1,6 @@
 // The explicit build options belong to the same editable project snapshot as
 // the named source files, including its visible linker script.
-import { sourceZip, readSourceZip } from "./zip.js";
+import { sourceZip, artifactZip, readSourceZip } from "./zip.js";
 export function projectOptions(options, files) {
   if (!options || typeof options !== "object" || Array.isArray(options) ||
       Object.keys(options).some(k => !["march","mabi","assemblerRelax","linkerRelax","linkerScript"].includes(k)) ||
@@ -19,6 +19,20 @@ export function projectArchive(snapshot) {
     entries["project-options.json"]=JSON.stringify({schema:1,entry:snapshot.entry,buildOptions:projectOptions(snapshot.buildOptions,snapshot.files)},null,2)+"\n";
   }
   return sourceZip(entries);
+}
+// Actual export is separate from source-only import. Controller verifies the
+// current build fingerprint; no binary or metadata is substituted into a run.
+export function projectEvidenceArchive(snapshot,build,pins={}){
+  const artifact=build?.project?.artifact,objects=build?.project?.artifactObjects;
+  if(!artifact||!(build.elf instanceof Uint8Array)||!Array.isArray(objects)||objects.length!==artifact.objects.length||
+     objects.some((o,i)=>o.name!==artifact.objects[i].name||!(o.bytes instanceof Uint8Array)||o.bytes.length!==artifact.objects[i].bytes))
+    throw new Error("No complete current linked build evidence is available.");
+  const options=projectOptions(snapshot.buildOptions,snapshot.files);
+  const files=Object.fromEntries(snapshot.files.map(f=>[f.name,f.source]));
+  const toolRecords=(artifact.tools??[]).map(t=>({...t,pinnedIdentity:pins[t.name]?.sha256===t.sha256?pins[t.name].identity:null}));
+  return artifactZip({...files,"project-options.json":JSON.stringify({schema:1,entry:snapshot.entry,buildOptions:options},null,2)+"\n",
+   ...Object.fromEntries(objects.map(o=>[o.name,o.bytes])),"project.elf":build.elf,
+   "build.json":JSON.stringify({schema:1,entry:snapshot.entry,buildOptions:options,commands:build.project.commands,files:artifact.files,objects:artifact.objects,elf:artifact.elf,loadedTools:toolRecords},null,2)+"\n"});
 }
 export async function readProjectArchive(blob, selected) {
   const explicit=Boolean(selected.buildOptions);

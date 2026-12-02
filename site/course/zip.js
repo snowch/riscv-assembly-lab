@@ -9,13 +9,23 @@ function crc32(bytes) {
   return (c ^ 0xffffffff) >>> 0;
 }
 export function sourceZip(files) {
+  return zipBytes(Object.fromEntries(Object.entries(files).map(([name,source])=>[name,encode(source)])));
+}
+// Separate build-evidence download, not an importable source project archive.
+export function artifactZip(files) {
+  return zipBytes(Object.fromEntries(Object.entries(files).map(([name,value])=>{
+    if(typeof value==="string")return [name,encode(value)];
+    if(value instanceof Uint8Array)return [name,value];
+    throw new Error("Invalid build evidence entry.");
+  })));
+}
+function zipBytes(files) {
   const chunks = [],
     directory = [];
   let position = 0,
     dirSize = 0;
-  for (const [name, source] of Object.entries(files)) {
+  for (const [name, data] of Object.entries(files)) {
     const filename = encode(name),
-      data = encode(source),
       crc = crc32(data);
     const local = new Uint8Array(30 + filename.length),
       v = new DataView(local.buffer);

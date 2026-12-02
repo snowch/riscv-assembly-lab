@@ -384,6 +384,70 @@
     "unit": "5.8"
   },
   {
+    "id": "directives-sections-symbols",
+    "title": "Directives, sections and symbols in two files",
+    "summary": "Assemble two complete source files, link them and inspect actual symbols and bytes.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.1"
+  },
+  {
+    "id": "object-unresolved-symbols",
+    "title": "Object files and unresolved symbols",
+    "summary": "Observe an actual unresolved symbol in an object and a real linker error.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.2"
+  },
+  {
+    "id": "pc-relative-relocations",
+    "title": "Relocations and PC-relative addresses",
+    "summary": "Read real high/low relocations then decode and execute the linked pair.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.3"
+  },
+  {
+    "id": "linker-relaxation",
+    "title": "Linker relaxation",
+    "summary": "Compare two real executable forms with identical source and explicit link options.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.4"
+  },
+  {
+    "id": "elf-headers-segments",
+    "title": "ELF headers, sections versus load segments, and entry",
+    "summary": "Inspect genuine executable header, section ranges, PT_LOAD rows and loaded storage.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.5"
+  },
+  {
+    "id": "linker-scripts-placement",
+    "title": "Linker scripts and memory placement",
+    "summary": "Link an explicit script, inspect load addresses and observe actual relocated data pointers.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.6"
+  },
+  {
+    "id": "mixed-project-repair",
+    "title": "Mixed C/assembly multi-object repair",
+    "summary": "Separate link-time symbol failure from a successful build with wrong result.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.7"
+  },
+  {
+    "id": "rebuild-exported-source",
+    "title": "Rebuild exported source and inspect with GNU tools",
+    "summary": "Reproduce exact files/options, inspect real objects and compare behavior across qualified environments.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.8"
+  },
+  {
     "id": "addition",
     "title": "Add two register values",
     "summary": "Read two inputs and write their sum into a separate register.",
@@ -397,62 +461,6 @@
     "summary": "Use an instruction with a number written directly into it.",
     "module": "fundamentals",
     "moduleTitle": "First instructions",
-    "legacy": true
-  },
-  {
-    "id": "register-reuse",
-    "title": "Read and replace a register",
-    "summary": "Use an old register value as the input to the instruction that replaces it.",
-    "module": "fundamentals",
-    "moduleTitle": "First instructions",
-    "legacy": true
-  },
-  {
-    "id": "instruction-order",
-    "title": "Follow instructions in order",
-    "summary": "Carry each instruction’s result into the next instruction that reads it.",
-    "module": "fundamentals",
-    "moduleTitle": "First instructions",
-    "legacy": true
-  },
-  {
-    "id": "zero-register",
-    "title": "Use the zero register",
-    "summary": "Read a fixed zero and recognise writes that are deliberately discarded.",
-    "module": "fundamentals",
-    "moduleTitle": "First instructions",
-    "legacy": true
-  },
-  {
-    "id": "hexadecimal",
-    "title": "Read hexadecimal",
-    "summary": "Use one hexadecimal digit to describe each group of four bits.",
-    "module": "bits",
-    "moduleTitle": "Registers and readings",
-    "legacy": true
-  },
-  {
-    "id": "signed-readings",
-    "title": "Read one pattern two ways",
-    "summary": "Give the same 64 bits an unsigned or a signed interpretation.",
-    "module": "bits",
-    "moduleTitle": "Registers and readings",
-    "legacy": true
-  },
-  {
-    "id": "building-constants",
-    "title": "Build a larger constant",
-    "summary": "Combine an upper part with a small adjustment to construct a larger pattern.",
-    "module": "bits",
-    "moduleTitle": "Registers and readings",
-    "legacy": true
-  },
-  {
-    "id": "word-arithmetic",
-    "title": "Calculate with the low 32 bits",
-    "summary": "Distinguish a full-width result from a sign-extended word result.",
-    "module": "bits",
-    "moduleTitle": "Registers and readings",
     "legacy": true
   },
   {
