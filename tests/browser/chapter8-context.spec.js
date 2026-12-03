@@ -5,12 +5,25 @@ import {contextCases,contextLabels} from "../../tools/fp-context-learner-cases.j
 import {packagedRelease} from "./packaged-release.js";
 import {readProjectArchive} from "../../site/course/project-workspace.js";
 const source=await readFile(new URL("../../content/chapter-8/fp-process-context.s",import.meta.url),"utf8");
+const copy=async route=>JSON.parse(await readFile(new URL("../../content/chapter-8/"+route+".json",import.meta.url),"utf8"));
+const contextParagraphs=authored=>[...authored.before,"The call lab is not a process-switch experiment. The two-role context activity is a separate complete visible program below.",...authored.contextActivity.explanation];
+async function visibleCopy(page,paragraphs,explicit){
+ const explanation=page.locator("main .lesson-explanation");
+ for(const text of paragraphs){
+  // Match actual visible learner markup, never the embedded lesson-data JSON.
+  const rendered=page.locator("main").getByText(text,{exact:true});
+  await expect(rendered).toHaveCount(1);await expect(rendered).toBeVisible();
+  if(explicit)await expect(explanation.getByText(text,{exact:true})).toBeVisible();
+ }
+ await expect(explanation.locator("p")).toHaveCount(explicit?paragraphs.length:0);
+}
 const fixtures=contextCases(source),id=(p,n)=>p.locator("#"+n),live=(p,k)=>p.locator('[data-live-step="'+k+'"]');
 async function open(p,base=""){
  await p.goto(base+"/lessons/hard-float-call/");
  await p.locator('[data-chapter-draft="context"]').filter({visible:true}).first().click();
  await expect(id(p,"source")).toHaveValue(source);
  await expect(id(p,"run")).toHaveText("Run to first checkpoint");
+ await visibleCopy(p,contextParagraphs(await copy("hard-float-call")),true);
 }
 async function runAll(p,fixture){
  for(const [i,label] of contextLabels.entries()){
@@ -64,7 +77,11 @@ test("Chapter VIII canonical conceptual routes and genuine scalar/ABI/calibratio
   await expect(page.locator('[data-float-bits="'+bits+'"]').locator("[data-float-hex]")).toBeVisible();
  }
  for(const [route,expected] of [["fp-load-store","ft0 0xffffffff3fc00000"],["fp-arithmetic-rounding","ft2 0xffffffff3f800000"],["hard-float-call","fa0 0x4014000000000000"],["numerical-calibration","ft3 0x0000000000000000"]]){
-  await page.goto("/lessons/"+route+"/");await id(page,"run").click();await expect(id(page,"fp-result")).toContainText(expected,{timeout:60000});
+  await page.goto("/lessons/"+route+"/");
+  const authored=await copy(route);
+  const explicit=route==="hard-float-call"||route==="numerical-calibration";
+  await visibleCopy(page,authored.contextActivity?contextParagraphs(authored):authored.before,explicit);
+  await id(page,"run").click();await expect(id(page,"fp-result")).toContainText(expected,{timeout:60000});
   await expect(live(page,"destination")).toBeInViewport({ratio:1});
   await id(page,"stop").click();await expect(id(page,"fp-result")).toBeHidden();
  }
