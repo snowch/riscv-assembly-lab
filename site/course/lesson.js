@@ -1,3 +1,4 @@
+import { mountMixedWidth } from "./mixed-width-observation.js";
 import { mountPerformanceTrace } from "./performance-trace.js";
 import { mountTraceModel } from "./performance-reference.js";
 import { mountTrapReference } from "./trap-reference.js";
@@ -73,6 +74,7 @@ const chapterFourObserver = lesson.chapterFourMemory ? mountChapterFour(document
 const loadStoreObserver = lesson.memoryReference ? mountLoadStore(document.getElementById("number-observation"), lesson) : null;
 const encodingObserver = lesson.encodingMode ? mountEncoding(document.getElementById("number-observation"),lesson) : null;
 const loopDecodeObserver=lesson.loopTrace?mountLoopDecode(document.getElementById("number-observation"),lesson):null;
+const mixedWidthObserver=lesson.mixedWidthReference?mountMixedWidth(document.getElementById("number-observation"),lesson):null;
 const fetchObserver=lesson.fetchModel?mountFetchModel(document.getElementById("number-observation"),lesson):null;
 const pseudoObserver=lesson.inspectObject?mountPseudoLink(document.getElementById("number-observation"),lesson):null;
 const baremetalObserver=lesson.trapReference?mountTrapReference(document.getElementById("number-observation"),lesson):lesson.baremetalReference?mountBaremetalReference(document.getElementById("number-observation"),lesson):null;
@@ -96,6 +98,7 @@ const controller = createWorkbench(lesson, {
     if (objectiveObserver(view)) return;
     if (baremetalObserver) baremetalObserver(view);
     else if (loopDecodeObserver) loopDecodeObserver(view);
+    else if (mixedWidthObserver) mixedWidthObserver(view);
     else if (fetchObserver) fetchObserver(view);
     else if (pseudoObserver) pseudoObserver(view);
     else if (encodingObserver) encodingObserver(view);

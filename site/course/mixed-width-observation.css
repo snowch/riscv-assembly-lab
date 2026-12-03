@@ -1,0 +1,16 @@
+/* Local 9.1 uses the shared compact source-first step shell. */
+.mixed-width-observation {min-width:0;overflow-wrap:anywhere;}
+#mixed-width-rows {padding-inline-start:1.25em;font-family:monospace;font-size:.8rem;}
+#mixed-width-rows li {margin:4px 0;}
+#mixed-width-rows [aria-current=step] {font-weight:700;border-inline-start:3px solid var(--accent);padding-inline-start:4px;}
+#mixed-width-address {width:min(100%,18rem);display:block;}
+.reference-workbench:has(.mixed-width-observation)[data-reference-active="true"][data-reference-shell="step"]:not([data-reference-paused="true"]):not([data-tools-open="true"]) #step {display:none!important;}
+.reference-workbench:has(.mixed-width-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-paused="true"]:not([data-tools-open="true"]) #debug {display:none!important;}
+.reference-workbench:has(.mixed-width-observation):has(#chapter-live-step:not([hidden])) :is(#sticky-operation,#step-location){display:none!important;}
+/* At narrow viewports keep the initial action reachable with at least twelve
+   visible source lines; the complete source remains expanded and editable. */
+@media(max-width:420px){
+ .reference-workbench:has(.mixed-width-observation) .workspace .editor:not(.expanded) {
+   max-height:340px;
+ }
+}
