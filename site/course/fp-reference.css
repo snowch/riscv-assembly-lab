@@ -1,0 +1,18 @@
+/* Compact actual readings; no fixed width or second execution toolbar. */
+.fp-observation table { width:100%; table-layout:fixed; }
+.fp-observation th:first-child { width: 30%; }
+.fp-observation td, .fp-observation p, #chapter-live-step p { overflow-wrap:anywhere; }
+.fp-observation td { font-variant-numeric:tabular-nums; }
+.fp-observation details { margin-block:.4rem; }
+#fp-result { font-weight:600; }
+@media (max-width:640px) {
+  .machine-lesson .reference-workbench[data-reference-active="true"]:has(.fp-observation) .workspace .editor:not(.expanded) {
+    height:var(--editor-fixed-height,clamp(220px,var(--editor-content-height,240px),240px));
+  }
+}
+@media (max-width:640px) {
+  .reference-workbench:has(.fp-observation) .run-actions button {
+    font-size:.78rem;
+    padding-inline:6px;
+  }
+}

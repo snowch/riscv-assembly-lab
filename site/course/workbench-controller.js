@@ -1349,6 +1349,7 @@ export function createWorkbench(
       lesson,
       fixture: test,
       debug,
+      ...(lesson.fpReference?{observeUserFp:true}:{}),
       startAtBreakpoint,
       requiredResult:requireResult,
       breakpoints: requireResult?{symbols:[resultCheckpoint()]}:selectedBreakpoints(),
