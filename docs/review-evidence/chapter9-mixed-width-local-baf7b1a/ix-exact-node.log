@@ -1,0 +1,17 @@
+✔ compressed-mixed-width complete explicit source and scoped target manifest (182.208813ms)
+✔ zbb-bit-operations complete explicit source and scoped target manifest (175.482692ms)
+✔ vector-length complete explicit source and scoped target manifest (132.896535ms)
+✔ vector-load-add-store complete explicit source and scoped target manifest (95.169876ms)
+✔ vector-mask-strip-mining complete explicit source and scoped target manifest (97.718335ms)
+✔ scalar-vector-add complete explicit source and scoped target manifest (148.720266ms)
+✔ 9.1 actual mixed-width PC, source breakpoint boundaries and fresh outputs (12725.65536ms)
+✔ 9.1 actual invalid compressed immediate diagnostic and full-width repaired path (2863.476854ms)
+✔ mixed-width listing reads actual supplied byte counts and maps source lines (5.606967ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15811.036264
