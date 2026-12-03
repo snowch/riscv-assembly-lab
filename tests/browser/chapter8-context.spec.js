@@ -15,7 +15,9 @@ async function open(p,base=""){
 async function runAll(p,fixture){
  for(const [i,label] of contextLabels.entries()){
   await id(p,i?"continue":"run").click();
-  await expect(id(p,"fp-status")).toContainText("At actual "+label+",",{timeout:60000});
+  await expect(id(p,"fp-status")).toHaveText("At actual "+label+", before the named instruction. "+(i===4
+    ?"Continue to finish; then compare the five historical observations."
+    :"Continue to the next checkpoint."),{timeout:60000});
   const expected=[0,1,4].includes(i)?fixture.parent:fixture.child;
   const fcsr=((expected[2]<<5)|expected[3]).toString(16).padStart(16,"0");
   await expect(id(p,"fp-result")).toHaveText("f0 0x"+expected[0]+" · f2 0x"+expected[1]+" · fcsr 0x"+fcsr);
@@ -31,6 +33,7 @@ async function runAll(p,fixture){
  }
  await id(p,"continue").click();await expect(id(p,"state-badge")).toHaveText("Finished",{timeout:60000});
  await expect(id(p,"fp-result")).toBeHidden();
+ await expect(id(p,"fp-status")).toHaveText("Run ended. Live readings cleared; recorded named observations are historical.");
  await expect(id(p,"fp-context-rows").locator("tr")).toHaveCount(5);
  await expect(id(p,"fp-context-history")).toHaveJSProperty("open",true);
  await expect(live(p,"current")).toHaveText("Run ended · no live reading");

@@ -268,7 +268,9 @@ export function mountFpReference(root,lesson){
       $("fp-memory").replaceChildren(row(["child_status (4 B)",status?"0x"+status.address.toString(16)+" · "+byteText(status.bytes):"Unavailable in current linked observed window"]));
       put("fp-abi-build","");
       put("fp-abi-state","Current address space "+(hex64.test(fp.addressSpace)?fp.addressSpace:"Unavailable")+" · current PC "+fp.pc+" · named historical rows above.");
-      put("fp-status",obs?"At actual "+obs.label+", before the named instruction. Continue to the next checkpoint.":"Current architectural pause, not a named checkpoint.");
+      put("fp-status",obs?"At actual "+obs.label+", before the named instruction. "+(obs.label==="parent_resumed"
+        ?"Continue to finish; then compare the five historical observations."
+        :"Continue to the next checkpoint."):"Current architectural pause, not a named checkpoint.");
       put("fp-result","f0 "+fp.registers[0]+" · f2 "+fp.registers[2]+" · fcsr "+fp.fcsr);
       renderLiveStepSummary(contextSummary(obs,fp,accrued));return;
     }

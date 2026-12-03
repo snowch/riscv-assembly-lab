@@ -4,7 +4,7 @@
   "title": "Hard-float calls and context",
   "summary": "Compare function ABI preservation and real per-process floating state.",
   "before": [
-    "In the LP64D calling convention, eligible floating arguments and returns use fa0–fa7; fa0 carries the result here. fs0–fs11 are preserved by the callee for values within ABI_FLEN. This is an ABI agreement, not a property of ADD or JAL. An OS also has to preserve floating state across process switches."
+    "In the LP64D calling convention, eligible floating-point arguments use fa0–fa7. Eligible floating-point return values use fa0 and, when needed, fa1. Here a single double returns in fa0. The callee preserves fs0–fs11 for values no wider than ABI_FLEN (64 bits in LP64D). This is an ABI agreement, not a property of ADD or JAL. An OS also has to preserve floating state across process switches."
   ],
   "referenceVersions": [
     {
