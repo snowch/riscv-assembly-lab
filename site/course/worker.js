@@ -361,7 +361,7 @@ onmessage = async ({ data }) => {
       asciiRunRevision=data.asciiRunRevision;
       elfStackSampler=(await import("./elf-stack-observation.js")).sampleElfStack;
     }
-    if(lesson.id==="ecall-write"&&lesson.ecallWriteReference){
+    if(["ecall-write","exceptions-interrupts"].includes(lesson.id)&&lesson.ecallWriteReference){
       asciiRunRevision=data.asciiRunRevision;ecallWriteSampler=(await import("./ecall-write-observation.js")).sampleEcallWrite;
     }
     if(lesson.id==="timer-context-switch"&&lesson.processReference){

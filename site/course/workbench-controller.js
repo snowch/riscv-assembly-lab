@@ -813,14 +813,14 @@ export function createWorkbench(
       publishView();
       // The worker sends its snapshot before the paused phase. Only reveal
       // after the latter has rendered real live values, not placeholder rows.
-      if (paused && curriculum && (lesson.elfStackReference || lesson.ecallWriteReference || lesson.processReference || lesson.referenceShell === "step" ||
+      if (paused && curriculum && (lesson.elfStackReference || lesson.ecallWriteReference || lesson.processReference || lesson.positiveXiReference || lesson.referenceShell === "step" ||
           (resultRun && resultReached && !resultRevealed))) {
         resultRevealed = resultReached;
         requestAnimationFrame(() => {
           if (!paused || builtFingerprint !== fingerprint()) return;
           const target = lesson.id === "add-inside-processor"
             ? $("add-immediate")?.hidden ? $("add-observation") : $("add-immediate")
-            : ((lesson.elfStackReference||lesson.ecallWriteReference||lesson.processReference)?document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=interpretation]:not([hidden])"):null)
+            : ((lesson.elfStackReference||lesson.ecallWriteReference||lesson.processReference||lesson.positiveXiReference)?document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=interpretation]:not([hidden])"):null)
               ?? document.querySelector("#number-step-summary:not([hidden])")
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=destination]:not([hidden])")
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=current]")

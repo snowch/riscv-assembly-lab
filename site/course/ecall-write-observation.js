@@ -2,7 +2,7 @@
 // Bounded positive user write observation. No kernel/CSR inspection or
 // arbitrary memory read, and a user step is not an intermediate kernel trace.
 import {renderLiveStepSummary} from "./live-step-summary.js";
-const scoped=lesson=>lesson.id==="ecall-write"&&lesson.ecallWriteReference===true&&lesson.kind==="program"&&lesson.language==="asm";
+const scoped=lesson=>["ecall-write","exceptions-interrupts"].includes(lesson.id)&&lesson.ecallWriteReference===true&&lesson.kind==="program"&&lesson.language==="asm";
 const same=(a,b)=>{try{return a!=null&&b!=null&&BigInt(a)===BigInt(b);}catch{return false;}};
 const unsigned=v=>BigInt.asUintN(64,BigInt(v));
 const signed=v=>BigInt.asIntN(64,BigInt(v)).toString();
