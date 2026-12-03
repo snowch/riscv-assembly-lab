@@ -17,6 +17,8 @@ export function pipelineSnapshot(count, cycle) {
 export const cacheStreams = Object.freeze({
   worked: Object.freeze([0, 64, 0, 64, 32, 0, 64]),
   fresh: Object.freeze([0, 32, 64, 0, 32, 64]),
+  four: Object.freeze([0,16,32,48,0,16,32,48]),
+  alternating: Object.freeze([0,64,0,64]),
 });
 export function cacheSnapshot(addresses, configuration, step) {
   const ways = configuration === "direct" ? 1 : configuration === "two-way" ? 2 : null;

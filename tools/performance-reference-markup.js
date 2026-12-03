@@ -9,12 +9,12 @@ export function pipelineMarkup(lesson) {
   <p class="performance-state"><span>Cycle <strong id="pipeline-cycle">0</strong> · Completed <strong id="pipeline-completed">0</strong></span></p>
   <div class="performance-stage-grid" aria-label="Current conceptual pipeline stages">${["IF","ID","EX","MEM","WB"].map(stage=>`<div class="performance-stage"><strong>${stage}</strong><span data-stage="${stage}">—</span></div>`).join("")}</div>
   <p class="performance-legend">IF fetch · ID decode/read · EX execute · MEM memory · WB write back</p>
-  <p>Independent model sequence I1…In; model choices do not edit or execute the program above.</p>
+  <p id="pipeline-model-source">Independent model sequence I1…In; model choices do not edit or execute the program above.</p>
   <details><summary>Model totals and assumptions</summary><p>Last writeback cycle: <strong id="pipeline-total">7</strong> · Serial assumed cycles: <strong id="pipeline-serial">15</strong>.</p><ul>${lesson.model.assumptions.map(a=>`<li>${escape(a)}</li>`).join("")}</ul></details>${live}</section>`;
 }
 export function cacheMarkup(lesson) {
   return `<section class="performance-model" aria-labelledby="performance-heading"><h2 id="performance-heading">${escape(lesson.model.title)}</h2><p id="cache-prerequisites" class="performance-prerequisites">16-byte blocks, four total cache lines; direct: four sets, one line each; two-way: two sets, two lines each. Block = floor(address/16), set = block mod sets, tag = floor(block/sets).</p><p class="performance-next"><span id="cache-next-label">Next address: </span><strong id="cache-next-address">0</strong><span id="cache-prediction-copy">. Predict set/tag and hit/miss.</span></p>
-  <div class="performance-controls"><label>Cache <select id="cache-config"><option value="direct">Direct · 4×1</option><option value="two-way">Two-way · 2×2</option></select></label><label>Address stream <select id="cache-stream"><option value="worked">Worked</option><option value="fresh">Fresh</option></select></label>${actions}</div>
+  <div class="performance-controls"><label>Cache <select id="cache-config"><option value="direct">Direct · 4×1</option><option value="two-way">Two-way · 2×2</option></select></label><label>Address stream <select id="cache-stream"><option value="worked">Worked</option><option value="fresh">Fresh</option><option value="four">Four lines twice</option><option value="alternating">Alternating 0/64</option></select></label>${actions}</div>
   ${fields([["Last access","cache-address","—"],["Block","cache-block","—"],["Set","cache-set","—"],["Tag","cache-tag","—"],["Outcome","cache-outcome","—"],["Tags LRU → MRU","cache-residents","[]",3],["Evicted block / tag","cache-eviction","None",true],["Hits","cache-hits","0"],["Misses","cache-misses","0"],["Access","cache-step","0"]])}
   <p class="performance-legend">LRU: least recently used · MRU: most recently used.</p>
   <p class="performance-stream">Same stream in both caches: <code id="cache-address-stream">0, 64, 0, 64, 32, 0, 64</code></p>
@@ -51,11 +51,11 @@ export function localityMarkup(lesson) {
 const writeStreams = ["W0,W8,R64,R0","W0,W8","R0,W0,R64","R0,R64"].map(s=>[s,s]);
 const writePolicies = [["wb-wa","WB/WA"],["wt-wa","WT/WA"],["wt-nwa","WT/NWA"]];
 export function writePolicyMarkup(lesson) {
-  return frame(lesson,`<p class="performance-prerequisites">16-byte lines, four direct sets, aligned 8-byte accesses. WB = write-back; WT = write-through; WA = write-allocate; NWA = no-write-allocate. Count memory write transactions, not bytes. No final flush.</p>
+  return frame(lesson,`<p class="performance-prerequisites">16-byte lines · four direct sets · aligned 8-byte accesses. Count write transactions, not bytes; no final flush.</p>
   <p class="performance-next">Next access: <strong id="write-next">W0</strong>. Predict a fill or write.</p>
   <div class="performance-controls">${choices("write-policy","Policy",writePolicies)}${choices("write-stream","Stream",writeStreams)}${actions}</div>
-  ${fields([["Last access","write-access","—"],["Outcome","write-hit","—"],["Set","write-set","—"],["Step","write-step","0"],["Resident","write-resident","—",true],["Eviction","write-eviction","None",true],["Fills","write-fills","0"],["Writes","write-writes","0"]])}
-  <details><summary>Access history</summary><pre id="write-history">No accesses.</pre></details>`);
+  ${fields([["Last access","write-access","—"],["Outcome","write-hit","—"],["Fills","write-fills","0"],["Writes","write-writes","0"],["Resident","write-resident","—",true],["Eviction","write-eviction","None",true],["Set","write-set","—"],["Step","write-step","0"]])}
+  <details><summary>Policy definitions and access history</summary><p>WB = write-back; WT = write-through; WA = write-allocate; NWA = no-write-allocate.</p><pre id="write-history">No accesses.</pre></details>`);
 }
 export function purePerformanceMarkup(lesson) {
   switch(lesson.model.type){
@@ -65,4 +65,69 @@ export function purePerformanceMarkup(lesson) {
     case "write-policies":return writePolicyMarkup(lesson);
     default:throw new RangeError("Not a pure Chapter VII model");
   }
+}
+
+export function traceCaptureMarkup(lesson) {
+ const pipeline=lesson.model.type==="pipeline";
+ return `<section class="performance-model performance-trace" id="performance-trace" aria-labelledby="performance-trace-heading">
+ <h2 id="performance-trace-heading">Actual execution trace</h2>
+ <p>${pipeline?"Run to result observes the checkpoint, not every retired instruction. For a four-instruction trace, start stepping at entry and step through to inspect_result.":"Start debugging at "+escape(lesson.performanceTrace.start)+", then Step instruction until inspect_result. Only consecutive real pauses count. Skip setup explicitly; Continue does not capture skipped instructions."}</p>
+ <p id="performance-trace-status" role="status">No current trace.</p>
+ <p>Captured body steps: <strong id="performance-trace-count">0</strong></p>
+ <p id="performance-trace-identity">No current capture.</p>
+ <details><summary>Current source and linked instruction identity</summary><p id="performance-trace-source-hash">—</p><p id="performance-trace-build-hash">—</p></details>
+ <button type="button" id="performance-use-trace" disabled>Use captured trace</button>
+ <details><summary>Captured actual PC and instruction rows</summary><ol id="performance-trace-rows"></ol></details></section>`;
+}
+
+export function tracePerformanceMarkup(lesson){
+ const controls=body=>`<div class="performance-controls">${body}${actions}</div>`;
+ const status='<p id="performance-model-source" role="status">Use a complete current actual trace, or choose a separately labelled conceptual example where available.</p>';
+ const F=entries=>fields(entries);
+ const numberInput=(id,label,value,step="1")=>`<label>${label}<input id="${id}" type="number" step="${step}" value="${value}" inputmode="decimal"></label>`;
+ let contents;
+ switch(lesson.model.type){
+ case "clock":
+  contents=`<p>Cycles = count × assumed CPI; time in ns = cycles / GHz. Vary one assumed input, not the CPU.</p>${status}
+   ${controls(numberInput("clock-count","Count",4)+numberInput("clock-cpi","Assumed CPI",2,"0.5")+numberInput("clock-ghz","Assumed GHz",1,"0.5"))}
+   ${F([["Cycles","clock-cycles","—"],["ns","clock-ns","—"],["IPC","clock-ipc","—"],["Ginst/s","clock-gips","—"]])}
+   <p id="clock-task" class="performance-next">Predict modeled time, then Next.</p>`;
+  break;
+ case "raw-pipeline":
+  contents=`<p>Predict which dependency waits. Model ID reads on the same cycle as WB; forwarding can supply ALU results after EX and load data after MEM.</p>${status}
+   ${controls(choices("hazard-sequence","Sequence",[["captured","Captured load chain"],["independent","Independent pair"],["alu","ALU→ALU"],["ld","LD→ADD"],["three","Three dependent ALUs"]])+choices("hazard-forwarding","Forwarding",[[1,"On"],[0,"Off"]]))}
+   <p class="performance-state">Cycle <strong id="hazard-cycle">0</strong> · Completed <strong id="hazard-completed">0</strong></p>
+   <div class="performance-stage-grid" aria-label="Current conceptual pipeline stages">${["IF","ID","EX","MEM","WB"].map(stage=>`<div class="performance-stage"><strong>${stage}</strong><span id="hazard-${stage.toLowerCase()}">—</span></div>`).join("")}</div>
+   <p id="hazard-dependency" class="performance-next">—</p>${F([["Total cycles","hazard-total","—"],["Stalls","hazard-stalls","—"]])}
+   <details><summary>Model hold and stage schedule</summary><pre id="hazard-history"></pre></details>`;
+  break;
+ case "control-penalty":
+  contents=`<p>Static prediction resolves in EX. Two younger wrong-path slots are flushed per miss in this model; no actual wrong-path architectural state.</p>${status}
+   ${controls(choices("control-prediction","Predict", [["N","Not taken"],["T","Taken"]]))}
+   ${F([["Branch","control-step","0"],["Prediction","control-guessed","—"],["Actual","control-actual","—"],["Outcome","control-outcome","—"],["Misses","control-misses","0"],["Penalty","control-penalty","0"],["Body instructions","control-count","—",true]])}
+   <div class="performance-stage-grid control-stage-grid" aria-label="Conceptual branch slots (not actual CPU state)"><div class="performance-stage"><strong>IF slot</strong><span id="control-if">—</span></div><div class="performance-stage"><strong>ID slot</strong><span id="control-id">—</span></div><div class="performance-stage"><strong>EX branch</strong><span id="control-ex">—</span></div></div>
+   <p id="control-flush" class="performance-next">—</p>`;
+  break;
+ case "trace-cache":
+  contents=`<p>Normalize observed byte addresses by subtracting the linked array base. Cold direct cache: four sets. These offsets are not actual physical tags.</p>${status}
+   ${controls(choices("stride-line","Line bytes",[[16,"16"],[32,"32"]]))}
+   ${F([["Access","stride-step","0"],["Offset","stride-offset","—"],["Block","stride-block","—"],["Set","stride-set","—"],["Outcome","stride-hit","—"],["Hits","stride-hits","0"],["Misses","stride-misses","0"]])}
+   <p id="stride-offsets" class="performance-next">No captured offsets supplied.</p>`;
+  break;
+ case "issue-renaming":
+  contents=`<p>Separate teaching sequence: MUL, independent ADD, ADD depending on MUL, ADD depending on ADD. Operands are ready after completion. Single issue, no retirement estimate.</p>${status}
+   ${controls(choices("issue-mode","Sequence",[["in","In-order"],["ooo","Oldest-ready OoO"],["independent","Four independent ADDs"]])+choices("issue-latency","MUL latency",[[3,"3"],[4,"4"],[2,"2"]])+choices("issue-width","Independent width",[[1,"1"],[2,"2"]]))}
+   ${F([["Cycle","issue-cycle","0"],["Issue","issue-current","—"],["Complete","issue-completed","—"],["Last complete cycle","issue-total","—"]])}
+   <details><summary>Model issue / completion by instruction</summary><pre id="issue-history"></pre></details>
+   <details><summary>Register rename mini-model (abstract labels)</summary><p>Read old t0 for I0. I1 writes a new t0. Choose a new physical name for that write; RAW remains an operand dependency, WAR/WAW name conflicts can be removed.</p><button id="rename-next" type="button">Apply conceptual rename</button><p id="rename-reading" role="status">No observed physical register state.</p></details>`;
+  break;
+ case "integrated-estimate":
+  contents=`<p>Predict before applying. These costs are intentionally additive: ideal base, RAW stalls, static not-taken penalty and fully serialized cache misses (five per miss), not measured hardware time.</p>${status}
+   ${controls(choices("estimate-forwarding","Forwarding",[[1,"On"],[0,"Off"]])+choices("estimate-line","Line bytes",[[16,"16"],[8,"8"]]))}
+   ${F([["Base","estimate-base","—"],["RAW","estimate-raw","—"],["Branch","estimate-branch","—"],["Cache","estimate-cache","—"],["Misses","estimate-misses","—"],["Total cycles","estimate-total","—",true]])}
+   <p id="estimate-stage" class="performance-next">No trace supplied.</p>`;
+  break;
+ default:throw new RangeError("Not an executable trace model");
+ }
+ return frame(lesson,contents);
 }

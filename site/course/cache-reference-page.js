@@ -5,10 +5,11 @@ import { mountPerformanceReference } from "./performance-reference.js";
 setupTheme();
 setupCourseNavigation();
 renderCompletion();
+const lesson=JSON.parse(document.getElementById("lesson-data").textContent);
 const checkbox = document.getElementById("lesson-complete");
-checkbox.checked = completion().includes("cache-mapping-lru");
+checkbox.checked = completion().includes(lesson.id);
 checkbox.addEventListener("change", () => {
-  setComplete("cache-mapping-lru", checkbox.checked);
+  setComplete(lesson.id, checkbox.checked);
   renderCompletion();
 });
 mountPerformanceReference();

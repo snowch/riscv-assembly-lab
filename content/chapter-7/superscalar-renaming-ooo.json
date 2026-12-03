@@ -123,6 +123,16 @@
         -16,
         14
       ]
+    ],
+    "caseColumns": [
+      "t0 input",
+      "t1 input",
+      "t2 input",
+      "t3 input",
+      "t4 result",
+      "t5 result",
+      "t6 result",
+      "a1 result"
     ]
   }
 }

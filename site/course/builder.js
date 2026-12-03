@@ -79,8 +79,9 @@ export async function buildLesson(
     hasDataSymbol: symbol("lesson_data") !== undefined,
     // Current linked metadata for the named byte windows used by Chapter IV
     // and its LD/ST reference. It never determines actual execution access.
-    ...(lesson.chapterFourMemory||lesson.memoryReference?{dataSymbols:linkedDataWindows(elf,[
+    ...(lesson.chapterFourMemory||lesson.memoryReference||lesson.performanceTrace?.dataSymbol?{dataSymbols:linkedDataWindows(elf,[
       ...(lesson.memoryReference?["lesson_data"]:[]),
+      ...(lesson.performanceTrace?.dataSymbol?[lesson.performanceTrace.dataSymbol]:[]),
       ...(lesson.chapterFourMemory?.regions??[]).map(r=>r.name),
       ...Object.values(lesson.chapterDrafts??{}).flatMap(d=>(d.memoryObservation?.regions??[]).map(r=>r.name)),
     ])}:{}),

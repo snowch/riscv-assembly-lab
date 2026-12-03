@@ -1,0 +1,28 @@
+Coordinated unchanged prior inventory: 818
+Integrated local inventory: 842
+Missing prior: 0
+Added: 24
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter7-actual-models.spec.js", "7.1 current actual count and assumed clock model, stale clearance and fresh inputs"]}
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter7-actual-models.spec.js", "7.10 actual functional arithmetic and independent issue delay and rename"]}
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter7-actual-models.spec.js", "7.11 complete faulty and repaired source, genuine trace and additive model"]}
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter7-actual-models.spec.js", "7.2 approved ideal pipeline is separate from actual four-step program"]}
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter7-actual-models.spec.js", "7.3 actual linked load dependency and bytes, forwarding model and changed graph invalidation"]}
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter7-actual-models.spec.js", "7.4 real branch target and fallthrough supply static prediction penalties"]}
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter7-actual-models.spec.js", "7.9 actual sequential and strided load addresses before separate cache comparisons"]}
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter7-actual-models.spec.js", "VII saved immutable release offline edited actual trace and independent estimate"]}
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter7-actual-models.spec.js", "7.1 current actual count and assumed clock model, stale clearance and fresh inputs"]}
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter7-actual-models.spec.js", "7.10 actual functional arithmetic and independent issue delay and rename"]}
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter7-actual-models.spec.js", "7.11 complete faulty and repaired source, genuine trace and additive model"]}
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter7-actual-models.spec.js", "7.2 approved ideal pipeline is separate from actual four-step program"]}
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter7-actual-models.spec.js", "7.3 actual linked load dependency and bytes, forwarding model and changed graph invalidation"]}
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter7-actual-models.spec.js", "7.4 real branch target and fallthrough supply static prediction penalties"]}
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter7-actual-models.spec.js", "7.9 actual sequential and strided load addresses before separate cache comparisons"]}
+{"file": "tests/browser/chapter7-actual-models.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter7-actual-models.spec.js", "VII saved immutable release offline edited actual trace and independent estimate"]}
+{"file": "tests/browser/chapter7-pure-models.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter7-pure-models.spec.js", "7.5 canonical predictor shows prediction before outcome, cold state and editable fresh strings"]}
+{"file": "tests/browser/chapter7-pure-models.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter7-pure-models.spec.js", "7.6 canonical locality shows current line byte range and fresh cold hit/miss choices"]}
+{"file": "tests/browser/chapter7-pure-models.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter7-pure-models.spec.js", "7.7 canonical cache displays selected set LRU, exact eviction and fresh mappings"]}
+{"file": "tests/browser/chapter7-pure-models.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter7-pure-models.spec.js", "7.8 canonical write policy distinguishes dirty eviction, bypass, allocation and no final flush"]}
+{"file": "tests/browser/chapter7-pure-models.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter7-pure-models.spec.js", "7.5 canonical predictor shows prediction before outcome, cold state and editable fresh strings"]}
+{"file": "tests/browser/chapter7-pure-models.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter7-pure-models.spec.js", "7.6 canonical locality shows current line byte range and fresh cold hit/miss choices"]}
+{"file": "tests/browser/chapter7-pure-models.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter7-pure-models.spec.js", "7.7 canonical cache displays selected set LRU, exact eviction and fresh mappings"]}
+{"file": "tests/browser/chapter7-pure-models.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter7-pure-models.spec.js", "7.8 canonical write policy distinguishes dirty eviction, bypass, allocation and no final flush"]}

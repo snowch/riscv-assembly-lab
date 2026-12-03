@@ -1,0 +1,42 @@
+✔ the canonical course catalogue contains ordered Chapters I, II, III, IV, V, VI and every still-active legacy lesson (185.196952ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (108.88024ms)
+✔ 7.1 actual retired user-body instruction count, not emulator cycles (6454.454155ms)
+✔ 7.2 actual four independent instructions and final values, separate from pipeline model (2745.477812ms)
+✔ 7.3 actual linked load bytes and dependent register checkpoints (10116.490427ms)
+✔ 7.4 actual branch target/fallthrough and body counts (14759.460005ms)
+✔ 7.9 actual four load addresses and sums with three safe stride edits (7224.971276ms)
+✔ 7.10 actual functional arithmetic outputs, no inferred issue order (7122.841621ms)
+✔ 7.11 real faulty and repaired trace, independent additive model after explicit actual capture (14506.983565ms)
+✔ clock-latency-throughput distinct actual/model contract and complete source where executable (19.630517ms)
+✔ five-stage-pipeline distinct actual/model contract and complete source where executable (3.917472ms)
+✔ data-hazards-forwarding distinct actual/model contract and complete source where executable (0.989921ms)
+✔ control-hazards-flush distinct actual/model contract and complete source where executable (0.92847ms)
+✔ branch-prediction-model distinct actual/model contract and complete source where executable (2.580197ms)
+✔ memory-hierarchy-locality distinct actual/model contract and complete source where executable (1.096418ms)
+✔ cache-mapping-lru distinct actual/model contract and complete source where executable (0.890664ms)
+✔ cache-write-policies distinct actual/model contract and complete source where executable (0.836444ms)
+✔ sequential-strided-arrays distinct actual/model contract and complete source where executable (1.231026ms)
+✔ superscalar-renaming-ooo distinct actual/model contract and complete source where executable (1.304825ms)
+✔ integrated-performance-comparison distinct actual/model contract and complete source where executable (1.675563ms)
+✔ authored key corrected calculations and exact independent source (16.300334ms)
+✔ 7.1 independent model arithmetic and boundaries (not measured timing) (2.516293ms)
+✔ 7.2 independent pipeline first WB and completion, empty boundaries (0.50113ms)
+✔ 7.3 exact clarification timing/hold ranges and fresh RAW scenarios (0.334554ms)
+✔ 7.4 static not-taken/taken penalties for actual specified positive loop shape (0.261646ms)
+✔ 7.5 independent predictor transitions, cold state and empty (0.50155ms)
+✔ 7.6 line locality models including boundaries (0.286112ms)
+✔ 7.7 exact corrected direct and two-way LRU sequences/evictions (1.474435ms)
+✔ 7.8 write policy explicit fills, transactions and no implicit final flush (1.996066ms)
+✔ 7.9 normalized observed offset models and line-size comparison (0.340052ms)
+✔ 7.10 oldest-ready issue without claiming out-of-order architectural retirement (0.481972ms)
+✔ 7.11 additive model assumptions and expected decompositions (0.439358ms)
+✔ conceptual predictor/cache snapshots support exact prefix replay, reset and changed input (0.62383ms)
+✔ 7.10 conceptual rename distinguishes old and new names while retaining RAW (0.896342ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 63233.970394

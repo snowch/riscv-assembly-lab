@@ -51,3 +51,32 @@
 .performance-input {display:grid;gap:.15rem;max-width:30rem;}
 .performance-input input {min-height:44px;width:100%;min-width:0;}
 .locality-strip {grid-template-columns:repeat(4,minmax(0,1fr));}
+.performance-controls input[type="number"] {width:6rem;max-width:100%;min-height:44px;}
+.performance-trace {margin-block:.65rem;}
+.performance-trace #performance-trace-identity {overflow-wrap:anywhere;font-size:.85rem;}
+.performance-trace li {overflow-wrap:anywhere;}
+.performance-trace-lesson .performance-model {max-width:48rem;}
+/* Case comparison tables are secondary to the compact primary model. Keep
+   min-content widths inside their own accessible region on narrow screens. */
+.performance-cache .next-step>div,.performance-pipeline .next-step>div {min-width:0;max-width:100%;}
+.performance-case-region {max-width:100%;min-width:0;overflow-x:auto;}
+.performance-case-region .chapter-cases {width:100%;table-layout:fixed;}
+.performance-case-region th,.performance-case-region td,.performance-case-region code {white-space:normal;overflow-wrap:anywhere;}
+@media(max-width:480px){
+ .performance-pipeline .reference-first-action{margin:2px 0;}
+ .performance-trace-lesson .reference-first-action{font-size:.9rem;line-height:1.3;}
+ .performance-trace-lesson .reference-introduction-copy p{margin:0;font-size:.9rem;}
+}
+@media(max-width:480px){
+ /* Complete source remains expanded and editable; only the normal scrolling
+    surface is capped at the accepted reference's twelve-plus visible lines. */
+ main.performance-trace-lesson .reference-workbench[data-reference-active="true"] .workspace .editor:not(.expanded){
+   height:var(--editor-fixed-height,clamp(220px,var(--editor-content-height,240px),322px));
+ }
+}
+@media(max-width:480px){
+ main.performance-pipeline .reference-introduction {margin-block:4px;}
+ main.performance-pipeline .intro {margin-bottom:4px;}
+}
+.performance-trace details p{overflow-wrap:anywhere;}
+.control-stage-grid {grid-template-columns:repeat(3,minmax(0,1fr));}

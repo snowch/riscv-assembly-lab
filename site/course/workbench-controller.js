@@ -575,6 +575,7 @@ export function createWorkbench(
     $("workbench").dataset.referencePaused=String(Boolean(paused || stepInFlight));
     $("workbench").dataset.referenceActive=String(curriculum);
     if($("workbench").dataset.referenceShell==="result")$("run").textContent=curriculum&&!completeOutputDraft()?"Run to result":"Build & Run";
+    else if(curriculum&&lesson.performanceTrace)$("run").textContent="Run to result";
     else if(curriculum&&lesson.referenceComposition&&lesson.arithmeticMode)$("run").textContent="Build & Run";
     if(referenceStep){
       const primary=paused||stepInFlight||$("workbench").dataset.referenceStart==="step"?"step":"debug";
@@ -1088,7 +1089,7 @@ export function createWorkbench(
       const target=resultRun?linkedInstruction(builtInfo,resultCheckpoint()):null;
       const atResult=Boolean(target&&BigInt(event.pc)===BigInt(target.address));
       if(atResult)resultReached=true;
-      if(isProjectReference())recordProjectAttempt(event);
+      if(isProjectReference()||lesson.performanceTrace)recordProjectAttempt(event);
       if (event.complete) debugFinalState = event.state;
       showState(event.state, event.when);
       $("step-observations").hidden = false;
@@ -1405,7 +1406,7 @@ export function createWorkbench(
   }
   // The independent broken-sum draft has a Step shell, but its optional
   // Tools Run to result must still resolve the actual inspect_result label.
-  $("run").addEventListener("click", () => curriculum&&!completeOutputDraft()&&(isIndependent()||referenceActivityShell()==="result")?startRun(true,true,true):startRun());
+  $("run").addEventListener("click", () => curriculum&&!completeOutputDraft()&&(isIndependent()||lesson.performanceTrace||referenceActivityShell()==="result")?startRun(true,true,true):startRun());
   $("debug").addEventListener("click", () => {
     if (!isChapterDraft() && !["program-structure", "add-inside-processor", focusLessonId, independentProgramId].includes(lesson.id)) workbench.inspect("debugger");
     startRun(true, true);

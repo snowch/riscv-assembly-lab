@@ -368,13 +368,14 @@ for(const [id,start] of [
  if(start){
   lesson.starter=await readFile(new URL(id+".s",performanceSource),"utf8");
   lesson.chapterDrafts??={};
+  if(id==="integrated-performance-comparison"){lesson.projectAttemptGatedReference="reference";lesson.chapterReturnLabel="Return to my attempt";lesson.chapterDrafts.reference.startAtBranch=true;}
   for(const draft of Object.values(lesson.chapterDrafts))draft.starter=await readFile(new URL(draft.sourceFile,performanceSource),"utf8");
-  lesson.performanceTrace={start};
+  lesson.performanceTrace={start,...(id==="data-hazards-forwarding"?{dataSymbol:"value"}:["sequential-strided-arrays","integrated-performance-comparison"].includes(id)?{dataSymbol:"array"}:{})};
   lesson.referenceShell=id==="five-stage-pipeline"?"result":"step";
   lesson.referenceComposition=true;lesson.foldSource=false;
   lesson.numberReadings="unsigned";delete lesson.arithmeticMode;
   lesson.chapterResultLabel="inspect_result";
-  lesson.chapterStartBreakpoint={symbol:start,label:start==="loop"?"At the first loop instruction":start==="load_begin"?"Before the linked load":start==="begin"?"At begin":"At entry"};
+  if(id!=="five-stage-pipeline")lesson.chapterStartBreakpoint={symbol:start,label:start==="loop"?"At the first loop instruction":start==="load_begin"?"Before the linked load":start==="begin"?"At begin":"At entry"};
   lesson.ui={stack:false,signed:true,hex:true};
   lesson.explanation=[lesson.firstObservation];
  }
@@ -714,7 +715,8 @@ for(const lesson of chapterSeven){
  const program=lesson.kind==="program", pipeline=lesson.model.type==="pipeline";
  const actual=program?workbenchMarkup(lesson,{
   identity:toolCopy.identity,feedback:toolCopy.lessonFeedback,
-  sourceControls:chapterSourceControls(lesson),
+  sourceControls:pipeline?chapterSourceControls(lesson):"",
+  liveSummary:pipeline?"":liveStepSummaryMarkup("performance"),
   overview:`<section id="number-observation" class="number-observation compact-register-observation" aria-labelledby="number-observation-heading">
    <h2 id="number-observation-heading">Actual execution</h2><p id="number-observation-status" role="status">Choose ${pipeline?"Run to result":"Start debugging"} to observe the current source.</p>
    <div class="number-registers">${lesson.observe.map(reg=>`<div class="number-register" data-number-register="${escape(reg)}"><div class="compact-reading"><strong><code>${escape(reg)}</code></strong><span>${pipeline?"Unsigned":"Signed"} <code data-read="${pipeline?"unsigned":"signed"}">—</code></span></div></div>`).join("")}</div>
@@ -722,16 +724,26 @@ for(const lesson of chapterSeven){
  }):"";
  const sourceResources=program?programResourcesMarkup(lesson)+`<details id="lesson-references" class="explanation resource-row"><summary>References</summary><ul>${sourceReferences(lesson)}</ul></details></section>`:"";
  const context=pipeline?"A five-stage pipeline overlaps independent instructions. One model cycle per stage; one new instruction can enter per cycle.":lesson.model.type==="cache-mapping"?"Compare one versus two slots per set with exact least-recently-used (LRU) eviction.":lesson.summary;
- const task=pipeline?"Run to result and inspect actual t0–t3 (3, 4, 5, 6). The model below is separate.":lesson.firstRun+" Step instruction through the body to inspect_result; then use the captured trace.";
+ const tasks={
+  "clock-latency-throughput":"Start debugging. Step four instructions to inspect_result. Use the captured count below.",
+  "data-hazards-forwarding":"Start debugging at load_begin. Step the LD and two ADDs to inspect_result.",
+  "control-hazards-flush":"Start debugging at loop. Step to inspect_result; use loop count 1–8.",
+  "sequential-strided-arrays":"Start debugging at loop. Step to inspect_result; keep count 4, stride 8/16/32.",
+  "superscalar-renaming-ooo":"Start debugging at begin. Step four body instructions to inspect_result.",
+  "integrated-performance-comparison":"Debug the four-load loop (stride 8/16/32). Step to inspect_result, repair SUB to ADD and recapture."
+ };
+ const task=pipeline?"Run to result and inspect actual t0–t3 (3, 4, 5, 6). The model below is separate.":tasks[lesson.id];
+ const manualChoices=program&&!pipeline?(lesson.chapterDrafts.reference?chapterSourceControls(lesson):`<details class="explanation performance-manual"><summary>Manual breakpoint choices</summary>${chapterSourceControls(lesson)}</details>`):"";
  const body=`<div class="course-layout"><main id="main" class="machine-lesson ${program?"performance-pipeline":"performance-cache"}${program&&!pipeline?" performance-trace-lesson":""}">${courseNavigation.navigation(lesson.id)}
-  <div class="intro"><h1>${escape(lesson.title)}</h1></div><section class="reference-introduction" aria-label="Context"><div class="reference-introduction-copy"><p>${escape(context)}</p></div></section>
+  <div class="intro"><h1>${escape(lesson.title)}</h1></div>${lesson.id==="integrated-performance-comparison"?"":`<section class="reference-introduction" aria-label="Context"><div class="reference-introduction-copy"><p>${escape(context)}</p></div></section>`}
   ${program?`<p class="reference-first-action">${inline(task)}</p>`:""}${actual}
+  ${manualChoices}
   ${program?traceCaptureMarkup(lesson):""}
   ${program?(pipeline?pipelineMarkup(lesson):tracePerformanceMarkup(lesson)):purePerformanceMarkup(lesson)}
-  <details class="explanation"><summary>Read the model explanation</summary>${paragraphs(lesson.before)}</details>
+  <details class="explanation"><summary>Read the model explanation</summary>${paragraphs(lesson.before)}${program?paragraphs([lesson.firstRun,lesson.firstObservation]):""}</details>
   <section class="next-step"><div><h2>Change it and compare</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details>
-  ${lesson.model.caseColumns&&lesson.model.cases?caseTable(lesson.model.caseColumns,lesson.model.cases.map(row=>row.map(v=>Array.isArray(v)?v.join(", "):String(v))),"Conceptual / actual comparison as labelled"):""}
-  ${lesson.actualExecution?.caseColumns?caseTable(lesson.actualExecution.caseColumns,lesson.actualExecution.cases,"Expected actual register readings"):""}
+  ${lesson.model.caseColumns&&lesson.model.cases?`<div class="performance-case-region" role="region" aria-label="Conceptual and actual comparison cases" tabindex="0">${caseTable(lesson.model.caseColumns,lesson.model.cases.map(row=>row.map(v=>Array.isArray(v)?v.join(", "):String(v))),"Conceptual / actual comparison as labelled")}</div>`:""}
+  ${lesson.actualExecution?.caseColumns?`<div class="performance-case-region" role="region" aria-label="Expected actual register readings" tabindex="0">${caseTable(lesson.actualExecution.caseColumns,lesson.actualExecution.cases,"Expected actual register readings")}</div>`:""}
   ${Object.keys(lesson.chapterDrafts??{}).length?numberPracticeMarkup(lesson):""}
   ${program?'<a href="#workbench">Return to the actual program</a>':""}</div></section>${sourceResources}
   <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${courseNavigation.adjacent(lesson.id)}</main></div>`;
