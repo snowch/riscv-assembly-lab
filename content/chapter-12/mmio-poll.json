@@ -1,0 +1,88 @@
+{
+  "id": "mmio-poll",
+  "module": "chapter-12",
+  "title": "MMIO and polling",
+  "summary": "Memory-mapped device registers have device semantics rather than ordinary RAM semantics. UART register offset 5 is the line status; mask 0x20 tests transmit holding register empty.",
+  "before": [
+    "Memory-mapped device registers have device semantics rather than ordinary RAM semantics. UART register offset 5 is the line status; mask 0x20 tests transmit holding register empty.",
+    "Observe actual instruction addresses, LSR sample, mask, branch and write byte. Never read THR to infer last transmitted byte."
+  ],
+  "experiment": {
+    "task": "Change first a0 from 65 to 66/48/90/32, step actual lbu/andi/branch/sb and compare real serial.",
+    "hint": "Polling iterations are not guaranteed; use qualified target trace or separately labelled model."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "observe": [
+    "a0",
+    "t0",
+    "t1"
+  ],
+  "result": "t1",
+  "firstRun": "Inspect actual target device map and access widths, no physical transmission completion claim.",
+  "firstObservation": "Expected actual A newline and observed write at UART base.",
+  "projects": {
+    "starter": {
+      "folder": "mmio-poll",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 1,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "--no-relax -T lab.ld",
+        "command": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic",
+        "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
+        "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
+      },
+      "gate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit."
+    }
+  },
+  "integrationGate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit.",
+  "cases": [
+    [
+      65,
+      "A\n"
+    ],
+    [
+      66,
+      "B\n"
+    ],
+    [
+      48,
+      "0\n"
+    ],
+    [
+      90,
+      "Z\n"
+    ],
+    [
+      32,
+      " \n"
+    ]
+  ],
+  "caseColumns": [
+    "Byte",
+    "Expected serial"
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V privileged architecture",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "QEMU RISC-V virt platform",
+      "url": "https://www.qemu.org/docs/master/system/riscv/virt.html"
+    }
+  ]
+}

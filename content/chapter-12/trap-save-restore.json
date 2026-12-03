@@ -5,13 +5,11 @@
   "summary": "Configure mtvec, timer compare and individual/global machine interrupt enables explicitly. The timer handler disarms its source and saves/restores scratch registers.",
   "before": [
     "Configure mtvec, timer compare and individual/global machine interrupt enables explicitly. The timer handler disarms its source and saves/restores scratch registers.",
-    "s0–s2 are deliberate shared handler outputs, not a general ABI-preserving handler. The high bit of mcause identifies an interrupt; actual mepc depends on interrupted position.",
-    "The handler disarms the timer by moving the comparison value to all ones, far into the future for this bounded run; it does not stop the timer itself.",
-    "mret resumes from mepc; the explicit loads restore scratch registers."
+    "s0\u2013s2 are deliberate shared handler outputs, not a general ABI-preserving handler. The high bit of mcause identifies an interrupt; actual mepc depends on interrupted position."
   ],
   "experiment": {
-    "task": "Change the two instructions li t0,0x1234 and li t1,0x5678 immediately before li t2,8 to use 7 and 9. Change .equ DELTA,10000 to 1000. Run again: t0 and t1 should still be 7 and 9, and t2 should still be 8.",
-    "hint": "Use Start debugging, Continue to the saved frame and before mret, then Step instruction to observe the actual resumed PC."
+    "task": "The interrupted program has 8 in t2. The handler saves that value, then uses t2 to write all ones to the timer compare register. Run the faulty program to inspect_result. Compare the saved stack word with t2 after mret. Restore the missing load so the interrupted program gets its original value back. Edit sentinels 7/9, -1/0, 0x55/0xaa and DELTA 1000/10000/100000.",
+    "hint": "Inspect actual saved stack words, handler entry, pre-mret and resumed PC/registers and restored stack; no nesting or synthetic trace. Faulty expected t2=0xffffffffffffffff (signed \u22121), starter and repaired expected t2=8. t0/t1 sentinel pair unchanged. Compare linked symbol addresses per build."
   },
   "kind": "program",
   "language": "asm",
@@ -25,9 +23,9 @@
     "t2",
     "sp"
   ],
-  "result": "t2",
-  "firstRun": "Choose Run to result and compare actual t2. Start debugging and Continue to observe the saved frame and the pause before mret; Step instruction to observe the actual resumed PC.",
-  "firstObservation": "Actual t2=8, cause copied to s1, mepc copied to s2 and aligned restored SP. Actual interrupted PC depends on the linked execution.",
+  "result": "s1",
+  "firstRun": "Qualified target only; actual interrupt and return evidence required.",
+  "firstObservation": "Expected machine timer cause 0x8000000000000007, s0=1, t0=0x1234, t1=0x5678, t2=8 (faulty: 0xffffffffffffffff; repaired: 8), sp=stack_top. Record actual mepc, saved t2 slot and pre-mret/resumed t2.",
   "projects": {
     "starter": {
       "folder": "trap-save-restore",
@@ -52,40 +50,99 @@
         "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
       },
       "gate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit."
+    },
+    "omit-restore": {
+      "folder": "trap-save-restore",
+      "entry": "lesson-omit-restore.s",
+      "files": [
+        "lesson-omit-restore.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson-omit-restore.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 1,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "--no-relax -T lab.ld",
+        "command": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic",
+        "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
+        "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
+      },
+      "gate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit."
     }
   },
-  "integrationGate": "Local bounded positive 12.6 reference only; no default activation, fault variant or wider chapter rollout. Independent UX and integrated runtime review remain.",
+  "integrationGate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit.",
   "cases": [
     [
       "0x1234",
       "0x5678",
-      10000,
-      8
+      1000
+    ],
+    [
+      "0x1234",
+      "0x5678",
+      10000
+    ],
+    [
+      "0x1234",
+      "0x5678",
+      100000
     ],
     [
       "7",
       "9",
-      1000,
-      8
+      1000
+    ],
+    [
+      "7",
+      "9",
+      10000
+    ],
+    [
+      "7",
+      "9",
+      100000
     ],
     [
       "-1",
       "0",
-      10000,
-      8
+      1000
+    ],
+    [
+      "-1",
+      "0",
+      10000
+    ],
+    [
+      "-1",
+      "0",
+      100000
     ],
     [
       "0x55",
       "0xaa",
-      100000,
-      8
+      1000
+    ],
+    [
+      "0x55",
+      "0xaa",
+      10000
+    ],
+    [
+      "0x55",
+      "0xaa",
+      100000
     ]
   ],
   "caseColumns": [
-    "t0",
-    "t1",
-    "DELTA",
-    "Expected preserved t2"
+    "Sentinel t0",
+    "Sentinel t1",
+    "DELTA"
   ],
   "referenceVersions": [
     {
@@ -96,6 +153,5 @@
       "title": "QEMU RISC-V virt platform",
       "url": "https://www.qemu.org/docs/master/system/riscv/virt.html"
     }
-  ],
-  "unit": "12.6"
+  ]
 }
