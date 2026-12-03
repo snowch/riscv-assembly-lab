@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { test } from "node:test";
-import { loadLessons, loadPublishedLegacyLessons, earlyRetiredLessons, chapterEightRetiredLessons, retiredLessonIds } from "../tools/course-data.js";
+import { loadLessons, loadPublishedLegacyLessons, earlyRetiredLessons, chapterEightRetiredLessons, chapterElevenRetiredLessons, retiredLessonIds } from "../tools/course-data.js";
 const site=new URL("../site/",import.meta.url);
 const read=path => readFile(new URL(path,site),"utf8");
 const chapterTwo=["read-bits","one-pattern-two-readings","add-subtract","carry-overflow","word-results","change-selected-bits","shift-and-sign","compare-same-bits","branch-next-pc","jump-next-pc","loop-sum","multiply-halves","divide-and-remainder","decimal-digit-counter"];
@@ -14,14 +14,15 @@ const chapterSeven=["clock-latency-throughput","five-stage-pipeline","data-hazar
 const chapterEight=["read-binary32","precision-binary64-rounding","fp-load-store","fp-arithmetic-rounding","hard-float-call","numerical-calibration"];
 const chapterNine=["compressed-mixed-width","zbb-bit-operations","vector-length","vector-load-add-store","vector-mask-strip-mining","scalar-vector-add"];
 const chapterTen=["two-harts-shared-word","reservation-retry","atomic-add","lock-acquire-release","rvwmo-message-passing","coherence-consistency","fence-i-local","shared-counter-repair"];
+const chapterEleven=["privilege-csr","elf-load-stack","ecall-write","exceptions-interrupts","timer-context-switch","sv39-page-walk","guard-page-fault","tlb-sfence","ascii-uppercase"];
 const opening=[
   "hello-world","meet-the-machine","source-to-machine","program-structure",
   "add-inside-processor","focus-on-instructions","write-your-own-program","take-program-outside",
 ];
-test("the canonical course catalogue contains ordered Chapters I–X and every still-active legacy lesson",async()=>{
+test("the canonical course catalogue contains ordered Chapters I–XI and every still-active legacy lesson",async()=>{
   const catalogue=JSON.parse(await read("course/catalog.json"));
   const legacy=await loadPublishedLegacyLessons();
-  assert.deepEqual(catalogue.map(x=>x.id),[...opening,...chapterTwo,...chapterThree,...chapterFour,...chapterFive,...chapterSix,...chapterSeven,...chapterEight,...chapterNine,...chapterTen,...legacy.map(x=>x.id)]);
+  assert.deepEqual(catalogue.map(x=>x.id),[...opening,...chapterTwo,...chapterThree,...chapterFour,...chapterFive,...chapterSix,...chapterSeven,...chapterEight,...chapterNine,...chapterTen,...chapterEleven,...legacy.map(x=>x.id)]);
   assert.equal(new Set(catalogue.map(x=>x.id)).size,catalogue.length);
   assert.deepEqual(catalogue.slice(0,8).map(x=>x.unit),opening.map((_,i)=>`1.${i+1}`));
   assert.ok(catalogue.slice(0,8).every(x=>x.module==="chapter-1" && x.moduleTitle==="Chapter 1 — Meet the machine"));
@@ -54,7 +55,10 @@ test("the canonical course catalogue contains ordered Chapters I–X and every s
   const startTen=startNine+chapterNine.length,ten=catalogue.slice(startTen,startTen+chapterTen.length);
   assert.deepEqual(ten.map(x=>x.unit),chapterTen.map((_,i)=>`10.${i+1}`));
   assert.ok(ten.every(x=>x.module==="chapter-10"&&!x.legacy));
-  assert.ok(catalogue.slice(startTen+chapterTen.length).every(x=>x.legacy));
+  const startEleven=startTen+chapterTen.length,eleven=catalogue.slice(startEleven,startEleven+chapterEleven.length);
+  assert.deepEqual(eleven.map(x=>x.unit),chapterEleven.map((_,i)=>`11.${i+1}`));
+  assert.ok(eleven.every(x=>x.module==="chapter-11"&&!x.legacy));
+  assert.ok(catalogue.slice(startEleven+chapterEleven.length).every(x=>x.legacy));
   assert.ok(catalogue.every(x=>!retiredLessonIds.has(x.id)));
   const routeDirs=(await readdir(new URL("lessons/",site),{withFileTypes:true})).filter(x=>x.isDirectory()).map(x=>x.name);
   assert.deepEqual(routeDirs.sort(),catalogue.map(x=>x.id).sort());
@@ -80,7 +84,7 @@ test("the canonical course catalogue contains ordered Chapters I–X and every s
 test("retired mapped routes are not active pages, aliases or links; technical corpus retained",async()=>{
  const retired=[...retiredLessonIds];
  assert.equal(Object.keys(earlyRetiredLessons).length,9);
- assert.equal((await loadPublishedLegacyLessons()).length,31);
+ assert.equal((await loadPublishedLegacyLessons()).length,28);
  const fixture=await loadLessons();
  assert.equal(fixture.length,60);
  for(const id of retired)assert.ok(fixture.some(l=>l.id===id),id);
@@ -90,9 +94,9 @@ test("retired mapped routes are not active pages, aliases or links; technical co
   assert.ok(old.starter && old.challenge.reference,id);
  }
  const catalogue=JSON.parse(await read("course/catalog.json"));
- for(const replacements of [...Object.values(earlyRetiredLessons),...Object.values(chapterEightRetiredLessons)]) for(const unit of replacements) assert.ok(catalogue.some(l=>l.unit===unit),unit);
- assert.equal(catalogue.filter(l=>!l.legacy).length,87);
- assert.equal(catalogue.length,118);
+ for(const replacements of [...Object.values(earlyRetiredLessons),...Object.values(chapterEightRetiredLessons),...Object.values(chapterElevenRetiredLessons)]) for(const unit of replacements) assert.ok(catalogue.some(l=>l.unit===unit),unit);
+ assert.equal(catalogue.filter(l=>!l.legacy).length,96);
+ assert.equal(catalogue.length,124);
  assert.ok(!catalogue.some(l=>["addition","constants-and-inputs","floating-point-bits"].includes(l.id)));
  assert.ok(catalogue.some(l=>l.id==="add-subtract") && catalogue.some(l=>l.id==="addition-wraps"));
  const files=await readdir(site,{recursive:true,withFileTypes:true});

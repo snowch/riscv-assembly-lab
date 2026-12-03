@@ -113,7 +113,7 @@
     "status": "Required actual accessibility experiment relocated to Chapter XI; retained fixture and earlier technical evidence; not qualified or retired."
   },
   "afterActivities": [
-    "Alignment, object bounds and accessibility are different checks. An eight-byte load can be naturally aligned and still address bytes outside your array or a page your program cannot read. In this exercise we stay within the declared 24-byte object and reject unwanted offsets before loading. In Chapter XI, lesson 11.7, you will investigate a real inaccessible-page fault and its diagnostic.",
+    "Alignment, object bounds and accessibility are different checks. An eight-byte load can be naturally aligned and still address bytes outside your array or a page your program cannot read. In this exercise we stay within the declared 24-byte object and reject unwanted offsets before loading. In Chapter XI, lesson 11.7, classify hypothetical page permissions separately; that activity does not test enforcement.",
     "A+8 = aligned and inside; A+4 = misaligned but inside; A+24 = aligned but outside this object, accessibility unknown. Do not execute A+24 as a load; the object bounds check does not establish page permissions."
   ]
 }

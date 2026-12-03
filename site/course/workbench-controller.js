@@ -84,7 +84,9 @@ export function createWorkbench(
   const tabDrafts = new Map();
   const independentEditorStates = new Map();
   const attemptKey = `riscv-assembly-lab:${initialContext.id}:attempted:v1`;
-  let independentAttempted = false;
+  let independentAttempted = false, asciiRunRevision=0;
+  const xiObserved=()=>Boolean(lesson.asciiReference||lesson.elfStackReference||lesson.ecallWriteReference||lesson.processReference);
+  const xiReveal=()=>xiObserved()||lesson.positiveXiReference;
   if (initialContext.id === independentProgramId || initialContext.chapterFourMemory && initialContext.id === "array-string-library" || initialContext.projectAttemptGatedReference) {
     try { independentAttempted = localStorage.getItem(attemptKey) === "1"; } catch {}
   }
@@ -228,6 +230,8 @@ export function createWorkbench(
 
   const fingerprint = () => JSON.stringify([isProjectReference()?projectSnapshot():source.value, activity, caseIndex]);
   function selectedBreakpoints(selection = debuggerPanel.getBreakpoints()) {
+    if(lesson.processReference && $("chapter-breakpoint")?.checked)return {...selection,symbols:["parent_before","child_after","parent_after","inspect_result"]};
+    if(lesson.ecallWriteReference && $("chapter-breakpoint")?.checked)return {...selection,symbols:["call_write","after_write","inspect_result"]};
     if(isProjectReference()){
       const symbols=[...(projectDraft().debugLabels??[]),...projectDraft().boundaries,resultCheckpoint()];
       if(lesson.trapReference){
@@ -533,6 +537,7 @@ export function createWorkbench(
       state,
       lastStep,
       pauseId,
+      ...(xiObserved()?{runRevision:asciiRunRevision}:{}),
       breakpoints: debuggerPanel.getBreakpoints(),
       effectiveBreakpoints: lesson.branchReference ? selectedBreakpoints() : undefined,
       observationWhen,
@@ -545,7 +550,7 @@ export function createWorkbench(
   function completeSource() {
     const program = makeProgram(source.value, lesson, fixture());
     const bareMetal = lesson.target === "bare-metal";
-    $("download-elf").hidden = !bareMetal && !explicitOptions() && !["source-to-machine", focusLessonId].includes(lesson.id);
+    $("download-elf").hidden = !bareMetal && !explicitOptions() && !lesson.elfStackReference && !lesson.ecallWriteReference && !lesson.processReference && !["source-to-machine", focusLessonId].includes(lesson.id);
     const outputLabel = bareMetal ? "UART output" : "Program output";
     $("program-output-label").textContent = outputLabel;
     $("console").setAttribute("aria-label", outputLabel);
@@ -1073,11 +1078,11 @@ export function createWorkbench(
       const objectiveBranchStep = !resultRun && ["priority-conditions","unsigned-maximum","exclusive-count","early-zero-halving"].includes(activeObjective()?.id);
       const memoryActivityStep = !resultRun && lesson.chapterDrafts?.[activity]?.memoryObservation?.widenedArray;
       if (paused && curriculum && ($("workbench").dataset.referenceShell === "step" || objectiveBranchStep || memoryActivityStep ||
-          (resultRun && resultReached && !resultRevealed) || fpContextCheckpoints() || lesson.staticFenceReference)) {
+          (resultRun && resultReached && !resultRevealed) || fpContextCheckpoints() || lesson.staticFenceReference || xiReveal())) {
         resultRevealed = resultReached;
         requestAnimationFrame(() => {
           if (!paused || builtFingerprint !== fingerprint()) return;
-          const target = (lesson.staticFenceReference||lesson.singleReservationReference&&activity==="single") ? document.querySelector('#chapter-live-step [data-live-step="interpretation"]') : lesson.hartPairReference ? $("pair-select-label") : lesson.id === "add-inside-processor"
+          const target = xiReveal() ? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=interpretation]:not([hidden])") : (lesson.staticFenceReference||lesson.singleReservationReference&&activity==="single") ? document.querySelector('#chapter-live-step [data-live-step="interpretation"]') : lesson.hartPairReference ? $("pair-select-label") : lesson.id === "add-inside-processor"
             ? $("add-immediate")?.hidden ? $("add-observation") : $("add-immediate")
             : document.querySelector("#number-step-summary:not([hidden])")
               ?? document.querySelector("#chapter-live-step[data-opening-summary]:not([hidden]) [data-live-step=current]:not([hidden])")
@@ -1137,6 +1142,7 @@ export function createWorkbench(
       const atResult=Boolean(target&&BigInt(event.pc)===BigInt(target.address)&&(!event.state.pairObservation||event.state.pairObservation.selectedHart===0));
       if(atResult)resultReached=true;
       if(isProjectReference()||lesson.performanceTrace)recordProjectAttempt(event);
+      if(lesson.asciiReference&&event.state.asciiOutput?.runRevision===asciiRunRevision&&event.state.asciiOutput.pauseId===event.pauseId)recordProjectAttempt(event);
       if (event.complete) debugFinalState = event.state;
       showState(event.state, event.when);
       $("step-observations").hidden = false;
@@ -1331,6 +1337,7 @@ export function createWorkbench(
     mode="run",relink=false,
   } = {}) {
     resultRun=requireResult;resultReached=false;resultRevealed=false;
+    if(xiObserved())asciiRunRevision++;
     previousRun = readingSnapshot();
     if (isHelloOutput()) {
       previousRun.badge = $("state-badge").textContent;
@@ -1391,6 +1398,7 @@ export function createWorkbench(
       requiredResult:requireResult,
       breakpoints: requireResult?{symbols:[resultCheckpoint()]}:selectedBreakpoints(),
       watches: debuggerPanel.getWatches(),
+      ...(xiObserved()?{asciiRunRevision}:{}),
     }, { showIntro: !isHelloOutput() });
     return captureRecord();
   }
@@ -1461,7 +1469,7 @@ export function createWorkbench(
   $("run").addEventListener("click", () => fpContextCheckpoints()?startRun(true,true,false):curriculum&&!completeOutputDraft()&&(isIndependent()||lesson.performanceTrace||referenceActivityShell()==="result")?startRun(true,true,true):startRun());
   $("debug").addEventListener("click", () => {
     if (!isChapterDraft() && !["program-structure", "add-inside-processor", focusLessonId, independentProgramId].includes(lesson.id)) workbench.inspect("debugger");
-    startRun(true, true);
+    startRun(true, !lesson.elfStackReference);
   });
   $("step").addEventListener("click", () => {
     if(batch || (busy&&!paused))return;

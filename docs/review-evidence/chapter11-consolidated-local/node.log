@@ -1,0 +1,12 @@
+✔ the canonical course catalogue contains all eight ordered opening routes and every legacy lesson (70.603847ms)
+✔ 11.1/11.4/11.7 classification is static, named, distinct from current user observations (1.407227ms)
+✔ 11.1/11.7 only current linked user checkpoint registers, stale and unavailable suppressed (0.828243ms)
+✔ accepted positive historical projections match retained exact raw records (2.275009ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 133.426425

@@ -2230,30 +2230,6 @@ export default {
     ],
     "c-loops": [],
     "checked-addition": [],
-    "system-calls": [
-      "li",
-      "la",
-      "ecall",
-      "mv"
-    ],
-    "elf-entry": [
-      "li",
-      "call",
-      "j",
-      "addi",
-      "add",
-      "ret",
-      "mv",
-      "sub"
-    ],
-    "memory-protection": [
-      "la",
-      "lbu",
-      "addi",
-      "add",
-      "li",
-      "bgeu"
-    ],
     "complete-assembly-program": [
       "call",
       "li",

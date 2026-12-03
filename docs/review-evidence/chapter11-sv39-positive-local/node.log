@@ -1,0 +1,11 @@
+✔ the canonical course catalogue contains all eight ordered opening routes and every legacy lesson (64.14967ms)
+✔ 11.6 fixed positive page-walk arithmetic agrees with authored mapped examples (2.337594ms)
+✔ 11.6 fixed positive step replay and reset preserve the same three ordinary examples (1.95606ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172.033581

@@ -1,0 +1,9 @@
+/* Copyright © 2026 Christopher Snow. Read-only chapter classifications. */
+.xi-classification {max-width:48rem;min-width:0;margin:.65rem 0;line-height:1.45;}
+.xi-classification-table {width:100%;table-layout:fixed;border-collapse:collapse;margin:.5rem 0;line-height:1.3;}
+.xi-classification-table caption{text-align:left;font-weight:650;}
+.xi-classification-table th,.xi-classification-table td{text-align:left;padding:.3rem .35rem;border-bottom:1px solid var(--border);overflow-wrap:anywhere;vertical-align:top;}
+.xi-classification-table th:first-child{width:40%;}
+.xi-classification code{overflow-wrap:anywhere;}
+@media(max-width:480px){.xi-classification-table th,.xi-classification-table td{padding:.22rem .15rem;}}
+.xi-classification-table[data-columns="3"] th:first-child{width:34%;}

@@ -1,0 +1,145 @@
+{
+  "repository": "snowch/riscv-assembly-lab",
+  "retentionGate": "Full original fixed-head records and checkers remain at their original evidence PRs; verify preservation in a durable immutable archive before architect-owned closure. This manifest is provenance, not a replacement for full archived evidence.",
+  "entries": [
+    {
+      "name": "timer",
+      "pr": 125,
+      "acceptanceComment": 7334272282,
+      "treePath": "docs/review-evidence/chapter11-timer-preemption",
+      "head": "796ffe5c468a7c917586f07bf4e998902739a302",
+      "files": [
+        {
+          "path": "docs/review-evidence/chapter11-timer-preemption/README.md",
+          "blob": "af054795db96f68f3af48cfe466691f9159f9b19"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-timer-preemption/check-qemu.py",
+          "blob": "f79d67ffc3e02595e4414fb306bd39df1e0215d8"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-timer-preemption/check-timer.mjs",
+          "blob": "66e324e07524c333c0c169e0c532ecf5c6cfd809"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-timer-preemption/kernel-anchors.log",
+          "blob": "da29ee2611df0b7ce336bca1c7fd356249e6db06"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-timer-preemption/lesson.s",
+          "blob": "a70f72e246c8e0f53edcaf2c07fcace2eb11d85d"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-timer-preemption/prepare.mjs",
+          "blob": "fc0a45e07de443334a13301f8edc679d1f2f3429"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-timer-preemption/qemu-first-checker-error.log",
+          "blob": "b1dba103e4c3fce16029809a2ac57ef0bdece467"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-timer-preemption/qemu-starter.jsonl",
+          "blob": "9431b8a0a48d867895460921f3af8f9fb53bf73b"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-timer-preemption/verify-recorded.py",
+          "blob": "3cff5cf207627a65789ef346b6dc15156df18a47"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-timer-preemption/wasm-runs.jsonl",
+          "blob": "e06a11242422c89aed9c3103d7d7e69921d2695f"
+        }
+      ]
+    },
+    {
+      "name": "ecall",
+      "pr": 126,
+      "acceptanceComment": 7337426730,
+      "treePath": "docs/review-evidence/chapter11-ecall-trace",
+      "head": "b22b3c84b3984139fa12a310b5d65128be0a1c19",
+      "files": [
+        {
+          "path": "docs/review-evidence/chapter11-ecall-trace/README.md",
+          "blob": "03950a60c1fbea35d6380b1fe06424d585663f6f"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-ecall-trace/check-ecall.mjs",
+          "blob": "03745705a2ea9691a2d8459fc9af46ac9149fddd"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-ecall-trace/check-qemu.py",
+          "blob": "5bfee44aab187c6a9aa4713c1eae22f9ca0dab66"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-ecall-trace/kernel-anchors.log",
+          "blob": "d2c6227589de82c0ab513255c71a74984b0fc524"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-ecall-trace/lesson.s",
+          "blob": "4bf66471a646cd15237dd55c146a2fada146287a"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-ecall-trace/prepare.mjs",
+          "blob": "f488ca91c5e79bd75d5dfc69dbeae18b4efa64c7"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-ecall-trace/qemu-runs.jsonl",
+          "blob": "9fd57413fdaa96922af8346f3a6ca43e74e5b68b"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-ecall-trace/verify-recorded.py",
+          "blob": "4906d3259b02d3c56abacec4e3c31564cd805895"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-ecall-trace/wasm-runs.jsonl",
+          "blob": "169abff1fe70453cefbb349fc2b7d72a154fca30"
+        }
+      ]
+    },
+    {
+      "name": "elf",
+      "pr": 127,
+      "acceptanceComment": 7337439567,
+      "treePath": "docs/review-evidence/chapter11-elf-stack",
+      "head": "abb0c528268481732cf93d182c635edde2f23a00",
+      "files": [
+        {
+          "path": "docs/review-evidence/chapter11-elf-stack/README.md",
+          "blob": "74d9277ee2a15a61cc9399190ba44355b445699f"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-elf-stack/check-elf-stack.mjs",
+          "blob": "3d32d85c105d65b12b9f5c104023b2b4dd4ef9cf"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-elf-stack/check-qemu.py",
+          "blob": "ee330969ba8a28efe47ca75379cfdc9a603fc297"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-elf-stack/kernel-anchors.log",
+          "blob": "ccd18c22fc36fa8a83cc540f05c301e7e193d317"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-elf-stack/lesson.s",
+          "blob": "35187f7a80e77fb5ea645b9fee86b574b1b85c97"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-elf-stack/prepare.mjs",
+          "blob": "72598a428bd6f90e7c1ed1ab2c291dacc1f1c8ef"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-elf-stack/qemu-runs.jsonl",
+          "blob": "40e04b2ce58497064de42fda9bb755a7ae0907a0"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-elf-stack/verify-recorded.py",
+          "blob": "075c7a7b21d5310e9e7314f1f71e19716720bf78"
+        },
+        {
+          "path": "docs/review-evidence/chapter11-elf-stack/wasm-runs.jsonl",
+          "blob": "db705ca5c2331ffc32138ecb0759783515e6cbb9"
+        }
+      ]
+    }
+  ]
+}

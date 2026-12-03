@@ -51,7 +51,7 @@ test("a valid edited experiment compares the entered prediction with this run", 
   );
 });
 
-test("build errors, stopped execution and faults do not leave predictions checking", async ({
+test("build errors and stopped execution do not leave predictions checking; conceptual permissions remain distinct", async ({
   page,
 }) => {
   test.setTimeout(120000);
@@ -81,18 +81,21 @@ test("build errors, stopped execution and faults do not leave predictions checki
   await expect(page.locator("#prediction-feedback")).toContainText(
     "Prediction not checked",
   );
-  await page.goto("/lessons/memory-protection/");
+  await page.goto("/lessons/guard-page-fault/");
   await expect(page.locator("#run")).toBeEnabled();
-  const original = await page.locator("#source").inputValue();
-  await fillSource(page, original.replace("la t0, lesson_data", "li t0, -1"));
   await page.locator("#run").click();
-  await expect(page.locator("#state-badge")).toHaveText("No snapshot", {
-    timeout: 45000,
-  });
-  await expect(page.locator("#prediction-feedback")).toContainText(
-    "Prediction not checked",
-  );
-  await openTools(page, "output");
-  await page.locator("#serial-log > summary").click();
-  await expect(page.locator("#serial")).toContainText("usertrap");
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:60000});
+  await expect(page.locator("#positive-xi-value")).toHaveText("Actual a4 value 5");
+  await expect(page.locator(".xi-classification")).toContainText("These are model assumptions, not observed flags");
+  await page.locator("#continue").click();
+  await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:60000});
+  await expect(page.locator("#positive-xi-value")).toBeHidden();
+  const original=await page.locator("#source").inputValue();
+  await fillSource(page,original.replace(".dword 7,-3,12,0,5",".dword 7,-3,12,0,9"));
+  await expect(page.locator("#positive-xi-value")).toBeHidden();
+  await page.locator("#run").click();
+  await expect(page.locator("#positive-xi-value")).toHaveText("Actual a4 value 9",{timeout:60000});
+  await page.locator("#stop").click();
+  await expect(page.locator("#state-badge")).toHaveText("Stopped");
+  await expect(page.locator("#positive-xi-value")).toBeHidden();
 });
