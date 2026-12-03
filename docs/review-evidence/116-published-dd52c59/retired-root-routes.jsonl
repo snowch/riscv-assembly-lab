@@ -1,0 +1,11 @@
+{"route": "addition", "http": 404, "kind": "retired"}
+{"route": "boot-print", "http": 404, "kind": "preview"}
+{"route": "building-constants", "http": 404, "kind": "retired"}
+{"route": "constants-and-inputs", "http": 404, "kind": "retired"}
+{"route": "hexadecimal", "http": 404, "kind": "retired"}
+{"route": "instruction-order", "http": 404, "kind": "retired"}
+{"route": "register-reuse", "http": 404, "kind": "retired"}
+{"route": "signed-readings", "http": 404, "kind": "retired"}
+{"route": "trap-save-restore", "http": 404, "kind": "preview"}
+{"route": "word-arithmetic", "http": 404, "kind": "retired"}
+{"route": "zero-register", "http": 404, "kind": "retired"}
