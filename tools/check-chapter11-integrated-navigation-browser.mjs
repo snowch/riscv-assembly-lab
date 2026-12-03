@@ -35,7 +35,7 @@ try{
    await p.waitForFunction(()=>!document.querySelector("#run").disabled);
    if(route==="ecall-write"){
     await p.locator(".cm-content").fill(starter.replace('.ascii "Hi\\n"','.ascii "A\\n"').replace("li a2,3","li a2,2"));
-    await id("run").click();await p.waitForFunction(()=>document.querySelector("#ecall-write-saved").textContent==="Actual saved result s0 2",null,{timeout:60000});
+    await id("run").click();await p.waitForFunction(()=>document.querySelector("#ecall-write-saved").textContent==="Actual s0 2",null,{timeout:60000});
     assert.equal(await id("ecall-write-output").textContent(),"A\n");
     if(out){await mkdir(out,{recursive:true});await p.screenshot({path:out+"/exact-head-offline-write.png"});}
     await id("continue").click();await p.waitForFunction(()=>document.querySelector("#state-badge").textContent==="Finished");

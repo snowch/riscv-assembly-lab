@@ -31,7 +31,7 @@
   ],
   "result": "s0",
   "firstRun": "Run the TODO utility. Compare actual output bytes and returned count; complete the conversion. Count alone is not correctness.",
-  "firstObservation": "Compare the actual bytes at output with the expected bytes and the returned count s0 together. The unfinished starter can return 6 while its six output bytes are 00 00 00 00 00 00. After repair the actual bytes are 41 5a 30 39 21 0a with count 6. An empty terminal alone does not establish whether any bytes were written.",
+  "firstObservation": "Compare the actual bytes at output with the expected bytes and actual s0/a0. In the starter, write returns its count in a0 and copies it to s0: the unfinished starter can return 6 while its six output bytes are 00 00 00 00 00 00. After repair expect 41 5a 30 39 21 0a with count 6. An empty terminal alone does not establish whether any bytes were written.",
   "chapterDrafts": {
     "reference": {
       "sourceFile": "ascii-uppercase-reference.s",
@@ -107,7 +107,7 @@
   "numberReadings": "unsigned",
   "explanation": [
     "Write a utility that turns ASCII a–z into A–Z and copies every other byte unchanged. Process exactly the input length, write the output with xv6 write, and inspect the returned byte count. No interactive keyboard input is needed.",
-    "Compare the actual bytes at output with the expected bytes and the returned count s0 together. The unfinished starter can return 6 while its six output bytes are 00 00 00 00 00 00. After repair the actual bytes are 41 5a 30 39 21 0a with count 6. An empty terminal alone does not establish whether any bytes were written.",
+    "Compare the actual bytes at output with the expected bytes and actual s0/a0. In the starter, write returns its count in a0 and copies it to s0: the unfinished starter can return 6 while its six output bytes are 00 00 00 00 00 00. After repair expect 41 5a 30 39 21 0a with count 6. An empty terminal alone does not establish whether any bytes were written.",
     "Show actual paused output memory and returned count together. For bytes 00 ff observe 00 ff and count 2; the current runtime cannot faithfully expose that raw terminal stream. Show printable preview only when supported."
   ],
   "workedCases": {

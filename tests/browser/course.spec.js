@@ -302,7 +302,7 @@ test("complete user write cases retain current output and count, clearing old re
     await expect(page.locator("#ecall-write-detail")).toBeHidden();
     await page.locator("#run").click();
     await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:60000});
-    await expect(page.locator("#ecall-write-saved")).toHaveText("Actual saved result s0 "+length);
+    await expect(page.locator("#ecall-write-saved")).toHaveText("Actual s0 "+length);
     await expect(page.locator("#ecall-write-output")).toHaveText(output);
     await page.locator("#continue").click();await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:60000});
     await expect(page.locator("#ecall-write-detail")).toBeHidden();

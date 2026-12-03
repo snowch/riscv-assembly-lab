@@ -2,7 +2,7 @@
   "id": "timer-context-switch",
   "module": "chapter-11",
   "title": "Timer and context switch",
-  "summary": "Observe ordinary user-code parent/child checkpoints and saved fork/wait results; timer and scheduler trace unavailable.",
+  "summary": "Observe ordinary named user checkpoints and current registers; timer and scheduler trace unavailable.",
   "before": [
     "The OS changes which process runs. User trapframe state is distinct from the kernel's switch context; the function ABI is not the whole OS save policy."
   ],
@@ -33,7 +33,7 @@
   ],
   "result": "s3",
   "firstRun": "Predict parent s0/s1 after wait. Run to result, or Start debugging and Continue through the actual parent and child user checkpoints.",
-  "firstObservation": "Expected parent 17/29 and child 99/101; compare actual saved positive fork/wait return values without assuming a PID. Child user checkpoints require manual debugging; current kernel trace unavailable.",
+  "firstObservation": "In the starter, expect parent 17/29 and child 99/101, and compare positive s2/s3 (the starter saves fork/wait returns there). Edits may change those roles. Child user checkpoints require manual debugging; current kernel trace unavailable.",
   "chapterDrafts": {},
   "integrationGate": "Approved ordinary current user activity with separately labelled historical evidence where applicable; independent exact-head integrated review and publication required.",
   "unit": "11.5",

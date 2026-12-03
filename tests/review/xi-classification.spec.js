@@ -6,7 +6,7 @@ import {setTheme} from "../browser/theme-control.js";
 const profiles=[[360,800],[768,900],[1024,900],[1440,1000]],evidence=process.env.XI_EVIDENCE;
 const routes=[
  ["privilege-csr","privilege-csr-repair.s","Actual t2 23","Conceptual privilege classification"],
- ["exceptions-interrupts","ecall-write.s","Actual saved result s0 3","Conceptual exception and interrupt classification"],
+ ["exceptions-interrupts","ecall-write.s","Actual s0 3","Conceptual exception and interrupt classification"],
  ["guard-page-fault","ordinary-array-load.s","Actual a4 value 5","Conceptual permission classification"]
 ];
 const configs=Object.fromEntries(await Promise.all(routes.map(async([id])=>[id,JSON.parse(await readFile(new URL("../../content/chapter-11/"+id+".json",import.meta.url),"utf8"))])));
@@ -75,7 +75,7 @@ test("fresh ordinary edits preserve current observation and historical provenanc
    [sources["privilege-csr"].replace("addi t2,x0,23","addi t2,x0,17"),"Actual t2 17"],
    [sources["privilege-csr"].replace("addi t2,x0,23","addi t2,x0,-1"),"Actual t2 -1"]]],
   ["guard-page-fault",sources["guard-page-fault"],[[sources["guard-page-fault"].replace(".dword 7,-3,12,0,5",".dword 7,-3,12,0,9"),"Actual a4 value 9"]]],
-  ["exceptions-interrupts",sources["exceptions-interrupts"],[[sources["exceptions-interrupts"].replace('.ascii "Hi\\n"','.ascii "A\\n"').replace("li a2,3","li a2,2"),"Actual saved result s0 2"]]]
+  ["exceptions-interrupts",sources["exceptions-interrupts"],[[sources["exceptions-interrupts"].replace('.ascii "Hi\\n"','.ascii "A\\n"').replace("li a2,3","li a2,2"),"Actual s0 2"]]]
  ]){
   await page.goto("/lessons/"+id+"/");const result=id==="exceptions-interrupts"?page.locator("#ecall-write-saved"):page.locator("#positive-xi-value");
   for(const [edited,expected] of variants){

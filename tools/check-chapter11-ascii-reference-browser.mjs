@@ -22,7 +22,7 @@ async function run(p,bytes,tag,geometry=false,terminal=null){
  await p.waitForFunction(({hex,count})=>document.querySelector("#ascii-output-bytes").textContent===hex&&document.querySelector("#ascii-output-count").textContent===String(count),{hex:fmt(bytes),count:bytes.length},{timeout:60000});
  assert.equal(await id(p,"ascii-output-length").textContent(),String(bytes.length));
  assert.match(await live(p,"last").textContent(),/Output memory \(hex\)/);
- assert.equal(await live(p,"destination").textContent(),"write returned: "+bytes.length+" bytes");
+ assert.equal(await live(p,"destination").textContent(),"Actual s0 "+bytes.length+" · a0 "+bytes.length);
  assert.equal(await id(p,"ascii-output-detail").isVisible(),true);
  if(terminal!==null)assert.equal(await id(p,"ascii-terminal-text").textContent(),terminal);
  else if(bytes.some(b=>b===0||b===255))assert.match(await id(p,"ascii-terminal-note").textContent(),/Raw terminal stream unverified/);

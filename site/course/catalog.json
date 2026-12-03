@@ -730,7 +730,7 @@
   {
     "id": "timer-context-switch",
     "title": "11.5 — Timer and context switch",
-    "summary": "Observe ordinary user-code parent/child checkpoints and saved fork/wait results; timer and scheduler trace unavailable.",
+    "summary": "Observe ordinary named user checkpoints and current registers; timer and scheduler trace unavailable.",
     "module": "chapter-11",
     "moduleTitle": "Chapter 11 — Operating systems",
     "unit": "11.5"

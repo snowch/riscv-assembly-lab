@@ -22,7 +22,7 @@ async function geometry(p,tag,initial=false){
  console.log("GEOMETRY",tag,JSON.stringify(g));if(out)await p.screenshot({path:out+"/"+tag+".png"});
 }
 async function verify(p,source,n,stdout,tag,geo=false){
- await wait(p,"Paused");await p.waitForFunction(t=>document.querySelector("#ecall-write-saved").textContent===t&&!document.querySelector("#ecall-write-saved").hidden,"Actual saved result s0 "+n,{timeout:60000});
+ await wait(p,"Paused");await p.waitForFunction(t=>document.querySelector("#ecall-write-saved").textContent===t&&!document.querySelector("#ecall-write-saved").hidden,"Actual s0 "+n,{timeout:60000});
  assert.equal(await field(p,"status").textContent(),"At actual linked inspect_result");assert.equal(await field(p,"return").textContent(),"Actual a0 "+n);
  assert.equal(await field(p,"output").textContent(),stdout||"(empty)");assert.equal(await field(p,"source-hash").textContent(),sha(source));assert.match(await field(p,"elf-hash").textContent(),/^[a-f0-9]{64}$/);
  console.log("ACTUAL",tag,JSON.stringify({pc:await field(p,"pc").textContent(),a0:n,s0:n,stdout,source:await field(p,"source-hash").textContent(),elf:await field(p,"elf-hash").textContent()}));if(geo)await geometry(p,tag);
@@ -39,7 +39,7 @@ try{
   const copy=p.locator("main .lesson-explanation").getByText(authored.before[0],{exact:true});assert.equal(await copy.count(),1);assert.equal(await copy.isVisible(),true);
   await p.waitForFunction(()=>!document.querySelector("#run").disabled);await geometry(p,"initial-"+theme,true);
   await id(p,"debug").click();await wait(p,"Paused");await p.waitForFunction(()=>document.querySelector("#ecall-write-status").textContent==="Before actual linked call_write",null,{timeout:60000});
-  const call=BigInt(await field(p,"pc").textContent());assert.match(await field(p,"args").textContent(),/Actual arguments: a0 1 · a1 0x[0-9a-f]+ · a2 3 · a7 16/);assert.equal(await field(p,"return").isHidden(),true);await geometry(p,"call-"+theme);
+  const call=BigInt(await field(p,"pc").textContent());assert.match(await field(p,"args").textContent(),/Actual registers: a0 1 · a1 0x[0-9a-f]+ · a2 3 · a7 16/);assert.equal(await field(p,"return").isHidden(),true);await geometry(p,"call-"+theme);
   await id(p,"step").click();await wait(p,"Paused");await p.waitForFunction(()=>document.querySelector("#ecall-write-status").textContent==="At actual linked after_write",null,{timeout:60000});
   assert.equal(BigInt(await field(p,"pc").textContent()),call+4n);assert.match(await field(p,"transition").textContent(),/Actual user step observed.*no intermediate kernel pause/);assert.equal(await field(p,"return").textContent(),"Actual a0 3");assert.equal(await field(p,"output").textContent(),"Hi\n");await geometry(p,"return-"+theme);
   console.log("USER_STEP",theme,call.toString(16),await field(p,"pc").textContent(),await field(p,"return").textContent(),JSON.stringify(await field(p,"output").textContent()));

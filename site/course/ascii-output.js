@@ -52,7 +52,7 @@ export function currentAsciiOutput(view){
  return actual;
 }
 export function asciiOutputMarkup(){
- return '<section id="number-observation" class="number-observation" aria-labelledby="number-observation-heading"><h2 id="number-observation-heading">Actual output utility observations</h2><p id="ascii-output-status" role="status">Run to result to observe the actual current output bytes and returned count.</p><div id="ascii-output-detail" hidden><p>Linked output <code id="ascii-output-address"></code> · requested length <strong id="ascii-output-length"></strong></p><p>Raw output memory (hex): <code id="ascii-output-bytes"></code></p><p>Returned count (s0): <strong id="ascii-output-count"></strong></p><p id="ascii-terminal-note"></p><pre id="ascii-terminal-text" aria-label="Actual decoded terminal text" hidden></pre></div><p>Raw memory and returned count are separate actual observations, not an inferred successful conversion. The terminal cannot faithfully expose all raw bytes.</p></section>';
+ return '<section id="number-observation" class="number-observation" aria-labelledby="number-observation-heading"><h2 id="number-observation-heading">Actual output utility observations</h2><p id="ascii-output-status" role="status">Run to result to observe the actual current output bytes and registers.</p><div id="ascii-output-detail" hidden><p>Linked output <code id="ascii-output-address"></code> · actual t2 (shown bytes) <strong id="ascii-output-length"></strong></p><p>Raw output memory (hex): <code id="ascii-output-bytes"></code></p><p>Actual s0: <strong id="ascii-output-count"></strong> · actual a0: <strong id="ascii-output-a0"></strong></p><p id="ascii-terminal-note"></p><pre id="ascii-terminal-text" aria-label="Actual decoded terminal text" hidden></pre></div><p>In the starter, write returns its count in a0 and the next instruction copies it to s0. Source edits can change either register; compare their literal current values and the raw bytes, not an inferred write result or successful conversion. The terminal cannot faithfully expose all raw bytes.</p></section>';
 }
 export function mountAsciiOutput(){
  const $=id=>document.getElementById(id);
@@ -60,18 +60,19 @@ export function mountAsciiOutput(){
   const actual=currentAsciiOutput(view),detail=$("ascii-output-detail");
   detail.hidden=!actual;$("ascii-terminal-text").hidden=true;$("ascii-terminal-text").textContent="";
   if(!actual){
-   for(const id of ["ascii-output-address","ascii-output-length","ascii-output-bytes","ascii-output-count","ascii-terminal-note"])$(id).textContent="";
-   $("ascii-output-status").textContent=view.stale?"Source changed. Run again for current observations.":view.badge==="Finished"?"Run ended; live output-buffer readings cleared.":"Run to result to observe actual current output bytes and returned count.";
+   for(const id of ["ascii-output-address","ascii-output-length","ascii-output-bytes","ascii-output-count","ascii-output-a0","ascii-terminal-note"])$(id).textContent="";
+   $("ascii-output-status").textContent=view.stale?"Source changed. Run again for current observations.":view.badge==="Finished"?"Run ended; live output-buffer readings cleared.":"Run to result to observe actual current output bytes and registers.";
    renderLiveStepSummary();return;
   }
   const hex=bytesHex(actual.bytes)||"(empty)";
+  let a0="Unavailable";try{if(view.state.registers.a0!=null)a0=BigInt.asIntN(64,BigInt(view.state.registers.a0)).toString();}catch{}
   $("ascii-output-status").textContent="At the actual current inspect_result checkpoint.";
   $("ascii-output-address").textContent="0x"+actual.address.toString(16);
   $("ascii-output-length").textContent=String(actual.length);
-  $("ascii-output-bytes").textContent=hex;$("ascii-output-count").textContent=actual.count;
+  $("ascii-output-bytes").textContent=hex;$("ascii-output-count").textContent=actual.count;$("ascii-output-a0").textContent=a0;
   const supported=actual.bytes.every(b=>b===9||b===10||b===13||b>=32&&b<=126);
-  $("ascii-terminal-note").textContent=!supported?"Raw terminal stream unverified; the hex above is actual output memory.":view.output?"Actual decoded terminal text (not a raw-byte stream):":"No decoded terminal text at this pause; raw memory and returned count are shown above.";
+  $("ascii-terminal-note").textContent=!supported?"Raw terminal stream unverified; the hex above is actual output memory.":view.output?"Actual decoded terminal text (not a raw-byte stream):":"No decoded terminal text at this pause; raw memory and current registers are shown above.";
   if(supported&&view.output){$("ascii-terminal-text").hidden=false;$("ascii-terminal-text").textContent=view.output;}
-  renderLiveStepSummary({current:"Actual inspect_result",last:"Output memory (hex): "+hex,destination:"write returned: "+actual.count+" bytes",interpretation:supported?"Continue to finish.":"Raw terminal/completion unverified; Stop clears result."});
+  renderLiveStepSummary({current:"Actual inspect_result",last:"Output memory (hex): "+hex,destination:"Actual s0 "+actual.count+" · a0 "+a0,interpretation:supported?"Continue to finish.":"Raw terminal/completion unverified; Stop clears result."});
  };
 }

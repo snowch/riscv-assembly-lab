@@ -27,22 +27,22 @@ async function checkpoint(p,stage,regs,source,tag,geo=false,waitPID=null){
  await wait(p,"Paused");await p.waitForFunction(t=>document.querySelector("#process-status").textContent===t,stage+" — actual user checkpoint",{timeout:60000});
  assert.equal(await field(p,"registers").textContent(),"s0 "+regs[0]+" · s1 "+regs[1]);assert.equal(await field(p,"source-hash").textContent(),sha(source));assert.match(await field(p,"elf-hash").textContent(),/^[a-f0-9]{64}$/);
  const w=await field(p,"wait").textContent();let pid=null;
- if(stage==="Parent before wait"){const m=w.match(/Saved fork return s2 (\d+)/);assert.ok(m&&BigInt(m[1])>0n);pid=m[1];}
- if(stage==="Parent after wait"||stage==="Parent result"){const m=w.match(/^s2 (\d+) · s3 (\d+) · positive values match$/);assert.ok(m&&BigInt(m[1])>0n);assert.equal(m[1],m[2]);if(waitPID!==null)assert.equal(m[1],waitPID);pid=m[1];}
- if(stage==="Child after sleep")assert.equal(w,"Child own PID unavailable.");
+ if(stage==="parent_before"){const m=w.match(/Actual s2 (\d+)/);assert.ok(m&&BigInt(m[1])>0n);pid=m[1];}
+ if(stage==="parent_after"||stage==="inspect_result"){const m=w.match(/^s2 (\d+) · s3 (\d+) · equal positive values$/);assert.ok(m&&BigInt(m[1])>0n);assert.equal(m[1],m[2]);if(waitPID!==null)assert.equal(m[1],waitPID);pid=m[1];}
+ if(stage==="child_after")assert.equal(w,"Current process ID unavailable.");
  console.log("ACTUAL",tag,JSON.stringify({stage,pc:await field(p,"pc").textContent(),regs,wait:w,source:await field(p,"source-hash").textContent(),elf:await field(p,"elf-hash").textContent()}));if(geo)await geometry(p,tag);return pid;
 }
 async function debug(p,source,parent,child,tag,geo=false){
- await id(p,"debug").click();const pid=await checkpoint(p,"Parent before wait",parent,source,tag+"-parent-before",geo);
- await id(p,"continue").click();await checkpoint(p,"Child after sleep",child,source,tag+"-child",geo);
- await id(p,"continue").click();await checkpoint(p,"Parent after wait",parent,source,tag+"-parent-after",geo,pid);
- await id(p,"continue").click();await checkpoint(p,"Parent result",parent,source,tag+"-result",geo,pid);
- const rows=await field(p,"history").locator("li").allTextContents();assert.equal(rows.length,4);assert.match(rows[0],/^Parent before wait/);assert.match(rows[1],/^Child after sleep/);assert.match(rows[2],/^Parent after wait/);assert.match(rows[3],/^Parent result/);
+ await id(p,"debug").click();const pid=await checkpoint(p,"parent_before",parent,source,tag+"-parent-before",geo);
+ await id(p,"continue").click();await checkpoint(p,"child_after",child,source,tag+"-child",geo);
+ await id(p,"continue").click();await checkpoint(p,"parent_after",parent,source,tag+"-parent-after",geo,pid);
+ await id(p,"continue").click();await checkpoint(p,"inspect_result",parent,source,tag+"-result",geo,pid);
+ const rows=await field(p,"history").locator("li").allTextContents();assert.equal(rows.length,4);assert.match(rows[0],/^parent_before/);assert.match(rows[1],/^child_after/);assert.match(rows[2],/^parent_after/);assert.match(rows[3],/^inspect_result/);
  assert.match(await field(p,"history-note").textContent(),/not a kernel scheduling timeline/);console.log("HISTORY",tag,JSON.stringify(rows));
  return pid;
 }
 async function normal(p,source,parent,tag,geo=false){
- await id(p,"run").click();await checkpoint(p,"Parent result",parent,source,tag,geo);
+ await id(p,"run").click();await checkpoint(p,"inspect_result",parent,source,tag,geo);
  assert.match(await field(p,"history-note").textContent(),/No child checkpoint captured/);
  assert.equal(await field(p,"history").locator("li").count(),1);
 }
@@ -69,7 +69,7 @@ try{
   }
   await finish(p);
  }
- await id(p,"debug").click();await checkpoint(p,"Parent before wait",[7,11],fresh,"before-stop");await id(p,"stop").click();await wait(p,"Stopped");await clear(p);
+ await id(p,"debug").click();await checkpoint(p,"parent_before",[7,11],fresh,"before-stop");await id(p,"stop").click();await wait(p,"Stopped");await clear(p);
  await normal(p,fresh,[7,11],"before-edit");await edit(p,starter);await normal(p,starter,[17,29],"fresh-after-edit");await finish(p);await c.close();
  }
  const [o,oc]=await open(360,800,"dark",false);await o.goto(base+"/");await id(o,"app-status-open").click();await id(o,"download-update").click();

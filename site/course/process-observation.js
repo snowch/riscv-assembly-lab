@@ -38,12 +38,12 @@ export function currentProcess(view){
  return a;
 }
 export function processMarkup(){
- return '<section id="number-observation" class="number-observation" aria-labelledby="number-observation-heading"><h2 id="number-observation-heading">Actual user process checkpoints</h2><p id="process-status" role="status">Run to result or start debugging to capture the user checkpoints.</p><div id="process-detail" hidden><p>Current user code PC <code id="process-pc"></code></p><p id="process-registers"></p><p id="process-wait"></p><details id="process-history-disclosure"><summary>Actual user checkpoint history — current run</summary><ol id="process-history"></ol><p id="process-history-note"></p></details><details><summary>Current source and linked ELF identity</summary><p>Source SHA-256 <code id="process-source-hash"></code></p><p>ELF SHA-256 <code id="process-elf-hash"></code></p></details></div><p>Parent and child labels identify the observed user code path in the complete program, not an independently observed kernel process ID. The saved fork and wait return values are actual user registers. Child own PID, kernel switch context, scheduler, timer/preemption and privilege trace are unavailable here. Sleep/wait completion alone does not establish timer preemption.</p></section>';
+ return '<section id="number-observation" class="number-observation" aria-labelledby="number-observation-heading"><h2 id="number-observation-heading">Actual user process checkpoints</h2><p id="process-status" role="status">Run to result or start debugging to capture the user checkpoints.</p><div id="process-detail" hidden><p>Current user code PC <code id="process-pc"></code></p><p id="process-registers"></p><p id="process-wait"></p><details id="process-history-disclosure"><summary>Actual user checkpoint history — current run</summary><ol id="process-history"></ol><p id="process-history-note"></p></details><details><summary>Current source and linked ELF identity</summary><p>Source SHA-256 <code id="process-source-hash"></code></p><p>ELF SHA-256 <code id="process-elf-hash"></code></p></details></div><p>The checkpoint names are linked user labels. In the starter, parent_before is before wait, child_after follows sleep, and s2 and s3 save fork and wait returns. Source edits may change those meanings: equal positive register values alone do not establish a matching wait. The current process ID, kernel switch context, scheduler, timer/preemption and privilege trace are unavailable here. Sleep/wait completion alone does not establish timer preemption.</p></section>';
 }
-const title={parent_before:"Parent before wait",child_after:"Child after sleep",parent_after:"Parent after wait",inspect_result:"Parent result",other:"Current user code"};
+const title={parent_before:"parent_before",child_after:"child_after",parent_after:"parent_after",inspect_result:"inspect_result",other:"Current user code"};
 const values=r=>"s0 "+signed(r.s0)+" · s1 "+signed(r.s1);
-const waitValues=r=>"s2 "+signed(r.s2)+" · s3 "+signed(r.s3);
-const parentWait=stage=>["parent_after","inspect_result"].includes(stage);
+const pairValues=r=>"s2 "+signed(r.s2)+" · s3 "+signed(r.s3);
+const pairCheckpoint=stage=>["parent_after","inspect_result"].includes(stage);
 export function mountProcess(){
  const $=id=>document.getElementById("process-"+id),set=(id,v="")=>$(id).textContent=v;
  const link=document.querySelector('#chapter-live-step a[href="#number-observation"]');
@@ -55,12 +55,12 @@ export function mountProcess(){
    $("history").replaceChildren();set("status",view.stale?"Source changed; run again for current observations.":view.badge==="Finished"?"Finished; live readings cleared.":"Run to result or start debugging to capture user checkpoints.");
    renderLiveStepSummary();return;
   }
-  const stage=a.stage,r=a.regs,matched=parentWait(stage)&&same(r.s2,r.s3)&&BigInt(r.s2)>0n;
+  const stage=a.stage,r=a.regs,equalPositive=pairCheckpoint(stage)&&same(r.s2,r.s3)&&BigInt.asIntN(64,BigInt(r.s2))>0n;
   set("status",title[stage]+" — actual user checkpoint");set("pc",hex(a.pc));set("registers",values(r));set("source-hash",a.identity.source);set("elf-hash",a.identity.elf);
-  const wait=parentWait(stage)?waitValues(r)+(matched?" · positive values match":" · no matching positive wait result observed"):stage==="parent_before"?"Saved fork return s2 "+signed(r.s2)+"; wait not observed at this pause.":stage==="child_after"?"Child own PID unavailable.":"No wait result established at this pause.";
+  const wait=pairCheckpoint(stage)?pairValues(r)+(equalPositive?" · equal positive values":" · not equal positive values"):stage==="parent_before"?"Actual s2 "+signed(r.s2):stage==="child_after"?"Current process ID unavailable.":"No comparison at this pause.";
   set("wait",wait);
-  $("history").replaceChildren(...a.history.map(row=>{const li=document.createElement("li");li.textContent=title[row.stage]+" · PC "+hex(row.pc)+" · "+values(row.regs)+(parentWait(row.stage)?" · "+waitValues(row.regs):row.stage==="parent_before"?" · s2 "+signed(row.regs.s2):"");return li;}));
+  $("history").replaceChildren(...a.history.map(row=>{const li=document.createElement("li");li.textContent=title[row.stage]+" · PC "+hex(row.pc)+" · "+values(row.regs)+(pairCheckpoint(row.stage)?" · "+pairValues(row.regs):row.stage==="parent_before"?" · s2 "+signed(row.regs.s2):"");return li;}));
   set("history-note",a.history.length===32?"First 32 recorded actual user pauses only, not a kernel scheduling timeline.":a.history.some(row=>row.stage==="child_after")?"Recorded actual user pauses only, not a kernel scheduling timeline.":"No child checkpoint captured in this run. Start debugging to observe named user checkpoints.");
-  renderLiveStepSummary({current:title[stage]+" · PC "+hex(a.pc),last:values(r),destination:parentWait(stage)?waitValues(r):stage==="parent_before"?"Fork return s2 "+signed(r.s2):stage==="child_after"?"Child PID unavailable":"",interpretation:parentWait(stage)?(matched?"Wait return matches fork. Continue." : "Matching positive wait not observed."):"Continue to next checkpoint."});
+  renderLiveStepSummary({current:title[stage]+" · PC "+hex(a.pc),last:values(r),destination:pairCheckpoint(stage)?pairValues(r):stage==="parent_before"?"Actual s2 "+signed(r.s2):stage==="child_after"?"Process ID unavailable":"",interpretation:pairCheckpoint(stage)?(equalPositive?"Equal positive values. Continue." : "Not equal positive values. Continue."):"Continue to next checkpoint."});
  };
 }
