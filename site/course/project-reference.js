@@ -94,6 +94,10 @@ export function mountProjectReference(root,lesson){
  const $=id=>root.querySelector("#"+id);let rendered=null,renderedAssembly=null,renderedElf=null;
  const resultId=$("project-result-detail")?"project-artifact-result":"project-result";
  const set=(id,text)=>{if($(id).textContent!==text)$(id).textContent=text;};
+ if(lesson.hartPairReference){
+  const detail=$("pair-details"),link=document.querySelector('#chapter-live-step a[href="#number-observation"]');
+  if(link){link.href="#pair-details";link.textContent="Actual observation and trace";link.addEventListener("click",()=>{if(!detail.hidden)detail.open=true;});}
+ }
  return view=>{
   if(view.context.id!==lesson.id)return;
   const cfg=lesson.projectDrafts?.[view.activity]??{};
@@ -135,19 +139,43 @@ export function mountProjectReference(root,lesson){
    set("project-disassembly",view.build.disassembly.map(i=>hex(i.address)+"  "+(i.bytes?i.bytes+"  ":"")+i.text).join("\n"));
   }else if(!valid){rendered=null;for(const id of ["project-commands","project-objects","project-linker-script","project-disassembly"])set(id,"");}
   if(lesson.hartPairReference){
+   const single=lesson.singleReservationReference&&view.activity==="single";
+   const picker=document.getElementById("pair-hart-select"),label=document.getElementById("pair-select-label");
+   const detail=$("pair-details"),detailTitle=detail.querySelector("summary");
+   if(single){
+    const a=view.state?.singleReservation,b=view.build?.singleReservationIdentity,r=view.state?.registers,
+     binding=view.build?.project?.singleCounter;
+    const actual=valid&&view.paused&&!view.busy&&a&&b&&r&&a.runId===b.runId&&a.elfSHA256===b.elfSHA256&&
+      a.projectSHA256===b.projectSHA256&&a.projectOperation===b.projectOperation&&a.pauseId===view.pauseId&&a.pc===view.pc&&view.build.project.hartCount===1;
+    const result=actual&&a.atResult&&view.build.symbols.some(s=>s.name==="inspect_result"&&same(s.address,view.pc));
+    const word=result&&a.counter&&binding?.extent===8&&same(a.counter.address,binding.address)&&same(r.s1,binding.address)&&
+      a.counter.bytes?.length===8&&a.counter.bytes.every(x=>Number.isInteger(x)&&x>=0&&x<=255)&&
+      same(a.counter.value,a.counter.bytes.reduce((n,x,i)=>n|(BigInt(x)<<BigInt(i*8)),0n))?a.counter:null;
+    label.hidden=true;picker.disabled=true;detail.hidden=!actual;detailTitle.textContent="Actual one-hart observations";
+    $(resultId).hidden=true;if($("project-result-detail"))$("project-result-detail").hidden=true;
+    $("project-boundaries").hidden=true;$("pair-events").replaceChildren();
+    for(const key of ["pair-registers","pair-memory","pair-events-note"])set(key,"");
+    if(!actual){set("project-observation-status",view.badge==="Finished"?"One hart reached linked park; live readings cleared.":view.badge==="Stopped"?"Stopped; no current result.":view.stale?"Source or options changed. Run again.":"Run the actual one-hart program.");renderLiveStepSummary();return;}
+    const status=result?signed(r.t4):"unavailable",value=result?signed(r.t5):"unavailable",ram=signed(word?.value);
+    set("project-observation-status",result?"One hart paused at actual inspect_result. Continue to park.":"One hart paused at a current instruction.");
+    set("pair-registers","One hart · PC "+view.pc+" · t4 "+signed(r.t4)+" · t5 "+signed(r.t5));
+    set("pair-memory",word?"Actual counter "+ram+" · "+word.address+" · bytes "+word.bytes.map(x=>x.toString(16).padStart(2,"0")).join(" "):"Actual counter unavailable at this pause.");
+    set("pair-events-note",result?"At the actual result, t4 is SC status; t5 is the loaded value. The displayed RAM is a separate linked-byte observation.":"At earlier pauses, t4 and t5 are raw registers, not a completed SC result.");
+    renderLiveStepSummary({current:"One hart · PC "+hex(view.pc),last:result?"Actual SC status t4 = "+status:"Current t4 = "+signed(r.t4),destination:result?"t5 "+value+" · RAM "+ram:"Current t5 = "+signed(r.t5),interpretation:result?"Continue to park.":"Step or Continue."});return;
+   }
+   detailTitle.textContent="Actual two-hart observations and trace";
    const p=view.state?.pairObservation,b=view.build?.pairIdentity;
    const diagnostic=lesson.id==="reservation-retry"&&view.activity==="diagnostic";
    const actual=valid&&view.paused&&!view.busy&&p&&b&&p.runId===b.runId&&p.elfSHA256===b.elfSHA256&&
      p.projectSHA256===b.projectSHA256&&p.projectOperation===b.projectOperation&&p.pauseId===view.pauseId&&
      p.peerPolicy==="both-paused"&&p.harts?.[p.selectedHart]?.pc===view.pc&&p.harts.length===2&&Boolean(p.diagnostic)===diagnostic;
-   const picker=document.getElementById("pair-hart-select"),label=document.getElementById("pair-select-label");
    label.hidden=!actual;picker.disabled=!actual;$( "pair-details").hidden=!actual;
    $(resultId).hidden=true;if($("project-result-detail"))$("project-result-detail").hidden=true;
    $("project-boundaries").hidden=true;
    if(!actual){
     for(const key of ["pair-registers","pair-memory","pair-events-note"])set(key,"");
     $("pair-events").replaceChildren();
-    set("project-observation-status",view.badge==="Finished"?"Both harts reached linked park; live readings cleared.":view.badge==="Linked"?"Linked actual ELF; no CPU observation.":view.stale?"Source or options changed. Run again.":"Run to result or Start debugging to observe actual harts.");
+    set("project-observation-status",view.badge==="Finished"?"Both harts reached linked park; live readings cleared.":view.badge==="Stopped"?"Stopped; no current result. Start a fresh normal Run.":view.badge==="Error"?"No current result; see build/execution messages. Start a fresh normal Run.":view.badge==="Linked"?"Linked actual ELF; no CPU observation.":view.stale?"Source or options changed. Run again.":"Run to result or Start debugging to observe actual harts.");
     renderLiveStepSummary();return;
    }
    const h=p.harts[p.selectedHart],peer=p.harts[1-p.selectedHart],short=v=>v==null?"unavailable":"0x"+BigInt(v).toString(16);
@@ -183,7 +211,9 @@ export function mountProjectReference(root,lesson){
      reservation?(lastReservation?lastPrefix+lrsc(lastReservation):"No LR/SC observed."):
      (lesson.id==="atomic-add"||repair)&&amo?lastPrefix+"H"+amo.hart+" AMO: old "+v(amo.returned)+" · RAM "+v(amo.newMemory):
      repair&&!p.events.some(e=>e.kind==="store")?"No atomic/SC operation observed.":(lesson.id==="two-harts-shared-word"||repair)&&order?order:step;
-   renderLiveStepSummary({current:"Selected H"+h.hart+" PC "+short(h.pc),inputs:"Peer H"+peer.hart+" "+short(peer.pc)+" · paused",
+   const diagnosticLR=diagnostic&&atResult?p.events.find(e=>e.hart===0&&e.kind==="lr"):null,
+     diagnosticStore=diagnostic&&atResult?p.events.find(e=>e.hart===1&&e.kind==="store"):null;
+   renderLiveStepSummary({current:diagnosticLR?"H0 LR read "+v(diagnosticLR.returned):"Selected H"+h.hart+" PC "+short(h.pc),inputs:diagnosticStore?"H1 stored "+v(diagnosticStore.newMemory):"Peer H"+peer.hart+" "+short(peer.pc)+" · paused",
      last:lastRelevant,destination:counter+lockReading,interpretation:atResult?"Continue to park.": "Step selected; peer held."});
    return;
   }

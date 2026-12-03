@@ -421,7 +421,7 @@ for(const [id,unit] of [["two-harts-shared-word","10.1"],["reservation-retry","1
   if(id==="lock-acquire-release"){
    lesson.projectDrafts.explore.dataLabels.push("lock");
    lesson.explanation.push("Lock 0 means free, 1 means held. The lock word does not encode the owner; inspect actual per-hart acquisition, critical read/store and release events. No fairness or timing claim.");
-   lesson.experiment={task:"Run and compare actual lock and counter. Edit COUNT to 5 and the critical section addi t2,t2,1 to addi t2,t2,3; compare the actual counter 30 and released lock 0. Keep acquire, release and done synchronization.",hint:"Only an actual AMOSWAP old value 0 enters; observe critical-section events and the release. This bounded reference covers normal completed operations."};
+   lesson.experiment={task:"Run and compare actual lock and counter. Edit COUNT to 5 and the critical section addi t2,t2,1 to addi t2,t2,3; compare the actual counter 30 and released lock 0. Keep acquire, release and done synchronization.",hint:"Only an actual AMOSWAP old value 0 enters; observe critical-section events and the release. Missing release cannot establish a result. The existing bounded step/time budgets or Stop end the attempt; start a fresh normal run to observe the released lock."};
   }
   if(id==="shared-counter-repair"){
    lesson.chapterExploreLabel="Deliberate lost-update example";
@@ -442,6 +442,10 @@ for(const [id,unit] of [["two-harts-shared-word","10.1"],["reservation-retry","1
    const diagnostic=process.argv.includes("--review-reservation-diagnostic");
    lesson.experiment={task:"Edit COUNT and the starting counter. Compare actual LR reads, SC status and RAM before/after; Step the selected hart or Run to result. A nonzero SC status means retry with a fresh LR.",hint:diagnostic?"Do not infer a retry count from final RAM. The separate one-attempt diagnostic below observes a peer write between LR and SC.":"Do not infer a retry count from final RAM. The separate diagnostic and additional target scope are not part of this bounded reference."};
    if(diagnostic){
+    const single=lesson.projects.single,singleFiles=await Promise.all(single.files.map(async name=>({name,source:await readFile(new URL(single.folder+"/"+name,src),"utf8")})));
+    lesson.singleReservationReference=true;
+    lesson.projectDrafts.single={...lesson.projectDrafts.explore,entry:single.entry,files:singleFiles,results:["t4","t5"],dataLabels:["counter"],buildOptions:{...lesson.projectDrafts.explore.buildOptions,hartCount:1}};
+    lesson.chapterDrafts.single={title:"Separate one-hart normal success",starter:singleFiles.find(f=>f.name===single.entry).source,cue:"One hart reserves its own numerical word. Predict SC status and RAM after adding 1.",task:"Run the separate complete one-hart project. Compare actual t4 and t5 with the linked shared word. Edit the initial counter to 7 and predict 8.",hint:"This activity actually selects one hart, not a two-hart wrapper. Zero SC status denotes success."};
     const spec=lesson.projects.failure,draftFiles=await Promise.all(spec.files.map(async name=>({name,source:await readFile(new URL(spec.folder+"/"+name,src),"utf8")})));
     lesson.chapterExploreLabel="Normal reservation/retry";
     lesson.chapterReturnLabel="Return to retry loop";

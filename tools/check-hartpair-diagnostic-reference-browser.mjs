@@ -43,7 +43,7 @@ async function run(p,initial,written,tag,gate=false){
  await p.waitForFunction(s=>document.querySelector('[data-live-step="destination"]').textContent==="Shared counter "+s,String(written),{timeout:60000});
  const summary=await live(p,"last").textContent(),status=summary.match(/^Last H0 SC status (-?\d+) · RAM (-?\d+)→(-?\d+)$/)??summary.match(/^H0 SC status (-?\d+) · RAM (-?\d+)→(-?\d+)$/);
  assert.ok(status,summary);assert.notEqual(Number(status[1]),0);assert.equal(Number(status[2]),written);assert.equal(Number(status[3]),written);
- assert.match(await live(p,"current").textContent(),/Selected H0 PC/);assert.match(await live(p,"inputs").textContent(),/Peer H1.*paused/);
+ assert.equal(await live(p,"current").textContent(),"H0 LR read "+initial);assert.equal(await live(p,"inputs").textContent(),"H1 stored "+written);
  const memory=await id(p,"pair-memory").textContent();
  assert.match(memory,/handshake \(32 bits each\): ready 1 · done 1.*bytes 01 00 00 00 01 00 00 00/);
  assert.ok(memory.includes("Shared counter "+written+" ·"));

@@ -66,3 +66,16 @@ test("selected positive one-hart UART source is accepted only for existing quali
  assert.equal(built.park,readElf(built.elf).symbols.get("park").value);
  assert.equal(built.project.artifact.buildOptions.hartCount,1);
 });
+
+test("separate 10.2 one-hart authored normal-success project retains actual named extent and typed options",async()=>{
+ const files=await Promise.all(["lesson-single-hart.s","lab.ld"].map(async name=>({name,source:await source("reservation-retry",name)})));
+ const input={...bare(files,1),entry:"lesson-single-hart.s"};
+ const reservation={id:"reservation-retry",kind:"program",language:"asm",target:"bare-metal",hartPairReference:true,singleReservationReference:true,projectDrafts:{single:{entry:input.entry}}};
+ assert.deepEqual(validateProjectRequest(input,reservation,"run"),input);
+ assert.throws(()=>validateProjectRequest({...input,buildOptions:{...input.buildOptions,hartCount:2}},reservation,"run"),/requires one hart/);
+ const built=await linkProject(await assembleProject(input,assets,factories)),elf=readElf(built.elf);
+ assert.deepEqual(built.project.singleCounter,{address:elf.symbols.get("counter").value,extent:8});
+ assert.equal(built.project.hartCount,1);
+ const replay=await readProjectArchive(projectArchive(input),input);
+ assert.equal(replay.buildOptions.hartCount,1);assert.equal(replay.files[input.entry],files[0].source);assert.equal(replay.files["lab.ld"],files[1].source);
+});

@@ -59,6 +59,8 @@ export function validateProjectRequest(input, lesson, mode) {
   if (!["assemble","link","run"].includes(mode))
     throw new Error("Choose Assemble, Link, or Run for the current explicit project.");
   if (mode === "run" && target === "bare-metal") {
+    const single=lesson.id==="reservation-retry"&&lesson.singleReservationReference&&snapshot.entry==="lesson-single-hart.s"&&lesson.projectDrafts?.single?.entry===snapshot.entry;
+    if(single&&snapshot.buildOptions.hartCount!==1)throw new Error("This separate complete reservation project requires one hart.");
     if (snapshot.buildOptions.hartCount === 2) {
       if (!lesson.hartPairReference || !["two-harts-shared-word","reservation-retry","atomic-add","lock-acquire-release","shared-counter-repair"].includes(lesson.id))
         throw new Error("Two-hart execution is not qualified for this activity; assemble or link only.");
@@ -75,7 +77,7 @@ export function validateProjectRequest(input, lesson, mode) {
         selectedMode=Number(modes[0]?.[1]),n=Number(counts[0]?.[1]);
       if(modes.length!==1||counts.length!==1||!allowed.includes(selectedMode)||!Number.isSafeInteger(n)||n>1000||(selectedMode===0&&n!==1))
         throw new Error("Choose this activity's specified MODE and bounded COUNT before running.");
-    } else if (lesson.id !== "boot-print" || !lesson.baremetalReference)
+    } else if (!single&&(lesson.id !== "boot-print" || !lesson.baremetalReference))
       throw new Error("This typed bare-metal activity is not yet qualified for execution; assemble or link only.");
   }
   return snapshot;
@@ -262,6 +264,17 @@ export async function linkProject(handle, settings = {}) {
     return (section?.type===1||project.buildOptions&&section?.type===8)&&(section.flags&3)===3&&s.value>=section.address&&s.value<section.address+section.size&&
       allSymbols.filter(other=>other.name===s.name).length===1;
   }).map(s=>({name:s.name,address:s.value}));
+  // The one-hart reservation fixture has a single exact named eight-byte
+  // counter. Require an actual aligned linked extent; address labels alone
+  // never authorise an additional observation.
+  let singleCounter=null;
+  if(bare&&project.buildOptions.hartCount===1&&project.entry==="lesson-single-hart.s"){
+    const matches=allSymbols.filter(s=>s.name==="counter"),counter=matches[0],section=counter&&elf.sections[counter.section];
+    if(matches.length===1&&counter.value%8===0&&section?.type===1&&(section.flags&3)===3&&counter.value>=section.address&&
+       (counter.size===8||counter.size===0&&counter.value+8===section.address+section.size)&&
+       segments.some(seg=>(seg.flags&2)&&counter.value>=seg.address&&counter.value+8<=seg.address+seg.memorySize))
+      singleCounter={address:counter.value,extent:8};
+  }
   let artifact = null;
   if (project.buildOptions) {
     const assembled = await inspectAssembledProject(handle);
@@ -276,7 +289,7 @@ export async function linkProject(handle, settings = {}) {
     entry, end: 0, data, hasDataSymbol: elf.symbols.has("lesson_data"),
     symbols: textSymbols(elf, text), text, segments, ...linked,
     project: { ...(bare?{target:"bare-metal",hartCount:project.buildOptions.hartCount}:{}), entry: project.entry, files: project.files.map(f => f.name),
-      commands, objects: objects.map(o => objectMetadata(o.name, o.bytes)), linkedBytes: bytes.length, dataSymbols,
+      commands, objects: objects.map(o => objectMetadata(o.name, o.bytes)), linkedBytes: bytes.length, dataSymbols, ...(singleCounter?{singleCounter}:{}),
       linkerScript: script,
       ...(artifact ? {artifact,...(objects.reduce((n,o)=>n+o.bytes.length,0)<=2*1024*1024?{artifactObjects:objects.map(o=>({name:o.name,bytes:o.bytes.slice()}))}:{})} : {}) },
   };

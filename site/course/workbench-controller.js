@@ -192,7 +192,7 @@ export function createWorkbench(
       $("project-hart-count").value=String(options.hartCount);
       $("project-hart-availability").textContent=options.hartCount===2
         ?(lesson.hartPairReference?"Selected two-hart reference: serialized actual ISA steps.":"Two-hart execution is not qualified for this activity. Assemble or link only.")
-        :lesson.id==="boot-print"&&lesson.baremetalReference?"Selected one-hart UART profile.":"Execution acceptance pending. Assemble or link only.";
+        :lesson.id==="boot-print"&&lesson.baremetalReference?"Selected one-hart UART profile.":lesson.singleReservationReference&&activity==="single"?"Selected one-hart reservation profile.":"Execution acceptance pending. Assemble or link only.";
     }
     $("project-assembler-relax").disabled=projectTarget(options)==="bare-metal";
     $("project-linker-relax").disabled=projectTarget(options)==="bare-metal";
@@ -296,9 +296,9 @@ export function createWorkbench(
     const reservationDiagnostic=lesson.id==="reservation-retry"&&lesson.chapterDrafts?.diagnostic;
     if(reservationDiagnostic){
       const cue=document.querySelector(".reference-first-action");
-      if(cue)cue.textContent=activity==="diagnostic"?reservationDiagnostic.cue:lesson.firstRun;
+      if(cue)cue.textContent=activity==="diagnostic"?reservationDiagnostic.cue:activity==="single"?lesson.chapterDrafts.single.cue:lesson.firstRun;
     }
-    task.hidden = !draft || Boolean(reservationDiagnostic&&activity==="diagnostic");
+    task.hidden = !draft || Boolean(reservationDiagnostic&&["diagnostic","single"].includes(activity));
     task.textContent = draft?.task ?? "";
     const cases = $("chapter-active-cases");
     if (cases) {
@@ -620,7 +620,8 @@ export function createWorkbench(
       for(const id of ["run","debug","step"])$(id).classList.toggle("primary",id==="run");
     }
     const typedBare=explicitOptions()&&projectTarget(readOptions())==="bare-metal";
-    const executionUnavailable=typedBare&&(readOptions().hartCount===2?!lesson.hartPairReference:lesson.id!=="boot-print"||!lesson.baremetalReference);
+    const singleReservation=lesson.singleReservationReference&&activity==="single";
+    const executionUnavailable=typedBare&&(readOptions().hartCount===2?(!lesson.hartPairReference||singleReservation):!singleReservation&&(lesson.id!=="boot-print"||!lesson.baremetalReference));
     $("run").disabled = busy || batch || executionUnavailable;
     $("debug").disabled = isHelloOutput() || busy || batch || executionUnavailable;
     debuggerPanel.setBusy({ busy, paused, batch });
@@ -1074,7 +1075,7 @@ export function createWorkbench(
         resultRevealed = resultReached;
         requestAnimationFrame(() => {
           if (!paused || builtFingerprint !== fingerprint()) return;
-          const target = lesson.hartPairReference ? $("pair-select-label") : lesson.id === "add-inside-processor"
+          const target = lesson.singleReservationReference&&activity==="single" ? document.querySelector('#chapter-live-step [data-live-step="interpretation"]') : lesson.hartPairReference ? $("pair-select-label") : lesson.id === "add-inside-processor"
             ? $("add-immediate")?.hidden ? $("add-observation") : $("add-immediate")
             : document.querySelector("#number-step-summary:not([hidden])")
               ?? document.querySelector("#chapter-live-step[data-opening-summary]:not([hidden]) [data-live-step=current]:not([hidden])")
@@ -1292,7 +1293,7 @@ export function createWorkbench(
       predictionUnavailable();
       clearState("No completed register snapshot. Check the diagnostics.");
       diagnostics(event.message, true);
-      status(resultRun && event.message.includes("No unique linked inspect_result")
+      status(lesson.id==="lock-acquire-release"&&/bounded two-hart step limit|30 seconds of active execution/.test(event.message)?event.message+" No result checkpoint observed; start a fresh normal run.":resultRun && event.message.includes("No unique linked inspect_result")
         ? event.message : isHelloOutput() ? "See Build and execution messages below for the error." : feedback.errorStatus, "Error", true);
       if (isHelloOutput()) {
         const failedFingerprint = builtFingerprint;

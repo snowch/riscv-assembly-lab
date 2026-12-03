@@ -8,6 +8,7 @@ importScripts("../vendor/binutils/riscv64-linux-gnu-objdump.js");
 const createObjdump = Module;
 let projectOperation = null, projectCapture = null, projectModule = null, projectIdentity = null,
   runtimeContext = null;
+let singleReservationIdentity=null;
 let pair = null, pairIdentity = null, selectedHart = 0, pairTurn = 0,
   pairSteps = 0, pairEvents = [], pairEventsTruncated = false, pairPastResult = false, pairSkipBreak = null;
 const send = (type, data = {}) => postMessage({ type, ...data,
@@ -320,6 +321,17 @@ function snapshot(when, trace = null) {
     nextInstruction = drain().trim();
   }
   const pc = text(vm.read_pc());
+  let singleReservation=null;
+  if(singleReservationIdentity){
+    const binding=built.project?.singleCounter,atResult=built.symbols.some(s=>s.name==="inspect_result"&&BigInt(s.address)===vm.read_pc());
+    let counter=null;
+    if(atResult&&binding?.extent===8&&BigInt(registers.s1)===BigInt(binding.address)){
+      const bytes=inspection.observedBytes(vm,BigInt(binding.address),8);
+      if(bytes.length===8&&bytes.every(b=>Number.isInteger(b)&&b>=0&&b<=255))
+        counter={address:text(binding.address),bytes,value:text(bytes.reduce((n,b,i)=>n|(BigInt(b)<<BigInt(i*8)),0n))};
+    }
+    singleReservation={...singleReservationIdentity,pauseId,pc,atResult,counter};
+  }
   send("snapshot", {
     state: {
       registers,
@@ -328,6 +340,7 @@ function snapshot(when, trace = null) {
       ...(lesson.id === "program-structure" && Number.isSafeInteger(built.messageAddress) && Number.isSafeInteger(built.messageLength) && built.messageLength >= 0 ? { message: { address: text(built.messageAddress), length: built.messageLength, bytes: inspection.observedBytes(vm, BigInt(built.messageAddress), Math.min(built.messageLength, 64)) } } : {}),
       ...detail,
       ...(fpIdentity ? { fpObservation: currentUserFp(pc) } : {}),
+      ...(singleReservation?{singleReservation}:{}),
     },
     pc,
     pauseId,
@@ -546,7 +559,11 @@ async function publishBuild(data) {
     ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),
       projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),
       projectOperation}:null;
+  singleReservationIdentity=lesson.id==="reservation-retry"&&lesson.singleReservationReference&&data.project?.buildOptions?.hartCount===1&&
+    data.project?.entry===lesson.projectDrafts?.single?.entry&&projectMode(data)==="run"
+    ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
   send("built", {
+    ...(singleReservationIdentity?{singleReservationIdentity}:{}),
     ...(pairIdentity?{pairIdentity}:{}),
     ...(fpIdentity ? { fpIdentity } : {}),
     ...(runtimeContext.explicitBareMetal ? { project: {
@@ -658,7 +675,7 @@ function resetForRelink(data) {
   pending = token = "";
   outputBytes = stepCount = 0;
   decoder = new TextDecoder();
-  fpIdentity = pairIdentity = null;
+  fpIdentity = pairIdentity = singleReservationIdentity = null;
   uartTextSupported = true;
   initialSp = initialPc = pendingStep = null;
   stopped = false;

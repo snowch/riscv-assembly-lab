@@ -101,3 +101,44 @@ test("typed shared worker builds exact Chapter X artifact without CPU and runs q
   console.log("ACTUAL_TYPED_ONE_HART",JSON.stringify({sourceHashes:r.built.project.artifact.files,elf:r.built.project.artifact.elf.sha256,pause:r.pause,park:r.park,uart:r.uart,output:r.output,options:p.buildOptions}));
  }
 });
+
+test("actual selected one-hart reservation normal-success project observes t4, t5 and named RAM",async({page})=>{
+ test.setTimeout(90000);
+ const dir="chapter-10/reservation-retry",entry="lesson-single-hart.s";
+ const starter={...profile(await Promise.all([entry,"lab.ld"].map(async name=>({name,source:await file(dir,name)}))),1),entry};
+ const fresh=structuredClone(starter);fresh.files[0].source=fresh.files[0].source.replace("counter: .dword 0","counter: .dword 7");
+ await page.route("**/__single_reservation_test__",r=>r.fulfill({contentType:"text/html",body:"<!doctype html><title>Single reservation</title>"}));await page.goto("/__single_reservation_test__");
+ const runs=await page.evaluate(async({starter,fresh})=>{
+  const get=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);return new Uint8Array(await r.arrayBuffer());};
+  const prepared=Object.fromEntries(await Promise.all(Object.entries({as:"/vendor/binutils/as-new.wasm",ld:"/vendor/binutils/ld-new.wasm",objdump:"/vendor/binutils/objdump.wasm",compiler:"/vendor/compiler/tcc.wasm",runtime:"/vendor/runtime/riscv_emu_rust_wasm_bg.wasm"}).map(async([k,p])=>[k,await get(p)])));
+  prepared.cacheKey="single-reservation-"+crypto.randomUUID();
+  const lesson={id:"reservation-retry",kind:"program",language:"asm",target:"bare-metal",memory:"data",hartPairReference:true,singleReservationReference:true,projectDrafts:{single:{entry:starter.entry}}};
+  function execute(project,op){
+   return new Promise((resolve,reject)=>{
+    const worker=new Worker("/course/worker.js"),timer=setTimeout(()=>end(Error("worker timeout")),30000);
+    let built,actual,regs,pc,park;
+    function end(error){clearTimeout(timer);worker.terminate();error?reject(error):resolve({built,actual,regs,pc,park});}
+    worker.onerror=e=>end(Error(e.message));
+    worker.onmessage=({data:m})=>{try{
+      if(m.projectOperation!==op)throw Error("wrong project operation");
+      if(m.type==="error")throw Error(m.message);
+      if(m.type==="built")built={identity:m.singleReservationIdentity,project:m.project,elf:Array.from(m.elf)};
+      if(m.type==="snapshot"){if(actual)throw Error("duplicate result");actual=m.state.singleReservation;regs=m.state.registers;pc=m.pc;worker.postMessage({action:"continue",projectOperation:op});}
+      if(m.type==="park")park=m;if(m.type==="done")end();
+    }catch(e){end(e);}};
+    worker.postMessage({source:project.files[0].source,project,lesson,projectOperation:op,projectMode:"run",prepared,debug:true,startAtBreakpoint:true,breakpoints:{symbols:["inspect_result"]},requiredResult:true});
+   });
+  }
+  return [await execute(starter,1),await execute(fresh,2)];
+ },{starter,fresh});
+ for(const [i,r] of runs.entries()){
+  const expected=i?8:1,p=i?fresh:starter,a=r.actual,id=r.built.identity;
+  expect(r.built.project.hartCount).toBe(1);expect(a.atResult).toBe(true);expect(a.pc).toBe(r.pc);
+  expect(a.runId).toBe(id.runId);expect(a.projectOperation).toBe(i+1);expect(a.pauseId).toBe(1);
+  expect(id.elfSHA256).toBe(sha(Uint8Array.from(r.built.elf)));expect(a.elfSHA256).toBe(id.elfSHA256);
+  expect(a.projectSHA256).toBe(id.projectSHA256);expect(r.built.project.artifact.files).toEqual(p.files.map(f=>({name:f.name,sha256:sha(f.source)})));
+  expect(BigInt(r.regs.t4)).toBe(0n);expect(BigInt(r.regs.t5)).toBe(BigInt(expected));expect(BigInt(a.counter.value)).toBe(BigInt(expected));expect(a.counter.bytes).toEqual([expected,0,0,0,0,0,0,0]);
+  expect(BigInt(a.counter.address)).toBe(BigInt(r.built.project.singleCounter.address));expect(r.park.projectOperation).toBe(i+1);
+ }
+ expect(runs[0].built.identity.runId).not.toBe(runs[1].built.identity.runId);
+});
