@@ -1,0 +1,14 @@
+RESULT ft0 0xffffffff3fc00000 · ft1 0xc004000000000000 · fflags 0
+RESULT ft0 0xffffffffbf000000 · ft1 0x3ff8000000000000 · fflags 0
+RESULT ft2 0xffffffff3f800000 · ft3 0xffffffff3f800001 · fflags 1
+RESULT ft2 0x3ff0000000000000 · ft3 0x3ff0000000000001 · fflags 1
+RESULT ft0 0xffffffff3fc00000 · ft1 0xc004000000000000 · fflags 0
+360 fp-load-store light {"initial":{"scroll":360,"viewport":360,"editor":{"top":415.765625,"bottom":655.765625,"width":330},"run":{"top":664.765625,"bottom":704.765625,"width":88},"live":{"top":0,"bottom":0,"width":0}},"live":{"scroll":360,"viewport":360,"editor":{"top":350.765625,"bottom":590.765625,"width":330},"run":{"top":599.765625,"bottom":639.765625,"width":88},"live":{"top":671.65625,"bottom":877.25,"width":330}}}
+RESULT ft2 0xffffffff3f800000 · ft3 0xffffffff3f800001 · fflags 1
+360 fp-arithmetic-rounding light {"initial":{"scroll":360,"viewport":360,"editor":{"top":391.96875,"bottom":631.96875,"width":330},"run":{"top":640.96875,"bottom":680.96875,"width":88},"live":{"top":0,"bottom":0,"width":0}},"live":{"scroll":360,"viewport":360,"editor":{"top":350.96875,"bottom":590.96875,"width":330},"run":{"top":599.96875,"bottom":639.96875,"width":88},"live":{"top":671.859375,"bottom":877.453125,"width":330}}}
+RESULT ft0 0xffffffff3fc00000 · ft1 0xc004000000000000 · fflags 0
+360 fp-load-store dark {"initial":{"scroll":360,"viewport":360,"editor":{"top":415.765625,"bottom":655.765625,"width":330},"run":{"top":664.765625,"bottom":704.765625,"width":88},"live":{"top":0,"bottom":0,"width":0}},"live":{"scroll":360,"viewport":360,"editor":{"top":350.765625,"bottom":590.765625,"width":330},"run":{"top":599.765625,"bottom":639.765625,"width":88},"live":{"top":671.65625,"bottom":877.25,"width":330}}}
+RESULT ft2 0xffffffff3f800000 · ft3 0xffffffff3f800001 · fflags 1
+360 fp-arithmetic-rounding dark {"initial":{"scroll":360,"viewport":360,"editor":{"top":391.96875,"bottom":631.96875,"width":330},"run":{"top":640.96875,"bottom":680.96875,"width":88},"live":{"top":0,"bottom":0,"width":0}},"live":{"scroll":360,"viewport":360,"editor":{"top":350.96875,"bottom":590.96875,"width":330},"run":{"top":599.96875,"bottom":639.96875,"width":88},"live":{"top":671.859375,"bottom":877.453125,"width":330}}}
+RESULT ft0 0xffffffff3fc00000 · ft1 0xc004000000000000 · fflags 0
+RESULT ft2 0xffffffff3f800000 · ft3 0xffffffff3f800001 · fflags 1
