@@ -51,7 +51,7 @@ export function localityMarkup(lesson) {
 const writeStreams = ["W0,W8,R64,R0","W0,W8","R0,W0,R64","R0,R64"].map(s=>[s,s]);
 const writePolicies = [["wb-wa","WB/WA"],["wt-wa","WT/WA"],["wt-nwa","WT/NWA"]];
 export function writePolicyMarkup(lesson) {
-  return frame(lesson,`<p class="performance-prerequisites">16-byte lines · four direct sets · aligned 8-byte accesses. Count write transactions, not bytes; no final flush.</p>
+  return frame(lesson,`<p id="write-prerequisites" class="performance-prerequisites">${escape(lesson.model.prerequisites)} 16-byte lines · four direct sets · aligned 8-byte accesses; count transactions, not bytes; no final flush.</p>
   <p class="performance-next">Next access: <strong id="write-next">W0</strong>. Predict a fill or write.</p>
   <div class="performance-controls">${choices("write-policy","Policy",writePolicies)}${choices("write-stream","Stream",writeStreams)}${actions}</div>
   ${fields([["Last access","write-access","—"],["Outcome","write-hit","—"],["Fills","write-fills","0"],["Writes","write-writes","0"],["Resident","write-resident","—",true],["Eviction","write-eviction","None",true],["Set","write-set","—"],["Step","write-step","0"]])}
@@ -88,7 +88,7 @@ export function tracePerformanceMarkup(lesson){
  let contents;
  switch(lesson.model.type){
  case "clock":
-  contents=`<p>Cycles = count × assumed CPI; time in ns = cycles / GHz. Vary one assumed input, not the CPU.</p>${status}
+  contents=`<p id="clock-prerequisites" class="performance-prerequisites">${escape(lesson.model.prerequisites)} Vary one assumed input, not the CPU.</p>${status}
    ${controls(numberInput("clock-count","Count",4)+numberInput("clock-cpi","Assumed CPI",2,"0.5")+numberInput("clock-ghz","Assumed GHz",1,"0.5"))}
    ${F([["Cycles","clock-cycles","—"],["ns","clock-ns","—"],["IPC","clock-ipc","—"],["Ginst/s","clock-gips","—"]])}
    <p id="clock-task" class="performance-next">Predict modeled time, then Next.</p>`;

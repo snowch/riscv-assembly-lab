@@ -735,14 +735,14 @@ for(const lesson of chapterSeven){
  const task=pipeline?"Run to result and inspect actual t0–t3 (3, 4, 5, 6). The model below is separate.":tasks[lesson.id];
  const manualChoices=program&&!pipeline?(lesson.chapterDrafts.reference?chapterSourceControls(lesson):`<details class="explanation performance-manual"><summary>Manual breakpoint choices</summary>${chapterSourceControls(lesson)}</details>`):"";
  const body=`<div class="course-layout"><main id="main" class="machine-lesson ${program?"performance-pipeline":"performance-cache"}${program&&!pipeline?" performance-trace-lesson":""}">${courseNavigation.navigation(lesson.id)}
-  <div class="intro"><h1>${escape(lesson.title)}</h1></div>${lesson.id==="integrated-performance-comparison"?"":`<section class="reference-introduction" aria-label="Context"><div class="reference-introduction-copy"><p>${escape(context)}</p></div></section>`}
+  <div class="intro"><h1>${escape(lesson.title)}</h1></div>${["integrated-performance-comparison","cache-write-policies"].includes(lesson.id)?"":`<section class="reference-introduction" aria-label="Context"><div class="reference-introduction-copy"><p>${escape(context)}</p></div></section>`}
   ${program?`<p class="reference-first-action">${inline(task)}</p>`:""}${actual}
   ${manualChoices}
   ${program?traceCaptureMarkup(lesson):""}
   ${program?(pipeline?pipelineMarkup(lesson):tracePerformanceMarkup(lesson)):purePerformanceMarkup(lesson)}
   <details class="explanation"><summary>Read the model explanation</summary>${paragraphs(lesson.before)}${program?paragraphs([lesson.firstRun,lesson.firstObservation]):""}</details>
   <section class="next-step"><div><h2>Change it and compare</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details>
-  ${lesson.model.caseColumns&&lesson.model.cases?`<div class="performance-case-region" role="region" aria-label="Conceptual and actual comparison cases" tabindex="0">${caseTable(lesson.model.caseColumns,lesson.model.cases.map(row=>row.map(v=>Array.isArray(v)?v.join(", "):String(v))),"Conceptual / actual comparison as labelled")}</div>`:""}
+  ${lesson.experiment.selfCheck?`<section id="performance-self-check" aria-labelledby="performance-self-check-heading"><h3 id="performance-self-check-heading">Check your work</h3><ol>${lesson.experiment.selfCheck.map(criterion=>`<li>${escape(criterion)}</li>`).join("")}</ol></section>`:""}${lesson.model.caseColumns&&lesson.model.cases?`<div class="performance-case-region" role="region" aria-label="Conceptual and actual comparison cases" tabindex="0">${caseTable(lesson.model.caseColumns,lesson.model.cases.map(row=>row.map(v=>Array.isArray(v)?v.join(", "):String(v))),"Conceptual / actual comparison as labelled")}</div>`:""}
   ${lesson.actualExecution?.caseColumns?`<div class="performance-case-region" role="region" aria-label="Expected actual register readings" tabindex="0">${caseTable(lesson.actualExecution.caseColumns,lesson.actualExecution.cases,"Expected actual register readings")}</div>`:""}
   ${Object.keys(lesson.chapterDrafts??{}).length?numberPracticeMarkup(lesson):""}
   ${program?'<a href="#workbench">Return to the actual program</a>':""}</div></section>${sourceResources}

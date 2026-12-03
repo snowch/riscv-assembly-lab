@@ -62,7 +62,8 @@
         "2/0",
         "2/0"
       ]
-    ]
+    ],
+    "prerequisites": "R/W = read/write. A fill reads a missing line. WB (write-back) writes a dirty line on eviction; WT (write-through) writes each store. WA fills on write miss; NWA bypasses on write miss."
   },
   "experiment": {
     "task": "Choose policy, predict fills and writes, step actual model. Mark dirty only for write-back, bypass on no-allocate write miss, and dirty line eviction explicitly.",

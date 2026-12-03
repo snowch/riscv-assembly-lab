@@ -195,6 +195,11 @@ test("7.7 canonical cache displays selected set LRU, exact eviction and fresh ma
 
 test("7.8 canonical write policy distinguishes dirty eviction, bypass, allocation and no final flush",async({page},info)=>{
   await open(page,info,"cache-write-policies");
+  const legend=field(page,"write-prerequisites");
+  await expect(legend).toBeVisible();
+  for(const part of ["R/W = read/write","A fill reads a missing line","WB (write-back) writes a dirty line on eviction","WT (write-through) writes each store","WA fills on write miss","NWA bypasses on write miss","16-byte lines","four direct sets","aligned 8-byte accesses","no final flush"])await expect(legend).toContainText(part);
+  expect(await legend.evaluate(node=>Boolean(node.compareDocumentPosition(document.getElementById("model-next"))&Node.DOCUMENT_POSITION_FOLLOWING))).toBeTruthy();
+  const theme=process.env.CHAPTER7_PURE_THEME??"light";await setTheme(page,theme);
   await expect(field(page,"write-next")).toHaveText("W0");
   await press(next(page));
   await reading(page,{"write-access":"W0","write-hit":"Miss","write-fills":1,"write-writes":0});
@@ -239,6 +244,14 @@ test("7.8 canonical write policy distinguishes dirty eviction, bypass, allocatio
       if(stream==="W0,W8"&&policy==="wb-wa") await expect(field(page,"write-resident")).toContainText("dirty");
       if(policy!=="wb-wa") await expect(field(page,"write-resident")).not.toContainText(/dirty/);
     }
+  }
+  if(info.project.name==="phone"){
+    await setTheme(page,theme==="dark"?"light":"dark");
+    await press(reset(page));await select(page,"write-stream","W0,W8,R64,R0");await select(page,"write-policy","wb-wa");
+    await press(next(page));await press(next(page));await press(next(page));await reading(page,{"write-hit":"Miss","write-fills":2,"write-writes":1});
+    await expect(field(page,"write-eviction")).toContainText("dirty");await geometry(page,info,"write-dirty-eviction-other-theme",["write-hit","write-eviction","write-writes"]);
+    await press(reset(page));await select(page,"write-policy","wt-nwa");await press(next(page));await reading(page,{"write-hit":"Miss · bypass","write-resident":"Empty","write-fills":0,"write-writes":1});
+    await geometry(page,info,"write-bypass-other-theme",["write-hit","write-fills","write-writes"]);
   }
   await completion(page);
 });

@@ -94,7 +94,13 @@
   },
   "experiment": {
     "task": "Repair SUB to ADD. Capture actual offsets/branches/count, explain why changing model config leaves actual value unchanged; compare one assumed parameter at a time. Explain limitations.",
-    "hint": "No claim browser elapsed time equals physical CPI; rubric compares actual trace and arithmetic under stated assumptions."
+    "hint": "No claim browser elapsed time equals physical CPI; rubric compares actual trace and arithmetic under stated assumptions.",
+    "selfCheck": [
+      "Your own repaired ADD source produces the genuine current sum and complete 20-step trace, with four observed offsets and branch outcomes TTTN.",
+      "Independently predict and compare the fresh input values and model costs; check your actual results and arithmetic.",
+      "State the assumed ideal base, selected RAW penalties, branch penalty and serialized cache costs. Explicitly ignore other hazards and overlap under these assumptions.",
+      "Explain why the same instruction count can have different modeled costs, why changing model settings leaves the actual value unchanged, and why browser elapsed time is not hardware CPI."
+    ]
   },
   "integrationGate": "Actual trace/checkpoint and separate explicit model input; local 7.2/7.7 novel reference approval before reuse.",
   "chapterDrafts": {

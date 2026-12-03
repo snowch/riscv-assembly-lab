@@ -66,7 +66,8 @@
         2
       ]
     ],
-    "boundary": "Zero count model time 0; CPI and throughput from observed count undefined. Reject nonpositive CPI or frequency."
+    "boundary": "Zero count model time 0; CPI and throughput from observed count undefined. Reject nonpositive CPI or frequency.",
+    "prerequisites": "CPI = cycles per instruction; IPC = instructions per cycle. GHz = billions of cycles/s; Ginst/s = billions of instructions/s. Latency is time for one operation; throughput is operations completed per unit time. Model cycles = count × CPI; ns = cycles/GHz."
   },
   "experiment": {
     "task": "Measure no hardware time. Change final addi immediate to -2, observe t2=10 and four real body instructions. Explicitly supply instruction count to model and vary CPI and frequency separately.",

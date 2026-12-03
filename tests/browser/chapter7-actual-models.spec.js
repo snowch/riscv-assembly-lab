@@ -81,11 +81,35 @@ async function snapshot(p,name){
  }
 
 }
+async function modelPrerequisites(p,id,parts){
+ const legend=el(p,id);
+ await expect(legend).toBeVisible();
+ for(const part of parts)await expect(legend).toContainText(part);
+ expect(await legend.evaluate(node=>Boolean(node.compareDocumentPosition(document.getElementById("model-next"))&Node.DOCUMENT_POSITION_FOLLOWING))).toBeTruthy();
+}
+async function currentClockGeometry(p,theme){
+ const g=await p.evaluate(()=>{
+  const box=id=>{const r=document.getElementById(id).getBoundingClientRect();return {id,top:r.top,bottom:r.bottom,width:r.width};};
+  return {viewport:[innerWidth,innerHeight],documentWidth:document.documentElement.clientWidth,overflow:document.documentElement.scrollWidth-innerWidth,boxes:["model-next","clock-cycles","clock-ns","clock-ipc","clock-gips"].map(box)};
+ });
+ console.log("VII_CLOCK_CURRENT",JSON.stringify({theme,...g}));
+ expect(g.viewport).toEqual([p.viewportSize().width,p.viewportSize().height]);expect(g.documentWidth).toBe(g.viewport[0]);expect(g.overflow).toBe(0);
+ for(const b of g.boxes){expect(b.width,b.id).toBeGreaterThan(0);expect(b.top,b.id).toBeGreaterThanOrEqual(0);expect(b.bottom,b.id).toBeLessThanOrEqual(g.viewport[1]);}
+ await p.screenshot({path:".artifacts/vii-clock-prerequisite-current-"+g.viewport[0]+"-"+theme+".png"});
+}
 test("7.1 current actual count and assumed clock model, stale clearance and fresh inputs",async({page:p},info)=>{
  test.setTimeout(120000);if(info.project.name==="phone")await p.setViewportSize({width:360,height:800});
- await open(p,"clock-latency-throughput");await capture(p,4);await expect(reading(p,"t2")).toHaveText("13");
+ await open(p,"clock-latency-throughput");
+ await modelPrerequisites(p,"clock-prerequisites",["CPI = cycles per instruction; IPC = instructions per cycle","GHz = billions of cycles/s; Ginst/s = billions of instructions/s","Latency is time for one operation; throughput is operations completed per unit time","Model cycles = count × CPI; ns = cycles/GHz"]);
+ await setTheme(p,"light");await capture(p,4);await expect(reading(p,"t2")).toHaveText("13");
  await apply(p);await verifyNonmutation(p,()=>next(p));
  await expect(el(p,"clock-cycles")).toHaveText("8");await expect(el(p,"clock-ns")).toHaveText("8");await expect(el(p,"clock-ipc")).toHaveText("0.5");await expect(el(p,"clock-gips")).toHaveText("0.5");
+ await currentClockGeometry(p,"light");
+ if(info.project.name==="phone"){
+  await setTheme(p,"dark");await verifyNonmutation(p,async()=>{await el(p,"model-reset").click();await next(p);});await expect(el(p,"clock-cycles")).toHaveText("8");
+  await expect(el(p,"clock-ns")).toHaveText("8");await currentClockGeometry(p,"dark");
+ }
+
  await el(p,"clock-cpi").fill("1.5");await el(p,"clock-ghz").fill("2");await next(p);await expect(el(p,"clock-ns")).toHaveText("3");
  const original=await el(p,"source").inputValue();await fillSource(p,original.replace("addi t2,t2,1","addi t2,t2,-2"));
  await expect(el(p,"performance-use-trace")).toBeDisabled();await expect(el(p,"clock-cycles")).toHaveText("—");await expect(el(p,"performance-model-source")).not.toContainText("supplied from current");
@@ -160,7 +184,14 @@ test("7.10 actual functional arithmetic and independent issue delay and rename",
 });
 test("7.11 complete faulty and repaired source, genuine trace and additive model",async({page:p},info)=>{
  test.setTimeout(180000);if(info.project.name==="phone")await p.setViewportSize({width:360,height:800});
- await open(p,"integrated-performance-comparison");await expect(p.locator('[data-chapter-draft="reference"]')).toBeDisabled();
+ await open(p,"integrated-performance-comparison");
+ const rubric=el(p,"performance-self-check");
+ await expect(rubric.getByRole("heading",{name:"Check your work"})).toBeVisible();
+ const criteria=rubric.getByRole("listitem");await expect(criteria).toHaveCount(4);
+ for(const [i,parts] of [["repaired ADD source","genuine current sum","20-step trace","four observed offsets","TTTN"],["predict and compare","fresh input values","model costs"],["ideal base","RAW penalties","branch penalty","serialized cache costs","ignore other hazards and overlap"],["same instruction count","different modeled costs","actual value unchanged","browser elapsed time is not hardware CPI"]].entries()){
+  await expect(criteria.nth(i)).toBeVisible();for(const part of parts)await expect(criteria.nth(i)).toContainText(part);
+ }
+ await expect(p.locator('[data-chapter-draft="reference"]')).toBeDisabled();
  await capture(p,20,false);await expect(reading(p,"t2")).toHaveText("-10");await expect(p.locator('[data-chapter-draft="reference"]')).toBeEnabled();
  const fault=await el(p,"source").inputValue(),repaired=fault.replace("sub t2,t2,t3","add t2,t2,t3");await fillSource(p,repaired);await capture(p,20);await expect(reading(p,"t2")).toHaveText("10");await apply(p);
  await verifyNonmutation(p,async()=>{await next(p,5);await expect(el(p,"estimate-base")).toHaveText("24");await expect(el(p,"estimate-raw")).toHaveText("4");await expect(el(p,"estimate-branch")).toHaveText("6");await expect(el(p,"estimate-cache")).toHaveText("10");await expect(el(p,"estimate-total")).toHaveText("44");});
