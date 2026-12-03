@@ -58,8 +58,8 @@ async function checkRows(p,transfer,{checkpoint=false,stored=null,flags=null,fp=
     if(checkpoint||stored==="dst_d")assert.match(await liveRow(p,"destination").textContent(),/00 00 00 00 00 00 04 c0/);
     if(stored)assert.match(await liveRow(p,stored==="dst_s"?"last":"destination").textContent(),/\(stored\)/);
   }else{
-    assert.match(await liveRow(p,"last").textContent(),/^RNE ft2 /);
-    assert.match(await liveRow(p,"destination").textContent(),/^RUP ft3 /);
+    assert.match(await liveRow(p,"last").textContent(),/^RNE slot ft2 /);
+    assert.match(await liveRow(p,"destination").textContent(),/^RUP slot ft3 /);
     if(checkpoint||fp==="fadd")assert.match(await liveRow(p,"last").textContent(),/0x3f800000 \(boxed S\)/);
     if(checkpoint){assert.match(await liveRow(p,"last").textContent(),/0x3f800000 \(boxed S\)/);assert.match(await liveRow(p,"destination").textContent(),/0x3f800001 \(boxed S\)/);}
   }
@@ -127,8 +127,8 @@ try{
   await p.locator("[data-chapter-draft=double]").click();
   await run(p,"0x3ff0000000000001");
   assert.match(await content(p,"fp-flags"),/fflags 1 \(NX\)/);
-  assert.match(await liveRow(p,"last").textContent(),/RNE ft2 0x3ff0000000000000/);
-  assert.match(await liveRow(p,"destination").textContent(),/RUP ft3 0x3ff0000000000001/);
+  assert.match(await liveRow(p,"last").textContent(),/RNE slot ft2 0x3ff0000000000000/);
+  assert.match(await liveRow(p,"destination").textContent(),/RUP slot ft3 0x3ff0000000000001/);
   await p.locator("#stop").click();await debug(p);await next(p,"fadd.d");
   await p.locator("#step").click();await visibleResult(p,"ft2 0x3ff0000000000000");
   assert.match(await content(p,"fp-flags"),/fflags 1 \(NX\)/);

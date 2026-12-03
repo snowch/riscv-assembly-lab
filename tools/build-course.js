@@ -427,36 +427,74 @@ if(process.argv.includes("--review-trap")){
   const old=await readFile(trapMarker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
   if(old==="#108 local positive 12.6 reference review\n")await rm(trapDir,{recursive:true,force:true});
 }
-// Opt-in only; no default Chapter VIII routes before independent reference approval.
+// Full positive Chapter VIII integration remains opt-in until the required
+// context source and independent whole-chapter gates are resolved.
 const localChapterEight=[];
-for(const [id,unit,mode] of [["fp-load-store","8.3","transfer"],["fp-arithmetic-rounding","8.4","rounding"]]){
-  const dir=new URL(`lessons/${id}/`,root),marker=new URL(".local-fp-review",dir);
-  if(process.argv.includes("--review-fp")){
-    const sourceDir=new URL("../content/chapter-8/",import.meta.url);
-    const lesson=JSON.parse(await readFile(new URL(id+".json",sourceDir),"utf8"));
-    lesson.starter=await readFile(new URL(id+".s",sourceDir),"utf8");
-    lesson.unit=unit;lesson.fpReference=mode;lesson.numberReadings="raw-floating-point";lesson.referenceShell="result";
-    lesson.foldSource=false;lesson.chapterResultLabel="inspect_result";
-    lesson.chapterStartBreakpoint={instruction:mode==="transfer"?"flw ft0,0(t0)":"fadd.s ft2,ft0,ft1,rne",label:mode==="transfer"?"Before FLW":"Before FADD.S",includeResult:true,startInExample:false};
-    lesson.summary=mode==="transfer"?"FLW/FLD load bits; FSW/FSD store them.":"Compare real RNE/RUP results and flags.";
-    lesson.firstRun=mode==="transfer"?"Run to result. Inspect actual FPRs and bytes.":"Run to result. Compare ft2 and ft3.";
-    lesson.before.push(mode==="transfer"?"For individual transfers: open Tools → Debugger, choose Before FLW, Start debugging and Step instruction.":"For individual rounding: open Tools → Debugger, choose the manual breakpoint, Start debugging and Step instruction.");
-    if(mode==="transfer"){
-      lesson.chapterDrafts={};
-      lesson.experiment={task:"Edit the source S and D bit patterns and compare the actual loaded and stored readings.",hint:"FLW and FSW transfer 4 bytes; FLD and FSD transfer 8 bytes."};
-    }else{
-      const draft=lesson.chapterDrafts.double;
-      lesson.chapterDrafts={double:{...draft,starter:await readFile(new URL(draft.sourceFile,sourceDir),"utf8"),startBreakpoint:{...lesson.chapterStartBreakpoint,instruction:"fadd.d ft2,ft0,ft1,rne",label:"Before FADD.D"}}};
-      lesson.experiment={task:"Compare the complete binary32 and binary64 programs. The separate model predicts a midpoint rounding result; the workbench displays actual execution.",hint:"Compare raw ft2 and ft3 and the accrued NX flag."};
-      const model=JSON.parse(await readFile(new URL("precision-binary64-rounding.json",sourceDir),"utf8"));
-      lesson.fpConceptual=floatingReferenceMarkup(model);
+const fpSources=new URL("../content/chapter-8/",import.meta.url);
+const fpModes=[["read-binary32",null],["precision-binary64-rounding",null],["fp-load-store","transfer"],["fp-arithmetic-rounding","rounding"],["hard-float-call","abi"],["numerical-calibration","calibration"]];
+const fpBreak=(instruction,label)=>({instruction,label,includeResult:true,startInExample:false});
+const fpRead=name=>readFile(new URL(name,fpSources),"utf8");
+for(const [index,[id,mode]] of fpModes.entries()){
+ const dir=new URL("lessons/"+id+"/",root),marker=new URL(".local-fp-review",dir);
+ if(process.argv.includes("--review-fp")){
+  const lesson=JSON.parse(await fpRead(id+".json"));
+  lesson.unit="8."+(index+1);
+  if(mode){
+   lesson.starter=await fpRead(id+".s");
+   lesson.fpReference=mode;lesson.numberReadings="raw-floating-point";lesson.referenceShell="result";
+   lesson.foldSource=false;lesson.chapterResultLabel="inspect_result";
+   for(const draft of Object.values(lesson.chapterDrafts??{}))draft.starter=await fpRead(draft.sourceFile);
+   if(mode==="transfer"){
+    lesson.summary="FLW/FLD load bits; FSW/FSD store them.";
+    lesson.firstRun="Run to result. Inspect actual FPRs and bytes.";
+    lesson.chapterStartBreakpoint=fpBreak("flw ft0,0(t0)","Before FLW");
+    lesson.chapterDrafts.exercise.startBreakpoint=lesson.chapterStartBreakpoint;
+    lesson.chapterDrafts.exercise.caseInstructions="Repair the visible offset to 16 before running. For each row edit the raw S and D declarations, then Run to result and compare actual bytes and registers.";
+    lesson.chapterDrafts.exercise.hint="FLW and FSW transfer 4 bytes; FLD and FSD transfer 8 bytes.";
+   } else if(mode==="rounding"){
+    lesson.summary="Compare real FP results and flags.";
+    lesson.firstRun="Run to result. Compare ft2 and ft3.";
+    lesson.chapterStartBreakpoint=fpBreak("fadd.s ft2,ft0,ft1,rne","Before FADD.S");
+    const starts={double:["fadd.d ft2,ft0,ft1,rne","Before FADD.D"],negative:["fadd.s ft2,ft0,ft1,rdn","Before FADD.S"],divisionS:["fdiv.s ft2,ft0,ft1,rne","Before FDIV.S"],divisionD:["fdiv.d ft2,ft0,ft1,rne","Before FDIV.D"],fused:["fmul.s ft3,ft0,ft1,rne","Before FMUL.S"],conversion:["fcvt.w.d s1,ft0,rne","Before FCVT.W.D"],compare:["feq.d s0,ft0,ft1","Before FEQ.D"],sticky:["fdiv.d ft3,ft0,ft1,rne","Before FDIV.D"]};
+    for(const [key,values] of Object.entries(starts))lesson.chapterDrafts[key].startBreakpoint=fpBreak(...values);
+    lesson.observe=[...lesson.observe,"s7","s8"];
+    lesson.fpConceptual=floatingReferenceMarkup(JSON.parse(await fpRead("precision-binary64-rounding.json")));
+   } else {
+    // The already accepted common project editor/build/archive contract.
+    // Each activity is a complete project, using no hidden source wrapper.
+    lesson.projectReference=true;lesson.projectDrafts={};
+    const script=await readFile(new URL("course/user.ld",root),"utf8");
+    for(const [key,starter] of [["explore",lesson.starter],...Object.entries(lesson.chapterDrafts).map(([key,d])=>[key,d.starter])]){
+      const files=[{name:"lesson.s",source:starter}];
+      files.push({name:"user.ld",source:script});
+      lesson.projectDrafts[key]={entry:"lesson.s",files,boundaries:mode==="abi"?["mul_add"]:[],results:mode==="abi"?["t1","t2"]:["t1","t2"],
+       buildOptions:{march:"rv64gc",mabi:"lp64d",assemblerRelax:false,linkerRelax:false,linkerScript:"user.ld"},
+       ...(mode==="abi"?{checkSaved:true,debugLabels:["after_call"]}:{dataLabels:["params"]})};
     }
-    localChapterEight.push(lesson);
-    await mkdir(dir,{recursive:true});await writeFile(marker,"#100 local 8.3/8.4 positive reference review\n");
-  }else{
-    const old=await readFile(marker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
-    if(old==="#100 local 8.3/8.4 positive reference review\n")await rm(dir,{recursive:true,force:true});
+    if(mode==="abi"){
+      lesson.summary="Observe fa0 return and fs0 preservation.";
+      lesson.firstRun="Run to result. Compare fa0, fs0 and stack.";
+      lesson.chapterDrafts.exercise.caseInstructions="Restore the missing FLD before running. Edit the two explicit raw arguments and Run to result; check fa0, fs0 and the stack.";
+      lesson.projectDrafts.bridge={entry:"caller.s",files:[{name:"caller.s",source:await fpRead("hard-float-bridge-caller.s")},{name:"bridge.c",source:await fpRead("hard-float-bridge.c")},{name:"user.ld",source:script}],buildOptions:{march:"rv64gc",mabi:"lp64d",assemblerRelax:false,linkerRelax:false,linkerScript:"user.ld"},boundaries:["c_bridge","asm_mul_add"],debugLabels:["asm_saved","asm_return","after_c"],checkSaved:true,results:["t1","t2"]};
+      lesson.chapterDrafts.bridge={title:"Separate C and assembly — LP64D",starter:lesson.projectDrafts.bridge.files[0].source,task:"Open both complete sources; assemble and link, inspect actual object and ELF flags and linked calls. Run to result. The C bridge returns (a×b+b)+b; compare actual fa0 and unchanged fs0."};
+      lesson.before.push("A separately compiled C bridge and assembly caller are available below. This call lab is not a process-switch experiment. The exact learner context subactivity remains pending independent source approval.");
+    } else {
+      lesson.summary="Compute y=m×x+b and compare raw results.";
+      lesson.firstRun="Attempt the TODO, then Run to result.";
+      lesson.projectAttemptGatedReference="reference";lesson.chapterReturnLabel="Return to my attempt";
+      lesson.chapterDrafts.reference.caseColumns=lesson.caseColumns;
+      lesson.chapterDrafts.reference.cases=lesson.cases;
+      lesson.chapterDrafts.reference.caseInstructions="After your own attempt, edit the three explicit .dword values in the complete source and compare the actual ft3, flags and observed parameter bytes.";
+      lesson.chapterDrafts.reference.hint="FMADD.D rounds once.";
+    }
+   }
   }
+  localChapterEight.push(lesson);
+  await mkdir(dir,{recursive:true});await writeFile(marker,"#100 local Chapter VIII review\n");
+ }else{
+  const old=await readFile(marker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
+  if(["#100 local 8.3/8.4 positive reference review\n","#100 local Chapter VIII review\n"].includes(old))await rm(dir,{recursive:true,force:true});
+ }
 }
 const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve, localChapterEight);
 const counterWrapCopy = JSON.parse(
@@ -485,11 +523,21 @@ function header(prefix) {
 function footer(prefix) {
   return `<footer><p>Copyright © 2026 Christopher Snow</p><div><a href="https://github.com/snowch/riscv-assembly-lab">Source</a><a href="${prefix}NOTICE.md">Sources and licences</a><a href="https://snowch.github.io/assembly-lab/">Arm Assembly Lab</a><a href="https://github.com/snowch/riscv-assembly-lab/issues">Report a problem</a></div></footer>`;
 }
+function fpPracticeMarkup(lesson){
+  if(lesson.projectReference&&Object.values(lesson.chapterDrafts).some(d=>d.caseColumns?.length>5))return numberPracticeMarkup(lesson);
+  return numberPracticeMarkup(lesson).replace(/<table[\s\S]*?<\/table>/g,table=>'<div class="fp-case-region" role="region" aria-label="Expected fresh input cases" tabindex="0">'+table+'</div>');
+}
+function fpProjectMarkup(lesson){
+  const fp=fpReferenceMarkup(lesson).replace('id="number-observation"','id="fp-panel"');
+  const project=projectReferenceMarkup(lesson).replace('id="number-observation"','id="fp-linked-project"');
+  return '<section id="number-observation" class="number-observation"><div>'+fp+'</div><details><summary>Actual project artifacts and call evidence</summary>'+project+'</details></section>';
+}
 function sourceReferences(lesson) {
   const refs = [...new Set([...lesson.references, "assembler"])].map((key) => ({
     label: REFERENCES[key][0],
     href: REFERENCES[key][1],
   }));
+  if(lesson.fpReference||lesson.module==="chapter-8")refs.push(...(lesson.referenceVersions??[]).map(r=>({label:r.title,href:r.url})));
   if (lesson.id === "riscv-and-arm")
     refs.push(...(transferGuide.references ?? []));
   return [...new Map(refs.map((ref) => [ref.href, ref])).values()]
@@ -582,7 +630,7 @@ function validate() {
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive, ...chapterSix, ...localChapterEight, ...localChapterTwelve]) {
+for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive, ...chapterSix, ...localChapterEight.filter(lesson=>lesson.fpReference), ...localChapterTwelve]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;
@@ -644,7 +692,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
     <p id="source-fold-status" role="status"></p>
    </section>` : independent ? independentSourceControls : "") + (numberReadings ? chapterSourceControls(lesson) : ""),
    sourceNotes: addReference ? addEncodingMarkup() : independent ? independentProgramHelp(lesson) : programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
-   overview: lesson.fpReference?fpReferenceMarkup(lesson):lesson.trapReference ? trapReferenceMarkup() : lesson.baremetalReference ? baremetalReferenceMarkup() : lesson.projectReference ? projectReferenceMarkup(lesson) : lesson.callStackReference ? callStackMarkup() : lesson.loopTrace ? loopDecodeMarkup(lesson) : lesson.fetchModel ? fetchModelMarkup(lesson.datapathModel,lesson.multicycleModel) : lesson.inspectObject ? pseudoLinkMarkup() : lesson.encodingMode ? encodingMarkup(lesson) : lesson.memoryReference ? loadStoreMarkup() : lesson.chapterFourMemory ? objectiveOverview(lesson,chapterFourMarkup(lesson)) : lesson.branchReference ? objectiveOverview(lesson,branchReferenceMarkup(lesson)) : numberReadings ? objectiveOverview(lesson,numberObservationMarkup(lesson)) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
+   overview: lesson.fpReference?(lesson.projectReference?fpProjectMarkup(lesson):fpReferenceMarkup(lesson)):lesson.trapReference ? trapReferenceMarkup() : lesson.baremetalReference ? baremetalReferenceMarkup() : lesson.projectReference ? projectReferenceMarkup(lesson) : lesson.callStackReference ? callStackMarkup() : lesson.loopTrace ? loopDecodeMarkup(lesson) : lesson.fetchModel ? fetchModelMarkup(lesson.datapathModel,lesson.multicycleModel) : lesson.inspectObject ? pseudoLinkMarkup() : lesson.encodingMode ? encodingMarkup(lesson) : lesson.memoryReference ? loadStoreMarkup() : lesson.chapterFourMemory ? objectiveOverview(lesson,chapterFourMarkup(lesson)) : lesson.branchReference ? objectiveOverview(lesson,branchReferenceMarkup(lesson)) : numberReadings ? objectiveOverview(lesson,numberObservationMarkup(lesson)) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
     <h2 id="machine-state-heading">Processor and memory</h2>
     <p>This is a simplified machine model. The PC and register values come from the paused processor. Memory shows instruction addresses from the executable.</p>
     <div class="machine-state-grid">
@@ -712,7 +760,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
  ${`<section id="experiment" class="next-step"><div><h2>Change it and run again</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}
  ${lesson.workedCases ? `<section class="next-step" id="arithmetic-worked-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.workedCases.columns,lesson.workedCases.rows,lesson.loopLabel?"Expected sums":lesson.branchReference?"Expected branch paths and readings":lesson.arithmeticMode==="jump"?"Expected jump results":lesson.chapterFourMemory?"Expected memory and register readings":"Expected arithmetic readings",lesson.chapterFourMemory&&lesson.workedCases.columns.length>5?"chapter4-wide":lesson.arithmeticMode)}</div></section>` : ""}
  ${lesson.followups?.map((item,index)=>`<section class="next-step" id="arithmetic-followup-${index+1}"><div><h2>${inline(item.title)}</h2><p>${inline(item.task)}</p><details><summary>A hint</summary><p>${inline(item.hint)}</p></details><p><a href="#workbench">Return to the code workbench</a></p></div></section>`).join("")??""}
- ${lesson.fpReference ? numberPracticeMarkup(lesson)+(lesson.fpConceptual??"") : lesson.baremetalReference ? `<section class="next-step" id="baremetal-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.caseColumns,lesson.cases,lesson.trapReference?"Expected preserved register":"Expected serial byte counts")}</div></section>` : numberReadings ? (lesson.algorithmHints || lesson.chapterFourMemory || lesson.callStackReference || lesson.projectReference ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "") + Object.entries(lesson.chapterDrafts).filter(([,d])=>d.objectiveFollowup).map(([key])=>numberPracticeMarkup(lesson,key)).join("")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
+ ${lesson.fpReference ? fpPracticeMarkup(lesson)+(lesson.fpConceptual??"") : lesson.baremetalReference ? `<section class="next-step" id="baremetal-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.caseColumns,lesson.cases,lesson.trapReference?"Expected preserved register":"Expected serial byte counts")}</div></section>` : numberReadings ? (lesson.algorithmHints || lesson.chapterFourMemory || lesson.callStackReference || lesson.projectReference ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "") + Object.entries(lesson.chapterDrafts).filter(([,d])=>d.objectiveFollowup).map(([key])=>numberPracticeMarkup(lesson,key)).join("")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
  ${lesson.afterActivities ? `<section class="lesson-explanation" id="after-activities"><h2>Alignment, bounds and accessibility</h2>${paragraphs(lesson.afterActivities)}</section>` : ""}${lesson.bootTransfer ? `<section id="boot-transfer" class="lesson-explanation">
  <h2>Boot in QEMU</h2>
  <p>${inline(lesson.bootTransfer.qemuIntro)}</p>
@@ -827,6 +875,17 @@ for(const lesson of chapterSeven){
   data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`
  }));
  if(program)await writeFile(new URL("lesson.s",dir),lesson.starter);
+}
+for(const lesson of localChapterEight.filter(l=>!l.fpReference)){
+ const body=`<div class="course-layout"><main id="main" class="machine-lesson">${courseNavigation.navigation(lesson.id)}
+ <div class="intro"><h1>${escape(lesson.title)}</h1></div>
+ <section class="reference-introduction" aria-label="Conceptual model"><div class="reference-introduction-copy"><p>${escape(lesson.summary)} — no CPU execution.</p></div></section>
+ ${floatingReferenceMarkup(lesson)}
+ <details class="explanation"><summary>Read the representation explanation</summary>${paragraphs(lesson.before)}</details>
+ <section class="next-step"><div><h2>Try it</h2><p>${escape(lesson.experiment.task)}</p><details><summary>Hint</summary><p>${escape(lesson.experiment.hint)}</p></details></div></section>
+ <details class="explanation resource-row"><summary>References</summary><ul>${lesson.referenceVersions.map(r=>"<li><a href=\""+escape(r.url)+"\">"+escape(r.title)+"</a></li>").join("")}</ul></details>
+ <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${courseNavigation.adjacent(lesson.id)}</main></div>`;
+ await writeFile(new URL("lessons/"+lesson.id+"/index.html",root),document(lesson.title,body,{composition:true,script:"../../course/floating-reference-page.js",styles:["../../course/floating-reference.css"],data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`}));
 }
 const courseContents = courseNavigation.contents();
 const home = `<main id="main" class="course-home"><section class="intro home-hero"><div class="home-hero-copy"><h1>Learn <span class="architecture-name">RISC-V</span> assembly by running it.</h1><p>Run a complete RISC-V assembly program in xv6.</p><h2>Before you start</h2><p>You should know basic C, including variables, if statements, loops, functions and arrays. You can read small binary numbers using place values. No assembly, hexadecimal, two’s complement or pointers are assumed. <a href="https://snowch.github.io/bit-lab/">Bit Lab</a> offers an optional binary refresher.</p><a class="primary home-start" href="./lessons/${courseNavigation.catalogue[0].id}/">Start the course →</a></div><div class="home-hero-art"><img src="./assets/riscv-hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></div></section>${courseContents}<section class="course-introduction"><p><a href="./playground/">${escape(playgroundCopy.links.homeLabel)}</a> · ${escape(playgroundCopy.links.homeDescription)}</p><p>Optional guide: <a href="./using-the-workbench/">Using the workbench</a>.</p><h2>Registers hold bits. Instructions decide what they mean.</h2><p>Start with a complete program in Chapter 1. Predict a result, run or step the code, and inspect actual observations. Earlier course modules remain available and include fragment exercises with supplied entry and reporting code.</p><p>The target is 64-bit RISC-V with the RV64GC instruction set and the standard integer calling convention. Programs run as real xv6 user processes. RISC-V has no Arm condition flags; the arithmetic and branch lessons teach its own mechanisms.</p><p>An assembler turns assembly text into machine-code bytes. A linker joins those pieces and resolves their addresses to make an executable file. The GNU assembler and linker do that locally here. The C lessons add the pinned TinyCC compiler. Source drafts and completion marks stay in this browser; guest files are disposable. <a href="./NOTICE.md">Sources and runtime details</a>.</p></section></main>`;

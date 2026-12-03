@@ -41,3 +41,11 @@
   font-weight:normal;font-family:var(--mono,monospace);
 }
 .reference-workbench:has(.fp-observation):has(#chapter-live-step:not([hidden])) :is(#sticky-operation,#step-location){display:none!important;}
+
+/* Local tables preserve readable complete raw hex without widening the page. */
+.machine-lesson:has(.fp-observation) .next-step>div {min-width:0;max-width:100%}
+.fp-case-region {overflow-x:auto;max-width:100%;min-width:0}
+.fp-case-region table {min-width:max-content}
+.machine-lesson:has(.fp-observation) .reference-introduction-copy {min-width:0}
+.machine-lesson:has(.fp-observation) .next-step p {overflow-wrap:anywhere}
+.fp-case-region table {table-layout:auto;min-width:32rem}

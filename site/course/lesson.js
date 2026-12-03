@@ -96,7 +96,7 @@ const controller = createWorkbench(lesson, {
     if (programStructure) renderProgramStructure(view);
     openingStep?.(view);
     renderAdd?.(view);
-    if(projectObserver){projectObserver(view);return;}
+    if(projectObserver){projectObserver(view);if(fpObserver)fpObserver(view);return;}
     if (objectiveObserver(view)) return;
     if (fpObserver) fpObserver(view);
     else if (baremetalObserver) baremetalObserver(view);

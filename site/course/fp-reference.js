@@ -79,14 +79,89 @@ export function compactFpSummary(view,fp,transfer,bits,atResult,next,accrued){
     last:"RNE ft2 "+compactRaw(fp.registers[2],bits),
     destination:"RUP ft3 "+compactRaw(fp.registers[3],bits)};
 }
+// Activity-local labels are teaching slots, not reconstructed execution.
+// Each row reads the current direct identity-bound snapshot.
+const FT32=[["ft0",0,32],["ft1",1,32],["ft2",2,32],["ft3",3,32],["ft4",4,32]];
+const FT64=FT32.map(([n,i])=>[n,i,64]);
+const ABI=[["fa0",10,64],["fa1",11,64],["fs0",8,64],["fs1",9,64]];
+function activityRegisters(mode,activity){
+  if(mode==="transfer")return [FT32[0],FT64[1]];
+  if(mode==="abi")return ABI;
+  if(mode==="calibration")return FT64.slice(0,4);
+  if(activity==="conversion")return FT64.slice(0,1);
+  if(activity==="divisionD")return FT64.slice(0,3);
+  if(activity==="divisionS")return FT32.slice(0,3);
+  if(["compare","sticky"].includes(activity))return FT64;
+  if(activity==="fused")return FT32;
+  return (activity==="double"?FT64:FT32).slice(0,4);
+}
+function activityGprs(lesson,activity){
+  if(lesson.fpReference!=="rounding")return lesson.observe;
+  return ({"divisionS":["s0","s1"],"divisionD":["s0","s1"],"fused":["s0","s1","s2","s3"],
+    "conversion":["s0","s1","s2","s3"],"compare":["s0","s1","s2","s3","s4","s5","s6","s7","s8"],"sticky":["s0","s1","s2"]})[activity]??["s0","s1","s2","s3","s4","s5","s6"];
+}
+const gpr=(view,name)=>hex64.test(view.state?.registers?.[name])?view.state.registers[name]:null;
+const signedGpr=(view,name)=>gpr(view,name)?BigInt.asIntN(64,BigInt(gpr(view,name))).toString():"Unavailable";
+const regText=(view,name)=>name+" "+signedGpr(view,name);
+const fpText=(fp,name,i,width)=>name+" "+compactRaw(fp.registers[i],width);
+const byteText=bytes=>bytes.map(b=>Number.isInteger(b)&&b>=0&&b<=255?b.toString(16).padStart(2,"0"):"?").join(" ");
+function stackWindow(view){
+  const sp=gpr(view,"sp"),stack=view.state?.stack,entry=view.state?.initial?.sp;
+  if(!sp||!hex64.test(entry)||sp!==stack?.address||BigInt(sp)>=BigInt(entry)||
+    !Array.isArray(stack.bytes)||stack.bytes.length<16)return null;
+  const bytes=stack.bytes.slice(8,16);
+  return bytes.every(b=>Number.isInteger(b)&&b>=0&&b<=255)?["0x"+(BigInt(sp)+8n).toString(16),byteText(bytes)]:null;
+}
+// Current captured bytes at the unique linked label, within the file-backed
+// data segment; this observed window is not a declared ELF object extent.
+function projectParams(view){
+  const labels=view.build?.project?.dataSymbols?.filter(s=>s.name==="params"), memory=view.state?.memory;
+  if(labels?.length!==1||!Number.isSafeInteger(labels[0].address)||!hex64.test(memory?.address)||!Array.isArray(memory.bytes))return null;
+  const address=labels[0].address,width=24;
+  if(!view.build.segments?.some(s=>(s.flags&2)&&Number.isSafeInteger(s.address)&&Number.isSafeInteger(s.fileSize)&&address>=s.address&&address+width<=s.address+s.fileSize))return null;
+  const offset=Number(BigInt(address)-BigInt(memory.address));
+  if(!Number.isSafeInteger(offset)||offset<0||offset+width>memory.bytes.length)return null;
+  const bytes=memory.bytes.slice(offset,offset+width);
+  if(!bytes.every(b=>Number.isInteger(b)&&b>=0&&b<=255))return null;
+  return ["m","x","b"].map((name,i)=>[name+" @ 0x"+(address+8*i).toString(16),byteText(bytes.slice(i*8,i*8+8))]);
+}
+function fpStatus(view,fp,atResult,next,accrued){
+  return (atResult?"Actual inspect_result":"Before "+(next?.text?.split(/\s+/)[0]??("PC "+fp.pc))+" · current (may be incoming)")+" · fflags "+fp.fflags+" ("+accrued+")";
+}
+export function activityFpSummary(view,fp,mode,atResult,next,accrued){
+  const activity=view.activity??"explore",current=fpStatus(view,fp,atResult,next,accrued);
+  if(mode==="transfer")return compactFpSummary(view,fp,true,32,atResult,next,accrued);
+  if(mode==="rounding"&&["explore","double"].includes(activity)){
+    const bits=activity==="double"?64:32;
+    return {current,last:fpText(fp,"RNE slot ft2",2,bits),destination:fpText(fp,"RUP slot ft3",3,bits)};
+  }
+  if(mode==="rounding"&&activity==="negative")return {current,last:fpText(fp,"RDN slot ft2",2,32),destination:fpText(fp,"RUP slot ft3",3,32)};
+  if(mode==="rounding"&&["divisionS","divisionD"].includes(activity))return {current,destination:fpText(fp,"Quotient slot ft2",2,activity==="divisionD"?64:32)};
+  if(mode==="rounding"&&activity==="fused")return {current,last:fpText(fp,"Separate slot ft3",3,32)+" · "+regText(view,"s0"),destination:fpText(fp,"Fused slot ft4",4,32)+" · "+regText(view,"s1")};
+  if(mode==="rounding"&&activity==="conversion")return {current,last:"RNE slot "+regText(view,"s1")+" · flags "+signedGpr(view,"s0"),destination:"RMM slot "+regText(view,"s3")+" · flags "+signedGpr(view,"s2")};
+  if(mode==="rounding"&&activity==="compare")return {current,inputs:"±0 FEQ "+signedGpr(view,"s0")+" · flags "+signedGpr(view,"s1")+"\nNaN FEQ "+signedGpr(view,"s2")+" · flags "+signedGpr(view,"s3"),last:"NaN FLT "+signedGpr(view,"s4")+" · flags "+signedGpr(view,"s5"),destination:"Class s6/s7/s8: "+["s6","s7","s8"].map(n=>signedGpr(view,n)).join("/")};
+  if(mode==="rounding"&&activity==="sticky")return {current,last:"Saved flags s0/s1/s2",destination:["s0","s1","s2"].map(n=>signedGpr(view,n)).join(" → ")};
+  if(mode==="abi"){
+    const sp=gpr(view,"sp"),entry=view.state?.initial?.sp,balanced=sp&&hex64.test(entry)&&sp===entry;
+    const relation=sp?(balanced?"sp matches entry":"sp differs from entry")+(BigInt(sp)%16n===0n?" · aligned":" · not aligned"):"sp Unavailable";
+    const trace=view.lastStep,slot=stackWindow(view);
+    const saved=trace?.to===view.pc&&hex64.test(trace.from)&&hex64.test(trace.to)&&BigInt(trace.to)===BigInt(trace.from)+4n&&
+      /^fsd\s+fs0,\s*8\(sp\)/.test(view.build?.disassembly?.find(i=>BigInt(i.address)===BigInt(trace.from))?.text??"")&&slot;
+    return {current,inputs:fpText(fp,"fa0",10,64),last:fpText(fp,"fs0",8,64),
+      destination:relation+(saved?"\nStored sp+8: "+slot[1]:"")};
+  }
+  if(mode==="calibration")return {current,last:fpText(fp,"ft3",3,64),destination:"Saved flags "+regText(view,"t1")};
+  return {current,destination:"Current detailed readings"};
+}
 export function fpReferenceMarkup(lesson){
   return `<section id="number-observation" class="number-observation fp-observation" aria-labelledby="fp-heading"><h2 id="fp-heading">Actual floating-point observations</h2><p id="fp-status" role="status">Run to result or Start debugging to observe the current program.</p>
   <p id="fp-result" hidden></p>
-  <details id="fp-details" hidden><summary>Raw FPR and decoded readings, CSR${lesson.fpReference==="transfer"?", memory":""}</summary>
-  <p>Direct architectural floating-register readings, not values inferred from integer moves. Decodes interpret the named teaching registers as S or D for this activity; arbitrary edited instructions may use other formats. Incoming registers before their writes are not results. RNE/RUP name the teaching register slots, not proof of any rounding instruction in edited source.</p>
+  <details id="fp-details" hidden><summary>Raw FPR and decoded readings, CSR${["transfer","abi","calibration"].includes(lesson.fpReference)?", memory":""}</summary>
+  <p>Direct architectural floating-register readings, not values inferred from integer moves. Decodes interpret the named teaching registers as S or D for this activity; arbitrary edited instructions may use other formats. Incoming registers before their writes are not results. Activity labels name teaching slots, not proof of any instruction in edited source.</p>
   <table><thead><tr><th scope="col">FPR</th><th scope="col">Actual raw and decoded</th></tr></thead><tbody id="fp-registers"></tbody></table>
   <p id="fp-flags"></p><p>frm is the current dynamic rounding mode in fcsr, not the explicit rounding operand of an individual instruction.</p>
-  ${lesson.fpReference==="transfer"?'<table><thead><tr><th scope="col">Linked byte window</th><th scope="col">Actual address and little-endian bytes</th></tr></thead><tbody id="fp-memory"></tbody></table><p>Four-byte S and eight-byte D windows use current linked labels and observed memory only. Guard words are ordinary adjacent data.</p>':""}
+  ${["transfer","abi","calibration"].includes(lesson.fpReference)?'<table><thead><tr><th scope="col">Observed byte window</th><th scope="col">Actual address and little-endian bytes</th></tr></thead><tbody id="fp-memory"></tbody></table><p>Current captured bytes only, never reconstructed from register bits.</p>':""}
+  ${lesson.fpReference==="abi"?'<p id="fp-abi-state"></p>':""}
   <h3>Actual integer cross-checks</h3><p>Integer registers are separate observations, not the source of the FPR display.</p><table><thead><tr><th scope="col">GPR</th><th scope="col">Raw RV64</th></tr></thead><tbody id="fp-integers"></tbody></table></details></section>`;
 }
 export function mountFpReference(root,lesson){
@@ -97,27 +172,34 @@ export function mountFpReference(root,lesson){
     $("fp-details").hidden=!fp;$("fp-result").hidden=!fp;
     if(!fp){
       put("fp-status",view.stale?"Source changed; rebuild for current observations.":view.badge==="Stopped"?"Stopped; live readings cleared.":view.paused?"Direct floating-point state is unavailable at this pause.":"Run to result or Start debugging to observe the current program.");
-      put("fp-result","");put("fp-flags","");
+      put("fp-result","");put("fp-flags","");if($("fp-abi-state"))put("fp-abi-state","");
       for(const id of ["fp-registers","fp-memory","fp-integers"])$(id)?.replaceChildren();
       renderLiveStepSummary();return;
     }
-    const transfer=lesson.fpReference==="transfer", bits=view.activity==="double"?64:32;
-    const names=transfer?[["ft0",0,32],["ft1",1,64]]:[["ft0",0,bits],["ft1",1,bits],["ft2",2,bits],["ft3",3,bits]];
+    const mode=lesson.fpReference, transfer=mode==="transfer",activity=view.activity??"explore";
+    const names=activityRegisters(mode,activity);
     $("fp-registers").replaceChildren(...names.map(([name,i,width])=>row([name,fp.registers[i]+" · "+fpReading(fp.registers[i],width)])));
     const accrued=flags.filter((_,i)=>fp.fflags&(1<<i)).join(" | ")||"none";
     put("fp-flags","fcsr "+fp.fcsr+" · frm "+fp.frm+" · fflags "+fp.fflags+" ("+accrued+")");
-    $("fp-integers").replaceChildren(...lesson.observe.map(name=>row([name,view.state.registers?.[name]??"Unavailable"])));
+    $("fp-integers").replaceChildren(...activityGprs(lesson,activity).map(name=>row([name,view.state.registers?.[name]??"Unavailable"])));
     if(transfer)$("fp-memory").replaceChildren(...regions.map(([name,width])=>{
       const value=fpBytes(view,name,width);
       return row([name+" ("+width+" B)",value?value.join(" · "):"Unavailable in current linked window"]);
     }));
+    if(mode==="abi"){
+      const slot=stackWindow(view);
+      $("fp-memory").replaceChildren(row(["Current sp+8 (8 B)",slot?slot.join(" · "):"Unavailable in current frame"]));
+      put("fp-abi-state","Current PC "+fp.pc+" · ra "+(gpr(view,"ra")??"Unavailable")+" · entry sp "+(view.state.initial?.sp??"Unavailable")+" · current sp "+(gpr(view,"sp")??"Unavailable"));
+    }
+    if(mode==="calibration")$("fp-memory").replaceChildren(...(projectParams(view)??[["params","Unavailable in current linked observed window"]]).map(r=>row(r)));
     const checkpoint=view.build.symbols?.find(s=>s.name==="inspect_result");
     const atResult=checkpoint&&BigInt(checkpoint.address)===BigInt(fp.pc);
     const next=view.build.disassembly?.find(i=>BigInt(i.address)===BigInt(fp.pc));
-    const resultNames=transfer?names:names.slice(2);
-    const summary=resultNames.map(([name,i])=>name+" "+fp.registers[i]).join(" · ");
+    const resultNames=transfer?names:mode==="abi"?names.filter(([name])=>name==="fa0"||name==="fs0"):mode==="calibration"?names.slice(3):["fused","sticky"].includes(activity)?names.slice(3):names.slice(2);
+    const summary=resultNames.map(([name,i])=>name+" "+fp.registers[i]).join(" · ")||
+      activityGprs(lesson,activity).map(name=>name+" "+(gpr(view,name)??"Unavailable")).join(" · ");
     put("fp-status",atResult?"At actual inspect_result; Continue to finish.":"At a current architectural pause; registers may still be incoming.");
     put("fp-result",summary+" · fflags "+fp.fflags);
-    renderLiveStepSummary(compactFpSummary(view,fp,transfer,bits,atResult,next,accrued));
+    renderLiveStepSummary(activityFpSummary(view,fp,mode,atResult,next,accrued));
   };
 }

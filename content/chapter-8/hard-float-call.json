@@ -2,7 +2,7 @@
   "id": "hard-float-call",
   "module": "chapter-8",
   "title": "Hard-float calls and context",
-  "summary": "Trace actual hard-float assembly ABI call and preservation; context experiment held.",
+  "summary": "Trace actual hard-float assembly call, preservation and a separate C bridge; context source awaits approval.",
   "before": [
     "In the LP64D calling convention, eligible floating arguments and returns use fa0–fa7; fa0 carries the result here. fs0–fs11 are preserved by the callee for values within ABI_FLEN. This is an ABI agreement, not a property of ADD or JAL. An OS also has to preserve floating state across process switches."
   ],
@@ -43,7 +43,7 @@
   "firstRun": "Trace actual ra/PC/sp and direct FPR state through stack save, call, restore and return.",
   "firstObservation": "Expected fa0=5 (4014000000000000), fs0=7 (401c000000000000), original stack restored; observe actual bytes and registers.",
   "experiment": {
-    "task": "Repair omitted FLD fs0,8(sp); compare accepted fresh ABI cases, no invented context experiment.",
+    "task": "Restore the omitted FLD fs0,8(sp) before running. Compare the accepted fresh ABI cases and independently compiled C bridge. The exact process-context subactivity awaits source approval.",
     "hint": "The ABI requires preserving the incoming fs0 value."
   },
   "chapterDrafts": {
@@ -82,7 +82,7 @@
   "integrationGate": "BLOCKED for learner activation until #84 scoped operations, genuine browser direct FPR/CSR/memory state, ABI/context as applicable, #98 integrated runtime and independent 8.3/8.4 novel FPR/rounding reference. No C hard-float claim. Exact process context-switch source is SPEC_REQUIRED pending C #84 supported syscall/schedule/raw FPR+frm/fflags preservation and architect approval.",
   "contextActivity": {
     "state": "SPEC_REQUIRED",
-    "dependency": "#84 C real two-process lifecycle/switch/save/restore and later architect-approved exact visible source",
+    "dependency": "#84 selected technical lifecycle qualification retained through merged #116; exact learner-visible two-role context source still awaits architect disposition (request #97 comment 7371509561).",
     "sourceFile": null
   }
 }

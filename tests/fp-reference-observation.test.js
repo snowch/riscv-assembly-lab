@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { currentFp, fpReading, fpBytes, compactFpSummary, touchedDestination } from "../site/course/fp-reference.js";
+import { currentFp, fpReading, fpBytes, compactFpSummary, touchedDestination, activityFpSummary } from "../site/course/fp-reference.js";
 
 const hex="0xffffffff3fc00000";
 const identity={runId:"a",elfSHA256:"b",programSHA256:"c"};
@@ -60,4 +60,24 @@ test("compact transfer feedback uses the actual current named memory windows and
   assert.equal(checkpoint.destination,"dst_d: 00 00 00 00 00 00 04 c0");
   const unavailable=compactFpSummary({...v,state:{...v.state,memory:null}},fp,true,32,true,null,"none");
   assert.equal(unavailable.last,"dst_s: Unavailable");assert.equal(unavailable.destination,"dst_d: Unavailable");
+});
+
+test("distinct activity-local reading slots use actual current FPR or integer register snapshots",()=>{
+  const v=cp(),fp=v.state.fpObservation;
+  fp.registers[2]="0xffffffffbf800001";fp.registers[3]="0xffffffffbf800000";
+  v.activity="negative";
+  assert.match(activityFpSummary(v,fp,"rounding",true,null,"NX").last,/RDN slot ft2 0xbf800001/);
+  v.activity="conversion";v.state.registers={s0:"0x0000000000000001",s1:"0xfffffffffffffffe",s2:"0x0000000000000001",s3:"0xfffffffffffffffd"};
+  const convert=activityFpSummary(v,fp,"rounding",true,null,"NX");
+  assert.equal(convert.last,"RNE slot s1 -2 · flags 1");assert.equal(convert.destination,"RMM slot s3 -3 · flags 1");
+  v.activity="sticky";v.state.registers={s0:"0x0000000000000008",s1:"0x0000000000000009",s2:"0x0000000000000000"};
+  assert.equal(activityFpSummary(v,fp,"rounding",true,null,"none").destination,"8 → 9 → 0");
+});
+test("ABI result shows current direct fa0 and fs0 with actual entry/current stack relation",()=>{
+  const v=cp(),fp=v.state.fpObservation;
+  v.state.registers={sp:"0x0000000000012000"};v.state.initial={sp:v.state.registers.sp};
+  fp.registers[10]="0x4014000000000000";fp.registers[8]="0x401c000000000000";
+  const result=activityFpSummary(v,fp,"abi",true,null,"none");
+  assert.equal(result.inputs,"fa0 0x4014000000000000");assert.equal(result.last,"fs0 0x401c000000000000");
+  assert.equal(result.destination,"sp matches entry · aligned");
 });
