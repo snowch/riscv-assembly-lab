@@ -6,6 +6,8 @@ import { compileObject } from "./compiler.js";
 import { readElf } from "./elf.js";
 import { disassemble, readSegments } from "./builder.js";
 import { readRelocatable } from "./object-inspection.js";
+import { projectOptions, projectTarget } from "./project-workspace.js";
+export { projectAssemblyIdentity } from "./project-workspace.js";
 
 const namePattern = /^[a-zA-Z0-9_-]+\.(?:s|c|ld)$/;
 const objectName = (name) => name.replace(/\.[sc]$/, ".o");
@@ -34,21 +36,35 @@ export function validateProject(project) {
   const options = project.buildOptions;
   let buildOptions;
   if (options !== undefined) {
-    if (!options || typeof options !== "object" || Array.isArray(options) ||
-        Object.keys(options).some(key => !["march", "mabi", "assemblerRelax", "linkerRelax", "linkerScript"].includes(key)) ||
-        (options.march !== undefined && options.march !== "rv64gc") ||
-        (options.mabi !== undefined && options.mabi !== "lp64d") ||
-        typeof options.assemblerRelax !== "boolean" || typeof options.linkerRelax !== "boolean")
-      throw new Error("Use explicit RV64GC/LP64D project options and boolean assembler/linker relaxation settings.");
-    if (scripts.length !== 1 || options.linkerScript !== scripts[0])
-      throw new Error("Select the explicit .ld file in the project as its linker script.");
-    buildOptions = { march: "rv64gc", mabi: "lp64d", assemblerRelax: options.assemblerRelax,
-      linkerRelax: options.linkerRelax, linkerScript: options.linkerScript };
+    buildOptions = projectOptions(options, files);
   } else if (scripts.length)
     throw new Error("An explicit project linker script requires explicit build options.");
   // Snapshot strings and typed settings, independent of later editor changes.
   return { entry: project.entry, files: files.map(({ name, source }) => ({ name, source })),
     ...(buildOptions ? { buildOptions } : {}) };
+}
+
+// Preparation and the selected execution target must agree. The base
+// selects a single-hart engine; a two-hart project may be built/linked
+// but cannot silently run on it. Only the qualified one-hart UART
+// reference can run this new typed path until independent selection.
+export function validateProjectRequest(input, lesson, mode) {
+  const snapshot = validateProject(input);
+  const target = projectTarget(snapshot.buildOptions);
+  if (lesson?.kind !== "program" ||
+      ![undefined,"xv6","bare-metal"].includes(lesson.target) ||
+      target !== (lesson.target ?? "xv6") ||
+      (target === "bare-metal" && lesson.language !== "asm"))
+    throw new Error("The project profile must match its complete program execution target.");
+  if (!["assemble","link","run"].includes(mode))
+    throw new Error("Choose Assemble, Link, or Run for the current explicit project.");
+  if (mode === "run" && target === "bare-metal") {
+    if (snapshot.buildOptions.hartCount !== 1)
+      throw new Error("Two-hart execution is not qualified on the selected runtime; assemble or link only.");
+    if (lesson.id !== "boot-print" || !lesson.baremetalReference)
+      throw new Error("This typed bare-metal activity is not yet qualified for execution; assemble or link only.");
+  }
+  return snapshot;
 }
 
 const textSymbols = (elf, text) => [...elf.symbols.values()]
@@ -119,7 +135,7 @@ export async function assembleProject(input, assets, factories) {
   const assemble = async ({ name, source }, output) => {
     const assembler = await factories.as({ ...options, wasmBinary: assets.as });
     assembler.FS.writeFile(name, source);
-    const args = ["-march=rv64gc", "-mabi=lp64d", project.buildOptions?.assemblerRelax ? "-mrelax" : "-mno-relax", "-g", name, "-o", output];
+    const args = ["-march="+(project.buildOptions?.march??"rv64gc"), "-mabi="+(project.buildOptions?.mabi??"lp64d"), project.buildOptions?.assemblerRelax ? "-mrelax" : "-mno-relax", "-g", name, "-o", output];
     commands.push({ tool: "GNU as", args: [...args] });
     try {
       if (assembler.callMain(args)) throw new Error("Assembly failed.");
@@ -181,6 +197,8 @@ export async function linkProject(handle, settings = {}) {
         (!project.buildOptions || typeof settings.linkerRelax !== "boolean")))
     throw new Error("Select a boolean linker relaxation setting for the explicit assembled project.");
   const linkerRelax = settings.linkerRelax ?? project.buildOptions?.linkerRelax ?? false;
+  const bare = projectTarget(project.buildOptions) === "bare-metal";
+  if (bare && linkerRelax) throw new Error("The selected bare-metal profile requires linker relaxation off.");
   const commands = prepared.commands.map(c => ({tool: c.tool, args: [...c.args]}));
   const diagnostics = [...prepared.diagnostics];
   function report(line) {
@@ -202,6 +220,8 @@ export async function linkProject(handle, settings = {}) {
   const bytes = linker.FS.readFile("project.elf").slice();
   if (bytes.length > 256 * 1024) throw new Error("The executable exceeds the 256 KiB limit.");
   const elf = readElf(bytes), segments = readSegments(bytes);
+  if (bare && (elf.elfClass !== 2 || (elf.view.getUint32(48,true)&6)!==0))
+    throw new Error("The linked bare-metal executable must use ELF64 LP64.");
   const text = elf.sections.filter(s => s.flags & 4)
     .map(s => ({ start: s.address, end: s.address + s.size }));
   const entry = elf.symbols.get("_start")?.value;
@@ -209,6 +229,7 @@ export async function linkProject(handle, settings = {}) {
     throw new Error("The linked _start is not in executable text.");
   if (project.buildOptions && elf.entry !== entry)
     throw new Error("The explicit script must select the linked _start as the ELF entry.");
+  const park = bare ? elf.symbols.get("park")?.value : undefined;
   const source = ordered[0].source;
   const linked = await disassemble(bytes, source, source, factories.objdump, assets.objdump,
     { id: "project-reference", kind: "program", language: "asm", ...(project.buildOptions?{numberReadings:true}:{}) }, elf);
@@ -231,15 +252,16 @@ export async function linkProject(handle, settings = {}) {
   if (project.buildOptions) {
     const assembled = await inspectAssembledProject(handle);
     artifact = { files: assembled.files, buildOptions: {...assembled.buildOptions, linkerRelax},
-      objects: assembled.objects, tools: assembled.tools, elf: await executableMetadata(bytes, elf) };
+      objects: assembled.objects, tools: assembled.tools, elf: {...await executableMetadata(bytes, elf),...(bare?{flags:elf.view.getUint32(48,true)}:{})} };
   }
   return {
     elf: bytes, objectBytes: objects.reduce((n, o) => n + o.bytes.length, 0),
     diagnostics: diagnostics.join("\n").trim(), program: source, lineOffset: 0,
     elfMetadata: { entry: elf.entry, elfClass: elf.elfClass, machine: elf.machine },
+    ...(bare ? {park,buildOptions:project.buildOptions} : {}),
     entry, end: 0, data, hasDataSymbol: elf.symbols.has("lesson_data"),
     symbols: textSymbols(elf, text), text, segments, ...linked,
-    project: { entry: project.entry, files: project.files.map(f => f.name),
+    project: { ...(bare?{target:"bare-metal",hartCount:project.buildOptions.hartCount}:{}), entry: project.entry, files: project.files.map(f => f.name),
       commands, objects: objects.map(o => objectMetadata(o.name, o.bytes)), linkedBytes: bytes.length, dataSymbols,
       linkerScript: script,
       ...(artifact ? {artifact,...(objects.reduce((n,o)=>n+o.bytes.length,0)<=2*1024*1024?{artifactObjects:objects.map(o=>({name:o.name,bytes:o.bytes.slice()}))}:{})} : {}) },

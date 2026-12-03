@@ -84,7 +84,7 @@ function finishPark() {
     // The authored 12.1 park is exactly the visible WFI/self-loop. Do not
     // continue running arbitrary edited code beyond a declared park label.
     const at = address => built.allInstructions.find(i => BigInt(i.address) === address)?.text.trim();
-    const jump = at(arrivalPC + 4n)?.match(/^j\s+([0-9a-f]+)(?:\s+<[^>]+>)?$/i);
+    const jump = at(arrivalPC + 4n)?.match(/^(?:j\s+|jal\s+zero,\s*)([0-9a-f]+)(?:\s+<[^>]+>)?$/i);
     if (at(arrivalPC) !== "wfi" || !jump || BigInt("0x" + jump[1]) !== arrivalPC)
       throw new Error("The visible park must wait and loop back to park to finish UART output.");
     const drainCycles = 1000;
@@ -484,8 +484,7 @@ function currentAssemblyIdentity(project) {
   const snapshot = projectModule.validateProject(project);
   if (!snapshot.buildOptions) throw new Error("Explicit project options are required.");
   // The only permitted relink change is the actual linker relaxation choice.
-  const {linkerRelax, ...assemblyOptions} = snapshot.buildOptions;
-  return JSON.stringify({entry:snapshot.entry,files:snapshot.files,buildOptions:assemblyOptions});
+  return projectModule.projectAssemblyIdentity(snapshot);
 }
 function projectMode(data) {
   const requested = data.projectMode ?? "run";
@@ -502,6 +501,9 @@ async function completeProjectMode(data) {
     return;
   }
   built = await projectModule.linkProject(projectCapture,{linkerRelax:data.project.buildOptions.linkerRelax});
+  if (requested === "run" && runtimeContext.bareMetal && (!built.park || built.park === built.entry ||
+      !built.text.some(({start,end})=>built.park>=start&&built.park<end)))
+    throw new Error("Define park on an instruction after startup, where the hart can wait.");
   // A link-only preview has no runtime breakpoint or PC observations.
   await publishBuild(requested === "link" ? {...data,requiredResult:false} : data);
   if (requested === "link") {
@@ -540,6 +542,7 @@ onmessage = async ({ data }) => {
           data.lesson?.target !== lesson.target || projectIdentity !== currentAssemblyIdentity(data.project) ||
           projectMode(data) === "assemble")
         throw new Error("Project files or assembly options changed. Assemble the current source again.");
+      projectModule.validateProjectRequest(data.project,lesson,projectMode(data));
       resetForRelink(data);
       send("phase",{phase:"building",message:"Relinking captured project objects…"});
       await completeProjectMode(data);
@@ -600,6 +603,11 @@ onmessage = async ({ data }) => {
     // A separate visible-linker field is the opt-in for the approved complete
     // Chapter XII project. Existing legacy target requests remain unchanged.
     const explicitBareMetal = Object.hasOwn(data, "linkerSource");
+    if (data.project) {
+      if (explicitBareMetal) throw new Error("Use only the visible project linker script for this submitted project.");
+      projectModule = await import("./project-builder.js");
+      projectModule.validateProjectRequest(data.project,lesson,projectMode(data));
+    }
     if (explicitBareMetal && (!bareMetal || lesson.kind !== "program" || lesson.language !== "asm"))
       throw new Error("An explicit lab.ld requires a complete bare-metal assembly project.");
     send("phase", {
@@ -667,7 +675,7 @@ onmessage = async ({ data }) => {
           : "Assembling and linking…",
     });
     const linkerScript = explicitBareMetal ? data.linkerSource :
-      bareMetal ? await loadLinkerScript("./bare-metal.ld") : script;
+      bareMetal && !data.project ? await loadLinkerScript("./bare-metal.ld") : script;
     const buildAssets = {
       as, ld, objdump, compiler,
       script: linkerScript,
@@ -680,9 +688,6 @@ onmessage = async ({ data }) => {
     };
     runtimeContext = {runtime,filesystem,assets,kernel,disk,bareMetal,explicitBareMetal,linkerScript};
     if (data.project) {
-      if (bareMetal || lesson.kind !== "program")
-        throw new Error("The explicit project reference is a complete freestanding xv6 program.");
-      projectModule = await import("./project-builder.js");
       if (data.project.buildOptions) {
         projectIdentity = currentAssemblyIdentity(data.project);
         projectCapture = await projectModule.assembleProject(data.project,buildAssets,buildFactories);

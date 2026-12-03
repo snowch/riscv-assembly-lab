@@ -25,7 +25,7 @@ import {
   diagnosticLocation,
 } from "./model.js";
 import { sourceZip } from "./zip.js";
-import { projectOptions, projectArchive, projectEvidenceArchive, readProjectArchive, projectDiagnosticLocation } from "./project-workspace.js";
+import { projectOptions, projectTarget, projectAssemblyIdentity, projectArchive, projectEvidenceArchive, readProjectArchive, projectDiagnosticLocation } from "./project-workspace.js";
 import { createProjectCallTracker } from "./project-reference.js";
 import { createSourceEditor } from "./editor.js";
 import { setupWorkbench } from "./workspace.js";
@@ -186,6 +186,14 @@ export function createWorkbench(
     $("project-assembler-relax").checked=options.assemblerRelax;
     $("project-linker-relax").checked=options.linkerRelax;
     $("project-script-name").textContent=options.linkerScript;
+    if($("project-hart-count")){
+      $("project-hart-count").value=String(options.hartCount);
+      $("project-hart-availability").textContent=options.hartCount===2
+        ?"Two-hart execution is not qualified on this runtime. Assemble or link only."
+        :lesson.id==="boot-print"&&lesson.baremetalReference?"Selected one-hart UART profile.":"Execution acceptance pending. Assemble or link only.";
+    }
+    $("project-assembler-relax").disabled=projectTarget(options)==="bare-metal";
+    $("project-linker-relax").disabled=projectTarget(options)==="bare-metal";
     $("project-options-restore").textContent=readOptions(true)?"Undo options restore":"Restore build options";
   }
   function projectSnapshot(){
@@ -194,8 +202,7 @@ export function createWorkbench(
       ...(p.buildOptions?{buildOptions:readOptions()}: {})};
   }
   function assemblyKey(snapshot=projectSnapshot()){
-    const {linkerRelax,...assemblyOptions}=snapshot.buildOptions;
-    return JSON.stringify([snapshot.entry,snapshot.files,assemblyOptions]);
+    return projectAssemblyIdentity(snapshot);
   }
   const currentCapture=()=>explicitOptions()&&session?.hasProjectCapture&&capturedAssemblyKey===assemblyKey();
   function discardProjectCapture(){
@@ -205,7 +212,8 @@ export function createWorkbench(
   function updateProjectOptions(next,previous){
     if(!explicitOptions())return;
     const normalized=projectOptions(next,projectDraft().files),old=readOptions();
-    const assemblerChanged=old.assemblerRelax!==normalized.assemblerRelax;
+    const snapshot=projectSnapshot();
+    const assemblerChanged=projectAssemblyIdentity({...snapshot,buildOptions:old})!==projectAssemblyIdentity({...snapshot,buildOptions:normalized});
     if(busy||paused||assemblerChanged) {
       cancelExecution();discardProjectCapture();
     }
@@ -397,7 +405,8 @@ export function createWorkbench(
     picker.replaceChildren(...files.map(f=>{const option=document.createElement("option");option.value=f.name;option.textContent=f.name;return option;}));
     picker.value=projectFile;
     $("source-heading").textContent=projectFile;
-    $("project-language").textContent=currentLanguage()==="linker"?(lesson.baremetalReference?"GNU linker · lab.ld":"Linker script"):lesson.baremetalReference?"RV64IMA · LP64":currentLanguage()==="c"?"TinyCC · RV64":"RV64GC · xv6";
+    const typedBare=explicitOptions()&&projectTarget(readOptions())==="bare-metal";
+    $("project-language").textContent=currentLanguage()==="linker"?(lesson.baremetalReference?"GNU linker · lab.ld":"Linker script"):typedBare?"RV64IMA/Zicsr/Zifencei · LP64":lesson.baremetalReference?"RV64IMA · LP64":currentLanguage()==="c"?"TinyCC · RV64":"RV64GC · xv6";
     if(explicitOptions())$("source-help").textContent=currentLanguage()==="linker"?"Editable linker script (GNU ld input)":currentLanguage()==="c"?"Editable C source":"Editable assembly source";
     if(lesson.baremetalReference) $("source-help").textContent=currentLanguage()==="linker"?"Editable complete linker script":"Editable complete assembly source";
     refreshProjectOptions();
@@ -424,6 +433,9 @@ export function createWorkbench(
   for(const id of ["project-assembler-relax","project-linker-relax"])$(id)?.addEventListener("change",()=>{
     if(!explicitOptions())return;
     updateProjectOptions({...readOptions(),assemblerRelax:$("project-assembler-relax").checked,linkerRelax:$("project-linker-relax").checked},readOptions(true));
+  });
+  $("project-hart-count")?.addEventListener("change",()=>{
+    if(explicitOptions())updateProjectOptions({...readOptions(),hartCount:Number($("project-hart-count").value)},readOptions(true));
   });
   $("project-options-restore")?.addEventListener("click",()=>{
     if(explicitOptions())updateProjectOptions(readOptions(true)??projectDraft().buildOptions,readOptions());
@@ -592,14 +604,16 @@ export function createWorkbench(
     } else if($("workbench").dataset.referenceShell){
       for(const id of ["run","debug","step"])$(id).classList.toggle("primary",id==="run");
     }
-    $("run").disabled = busy || batch;
-    $("debug").disabled = isHelloOutput() || busy || batch;
+    const typedBare=explicitOptions()&&projectTarget(readOptions())==="bare-metal";
+    const executionUnavailable=typedBare&&(readOptions().hartCount!==1||lesson.id!=="boot-print"||!lesson.baremetalReference);
+    $("run").disabled = busy || batch || executionUnavailable;
+    $("debug").disabled = isHelloOutput() || busy || batch || executionUnavailable;
     debuggerPanel.setBusy({ busy, paused, batch });
     lineNumbers();
     // Preserve keyboard focus for initial reference stepping as well as a
     // single step. The click guard rejects another command until a real pause.
     const retainedStep = (isChapterDraft() || referenceStep) && stepInFlight && busy && !paused && !batch;
-    $("step").disabled = isHelloOutput() || (!retainedStep && ((busy && !paused) || batch));
+    $("step").disabled = executionUnavailable || isHelloOutput() || (!retainedStep && ((busy && !paused) || batch));
     if(retainedStep)$("step").setAttribute("aria-disabled","true");
     else $("step").removeAttribute("aria-disabled");
     $("step").textContent = paused || stepInFlight === "step" ? "Step instruction" : "Start stepping";
@@ -1346,7 +1360,7 @@ export function createWorkbench(
     if (isHelloOutput()) workbench.inspect("output");
     await (reuse?session.relinkProject.bind(session):session.start.bind(session))({
       source: builtSource,
-      ...(submittedProject?lesson.baremetalReference?{linkerSource:submittedProject.files.find(f=>f.name==="lab.ld").source}:{project:submittedProject,...(submittedProject.buildOptions?{projectMode:mode}:{})}:{}),
+      ...(submittedProject?lesson.baremetalReference&&!submittedProject.buildOptions?{linkerSource:submittedProject.files.find(f=>f.name==="lab.ld").source}:{project:submittedProject,...(submittedProject.buildOptions?{projectMode:mode}:{})}:{}),
       lesson,
       fixture: test,
       debug,
