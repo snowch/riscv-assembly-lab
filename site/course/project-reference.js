@@ -160,8 +160,8 @@ export function mountProjectReference(root,lesson){
     set("project-observation-status",result?"One hart paused at actual inspect_result. Continue to park.":"One hart paused at a current instruction.");
     set("pair-registers","One hart · PC "+view.pc+" · t4 "+signed(r.t4)+" · t5 "+signed(r.t5));
     set("pair-memory",word?"Actual counter "+ram+" · "+word.address+" · bytes "+word.bytes.map(x=>x.toString(16).padStart(2,"0")).join(" "):"Actual counter unavailable at this pause.");
-    set("pair-events-note",result?"At the actual result, t4 is SC status; t5 is the loaded value. The displayed RAM is a separate linked-byte observation.":"At earlier pauses, t4 and t5 are raw registers, not a completed SC result.");
-    renderLiveStepSummary({current:"One hart · PC "+hex(view.pc),last:result?"Actual SC status t4 = "+status:"Current t4 = "+signed(r.t4),destination:result?"t5 "+value+" · RAM "+ram:"Current t5 = "+signed(r.t5),interpretation:result?"Continue to park.":"Step or Continue."});return;
+    set("pair-events-note",result?"In the starter, t4 is SC status; t5 is the loaded value. Edited source may use these registers differently. The displayed RAM is a separate linked-byte observation.":"At earlier pauses, t4 and t5 are current raw register values.");
+    renderLiveStepSummary({current:"One hart · PC "+hex(view.pc),last:result?"Actual t4 = "+status:"Current t4 = "+signed(r.t4),destination:result?"t5 "+value+" · RAM "+ram:"Current t5 = "+signed(r.t5),interpretation:result?"Continue to park.":"Step or Continue."});return;
    }
    detailTitle.textContent="Actual two-hart observations and trace";
    const p=view.state?.pairObservation,b=view.build?.pairIdentity;

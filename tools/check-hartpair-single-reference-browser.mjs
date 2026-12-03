@@ -22,15 +22,17 @@ async function geo(p,tag,initial=false){
  if(initial)assert.equal(g.scroll,0);console.log("GEOMETRY",tag,JSON.stringify(g));await shot(p,tag);
 }
 async function single(p){
- await p.locator('[data-chapter-draft="single"]').click();await p.waitForFunction(()=>document.querySelector(".reference-first-action").textContent.includes("One hart reserves"));assert.equal(await id(p,"source").inputValue(),source);assert.equal(await id(p,"project-hart-count").inputValue(),"1");
+ await p.locator('[data-chapter-draft="single"]').click();await p.waitForFunction(()=>document.querySelector(".reference-first-action").textContent.includes("One hart reserves the counter address"));assert.equal(await id(p,"source").inputValue(),source);assert.equal(await id(p,"project-hart-count").inputValue(),"1");
  assert.equal(await id(p,"run").isEnabled(),true);assert.equal(await id(p,"pair-select-label").isHidden(),true);
- assert.match(await p.locator(".reference-first-action").textContent(),/One hart reserves/);
+ assert.match(await p.locator(".reference-first-action").textContent(),/One hart reserves the counter address/);
 }
 async function run(p,value,tag,g=false){
  await id(p,"run").click();await wait(p,"Paused");await p.waitForFunction(s=>document.querySelector('[data-live-step="destination"]').textContent==="t5 "+s+" · RAM "+s,String(value),{timeout:60000});
- assert.equal(await live(p,"last").textContent(),"Actual SC status t4 = 0");assert.match(await live(p,"current").textContent(),/^One hart/);
+ assert.equal(await live(p,"last").textContent(),"Actual t4 = 0");assert.match(await live(p,"current").textContent(),/^One hart/);
  assert.equal(await id(p,"pair-select-label").isHidden(),true);assert.equal(await id(p,"project-hart-count").inputValue(),"1");
  assert.match(await id(p,"pair-registers").textContent(),/One hart.*t4 0/);
+ assert.match(await id(p,"pair-events-note").textContent(),/^In the starter, t4 is SC status; t5 is the loaded value. Edited source may use these registers differently./);
+ assert.doesNotMatch(await id(p,"chapter-live-step").textContent(),/SC status/);
  assert.match(await id(p,"pair-memory").textContent(),new RegExp("Actual counter "+value+" · .* · bytes "+value.toString(16).padStart(2,"0")+" 00 00 00 00 00 00 00"));
  console.log("SINGLE_ACTUAL",tag,await id(p,"pair-memory").textContent(),await id(p,"pair-registers").textContent());if(g)await geo(p,tag);
 }
@@ -41,6 +43,13 @@ try{
   const [p,c]=await open(theme);await single(p);await p.evaluate(()=>scrollTo(0,0));await geo(p,"initial-"+theme,true);await run(p,1,"single-"+theme,true);
   await p.getByRole("link",{name:"Actual observation and trace",exact:true}).click();assert.equal(await id(p,"pair-details").getAttribute("open"),"");await finish(p);await c.close();
  }
+ if(process.env.LABEL_ONLY){
+  const [p,c]=await open();await single(p);const edited=source.replace("counter: .dword 0","counter: .dword 7");
+  await p.locator(".cm-content").fill(edited);await run(p,8,"single-fresh",true);await finish(p);
+  const assignment=edited.replace("sc.d.rl t4,t3,(s1)","li t4,0");assert.notEqual(assignment,edited);
+  await p.locator(".cm-content").fill(assignment);await run(p,7,"single-raw-register-assignment",true);await finish(p);
+  await c.close();assert.deepEqual(errors,[]);console.log("SINGLE_LITERAL_LABELS_PASS");
+ }else{
  const [p,c]=await open();await single(p);
  const edited=source.replace("counter: .dword 0","counter: .dword 7");await p.locator(".cm-content").fill(edited);await run(p,8,"single-fresh",true);
  const selected=await p.evaluate(()=>JSON.parse(document.querySelector("#lesson-data").textContent).projectDrafts.single);
@@ -48,6 +57,8 @@ try{
  assert.equal(parsed.files["lesson-single-hart.s"],edited);assert.equal(parsed.files["lab.ld"],script);assert.equal(parsed.buildOptions.hartCount,1);assert.deepEqual(parsed.buildOptions,selected.buildOptions);
  await id(p,"project-import-input").setInputFiles(path);await p.waitForFunction(()=>document.querySelector("#project-import-status").textContent.includes("All project files imported"));await clear(p);
  await run(p,8,"single-archive");await id(p,"stop").click();await wait(p,"Stopped");await clear(p);
+ const assignment=edited.replace("sc.d.rl t4,t3,(s1)","li t4,0");assert.notEqual(assignment,edited);
+ await p.locator(".cm-content").fill(assignment);await run(p,7,"single-raw-register-assignment",true);await finish(p);
  await p.locator('[data-chapter-draft="explore"]').click();assert.equal(await id(p,"source").inputValue(),twoSource);assert.equal(await id(p,"project-hart-count").inputValue(),"2");
  await id(p,"run").click();await wait(p,"Paused");await p.waitForFunction(()=>document.querySelector('[data-live-step="destination"]').textContent==="Shared counter 2");await finish(p);await c.close();
  // Stop at a real ordinary valid lock startup, then clean normal Run.
@@ -61,4 +72,5 @@ try{
  await o.waitForFunction(()=>document.querySelector("#version-status").textContent.includes("Downloaded and ready"),null,{timeout:120000});await oc.setOffline(true);
  await o.goto(base+"/lessons/reservation-retry/");await single(o);await o.locator(".cm-content").fill(edited);await run(o,8,"offline-single",true);await finish(o);await oc.close();
  assert.deepEqual(errors,[]);console.log("SINGLE_REFERENCE_PASS");
+ }
 }finally{await browser.close();}
