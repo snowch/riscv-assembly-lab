@@ -179,3 +179,35 @@ published smoke remain mandatory; no final acceptance is claimed here.
 ## Chapter VII integrated delivery checkpoint
 
 [#91](https://github.com/snowch/riscv-assembly-lab/issues/91) is implemented as one eleven-unit candidate on existing [#95](https://github.com/snowch/riscv-assembly-lab/pull/95), on an explicit compatible stack with #132's cleanup and accepted VI. [Integrated ledger](chapter7-content-integration.md) records actual current-source trace identity and conceptual model boundaries, no new legacy route retirement. Seven complete executable programs use the existing workbench; four model-only units do not start a CPU. The approved local 7.2/7.7 reference is reused. Current exact-head integrated full CI, independent acceptance and published verification remain required. #116 runtime restack uses the same single shared integration lane, not a duplicate runtime/editor.
+
+## Chapter VIII integrated delivery checkpoint
+
+[#97](https://github.com/snowch/riscv-assembly-lab/issues/97) is now a single
+six-route canonical candidate on existing [#100](https://github.com/snowch/riscv-assembly-lab/pull/100).
+The independent 8.3/8.4 reference and exact 8.5 process-context specification
+are retained. [Context and integration evidence](chapter8-process-context.md)
+covers actual same-source cold/restored guest, browser worker, independent
+compatible native system QEMU and current-source context action/feedback.
+The superseded integer-only FP route's representation and extraction
+objectives map to 8.1/8.3/2.7/4.3, with original source/cases retained; no
+alias or compatibility route. The selected runtime qualification remains
+scoped. Full exact-head hosted CI, independent integrated acceptance,
+guarded merge and published replacement checks remain mandatory.
+
+### Chapter IX integrated candidate
+
+The architect unblocked #101 after Chapter VIII merged at
+`0bffcc06798fa79e296488bd9f747b8b03ac0241` (comment 7377255494).
+All six specified IX units join the canonical navigation in this review
+candidate. 9.1 uses the selected production browser/xv6 compressed C
+execution path. 9.2–9.6 are explicitly external-only Linux RV64 activities
+with complete editable source, actual qualified GNU/QEMU/GDB observations
+and local download/restore/import/offline; V is bounded to the documented
+profiles, not browser or OS-vector-context support. The exact 9.5 safe
+zero-stride and store-preservation disposition is #99 comment 7374315668.
+Prior #82/#105 technical archives are retained with their original provenance;
+they are not current runtime gates. No additional legacy route is retired
+in this batch: no approved IX mapping calls for removing an active route,
+and all 60 original technical source/challenge fixtures remain retained.
+Independent exact-head integrated acceptance, full CI, protected merge and
+published smoke are required before describing IX as delivered.

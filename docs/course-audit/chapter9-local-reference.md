@@ -26,3 +26,12 @@ The final chapter still requires independent local reference acceptance,
 cumulative runtime qualification for selected C and the actual intended Zbb/V
 activities, full integrated exact-head CI, independent review and publication.
 This reference does not independently activate or qualify the full extensions.
+
+## Canonical integration supersedes the opt-in status above
+
+Following #101 comment 7377255494, the ordinary generator now includes
+9.1 and all five external-only IX lessons in canonical navigation. No local
+marker or alternate catalogue is needed. The reference review configuration
+continues to select the now-canonical browser suite for the four-size
+matrix, and that suite is included in the full native CI inventory.
+Use `npm run build` for the full candidate package; no opt-in switches.

@@ -1,6 +1,6 @@
 import config from "./playwright.config.js";
 const baseURL="http://127.0.0.1:4349";
-export default {...config,testDir:"./tests/review",testMatch:"mixed-width-reference.spec.js",workers:1,
+export default {...config,testDir:"./tests/browser",testMatch:"mixed-width-reference.spec.js",workers:1,
  use:{...config.use,baseURL,launchOptions:{...config.use.launchOptions,args:["--disable-dev-shm-usage"]},storageState:{cookies:[],origins:[{origin:baseURL,localStorage:[{name:"riscv-assembly-lab:runner-intro:1",value:"1"}]}]}},
  projects:[
    {...config.projects.find(p=>p.name==="desktop"),name:"desktop",use:{...config.projects.find(p=>p.name==="desktop").use,viewport:{width:1440,height:1000}}},

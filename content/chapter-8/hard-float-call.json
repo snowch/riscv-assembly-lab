@@ -1,0 +1,125 @@
+{
+  "id": "hard-float-call",
+  "module": "chapter-8",
+  "title": "Hard-float calls and context",
+  "summary": "Compare function ABI preservation and real per-process floating state.",
+  "before": [
+    "In the LP64D calling convention, eligible floating-point arguments use fa0–fa7. Eligible floating-point return values use fa0 and, when needed, fa1. Here a single double returns in fa0. The callee preserves fs0–fs11 for values no wider than ABI_FLEN (64 bits in LP64D). This is an ABI agreement, not a property of ADD or JAL. An OS also has to preserve floating state across process switches."
+  ],
+  "referenceVersions": [
+    {
+      "title": "IEEE 754-2019",
+      "url": "https://standards.ieee.org/standard/754-2019.html"
+    },
+    {
+      "title": "RISC-V unprivileged ISA 20240411, F/D v2.2",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/f-st-ext.html"
+    },
+    {
+      "title": "RISC-V D v2.2",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/d-st-ext.html"
+    },
+    {
+      "title": "RISC-V ELF psABI (LP64D)",
+      "url": "https://riscv-non-isa.github.io/riscv-elf-psabi-doc/"
+    }
+  ],
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "observe": [
+    "sp",
+    "ra",
+    "t1",
+    "t2"
+  ],
+  "result": "t1",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "firstRun": "Trace actual ra/PC/sp and direct FPR state through stack save, call, restore and return.",
+  "firstObservation": "Expected fa0=5 (4014000000000000), fs0=7 (401c000000000000), original stack restored; observe actual bytes and registers.",
+  "experiment": {
+    "task": "Restore the omitted FLD fs0,8(sp) before running. Compare the accepted fresh ABI cases and independently compiled C bridge. Then open the real two-role process context activity.",
+    "hint": "The ABI requires preserving the incoming fs0 value."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Repair saved floating register",
+      "sourceFile": "hard-float-call-exercise.s",
+      "task": "Repair restore and test actual returned fa0 and unchanged fs0.",
+      "caseColumns": [
+        "a",
+        "b",
+        "Expected result",
+        "fs0 raw"
+      ],
+      "cases": [
+        [
+          "2",
+          "3",
+          "9",
+          "401c000000000000"
+        ],
+        [
+          "-2",
+          "0.5",
+          "-0.5",
+          "401c000000000000"
+        ],
+        [
+          "0",
+          "4",
+          "4",
+          "401c000000000000"
+        ]
+      ]
+    }
+  },
+  "integrationGate": "Requires integrated exact-head actual ABI/context, complete chapter review and publication gates; no claim of general F/D.",
+  "contextActivity": {
+    "state": "SPEC_READY",
+    "spec": "#97 comment 7372723081",
+    "sourceFile": "fp-process-context.s",
+    "checkpoints": [
+      "parent_before_fork",
+      "child_inherited",
+      "child_before_sleep",
+      "child_resumed",
+      "parent_resumed"
+    ],
+    "title": "Real process context — fork, sleep, wait",
+    "task": "Predict whether the parent's f0 and flags change. Run to first checkpoint; Continue through four named pauses. Compare actual f0, f2, frm and fflags in each address space.",
+    "explanation": [
+      "A function call follows an ABI inside one process. The OS has a different responsibility: preserve each process's floating-point state when another process runs. fork creates a child with a copy of the parent's state. The parent waits for the child; the child changes its own floating registers and rounding/exception fields, sleeps for one guest tick, resumes, and exits. The parent resumes with its original values. We set the flags explicitly so that the test has known starting values; these flags are not results of arithmetic. This is the lab's xv6 syscall ABI, not Linux. The order of named observations is controlled by the program's dependencies, not a promise of a fixed scheduler or timing.",
+      "fork returns zero in the child, a positive child PID in the parent, or a negative value on failure. wait receives a status pointer and returns the child's PID; sleep receives guest ticks; exit ends the process. getpid returns the running process's PID. At child_inherited, s0 still holds the inherited parent PID; the actual distinct address-space identity identifies the child before its own getpid. Chapter XI explains the deeper OS mechanism."
+    ],
+    "caseColumns": [
+      "Role",
+      "f0 raw",
+      "f2 low32",
+      "frm",
+      "fflags"
+    ],
+    "cases": [
+      [
+        "Parent (fresh A)",
+        "8000000000000000",
+        "00000001",
+        "2",
+        "16"
+      ],
+      [
+        "Child (fresh B)",
+        "7ff8123456789abc",
+        "80000000",
+        "0",
+        "4"
+      ]
+    ],
+    "caseInstructions": "Change only the selected role's four visible literals, keep the other role unchanged. Predict the parent/inherited/restored and child-before/after rows, then Run to first checkpoint and Continue. The qNaN payload is a raw move, not arithmetic conversion."
+  }
+}

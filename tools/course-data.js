@@ -162,10 +162,16 @@ export const earlyRetiredLessons = Object.freeze({
   "building-constants": ["3.4", "3.5"],
   "word-arithmetic": ["2.5"],
 });
+// Chapter VIII canonical representation and real transfer replacement. Retain
+// the integer-only extraction program and cases in the technical corpus.
+export const chapterEightRetiredLessons = Object.freeze({
+  "floating-point-bits": ["8.1", "8.3", "2.7", "4.3"],
+});
 export const retiredLessonIds = new Set([
   ...Object.keys(earlyRetiredLessons),
   ...Object.keys(chapterFourRetiredLessons),
   ...Object.keys(chapterFiveRetiredLessons),
+  ...Object.keys(chapterEightRetiredLessons),
 ]);
 export async function loadPublishedLegacyLessons() {
   return (await loadLessons()).filter(lesson => !retiredLessonIds.has(lesson.id));
