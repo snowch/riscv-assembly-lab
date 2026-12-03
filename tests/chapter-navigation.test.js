@@ -2,24 +2,41 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { test } from "node:test";
-import { loadLessons } from "../tools/course-data.js";
+import { loadLessons, loadPublishedLegacyLessons, earlyRetiredLessons, retiredLessonIds } from "../tools/course-data.js";
 const site=new URL("../site/",import.meta.url);
 const read=path => readFile(new URL(path,site),"utf8");
 const chapterTwo=["read-bits","one-pattern-two-readings","add-subtract","carry-overflow","word-results","change-selected-bits","shift-and-sign","compare-same-bits","branch-next-pc","jump-next-pc","loop-sum","multiply-halves","divide-and-remainder","decimal-digit-counter"];
+const chapterThree=["read-add-bits","read-immediate-offsets","read-pc-relative-offsets","read-upper-immediates","pseudo-instructions-and-linking","fetch-to-next-pc","single-cycle-datapath","multi-cycle-execution","independent-loop-decode"];
+const chapterFour=["addresses-and-values","load-store-eight-bytes","memory-widths-and-endian","alignment-and-target-behavior","array-indexing","pointer-reversal","bounded-strings","record-layout","array-string-library"];
+const chapterFive=["leaf-call","argument-return-convention","stack-frame","nested-call-repair","stack-arguments-recursion","c-assembly-interoperability","aggregate-layout-abi","stats-library"];
+const chapterSix=["directives-sections-symbols","object-unresolved-symbols","pc-relative-relocations","linker-relaxation","elf-headers-segments","linker-scripts-placement","mixed-project-repair","rebuild-exported-source"];
 const opening=[
   "hello-world","meet-the-machine","source-to-machine","program-structure",
   "add-inside-processor","focus-on-instructions","write-your-own-program","take-program-outside",
 ];
-test("the canonical course catalogue contains all eight ordered opening routes and every legacy lesson",async()=>{
+test("the canonical course catalogue contains ordered Chapters I, II, III, IV, V, VI and every still-active legacy lesson",async()=>{
   const catalogue=JSON.parse(await read("course/catalog.json"));
-  const legacy=await loadLessons();
-  assert.deepEqual(catalogue.map(x=>x.id),[...opening,...chapterTwo,...legacy.map(x=>x.id)]);
+  const legacy=await loadPublishedLegacyLessons();
+  assert.deepEqual(catalogue.map(x=>x.id),[...opening,...chapterTwo,...chapterThree,...chapterFour,...chapterFive,...chapterSix,...legacy.map(x=>x.id)]);
   assert.equal(new Set(catalogue.map(x=>x.id)).size,catalogue.length);
   assert.deepEqual(catalogue.slice(0,8).map(x=>x.unit),opening.map((_,i)=>`1.${i+1}`));
   assert.ok(catalogue.slice(0,8).every(x=>x.module==="chapter-1" && x.moduleTitle==="Chapter 1 — Meet the machine"));
   assert.deepEqual(catalogue.slice(8,8+chapterTwo.length).map(x=>x.unit),chapterTwo.map((_,i)=>`2.${i+1}`));
   assert.ok(catalogue.slice(8,8+chapterTwo.length).every(x=>x.module==="chapter-2"));
-  assert.ok(catalogue.slice(8+chapterTwo.length).every(x=>x.legacy));
+  assert.deepEqual(catalogue.slice(8+chapterTwo.length,8+chapterTwo.length+chapterThree.length).map(x=>x.unit),chapterThree.map((_,i)=>`3.${i+1}`));
+  const four=catalogue.slice(8+chapterTwo.length+chapterThree.length,8+chapterTwo.length+chapterThree.length+chapterFour.length);
+  assert.deepEqual(four.map(x=>x.unit),chapterFour.map((_,i)=>`4.${i+1}`));
+  assert.ok(four.every(x=>x.module==="chapter-4"&&!x.legacy));
+  const startFive=8+chapterTwo.length+chapterThree.length+chapterFour.length;
+  const five=catalogue.slice(startFive,startFive+chapterFive.length);
+  assert.deepEqual(five.map(x=>x.unit),chapterFive.map((_,i)=>`5.${i+1}`));
+  assert.ok(five.every(x=>x.module==="chapter-5"&&!x.legacy));
+  const startSix=startFive+chapterFive.length;
+  const six=catalogue.slice(startSix,startSix+chapterSix.length);
+  assert.deepEqual(six.map(x=>x.unit),chapterSix.map((_,i)=>`6.${i+1}`));
+  assert.ok(six.every(x=>x.module==="chapter-6"&&!x.legacy));
+  assert.ok(catalogue.slice(startSix+chapterSix.length).every(x=>x.legacy));
+  assert.ok(catalogue.every(x=>!retiredLessonIds.has(x.id)));
   const routeDirs=(await readdir(new URL("lessons/",site),{withFileTypes:true})).filter(x=>x.isDirectory()).map(x=>x.name);
   assert.deepEqual(routeDirs.sort(),catalogue.map(x=>x.id).sort());
   const home=await read("index.html");
@@ -39,4 +56,38 @@ test("the canonical course catalogue contains all eight ordered opening routes a
     assert.match(footer,index===0?/href="..\/..\/"/:new RegExp(`href="../${catalogue[index-1].id}/"`));
     assert.match(footer,index===catalogue.length-1?/href="..\/..\/"/:new RegExp(`href="../${catalogue[index+1].id}/"`));
   }
+});
+
+test("retired mapped routes are not active pages, aliases or links; technical corpus retained",async()=>{
+ const retired=[...retiredLessonIds];
+ assert.equal(Object.keys(earlyRetiredLessons).length,9);
+ assert.equal((await loadPublishedLegacyLessons()).length,32);
+ const fixture=await loadLessons();
+ assert.equal(fixture.length,60);
+ for(const id of retired)assert.ok(fixture.some(l=>l.id===id),id);
+ for(const id of Object.keys(earlyRetiredLessons)) {
+  const old=fixture.find(l=>l.id===id);
+  assert.equal(old.challenge.cases.length,3,id);
+  assert.ok(old.starter && old.challenge.reference,id);
+ }
+ const catalogue=JSON.parse(await read("course/catalog.json"));
+ for(const replacements of Object.values(earlyRetiredLessons)) for(const unit of replacements) assert.ok(catalogue.some(l=>l.unit===unit),unit);
+ assert.equal(catalogue.filter(l=>!l.legacy).length,56);
+ assert.equal(catalogue.length,88);
+ assert.ok(!catalogue.some(l=>["addition","constants-and-inputs"].includes(l.id)));
+ assert.ok(catalogue.some(l=>l.id==="add-subtract") && catalogue.some(l=>l.id==="addition-wraps"));
+ const files=await readdir(site,{recursive:true,withFileTypes:true});
+ const retiredHref=new RegExp('href="[^"]*\\/(?:'+retired.join('|')+')\\/');
+ for(const f of files.filter(x=>x.isFile()&&x.name.endsWith(".html"))){
+  const html=await readFile(new URL("file://"+f.parentPath+"/"+f.name),"utf8");
+  assert.doesNotMatch(html,retiredHref,f.name);
+ }
+ const playground=await read("playground/index.html");
+ assert.match(playground,/href="..\/lessons\/array-indexing\/"/);
+ assert.match(playground,/href="..\/lessons\/add-subtract\/lesson.s"/);
+ const guide=await read("using-the-workbench/index.html");
+ assert.match(guide,/href="..\/lessons\/add-subtract\/#workbench"/);
+ const guard=await read("lessons/alignment-and-target-behavior/index.html");
+ assert.doesNotMatch(guard,/data-chapter-draft="guard"|Inaccessible guest guard experiment/);
+ assert.match(guard,/In Chapter XI, lesson 11.7/);
 });

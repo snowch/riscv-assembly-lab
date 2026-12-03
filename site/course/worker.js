@@ -6,7 +6,10 @@ importScripts("../vendor/binutils/riscv64-linux-gnu-ld.js");
 const createLinker = Module;
 importScripts("../vendor/binutils/riscv64-linux-gnu-objdump.js");
 const createObjdump = Module;
-const send = (type, data = {}) => postMessage({ type, ...data });
+let projectOperation = null, projectCapture = null, projectModule = null, projectIdentity = null,
+  runtimeContext = null;
+const send = (type, data = {}) => postMessage({ type, ...data,
+  ...(projectOperation !== null ? {projectOperation} : {}) });
 let vm,
   built,
   lesson,
@@ -27,7 +30,7 @@ let vm,
   watches = [],
   pendingStep = null,
   startAtBreakpoint = false;
-const decoder = new TextDecoder();
+let decoder = new TextDecoder();
 const text = (value) =>
   "0x" + BigInt.asUintN(64, BigInt(value)).toString(16).padStart(16, "0");
 async function loadLinkerScript(path) {
@@ -44,15 +47,26 @@ function drain() {
   while ((c = vm.get_output()) !== 0) bytes.push(c);
   return decoder.decode(new Uint8Array(bytes), { stream: true });
 }
+function freeMachine() {
+  const current = vm;
+  vm = null;
+  current?.free();
+}
 function finish(error) {
   if (stopped) return;
+  try { freeMachine(); } catch (cleanupError) { error ??= cleanupError; }
+  if (!error && projectCapture) {
+    // The program has genuinely finished. Only the immutable assembly
+    // capture remains; another link/run always creates a fresh machine.
+    mode = "project-ready";
+    send("done", {retainProjectCapture:true});
+    return;
+  }
   stopped = true;
   mode = "finished";
+  projectCapture = null;
   if (error) send("error", { message: error.message || String(error) });
-  else {
-    vm.free();
-    send("done");
-  }
+  else send("done");
 }
 function consume() {
   const chunk = drain();
@@ -202,7 +216,7 @@ function schedule() {
   }, 0);
 }
 function tick() {
-  if (stopped || mode === "paused") return;
+  if (stopped || mode === "paused" || mode === "project-ready" || mode === "building") return;
   try {
     if (performance.now() - activeStarted > 30000)
       throw new Error(
@@ -302,7 +316,151 @@ function tick() {
     finish(new Error("CPU stopped. " + (error.message || String(error))));
   }
 }
+function configureRun(data) {
+  breakpointSelection = data.breakpoints ?? {};
+  watches = Array.isArray(data.watches) ? data.watches.slice(0, 8) : [];
+  startAtBreakpoint = !!data.startAtBreakpoint;
+  lesson.debug = !!data.debug;
+}
+function publishBuild(data) {
+  built.breakpoints = built.allInstructions.map((i) => BigInt(i.address));
+  selectedBreakpoints = inspection.resolveBreakpoints(
+    built,
+    breakpointSelection,
+  );
+  if (data.requiredResult) {
+    // The single-file learner's visible result label must also be unique.
+    // The real assembler may accept repeated labels at the same address; its
+    // ELF symbol table alone cannot distinguish those direct definitions.
+    const resultName = breakpointSelection.symbols?.[0];
+    const repeated = !data.project && lesson.kind === "program" && lesson.language === "asm" &&
+      inspection.directAssemblyLabelCount(data.source, resultName) > 1;
+    if (repeated) throw new Error("No unique linked inspect_result instruction. More than one direct source definition of the result label. Keep one definition, then Run to result again.");
+    if (selectedBreakpoints.length !== 1)
+      throw new Error("No unique linked inspect_result instruction. Restore or repair the result label, then Run to result again.");
+  }
+  send("built", {
+    ...(projectCapture ? {retainProjectCapture:true} : {}),
+    bytes: built.elf.length,
+    ...(projectCapture || runtimeContext.bareMetal || lesson.datapathModel || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
+    objectBytes: built.objectBytes,
+    ...(built.project ? { project: built.project } : {}),
+    ...(lesson.inspectObject ? {objectInspection:built.objectInspection,objectInspectionError:built.objectInspectionError,elf:built.elf} : {}),
+    elfMetadata: built.elfMetadata,
+    diagnostics: built.diagnostics,
+    program: built.program,
+    disassembly: built.disassembly,
+    segments: built.segments,
+    entry: built.entry,
+    lineOffset: built.lineOffset,
+    messageAddress: built.messageAddress,
+    messageLength: built.messageLength,
+    allInstructions: built.allInstructions,
+    symbols: built.symbols,
+    end: built.end,
+    data: built.data,
+    hasDataSymbol: built.hasDataSymbol,
+    ...(built.dataSymbols?{dataSymbols:built.dataSymbols}:{}),
+  });
+}
+async function beginBuiltRun(data, context) {
+  const {runtime, filesystem, assets, kernel, disk, bareMetal} = context;
+  await runtime.default({
+    module_or_path: assets.modules.runtime,
+  });
+  activeStarted = performance.now();
+  if (bareMetal) {
+    vm = runtime.WasmRiscv.new();
+    vm.setup_program(built.elf);
+    if (
+      lesson.debug &&
+      (!startAtBreakpoint ||
+        !selectedBreakpoints.length ||
+        selectedBreakpoints.includes(vm.read_pc()))
+    ) {
+      paused("Before the first startup instruction");
+      return;
+    }
+    mode = lesson.debug ? "continue" : "fast";
+    send("phase", { phase: "running", message: "Booting the bare-metal ELF…" });
+  } else {
+    const { createXv6 } = await import("../xv6-checkpoint.mjs");
+    const machine = await createXv6(runtime, {
+      kernel, disk, runtimeBytes: assets.runtime, checkpoint: assets.checkpoint,
+      runDisk: filesystem.replaceGuestFile(disk, "workbench", built.elf),
+    });
+    vm = machine.vm;
+    token = "__COURSE_" + crypto.randomUUID().replaceAll("-", "") + "__";
+    mode = "boot";
+    send("phase", { phase: "running", message: machine.restored ? "Restoring xv6 checkpoint…" : "Starting xv6…" });
+  }
+  schedule();
+}
+function currentAssemblyIdentity(project) {
+  const snapshot = projectModule.validateProject(project);
+  if (!snapshot.buildOptions) throw new Error("Explicit project options are required.");
+  // The only permitted relink change is the actual linker relaxation choice.
+  const {linkerRelax, ...assemblyOptions} = snapshot.buildOptions;
+  return JSON.stringify({entry:snapshot.entry,files:snapshot.files,buildOptions:assemblyOptions});
+}
+function projectMode(data) {
+  const requested = data.projectMode ?? "run";
+  if (!["assemble","link","run"].includes(requested))
+    throw new Error("Choose Assemble, Link, or Run for the current explicit project.");
+  return requested;
+}
+async function completeProjectMode(data) {
+  const requested = projectMode(data);
+  if (requested === "assemble") {
+    const assembly = await projectModule.inspectAssembledProject(projectCapture);
+    mode = "project-ready";
+    send("project-ready", {stage:"assembled",assembly,retainProjectCapture:true});
+    return;
+  }
+  built = await projectModule.linkProject(projectCapture,{linkerRelax:data.project.buildOptions.linkerRelax});
+  // A link-only preview has no runtime breakpoint or PC observations.
+  publishBuild(requested === "link" ? {...data,requiredResult:false} : data);
+  if (requested === "link") {
+    const assembly = await projectModule.inspectAssembledProject(projectCapture);
+    mode = "project-ready";
+    send("project-ready",{stage:"linked",assembly,retainProjectCapture:true});
+    return;
+  }
+  await beginBuiltRun(data,runtimeContext);
+}
+function resetForRelink(data) {
+  freeMachine();
+  built = null;
+  stage = "boot";
+  pending = token = "";
+  outputBytes = stepCount = 0;
+  decoder = new TextDecoder();
+  initialSp = initialPc = pendingStep = null;
+  stopped = false;
+  mode = "building";
+  configureRun(data);
+}
 onmessage = async ({ data }) => {
+  if (data.action === "project-relink") {
+    // No second start can mutate an active session. Relink carries a new
+    // operation identity so late observations cannot update the new result.
+    if (!Number.isSafeInteger(data.projectOperation) ||
+        data.projectOperation <= projectOperation) return;
+    projectOperation = data.projectOperation;
+    try {
+      if (!projectCapture || !["paused","project-ready"].includes(mode) || stopped)
+        throw new Error("Assemble a current project before relinking.");
+      if (data.lesson?.id !== lesson.id || data.lesson?.kind !== lesson.kind ||
+          data.lesson?.target !== lesson.target || projectIdentity !== currentAssemblyIdentity(data.project) ||
+          projectMode(data) === "assemble")
+        throw new Error("Project files or assembly options changed. Assemble the current source again.");
+      resetForRelink(data);
+      send("phase",{phase:"building",message:"Relinking captured project objects…"});
+      await completeProjectMode(data);
+    } catch (error) { finish(error); }
+    return;
+  }
+  if (projectOperation !== null && data.action && data.projectOperation !== projectOperation) return;
   if (data.action === "breakpoints") {
     breakpointSelection = data.selection ?? {};
     if (built && inspection)
@@ -342,11 +500,16 @@ onmessage = async ({ data }) => {
     }
     return;
   }
+  if (mode !== "idle" || data.action) return;
+  mode = "building";
+  projectOperation = data.project?.buildOptions ? data.projectOperation : null;
   try {
     lesson = { ...data.lesson, debug: !!data.debug };
-    breakpointSelection = data.breakpoints ?? {};
-    watches = Array.isArray(data.watches) ? data.watches.slice(0, 8) : [];
-    startAtBreakpoint = !!data.startAtBreakpoint;
+    configureRun(data);
+    if (data.projectMode && data.projectMode !== "run" && !data.project?.buildOptions)
+      throw new Error("Artifact inspection requires a project with explicit build options.");
+    if (data.project?.buildOptions && !Number.isSafeInteger(projectOperation))
+      throw new Error("An explicit project needs a current session operation identity.");
     const bareMetal = lesson.target === "bare-metal";
     send("phase", {
       phase: "loading",
@@ -408,82 +571,34 @@ onmessage = async ({ data }) => {
     send("phase", {
       phase: "building",
       message:
-        lesson.language === "c"
+        data.project ? (data.projectMode === "assemble" ? "Assembling explicit project objects…" : "Building explicit project objects and linking…") : lesson.language === "c"
           ? "Compiling C, assembling and linking…"
           : "Assembling and linking…",
     });
-    built = await builder.buildLesson(
-      data.source,
-      lesson,
-      data.fixture ?? {},
-      {
-        as,
-        ld,
-        objdump,
-        compiler,
-        script: bareMetal ? await loadLinkerScript("./bare-metal.ld") : script,
-      },
-      {
-        as: cached(createAssembler, assets.modules.as),
-        ld: cached(createLinker, assets.modules.ld),
-        objdump: cached(createObjdump, assets.modules.objdump),
-      },
-    );
-    built.breakpoints = built.allInstructions.map((i) => BigInt(i.address));
-    selectedBreakpoints = inspection.resolveBreakpoints(
-      built,
-      breakpointSelection,
-    );
-    if(data.requiredResult && selectedBreakpoints.length!==1)throw new Error("No unique linked inspect_result instruction. Restore or repair the result label, then Run to result again.");
-    send("built", {
-      bytes: built.elf.length,
-      ...(bareMetal || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
-      objectBytes: built.objectBytes,
-      elfMetadata: built.elfMetadata,
-      diagnostics: built.diagnostics,
-      program: built.program,
-      disassembly: built.disassembly,
-      segments: built.segments,
-      entry: built.entry,
-      lineOffset: built.lineOffset,
-      messageAddress: built.messageAddress,
-      messageLength: built.messageLength,
-      allInstructions: built.allInstructions,
-      symbols: built.symbols,
-      end: built.end,
-      data: built.data,
-      hasDataSymbol: built.hasDataSymbol,
-    });
-    await runtime.default({
-      module_or_path: assets.modules.runtime,
-    });
-    activeStarted = performance.now();
-    if (bareMetal) {
-      vm = runtime.WasmRiscv.new();
-      vm.setup_program(built.elf);
-      if (
-        lesson.debug &&
-        (!startAtBreakpoint ||
-          !selectedBreakpoints.length ||
-          selectedBreakpoints.includes(vm.read_pc()))
-      ) {
-        paused("Before the first startup instruction");
+    const buildAssets = {
+      as, ld, objdump, compiler,
+      script: bareMetal ? await loadLinkerScript("./bare-metal.ld") : script,
+    };
+    const buildFactories = {
+      as: cached(createAssembler, assets.modules.as),
+      ld: cached(createLinker, assets.modules.ld),
+      objdump: cached(createObjdump, assets.modules.objdump),
+    };
+    runtimeContext = {runtime,filesystem,assets,kernel,disk,bareMetal};
+    if (data.project) {
+      if (bareMetal || lesson.kind !== "program")
+        throw new Error("The explicit project reference is a complete freestanding xv6 program.");
+      projectModule = await import("./project-builder.js");
+      if (data.project.buildOptions) {
+        projectIdentity = currentAssemblyIdentity(data.project);
+        projectCapture = await projectModule.assembleProject(data.project,buildAssets,buildFactories);
+        await completeProjectMode(data);
         return;
       }
-      mode = lesson.debug ? "continue" : "fast";
-      send("phase", { phase: "running", message: "Booting the bare-metal ELF…" });
-    } else {
-      const { createXv6 } = await import("../xv6-checkpoint.mjs");
-      const machine = await createXv6(runtime, {
-        kernel, disk, runtimeBytes: assets.runtime, checkpoint: assets.checkpoint,
-        runDisk: filesystem.replaceGuestFile(disk, "workbench", built.elf),
-      });
-      vm = machine.vm;
-      token = "__COURSE_" + crypto.randomUUID().replaceAll("-", "") + "__";
-      mode = "boot";
-      send("phase", { phase: "running", message: machine.restored ? "Restoring xv6 checkpoint…" : "Starting xv6…" });
-    }
-    schedule();
+      built = await projectModule.buildProject(data.project, buildAssets, buildFactories);
+    } else built = await builder.buildLesson(data.source, lesson, data.fixture ?? {}, buildAssets, buildFactories);
+    publishBuild(data);
+    await beginBuiltRun(data,runtimeContext);
   } catch (error) {
     finish(error);
   }

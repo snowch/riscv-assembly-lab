@@ -1,11 +1,31 @@
 // Copyright © 2026 Christopher Snow
 import test from "node:test";
 import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
 import { build, execute } from "../tools/course-runner.js";
 import {
   resolveBreakpoints,
+  directAssemblyLabelCount,
   inspectionState,
 } from "../site/course/debugging.js";
+
+test("direct result-label definitions are distinct from assembler-collapsed linked symbols", async () => {
+  const src = await readFile(new URL("../content/chapter-5/leaf-call.s", import.meta.url), "utf8");
+  const lesson = JSON.parse(await readFile(new URL("../content/chapter-5/leaf-call.json", import.meta.url), "utf8"));
+  const label = "inspect_result";
+  assert.equal(directAssemblyLabelCount(src, label), 1);
+  const duplicate = src.replace("inspect_result:", "inspect_result:\ninspect_result:");
+  assert.equal(directAssemblyLabelCount(duplicate, label), 2);
+  // Actual pinned GNU as permits two same-address definitions: only one ELF
+  // symbol and linked instruction remain. Run-to-result must still reject
+  // this repeated explicit source label before starting the CPU.
+  const built = await build(duplicate, lesson);
+  assert.equal(built.symbols.filter(s => s.name === label).length, 1);
+  assert.equal(resolveBreakpoints(built, {symbols:[label]}).length, 1);
+  assert.equal(directAssemblyLabelCount('other: inspect_result: ; inspect_result : # text', label), 2);
+  assert.equal(directAssemblyLabelCount('# inspect_result:\n/* inspect_result:\ninspect_result: */\n.ascii "x; inspect_result:"\ninspect_result: addi a0,a0,0', label), 1);
+  assert.equal(directAssemblyLabelCount('inspect_result_else: ; 1: ; .set alternate, inspect_result', label), 0);
+});
 
 test("line breakpoints resolve exact emitted instructions and repeated loop hits advance on the CPU", async () => {
   const source = "li t0,0\nli t1,3\nloop:\naddi t0,t0,1\nbltu t0,t1,loop";

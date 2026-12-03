@@ -1,0 +1,118 @@
+{
+  "id": "memory-widths-and-endian",
+  "module": "chapter-4",
+  "title": "Read and write bytes, halfwords, words and doublewords",
+  "summary": "Observe little-endian byte order, extension and affected-byte ranges.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "a2",
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+  ],
+  "result": "s2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "a2",
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+  ],
+  "foldSource": true,
+  "before": [
+    "Memory addresses count bytes. In little-endian memory the least-significant byte of a multi-byte value is at the lowest address. Endianness orders bytes, not bits within a byte."
+  ],
+  "firstRun": "Start debugging before load. Compare each signed and unsigned pair from the same address. Before each store predict the selected width, then step and inspect the actual bytes. Compare three readbacks at inspect_result.",
+  "firstObservation": "LB/LBU: -128/128; LH/LHU: -32767/32769; LW/LWU: -2130739073/2164228223. s1 holds the raw doubleword. Scratch ends ef 77 ef cd ef cd ab 89; whole ef cd ab 89 67 45 23 01; guard unchanged.",
+  "explanation": [
+    "LB/LH/LW fill unused high bits with the selected sign bit; LBU/LHU/LWU fill them with zeros. LD reads eight bytes so there are no unused bits to extend.",
+    "SB/SH/SW/SD store only the low 8/16/32/64 bits of the source. The source register and bytes outside the addressed width stay unchanged. A store has no signed/unsigned variant."
+  ],
+  "experiment": {
+    "task": "Edit the first .dword and visible a2 constant to a fresh row. Predict each signed/unsigned reading and store snapshot. Rebuild and compare actual bytes.",
+    "hint": "Positive-width readings agree; negative-width readings differ."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent repair",
+      "sourceFile": "memory-widths-and-endian-exercise.s",
+      "task": "Repair the three signed loads and four store-width mnemonics only. Edit block and li a2 for each row. Do not change offsets, registers, scratch initialization, guard or readbacks.",
+      "hints": [
+        "U means zero extension for narrow loads, not stores.",
+        "SB/SH/SW/SD write 1/2/4/8 bytes.",
+        "Compare scratch byte A+9=77 and unchanged guard."
+      ],
+      "caseColumns": [
+        "Block D",
+        "a2 P",
+        "t1…t6",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "cases": [
+        [
+          "0x7fffffff7fff007f",
+          "0xf0e1d2c3b4a59687",
+          "127, 127, 32767, 32767, 2147483647, 2147483647",
+          "0xb4a5968796877787",
+          "0xf0e1d2c3b4a59687",
+          "0x0badc0de55aa33cc"
+        ],
+        [
+          "0x8000000080000080",
+          "0",
+          "-128, 128, -32768, 32768, -2147483648, 2147483648",
+          "0x0000000000007700",
+          "0",
+          "0x0badc0de55aa33cc"
+        ],
+        [
+          "0xffffffffffffffff",
+          "0xffffffffffffffff",
+          "-1, 255, -1, 65535, -1, 4294967295",
+          "0xffffffffffff77ff",
+          "0xffffffffffffffff",
+          "0x0badc0de55aa33cc"
+        ],
+        [
+          "0x0102030401020304",
+          "0x8000000000000081",
+          "4, 4, 258, 258, 16909060, 16909060",
+          "0x0000008100817781",
+          "0x8000000000000081",
+          "0x0badc0de55aa33cc"
+        ]
+      ]
+    }
+  },
+  "chapterStartBreakpoint": {
+    "instruction": "lb t1,0(t0)",
+    "label": "Before load",
+    "includeResult": true
+  }
+}

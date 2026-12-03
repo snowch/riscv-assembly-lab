@@ -1,0 +1,102 @@
+{
+  "id": "read-upper-immediates",
+  "module": "chapter-3",
+  "title": "Read U-format instructions: LUI and AUIPC",
+  "summary": "Read the actual 20-bit upper immediate, sign-extend it on RV64 and compare LUI and AUIPC against real destination changes.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "zero"
+  ],
+  "result": "t0",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "encodingMode": "u",
+  "foldSource": true,
+  "chapterStartBreakpoint": {
+    "instruction": "lui t0,0x12345",
+    "label": "Before first U-format instruction",
+    "includeResult": true
+  },
+  "before": [
+    "The program initializes four different guard values. P is the actual linked PC of the first LUI; each following U instruction is four bytes later. Neither LUI nor AUIPC reads memory or jumps."
+  ],
+  "firstRun": "Leave Before first U-format instruction selected. Choose Start debugging. On a phone, open Detailed actual observations. Select the immediate field to see its sign bit and appended zeros. Predict the result, then choose Step instruction. At AUIPC use the current instruction PC, not the preceding PC or PC + 4. Step each U instruction and compare the actual destination and unchanged guards.",
+  "firstObservation": "The first LUI writes 0x0000000012345000 to t0; first AUIPC writes P+4+0x1000 to t1. The second LUI writes 0xffffffff80000000 to t2; second AUIPC writes P+12−0x1000 to t3. All additions wrap at 64 bits. At inspect_result (P+16), compare all four actual values and x0=0. Continue to real exit; stdout is normally empty.",
+  "explanation": [
+    "Both instructions use the U format. The upper 20 bits of the instruction are the encoded immediate. Append twelve zero bits to form a 32-bit pattern. On RV64, extend bit 31 into the upper 32 bits. LUI writes that value to its destination. AUIPC adds it to the address of the AUIPC instruction, then writes the sum. Neither instruction jumps. The PC moves on to the next instruction.",
+    "The value 0x80000 in the source produces the pattern 0x80000000 after the shift; on RV64 its sign-extended result is 0xffffffff80000000. The full instruction word also includes the register number and opcode. There are no source-register or function fields. The encoded immediate is not a complete address or a full 64-bit constant.",
+    "Predict which results change if one extra instruction moves all four U instructions to later addresses. Calculation is not observed machine state: step to compare."
+  ],
+  "experiment": {
+    "task": "Change only the first LUI immediate to 0x7ffff, 0x80000, then 0xfffff. Choose Start debugging again each time and select the immediate field. Compare 0x7ffff2b7, 0x800002b7, 0xfffff2b7 and actual t0=0x000000007ffff000, 0xffffffff80000000, 0xfffffffffffff000 respectively. Try 0x100000 to observe the actual assembler diagnostic; undo, then debug again.",
+    "hint": "The encoded field has 20 bits; the sign bit of the shifted pattern is bit 31."
+  },
+  "followups": [
+    {
+      "title": "Change the first AUIPC field",
+      "task": "Restore the starter. Change AUIPC t1 to 0, then 0xfffff, then 0x80000. Start debugging again and step to the first AUIPC for each edit. Compare actual words 0x00000317, 0xfffff317, 0x80000317; t1 equals the actual AUIPC PC, PC−4096, or PC−2147483648 modulo 2^64 respectively.",
+      "hint": "Add the sign-extended value to this instruction's own PC."
+    },
+    {
+      "title": "Move the instructions without changing their words",
+      "task": "Restore the starter, then insert one explicit addi x0,x0,0 before the first LUI. Debug again. Compare all four actual linked words and PCs with the original. The words are unchanged, the PCs move by four bytes relative to the original layout, LUI destinations are unchanged; AUIPC destinations follow their respective new PCs.",
+      "hint": "LUI does not depend on its address."
+    },
+    {
+      "title": "Discard a destination",
+      "task": "Restore the starter, change first LUI destination to x0 (word 0x12345037) and start debugging. Step LUI: t0 remains 99, x0 remains zero and actual PC advances four bytes.",
+      "hint": "x0 discards the result rather than changing the instruction's length."
+    }
+  ],
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent decode and repair two U instructions",
+      "sourceFile": "read-upper-immediates-exercise.s",
+      "startAtBranch": true,
+      "task": "Decode the two target words and repair only the first two U instructions for each row. Step and compare linked words and actual t0/t1. Retain the final LUI and AUIPC and compare their actual destinations at inspect_result.",
+      "hints": [
+        "Extract the immediate field, opcode and rd.",
+        "Distinguish a direct shifted value from adding it to the current PC."
+      ],
+      "caseColumns": [
+        "Target LUI / AUIPC word",
+        "Expected t0",
+        "Expected t1 (Q = actual first AUIPC PC)"
+      ],
+      "caseInstructions": "For each fresh row edit only the first two U instructions, choose Start debugging, compare actual fields and step. At inspect_result t2=0xffffffff80000000, t3=actual second AUIPC PC−4096, x0=0. Continue to exit before the next row. Compare manually; no hidden grading.",
+      "cases": [
+        [
+          "0x7ffff2b7 / 0x00000317",
+          "0x000000007ffff000",
+          "Q"
+        ],
+        [
+          "0x800002b7 / 0xfffff317",
+          "0xffffffff80000000",
+          "Q−4096"
+        ],
+        [
+          "0xfffff2b7 / 0x80000317",
+          "0xfffffffffffff000",
+          "Q−2147483648 (mod 2^64)"
+        ],
+        [
+          "0x000002b7 / 0x00002317",
+          "0x0000000000000000",
+          "Q+8192"
+        ]
+      ]
+    }
+  }
+}

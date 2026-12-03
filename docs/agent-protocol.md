@@ -85,3 +85,76 @@ The Chapter II batch may be staged separately on the exact Chapter I remediation
 
 
 Current publication under #79: learner HTML pins assets to the current immutable release, and the published root files must also match that release's manifest. Retire the pre-manifest legacy root alias overwrite, which intentionally published older catalogue/controller/runtime bytes at mutable paths. Retain the verified prior **modern immutable** release copies only for the current update/offline lifecycle; never overwrite current root bytes to preserve a superseded pre-manifest page. Verify root and immutable hashes after retention and before upload. This is coherent current-release integrity, not an old-user upgrade gate. Exact published action/offline evidence and independent merge acceptance remain distinct from maintenance PR review.
+
+Chapter III stacked integration (#71) reuses the independently accepted shared shell from #78/#94, without treating earlier unit field-selection approval as chapter release acceptance. All 3.1–3.4 activity drafts retain real linked Start debugging and Step instruction (not Run to result); actual field selections never mutate source/CPU. Compact adjacent feedback prioritizes the actual current result or actual next PC; detailed real previous register, encoding and candidate calculations remain in the existing observer. The nine required Chapter III routes now exist on the draft; local 3.5–3.7 reference decisions and the bounded 3.9 initial composition correction are independently accepted, not a declaration that 3.8–3.9 broader interactions or whole chapter are final-approved. No further propagation before applicable local decisions. Recheck integrated exact-head CI and actual viewport/step evidence; no merge by implementation.
+
+For Chapter III live encoding observations, the actual captured executed word remains explicit after Step, distinctly labelled from the next PC/word (including a different linked successor). Both are read from exact current-build linked bytes, and stop/stale must clear both. The existing detailed field controls remain unchanged.
+
+Chapter III 3.5 is the local object/linked reference candidate only. Pass actual optional objectInspection from the same successful worker build, never infer object or relocation records from the source; select unique actual mapped source rows by learner click/keyboard without changing source or CPU. Distinguish ET_REL section offsets, actual linked PC/word, calculated target and actual adjacent trace observation. Unsupported mapping is unavailable and generic linked state remains truthful. Exercise result checkpoint, exact export and stale/Stop/error clearing remain mandatory. No wider object/trace/model rollout until independent local reference review.
+
+For #70 3.6 use linked actual instruction bytes and actual paused integer operands for conceptual Fetch/Decode/Execute/Commit predictions. Model navigation is local state only. Actual step evidence requires consecutive pause identity plus worker trace; branch has no destination, never infer a step from PC alone. Unsupported/stale/build/stop/finish state must not present a live prediction. Local model and datapath reviews remain binding for any novel propagation beyond their independently accepted scoped uses.
+
+Completion-first #79/#73 7339860063: Chapter IV's canonical candidate uses
+the approved 4.1–4.9 shell, existing 2.11 early-zero follow-up and only the
+ten explicitly mapped superseded learner-route removals. Preserve source
+and technical regression cases as fixtures, not active aliases. The
+required actual inaccessible-page experiment is relocated to #104/11.7;
+4.4 retains genuine in-object alignment and guarded repair and the exact
+conceptual distinction, with no new fault-run UI or inferred accessibility.
+Keep that XI objective required and pending until its own qualification and
+independent acceptance. Final III predecessor integration, exact full CI,
+independent chapter review, guarded merge and actual published smoke remain
+binding; do not conflate candidate activation with accepted retirement.
+
+Completion-first 2 December (#79/7338428092): finish one coherent integration
+batch per lane, reusing applicable independent exact-scope evidence. Do not
+produce new branches/checkpoints merely to repeat unchanged demonstrations.
+After the current exact candidate's full CI and implementation gates, mark
+non-draft and submit CHAPTER_READY/READY_FOR_REVIEW; independent architect alone
+owns guarded merge and publication acceptance. A retains one shared generator
+lane. Resolve mapped candidate route removals without legacy aliases; preserve
+the required unmerged VI/XIV objectives. Coordinated V integration uses the
+approved 5.6 adjacent project shell and existing generic debugger watches, not
+an invented memory panel; use current actual linked addresses and field offsets.
+
+Mapped duplicate routes may be removed only after their still-current real
+regressions have been moved to actual canonical or still-supported workbench
+activities. Keep the test inventory and real assertions; update guide,
+reference scope, project origins, catalogue/navigation and release together.
+Never add an alias or test-only published page to make a retirement pass.
+
+## P0 parallel verification (#128)
+
+The stable required hosted gate is **check**: deterministic build/assets/
+generated pages, Node/native background protocol, independent QEMU and
+reference checks, complete lesson/challenge corpus, and four native
+Playwright shards (two workers each, both projects). Every verification
+job and every shard must succeed, with exact executed inventory equivalence;
+green report collection alone is not approval. Record the reviewed
+head, tested workflow SHA, named shard outcomes (including the existing
+skips), exact aggregate check URL and actual acceptance evidence.
+No blanket retries/skips or waiver. See [parallel CI baseline and
+verification contract](ci-parallel-verification.md). Keep all chapter-added
+independent checks when restacking. Only green check may package the
+verified current main, after exact manifest verification/retention;
+main-only deployment requires successful packaging and a fresh remote
+main check. No PR/feature dispatch can deploy. Independent exact-head
+review/merge and published smoke remain mandatory.
+
+## Shared explicit project capability (#129)
+
+Chapter V is the accepted common editor/controller/worker/backend. For VI
+extension use the same named file picker and complete visible .ld input,
+typed RV64GC/LP64D relaxation options, full current file/options identity,
+real object/ELF metadata and exact archive. Distinguish assembled ET_REL
+(no linked executable), linked ELF (no CPU observation), and actual current
+runtime checkpoint. A secondary build-only action may retain a private,
+same-session object capture for exact relinking; source or assembler-option
+changes invalidate it, and a linker-only option edit explicitly invalidates
+the previous linked result. Never infer source mapping from an object
+offset. C owns target qualification; A owns common project API/editor and
+catalogue; B owns authored chapter adapters. Local novel artifact reference
+review for 6.1/6.2 was independently accepted at 45c33f2 (7359768322); wider VI may reuse this pattern, subject to integrated exact-head review. No alternate editor,
+hidden linker, unqualified targets, or waiver of exact integrated CI.
+
+Build evidence for VI 6.8 is a separate current-fingerprint archive of actual captured object bytes, ELF, visible source/options, invocations and loaded tool hashes; source ZIP remains the only importable project. No binary is substituted into current execution.
