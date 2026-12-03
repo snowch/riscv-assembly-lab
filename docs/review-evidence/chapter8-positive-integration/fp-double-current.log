@@ -1,0 +1,2 @@
+DOUBLE false  Live machine step Actual inspect_result · fflags 1 (NX) RNE slot ft2 0x3ff0000000000000RUP slot ft3 0x3ff0000000000001 Detailed actual observations  {"w":360,"scroll":360,"action":659.9375,"bottom":756.109375}
+DOUBLE true  Live machine step Actual inspect_result · fflags 1 (NX) RNE slot ft2 0x3ff0000000000001RUP slot ft3 0x3ff0000000000001 Detailed actual observations  {"w":360,"scroll":360,"action":659.9375,"bottom":756.109375}

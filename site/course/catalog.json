@@ -536,6 +536,54 @@
     "unit": "7.11"
   },
   {
+    "id": "read-binary32",
+    "title": "Read binary32",
+    "summary": "Decode exact binary32 fields and signed special values.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.1"
+  },
+  {
+    "id": "precision-binary64-rounding",
+    "title": "Precision, binary64 and rounding",
+    "summary": "Compare representable neighbors and exact midpoint rounding.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.2"
+  },
+  {
+    "id": "fp-load-store",
+    "title": "Real loads/stores and floating registers",
+    "summary": "FLW/FLD load bits; FSW/FSD store them.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.3"
+  },
+  {
+    "id": "fp-arithmetic-rounding",
+    "title": "Execute arithmetic, compare, convert, round",
+    "summary": "Compare real FP results and flags.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.4"
+  },
+  {
+    "id": "hard-float-call",
+    "title": "Hard-float calls and context",
+    "summary": "Observe fa0 return and fs0 preservation.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.5"
+  },
+  {
+    "id": "numerical-calibration",
+    "title": "Independent numerical calibration",
+    "summary": "Compute y=m×x+b and compare raw results.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.6"
+  },
+  {
     "id": "addition-wraps",
     "title": "Keep the bits that fit",
     "summary": "Observe a sum that exceeds a 64-bit register’s unsigned range.",
@@ -779,14 +827,6 @@
     "id": "riscv-and-arm",
     "title": "Moving from RISC-V to Arm",
     "summary": "Translate a function’s register roles and width, then run its Arm version in the other lab.",
-    "module": "appendices",
-    "moduleTitle": "Further readings",
-    "legacy": true
-  },
-  {
-    "id": "floating-point-bits",
-    "title": "Inspect a floating-point encoding as bits",
-    "summary": "Extract fields from stored binary32 bytes using integer loads and shifts.",
     "module": "appendices",
     "moduleTitle": "Further readings",
     "legacy": true

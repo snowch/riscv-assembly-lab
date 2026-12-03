@@ -1,0 +1,17 @@
+
+Running 2 tests using 1 worker
+
+(node:1523253) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1523253) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/browser/chapter5-project-reference.spec.js:33:1 › local visible project smoke: editable named files, real linked result (6.5s)
+PROJECT_BOUNDARY {"key":null,"i":0,"value":"c_calculate entry at 0x0000000000010020 · a0 = 7 · a1 = 5 · sp = 0x0000000000012fe0 · ra = 0x0000000000010010"}
+PROJECT_BOUNDARY {"key":null,"i":1,"value":"asm_add entry at 0x0000000000010060 · a0 = 7 · a1 = 5 · sp = 0x0000000000012fc0 · ra = 0x000000000001004c"}
+PROJECT_BOUNDARY {"key":null,"i":2,"value":"asm_add actual return at 0x000000000001004c · a0 = 12 · sp = 0x0000000000012fc0 (matches entry SP)"}
+PROJECT_BOUNDARY {"key":null,"i":3,"value":"c_calculate actual return at 0x0000000000010010 · a0 = 24 · sp = 0x0000000000012fe0 (matches entry SP)"}
+PROJECT_BOUNDARY {"key":"project-b","i":0,"value":"c_add entry at 0x0000000000010020 · a0 = 7 · a1 = 5 · sp = 0x0000000000012fe0 · ra = 0x0000000000010010"}
+PROJECT_BOUNDARY {"key":"project-b","i":1,"value":"c_add actual return at 0x0000000000010010 · a0 = 12 · sp = 0x0000000000012fe0 (matches entry SP)"}
+  ✓  2 [desktop] › tests/browser/chapter5-project-reference.spec.js:41:1 › both actual linked call directions: observed entries and actual returns (13.2s)
+
+  2 passed (20.8s)

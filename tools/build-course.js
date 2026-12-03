@@ -1,3 +1,5 @@
+import { fpReferenceMarkup, fpContextHistoryMarkup } from "../site/course/fp-reference.js";
+import { floatingReferenceMarkup } from "../site/course/floating-reference.js";
 import { pipelineMarkup, purePerformanceMarkup, tracePerformanceMarkup, traceCaptureMarkup } from "./performance-reference-markup.js";
 import { trapReferenceMarkup } from "../site/course/trap-reference.js";
 import { baremetalReferenceMarkup } from "../site/course/baremetal-reference.js";
@@ -425,7 +427,73 @@ if(process.argv.includes("--review-trap")){
   const old=await readFile(trapMarker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
   if(old==="#108 local positive 12.6 reference review\n")await rm(trapDir,{recursive:true,force:true});
 }
-const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve);
+// Chapter VIII: exact complete conceptual, scalar, ABI and real process context activities.
+const chapterEight=[];
+const fpSources=new URL("../content/chapter-8/",import.meta.url);
+const fpModes=[["read-binary32",null],["precision-binary64-rounding",null],["fp-load-store","transfer"],["fp-arithmetic-rounding","rounding"],["hard-float-call","abi"],["numerical-calibration","calibration"]];
+const fpBreak=(instruction,label)=>({instruction,label,includeResult:true,startInExample:false});
+const fpRead=name=>readFile(new URL(name,fpSources),"utf8");
+for(const [index,[id,mode]] of fpModes.entries()){
+ const dir=new URL("lessons/"+id+"/",root);
+  const lesson=JSON.parse(await fpRead(id+".json"));
+  lesson.unit="8."+(index+1);
+  if(mode){
+   lesson.starter=await fpRead(id+".s");
+   lesson.fpReference=mode;lesson.numberReadings="raw-floating-point";lesson.referenceShell="result";
+   lesson.foldSource=false;lesson.chapterResultLabel="inspect_result";
+   for(const draft of Object.values(lesson.chapterDrafts??{}))draft.starter=await fpRead(draft.sourceFile);
+   if(mode==="transfer"){
+    lesson.summary="FLW/FLD load bits; FSW/FSD store them.";
+    lesson.firstRun="Run to result. Inspect actual FPRs and bytes.";
+    lesson.chapterStartBreakpoint=fpBreak("flw ft0,0(t0)","Before FLW");
+    lesson.chapterDrafts.exercise.startBreakpoint=lesson.chapterStartBreakpoint;
+    lesson.chapterDrafts.exercise.caseInstructions="Repair the visible offset to 16 before running. For each row edit the raw S and D declarations, then Run to result and compare actual bytes and registers.";
+    lesson.chapterDrafts.exercise.hint="FLW and FSW transfer 4 bytes; FLD and FSD transfer 8 bytes.";
+   } else if(mode==="rounding"){
+    lesson.summary="Compare real FP results and flags.";
+    lesson.firstRun="Run to result. Read the active results.";
+    lesson.chapterStartBreakpoint=fpBreak("fadd.s ft2,ft0,ft1,rne","Before FADD.S");
+    const starts={double:["fadd.d ft2,ft0,ft1,rne","Before FADD.D"],negative:["fadd.s ft2,ft0,ft1,rdn","Before FADD.S"],divisionS:["fdiv.s ft2,ft0,ft1,rne","Before FDIV.S"],divisionD:["fdiv.d ft2,ft0,ft1,rne","Before FDIV.D"],fused:["fmul.s ft3,ft0,ft1,rne","Before FMUL.S"],conversion:["fcvt.w.d s1,ft0,rne","Before FCVT.W.D"],compare:["feq.d s0,ft0,ft1","Before FEQ.D"],sticky:["fdiv.d ft3,ft0,ft1,rne","Before FDIV.D"]};
+    for(const [key,values] of Object.entries(starts))lesson.chapterDrafts[key].startBreakpoint=fpBreak(...values);
+    lesson.observe=[...lesson.observe,"s7","s8"];
+    lesson.fpConceptual=floatingReferenceMarkup(JSON.parse(await fpRead("precision-binary64-rounding.json")));
+   } else {
+    // The already accepted common project editor/build/archive contract.
+    // Each activity is a complete project, using no hidden source wrapper.
+    lesson.projectReference=true;lesson.projectDrafts={};
+    const script=await readFile(new URL("course/user.ld",root),"utf8");
+    for(const [key,starter] of [["explore",lesson.starter],...Object.entries(lesson.chapterDrafts).map(([key,d])=>[key,d.starter])]){
+      const files=[{name:"lesson.s",source:starter}];
+      files.push({name:"user.ld",source:script});
+      lesson.projectDrafts[key]={entry:"lesson.s",files,boundaries:mode==="abi"?["mul_add"]:[],results:mode==="abi"?["t1","t2"]:["t1","t2"],
+       buildOptions:{march:"rv64gc",mabi:"lp64d",assemblerRelax:false,linkerRelax:false,linkerScript:"user.ld"},
+       ...(mode==="abi"?{checkSaved:true,debugLabels:["after_call"]}:{dataLabels:["params"]})};
+    }
+    if(mode==="abi"){
+      lesson.summary="Observe fa0 return and fs0 preservation.";
+      lesson.firstRun="Run the selected call or process activity.";
+      lesson.chapterDrafts.exercise.caseInstructions="Restore the missing FLD before running. Edit the two explicit raw arguments and Run to result; check fa0, fs0 and the stack.";
+      lesson.projectDrafts.bridge={entry:"caller.s",files:[{name:"caller.s",source:await fpRead("hard-float-bridge-caller.s")},{name:"bridge.c",source:await fpRead("hard-float-bridge.c")},{name:"user.ld",source:script}],buildOptions:{march:"rv64gc",mabi:"lp64d",assemblerRelax:false,linkerRelax:false,linkerScript:"user.ld"},boundaries:["c_bridge","asm_mul_add"],debugLabels:["asm_saved","asm_return","after_c"],checkSaved:true,results:["t1","t2"]};
+      lesson.chapterDrafts.bridge={title:"Separate C and assembly — LP64D",starter:lesson.projectDrafts.bridge.files[0].source,task:"Open both complete sources; assemble and link, inspect actual object and ELF flags and linked calls. Run to result. The C bridge returns (a×b+b)+b; compare actual fa0 and unchanged fs0."};
+      const context=lesson.contextActivity,contextSource=await fpRead(context.sourceFile);
+      lesson.projectDrafts.context={entry:"context.s",files:[{name:"context.s",source:contextSource},{name:"user.ld",source:script}],buildOptions:{march:"rv64gc",mabi:"lp64d",assemblerRelax:false,linkerRelax:false,linkerScript:"user.ld"},boundaries:[],contextCheckpoints:context.checkpoints,debugLabels:context.checkpoints,dataLabels:["child_status"],results:["s0","s1"]};
+      lesson.chapterDrafts.context={title:context.title,starter:contextSource,task:context.task,caseColumns:context.caseColumns,cases:context.cases,caseInstructions:context.caseInstructions,hint:"Compare distinct actual address spaces and current raw bits, not wall-clock timing."};
+      lesson.before.push("The call lab is not a process-switch experiment. The two-role context activity is a separate complete visible program below.",...context.explanation);
+    } else {
+      lesson.summary="Compute y=m×x+b and compare raw results.";
+      lesson.firstRun="Attempt first; compare actual ft3 and flags.";
+      lesson.projectAttemptGatedReference="reference";lesson.chapterReturnLabel="Return to my attempt";
+      lesson.chapterDrafts.reference.caseColumns=lesson.caseColumns;
+      lesson.chapterDrafts.reference.cases=lesson.cases;
+      lesson.chapterDrafts.reference.caseInstructions="After your own attempt, edit the three explicit .dword values in the complete source and compare the actual ft3, flags and observed parameter bytes.";
+      lesson.chapterDrafts.reference.hint="FMADD.D rounds once.";
+    }
+   }
+  }
+  chapterEight.push(lesson);
+  await mkdir(dir,{recursive:true});
+}
+const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve, chapterEight);
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -452,11 +520,21 @@ function header(prefix) {
 function footer(prefix) {
   return `<footer><p>Copyright © 2026 Christopher Snow</p><div><a href="https://github.com/snowch/riscv-assembly-lab">Source</a><a href="${prefix}NOTICE.md">Sources and licences</a><a href="https://snowch.github.io/assembly-lab/">Arm Assembly Lab</a><a href="https://github.com/snowch/riscv-assembly-lab/issues">Report a problem</a></div></footer>`;
 }
+function fpPracticeMarkup(lesson){
+  if(lesson.projectReference&&Object.values(lesson.chapterDrafts).some(d=>d.caseColumns?.length>5))return numberPracticeMarkup(lesson);
+  return numberPracticeMarkup(lesson).replace(/<table[\s\S]*?<\/table>/g,table=>'<div class="fp-case-region" role="region" aria-label="Expected fresh input cases" tabindex="0">'+table+'</div>');
+}
+function fpProjectMarkup(lesson){
+  const fp=fpReferenceMarkup(lesson).replace('id="number-observation"','id="fp-panel"');
+  const project=projectReferenceMarkup(lesson).replace('id="number-observation"','id="fp-linked-project"');
+  return '<section id="number-observation" class="number-observation"><div>'+fp+'</div><details><summary>Actual project artifacts and call evidence</summary>'+project+'</details></section>';
+}
 function sourceReferences(lesson) {
   const refs = [...new Set([...lesson.references, "assembler"])].map((key) => ({
     label: REFERENCES[key][0],
     href: REFERENCES[key][1],
   }));
+  if(lesson.fpReference||lesson.module==="chapter-8")refs.push(...(lesson.referenceVersions??[]).map(r=>({label:r.title,href:r.url})));
   if (lesson.id === "riscv-and-arm")
     refs.push(...(transferGuide.references ?? []));
   return [...new Map(refs.map((ref) => [ref.href, ref])).values()]
@@ -549,7 +627,7 @@ function validate() {
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive, ...chapterSix, ...localChapterTwelve]) {
+for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive, ...chapterSix, ...chapterEight.filter(lesson=>lesson.fpReference), ...localChapterTwelve]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;
@@ -578,7 +656,7 @@ for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo
   const signedReference = lesson.id === "one-pattern-two-readings";
   const numberModel = notation || signedReference;
   const compactIntro = composition && !lesson.projectDrafts?.explore?.buildOptions ? `<section class="reference-introduction${numberModel?' reference-introduction-model':''}" aria-label="Before you run"><div class="reference-introduction-copy">${notation?paragraphs(lesson.before)+'<p class="reference-worked-notation"><code>0010 1010 = 0x2A = 42</code></p>':signedReference?'<p>Same bits, two readings: the leftmost weight is +128 unsigned or −128 signed. To negate +5, flip the eight bits and add one.</p>':addReference?'<p>ADD reads t0 and t1, adds their values and writes the result to t2. The destination comes first.</p>':machine?'<p>Registers hold values inside the processor. The program counter (PC) is the address of the next instruction. Here t0 and t1 receive inputs; t2 receives their sum. Temporary registers may start nonzero: old t2 is not an input to ADD.</p>':instructionLesson?'<p>The assembler can turn one source line, a pseudo-instruction such as <code>li</code>, into several machine instructions.</p>':lesson.encodingMode?paragraphs([lesson.summary]):lesson.arithmeticMode?paragraphs(lesson.before):paragraphs([lesson.summary])}</div>${numberModel?scratchMarkup(lesson):""}</section>` : "";
-  const compactTask = lesson.baremetalReference||lesson.projectDrafts?.explore?.buildOptions?lesson.firstRun:lesson.encodingMode?`Choose Start debugging (${lesson.chapterStartBreakpoint.label}). Read the linked word; select a field under Detailed actual observations. Predict, then Step instruction and compare the actual result.`:lesson.arithmeticMode==="digit-counter"?"Write the calculation between entry and exit. Initialize every algorithm register; untouched t2 is incoming state, not the answer. Choose Run to result and compare actual t0 and t2.":lesson.arithmeticMode?lesson.firstRun:notation?lesson.firstRun:signedReference?"Choose Start stepping, then Step instruction three times. Compare the signed and full hex readings.":addReference?"Choose Start debugging (Before ADD). Predict t2, then Step instruction once and compare the actual sum.":machine?"Choose Start stepping, then Step instruction three times. Compare the PC and changed registers; x0 stays zero.":instructionLesson?"Choose Start stepping, then Step instruction. Compare the linked bytes for li t0, 4097 and the actual register readings.":focus?"Choose Start stepping, then Step instruction. Compare t0 and t2 with the source expanded or folded.":programStructure?"Choose Start debugging to pause before write. Step instruction to observe the actual output and a0. Continue to the exit call.":"Write a complete xv6 program: set t0=7, t1=5, t3=9; add them into t2. Label the next instruction inspect_result, then exit. Predict the sum and choose Run to result.";
+  const compactTask = lesson.fpReference?lesson.firstRun:lesson.baremetalReference||lesson.projectDrafts?.explore?.buildOptions?lesson.firstRun:lesson.encodingMode?`Choose Start debugging (${lesson.chapterStartBreakpoint.label}). Read the linked word; select a field under Detailed actual observations. Predict, then Step instruction and compare the actual result.`:lesson.arithmeticMode==="digit-counter"?"Write the calculation between entry and exit. Initialize every algorithm register; untouched t2 is incoming state, not the answer. Choose Run to result and compare actual t0 and t2.":lesson.arithmeticMode?lesson.firstRun:notation?lesson.firstRun:signedReference?"Choose Start stepping, then Step instruction three times. Compare the signed and full hex readings.":addReference?"Choose Start debugging (Before ADD). Predict t2, then Step instruction once and compare the actual sum.":machine?"Choose Start stepping, then Step instruction three times. Compare the PC and changed registers; x0 stays zero.":instructionLesson?"Choose Start stepping, then Step instruction. Compare the linked bytes for li t0, 4097 and the actual register readings.":focus?"Choose Start stepping, then Step instruction. Compare t0 and t2 with the source expanded or folded.":programStructure?"Choose Start debugging to pause before write. Step instruction to observe the actual output and a0. Continue to the exit call.":"Write a complete xv6 program: set t0=7, t1=5, t3=9; add them into t2. Label the next instruction inspect_result, then exit. Predict the sum and choose Run to result.";
   lesson.ui = {
     stack: index >= lessons.findIndex((l) => l.id === "calls-and-returns"),
     // The historical readings routes are retired. Keep their already-established
@@ -598,7 +676,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
   <p>${inline(lesson.firstRun)}</p>${independent || lesson.algorithmHints || (numberReadings && !lesson.arithmeticMode) ? `<p>${inline(lesson.firstObservation)}</p>` : ""}${lesson.algorithmHints ? `<ol class="algorithm-hints" role="list">${lesson.algorithmHints.map((hint,i)=>`<li><details><summary>Hint ${i+1}</summary><p>${escape(hint)}</p></details></li>`).join("")}</ol>` : ""}
  </section>\n` : ""} ${workbenchMarkup(lesson, {
    identity: toolCopy.identity,
-   liveSummary: lesson.baremetalReference ? liveStepSummaryMarkup("encoding") : lesson.loopTrace ? loopTraceLiveMarkup() : lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : openingReference ? liveStepSummaryMarkup(openingReference) : "",
+   liveSummary: lesson.fpReference?(lesson.fpReference==="abi"?liveStepSummaryMarkup("encoding").replace("</section>",fpContextHistoryMarkup()+"</section>"):liveStepSummaryMarkup("encoding")):lesson.baremetalReference ? liveStepSummaryMarkup("encoding") : lesson.loopTrace ? loopTraceLiveMarkup() : lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : openingReference ? liveStepSummaryMarkup(openingReference) : "",
    feedback: toolCopy.lessonFeedback,
    sourceControls: (focus || numberReadings&&!lesson.projectReference ? `<section id="source-folding" aria-label="Source folding">
     <button type="button" id="focus-source" aria-pressed="false" aria-controls="source-editor">Focus on instructions</button>
@@ -611,7 +689,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
     <p id="source-fold-status" role="status"></p>
    </section>` : independent ? independentSourceControls : "") + (numberReadings ? chapterSourceControls(lesson) : ""),
    sourceNotes: addReference ? addEncodingMarkup() : independent ? independentProgramHelp(lesson) : programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
-   overview: lesson.trapReference ? trapReferenceMarkup() : lesson.baremetalReference ? baremetalReferenceMarkup() : lesson.projectReference ? projectReferenceMarkup(lesson) : lesson.callStackReference ? callStackMarkup() : lesson.loopTrace ? loopDecodeMarkup(lesson) : lesson.fetchModel ? fetchModelMarkup(lesson.datapathModel,lesson.multicycleModel) : lesson.inspectObject ? pseudoLinkMarkup() : lesson.encodingMode ? encodingMarkup(lesson) : lesson.memoryReference ? loadStoreMarkup() : lesson.chapterFourMemory ? objectiveOverview(lesson,chapterFourMarkup(lesson)) : lesson.branchReference ? objectiveOverview(lesson,branchReferenceMarkup(lesson)) : numberReadings ? objectiveOverview(lesson,numberObservationMarkup(lesson)) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
+   overview: lesson.fpReference?(lesson.projectReference?fpProjectMarkup(lesson):fpReferenceMarkup(lesson)):lesson.trapReference ? trapReferenceMarkup() : lesson.baremetalReference ? baremetalReferenceMarkup() : lesson.projectReference ? projectReferenceMarkup(lesson) : lesson.callStackReference ? callStackMarkup() : lesson.loopTrace ? loopDecodeMarkup(lesson) : lesson.fetchModel ? fetchModelMarkup(lesson.datapathModel,lesson.multicycleModel) : lesson.inspectObject ? pseudoLinkMarkup() : lesson.encodingMode ? encodingMarkup(lesson) : lesson.memoryReference ? loadStoreMarkup() : lesson.chapterFourMemory ? objectiveOverview(lesson,chapterFourMarkup(lesson)) : lesson.branchReference ? objectiveOverview(lesson,branchReferenceMarkup(lesson)) : numberReadings ? objectiveOverview(lesson,numberObservationMarkup(lesson)) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
     <h2 id="machine-state-heading">Processor and memory</h2>
     <p>This is a simplified machine model. The PC and register values come from the paused processor. Memory shows instruction addresses from the executable.</p>
     <div class="machine-state-grid">
@@ -679,7 +757,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
  ${`<section id="experiment" class="next-step"><div><h2>Change it and run again</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}
  ${lesson.workedCases ? `<section class="next-step" id="arithmetic-worked-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.workedCases.columns,lesson.workedCases.rows,lesson.loopLabel?"Expected sums":lesson.branchReference?"Expected branch paths and readings":lesson.arithmeticMode==="jump"?"Expected jump results":lesson.chapterFourMemory?"Expected memory and register readings":"Expected arithmetic readings",lesson.chapterFourMemory&&lesson.workedCases.columns.length>5?"chapter4-wide":lesson.arithmeticMode)}</div></section>` : ""}
  ${lesson.followups?.map((item,index)=>`<section class="next-step" id="arithmetic-followup-${index+1}"><div><h2>${inline(item.title)}</h2><p>${inline(item.task)}</p><details><summary>A hint</summary><p>${inline(item.hint)}</p></details><p><a href="#workbench">Return to the code workbench</a></p></div></section>`).join("")??""}
- ${lesson.baremetalReference ? `<section class="next-step" id="baremetal-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.caseColumns,lesson.cases,lesson.trapReference?"Expected preserved register":"Expected serial byte counts")}</div></section>` : numberReadings ? (lesson.algorithmHints || lesson.chapterFourMemory || lesson.callStackReference || lesson.projectReference ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "") + Object.entries(lesson.chapterDrafts).filter(([,d])=>d.objectiveFollowup).map(([key])=>numberPracticeMarkup(lesson,key)).join("")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
+ ${lesson.fpReference ? fpPracticeMarkup(lesson)+(lesson.fpConceptual??"") : lesson.baremetalReference ? `<section class="next-step" id="baremetal-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.caseColumns,lesson.cases,lesson.trapReference?"Expected preserved register":"Expected serial byte counts")}</div></section>` : numberReadings ? (lesson.algorithmHints || lesson.chapterFourMemory || lesson.callStackReference || lesson.projectReference ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "") + Object.entries(lesson.chapterDrafts).filter(([,d])=>d.objectiveFollowup).map(([key])=>numberPracticeMarkup(lesson,key)).join("")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
  ${lesson.afterActivities ? `<section class="lesson-explanation" id="after-activities"><h2>Alignment, bounds and accessibility</h2>${paragraphs(lesson.afterActivities)}</section>` : ""}${lesson.bootTransfer ? `<section id="boot-transfer" class="lesson-explanation">
  <h2>Boot in QEMU</h2>
  <p>${inline(lesson.bootTransfer.qemuIntro)}</p>
@@ -702,7 +780,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
     document(lesson.title, body, {
       composition,
       styles:
-        lesson.baremetalReference ? ["../../course/machine-state.css","../../course/reference-workbench.css","../../course/project-reference.css"] : numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[]), ...(lesson.encodingMode?["../../course/encoding.css"]:[]), ...(lesson.inspectObject?["../../course/pseudo-link.css"]:[]), ...(lesson.fetchModel?["../../course/fetch-observation.css"]:[]), ...(lesson.datapathModel?["../../course/datapath-observation.css"]:[]), ...(lesson.multicycleModel?["../../course/multicycle-observation.css"]:[]), ...((lesson.memoryReference||lesson.chapterFourMemory)?["../../course/ldst-reference.css"]:[]), ...(lesson.callStackReference?["../../course/call-stack-reference.css"]:[]), ...(lesson.projectReference?["../../course/project-reference.css"]:[]), ...(lesson.loopTrace?["../../course/loop-decode-observation.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css", "../../course/reference-workbench.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css", "../../course/reference-workbench.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css", "../../course/reference-workbench.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/reference-workbench.css"] : machine ? ["../../course/machine-state.css", "../../course/reference-workbench.css"] : lesson.id === "addition-wraps"
+        lesson.baremetalReference ? ["../../course/machine-state.css","../../course/reference-workbench.css","../../course/project-reference.css"] : numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.fpReference?["../../course/fp-reference.css","../../course/floating-reference.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[]), ...(lesson.encodingMode?["../../course/encoding.css"]:[]), ...(lesson.inspectObject?["../../course/pseudo-link.css"]:[]), ...(lesson.fetchModel?["../../course/fetch-observation.css"]:[]), ...(lesson.datapathModel?["../../course/datapath-observation.css"]:[]), ...(lesson.multicycleModel?["../../course/multicycle-observation.css"]:[]), ...((lesson.memoryReference||lesson.chapterFourMemory)?["../../course/ldst-reference.css"]:[]), ...(lesson.callStackReference?["../../course/call-stack-reference.css"]:[]), ...(lesson.projectReference?["../../course/project-reference.css"]:[]), ...(lesson.loopTrace?["../../course/loop-decode-observation.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css", "../../course/reference-workbench.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css", "../../course/reference-workbench.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css", "../../course/reference-workbench.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/reference-workbench.css"] : machine ? ["../../course/machine-state.css", "../../course/reference-workbench.css"] : lesson.id === "addition-wraps"
           ? ["../../course/counter-wrap.css"]
           : lesson.id === "riscv-and-arm"
             ? ["../../course/transfer-guide.css"]
@@ -794,6 +872,17 @@ for(const lesson of chapterSeven){
   data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`
  }));
  if(program)await writeFile(new URL("lesson.s",dir),lesson.starter);
+}
+for(const lesson of chapterEight.filter(l=>!l.fpReference)){
+ const body=`<div class="course-layout"><main id="main" class="machine-lesson">${courseNavigation.navigation(lesson.id)}
+ <div class="intro"><h1>${escape(lesson.title)}</h1></div>
+ <section class="reference-introduction" aria-label="Conceptual model"><div class="reference-introduction-copy"><p>${escape(lesson.summary)} — no CPU execution.</p></div></section>
+ ${floatingReferenceMarkup(lesson)}
+ <details class="explanation"><summary>Read the representation explanation</summary>${paragraphs(lesson.before)}</details>
+ <section class="next-step"><div><h2>Try it</h2><p>${escape(lesson.experiment.task)}</p><details><summary>Hint</summary><p>${escape(lesson.experiment.hint)}</p></details></div></section>
+ <details class="explanation resource-row"><summary>References</summary><ul>${lesson.referenceVersions.map(r=>"<li><a href=\""+escape(r.url)+"\">"+escape(r.title)+"</a></li>").join("")}</ul></details>
+ <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${courseNavigation.adjacent(lesson.id)}</main></div>`;
+ await writeFile(new URL("lessons/"+lesson.id+"/index.html",root),document(lesson.title,body,{composition:true,script:"../../course/floating-reference-page.js",styles:["../../course/floating-reference.css"],data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`}));
 }
 const courseContents = courseNavigation.contents();
 const home = `<main id="main" class="course-home"><section class="intro home-hero"><div class="home-hero-copy"><h1>Learn <span class="architecture-name">RISC-V</span> assembly by running it.</h1><p>Run a complete RISC-V assembly program in xv6.</p><h2>Before you start</h2><p>You should know basic C, including variables, if statements, loops, functions and arrays. You can read small binary numbers using place values. No assembly, hexadecimal, two’s complement or pointers are assumed. <a href="https://snowch.github.io/bit-lab/">Bit Lab</a> offers an optional binary refresher.</p><a class="primary home-start" href="./lessons/${courseNavigation.catalogue[0].id}/">Start the course →</a></div><div class="home-hero-art"><img src="./assets/riscv-hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></div></section>${courseContents}<section class="course-introduction"><p><a href="./playground/">${escape(playgroundCopy.links.homeLabel)}</a> · ${escape(playgroundCopy.links.homeDescription)}</p><p>Optional guide: <a href="./using-the-workbench/">Using the workbench</a>.</p><h2>Registers hold bits. Instructions decide what they mean.</h2><p>Start with a complete program in Chapter 1. Predict a result, run or step the code, and inspect actual observations. Earlier course modules remain available and include fragment exercises with supplied entry and reporting code.</p><p>The target is 64-bit RISC-V with the RV64GC instruction set and the standard integer calling convention. Programs run as real xv6 user processes. RISC-V has no Arm condition flags; the arithmetic and branch lessons teach its own mechanisms.</p><p>An assembler turns assembly text into machine-code bytes. A linker joins those pieces and resolves their addresses to make an executable file. The GNU assembler and linker do that locally here. The C lessons add the pinned TinyCC compiler. Source drafts and completion marks stay in this browser; guest files are disposable. <a href="./NOTICE.md">Sources and runtime details</a>.</p></section></main>`;
