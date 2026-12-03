@@ -6,7 +6,8 @@ import { openTools } from "./editor-helpers.js";
 test("opening the lesson resource guide keeps the paused execution and draft", async ({
   page,
 }) => {
-  await page.goto("/lessons/addition/");
+  // Prediction remains a real feature of the still-current fragment activity.
+  await page.goto("/lessons/addition-wraps/");
   await expect(page.locator("#run")).toBeEnabled();
   await page.locator("#prediction").fill("12");
   const source = await page.locator("#source").inputValue();
@@ -20,6 +21,10 @@ test("opening the lesson resource guide keeps the paused execution and draft", a
   const guide = page.locator(".lesson-resources #complete-program-guide");
   await expect(guide).toHaveJSProperty("open", true);
   await expect(guide.locator("summary")).toBeFocused();
+  await guide.locator("summary").press("Space");
+  await expect(guide).toHaveJSProperty("open", false);
+  await guide.locator("summary").press("Space");
+  await expect(guide).toHaveJSProperty("open", true);
   await expect(page.locator("#state-badge")).toHaveText("Paused");
   await expect(page.locator("#step-location")).toHaveText(position);
   await expect(page.locator("#source")).toHaveValue(source);
@@ -34,12 +39,12 @@ test("breadcrumbs provide a compact accessible course menu and reveal the linked
   for (const width of info.project.name === "desktop" ? [800, 1440] : [390])
     for (const theme of ["light", "dark"]) {
       await page.setViewportSize({ width, height: 1000 });
-      await page.goto("/lessons/addition/");
+      await page.goto("/lessons/add-inside-processor/");
       await setTheme(page, theme);
       const menu = page.locator("#course-navigation"),
         toggle = page.locator("#course-toggle");
       await expect(page.locator(".lesson-breadcrumbs")).toContainText(
-        "First instructions",
+        "Chapter 1 — Meet the machine",
       );
       await expect(page.locator("#course-row-progress")).toHaveCount(0);
       await expect(menu).toBeHidden();
@@ -59,13 +64,15 @@ test("breadcrumbs provide a compact accessible course menu and reveal the linked
       await page.keyboard.press("Escape");
       await expect(menu).toBeHidden();
       await expect(toggle).toBeFocused();
-      await expect(page.locator(".lesson-guide")).toContainText(
-        "li (load immediate)",
+      // The canonical ADD reference replaces the old static operand drawing.
+      // It explicitly distinguishes model and actual observed values.
+      await expect(page.locator(".reference-first-action")).toContainText("Before ADD");
+      await expect(page.locator("#add-model-frame")).toHaveAccessibleName(
+        "Illustration of this instruction, not hardware timing. Model controls do not execute or reverse the program.",
       );
-      await expect(page.locator(".operand-flow")).toHaveAccessibleName(
-        "add reads t0 and t1, then writes their sum to t2.",
-      );
-      await expect(page.locator(".operand-flow")).not.toContainText("12");
+      await expect(page.locator("#add-model-unavailable")).toContainText("Pause at a supported ADD");
+      await expect(page.locator("#add-before-t2")).toHaveText("—");
+      await expect(page.locator("#add-after-t2")).toHaveText("—");
       const resources = page.getByRole("region", { name: "Lesson resources" });
       await expect(resources.locator("summary")).toHaveCount(5);
       const reference = resources.locator("#lesson-references");
@@ -73,7 +80,11 @@ test("breadcrumbs provide a compact accessible course menu and reveal the linked
       await expect(reference.locator(".resource-description")).toContainText(
         "Base integer instructions",
       );
-      for (const summary of await resources.locator("summary").all()) {
+      // Complete-source reference intentionally has no second visible listing.
+      await expect(resources.locator("#complete-program")).toBeHidden();
+      await expect(resources.locator("#complete-program-guide")).toBeHidden();
+      await expect(resources.locator("summary:visible")).toHaveCount(3);
+      for (const summary of await resources.locator("summary:visible").all()) {
         await expect(summary.locator(".resource-chevron svg")).toBeVisible();
         expect(
           await summary
@@ -82,7 +93,7 @@ test("breadcrumbs provide a compact accessible course menu and reveal the linked
         ).toBe(20);
       }
       const completion = await page.locator(".lesson-completion").boundingBox();
-      for (const id of ["complete-program-guide", "playground-help"]) {
+      for (const id of ["playground-help"]) {
         const guide = resources.locator("#" + id);
         await guide.locator("summary").focus();
         await page.keyboard.press("Space");
@@ -109,7 +120,7 @@ test("breadcrumbs provide a compact accessible course menu and reveal the linked
       await page.locator("#lesson-complete").check();
       await toggle.click();
       await expect(menu).toBeVisible();
-      const completed = menu.locator('[data-completion="addition"]');
+      const completed = menu.locator('[data-completion="add-inside-processor"]');
       await expect(completed).toBeVisible();
       await expect(completed).toHaveRole("img");
       await expect(completed).toHaveAccessibleName("Completed");
@@ -117,16 +128,16 @@ test("breadcrumbs provide a compact accessible course menu and reveal the linked
       await page.locator("#lesson-complete").uncheck();
       await expect(completed).toBeHidden();
       await page.locator(".lesson-breadcrumbs > ol > li > a").click();
-      await expect(page).toHaveURL(/\/#fundamentals$/);
+      await expect(page).toHaveURL(/\/#chapter-1$/);
       await expect(page.locator("#course-progress")).toContainText("marked complete");
       await expect(page.locator("#course-contents")).toHaveJSProperty(
         "open",
         true,
       );
-      await expect(page.locator("#fundamentals")).toHaveJSProperty(
+      await expect(page.locator("#chapter-1")).toHaveJSProperty(
         "open",
         true,
       );
-      await expect(page.locator("#fundamentals > summary")).toBeInViewport();
+      await expect(page.locator("#chapter-1 > summary")).toBeInViewport();
     }
 });

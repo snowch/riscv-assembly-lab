@@ -1,10 +1,11 @@
 {
   "id": "exceptions-interrupts",
   "module": "chapter-11",
-  "title": "Exceptions, interrupts and causes",
-  "summary": "Compare qualified synchronous traps with actual timer interrupt evidence.",
+  "unit": "11.4",
+  "title": "Exceptions and interrupts",
+  "summary": "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations.",
   "before": [
-    "An exception arises from the instruction being executed. An interrupt can arrive between instructions. The cause register distinguishes them; the saved PC records where the handler interrupted execution."
+    "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations."
   ],
   "referenceVersions": [
     {
@@ -17,28 +18,71 @@
     }
   ],
   "experiment": {
-    "task": "Compare illegal CSR and guard load. Repair to safe arithmetic/last fully mapped word. Actual timer trace from 11.5 is separate and held until C qualification.",
-    "hint": "Do not infer stval always valid or all traps return."
+    "task": "Change the ordinary message to A newline and length to 2 while keeping stdout descriptor 1. Compare actual user return and decoded output.",
+    "hint": "Use only the visible ordinary example; conceptual classifications are not actual fault or privilege tests."
   },
   "kind": "program",
   "language": "asm",
-  "foldSource": true,
-  "sourceFile": "exception-illegal-csr.s",
+  "foldSource": false,
+  "sourceFile": "ecall-write.s",
   "observe": [
-    "t2"
+    "a0",
+    "a1",
+    "a2",
+    "a7",
+    "s0"
   ],
-  "result": "t2",
-  "firstRun": "At qualified target compare real cause/PC/PID and trap outcome.",
-  "firstObservation": "Expected illegal cause2 vs load page fault13, actual timer interrupt high bit and cause only if captured.",
-  "chapterDrafts": {
-    "guard": {
-      "sourceFile": "exception-guard-page-fault.s",
-      "task": "Observe actual qualified guard fault."
-    },
-    "repair": {
-      "sourceFile": "privilege-csr-repair.s",
-      "task": "Verify safe arithmetic."
-    }
+  "result": "s0",
+  "firstRun": "Normal ECALL is a synchronous exception even when it returns. Run the ordinary write. Compare the recorded timer example below.",
+  "firstObservation": "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations.",
+  "chapterDrafts": {},
+  "references": [
+    "rv64",
+    "xv6"
+  ],
+  "referenceShell": "result",
+  "referenceStart": "run",
+  "chapterResultLabel": "inspect_result",
+  "numberReadings": "unsigned",
+  "integrationGate": "Positive ordinary current user observations and read-only classification only; final accepted-X/current-main integration and independent exact review pending.",
+  "classification": {
+    "heading": "Conceptual exception and interrupt classification",
+    "intro": [
+      "Sync. means synchronous; async. means asynchronous."
+    ],
+    "caption": "Classification only, not actual fault observations",
+    "heads": [
+      "Event",
+      "Class",
+      "Meaning"
+    ],
+    "rows": [
+      [
+        "Normal ECALL",
+        "Sync. exception",
+        "Instruction requests service"
+      ],
+      [
+        "Illegal instruction",
+        "Sync. exception",
+        "Instruction cannot execute"
+      ],
+      [
+        "Load page fault",
+        "Sync. exception",
+        "Load cannot translate or access"
+      ],
+      [
+        "Timer arrival",
+        "Async. interrupt",
+        "Independent arrival"
+      ]
+    ],
+    "explanation": [
+      "The saved exception PC and fault address are different quantities. A normal service may return; not every exception returns normally."
+    ],
+    "prompt": "Is ordinary ECALL synchronous when it returns? Is timer arrival synchronous?",
+    "answer": "ECALL is synchronous even if service returns; timer arrival is asynchronous. A saved exception PC locates execution, not necessarily a fault address."
   },
-  "integrationGate": "Actual privileged/kernel/mapped state, process/hart/CSR and browser trace qualification C, local 11.1/11.3 and 11.5/11.6 novel reference before propagation. Actual current user observations only; no fake kernel trace."
+  "ecallWriteReference": true
 }

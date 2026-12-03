@@ -5,6 +5,7 @@ import path from "node:path";
 import { readFile } from "node:fs/promises";
 import { setTheme } from "./theme-control.js";
 import { fillSource } from "./editor-helpers.js";
+import {chooseChapterBreakpoint,startChapterActivity} from "./chapter2-actions.js";
 import { alternative,broken,scaffold,withInput } from "../fixtures/digit-counter-cases.js";
 
 const chapter="Chapter 1 — Meet the machine";
@@ -27,7 +28,7 @@ async function menu(page,id) {
   await expect(panel.locator(".course-menu-legacy")).toHaveJSProperty("open",false);
   await expect(panel.locator('.chapter-menu-group[data-course-module="chapter-1"] a')).toHaveCount(8);
   await expect(panel.locator('a[aria-current="page"]')).toHaveAttribute("href",`../${id}/`);
-  await expect(marks(page)).toHaveCount(82);
+  await expect(marks(page)).toHaveCount(124);
   return toggle;
 }
 async function capture(page,moment,selector) {
@@ -48,13 +49,13 @@ async function capture(page,moment,selector) {
 test("Start follows all eight opening lessons, with the same compact menu and completion state",async({page},info)=>{
   test.setTimeout(140000);
   await page.goto("/");
-  await expect(page.locator("#course-progress")).toHaveText("82 lessons · 0 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("124 lessons · 0 marked complete in this browser.");
   await page.locator("#course-contents > summary").click();
   await page.locator("#chapter-1 > summary").click();
   await expect(page.locator("#chapter-1 li")).toHaveCount(8);
   const chapterPaths=await page.locator("#chapter-1 a").evaluateAll(links=>links.map(link=>link.getAttribute("href")));
   expect(chapterPaths).toEqual(sequence.map(id=>`./lessons/${id}/`));
-  await expect(page.locator("#fundamentals")).toHaveJSProperty("open",false);
+  await expect(page.locator("#fundamentals")).toHaveCount(0);
   if(info.project.name==="desktop")await capture(page,"overview","#chapter-1");
   await page.getByRole("link",{name:/Start the course/}).click();
   for(const [index,id] of sequence.entries()){
@@ -95,22 +96,22 @@ test("Start follows all eight opening lessons, with the same compact menu and co
   await expect(page).toHaveURL(/\/#chapter-1$/);
   await expect(page.locator("#course-contents")).toHaveJSProperty("open",true);
   await expect(page.locator("#chapter-1")).toHaveJSProperty("open",true);
-  await expect(page.locator("#course-progress")).toHaveText("82 lessons · 2 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("124 lessons · 2 marked complete in this browser.");
 });
 test("progress counts only catalogue IDs and refreshes across tabs",async({page,context})=>{
   await page.goto("/");
-  await page.evaluate(()=>localStorage.setItem("riscv-assembly-lab:complete:v1",JSON.stringify(["addition","retired-route"])));
+  await page.evaluate(()=>localStorage.setItem("riscv-assembly-lab:complete:v1",JSON.stringify(["add-subtract","retired-route"])));
   await page.reload();
-  await expect(page.locator("#course-progress")).toHaveText("82 lessons · 1 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("124 lessons · 1 marked complete in this browser.");
   const tab=await context.newPage();
   await tab.goto("/lessons/take-program-outside/");
   await tab.locator("#lesson-complete").check();
-  await expect(page.locator("#course-progress")).toHaveText("82 lessons · 2 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("124 lessons · 2 marked complete in this browser.");
   const toggle=await menu(tab,"take-program-outside");
   await expect(tab.locator('#course-navigation [data-completion="take-program-outside"]')).toBeVisible();
   await toggle.press("Escape");
   await tab.locator("#lesson-complete").uncheck();
-  await expect(page.locator("#course-progress")).toHaveText("82 lessons · 1 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("124 lessons · 1 marked complete in this browser.");
   expect(await tab.evaluate(()=>JSON.parse(localStorage.getItem("riscv-assembly-lab:complete:v1")))).toContain("retired-route");
   await tab.close();
 });
@@ -135,6 +136,7 @@ test("tab-only completion marks remain visible in the same menu when persistence
 test("the saved release keeps the canonical chapter, navigation, and catalogue available offline",async({page,context},info)=>{
   test.skip(info.project.name!=="desktop","One portable release covers these static routes.");
   test.setTimeout(240000);
+  page.setDefaultTimeout(15000);
   const root=path.resolve(".build/site");
   const mime={".html":"text/html",".js":"text/javascript",".mjs":"text/javascript",".json":"application/json",".css":"text/css",".wasm":"application/wasm"};
   const server=http.createServer(async(req,res)=>{
@@ -153,17 +155,20 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await page.locator("#download-update").click();
     await expect(page.locator("#version-status")).toContainText("Downloaded and ready",{timeout:120000});
     await context.setOffline(true);
+    console.log("OFFLINE_JOURNEY downloaded and disconnected");
     await page.goto(base+"/");
     const catalogue=await page.evaluate(()=>fetch("./course/catalog.json").then(r=>r.json()));
     expect(catalogue.slice(0,8).map(x=>x.id)).toEqual(sequence);
-    expect(catalogue.length).toBe(82);
+    expect(catalogue.length).toBe(124);
     await page.getByRole("link",{name:/Start the course/}).click();
     for(const id of sequence){
       await expect(page).toHaveURL(new RegExp(`/lessons/${id}/$`));
       const toggle=await menu(page,id);await toggle.press("Escape");
+      console.log("OFFLINE_JOURNEY opening",id);
       await next(page).click();
     }
     await expect(page).toHaveURL(/\/lessons\/read-bits\/$/);
+    console.log("OFFLINE_JOURNEY", "read-bits");
     await expect(page.locator("#scratch-hex")).toHaveText("0x2A");
     await page.locator("#run").click();
     await expect(page.locator("#runner-intro")).toBeVisible();
@@ -173,18 +178,25 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/one-pattern-two-readings\/$/);
+    console.log("OFFLINE_JOURNEY", "one-pattern-two-readings");
     await expect(page.locator("#scratch-hex")).toHaveText("0x05");
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/add-subtract\/$/);
-    await page.locator("#chapter-breakpoint").check();
-    await page.locator("#debug").click();
+    console.log("OFFLINE_JOURNEY", "add-subtract");
+    await chooseChapterBreakpoint(page,"chapter-breakpoint");
+    console.log("OFFLINE_JOURNEY selected result breakpoint",await page.locator("#chapter-breakpoint").isChecked());
+    await startChapterActivity(page);
+    console.log("OFFLINE_JOURNEY clicked start",await page.locator("#state-badge").textContent());
     await expect(page.locator('[data-number-register="t2"] [data-read="hex"]')).toHaveText("0x000000000000000c",{timeout:45000});
     await page.locator("#continue").click();
     await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/carry-overflow\/$/);
-    await page.locator("#chapter-breakpoint").check();
-    await page.locator("#debug").click();
+    console.log("OFFLINE_JOURNEY", "carry-overflow");
+    await chooseChapterBreakpoint(page,"chapter-breakpoint");
+    console.log("OFFLINE_JOURNEY selected result breakpoint",await page.locator("#chapter-breakpoint").isChecked());
+    await startChapterActivity(page);
+    console.log("OFFLINE_JOURNEY clicked start",await page.locator("#state-badge").textContent());
     await expect(page.locator('[data-number-register="t3"] [data-read="unsigned"]')).toHaveText("1",{timeout:45000});
     await expect(page.locator('[data-number-register="t4"] [data-read="unsigned"]')).toHaveText("0");
     await page.locator("#continue").click();
@@ -192,26 +204,30 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     for (const [id,register,expected] of [["word-results","t2","0xffffffff80000000"],["change-selected-bits","t4","0x0000000000000091"],["shift-and-sign","t4","0xfffffffffffffffe"],["compare-same-bits","t2","0x0000000000000001"]]) {
       await next(page).click();
       await expect(page).toHaveURL(new RegExp(`/lessons/${id}/$`));
-      await page.locator("#chapter-breakpoint").check();
-      await page.locator("#debug").click();
+      console.log("OFFLINE_JOURNEY",id);
+      await chooseChapterBreakpoint(page,"chapter-breakpoint");
+      await startChapterActivity(page);
       await expect(page.locator(`[data-result-register="${register}"] [data-read="hex"]`)).toHaveText(expected,{timeout:45000});
       await page.locator("#continue").click();
       await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
     }
     await next(page).click();await expect(page).toHaveURL(/\/lessons\/branch-next-pc\/$/);
-    await page.locator("#debug").click();await expect(page.locator("#branch-diagram")).toBeVisible({timeout:45000});
+    console.log("OFFLINE_JOURNEY", "branch-next-pc");
+    await startChapterActivity(page);await expect(page.locator("#branch-diagram")).toBeVisible({timeout:45000});
     await page.locator("#step").click();await expect(page.locator("#branch-outcome")).toHaveText("Observed fall-through path.",{timeout:45000});
     await page.locator("#continue").click();await expect(page.locator("#branch-result-signed")).toHaveText("5",{timeout:45000});
     await page.locator("#continue").click();await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
     await next(page).click();await expect(page).toHaveURL(/\/lessons\/jump-next-pc\/$/);
-    await page.locator("#debug").click();await expect(page.locator("#arithmetic-step-rows tr")).toHaveCount(1,{timeout:45000});
+    console.log("OFFLINE_JOURNEY", "jump-next-pc");
+    await startChapterActivity(page);await expect(page.locator("#arithmetic-step-rows tr")).toHaveCount(1,{timeout:45000});
     for(let i=0;i<5;i++){await page.locator("#step").click();await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});}
     await expect(page.locator('[data-result-register="t2"] [data-read="signed"]')).toHaveText("10",{timeout:45000});
     await expect(page.locator("#arithmetic-step-rows tr")).toHaveCount(3);
     await page.locator("#continue").click();await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/loop-sum\/$/);
-    await page.locator("#debug").click();
+    console.log("OFFLINE_JOURNEY", "loop-sum");
+    await startChapterActivity(page);
     await expect(page.locator("#loop-counter")).toHaveText("1",{timeout:45000});
     await page.locator("#step").click();
     await expect(page.locator("#branch-outcome")).toHaveText("Observed fall-through path.",{timeout:45000});
@@ -222,7 +238,8 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await expect(page.locator("#state-badge")).toHaveText("Stopped",{timeout:45000});
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/multiply-halves\/$/);
-    await page.locator("#debug").click();
+    console.log("OFFLINE_JOURNEY", "multiply-halves");
+    await startChapterActivity(page);
     await expect(page.locator("#multiply-evidence")).toBeVisible({timeout:45000});
     await page.locator("#step").click();
     await expect(page.locator('[data-product-half="mul"]').first()).toHaveText("0xfffffffffffffffa",{timeout:45000});
@@ -232,7 +249,8 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await expect(page.locator("#state-badge")).toHaveText("Stopped",{timeout:45000});
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/divide-and-remainder\/$/);
-    await page.locator("#debug").click();
+    console.log("OFFLINE_JOURNEY", "divide-and-remainder");
+    await startChapterActivity(page);
     await expect(page.locator("#division-evidence")).toBeVisible({timeout:45000});
     await page.locator("#step").click();
     await expect(page.locator('[data-division-draft="explore"] [data-quotient-hex]').first()).toHaveText("0xfffffffffffffffe",{timeout:45000});
@@ -242,21 +260,22 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await expect(page.locator("#state-badge")).toHaveText("Stopped",{timeout:45000});
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/decimal-digit-counter\/$/);
+    console.log("OFFLINE_JOURNEY", "decimal-digit-counter");
     await expect(page.locator("#source")).toHaveValue(scaffold);
     await fillSource(page,alternative);
-    await page.locator("#debug").click();
+    await page.getByRole("button",{name:"Run to result",exact:true}).click();
     await expect(page.locator('[data-result-register="t2"] [data-read="unsigned"]')).toHaveText("3",{timeout:45000});
     await page.locator("#continue").click();
     await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
     await page.locator('[data-chapter-draft="exercise"]').first().click();
     await fillSource(page,withInput(broken,"0"));
-    await page.locator("#debug").click();
+    await page.getByRole("button",{name:"Run to result",exact:true}).click();
     await expect(page.locator('[data-result-register="t2"] [data-read="unsigned"]')).toHaveText("0",{timeout:45000});
     await page.locator("#continue").click();
     await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
     const repaired=withInput(broken.replace("    beq t1,x0,inspect_result\n",""),"0");
     await fillSource(page,repaired);
-    await page.locator("#debug").click();
+    await page.getByRole("button",{name:"Run to result",exact:true}).click();
     await expect(page.locator('[data-result-register="t2"] [data-read="unsigned"]')).toHaveText("1",{timeout:45000});
     await expect(page.locator('[data-result-register="t0"] [data-read="unsigned"]')).toHaveText("0");
     await page.locator("#continue").click();
@@ -269,9 +288,117 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await page.locator("#lesson-complete").check();
     await expect(page.locator("#lesson-complete")).toBeChecked();
     await next(page).click();
-    await expect(page).toHaveURL(/\/lessons\/addition\/$/);
+    await expect(page).toHaveURL(/\/lessons\/read-add-bits\/$/);
+    await expect(page.getByRole("navigation",{name:"Breadcrumb"})).toContainText("Chapter 3 — Instruction encoding and processor");
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/read-immediate-offsets\/$/);
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/read-pc-relative-offsets\/$/);
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/read-upper-immediates\/$/);
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/pseudo-instructions-and-linking\/$/);
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/fetch-to-next-pc\/$/);
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/single-cycle-datapath\/$/);
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/multi-cycle-execution\/$/);
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/independent-loop-decode\/$/);
+    // Walk the canonical Chapter IV after the accepted Chapter III predecessor.
+    const chapterFour=["addresses-and-values","load-store-eight-bytes","memory-widths-and-endian","alignment-and-target-behavior","array-indexing","pointer-reversal","bounded-strings","record-layout","array-string-library"];
+    for(const id of chapterFour){
+      await next(page).click();
+      await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
+      await expect(page.locator("#source")).not.toHaveValue("");
+      console.log("OFFLINE_JOURNEY",id);
+    }
+    const chapterFive=["leaf-call","argument-return-convention","stack-frame","nested-call-repair","stack-arguments-recursion","c-assembly-interoperability","aggregate-layout-abi","stats-library"];
+    for(const id of chapterFive){
+      await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
+      await expect(page.locator("#source")).not.toHaveValue("");
+      console.log("OFFLINE_JOURNEY",id);
+    }
+    // Follow the newly integrated canonical Chapter VI before the still-active
+    // earlier modules. Continue onto the first remaining active earlier route.
+    const chapterSix=["directives-sections-symbols","object-unresolved-symbols","pc-relative-relocations","linker-relaxation","elf-headers-segments","linker-scripts-placement","mixed-project-repair","rebuild-exported-source"];
+    for(const id of chapterSix){
+      await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
+      await expect(page.locator("#source")).not.toHaveValue("");
+      await expect(page.locator("#project-file-picker")).toBeVisible();
+      console.log("OFFLINE_JOURNEY",id);
+    }
+    const chapterSeven=["clock-latency-throughput","five-stage-pipeline","data-hazards-forwarding","control-hazards-flush","branch-prediction-model","memory-hierarchy-locality","cache-mapping-lru","cache-write-policies","sequential-strided-arrays","superscalar-renaming-ooo","integrated-performance-comparison"];
+    for(const id of chapterSeven){
+      await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
+      await expect(page.locator(".performance-model").first()).toBeVisible();
+      if(["branch-prediction-model","memory-hierarchy-locality","cache-mapping-lru","cache-write-policies"].includes(id)){
+        await expect(page.locator("#run")).toHaveCount(0);await expect(page.locator("#source")).toHaveCount(0);
+      }else await expect(page.locator("#source")).not.toHaveValue("");
+      console.log("OFFLINE_JOURNEY",id);
+    }
+    const chapterEight=["read-binary32","precision-binary64-rounding","fp-load-store","fp-arithmetic-rounding","hard-float-call","numerical-calibration"];
+    for(const [i,id] of chapterEight.entries()){
+      await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
+      if(i<2){await expect(page.locator(".floating-model").first()).toBeVisible();await expect(page.locator("#run")).toHaveCount(0);await expect(page.locator("#source")).toHaveCount(0);}
+      else await expect(page.locator("#source")).not.toHaveValue("");
+      console.log("OFFLINE_JOURNEY",id);
+    }
+    // Canonical IX follows VIII: one real browser C exercise and five
+    // explicitly external-only complete source activities. The dedicated IX
+    // offline suites already exercise the real core and external draft/export.
+    // This cumulative journey verifies that the installed release preserves
+    // every route, the correct execution affordance, and the legacy boundary.
+    const chapterNine=["compressed-mixed-width","zbb-bit-operations","vector-length","vector-load-add-store","vector-mask-strip-mining","scalar-vector-add"];
+    expect(catalogue.filter(l=>l.module==="chapter-9").map(l=>l.id)).toEqual(chapterNine);
+    for(const [i,id] of chapterNine.entries()){
+      await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
+      await expect(page.getByRole("navigation",{name:"Breadcrumb"})).toContainText("Chapter 9 — ISA extensions");
+      expect(await page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+      if(i===0){
+        await expect(page.locator("#source")).toHaveValue(/c\.li t0,7/);
+        await expect(page.locator("#debug")).toBeEnabled();
+      }else{
+        await expect(page.locator(".external-target")).toContainText("There is no browser Run");
+        await expect(page.locator("#external-source")).toHaveValue(/li a7,93/);
+        await expect(page.locator("#external-download")).toBeEnabled();
+        await expect(page.locator("#run,#debug,#step")).toHaveCount(0);
+        expect(page.workers()).toHaveLength(0);
+      }
+      console.log("OFFLINE_JOURNEY",id);
+    }
+    const chapterTen=["two-harts-shared-word","reservation-retry","atomic-add","lock-acquire-release","rvwmo-message-passing","coherence-consistency","fence-i-local","shared-counter-repair"];
+    expect(catalogue.filter(l=>l.module==="chapter-10").map(l=>l.id)).toEqual(chapterTen);
+    for(const [i,id] of chapterTen.entries()){
+      await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
+      await expect(page.getByRole("navigation",{name:"Breadcrumb"})).toContainText("Chapter 10 — Harts and atomics");
+      expect(await page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+      if([4,5].includes(i)){await expect(page.locator("#ordering-model")).toBeVisible();await expect(page.locator("#run,#debug,#step")).toHaveCount(0);}
+      else{await expect(page.locator("#source")).toHaveValue(/\.option norvc/);await expect(page.locator("#run")).toBeEnabled();}
+      console.log("OFFLINE_JOURNEY",id);
+    }
+    const chapterEleven=["privilege-csr","elf-load-stack","ecall-write","exceptions-interrupts","timer-context-switch","sv39-page-walk","guard-page-fault","tlb-sfence","ascii-uppercase"];
+    expect(catalogue.filter(l=>l.module==="chapter-11").map(l=>l.id)).toEqual(chapterEleven);
+    for(const [i,id] of chapterEleven.entries()){
+      await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
+      await expect(page.getByRole("navigation",{name:"Breadcrumb"})).toContainText("Chapter 11 — Operating systems");
+      expect(await page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+      if([5,7].includes(i)){await expect(page.locator("#run,#debug,#step")).toHaveCount(0);}
+      else{await expect(page.locator("#source")).toHaveValue(/\.option norvc/);await expect(page.locator("#run")).toBeEnabled();}
+      console.log("OFFLINE_JOURNEY",id);
+    }
+    await next(page).click();
+    await expect(page).toHaveURL(/\/lessons\/addition-wraps\/$/);
+    console.log("OFFLINE_JOURNEY", "addition-wraps");
   }finally{
-    await context.setOffline(false);server.closeAllConnections();
+    // A test timeout may have closed the browser context already; still tear
+    // down the server without masking the original action error.
+    await context.setOffline(false).catch(error=>{
+      if (!context.browser()?.isConnected()) return;
+      throw error;
+    });
+    server.closeAllConnections();
     await new Promise(resolve=>server.close(resolve));
   }
 });

@@ -2,7 +2,7 @@
   "id": "ecall-write",
   "module": "chapter-11",
   "title": "ECALL into xv6 and return",
-  "summary": "Trace real write result and qualified privilege transition.",
+  "summary": "Observe actual user write arguments, returned count and stdout; intermediate kernel trace unavailable.",
   "before": [
     "ECALL requests a service, not a normal function call. xv6 reads the system-call number and arguments, runs its handler, and returns a result in a0. The privilege transition is performed by hardware; the kernel decides what the call means."
   ],
@@ -17,12 +17,12 @@
     }
   ],
   "experiment": {
-    "task": "Edit actual message/length/fd: A newline length2; length0; fd−1; length1. Observe actual writes/return; no guessed kernel trace.",
-    "hint": "Worker user-step may skip intermediate kernel events."
+    "task": "Edit the ordinary message to A newline and set length 2; compare returned count and stdout. Try length 0 and length 1 with the original message. Keep the ordinary stdout descriptor 1.",
+    "hint": "User instruction stepping can skip intermediate kernel events. Only actual user observations are shown here."
   },
   "kind": "program",
   "language": "asm",
-  "foldSource": true,
+  "foldSource": false,
   "sourceFile": "ecall-write.s",
   "observe": [
     "a0",
@@ -32,10 +32,10 @@
     "s0"
   ],
   "result": "s0",
-  "firstRun": "Pause at call_write, after_write and inspect_result; actual S path only when captured.",
-  "firstObservation": "Expected Hi newline, a0/s0=3; actual qualified U cause8 sepc and real return PC, never simulated.",
+  "firstRun": "Predict the returned count and stdout. Run to result, or Start debugging at call_write and Step to observe actual user return.",
+  "firstObservation": "Expected Hi newline and returned count 3; observe actual user PC and registers. Intermediate kernel state is unavailable.",
   "chapterDrafts": {},
-  "integrationGate": "Actual privileged/kernel/mapped state, process/hart/CSR and browser trace qualification C, local 11.1/11.3 and 11.5/11.6 novel reference before propagation. Actual current user observations only; no fake kernel trace.",
+  "integrationGate": "Approved ordinary current user activity with separately labelled historical evidence where applicable; independent exact-head integrated review and publication required.",
   "cases": [
     [
       "A newline",
@@ -48,14 +48,47 @@
       0
     ],
     [
-      "fd=-1",
-      3,
-      -1
-    ],
-    [
       "Hi newline",
       1,
       1
     ]
+  ],
+  "unit": "11.3",
+  "ecallWriteReference": true,
+  "referenceShell": "result",
+  "referenceStart": "run",
+  "chapterResultLabel": "inspect_result",
+  "numberReadings": "unsigned",
+  "explanation": [
+    "ECALL requests a service, not a normal function call. xv6 reads the system-call number and arguments, runs its handler, and returns a result in a0. The privilege transition is performed by hardware; the kernel decides what the call means.",
+    "User call and return PCs are actual observed pauses; intermediate kernel activity is conceptual unless separately captured."
+  ],
+  "workedCases": {
+    "columns": [
+      "Input",
+      "Requested length",
+      "Expected result"
+    ],
+    "rows": [
+      [
+        "A newline",
+        2,
+        2
+      ],
+      [
+        "Hi newline",
+        0,
+        0
+      ],
+      [
+        "Hi newline",
+        1,
+        1
+      ]
+    ]
+  },
+  "references": [
+    "rv64",
+    "xv6"
   ]
 }

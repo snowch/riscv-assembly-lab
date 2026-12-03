@@ -1,0 +1,310 @@
+{
+  "chromium": "156.0.8078.79",
+  "wasmSHA256": "0ba28484098f7392088466d0e5f698d660ec29f330fc92875f8522e49d4982cc",
+  "sourceSHA256": {
+    "fp": "6e2a7ee80b51ffbeecb08d0d5f75ab5d19270c134c2a6e9201d30d5a0bef7dcd",
+    "ix": "55bf0e7d1c7c77c37ee71d385e4db9e1d85ca3f5f9b47a359f321aaa14996e18",
+    "caller": "ff32d292377aa0052e7311100ae0df7b5652536c731cecee0193b834764f3af4",
+    "bridge": "f4052f4a36e9fd3b5a706aa90a6c635925e0d82e4f97530c1ad4ee507c66c5aa",
+    "uart": "8a47b381183ed3bf3b36f3169c482923cf8f3203a821c70f72c7c4ca7e7a5804",
+    "timer": "21dd7246c70e3b4f72e99d422f3071edbfdf9e249added9608bc4c7f14d90a9b"
+  },
+  "observations": {
+    "fp": {
+      "phases": [
+        "Loading tools and xv6…",
+        "Assembling and linking…",
+        "Restoring xv6 checkpoint…",
+        "Breakpoint reached, before this instruction",
+        "Running to the end of your code…"
+      ],
+      "output": "",
+      "actualDone": true,
+      "entry": 65536,
+      "bytes": 5816,
+      "snapshots": [
+        {
+          "pc": "0x000000000001003c",
+          "pauseId": 1,
+          "state": {
+            "runId": "b17b0d58-bc7d-455f-8225-147e1827f9ad",
+            "elfSHA256": "26257110151201e353512c884f5a39b91352a3bc4e65e8735524f1a478596473",
+            "programSHA256": "6e2a7ee80b51ffbeecb08d0d5f75ab5d19270c134c2a6e9201d30d5a0bef7dcd",
+            "pc": "0x000000000001003c",
+            "pauseId": 1,
+            "available": true,
+            "source": "architectural-user-fpr",
+            "fs": 3,
+            "fcsr": "0x0000000000000001",
+            "frm": 0,
+            "fflags": 1,
+            "addressSpace": "0x8000000000080f63",
+            "registers": [
+              "0xffffffff3f800000",
+              "0xffffffff33800000",
+              "0xffffffff3f800000",
+              "0xffffffff3f800001",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000"
+            ]
+          },
+          "t0": "0x0000000033800000",
+          "s0": "0x0000000000000001",
+          "s1": "0x000000003f800000"
+        }
+      ],
+      "park": null
+    },
+    "mixedWidth": [
+      {
+        "phases": [
+          "Loading tools and xv6…",
+          "Assembling and linking…",
+          "Restoring xv6 checkpoint…",
+          "Breakpoint reached, before this instruction",
+          "After one machine instruction",
+          "After one machine instruction",
+          "After one machine instruction",
+          "Running to the end of your code…"
+        ],
+        "output": "",
+        "actualDone": true,
+        "entry": 65536,
+        "bytes": 5856,
+        "snapshots": [
+          {
+            "pc": "0x0000000000010000",
+            "pauseId": 1,
+            "state": null,
+            "t0": "0x0505050505050505",
+            "s0": "0x0000000000004f70",
+            "s1": "0x0000000000014f50"
+          },
+          {
+            "pc": "0x0000000000010002",
+            "pauseId": 2,
+            "state": null,
+            "t0": "0x0000000000000007",
+            "s0": "0x0000000000004f70",
+            "s1": "0x0000000000014f50"
+          },
+          {
+            "pc": "0x0000000000010006",
+            "pauseId": 3,
+            "state": null,
+            "t0": "0x000000000000000c",
+            "s0": "0x0000000000004f70",
+            "s1": "0x0000000000014f50"
+          },
+          {
+            "pc": "0x0000000000010008",
+            "pauseId": 4,
+            "state": null,
+            "t0": "0x000000000000000a",
+            "s0": "0x0000000000004f70",
+            "s1": "0x0000000000014f50"
+          }
+        ],
+        "park": null
+      },
+      {
+        "phases": [
+          "Loading tools and xv6…",
+          "Assembling and linking…",
+          "Restoring xv6 checkpoint…",
+          "Breakpoint reached, before this instruction",
+          "After one machine instruction",
+          "After one machine instruction",
+          "After one machine instruction",
+          "Running to the end of your code…"
+        ],
+        "output": "",
+        "actualDone": true,
+        "entry": 65536,
+        "bytes": 5856,
+        "snapshots": [
+          {
+            "pc": "0x0000000000010000",
+            "pauseId": 1,
+            "state": null,
+            "t0": "0x0505050505050505",
+            "s0": "0x0000000000004f70",
+            "s1": "0x0000000000014f50"
+          },
+          {
+            "pc": "0x0000000000010002",
+            "pauseId": 2,
+            "state": null,
+            "t0": "0x0000000000000003",
+            "s0": "0x0000000000004f70",
+            "s1": "0x0000000000014f50"
+          },
+          {
+            "pc": "0x0000000000010006",
+            "pauseId": 3,
+            "state": null,
+            "t0": "0x0000000000000007",
+            "s0": "0x0000000000004f70",
+            "s1": "0x0000000000014f50"
+          },
+          {
+            "pc": "0x0000000000010008",
+            "pauseId": 4,
+            "state": null,
+            "t0": "0x0000000000000006",
+            "s0": "0x0000000000004f70",
+            "s1": "0x0000000000014f50"
+          }
+        ],
+        "park": null
+      }
+    ],
+    "mixedAssemblyC": {
+      "phases": [
+        "Loading tools and xv6…",
+        "Building explicit project objects and linking…",
+        "Restoring xv6 checkpoint…",
+        "Breakpoint reached, before this instruction",
+        "Running to the end of your code…"
+      ],
+      "output": "",
+      "actualDone": true,
+      "entry": 65536,
+      "bytes": 6224,
+      "snapshots": [
+        {
+          "pc": "0x0000000000010040",
+          "pauseId": 1,
+          "state": {
+            "runId": "77007917-b7ec-4ee9-8487-a504a1d8d2f5",
+            "elfSHA256": "64abefd7a81506faf7daff274e9a7fb60cc8d3b4a45c75bb5b64416c3a864994",
+            "programSHA256": "ff32d292377aa0052e7311100ae0df7b5652536c731cecee0193b834764f3af4",
+            "pc": "0x0000000000010040",
+            "pauseId": 1,
+            "available": true,
+            "source": "architectural-user-fpr",
+            "fs": 3,
+            "fcsr": "0x0000000000000000",
+            "frm": 0,
+            "fflags": 0,
+            "addressSpace": "0x8000000000080f63",
+            "registers": [
+              "0x7ff8123456789abc",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x401c000000000000",
+              "0x8000000000000000",
+              "0x401c000000000000",
+              "0x401c000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000",
+              "0x0000000000000000"
+            ]
+          },
+          "t0": "0x7ff8123456789abc",
+          "s0": "0x0000000000004f70",
+          "s1": "0x0000000000014f50"
+        }
+      ],
+      "park": null
+    },
+    "typedUart": {
+      "phases": [
+        "Loading the RISC-V tools…",
+        "Building explicit project objects and linking…",
+        "Booting the bare-metal ELF…",
+        "Breakpoint reached, before this instruction",
+        "Running to the end of your code…"
+      ],
+      "output": "Hello, UART!\n",
+      "actualDone": true,
+      "entry": 2147483648,
+      "bytes": 6232,
+      "snapshots": [
+        {
+          "pc": "0x000000008000002c",
+          "pauseId": 1,
+          "state": null,
+          "t0": "0x0000000010000000",
+          "s0": "0x000000008000005d",
+          "s1": "0x000000008000005d"
+        }
+      ],
+      "park": {
+        "arrivalPC": "0x0000000080000048"
+      }
+    },
+    "timer": {
+      "phases": [
+        "Loading the RISC-V tools…",
+        "Assembling and linking…",
+        "Booting the bare-metal ELF…",
+        "Breakpoint reached, before this instruction",
+        "Running to the end of your code…"
+      ],
+      "output": "1\n2\n3",
+      "actualDone": true,
+      "entry": 2147483648,
+      "bytes": 6632,
+      "snapshots": [
+        {
+          "pc": "0x0000000080000078",
+          "pauseId": 1,
+          "state": null,
+          "t0": "0x0000000010000000",
+          "s0": "0x0000000000000003",
+          "s1": "0x0000000000000003"
+        }
+      ],
+      "park": null
+    }
+  }
+}

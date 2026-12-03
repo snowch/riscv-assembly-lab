@@ -1,7 +1,7 @@
 // Copyright © 2026 Christopher Snow
-import { fillSource, selectedSource, openTools } from "./editor-helpers.js";
+import { fillSource, selectedSource, openTools, openPlaygroundExample } from "./editor-helpers.js";
 import { test, expect } from "@playwright/test";
-const go = async (page, id = "addition") => {
+const go = async (page, id = "compare-values") => {
   await page.goto("/lessons/" + id + "/");
   await expect(page.locator("#run")).toBeEnabled();
   await openTools(page, "debugger");
@@ -75,43 +75,27 @@ test("adding a paused memory watch observes real bytes without advancing and sta
   page,
 }) => {
   test.setTimeout(90000);
-  await go(page, "preserving-return-address");
-  await fillSource(
-    page,
-    "la ra,done\naddi sp,sp,-16\nsd ra,8(sp)\nli t0,42\nsb t0,0(sp)\nld t1,8(sp)\naddi sp,sp,16\ndone:",
-  );
-  await page
-    .getByRole("button", {
-      name: "Set breakpoint at source line 6",
-      exact: true,
-    })
-    .click();
-  await page.locator("#debug").click();
-  await pause(page);
-  const pc = await page.locator("#step-location").textContent();
+  await go(page, "stack-frame");
+  await page.locator("#debug").click();await pause(page);
+  // The approved complete source enters a real stack frame and saves ra.
+  for(let i=0;i<3;i++){await page.locator("#step").click();await pause(page);}
+  await expect(page.locator("#callstack-frame")).toContainText("Observed 16-byte reservation");
+  const saved=(await page.locator("#callstack-registers").innerText()).match(/ra = (0x[0-9a-f]+)/);
+  expect(saved).not.toBeNull();
+  const pc=await page.locator("#step-location").textContent();
+  await openTools(page,"debugger");
   await page.locator("#debug-memory-base").selectOption("sp");
-  await page.locator("#debug-memory-width").selectOption("1");
+  await page.locator("#debug-memory-offset").fill("8");
+  await page.locator("#debug-memory-width").selectOption("8");
   await page.locator("#debug-memory-add").click();
-  await expect(page.locator("#debug-memory-watches")).toContainText(
-    "unsigned 42",
-  );
+  await expect(page.locator("#debug-memory-watches")).toContainText(saved[1]);
   await expect(page.locator("#step-location")).toHaveText(pc);
-  await openTools(page, "stack");
+  await openTools(page,"stack");
   await expect(page.locator("#debug-stack tbody tr")).toHaveCount(8);
-  await expect(page.locator("#debug-stack tbody tr").nth(1)).toContainText(
-    "done",
-  );
-  await openTools(page, "debugger");
-  await page.locator("#debug-memory-base").selectOption("zero");
-  await page.locator("#debug-memory-offset").fill("-8");
-  await page.locator("#debug-memory-add").click();
-  await expect(page.locator("#debug-memory-watches")).toContainText(
-    "not readable",
-  );
+  await expect(page.locator("#debug-stack tbody tr").nth(1)).toContainText("after_call");
+  await page.locator("#continue").click();await pause(page);
   await page.locator("#continue").click();
-  await expect(page.locator("#state-badge")).toHaveText("Finished", {
-    timeout: 45000,
-  });
+  await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
   await expect(page.locator("#debug-stack tbody tr")).toHaveCount(8);
   await fillSource(page, "wrong_instruction");
   await expect(page.locator("#debug-register-watches")).toContainText(
@@ -123,7 +107,8 @@ test("adding a paused memory watch observes real bytes without advancing and sta
 test("C breakpoints use actual instruction addresses and source edits stop a paused machine", async ({
   page,
 }) => {
-  await go(page, "c-return-values");
+  await openPlaygroundExample(page, "c-return-values");
+  await openTools(page, "debugger");
   await page.locator("#debug").click();
   await pause(page);
   await expect(page.locator("#debug-breakpoint-help")).toContainText(

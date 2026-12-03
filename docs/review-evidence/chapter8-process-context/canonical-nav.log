@@ -1,0 +1,180 @@
+
+Running 10 tests using 2 workers
+
+(node:1547227) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:1547226) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:1547226) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:1547227) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/10] [desktop] › tests/browser/chapter8-context.spec.js:38:1 › Chapter VIII actual two-process named context checkpoints and historical rows
+[2/10] [desktop] › tests/browser/chapter-navigation.spec.js:49:1 › Start follows all eight opening lessons, with the same compact menu and completion state
+(node:1547762) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:1547762) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[3/10] [phone] › tests/browser/chapter-navigation.spec.js:49:1 › Start follows all eight opening lessons, with the same compact menu and completion state
+[4/10] [desktop] › tests/browser/chapter-navigation.spec.js:101:1 › progress counts only catalogue IDs and refreshes across tabs
+[5/10] [desktop] › tests/browser/chapter-navigation.spec.js:118:1 › tab-only completion marks remain visible in the same menu when persistence fails
+[6/10] [desktop] › tests/browser/chapter-navigation.spec.js:136:1 › the saved release keeps the canonical chapter, navigation, and catalogue available offline
+[7/10] [phone] › tests/browser/chapter-navigation.spec.js:101:1 › progress counts only catalogue IDs and refreshes across tabs
+[8/10] [phone] › tests/browser/chapter-navigation.spec.js:118:1 › tab-only completion marks remain visible in the same menu when persistence fails
+[9/10] [phone] › tests/browser/chapter-navigation.spec.js:136:1 › the saved release keeps the canonical chapter, navigation, and catalogue available offline
+[10/10] [phone] › tests/browser/chapter8-context.spec.js:38:1 › Chapter VIII actual two-process named context checkpoints and historical rows
+[desktop] › tests/browser/chapter-navigation.spec.js:136:1 › the saved release keeps the canonical chapter, navigation, and catalogue available offline
+OFFLINE_JOURNEY downloaded and disconnected
+
+OFFLINE_JOURNEY opening hello-world
+
+OFFLINE_JOURNEY opening meet-the-machine
+
+OFFLINE_JOURNEY opening source-to-machine
+
+OFFLINE_JOURNEY opening program-structure
+
+OFFLINE_JOURNEY opening add-inside-processor
+
+OFFLINE_JOURNEY opening focus-on-instructions
+
+OFFLINE_JOURNEY opening write-your-own-program
+
+OFFLINE_JOURNEY opening take-program-outside
+
+OFFLINE_JOURNEY read-bits
+
+OFFLINE_JOURNEY one-pattern-two-readings
+
+OFFLINE_JOURNEY add-subtract
+
+OFFLINE_JOURNEY selected result breakpoint true
+
+OFFLINE_JOURNEY clicked start Starting
+
+OFFLINE_JOURNEY carry-overflow
+
+OFFLINE_JOURNEY selected result breakpoint true
+
+OFFLINE_JOURNEY clicked start Starting
+
+OFFLINE_JOURNEY word-results
+
+OFFLINE_JOURNEY change-selected-bits
+
+OFFLINE_JOURNEY shift-and-sign
+
+OFFLINE_JOURNEY compare-same-bits
+
+OFFLINE_JOURNEY branch-next-pc
+
+OFFLINE_JOURNEY jump-next-pc
+
+OFFLINE_JOURNEY loop-sum
+
+OFFLINE_JOURNEY multiply-halves
+
+OFFLINE_JOURNEY divide-and-remainder
+
+OFFLINE_JOURNEY decimal-digit-counter
+
+OFFLINE_JOURNEY addresses-and-values
+
+OFFLINE_JOURNEY load-store-eight-bytes
+
+OFFLINE_JOURNEY memory-widths-and-endian
+
+OFFLINE_JOURNEY alignment-and-target-behavior
+
+OFFLINE_JOURNEY array-indexing
+
+OFFLINE_JOURNEY pointer-reversal
+
+OFFLINE_JOURNEY bounded-strings
+
+OFFLINE_JOURNEY record-layout
+
+OFFLINE_JOURNEY array-string-library
+
+OFFLINE_JOURNEY leaf-call
+
+OFFLINE_JOURNEY argument-return-convention
+
+OFFLINE_JOURNEY stack-frame
+
+OFFLINE_JOURNEY nested-call-repair
+
+OFFLINE_JOURNEY stack-arguments-recursion
+
+OFFLINE_JOURNEY c-assembly-interoperability
+
+OFFLINE_JOURNEY aggregate-layout-abi
+
+OFFLINE_JOURNEY stats-library
+
+OFFLINE_JOURNEY directives-sections-symbols
+
+OFFLINE_JOURNEY object-unresolved-symbols
+
+OFFLINE_JOURNEY pc-relative-relocations
+
+OFFLINE_JOURNEY linker-relaxation
+
+OFFLINE_JOURNEY elf-headers-segments
+
+OFFLINE_JOURNEY linker-scripts-placement
+
+OFFLINE_JOURNEY mixed-project-repair
+
+OFFLINE_JOURNEY rebuild-exported-source
+
+OFFLINE_JOURNEY clock-latency-throughput
+
+OFFLINE_JOURNEY five-stage-pipeline
+
+OFFLINE_JOURNEY data-hazards-forwarding
+
+OFFLINE_JOURNEY control-hazards-flush
+
+OFFLINE_JOURNEY branch-prediction-model
+
+OFFLINE_JOURNEY memory-hierarchy-locality
+
+OFFLINE_JOURNEY cache-mapping-lru
+
+OFFLINE_JOURNEY cache-write-policies
+
+OFFLINE_JOURNEY sequential-strided-arrays
+
+OFFLINE_JOURNEY superscalar-renaming-ooo
+
+OFFLINE_JOURNEY integrated-performance-comparison
+
+OFFLINE_JOURNEY read-binary32
+
+OFFLINE_JOURNEY precision-binary64-rounding
+
+OFFLINE_JOURNEY fp-load-store
+
+OFFLINE_JOURNEY fp-arithmetic-rounding
+
+OFFLINE_JOURNEY hard-float-call
+
+OFFLINE_JOURNEY numerical-calibration
+
+OFFLINE_JOURNEY addition-wraps
+
+  1 skipped
+  9 passed (2.8m)

@@ -1,0 +1,17 @@
+message light {"actionTop":505.59375,"action":549.59375,"resultTop":555.53125,"result":603.125,"tableBottom":744.765625,"width":360,"height":800,"overflow":0}
+message dark {"actionTop":505.59375,"action":549.59375,"resultTop":555.53125,"result":603.125,"tableBottom":744.765625,"width":360,"height":800,"overflow":0}
+message light {"actionTop":393.8125,"action":437.8125,"resultTop":443.75,"result":467.546875,"tableBottom":615.125,"width":768,"height":1000,"overflow":0}
+message dark {"actionTop":393.8125,"action":437.8125,"resultTop":443.75,"result":467.546875,"tableBottom":615.125,"width":768,"height":1000,"overflow":0}
+message light {"actionTop":345.078125,"action":389.078125,"resultTop":395.015625,"result":418.8125,"tableBottom":566.390625,"width":1024,"height":900,"overflow":0}
+message dark {"actionTop":345.078125,"action":389.078125,"resultTop":395.015625,"result":418.8125,"tableBottom":566.390625,"width":1024,"height":900,"overflow":0}
+message light {"actionTop":351.40625,"action":395.40625,"resultTop":401.34375,"result":425.140625,"tableBottom":572.71875,"width":1440,"height":1000,"overflow":0}
+message dark {"actionTop":351.40625,"action":395.40625,"resultTop":401.34375,"result":425.140625,"tableBottom":572.71875,"width":1440,"height":1000,"overflow":0}
+coherence light {"actionTop":532.234375,"action":576.234375,"resultTop":632.109375,"result":679.703125,"tableBottom":792.3125,"width":360,"height":800,"overflow":0}
+coherence dark {"actionTop":532.234375,"action":576.234375,"resultTop":632.109375,"result":679.703125,"tableBottom":792.3125,"width":360,"height":800,"overflow":0}
+coherence light {"actionTop":448.484375,"action":492.484375,"resultTop":548.359375,"result":572.15625,"tableBottom":690.703125,"width":768,"height":1000,"overflow":0}
+coherence dark {"actionTop":448.484375,"action":492.484375,"resultTop":548.359375,"result":572.15625,"tableBottom":690.703125,"width":768,"height":1000,"overflow":0}
+coherence light {"actionTop":399.75,"action":443.75,"resultTop":499.625,"result":523.421875,"tableBottom":641.96875,"width":1024,"height":900,"overflow":0}
+coherence dark {"actionTop":399.75,"action":443.75,"resultTop":499.625,"result":523.421875,"tableBottom":641.96875,"width":1024,"height":900,"overflow":0}
+coherence light {"actionTop":406.078125,"action":450.078125,"resultTop":505.953125,"result":529.75,"tableBottom":648.296875,"width":1440,"height":1000,"overflow":0}
+coherence dark {"actionTop":406.078125,"action":450.078125,"resultTop":505.953125,"result":529.75,"tableBottom":648.296875,"width":1440,"height":1000,"overflow":0}
+  2 passed (10.7s)

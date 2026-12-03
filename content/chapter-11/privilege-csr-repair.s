@@ -3,7 +3,7 @@
 .globl _start
 _start:
     li t2,17
-fault_here:
+arithmetic_here:
     addi t2,x0,23
 inspect_result:
     li a0,0

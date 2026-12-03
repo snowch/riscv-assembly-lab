@@ -1,0 +1,125 @@
+--- a/src/device/clint.rs
++++ b/src/device/clint.rs
+@@ -34,8 +34,14 @@
+ 			*mip |= MIP_MSIP;
+ 		}
+ 
+-		if self.mtimecmp > 0 && self.mtime >= self.mtimecmp {
++		// Machine timer pending is a level owned by the comparator, not
++		// a latched edge acknowledged by interrupt delivery. Sample after
++		// each emulated device tick (following a completed CPU instruction).
++		// A future compare/disarm deasserts MTIP; preserve all other bits.
++		if self.mtime >= self.mtimecmp {
+ 			*mip |= MIP_MTIP;
++		} else {
++			*mip &= !MIP_MTIP;
+ 		}
+ 	}
+ 
+@@ -188,3 +194,46 @@
+ 		self.mtime = value;
+ 	}
+ }
++
++#[cfg(test)]
++mod tests {
++	use super::*;
++	fn write_bytes(clint: &mut Clint, address: u64, bytes: &[u8]) {
++		for (i, byte) in bytes.iter().enumerate() { clint.store(address+i as u64,*byte); }
++	}
++	#[test]
++	fn mtip_follows_unsigned_level_and_preserves_unrelated_bits() {
++		let mut c=Clint::new();
++		let unrelated=MIP_MSIP|0x800|0x20;
++		let mut mip=unrelated;
++		// Reset compare=0 is not a disabled sentinel.
++		c.tick(&mut mip); assert_eq!(mip,unrelated|MIP_MTIP);
++		write_bytes(&mut c,0x02004000,&100u64.to_le_bytes());
++		c.tick(&mut mip); assert_eq!(mip,unrelated);
++		c.write_mtime(98);c.tick(&mut mip);assert_eq!(mip,unrelated); // future
++		c.tick(&mut mip);assert_eq!(mip,unrelated|MIP_MTIP); // equal
++		c.tick(&mut mip);assert_eq!(mip,unrelated|MIP_MTIP); // past
++		write_bytes(&mut c,0x02004000,&u64::MAX.to_le_bytes());
++		c.tick(&mut mip);assert_eq!(mip,unrelated); // disarm
++		// Re-arm and expire with no unsigned wrap in this bounded test.
++		write_bytes(&mut c,0x02004000,&105u64.to_le_bytes());
++		c.tick(&mut mip);assert_eq!(mip,unrelated);
++		c.tick(&mut mip);assert_eq!(mip,unrelated);
++		c.tick(&mut mip);assert_eq!(mip,unrelated|MIP_MTIP);
++	}
++	#[test]
++	fn mtip_split_compare_updates_are_sampled_at_device_ticks() {
++		let mut c=Clint::new();let mut mip=0x800;
++		c.write_mtime(0x100000002);
++		write_bytes(&mut c,0x02004000,&0u64.to_le_bytes());
++		c.tick(&mut mip);assert_ne!(mip&MIP_MTIP,0);
++		// Standard split update: high all ones, low target, final high.
++		write_bytes(&mut c,0x02004004,&u32::MAX.to_le_bytes());
++		c.tick(&mut mip);assert_eq!(mip,0x800);
++		write_bytes(&mut c,0x02004000,&10u32.to_le_bytes());
++		c.tick(&mut mip);assert_eq!(mip,0x800);
++		write_bytes(&mut c,0x02004004,&1u32.to_le_bytes());
++		c.tick(&mut mip);assert_eq!(mip,0x800);
++		c.write_mtime(0x100000009);c.tick(&mut mip);assert_eq!(mip,0x800|MIP_MTIP);
++	}
++}
+--- a/src/cpu.rs
++++ b/src/cpu.rs
+@@ -576,7 +576,8 @@
+ 				trap_type: TrapType::MachineTimerInterrupt,
+ 				value: self.pc // dummy
+ 			}, instruction_address, true) {
+-				self.write_csr_raw(CSR_MIP_ADDRESS, self.read_csr_raw(CSR_MIP_ADDRESS) & !MIP_MTIP);
++				// MTIP is level-sensitive and owned by the CLINT comparator.
++				// Taking a timer trap is not an acknowledgment/deassertion.
+ 				self.wfi = false;
+ 				return;
+ 			}
+@@ -4375,6 +4376,35 @@
+ 	}
+ 
+ 	#[test]
++	fn machine_timer_pending_delivery_and_actual_mret_after_disarm() {
++		let mut cpu=create_cpu();
++		cpu.get_mut_mmu().init_memory(128);
++		let start=DRAM_BASE;let handler=start+64;
++		for addr in [start,start+4,start+8] { cpu.get_mut_mmu().store_word(addr,0x00000013).ok().unwrap(); }
++		// Actual handler: sd x5,0(x6); mret.
++		cpu.get_mut_mmu().store_word(handler,0x00533023).ok().unwrap();
++		cpu.get_mut_mmu().store_word(handler+4,0x30200073).ok().unwrap();
++		cpu.x[5]=-1;cpu.x[6]=0x02004000;
++		cpu.get_mut_mmu().get_mut_clint().write_mtime(100);
++		cpu.get_mut_mmu().store_doubleword(0x02004000,100).ok().unwrap();
++		cpu.update_pc(start);cpu.write_csr_raw(CSR_MTVEC_ADDRESS,handler);
++		cpu.write_csr_raw(CSR_MIE_ADDRESS,0);cpu.write_csr_raw(CSR_MSTATUS_ADDRESS,0);
++		cpu.tick();assert_eq!(cpu.read_pc(),start+4);assert_ne!(cpu.read_csr_raw(CSR_MIP_ADDRESS)&MIP_MTIP,0);
++		// Global still disabled: pending is true even with individual enable.
++		cpu.write_csr_raw(CSR_MIE_ADDRESS,MIP_MTIP);
++		cpu.tick();assert_eq!(cpu.read_pc(),start+8);assert_ne!(cpu.read_csr_raw(CSR_MIP_ADDRESS)&MIP_MTIP,0);
++		cpu.write_csr_raw(CSR_MSTATUS_ADDRESS,8);
++		cpu.tick();assert_eq!(cpu.read_pc(),handler);
++		assert_eq!(cpu.read_csr_raw(CSR_MEPC_ADDRESS),start+12);
++		assert_ne!(cpu.read_csr_raw(CSR_MIP_ADDRESS)&MIP_MTIP,0); // still level true in handler
++		cpu.tick();assert_eq!(cpu.read_pc(),handler+4);
++		assert_eq!(cpu.read_csr_raw(CSR_MIP_ADDRESS)&MIP_MTIP,0); // actual compare store
++		assert_eq!(cpu.get_mut_mmu().load_doubleword(0x02004000).ok().unwrap(),u64::MAX);
++		cpu.tick();assert_eq!(cpu.read_pc(),start+12); // actual mret, no spurious handler reentry
++		assert_eq!(cpu.read_csr_raw(CSR_MIP_ADDRESS)&MIP_MTIP,0);
++	}
++
++	#[test]
+ 	fn wfi() {
+ 		let wfi_instruction = 0x10500073;
+ 		let mut cpu = create_cpu();
+--- a/REBUILD.md
++++ b/REBUILD.md
+@@ -144,3 +144,9 @@
+ (current address-space identity, not PID), and raw f0..f31. No mutation,
+ instruction execution, floating conversion, memory reporter or write API.
+ Same kernel/disk as stage 4; regenerate matching runtime-bound checkpoint.
++
++## Stage 6 bounded CLINT MTIP level correction (#108)
++CLINT device tick drives MTIP from unsigned mtime >= mtimecmp (including zero)
++and clears only MTIP when comparator is future/disarmed. CPU timer delivery no
++longer clears the level-owned bit. Existing per-instruction device tick then
++interrupt-sampling order, other interrupt bits and mret semantics unchanged.

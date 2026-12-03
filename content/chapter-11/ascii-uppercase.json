@@ -1,10 +1,10 @@
 {
   "id": "ascii-uppercase",
   "module": "chapter-11",
-  "title": "Independent output utility \u2014 ASCII uppercase",
+  "title": "Independent output utility — ASCII uppercase",
   "summary": "Implement and verify exact byte processing and real xv6 output result.",
   "before": [
-    "Write a utility that turns ASCII a\u2013z into A\u2013Z and copies every other byte unchanged. Process exactly the input length, write the output with xv6 write, and inspect the returned byte count. No interactive keyboard input is needed."
+    "Write a utility that turns ASCII a–z into A–Z and copies every other byte unchanged. Process exactly the input length, write the output with xv6 write, and inspect the returned byte count. No interactive keyboard input is needed."
   ],
   "referenceVersions": [
     {
@@ -17,12 +17,12 @@
     }
   ],
   "experiment": {
-    "task": "Repair the TODO loop. Compare both actual output bytes and returned count for the starter and visible empty, abc, XYZ, z{a@, 00 ff, length32 and invalid33 inputs. For z{a@ the wrong bound 123 writes 5a 5b 41 40 (Z[A@), count 4. The repaired bound 122 writes 5a 7b 41 40 (Z{A@), count 4. Use actual current source and observations; reveal the reference only deliberately.",
+    "task": "Complete the TODO loop. Edit only the visible input bytes within the allocated 32-byte output; compare actual output memory and returned count. For z{a@ compare the separate wrong draft and repair its upper bound. Reveal the reference deliberately only after your own actual attempt.",
     "hint": "The approved explicit la/sub length fallback is used because assembler rejected li label difference."
   },
   "kind": "program",
   "language": "asm",
-  "foldSource": true,
+  "foldSource": false,
   "sourceFile": "ascii-uppercase.s",
   "observe": [
     "t2",
@@ -30,23 +30,27 @@
     "s0"
   ],
   "result": "s0",
-  "firstRun": "Run the unfinished program. The count tells you how many bytes write accepted, not whether your conversion is correct. Inspect the six bytes at output. Complete the TODO so they become 41 5a 30 39 21 0a.",
+  "firstRun": "Run the TODO utility. Compare actual output bytes and returned count; complete the conversion. Count alone is not correctness.",
   "firstObservation": "Compare the actual bytes at output with the expected bytes and the returned count s0 together. The unfinished starter can return 6 while its six output bytes are 00 00 00 00 00 00. After repair the actual bytes are 41 5a 30 39 21 0a with count 6. An empty terminal alone does not establish whether any bytes were written.",
   "chapterDrafts": {
     "reference": {
       "sourceFile": "ascii-uppercase-reference.s",
-      "task": "Reveal after attempt."
+      "task": "After your own actual checkpoint attempt, compare the separate complete reference output bytes and count.",
+      "title": "Separate complete reference",
+      "buttonLabel": "Open separate complete reference"
     },
     "wrong": {
       "sourceFile": "ascii-uppercase-wrong.s",
-      "task": "Repair upper bound123 to122, compare actual bytes 5a 5b 41 40 versus repaired 5a 7b 41 40 on z{a@. Both return count 4."
+      "task": "Edit the visible input to z{a@, Run to result, then repair the upper bound 123 to 122. Compare actual bytes and count 4.",
+      "title": "Repair the upper bound"
     },
     "blank": {
       "sourceFile": "ascii-uppercase-blank.s",
-      "task": "Optional independent blank attempt."
+      "task": "Optional independent blank attempt.",
+      "title": "Independent blank draft"
     }
   },
-  "integrationGate": "Actual privileged/kernel/mapped state, process/hart/CSR and browser trace qualification C, local 11.1/11.3 and 11.5/11.6 novel reference before propagation. Actual current user observations only; no fake kernel trace.",
+  "integrationGate": "Approved ordinary current user activity with separately labelled historical evidence where applicable; independent exact-head integrated review and publication required.",
   "cases": [
     [
       "",
@@ -77,11 +81,6 @@
       "a repeated 32 times",
       "41 repeated 32 times",
       32
-    ],
-    [
-      "a repeated 33 times",
-      "Exit request a0=1; completion observed",
-      "no write"
     ]
   ],
   "outputObservation": {
@@ -99,5 +98,62 @@
     "watchBaseRegister": "t1",
     "watchWidth": 8,
     "binding": "Resolve output from the current linked artifact, require the actual t1 to agree with that symbol, and observe only bytes inside its 32-byte capacity at the current pause. Do not substitute generic segment fallback or inferred output."
-  }
+  },
+  "unit": "11.9",
+  "asciiReference": true,
+  "referenceShell": "result",
+  "referenceStart": "run",
+  "chapterResultLabel": "inspect_result",
+  "numberReadings": "unsigned",
+  "explanation": [
+    "Write a utility that turns ASCII a–z into A–Z and copies every other byte unchanged. Process exactly the input length, write the output with xv6 write, and inspect the returned byte count. No interactive keyboard input is needed.",
+    "Compare the actual bytes at output with the expected bytes and the returned count s0 together. The unfinished starter can return 6 while its six output bytes are 00 00 00 00 00 00. After repair the actual bytes are 41 5a 30 39 21 0a with count 6. An empty terminal alone does not establish whether any bytes were written.",
+    "Show actual paused output memory and returned count together. For bytes 00 ff observe 00 ff and count 2; the current runtime cannot faithfully expose that raw terminal stream. Show printable preview only when supported."
+  ],
+  "workedCases": {
+    "columns": [
+      "Input",
+      "Expected output",
+      "Expected count"
+    ],
+    "rows": [
+      [
+        "",
+        "",
+        0
+      ],
+      [
+        "abc",
+        "ABC",
+        3
+      ],
+      [
+        "XYZ",
+        "XYZ",
+        3
+      ],
+      [
+        "z{a@",
+        "Z{A@",
+        4
+      ],
+      [
+        "0x00 0xff",
+        "00 ff in actual output memory; raw terminal unverified",
+        2
+      ],
+      [
+        "a repeated 32 times",
+        "41 repeated 32 times",
+        32
+      ]
+    ]
+  },
+  "references": [
+    "rv64",
+    "xv6"
+  ],
+  "chapterExploreLabel": "Your incomplete utility",
+  "chapterReturnLabel": "Return to my utility",
+  "projectAttemptGatedReference": "reference"
 }

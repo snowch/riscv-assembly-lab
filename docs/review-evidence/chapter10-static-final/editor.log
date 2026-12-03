@@ -1,0 +1,5 @@
+
+> riscv-assembly-lab@0.1.0 build:editor
+> node tools/build-editor.js
+
+Bundled CodeMirror with 15 pinned, licensed dependencies.

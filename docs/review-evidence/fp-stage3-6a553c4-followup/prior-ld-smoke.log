@@ -1,0 +1,10 @@
+GUEST {"offset":0,"pc":"0x000000000001001c","address":"0x0000000000011000","actual":"0x0807060504030201","expected":"0x0807060504030201","elfSha256":"96f477bc6f0a0a1a24f328c381859ea8906bc3b5b144502153346d42e49e18ca","success":true}
+GUEST {"offset":4,"pc":"0x000000000001001c","address":"0x0000000000011004","actual":"0x0c0b0a0908070605","expected":"0x0c0b0a0908070605","elfSha256":"83f65092bd09bc673725a881e6e7f987211c8d7b4072d6ade7dd26857ca157f1","success":true}
+GUEST {"offset":8,"pc":"0x000000000001001c","address":"0x0000000000011008","actual":"0x100f0e0d0c0b0a09","expected":"0x100f0e0d0c0b0a09","elfSha256":"b35a3149df425720b8207c57108e9a12ee6a707a99362006230bd2b673c2f08a","success":true}
+GUEST {"offset":12,"pc":"0x000000000001001c","address":"0x000000000001100c","actual":"0x14131211100f0e0d","expected":"0x14131211100f0e0d","elfSha256":"8da748f658a990771541559499e566d0b4777bb19a80f3f2d5248f2c3eadd92d","success":true}
+GUEST {"offset":16,"pc":"0x000000000001001c","address":"0x0000000000011010","actual":"0x1817161514131211","expected":"0x1817161514131211","elfSha256":"012fead14aed8c944485f0baac1ec9cf9e3a96743fd56e8cc64179d135d8ca46","success":true}
+EXISTING_GUARD 0x0000000000012000 [
+  'usertrap(): unexpected scause 0x000000000000000d pid=4',
+  'sepc=0x0000000000010008 stval=0x0000000000012000'
+]
+SUMMARY {"guest":5,"guestFailures":[],"qemu":null,"existingGuard":"pass"}

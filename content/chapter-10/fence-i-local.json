@@ -1,0 +1,81 @@
+{
+  "id": "fence-i-local",
+  "module": "chapter-10",
+  "title": "Instruction fetch and FENCE.I",
+  "summary": "Observe two statically linked functions and local instruction-fetch synchronization; no instruction memory is modified.",
+  "before": [
+    "Instructions are bytes in memory. The hart fetches and decodes those bytes before executing them. FENCE.I synchronizes subsequent instruction fetch on the executing hart with prior stores already visible to that hart. This program does not modify instruction memory: both functions are linked before execution. The two results differ because the functions differ, not because of FENCE.I. This exercise demonstrates the instruction and two ordinary fetches; it does not test instruction-cache coherence.",
+    "FENCE.I is local to the executing hart. Other harts need their own synchronization. No physical cache behavior is guaranteed or measured on this functional emulator."
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V unprivileged ISA 20240411 (A v2.1, Zifencei v2.0, RVWMO v2.0)",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    },
+    {
+      "title": "RISC-V privileged ISA",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    }
+  ],
+  "experiment": {
+    "task": "Predict s0=7 and s1=9. Edit only the second function’s immediate before a fresh build to 5, then −1. Compare the actual linked instructions and actual pause registers. Which function changed? Distinguish local from remote scope and explain why changing an immediate at build time cannot demonstrate stale fetch.",
+    "hint": "A fresh source edit produces a new ELF before execution. It is not self-modifying code. The two functions are already linked; no cache state is measured."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": false,
+  "observe": [
+    "s0",
+    "s1"
+  ],
+  "result": "s1",
+  "firstRun": "The two linked functions return different values, with FENCE.I between them. Predict s0 and s1; Run to result. Edit the second immediate before a fresh build.",
+  "firstObservation": "Expected actual s0=7, s1=9 in the starter. The linked FENCE.I is not an executed trace unless captured by an actual Step.",
+  "projects": {
+    "a": {
+      "folder": "fence-i-local",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 1,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "-T lab.ld --no-relax",
+        "command": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234"
+      },
+      "gate": "Approved static one-hart replacement per #103 SPEC_READY 7388733557; exact production target and independent final chapter acceptance required."
+    }
+  },
+  "integrationGate": "Approved static replacement; actual scoped selected runtime, current source/ELF, independent UX and full integrated exact-head review required.",
+  "caseColumns": [
+    "Second immediate (fresh source/build)",
+    "Expected s0",
+    "Expected s1"
+  ],
+  "cases": [
+    [
+      9,
+      7,
+      9
+    ],
+    [
+      5,
+      7,
+      5
+    ],
+    [
+      -1,
+      7,
+      -1
+    ]
+  ]
+}

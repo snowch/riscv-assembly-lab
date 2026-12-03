@@ -1,0 +1,138 @@
+{
+  "id": "linker-relaxation",
+  "module": "chapter-6",
+  "title": "Linker relaxation",
+  "summary": "Compare two real executable forms with identical source and explicit link options.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "a0",
+    "ra",
+    "sp",
+    "s1"
+  ],
+  "result": "s1",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "a0",
+    "ra",
+    "sp",
+    "s1"
+  ],
+  "foldSource": true,
+  "before": [
+    "A call pseudo-instruction can assemble as an AUIPC/JALR pair with a call relocation. The linker can replace it with a shorter JAL if the target is close enough and relaxation is permitted. The source has not changed; the actual linked instruction sequence may change. A different next PC/return address is correct for the actual instruction length."
+  ],
+  "firstRun": "Assemble the same two exact source files once. Link those identical object bytes with --no-relax and --relax, recording both object hashes, separate ELF/build identities, actual linked call widths and return_here. Trace each call, actual ra, return PC and result.",
+  "firstObservation": "For this qualified near call with norvc, expect linked AUIPC/JALR 8 bytes versus JAL 4 bytes, actual ra=return_here in both and s1=8. Compare actual linked words and addresses rather than assume them.",
+  "explanation": [
+    "The actual linked instruction length determines the return address. Different binary forms can have equivalent behavior.",
+    "Instruction count is not timing; no cache or performance claim. Source .option norelax can suppress this relaxation even when linker allows it."
+  ],
+  "experiment": {
+    "task": "The separate exercise already supplies the decrement (addi a0,a0,-1) in increment.s. Edit li a0,7 in start.s for each input. Keep the exact assembled object pair unchanged between the two links; compare actual result, call width and return address. Compare the separate .option norelax draft with linker --relax and verify that the actual RELAX relocation is absent.",
+    "hint": "Compare actual return PC and result, not just file size."
+  },
+  "projects": {
+    "a": {
+      "folder": "linker-relaxation",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "increment.s"
+      ],
+      "drafts": {
+        "exercise": {
+          "increment.s": "increment-exercise.s"
+        },
+        "sourceNoRelax": {
+          "start.s": "start-norelax.s"
+        }
+      },
+      "options": {
+        "march": "rv64gc",
+        "mabi": "lp64d",
+        "assemblerRelax": false,
+        "linkerRelax": false,
+        "linkerScript": "user.ld (current explicit build support file, expose exact text and export)",
+        "linkerRelaxVariants": [
+          false,
+          true
+        ]
+      }
+    }
+  },
+  "projectCases": {
+    "columns": [
+      "Input",
+      "Expected s1 both builds"
+    ],
+    "rows": [
+      [
+        "0",
+        "-1"
+      ],
+      [
+        "1",
+        "0"
+      ],
+      [
+        "-3",
+        "-4"
+      ],
+      [
+        "2147483647",
+        "2147483646"
+      ],
+      [
+        "-2147483648",
+        "-2147483649"
+      ]
+    ]
+  },
+  "integrationGate": "Technical fixtures only; explicit real project/artifact inspector and browser multi-file worker/edit/import/export/cancel qualification required; no route activation before local reference acceptance.",
+  "activityGuidance": {
+    "exercise": {
+      "task": "The separate exercise supplies the decrement (addi a0,a0,-1) in increment.s. Edit li a0,7 in start.s for each input. Keep the exact assembled object pair unchanged between the two links; compare actual result, call width and return address."
+    },
+    "sourceNoRelax": {
+      "task": "In this project start.s uses .option norelax and increment.s adds one. Assemble once, turn on Linker relaxation, and link the captured objects. Confirm no R_RISCV_RELAX record for the call, an 8-byte linked call span, and the same actual return/result.",
+      "cases": {
+        "columns": [
+          "Input",
+          "Expected s1"
+        ],
+        "rows": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            "-3",
+            "-2"
+          ],
+          [
+            "2147483647",
+            "2147483648"
+          ],
+          [
+            "-2147483648",
+            "-2147483647"
+          ]
+        ]
+      },
+      "hint": "The .option norelax directive suppresses the call's RELAX relocation; the function still adds one."
+    }
+  }
+}

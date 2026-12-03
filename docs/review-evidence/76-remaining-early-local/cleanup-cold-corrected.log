@@ -1,0 +1,58 @@
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 00:04:51] "GET / HTTP/1.1" 200 -
+
+
+Running 2 tests using 2 workers
+
+[1A[2K(node:1424056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1424055) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1424056) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1424055) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/2] [desktop] › tests/browser/shared-course.spec.js:233:1 › first save before any run supports a cold unvisited lesson with the host unreachable
+[1A[2K[2/2] [phone] › tests/browser/shared-course.spec.js:233:1 › first save before any run supports a cold unvisited lesson with the host unreachable
+[1A[2K[phone] › tests/browser/shared-course.spec.js:233:1 › first save before any run supports a cold unvisited lesson with the host unreachable
+COLD_OFFLINE downloaded
+
+[1A[2KCOLD_OFFLINE host closed, context offline
+
+[1A[2K[desktop] › tests/browser/shared-course.spec.js:233:1 › first save before any run supports a cold unvisited lesson with the host unreachable
+COLD_OFFLINE downloaded
+
+[1A[2KCOLD_OFFLINE host closed, context offline
+
+[1A[2K[phone] › tests/browser/shared-course.spec.js:233:1 › first save before any run supports a cold unvisited lesson with the host unreachable
+COLD_OFFLINE canonical source loaded
+
+[1A[2K[desktop] › tests/browser/shared-course.spec.js:233:1 › first save before any run supports a cold unvisited lesson with the host unreachable
+COLD_OFFLINE canonical source loaded
+
+[1A[2K[phone] › tests/browser/shared-course.spec.js:233:1 › first save before any run supports a cold unvisited lesson with the host unreachable
+COLD_OFFLINE run authorized
+
+[1A[2K[desktop] › tests/browser/shared-course.spec.js:233:1 › first save before any run supports a cold unvisited lesson with the host unreachable
+COLD_OFFLINE run authorized
+
+[1A[2K[phone] › tests/browser/shared-course.spec.js:233:1 › first save before any run supports a cold unvisited lesson with the host unreachable
+COLD_OFFLINE actual t2=12
+
+[1A[2K[desktop] › tests/browser/shared-course.spec.js:233:1 › first save before any run supports a cold unvisited lesson with the host unreachable
+COLD_OFFLINE actual t2=12
+
+[1A[2K[phone] › tests/browser/shared-course.spec.js:233:1 › first save before any run supports a cold unvisited lesson with the host unreachable
+COLD_OFFLINE reference and calculator visible
+
+[1A[2K[desktop] › tests/browser/shared-course.spec.js:233:1 › first save before any run supports a cold unvisited lesson with the host unreachable
+COLD_OFFLINE reference and calculator visible
+
+[1A[2K  2 passed (21.1s)

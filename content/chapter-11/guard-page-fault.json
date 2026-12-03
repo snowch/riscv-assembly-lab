@@ -1,10 +1,11 @@
 {
   "id": "guard-page-fault",
   "module": "chapter-11",
-  "title": "PTE permissions and actual guard fault",
-  "summary": "Distinguish conceptual permissions and real inaccessible guard.",
+  "unit": "11.7",
+  "title": "Page permissions and protected boundaries",
+  "summary": "This complete ordinary array source is reused from Chapter IV. The actual final a3/a4 registers are the starter's last selected element address and value; they are not a mapped page or PTE.",
   "before": [
-    "A page table entry controls mapping and permissions. Under the simplified U model with MXR=0 and A/D set, invalid or non-user mapping denies access; a write-only leaf without read is invalid. Real A/D behavior is implementation dependent."
+    "This complete ordinary array source is reused from Chapter IV. The actual final a3/a4 registers are the starter's last selected element address and value; they are not a mapped page or PTE."
   ],
   "referenceVersions": [
     {
@@ -17,40 +18,81 @@
     }
   ],
   "experiment": {
-    "task": "Toggle conceptual V/R/W/X/U and compare actual qualified guard/repair. Real store/execute fault cases require C verified page permissions, not assumed ELF flag enforcement.",
-    "hint": "Misalignment is not page protection."
+    "task": "Keep the five-element array and count unchanged. Replace the final value 5 with 9 and observe current a3/a4. This is ordinary allocated data only.",
+    "hint": "Use only the visible ordinary example; conceptual classifications are not actual fault or privilege tests."
   },
   "kind": "program",
   "language": "asm",
-  "foldSource": true,
-  "sourceFile": "guard-page-fault.s",
+  "foldSource": false,
+  "sourceFile": "ordinary-array-load.s",
   "observe": [
-    "t2",
-    "t3"
+    "a3",
+    "a4"
   ],
-  "result": "t2",
-  "firstRun": "At qualified target inspect mapped guard, actual trap sepc/stval and cause13; real page walk only when captured.",
-  "firstObservation": "Expected actual guard fault; repaired last-mapped read succeeds. Model PTE must not be presented as actual fault PTE.",
-  "chapterDrafts": {
-    "repair": {
-      "sourceFile": "guard-page-fault-repair.s",
-      "task": "Read within the final mapped eight-byte region."
-    }
-  },
-  "integrationGate": "Actual privileged/kernel/mapped state, process/hart/CSR and browser trace qualification C, local 11.1/11.3 and 11.5/11.6 novel reference before propagation. Actual current user observations only; no fake kernel trace.",
-  "model": {
-    "title": "Conceptual PTE permissions",
-    "flags": [
-      "V",
-      "R",
-      "W",
-      "X",
-      "U",
-      "A",
-      "D"
+  "result": "a4",
+  "firstRun": "Run the ordinary in-bounds array load. Observe actual a3 address and a4 value; page permissions are a separate conceptual classification.",
+  "firstObservation": "This complete ordinary array source is reused from Chapter IV. The actual final a3/a4 registers are the starter's last selected element address and value; they are not a mapped page or PTE.",
+  "chapterDrafts": {},
+  "references": [
+    "rv64",
+    "xv6"
+  ],
+  "referenceShell": "result",
+  "referenceStart": "run",
+  "chapterResultLabel": "inspect_result",
+  "numberReadings": "unsigned",
+  "integrationGate": "Positive ordinary current user observations and read-only classification only; final accepted-X/current-main integration and independent exact review pending.",
+  "classification": {
+    "heading": "Conceptual permission classification",
+    "intro": [
+      "Hypothetical table only: V = valid, R = read, W = write, X = execute, U = user. No mapped page or actual fault is observed here.",
+      "Here MXR (make executable readable) is off; accessed (A) and dirty (D) bits are already set. In this simplified model an execute-only page is not readable; actual translation also depends on other architectural state.",
+      "These are model assumptions, not observed flags."
     ],
-    "mxr": 0,
-    "a": 1,
-    "d": 1
-  }
+    "caption": "Simplified user permissions, MXR=0 and A/D set",
+    "heads": [
+      "Fixed category",
+      "Read",
+      "Write",
+      "Exec."
+    ],
+    "rows": [
+      [
+        "V R U (read-only)",
+        "Allow",
+        "Deny",
+        "Deny"
+      ],
+      [
+        "V R (supervisor)",
+        "Deny",
+        "Deny",
+        "Deny"
+      ],
+      [
+        "Invalid mapping",
+        "No map",
+        "No map",
+        "No map"
+      ],
+      [
+        "V R W U",
+        "Allow",
+        "Allow",
+        "Deny"
+      ],
+      [
+        "V X U",
+        "Deny",
+        "Deny",
+        "Allow"
+      ]
+    ],
+    "explanation": [
+      "An invalid mapping denies translation (“No map”). An out-of-range array index is a programming error. Page permissions restrict accesses at a different level; this example does not test their enforcement."
+    ],
+    "prompt": "Classify a valid U-readable nonwritable page, a supervisor-only page and an invalid mapping.",
+    "answer": "In the illustration: user read allowed, user write denied; supervisor-only denies user access; invalid mapping denies translation."
+  },
+  "positiveXiReference": true
 }

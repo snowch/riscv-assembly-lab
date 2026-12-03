@@ -18,11 +18,11 @@
   ],
   "experiment": {
     "task": "Edit marker 0,-1,0x0102030405060708. Add visible sp allocation−16 after s0 copy and restore before exit; inspect actual checkpoint and aligned sp.",
-    "hint": "Only label argc/argv after actual pinned exec/source and argument-byte qualification."
+    "hint": "Actual current entry and stack registers are distinct from the recorded historical arguments and page flags."
   },
   "kind": "program",
   "language": "asm",
-  "foldSource": true,
+  "foldSource": false,
   "sourceFile": "elf-load-stack.s",
   "observe": [
     "s0",
@@ -33,13 +33,27 @@
     "sp"
   ],
   "result": "t2",
-  "firstRun": "Pause actual e_entry, observe initial state, then real marker and s0/s3.",
-  "firstObservation": "Expected actual initial sp=s0, alignment0, t2 marker. Actual mapped ranges and args only when independently qualified.",
+  "firstRun": "Start debugging to observe entry before the first instruction, then Continue to the marker. Or Run to result. Predict the alignment and marker before editing.",
+  "firstObservation": "Expected actual initial sp=s0, alignment0, t2 marker. Current mapped boundaries and arguments are not exposed.",
   "chapterDrafts": {},
-  "integrationGate": "Actual privileged/kernel/mapped state, process/hart/CSR and browser trace qualification C, local 11.1/11.3 and 11.5/11.6 novel reference before propagation. Actual current user observations only; no fake kernel trace.",
+  "integrationGate": "Approved ordinary current user activity with separately labelled historical evidence where applicable; independent exact-head integrated review and publication required.",
   "cases": [
     "0",
     "-1",
     "0x0102030405060708"
+  ],
+  "unit": "11.2",
+  "elfStackReference": true,
+  "referenceShell": "result",
+  "referenceStart": "run",
+  "chapterResultLabel": "inspect_result",
+  "numberReadings": "unsigned",
+  "explanation": [
+    "The linker gives the executable an entry address. The operating system maps loadable segments, prepares a user stack and starts at the entry. These instructions copy the values already supplied at entry; they do not set up the stack.",
+    "The actual entry pointer and stack register come from the selected run; declared ELF segment flags do not demonstrate mapped permissions. The current browser does not expose mapped boundaries or arguments."
+  ],
+  "references": [
+    "rv64",
+    "xv6"
   ]
 }

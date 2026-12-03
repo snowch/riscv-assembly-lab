@@ -9,7 +9,11 @@ const routes=[
  ["exceptions-interrupts","ecall-write.s","Actual saved result s0 3","Conceptual exception and interrupt classification"],
  ["guard-page-fault","ordinary-array-load.s","Actual a4 value 5","Conceptual permission classification"]
 ];
+const configs=Object.fromEntries(await Promise.all(routes.map(async([id])=>[id,JSON.parse(await readFile(new URL("../../content/chapter-11/"+id+".json",import.meta.url),"utf8"))])));
 const sources=Object.fromEntries(await Promise.all(routes.map(async([id,file])=>[id,await readFile(new URL("../../content/chapter-11/"+file,import.meta.url),"utf8")])));
+function assertCanonical(embedded,canonical){
+ for(const key of ["id","unit","sourceFile","firstRun","experiment","classification","chapterDrafts","foldSource"])expect(embedded[key]).toEqual(canonical[key]);
+}
 async function geometry(page,width,height,theme,id,tag){
  const geo=await page.evaluate(()=>{
   const box=r=>({t:r.top,b:r.bottom,l:r.left,r:r.right});
@@ -28,6 +32,12 @@ for(const [width,height] of profiles)for(const theme of ["light","dark"])for(con
  await page.setViewportSize({width,height});await page.goto("/lessons/"+id+"/");await setTheme(page,theme);
  const result=id==="exceptions-interrupts"?page.locator("#ecall-write-saved"):page.locator("#positive-xi-value");
  await expect(page.locator("#source")).toHaveValue(sources[id]);
+ const canonical=configs[id],embedded=await page.locator("#lesson-data").evaluate(e=>JSON.parse(e.textContent));
+ assertCanonical(embedded,canonical);
+ await expect(page.locator("main h1")).toHaveText(canonical.unit+" — "+canonical.title);
+ await expect(page.locator(".reference-first-action")).toHaveText(canonical.firstRun);
+ await expect(page.locator("#experiment")).toContainText(canonical.experiment.task);
+ await expect(page.locator(".lesson-breadcrumbs [aria-current=page]")).toHaveText(canonical.unit+" — "+canonical.title);
  await expect(page.locator("#run")).toBeEnabled({timeout:30000});
  await geometry(page,width,height,theme,id,"initial");
  await page.locator("#run").click();await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:60000});
@@ -40,6 +50,11 @@ for(const [width,height] of profiles)for(const theme of ["light","dark"])for(con
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);
  await model.getByText("Check your classification",{exact:true}).press("Enter");
  await model.getByText("Reveal answer",{exact:true}).press("Enter");await expect(model.locator("details[open] details[open] p")).toBeVisible();
+ if(id==="guard-page-fault"){
+  await expect(model).toContainText("These are model assumptions, not observed flags.");
+  await expect(model).toContainText("An out-of-range array index is a programming error.");
+  await expect(model.locator("details[open] details[open] p")).toContainText("user read allowed, user write denied; supervisor-only denies user access; invalid mapping denies translation");
+ }
  if(id==="exceptions-interrupts"){
   const recorded=page.locator(".xi-recorded");await recorded.locator(":scope > summary").press("Enter");
   await expect(recorded.getByText("Recorded positive CPU-bound example")).toBeVisible();
@@ -47,6 +62,11 @@ for(const [width,height] of profiles)for(const theme of ["light","dark"])for(con
  await expect(result).toHaveText(expected);await expect(page.locator("#state-badge")).toHaveText("Paused");
  await page.locator("#continue").click();await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:60000});
  await expect(page.locator("#chapter-live-step")).toBeHidden();await expect(result).toBeHidden();
+ if(width===360&&theme==="dark"){
+  if(!await page.locator("#download").isVisible())await page.getByRole("button",{name:"Tools",exact:true}).click();
+  const pending=page.waitForEvent("download");await page.locator("#download").click();
+  const download=await pending;expect(await readFile(await download.path(),"utf8")).toBe(sources[id]);
+ }
 });
 test("fresh ordinary edits preserve current observation and historical provenance",async({page})=>{
  await page.setViewportSize({width:1440,height:1000});
@@ -68,6 +88,8 @@ test("fresh ordinary edits preserve current observation and historical provenanc
   await page.goto("/lessons/"+id+"/");const block=page.locator(".xi-recorded");await block.locator(":scope > summary").press("Enter");
   await expect(block.getByText(text,{exact:true})).toBeVisible();await block.getByText("Exact recorded provenance",{exact:true}).press("Enter");
   await expect(block.getByText("Exact recorded log",{exact:true})).toBeVisible();
+  await expect(block.getByText("Original evidence tree",{exact:true})).toBeVisible();
+  await expect(block.getByText("Original acceptance review",{exact:true})).toBeVisible();
   await expect(page.locator("#chapter-live-step")).toBeHidden();
  }
 });

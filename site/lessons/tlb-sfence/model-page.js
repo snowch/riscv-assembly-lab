@@ -1,0 +1,10 @@
+import {createTlbTimeline} from "./tlb-model.js";
+import {mountTlbReference} from "../../course/tlb-reference.js";
+import {setupTheme,renderCompletion,completion,setComplete} from "../../course/home.js";
+import {setupCourseNavigation} from "../../course/navigation.js";
+setupTheme();setupCourseNavigation();renderCompletion();
+const lesson=JSON.parse(document.getElementById("lesson-data").textContent);
+const done=document.getElementById("lesson-complete");
+done.checked=completion().includes(lesson.id);
+done.addEventListener("change",()=>{setComplete(lesson.id,done.checked);renderCompletion();});
+mountTlbReference(document.getElementById("tlb-model"),createTlbTimeline,lesson.model);

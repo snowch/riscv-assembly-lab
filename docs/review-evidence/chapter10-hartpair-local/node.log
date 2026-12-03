@@ -1,0 +1,15 @@
+✔ exact Chapter X visible assembly/linker typed build, artifact and source ZIP (220.47654ms)
+✔ unsupported typed profile, target, missing script and C rejected before tools (2.306978ms)
+✔ selected positive one-hart UART source is accepted only for existing qualified reference (54.09508ms)
+✔ explicit source/linker/options archive round trip preserves every byte and typed setting (5.376221ms)
+✔ fixed V archives retain exact original source-only contract (0.882193ms)
+✔ archive options must match visible project identity and exact supported profile (1.175877ms)
+✔ only real named tool file/line diagnostics provide editor focus (0.462253ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 463.221771

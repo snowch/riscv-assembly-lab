@@ -1,0 +1,26 @@
+✔ the canonical course catalogue contains ordered Chapters I, II, III, IV, V, VI and every still-active legacy lesson (84.416433ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (51.060272ms)
+✔ directives-sections-symbols complete authored project files, explicit options and distinct drafts (10.780463ms)
+✔ object-unresolved-symbols complete authored project files, explicit options and distinct drafts (10.511426ms)
+✔ pc-relative-relocations complete authored project files, explicit options and distinct drafts (1.881169ms)
+✔ linker-relaxation complete authored project files, explicit options and distinct drafts (5.834619ms)
+✔ elf-headers-segments complete authored project files, explicit options and distinct drafts (1.715294ms)
+✔ linker-scripts-placement complete authored project files, explicit options and distinct drafts (1.746379ms)
+✔ mixed-project-repair complete authored project files, explicit options and distinct drafts (8.338337ms)
+✔ rebuild-exported-source complete authored project files, explicit options and distinct drafts (1.850744ms)
+✔ authored fresh tables agree with tests, three shared unit pairs remain distinct standalone sources (8.4178ms)
+✔ 6.7 secondary counted C loop is a distinct, complete two-file activity and keeps primary project cases (1.709766ms)
+✔ 6.7 saturation policy supplements rather than replaces existing primary and counted-loop projects (1.482871ms)
+✔ explicit source/linker/options archive round trip preserves every byte and typed setting (3.675409ms)
+✔ fixed V archives retain exact original source-only contract (0.544134ms)
+✔ archive options must match visible project identity and exact supported profile (0.782496ms)
+✔ only real named tool file/line diagnostics provide editor focus (0.427511ms)
+✔ a UI Step transition requires consecutive observed pause IDs and matching trace endpoints (1.59826ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 191.083252

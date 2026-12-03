@@ -1,0 +1,37 @@
+.option norvc
+.data
+.balign 8
+array: .dword 7,-3,12,0,5
+count: .dword 5
+.text
+.globl _start
+_start:
+    la t0,array
+    la t1,count
+    ld t1,0(t1)
+    li t2,0
+    li t4,0
+    li t5,0
+    li t6,0
+loop:
+    bgeu t2,t1,inspect_result
+    slli a3,t2,3
+    add a3,t0,a3
+    ld a4,0(a3)
+    add t4,t4,a4
+    bnez t2,compare
+    mv t5,a4
+    mv t6,a4
+compare:
+    bge a4,t5,not_min
+    mv t5,a4
+not_min:
+    ble a4,t6,not_max
+    mv t6,a4
+not_max:
+    addi t2,t2,1
+    j loop
+inspect_result:
+    li a0,0
+    li a7,2
+    ecall

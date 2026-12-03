@@ -56,6 +56,25 @@ The [stage 2 locked source](sources/riscv-rust-fp-stage2-division-source.tar.gz)
 
 The separately reviewed [misaligned LD source archive](sources/riscv-rust-misaligned-ld-source.tar.gz) and [incremental patch](sources/riscv-rust-misaligned-ld.patch) document the main-memory correction for addresses divisible by four but not eight. The **current [combined locked source](sources/riscv-rust-combined-runtime-source.tar.gz)** and [incremental combined patch](sources/riscv-rust-combined-runtime.patch) apply that exact memory correction to FP stage 2. Both source patches and their original archives are retained for provenance. Rust 1.85.1 and wasm-bindgen 0.2.100 reproduce the combined binary, and the actual xv6 checkpoint is regenerated for it. No broader misalignment, atomicity, physical-target, F/D, guest FP-context/ABI or FP debugger claim is made.
 
+## Scoped FP lesson operations (stage 3)
+
+The [stage 3 source](sources/riscv-rust-fp-stage3-lesson-ops-source.tar.gz) and [incremental patch](sources/riscv-rust-fp-stage3-lesson-ops.patch) extend the combined FP/LD source with scoped multiply, fused, compare, class and signed-word conversion operations. The reviewed memory correction and dependency lock/licences remain unchanged. This is technical runtime scope, not general F/D, context-switch, C hard-float ABI or direct FPR debugger qualification.
+
+## Bounded cumulative stage6 HartPair candidate (#121 / #103)
+
+The [cumulative locked source](sources/riscv-rust-stage6-hartpair-source.tar.gz)
+and [contextual patch from selected stage6](sources/riscv-rust-stage6-hartpair.patch)
+retain the prior selected FP/context/direct-observation and CLINT source baseline
+and add the scoped HartPair runtime interface for actual independent hart state,
+shared RAM and ordinary synchronization. The exact candidate was independently
+accepted for coordinated Chapter X integration in [#121](https://github.com/snowch/riscv-assembly-lab/pull/121#issuecomment-7375729701)
+at commit `73cb92a10662a54854f8ccf3462d4fe51c3be29d`.
+Locked Rust 1.85.1 and wasm-bindgen 0.2.100 reproduce the candidate JS/WASM.
+The real regenerated xv6 boot checkpoint bytes are unchanged; accompanying
+metadata binds the new exact WASM. Existing single-hart use remains the baseline;
+no two-hart project/learner route activation or general ISA, memory model,
+hardware timing/physical coherence claim is implied by the local integration.
+
 ## Browser C compiler and disassembler
 
 C lessons use the unchanged RV64 TinyCC WebAssembly binary from [lupyuen/tcc-riscv32-wasm](https://github.com/lupyuen/tcc-riscv32-wasm/tree/8cffa69ed303d80206b7cb6e6e3737506243777c), commit `8cffa69ed303d80206b7cb6e6e3737506243777c`. Despite its repository name, it targets 64-bit RISC-V. TinyCC is LGPL-2.1-or-later: [licence](vendor/compiler/COPYING-LGPL-2.1.txt), [complete corresponding source](sources/tcc-source.tar.gz). Its MIT-licensed adapter is reused from xv6-lab.

@@ -1,10 +1,11 @@
 {
   "id": "privilege-csr",
   "module": "chapter-11",
-  "title": "U/S/M permissions and CSR access",
-  "summary": "Distinguish legal user arithmetic, denied CSR and machine-mode scope.",
+  "unit": "11.1",
+  "title": "Privilege levels and CSRs",
+  "summary": "The actual user arithmetic is an ordinary instruction, not a CSR or privilege reading.",
   "before": [
-    "A privilege level determines which instructions and registers software may access. A CSR is a control and status register. User code cannot read supervisor-only CSRs; the processor transfers control to a trap handler instead."
+    "The actual user arithmetic is an ordinary instruction, not a CSR or privilege reading."
   ],
   "referenceVersions": [
     {
@@ -17,49 +18,66 @@
     }
   ],
   "experiment": {
-    "task": "Compare the safe repaired arithmetic and each forbidden CSR path. Observe actual cause/sepc under qualified guest, not guessed trap value; compare M project only at separately qualified target.",
-    "hint": "stval implementation-dependent; don't promise instruction bits."
+    "task": "Change the visible arithmetic immediate 23 to 17, then to -1. Run to result and compare actual t2.",
+    "hint": "Use only the visible ordinary example; conceptual classifications are not actual fault or privilege tests."
   },
   "kind": "program",
   "language": "asm",
-  "foldSource": true,
-  "sourceFile": "privilege-csr.s",
+  "foldSource": false,
+  "sourceFile": "privilege-csr-repair.s",
   "observe": [
     "t2"
   ],
   "result": "t2",
-  "firstRun": "At qualified target inspect actual user fault, S path, cause and outcome.",
-  "firstObservation": "Expected user illegal instruction cause2, actual sepc=fault_here, no inspect_result on killed process. Safe repair t2=23.",
-  "chapterDrafts": {
-    "repair": {
-      "sourceFile": "privilege-csr-repair.s",
-      "task": "Replace forbidden access with valid arithmetic."
-    },
-    "satp": {
-      "sourceFile": "privilege-csr-satp.s",
-      "task": "Compare actual qualified denied read."
-    },
-    "mhartid": {
-      "sourceFile": "privilege-csr-mhartid.s",
-      "task": "Compare actual qualified denied read."
-    }
-  },
-  "integrationGate": "Actual privileged/kernel/mapped state, process/hart/CSR and browser trace qualification C, local 11.1/11.3 and 11.5/11.6 novel reference before propagation. Actual current user observations only; no fake kernel trace.",
-  "machineProject": {
-    "files": [
-      "privilege-csr-machine.s",
-      "privilege-csr-machine.ld"
+  "firstRun": "CSR = control and status register; U=user, S=supervisor, M=machine. Run ordinary arithmetic and observe t2, not privilege.",
+  "firstObservation": "The actual user arithmetic is an ordinary instruction, not a CSR or privilege reading.",
+  "chapterDrafts": {},
+  "references": [
+    "rv64",
+    "xv6"
+  ],
+  "referenceShell": "result",
+  "referenceStart": "run",
+  "chapterResultLabel": "inspect_result",
+  "numberReadings": "unsigned",
+  "integrationGate": "Positive ordinary current user observations and read-only classification only; final accepted-X/current-main integration and independent exact review pending.",
+  "classification": {
+    "heading": "Conceptual privilege classification",
+    "intro": [
+      "CSR = control and status register. U = user; S = supervisor; M = machine. This is a category table, not an actual privilege or CSR reading."
     ],
-    "target": "separately qualified bare-metal machine mode, smp1",
-    "task": "Observe actual hart0 and raw mstatus/sstatus, not assumed reset values."
-  },
-  "model": {
-    "title": "Conceptual U/S/M permission table",
-    "csrs": [
-      "sstatus",
-      "satp",
-      "mhartid"
+    "caption": "Privilege category (subject to implemented ISA and state)",
+    "heads": [
+      "Operation",
+      "U",
+      "S",
+      "M"
     ],
-    "limits": "delegation/read-only caveats"
-  }
+    "rows": [
+      [
+        "Ordinary ADDI",
+        "Allow",
+        "Allow",
+        "Allow"
+      ],
+      [
+        "Supervisor status CSR",
+        "Deny",
+        "Allow*",
+        "Allow*"
+      ],
+      [
+        "Machine hart identifier CSR",
+        "Deny",
+        "Deny",
+        "Allow*"
+      ]
+    ],
+    "explanation": [
+      "* An allowed privilege category is not a promise of implementation or writable CSR. Read-only restrictions differ from privilege restrictions."
+    ],
+    "prompt": "Classify ordinary ADDI, supervisor status and machine hart identifier by minimum privilege.",
+    "answer": "Ordinary arithmetic: U/S/M. Supervisor category: S/M, subject to implementation. Machine category: M. Read-only restrictions are separate."
+  },
+  "positiveXiReference": true
 }

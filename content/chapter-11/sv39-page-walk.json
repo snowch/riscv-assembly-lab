@@ -17,7 +17,7 @@
     }
   ],
   "experiment": {
-    "task": "Decode same-page offsets0/fff, adjacent invalid VPN0=53 and noncanonical input; try canonical high-half.",
+    "task": "Use the fixed worked address and fresh same-page offsets 0 and fff. Compare the three indices, byte offset and illustrated translated address using Next, Back and Reset.",
     "hint": "No actual guest mapping claimed; 4KiB leaf only here."
   },
   "kind": "conceptual-model",
@@ -73,5 +73,5 @@
       ]
     ]
   },
-  "integrationGate": "Model-only no Run; local novel 11.6 acceptance, accessible next/back/reset."
+  "integrationGate": "Model-only no Run; fixed positive examples; independent integrated review and publication required."
 }

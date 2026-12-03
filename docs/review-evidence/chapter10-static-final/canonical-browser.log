@@ -1,0 +1,182 @@
+
+Running 5 tests using 1 worker
+
+
+
+
+
+[1A[2K[1/5] [desktop] › tests/browser/chapter-navigation.spec.js:49:1 › Start follows all eight opening lessons, with the same compact menu and completion state
+[1A[2K[2/5] [desktop] › tests/browser/chapter-navigation.spec.js:101:1 › progress counts only catalogue IDs and refreshes across tabs
+[1A[2K[3/5] [desktop] › tests/browser/chapter-navigation.spec.js:118:1 › tab-only completion marks remain visible in the same menu when persistence fails
+[1A[2K[4/5] [desktop] › tests/browser/chapter-navigation.spec.js:136:1 › the saved release keeps the canonical chapter, navigation, and catalogue available offline
+[1A[2K[desktop] › tests/browser/chapter-navigation.spec.js:136:1 › the saved release keeps the canonical chapter, navigation, and catalogue available offline
+OFFLINE_JOURNEY downloaded and disconnected
+
+[1A[2KOFFLINE_JOURNEY opening hello-world
+
+[1A[2KOFFLINE_JOURNEY opening meet-the-machine
+
+[1A[2KOFFLINE_JOURNEY opening source-to-machine
+
+[1A[2KOFFLINE_JOURNEY opening program-structure
+
+[1A[2KOFFLINE_JOURNEY opening add-inside-processor
+
+[1A[2KOFFLINE_JOURNEY opening focus-on-instructions
+
+[1A[2KOFFLINE_JOURNEY opening write-your-own-program
+
+[1A[2KOFFLINE_JOURNEY opening take-program-outside
+
+[1A[2KOFFLINE_JOURNEY read-bits
+
+[1A[2KOFFLINE_JOURNEY one-pattern-two-readings
+
+[1A[2KOFFLINE_JOURNEY add-subtract
+
+[1A[2KOFFLINE_JOURNEY selected result breakpoint [33mtrue[39m
+
+[1A[2KOFFLINE_JOURNEY clicked start Starting
+
+[1A[2KOFFLINE_JOURNEY carry-overflow
+
+[1A[2KOFFLINE_JOURNEY selected result breakpoint [33mtrue[39m
+
+[1A[2KOFFLINE_JOURNEY clicked start Starting
+
+[1A[2KOFFLINE_JOURNEY word-results
+
+[1A[2KOFFLINE_JOURNEY change-selected-bits
+
+[1A[2KOFFLINE_JOURNEY shift-and-sign
+
+[1A[2KOFFLINE_JOURNEY compare-same-bits
+
+[1A[2KOFFLINE_JOURNEY branch-next-pc
+
+[1A[2KOFFLINE_JOURNEY jump-next-pc
+
+[1A[2KOFFLINE_JOURNEY loop-sum
+
+[1A[2KOFFLINE_JOURNEY multiply-halves
+
+[1A[2KOFFLINE_JOURNEY divide-and-remainder
+
+[1A[2KOFFLINE_JOURNEY decimal-digit-counter
+
+[1A[2KOFFLINE_JOURNEY addresses-and-values
+
+[1A[2KOFFLINE_JOURNEY load-store-eight-bytes
+
+[1A[2KOFFLINE_JOURNEY memory-widths-and-endian
+
+[1A[2KOFFLINE_JOURNEY alignment-and-target-behavior
+
+[1A[2KOFFLINE_JOURNEY array-indexing
+
+[1A[2KOFFLINE_JOURNEY pointer-reversal
+
+[1A[2KOFFLINE_JOURNEY bounded-strings
+
+[1A[2KOFFLINE_JOURNEY record-layout
+
+[1A[2KOFFLINE_JOURNEY array-string-library
+
+[1A[2KOFFLINE_JOURNEY leaf-call
+
+[1A[2KOFFLINE_JOURNEY argument-return-convention
+
+[1A[2KOFFLINE_JOURNEY stack-frame
+
+[1A[2KOFFLINE_JOURNEY nested-call-repair
+
+[1A[2KOFFLINE_JOURNEY stack-arguments-recursion
+
+[1A[2KOFFLINE_JOURNEY c-assembly-interoperability
+
+[1A[2KOFFLINE_JOURNEY aggregate-layout-abi
+
+[1A[2KOFFLINE_JOURNEY stats-library
+
+[1A[2KOFFLINE_JOURNEY directives-sections-symbols
+
+[1A[2KOFFLINE_JOURNEY object-unresolved-symbols
+
+[1A[2KOFFLINE_JOURNEY pc-relative-relocations
+
+[1A[2KOFFLINE_JOURNEY linker-relaxation
+
+[1A[2KOFFLINE_JOURNEY elf-headers-segments
+
+[1A[2KOFFLINE_JOURNEY linker-scripts-placement
+
+[1A[2KOFFLINE_JOURNEY mixed-project-repair
+
+[1A[2KOFFLINE_JOURNEY rebuild-exported-source
+
+[1A[2KOFFLINE_JOURNEY clock-latency-throughput
+
+[1A[2KOFFLINE_JOURNEY five-stage-pipeline
+
+[1A[2KOFFLINE_JOURNEY data-hazards-forwarding
+
+[1A[2KOFFLINE_JOURNEY control-hazards-flush
+
+[1A[2KOFFLINE_JOURNEY branch-prediction-model
+
+[1A[2KOFFLINE_JOURNEY memory-hierarchy-locality
+
+[1A[2KOFFLINE_JOURNEY cache-mapping-lru
+
+[1A[2KOFFLINE_JOURNEY cache-write-policies
+
+[1A[2KOFFLINE_JOURNEY sequential-strided-arrays
+
+[1A[2KOFFLINE_JOURNEY superscalar-renaming-ooo
+
+[1A[2KOFFLINE_JOURNEY integrated-performance-comparison
+
+[1A[2KOFFLINE_JOURNEY read-binary32
+
+[1A[2KOFFLINE_JOURNEY precision-binary64-rounding
+
+[1A[2KOFFLINE_JOURNEY fp-load-store
+
+[1A[2KOFFLINE_JOURNEY fp-arithmetic-rounding
+
+[1A[2KOFFLINE_JOURNEY hard-float-call
+
+[1A[2KOFFLINE_JOURNEY numerical-calibration
+
+[1A[2KOFFLINE_JOURNEY compressed-mixed-width
+
+[1A[2KOFFLINE_JOURNEY zbb-bit-operations
+
+[1A[2KOFFLINE_JOURNEY vector-length
+
+[1A[2KOFFLINE_JOURNEY vector-load-add-store
+
+[1A[2KOFFLINE_JOURNEY vector-mask-strip-mining
+
+[1A[2KOFFLINE_JOURNEY scalar-vector-add
+
+[1A[2KOFFLINE_JOURNEY two-harts-shared-word
+
+[1A[2KOFFLINE_JOURNEY reservation-retry
+
+[1A[2KOFFLINE_JOURNEY atomic-add
+
+[1A[2KOFFLINE_JOURNEY lock-acquire-release
+
+[1A[2KOFFLINE_JOURNEY rvwmo-message-passing
+
+[1A[2KOFFLINE_JOURNEY coherence-consistency
+
+[1A[2KOFFLINE_JOURNEY fence-i-local
+
+[1A[2KOFFLINE_JOURNEY shared-counter-repair
+
+[1A[2KOFFLINE_JOURNEY addition-wraps
+
+[1A[2K[5/5] [desktop] › tests/browser/chapter10-static-fence.spec.js:7:1 › 10.7 actual static FENCE.I, fresh second function values and held result
+[1A[2K  5 passed (2.4m)

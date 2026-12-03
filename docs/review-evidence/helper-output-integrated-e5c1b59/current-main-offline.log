@@ -1,0 +1,18 @@
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:54:22] "GET / HTTP/1.1" 200 -
+
+
+Running 1 test using 1 worker
+
+[1A[2K(node:1359545) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1359545) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/1] [desktop] › tests/browser/chapter5-helper-output.spec.js:73:1 › V5.1 helper current draft saved immutable release offline
+[1A[2K[desktop] › tests/browser/chapter5-helper-output.spec.js:73:1 › V5.1 helper current draft saved immutable release offline
+HELPER_OFFLINE {"bytes":233,"actual":"Actual stdout: \"A\" · 1 UTF-8 bytes displayed · no trailing LF"}
+
+[1A[2K  1 passed (14.0s)

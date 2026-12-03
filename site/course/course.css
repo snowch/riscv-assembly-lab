@@ -270,6 +270,11 @@ input:not([type="checkbox"]) {
 .lesson-explanation p {
   margin: 0.9rem 0;
 }
+/* A named secondary draft hides the primary experiment/case sections.
+   Their flex layout must not override the semantic hidden attribute. */
+.course-layout :is(#experiment, #arithmetic-worked-cases)[hidden] {
+  display: none;
+}
 .next-step details {
   border: 0;
 }

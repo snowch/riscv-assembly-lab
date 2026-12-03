@@ -6,7 +6,7 @@ import {chromium} from "@playwright/test";
 const base=process.env.BASE_URL??"http://127.0.0.1:4690",out=process.env.ARTIFACTS;
 const read=name=>readFile(new URL("../content/chapter-11/"+name,import.meta.url),"utf8");
 const authored=JSON.parse(await read("ascii-uppercase.json")),starter=await read("ascii-uppercase.s"),reference=await read("ascii-uppercase-reference.s"),wrong=await read("ascii-uppercase-wrong.s");
-const browser=await chromium.launch({args:["--no-sandbox"]}),errors=[];
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:["--no-sandbox"]}),errors=[];
 if(out)await mkdir(out,{recursive:true});
 const id=(p,n)=>p.locator("#"+n),live=(p,k)=>p.locator('[data-live-step="'+k+'"]'),draft=(p,k)=>p.locator('[data-chapter-draft="'+k+'"]').filter({visible:true}).first();
 const edit=async(p,s)=>{await p.locator(".cm-content").fill(s);assert.equal(await id(p,"ascii-output-detail").isHidden(),true);};

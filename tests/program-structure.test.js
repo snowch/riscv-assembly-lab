@@ -62,7 +62,9 @@ test("real ELF, compressed source mapping, memory bytes, write return and exit f
       assert.equal(vm.read_register(17),2n);
       vm.run_cycles(1);
       let terminal="";
-      for(let i=0;i<1200 && !terminal.includes("__COURSE_DONE__");i++){
+      // A serial chunk may finish at the marker before its newline. Wait for
+      // the complete actual line, then keep the original strict assertion.
+      for(let i=0;i<1200 && !terminal.includes("__COURSE_DONE__\n");i++){
         vm.run_cycles(100000);
         terminal+=drain(vm);
       }
