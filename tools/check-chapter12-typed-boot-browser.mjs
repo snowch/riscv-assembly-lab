@@ -16,8 +16,8 @@ async function open(theme="light",route=true,w=360,h=800){
  p.on("pageerror",e=>errors.push(e.stack??e.message));if(route)await p.goto(base+"/lessons/boot-print/");return[p,c];
 }
 async function geometry(p,tag,initial=false){
- const g=await p.evaluate(()=>{const r=e=>{const v=e.getBoundingClientRect();return{top:v.top,bottom:v.bottom,left:v.left,right:v.right}};const rows=[...document.querySelectorAll("#chapter-live-step [data-live-step]:not([hidden])")].flatMap(e=>{if(e.closest("[hidden]"))return [];const v=document.createRange();v.selectNodeContents(e);return [...v.getClientRects()].map(x=>({top:x.top,bottom:x.bottom,left:x.left,right:x.right}));});return{w:innerWidth,h:innerHeight,overflow:document.documentElement.scrollWidth-innerWidth,scroll:scrollY,run:r(document.querySelector("#run")),debug:r(document.querySelector("#debug")),editor:r(document.querySelector("#source-editor")),rows};});
- assert.equal(g.overflow,0);for(const r of [g.run,...g.rows])assert.ok(r.top>=0&&r.bottom<=g.h&&r.left>=0&&r.right<=g.w,tag+" "+JSON.stringify(g));if(initial){assert.equal(g.scroll,0);assert.equal(g.run.top,g.debug.top);assert.ok(g.run.top-g.editor.bottom<12);}
+ const g=await p.evaluate(()=>{const r=e=>{const v=e.getBoundingClientRect();return{top:v.top,bottom:v.bottom,left:v.left,right:v.right}};const rows=[...document.querySelectorAll("#chapter-live-step [data-live-step]:not([hidden])")].flatMap(e=>{if(e.closest("[hidden]"))return [];const v=document.createRange();v.selectNodeContents(e);return [...v.getClientRects()].map(x=>({top:x.top,bottom:x.bottom,left:x.left,right:x.right}));});return{w:innerWidth,h:innerHeight,overflow:document.documentElement.scrollWidth-innerWidth,scroll:scrollY,run:r(document.querySelector("#run")),debug:r(document.querySelector("#debug")),editor:r(document.querySelector("#source-editor")),uart:document.querySelector("#chapter-live-step").hidden?null:r(document.querySelector('#chapter-live-step [data-live-step="destination"]')),notice:r(document.querySelector(".reference-first-action")),rows};});
+ assert.equal(g.overflow,0);for(const r of [g.run,...g.rows])assert.ok(r.top>=0&&r.bottom<=g.h&&r.left>=0&&r.right<=g.w,tag+" "+JSON.stringify(g));if(initial){assert.equal(g.scroll,0);assert.equal(g.run.top,g.debug.top);assert.ok(g.run.top-g.editor.bottom<12);if(process.env.BOOT_MATRIX_ONLY==="1")assert.ok(g.notice.top>=0&&g.notice.bottom<=g.h);}if(process.env.BOOT_MATRIX_ONLY==="1"){assert.ok(g.editor.top>=0&&g.editor.bottom<=g.h&&g.editor.left>=0&&g.editor.right<=g.w,tag+" editor "+JSON.stringify(g));assert.ok(g.run.top-g.editor.bottom>=0&&g.run.top-g.editor.bottom<12,tag+" adjacent "+JSON.stringify(g));if(!initial){assert.ok(g.uart&&g.uart.top>=0&&g.uart.bottom<=g.h&&g.uart.left>=0&&g.uart.right<=g.w,tag+" UART "+JSON.stringify(g));}}
  console.log("GEOMETRY",tag,JSON.stringify(g));if(out)await p.screenshot({path:out+"/"+tag+".png"});
 }
 const variant=text=>starter.replace(/^msg:.*$/m,"msg: "+text);
@@ -42,6 +42,45 @@ async function finish(p,expected,tag,geo=false){
 const clear=async p=>{assert.equal(await id(p,"project-uart").isHidden(),true);assert.equal(await id(p,"chapter-live-step").isHidden(),true)};
 const edit=async(p,s)=>{await p.locator(".cm-content").fill(s);await clear(p)};
 try{
+ if(process.env.BOOT_MATRIX_ONLY==="1"){
+  const edited=variant('.ascii "A\\n"');
+  for(const [width,height] of [[360,800],[768,1024],[1024,900],[1440,1000]])for(const theme of ["light","dark"]){
+   const tag=width+"-"+theme;if(process.env.BOOT_MATRIX_CASE&&process.env.BOOT_MATRIX_CASE!==tag)continue;
+   const [p,c]=await open(theme,true,width,height);
+   await p.waitForFunction(()=>!document.querySelector("#run").disabled);assert.equal(await p.locator("html").getAttribute("data-theme"),theme);
+   await edit(p,edited);assert.equal(await id(p,"source").inputValue(),edited);
+   await p.locator(".cm-content").press("Control+Home");
+   await p.evaluate(()=>{window.scrollTo(0,0);});await p.waitForFunction(()=>window.scrollY===0);
+   const notice=p.locator(".reference-first-action");assert.match(await notice.textContent(),/Run supports message edits here; other edits can be built\/exported/);
+   assert.ok(await notice.isVisible());assert.equal(await id(p,"project-link").isHidden(),true);
+   await geometry(p,"initial-"+tag,true);
+   if(process.env.BOOT_MATRIX_INITIAL_ONLY==="1"){await c.close();continue;}
+   await run(p,edited,"A\n",tag,true);await finish(p,"A\n",tag,true);
+   if(width===1440&&theme==="dark"){
+    // The sole other edit is an ordinary inert assembly comment. It is not
+    // authorized for Run, but may produce a real current build-only ELF.
+    const benign=edited+"\n# A message source note.\n";await edit(p,benign);
+    await id(p,"run").click();await wait(p,"Error");
+    const diagnostic=id(p,"diagnostic-lines");await diagnostic.waitFor({state:"visible"});
+    assert.match(await diagnostic.textContent(),/supported ordinary message; other edits may be assembled or linked only/);
+    assert.equal(await id(p,"source").inputValue(),benign);await clear(p);
+    console.log("BENIGN BUILD-ONLY DIAGNOSTIC",await diagnostic.textContent());
+    if(out)await p.screenshot({path:out+"/build-only-diagnostic.png"});
+    if(await id(p,"project-link").isHidden())await id(p,"workspace-tools-toggle").click();
+    await id(p,"project-link").click();await wait(p,"Linked");
+    assert.match(await id(p,"project-build-summary").textContent(),/linked ELF/);await clear(p);
+    const records=JSON.parse((await id(p,"project-assembly-records").textContent()).split("Full records")[1].trim());
+    assert.deepEqual(records.files,[{name:"lesson.s",sha256:sha(benign)},{name:"lab.ld",sha256:sha(script)}]);
+    const elf=JSON.parse((await id(p,"project-linked-records").textContent()).split("Full records")[1].trim());
+    console.log("BENIGN CURRENT LINK ONLY",await id(p,"project-build-summary").textContent(),elf.sha256,records.files);
+    if(out)await p.screenshot({path:out+"/build-only-linked.png"});
+    if(await id(p,"workspace-tools-dock").isVisible())await id(p,"workspace-tools-toggle").click();
+    await edit(p,edited);await run(p,edited,"A\n","recovery",true);await finish(p,"A\n","recovery",true);
+   }
+   await c.close();
+  }
+  assert.deepEqual(errors,[]);console.log(process.env.BOOT_MATRIX_INITIAL_ONLY==="1"?"TYPED_BOOT_EDITED_INITIAL_CAPTURES_PASS":"TYPED_BOOT_EDITED_MATRIX_PASS");
+ }else{
  for(const theme of ["light","dark"]){
   const [p,c]=await open(theme);assert.equal(await id(p,"source").inputValue(),starter);
   const localCopy=p.locator("main .lesson-explanation");assert.match(await localCopy.textContent(),/browser loads the ELF and starts at its entry/);
@@ -67,4 +106,5 @@ try{
  await o.waitForFunction(()=>document.querySelector("#version-status").textContent.includes("Downloaded and ready"),null,{timeout:120000});await oc.setOffline(true);
  await o.goto(base+"/lessons/boot-print/");await edit(o,edited);await run(o,edited,"A\n","offline",true);await finish(o,"A\n","offline",true);await oc.close();
  assert.deepEqual(errors,[]);console.log("TYPED_BOOT_POSITIVE_PASS");
+ }
 }finally{await browser.close();}

@@ -500,7 +500,7 @@ if(process.argv.includes("--review-baremetal")){
   lesson.references=["rv64","qemu-virt"];lesson.independentTask=[lesson.experiment.task];
   lesson.explanation=[...lesson.before,lesson.firstObservation,"The browser begins directly at its actual ELF entry. External QEMU boot ROM evidence is separate. Only the supported message edits are qualified to Run; other source or linker edits are build-only."];
   lesson.before=[];lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
-  lesson.firstRun="Change the message on the msg line, choose Run to result, then Continue to see the final actual UART output.";
+  lesson.firstRun="Edit msg, choose Run to result, then Continue. Run supports message edits here; other edits can be built/exported.";
   localChapterTwelve.push(lesson);
   await mkdir(baremetalDir,{recursive:true});await writeFile(baremetalMarker,"#108 local 12.1 reference review\n");
 }else{
