@@ -41,9 +41,12 @@
 @media(max-width:480px){.floating-fields input {font-size:.78rem;padding:.35rem .1rem}}
 
 @media(max-width:480px){
- [data-float-rounding] .floating-controls button {font-size:.82rem;padding:.45rem .5rem}
- [data-float-rounding] .floating-controls label {flex-basis:8rem}
- [data-float-rounding]>p {font-size:.85rem;line-height:1.35}
+ /* Avoid font-metric-dependent control wrapping at the narrow viewport. */
+ [data-float-rounding] .floating-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:.3rem}
+ [data-float-rounding] .floating-controls button {font-size:.82rem;line-height:1.25;padding:.4rem .4rem;white-space:normal}
+ [data-float-rounding] .floating-controls label {min-width:0}
+ [data-float-rounding]>p {font-size:.85rem;line-height:1.35;margin:.25rem 0}
+ [data-float-rounding] [data-round-result] {font-size:.85rem;line-height:1.3}
  [data-float-rounding] .floating-neighbors {font-size:.85rem}
 }
 @media(max-width:480px){
