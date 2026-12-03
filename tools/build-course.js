@@ -531,7 +531,7 @@ for(const [index,id] of externalIXIds.entries()){
   ["info registers a0 a1 t0","p/d $a0-(long)&values","x/11dw &values","x/1xw &guard"],
   ["info registers a3","x/11dw &scalar_out","x/11dw &vector_out","x/1xw &guard_scalar","x/1xw &guard_vector"]
  ][index];
- lesson.externalDrafts={explore:{title:index===4?"Your arithmetic repair":"Example",source:await readFile(new URL(lesson.externalSource,externalIXSource),"utf8"),task:index===4?"Repair the ordinary vector arithmetic in your current source before running externally.":id==="vector-length"?"Predict vl for AVL 11 with 128-bit VLEN. Edit t0 or LMUL, download, then build and inspect t1 and t3 externally.":lesson.firstRun}};
+ lesson.externalDrafts={explore:{title:index===4?"Your arithmetic repair":"Example",source:await readFile(new URL(lesson.externalSource,externalIXSource),"utf8"),task:id==="vector-length"?"Predict vl for AVL 11 with 128-bit VLEN. Edit t0 or LMUL, download, then build and inspect t1 and t3 externally.":lesson.firstRun}};
  for(const [key,draft] of Object.entries(lesson.chapterDrafts)){
   // Keep the archived halfword source, but never expose it as an executable
   // activity. The architect-approved safe zero-stride replacement follows.

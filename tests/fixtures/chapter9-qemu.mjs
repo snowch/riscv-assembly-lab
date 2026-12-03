@@ -41,7 +41,7 @@ try{
    await check("9.5",p,{a1:0},{values:words(output),guard:words([0x13579bdf])},cpu,["    la a4,values",`    addi a4,a4,${n*4}`,"    bne a0,a4,chapter9_bad"]);
   }
   s=await src("scalar-vector-add-reference-linux");const a=Array.from({length:11},(_,i)=>i+1),b=Array.from({length:11},(_,i)=>11-i);
-  for(const [n,x,y] of [[0,a,b],[1,a,b],[5,a,b],[11,a,b],[17,Array.from({length:17},(_,i)=>i),Array.from({length:17},(_,i)=>-2*i)],[3,[2147483647,-1,-3,...a.slice(3)],[1,1,-5,...b.slice(3)]]]){
+  for(const [n,x,y] of [[0,a,b],[1,a,b],[5,a,b],[11,a,b],[17,Array.from({length:17},(_,i)=>i),Array.from({length:17},(_,i)=>-2*i)],[2,[2147483647,-1,...a.slice(2)],[1,1,...b.slice(2)]],[3,[2147483647,-1,-3,...a.slice(3)],[1,1,-5,...b.slice(3)]]]){
    const p=array(array(s,"a",x),"b",y).replaceAll("li a3,11","li a3,"+n).replace("scalar_out: .zero 44","scalar_out: .zero "+x.length*4).replace("vector_out: .zero 44","vector_out: .zero "+x.length*4),out=four(x,y).map((v,i)=>i<n?v:0);
    await check("9.6",p,{a3:0},{a:words(x),b:words(y),scalar_out:words(out),vector_out:words(out),guard_scalar:words([0x13579bdf]),guard_vector:words([0x2468ace0])},cpu);
   }

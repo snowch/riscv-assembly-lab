@@ -58,10 +58,21 @@ function safe95Records(observations) {
 }
 function expectedCases(lesson){
  if(lesson.unit==="9.2")return table(lesson.caseColumns,lesson.cases);
+ if(lesson.unit==="9.3")return table(["VLEN (bits)","LMUL","AVL 0","AVL 1","AVL 3","AVL 16","Expected raw vtype"],[[128,"m1",0,1,3,4,"0xd0"],[128,"m2",0,1,3,8,"0xd1"],[256,"m1",0,1,3,8,"0xd0"],[256,"m2",0,1,3,16,"0xd1"]]);
  if(lesson.unit==="9.4")return table(["Input a","Input b","Expected out"],lesson.cases.map(row=>row.map(x=>x.join(", "))));
  if(lesson.unit==="9.5")return table(["n","Expected"],[[0,"No access, all input words unchanged"],[1,"First word becomes 7; rest unchanged"],[5,"First five processed"],[11,"All 11 processed"],[17,"Use explicit 17-word buffer; -1…-17 become 9…-7"]]);
- if(lesson.unit==="9.6")return table(["n","Expected"],[[0,"Both output buffers unchanged (zeros)"],[1,"First sum only"],[5,"First five sums only"],[11,"All eleven sums"],[17,"Matching 17-word arrays and outputs: sums -i"]]);
+ if(lesson.unit==="9.6")return table(["n","Inputs and expected repaired outputs (both buffers)"],[[0,"Original arrays; all 11 words zero"],[1,"Original arrays; first word 12, remaining 10 zero"],[5,"Original arrays; first 5 words 12, remaining 6 zero"],[11,"Original arrays; all 11 words 12"],[17,"a[i]=i, b[i]=-2*i for i=0..16; both 17-word outputs 0, -1, ..., -16"],["2 (modulo boundary)","2147483647 + 1, -1 + 1; first two words -2147483648 (raw 0x80000000), 0; remaining 9 zero"]]);
  return "";
+}
+function arrayFreshProcedure(){
+ return `<div id="external-array-procedure">
+ <p>For n=0, 1, 5 and 11, keep the original eleven-word input arrays and both eleven-word output buffers (<code>.zero 44</code>). Change both <code>li a3,11</code> counts to n. After repair, the first n output words equal 12; the remaining words stay zero.</p>
+ <p>For n=17, set a[i]=i and b[i]=-2*i for i=0..16. Replace the complete input declarations with:</p>
+ <pre>a: .word 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16
+b: .word 0,-2,-4,-6,-8,-10,-12,-14,-16,-18,-20,-22,-24,-26,-28,-30,-32</pre>
+ <p>Allocate both <code>scalar_out: .zero 68</code> and <code>vector_out: .zero 68</code>, set both <code>li a3,17</code> counts, download and rebuild. At inspect_result use <code>x/17dw &amp;scalar_out</code> and <code>x/17dw &amp;vector_out</code>. Expect both outputs 0, -1, ..., -16 and both original guards unchanged.</p>
+ <p>For the n=2 modulo boundary case, retain the original eleven-word input and output allocations; replace the first two a values by 2147483647 and -1, the first two b values by 1 and 1, and set both counts to 2. Expect -2147483648 (raw 0x80000000) and 0 in both outputs followed by nine zeros; both original guards stay unchanged.</p>
+ </div>`;
 }
 export function externalLessonMarkup(lesson, observations){
  const rows=recordsFor(lesson,observations.records);
@@ -88,5 +99,5 @@ export function externalLessonMarkup(lesson, observations){
  ${lesson.unit==="9.5"?'<p>The archived halfword-stride variant is not an executable activity. Use the safe zero-stride draft and ordinary corrected reference only.</p>':""}
  </section>
  ${adjacent?"":evidence+model}
- <section class="next-step" aria-labelledby="external-practice-heading"><div><h2 id="external-practice-heading">Edit and compare</h2><p>${e(lesson.experiment.task)}</p><p><strong>Expected readings, not current results:</strong> ${e(lesson.firstObservation)}</p><p>${e(lesson.experiment.hint)}</p>${lesson.unit==="9.6"?'<p>Conceptual only: two 4-byte reads and one 4-byte write per element give 12 × n logical bytes for either algorithm. If B bytes/s is sustained memory throughput with no overhead, 12 × n / B seconds is a lower bound in that ideal model, not measured cache traffic, instruction counts or hardware time.</p>':""}<div class="external-table-region" role="region" aria-label="Expected fresh readings" tabindex="0">${expectedCases(lesson)}</div></div></section>`;
+ <section class="next-step" aria-labelledby="external-practice-heading"><div><h2 id="external-practice-heading">Edit and compare</h2><p>${e(lesson.experiment.task)}</p><p><strong>Expected readings, not current results:</strong> ${e(lesson.firstObservation)}</p><p>${e(lesson.experiment.hint)}</p>${lesson.unit==="9.6"?arrayFreshProcedure():""}${lesson.unit==="9.3"?'<p>The table is expected specification math for SEW32: each AVL column gives the permitted vl (t1 and t3). It is not recorded or live machine state.</p>':""}${lesson.unit==="9.6"?'<p>Conceptual only: two 4-byte reads and one 4-byte write per element give 12 × n logical bytes for either algorithm. If B bytes/s is sustained memory throughput with no overhead, 12 × n / B seconds is a lower bound in that ideal model, not measured cache traffic, instruction counts or hardware time.</p>':""}<div class="external-table-region" role="region" aria-label="Expected fresh readings" tabindex="0">${expectedCases(lesson)}</div></div></section>`;
 }

@@ -96,6 +96,25 @@ function renderCommands(){
    commands=["info registers a0 a1 t0","x/"+count+"dw &values","x/1xw &guard"];
   }
  }
+ if(lesson.unit==="9.6"){
+  // Display only the named output sizes used by the two explicit allocated
+  // teaching cases; an editable source or blank draft is not itself validated.
+  const source=editor.value;
+  const countWords=name=>{
+   const row=source.match(new RegExp("^"+name+": \\.word (.+)$","m"));
+   const words=row?.[1].split(",")??[];
+   return words.every(w=>/^-?\d+$/.test(w.trim()))?words.length:0;
+  };
+  const outputBytes=name=>Number(source.match(new RegExp("^"+name+": \\.zero (44|68)$","m"))?.[1]);
+  const bytes=outputBytes("scalar_out"),nWords=bytes/4;
+  const counts=[...source.matchAll(/^\s*li a3,(\d+)\s*$/gm)].map(m=>Number(m[1]));
+  if(![44,68].includes(bytes)||bytes!==outputBytes("vector_out")||countWords("a")!==nWords||countWords("b")!==nWords||
+     counts.length!==2||counts[0]!==counts[1]||counts[0]>nWords||!/^inspect_result:$/m.test(source)){
+   $("external-debug-command").textContent="For the specified comparisons, use two matching allocated input and output buffers, both equal counts within the allocated length, and the visible inspect_result checkpoint. See the fresh-case procedure below.";
+   return;
+  }
+  commands=["info registers a3","x/"+nWords+"dw &scalar_out","x/"+nWords+"dw &vector_out","x/1xw &guard_scalar","x/1xw &guard_vector"];
+ }
  $("external-debug-command").textContent=
   "gdb-multiarch lesson.elf\n"+
   "(gdb) set architecture riscv:rv64\n"+

@@ -33,11 +33,11 @@
     "a2"
   ],
   "result": "a3",
-  "firstRun": "At qualified target compare actual scalar/vector result buffers, completed lengths and guards; repair wrong vsub.",
-  "firstObservation": "Repaired reference all eleven 12, both guards unchanged; actual wrong outputs differ.",
+  "firstRun": "With the original n=11, run the intentionally safe in-bounds subtraction mismatch externally. Compare the scalar and vector output buffers before repair. Replace vsub.vv with vadd.vv, then download and rebuild.",
+  "firstObservation": "Expected original n=11: scalar output is eleven 12s; the subtraction starter vector output is -10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10. After repair both outputs are eleven 12s; both guards stay unchanged.",
   "experiment": {
-    "task": "Repair visible vector arithmetic, compare n0/1/5/11/17 with corresponding array sizes and identical count in both loops, including modulo boundary. Explain conceptual 12*n logical bytes and lower bound 12*n/B under explicit assumptions, no measured timing.",
-    "hint": "Compare real output bytes; only actual trace supports instruction count."
+    "task": "Run the original n=11 mismatch once, then repair the visible vsub.vv to vadd.vv and rebuild. Exercise the ordinary in-bounds fresh cases below only after repair.",
+    "hint": "Finish check: both output buffers equal element-by-element, both loops use the requested count, a3 is zero at inspect_result, and the original guards 0x13579bdf and 0x2468ace0 are unchanged. Only actual trace supports instruction count."
   },
   "chapterDrafts": {
     "reference": {

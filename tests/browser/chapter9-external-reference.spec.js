@@ -59,6 +59,22 @@ for(const theme of ["light","dark"])test("9.3 vector length external reference "
  expect(modelGeometry.controls).toBeLessThanOrEqual(modelGeometry.height);expect(modelGeometry.range).toBeLessThanOrEqual(modelGeometry.height);expect(modelGeometry.slots).toBeLessThanOrEqual(modelGeometry.height);
  console.log("MODEL_GEOMETRY",JSON.stringify(modelGeometry));
  await page.screenshot({path:`.artifacts/ix-external-${info.project.name}-${theme}-model.png`});
+ // Adjacent practice copy and expected specification table are learner-visible,
+ // not embedded lesson data or previous native observations.
+ const practice=page.getByRole("region",{name:"Edit and compare"});
+ await expect(practice.getByText("In vsetvli, ta means tail agnostic and ma means mask agnostic. Inactive destination elements under these policies need not preserve their previous values; do not predict or grade their contents. Change the number in li t0,11 to change AVL. Change m1 to m2 to group two vector registers. Download and rebuild; compare t1 (returned vl), t3 (CSR vl) and t4 (raw vtype).",{exact:true})).toBeVisible();
+ await expect(practice.getByText("The table is expected specification math for SEW32: each AVL column gives the permitted vl (t1 and t3). It is not recorded or live machine state.",{exact:true})).toBeVisible();
+ const fresh=practice.getByRole("region",{name:"Expected fresh readings"});
+ await expect(fresh.getByRole("table")).toBeVisible();
+ expect(await fresh.locator("thead th").allTextContents()).toEqual(["VLEN (bits)","LMUL","AVL 0","AVL 1","AVL 3","AVL 16","Expected raw vtype"]);
+ expect(await fresh.locator("tbody tr").evaluateAll(rows=>rows.map(row=>[...row.cells].map(cell=>cell.textContent)))).toEqual([
+  ["128","m1","0","1","3","4","0xd0"],["128","m2","0","1","3","8","0xd1"],
+  ["256","m1","0","1","3","8","0xd0"],["256","m2","0","1","3","16","0xd1"]]);
+ await fresh.focus();await expect(fresh).toBeFocused();
+ await id(page,"model-vlen").selectOption("256");await id(page,"model-lmul").selectOption("2");
+ await id(page,"model-avl").focus();await id(page,"model-avl").press("End");
+ await expect(id(page,"model-avl")).toHaveValue("16");await expect(id(page,"model-range")).toContainText("permitted vl = 16");
+ await expect(actual.nth(0)).toContainText("AVL 11");
  expect(page.workers()).toHaveLength(0);
 });
 test("coherent external routes retain explicit commands and complete independent draft source",async({page},info)=>{
@@ -110,10 +126,48 @@ test("coherent external routes retain explicit commands and complete independent
   }
   if(name==="scalar-vector-add"){
    await expect(id(page,"external-draft").locator("option[value=reference]")).toHaveAttribute("disabled","");
+   await expect(id(page,"external-task")).toHaveText("With the original n=11, run the intentionally safe in-bounds subtraction mismatch externally. Compare the scalar and vector output buffers before repair. Replace vsub.vv with vadd.vv, then download and rebuild.");
+   await expect(page.locator(".external-record")).toContainText("Recorded results use the repaired reference, not the unmodified subtraction attempt");
+   const practice=page.getByRole("region",{name:"Edit and compare"});
+   await expect(practice.getByText("Expected original n=11: scalar output is eleven 12s; the subtraction starter vector output is -10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10. After repair both outputs are eleven 12s; both guards stay unchanged.",{exact:false})).toBeVisible();
+   const procedure=id(page,"external-array-procedure");
+   await expect(procedure).toBeVisible();
+   await expect(procedure).toContainText("For n=0, 1, 5 and 11, keep the original eleven-word input arrays and both eleven-word output buffers");
+   await expect(procedure).toContainText("Change both li a3,11 counts to n. After repair, the first n output words equal 12; the remaining words stay zero.");
+   await expect(procedure).toContainText("For n=17, set a[i]=i and b[i]=-2*i for i=0..16.");
+   await expect(procedure).toContainText("scalar_out: .zero 68");
+   await expect(procedure).toContainText("vector_out: .zero 68");
+   await expect(procedure).toContainText("set both li a3,17 counts");
+   await expect(procedure).toContainText("x/17dw &scalar_out");
+   await expect(procedure).toContainText("x/17dw &vector_out");
+   await expect(procedure).toContainText("2147483647 and -1");
+   await expect(procedure).toContainText("-2147483648 (raw 0x80000000) and 0");
+   await expect(practice.getByText("Finish check:",{exact:false})).toContainText("both output buffers equal element-by-element");
+   await expect(practice.getByText("Finish check:",{exact:false})).toContainText("0x13579bdf and 0x2468ace0");
+   await expect(practice).toContainText("12 × n logical bytes");
+   const expected=practice.getByRole("region",{name:"Expected fresh readings"});
+   expect(await expected.locator("tbody tr").evaluateAll(rows=>rows.map(row=>[...row.cells].map(cell=>cell.textContent)))).toEqual([
+    ["0","Original arrays; all 11 words zero"],["1","Original arrays; first word 12, remaining 10 zero"],
+    ["5","Original arrays; first 5 words 12, remaining 6 zero"],["11","Original arrays; all 11 words 12"],
+    ["17","a[i]=i, b[i]=-2*i for i=0..16; both 17-word outputs 0, -1, ..., -16"],
+    ["2 (modulo boundary)","2147483647 + 1, -1 + 1; first two words -2147483648 (raw 0x80000000), 0; remaining 9 zero"]]);
    const repaired=original.replace("vsub.vv","vadd.vv");
    await page.locator(".cm-content").fill(repaired);
    await expect(id(page,"external-source")).toHaveValue(repaired);
    await expect(id(page,"external-draft").locator("option[value=reference]")).not.toHaveAttribute("disabled","");
+   await expect(id(page,"external-debug-command")).toContainText("x/11dw &scalar_out");
+   const extended=repaired.replace(/^a: \.word .*$/m,"a: .word "+Array.from({length:17},(_,i)=>i).join(","))
+    .replace(/^b: \.word .*$/m,"b: .word "+Array.from({length:17},(_,i)=>-2*i).join(","))
+    .replaceAll(".zero 44",".zero 68").replaceAll("li a3,11","li a3,17");
+   await page.locator(".cm-content").fill(extended);
+   await expect(id(page,"external-debug-command")).toContainText("x/17dw &scalar_out");
+   await expect(id(page,"external-debug-command")).toContainText("x/17dw &vector_out");
+   const currentDownload=page.waitForEvent("download");await id(page,"external-download").click();
+   expect((await readFile(await (await currentDownload).path())).toString()).toBe(extended);
+   await id(page,"external-draft").selectOption("reference");await expect(id(page,"external-source")).toHaveValue(repaired);
+   await id(page,"external-draft").selectOption("blank");await expect(id(page,"external-source")).toHaveValue("");
+   await id(page,"external-draft").selectOption("explore");await expect(id(page,"external-source")).toHaveValue(extended);
+   expect(page.workers()).toHaveLength(0);
   }
  }
  await page.goto(route("zbb-bit-operations"));
