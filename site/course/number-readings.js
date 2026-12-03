@@ -60,9 +60,9 @@ export function readPatternFeedback(hex, decimal) {
     errors.push("Add the set weights: 64 + 32 + 4 + 1 = 101.");
   return errors.join(" ") || "Correct: 01100101 = 0x65 = 101.";
 }
-export function mountNumberScratch(root, mode) {
+export function mountNumberScratch(root, mode, practice = null) {
   if (!root || !mode) return;
-  const $ = id => root.querySelector("#"+id);
+  const $ = id => root.querySelector("#"+id) ?? practice?.querySelector("#"+id);
   const signed=mode==="signed";
   const initial=signed?5:42;
   let input=initial, stage=0;
@@ -85,7 +85,7 @@ export function mountNumberScratch(root, mode) {
     if(signed){
       set("scratch-signed",String(reading.signed));
       set("scratch-signed-sum",(reading.signedWeights.filter(Boolean).join(" + ")||"0")+" = "+reading.signed);
-      set("scratch-stage",["Starting pattern (edit the bits)","Complement: every bit flipped","Add one; keep eight bits"][stage]);
+      set("scratch-stage",(root.closest(".reference-composition")?"Model only · ":"")+["Starting pattern (edit the bits)","Complement: every bit flipped","Add one; keep eight bits"][stage]);
       $("scratch-prev").disabled=stage===0;
       $("scratch-next").disabled=stage===2;
       const details=$("scratch-addition");
@@ -161,7 +161,7 @@ export function renderNumberObservation(root, view, lesson) {
       if(element)element.textContent=reading?.[key]??"—";
     }
     const low=row.querySelector('[data-read="low"]');
-    low.textContent=reading?`0x${reading.low.hex} · ${reading.low.binary.slice(0,4)} ${reading.low.binary.slice(4)}`:"—";
+    if(low)low.textContent=reading?`0x${reading.low.hex} · ${reading.low.binary.slice(0,4)} ${reading.low.binary.slice(4)}`:"—";
   }
   const disassembly=root.querySelector("#number-disassembly");
   if(disassembly){

@@ -1,0 +1,100 @@
+{
+  "id": "five-stage-pipeline",
+  "module": "chapter-7",
+  "title": "Five-stage pipeline",
+  "summary": "Overlap independent instructions in a five-stage model.",
+  "kind": "program",
+  "before": [
+    "A pipeline overlaps different instructions in stages: fetch, decode/register read, execute, memory, write back. In this ideal five-stage model every instruction takes five stages, one cycle each, and a new independent instruction can enter every cycle. The first result takes five cycles; thereafter one completes per cycle."
+  ],
+  "model": {
+    "title": "Conceptual model — not measured CPU timing",
+    "type": "pipeline",
+    "referenceGate": "7.2 local novel pipeline model",
+    "assumptions": [
+      "One instruction in each stage IF, ID, EX, MEM, WB; all independent; no stalls.",
+      "N=0 gives zero model cycles. Serial model 5N; ideal pipeline N+4 for N>0."
+    ],
+    "worked": {
+      "instructions": 3,
+      "if": [
+        1,
+        2,
+        3
+      ],
+      "wb": [
+        5,
+        6,
+        7
+      ]
+    },
+    "cases": [
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "caseColumns": [
+      "Instructions",
+      "Last WB cycle"
+    ]
+  },
+  "experiment": {
+    "task": "Run the four instructions and inspect t0–t3 (3, 4, 5, 6). In the separate pipeline model, start with the first three instructions. Predict the cycle in which the third instruction writes back. Step the model to check your prediction. Now select four instructions in the model, without editing the program, and predict the last writeback.",
+    "hint": "Each independent instruction starts one cycle later."
+  },
+  "integrationGate": "Actual trace/checkpoint and separate explicit model input; local 7.2/7.7 novel reference approval before reuse.",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3"
+  ],
+  "result": "t3",
+  "foldSource": true,
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2",
+    "t3"
+  ],
+  "firstRun": "Choose Run to result to inspect the four actual register values at inspect_result. The pipeline model below is independent of this execution.",
+  "firstObservation": "Actual values 3/4/5/6 at inspect_result. Pipeline cells describe a model, not intermediate CPU state.",
+  "actualExecution": {
+    "title": "Actual execution",
+    "observe": [
+      "t0",
+      "t1",
+      "t2",
+      "t3"
+    ],
+    "result": "t3",
+    "firstRun": "Choose Run to result to inspect the four actual register values at inspect_result. The pipeline model below is independent of this execution.",
+    "firstObservation": "Actual values 3/4/5/6 at inspect_result. Pipeline cells describe a model, not intermediate CPU state."
+  }
+}

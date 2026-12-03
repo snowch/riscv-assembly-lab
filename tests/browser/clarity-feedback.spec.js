@@ -5,8 +5,10 @@ import { fillSource, loadExercise, openTools } from "./editor-helpers.js";
 test("a valid edited experiment compares the entered prediction with this run", async ({
   page,
 }) => {
-  await page.goto("/lessons/addition/");
+  await page.goto("/lessons/compare-values/");
   await expect(page.locator("#run")).toBeEnabled();
+  // The still-current fragment prediction UI compares the actual edited run, not its starter.
+  await fillSource(page,"li t0, 7\nli t1, 5\nadd t2, t0, t1\n");
   await page.locator("#prediction").fill("12");
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished", {
@@ -26,7 +28,7 @@ test("a valid edited experiment compares the entered prediction with this run", 
   });
   await expect(page.locator("#prediction")).toHaveValue("12");
   await expect(page.locator("#prediction-feedback")).toHaveText(
-    "This run completed with t2 = 42 (decimal). Your prediction differs from this result; compare it with the code you ran.",
+    "This run completed with t2 = 42 (signed). Your prediction differs from this result; compare it with the code you ran.",
   );
   await expect(page.locator("#run-status")).not.toHaveClass(/error/);
   await page.reload();
@@ -39,9 +41,9 @@ test("a valid edited experiment compares the entered prediction with this run", 
     "No prediction was entered. This run produced t2 = 42",
   );
   await loadExercise(page);
-  await fillSource(page, "add t2, t0, t1\n");
+  await fillSource(page, "slt t2, t0, t1\n");
   await page.locator("#run").click();
-  await expect(page.locator("#t2-decimal")).toHaveText("19", {
+  await expect(page.locator("#t2-decimal")).toHaveText("1", {
     timeout: 45000,
   });
   await expect(page.locator("#run-status")).toHaveText(
@@ -53,7 +55,7 @@ test("build errors, stopped execution and faults do not leave predictions checki
   page,
 }) => {
   test.setTimeout(120000);
-  await page.goto("/lessons/addition/");
+  await page.goto("/lessons/compare-values/");
   await expect(page.locator("#run")).toBeEnabled();
   await page.locator("#prediction").fill("12");
   await fillSource(page, "not_an_instruction\n");

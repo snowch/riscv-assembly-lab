@@ -1,3 +1,16 @@
+import { mountPerformanceTrace } from "./performance-trace.js";
+import { mountTraceModel } from "./performance-reference.js";
+import { mountTrapReference } from "./trap-reference.js";
+import { mountBaremetalReference } from "./baremetal-reference.js";
+import { mountProjectReference } from "./project-reference.js";
+import { mountCallStack } from "./call-stack-observation.js";
+import { mountChapterFour } from "./chapter4-observation.js";
+import { mountLoadStore } from "./ldst-observation.js";
+import { mountFetchModel } from "./fetch-observation.js";
+import { mountLoopDecode } from "./loop-decode-observation.js";
+import { mountPseudoLink } from "./pseudo-link-observation.js";
+import { mountEncoding } from "./encoding-observation.js";
+import { mountObjectiveFollowup } from "./objective-followup.js";
 import { mountBranchReference } from "./branch-observation.js";
 // Copyright © 2026 Christopher Snow
 import { createWorkbench } from "./workbench-controller.js";
@@ -14,13 +27,14 @@ import { renderProgramStructure } from "./program-structure.js";
 import { renderMachineState } from "./machine-state.js";
 import { mountCounterWrap } from "./counter-wrap.js";
 import { mountNumberScratch, renderNumberObservation } from "./number-readings.js";
+import { createOpeningStepObserver } from "./live-step-summary.js";
 import { createArithmeticObserver } from "./arithmetic-observation.js";
 setupTheme();
 renderCompletion();
 setupCourseNavigation();
 const lesson = JSON.parse(document.getElementById("lesson-data").textContent);
 mountCounterWrap(document.getElementById("counter-wrap"), lesson.id);
-mountNumberScratch(document.getElementById("number-scratch"), lesson.numberReadings);
+mountNumberScratch(document.getElementById("number-scratch"), lesson.numberReadings, document.getElementById("number-scratch-practice"));
 lesson.kind ??= lesson.language === "c" ? "c" : "asm";
 const requiredMemory = lesson.memory;
 lesson.memory ??= "data";
@@ -51,11 +65,23 @@ const independentProgram = lesson.id === independentProgramId;
 const instructionLesson = independentProgram || ["source-to-machine", "focus-on-instructions"].includes(lesson.id);
 const programStructure = lesson.id === "program-structure";
 const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
+const objectiveObserver=mountObjectiveFollowup(document.getElementById("number-observation"),lesson);
 const branchObserver = lesson.branchReference ? mountBranchReference(document.getElementById("number-observation"), lesson) : null;
-const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
+const projectObserver=lesson.projectReference&&!lesson.baremetalReference?mountProjectReference(document.getElementById("number-observation"),lesson):null;
+const callStackObserver = lesson.callStackReference ? mountCallStack(document.getElementById("number-observation"),lesson) : null;
+const chapterFourObserver = lesson.chapterFourMemory ? mountChapterFour(document.getElementById("number-observation"),lesson) : null;
+const loadStoreObserver = lesson.memoryReference ? mountLoadStore(document.getElementById("number-observation"), lesson) : null;
+const encodingObserver = lesson.encodingMode ? mountEncoding(document.getElementById("number-observation"),lesson) : null;
+const loopDecodeObserver=lesson.loopTrace?mountLoopDecode(document.getElementById("number-observation"),lesson):null;
+const fetchObserver=lesson.fetchModel?mountFetchModel(document.getElementById("number-observation"),lesson):null;
+const pseudoObserver=lesson.inspectObject?mountPseudoLink(document.getElementById("number-observation"),lesson):null;
+const baremetalObserver=lesson.trapReference?mountTrapReference(document.getElementById("number-observation"),lesson):lesson.baremetalReference?mountBaremetalReference(document.getElementById("number-observation"),lesson):null;
+const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference && !lesson.callStackReference && !lesson.projectReference && !lesson.memoryReference && !lesson.encodingMode && !lesson.inspectObject && !lesson.fetchModel && !lesson.loopTrace ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
+const openingStep = lesson.referenceComposition && (machineLesson || instructionLesson || programStructure) ? createOpeningStepObserver(lesson.id) : null;
+const performanceObserver=lesson.performanceTrace?mountPerformanceTrace(lesson,mountTraceModel(lesson)):null;
 const controller = createWorkbench(lesson, {
   messages: independentProgram ? {
-    ready: "Write your program in the editor. Select Pause at inspect_result, then choose Start debugging.",
+    ready: "Write your program in the editor, then choose Run to result to pause at inspect_result.",
   } : machineLesson || instructionLesson ? {
     ready: "Choose Start stepping to pause at the first instruction.",
   } : undefined,
@@ -64,10 +90,22 @@ const controller = createWorkbench(lesson, {
     if (machineLesson) renderMachineState(view);
     if (instructionLesson) renderSourceInstructions(view, lesson.id);
     if (programStructure) renderProgramStructure(view);
+    openingStep?.(view);
     renderAdd?.(view);
-    if (branchObserver) branchObserver(view);
+    if(projectObserver){projectObserver(view);return;}
+    if (objectiveObserver(view)) return;
+    if (baremetalObserver) baremetalObserver(view);
+    else if (loopDecodeObserver) loopDecodeObserver(view);
+    else if (fetchObserver) fetchObserver(view);
+    else if (pseudoObserver) pseudoObserver(view);
+    else if (encodingObserver) encodingObserver(view);
+    else if (branchObserver) branchObserver(view);
+    else if (loadStoreObserver) loadStoreObserver(view);
+    else if (chapterFourObserver) chapterFourObserver(view);
+    else if (callStackObserver) callStackObserver(view);
     else if (arithmeticObserver) arithmeticObserver(view);
     else if (lesson.numberReadings) renderNumberObservation(document.getElementById("number-observation"),view,lesson);
+    performanceObserver?.(view);
   },
   onDraft: (...args) => manager?.onDraft(...args),
   onPinsChange: (pins) => manager?.onPins(pins),
@@ -79,7 +117,8 @@ const controller = createWorkbench(lesson, {
 
 layout.bindPin(controller.togglePin);
 layout.bindWorkspaceClose(controller.closeWorkspace);
-manager = mountProjects(projectConfig, { layout, controller, lesson });
+if(!lesson.projectReference)manager = mountProjects(projectConfig, { layout, controller, lesson });
+else host.hidden=true;
 
 if (lesson.module === "debugging") layout.select("debugger");
 else if (requiredMemory) layout.select("memory");

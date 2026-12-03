@@ -1,0 +1,13 @@
+Exact authored canonical source comparison, B #100 ec5a355018afc08d59cf1e6ef42d42f19bb1a20e (no B edits):
+ca71aa9b2a4a730c5320761c29fb194956ad53248926e4cb4d4489e1d036a0bb  tests/fixtures/runtime-fp-lesson-ops/transfers.s
+ca71aa9b2a4a730c5320761c29fb194956ad53248926e4cb4d4489e1d036a0bb  /tmp/riscv-c-b-fp-load-store.s
+byte-identical: transfers.s / fp-load-store.s
+6e2a7ee80b51ffbeecb08d0d5f75ab5d19270c134c2a6e9201d30d5a0bef7dcd  tests/fixtures/runtime-fp-lesson-ops/arithmetic.s
+6e2a7ee80b51ffbeecb08d0d5f75ab5d19270c134c2a6e9201d30d5a0bef7dcd  /tmp/riscv-c-b-fp-arithmetic-rounding.s
+byte-identical: arithmetic.s / fp-arithmetic-rounding.s
+9bb10de5291febcbca1d50b5b4dc1d788a3477322b583a02e7ab2859973b17d2  tests/fixtures/runtime-fp-lesson-ops/call.s
+9bb10de5291febcbca1d50b5b4dc1d788a3477322b583a02e7ab2859973b17d2  /tmp/riscv-c-b-hard-float-call.s
+byte-identical: call.s / hard-float-call.s
+10699bb4c466678e2651078a51b4f2d08fee20f4187e9c7a9f75bfc4286505ee  tests/fixtures/runtime-fp-lesson-ops/calibration.s
+10699bb4c466678e2651078a51b4f2d08fee20f4187e9c7a9f75bfc4286505ee  /tmp/riscv-c-b-numerical-calibration-reference.s
+byte-identical: calibration.s / numerical-calibration-reference.s

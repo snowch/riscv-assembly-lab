@@ -1,0 +1,32 @@
+# stats.s
+.option norvc
+.text
+.globl stats
+stats:
+    li t0,0
+    li t1,0
+    li t2,0
+    li t3,0
+    beqz a1,done
+    ld t1,0(a0)
+    mv t2,t1
+    li t3,1
+loop:
+    beqz a1,done
+    ld t4,0(a0)
+    add t0,t0,t4
+    bge t4,t1,not_min
+    mv t1,t4
+not_min:
+    ble t4,t2,not_max
+    mv t2,t4
+not_max:
+    addi a0,a0,8
+    addi a1,a1,-1
+    j loop
+done:
+    sd t1,0(a2)
+    sd t2,8(a2)
+    sd t3,16(a2)
+    mv a0,t0
+    ret

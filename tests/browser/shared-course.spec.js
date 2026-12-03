@@ -1,6 +1,7 @@
 import { setTheme } from "./theme-control.js";
 // Copyright © 2026 Christopher Snow
 import { test, expect } from "@playwright/test";
+import {chooseChapterBreakpoint,startChapterActivity} from "./chapter2-actions.js";
 import http from "node:http";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -40,7 +41,7 @@ test("built header preserves System preference and follows the rendered device t
   page,
 }) => {
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto(base + "/lessons/addition/");
+  await page.goto(base + "/lessons/add-subtract/");
   await expect(page.locator("#header-theme-toggle")).toBeEnabled();
   await setTheme(page, "dark");
   const dark = await page
@@ -68,7 +69,7 @@ test("built header preserves System preference and follows the rendered device t
 test("runner settings close preserves focus already moved to the editor", async ({
   page,
 }) => {
-  await page.goto(base + "/lessons/addition/");
+  await page.goto(base + "/lessons/add-subtract/");
   const opener = page.locator("#code-runner-open");
   const dialog = page.locator("#code-runner-dialog");
   const editor = page.locator("#source-editor .cm-content");
@@ -104,7 +105,7 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   page.on("request", (r) => {
     if (r.url().endsWith(".wasm")) wasm.push(r.url());
   });
-  await page.goto(base + "/lessons/addition/");
+  await page.goto(base + "/lessons/addition-wraps/");
   await expect(page.locator("#run")).toBeEnabled();
   await expect(page.locator("#app-status-open")).toBeVisible();
   await expect(page.locator("#open-calculator")).toBeEnabled();
@@ -189,7 +190,7 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await page.locator("#app-status-close").click();
   await context.setOffline(true);
   const plane = await context.newPage();
-  await plane.goto(base + "/lessons/constants-and-inputs/");
+  await plane.goto(base + "/lessons/compare-values/");
   await expect(plane.locator("#run")).toBeEnabled();
   await plane.locator("#run").click();
   await expect(plane.locator("#state-badge")).toHaveText("Finished", {
@@ -241,7 +242,7 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   expect(errors).toEqual([]);
 });
 
-test("standalone Hello World reuses prepared tools, runs edited source and restores its observed output", async ({
+test("common Hello World reuses prepared tools, runs edited source and restores its observed output", async ({
   page,
   context,
 }) => {
@@ -257,7 +258,7 @@ test("standalone Hello World reuses prepared tools, runs edited source and resto
     "Hello, RISC-V!",
     "Hello, learner!",
   );
-  await page.locator(".hello-editor .cm-content").fill(source);
+  await page.locator("#source-editor .cm-content").fill(source);
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished", {
     timeout: 60000,
@@ -306,26 +307,33 @@ test("first save before any run supports a cold unvisited lesson with the host u
     "Downloaded and ready",
     { timeout: 120000 },
   );
+  console.log("COLD_OFFLINE", "downloaded");
   const port = server.address().port;
   server.closeAllConnections();
   await new Promise((resolve) => server.close(resolve));
   try {
     await context.setOffline(true);
+    console.log("COLD_OFFLINE", "host closed, context offline");
     const plane = await context.newPage();
-    await plane.goto(base + "/lessons/addition/");
-    await expect(plane.locator("#run")).toBeEnabled();
-    await plane.locator("#run").click();
+    await plane.goto(base + "/lessons/add-subtract/");
+    console.log("COLD_OFFLINE", "canonical source loaded");
+    await chooseChapterBreakpoint(plane,"chapter-breakpoint");
+    await startChapterActivity(plane);
     await expect(plane.locator("#runner-intro")).toBeVisible();
     await plane.locator("#runner-intro [data-continue]").click();
+    console.log("COLD_OFFLINE", "run authorized");
+    await expect(plane.locator("#state-badge")).toHaveText("Paused",{timeout:90000});
     await expect(plane.locator("#t2-decimal")).toHaveText("12", {
       timeout: 90000,
     });
+    console.log("COLD_OFFLINE", "actual t2=12");
     await plane.locator("#open-reference").click();
     await expect(plane.locator("#instruction-reference")).toBeVisible();
     await plane.keyboard.press("Escape");
     await plane.locator("#open-calculator").click();
     await expect(plane.locator("#calculator-dialog")).toBeVisible();
     expect(failed).toEqual([]);
+    console.log("COLD_OFFLINE", "reference and calculator visible");
     await plane.close();
   } finally {
     await new Promise((resolve) => server.listen(port, "127.0.0.1", resolve));

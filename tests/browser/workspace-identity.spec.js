@@ -13,13 +13,13 @@ for (const fallback of [false, true]) {
           value: false,
         }),
       );
-    await page.goto("/lessons/addition/");
+    await page.goto("/lessons/addition-wraps/");
     await expect(page.locator("#run")).toBeEnabled();
     await expect(page.locator("#workspace-kind")).toHaveText(
       "Lesson workspace",
     );
     await expect(page.locator("#workspace-name")).toHaveText(
-      "Add two register values",
+      "Keep the bits that fit",
     );
     await expect(page.locator("#project-origin")).toBeEmpty();
     await loadExercise(page);
@@ -36,7 +36,7 @@ for (const fallback of [false, true]) {
       page.locator(".workbench-dialog #workspace-kind"),
     ).toBeVisible();
     await expect(page.locator(".workbench-dialog #workspace-name")).toHaveText(
-      "Add two register values · exercise",
+      "Keep the bits that fit · exercise",
     );
     await page.locator("#fullscreen-workspace").click();
     await expect(page.locator("#open-playground")).toHaveCount(0);
@@ -75,19 +75,19 @@ test("sticky project identity follows names and origins without changing source"
   await expect(page.locator("#run")).toBeEnabled();
   await openTools(page, "projects");
   await page.locator(".project-examples > summary").click();
-  await page.locator("#project-example").selectOption("example-addition");
+  await page.locator("#project-example").selectOption("example-array-indexing");
   await page.locator("#open-example").click();
   await expect(page.locator("#workspace-name")).toHaveText(
-    "Add two register values",
+    "Array indexing, sum, minimum and maximum",
   );
   const original = await page.locator("#project-picker").inputValue();
   const source = await page.locator("#source").inputValue();
   const back = page.locator("#project-origin a");
   await expect(back).toHaveText("Back to source lesson");
-  await expect(back).toHaveAttribute("href", "../lessons/addition/");
+  await expect(back).toHaveAttribute("href", "../lessons/array-indexing/");
   await expect(back).toHaveAttribute("target", "_blank");
   await expect(back).toHaveAccessibleName(
-    "Back to source lesson: Add two register values (new tab)",
+    "Back to source lesson: Array indexing, sum, minimum and maximum (new tab)",
   );
   await openTools(page, "projects");
   await page.locator(".project-actions > summary").click();
@@ -112,7 +112,7 @@ test("sticky project identity follows names and origins without changing source"
   await openTools(page, "projects");
   await page.locator("#project-picker").selectOption(original);
   await expect(page.locator("#workspace-name")).toHaveText(name.trim());
-  await expect(back).toHaveAttribute("href", "../lessons/addition/");
+  await expect(back).toHaveAttribute("href", "../lessons/array-indexing/");
   await expect(page.locator("#source")).toHaveValue(source);
   expect(
     await page.evaluate(
