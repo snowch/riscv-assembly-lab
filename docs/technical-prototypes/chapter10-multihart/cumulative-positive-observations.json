@@ -1,0 +1,1037 @@
+{
+  "mainHead": "dc9ec80ba99a2899e52d07faa987cc7ee5fc3651",
+  "authoredHead": "495ec7625f23d7ffa9988ab7e4b6ff2d1445b4f4",
+  "chromium": "156.0.8078.79",
+  "selected": {
+    "glue": "503ab01a18c755bfb7798c4fb355ae533706737f0cfa2d59e05a1cd78b291583",
+    "wasm": "01759512e75181040300b1980d32f9cdac7f65d59a3da24bb550a128cb219ec1",
+    "checkpoint": {
+      "schema": 1,
+      "point": "fsinit",
+      "pc": "0x800054b6",
+      "runtime": "01759512e75181040300b1980d32f9cdac7f65d59a3da24bb550a128cb219ec1",
+      "kernel": "9b9e5becd8bb83a2a0946fb1596cbe6b13183c227e3a54c04f52f80900de05e4",
+      "disk": "90397a946f1a5d458361df39e54056512f083b2a3fb3ecf750889a4eed6d0d4b",
+      "checkpoint": "262630ac50ceb1c0d7dd720000ac03d2bede0c122420fec3f11d94ae54d9196a",
+      "bytes": 406591
+    }
+  },
+  "cumulative": {
+    "glue": "e1e8382399922827d38f7c37e4f5337f55db2a5cbfe408b118d65733c8edf26f",
+    "wasm": "0ba28484098f7392088466d0e5f698d660ec29f330fc92875f8522e49d4982cc",
+    "checkpoint": {
+      "schema": 1,
+      "point": "fsinit",
+      "pc": "0x800054b6",
+      "runtime": "0ba28484098f7392088466d0e5f698d660ec29f330fc92875f8522e49d4982cc",
+      "kernel": "9b9e5becd8bb83a2a0946fb1596cbe6b13183c227e3a54c04f52f80900de05e4",
+      "disk": "90397a946f1a5d458361df39e54056512f083b2a3fb3ecf750889a4eed6d0d4b",
+      "checkpoint": "262630ac50ceb1c0d7dd720000ac03d2bede0c122420fec3f11d94ae54d9196a",
+      "bytes": 406591
+    },
+    "exportsRetained": 27
+  },
+  "builds": [
+    {
+      "id": "amo-base",
+      "sourceSHA256": "7f891bee2fcf235293045461b0b016da25f3e4b551f66d217d35bc825a4d2eb4",
+      "fileSHA256": [
+        "7f891bee2fcf235293045461b0b016da25f3e4b551f66d217d35bc825a4d2eb4"
+      ],
+      "linkerSHA256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "elfSHA256": "cf31d633f1924058e4feaab5daa64d759543c4ab8843e1fd52fd56f126395d04",
+      "commands": {
+        "assemblerArgs": [
+          "-march=rv64ima_zicsr_zifencei",
+          "-mabi=lp64",
+          "-mno-relax",
+          "-g",
+          "lesson.s",
+          "-o",
+          "hello.o"
+        ],
+        "linkerArgs": [
+          "--no-relax",
+          "--require-defined=_start",
+          "-T",
+          "lab.ld",
+          "hello.o",
+          "-o",
+          "hello.elf"
+        ]
+      },
+      "entry": 2147483648,
+      "expected": 2,
+      "count": 1,
+      "initial": 0,
+      "linkedResult": 2147483784
+    },
+    {
+      "id": "amo-edit",
+      "sourceSHA256": "cb67eacf681855780da97b286accb4c03fa375cb858bc64ccb711ad14b8ab3d8",
+      "fileSHA256": [
+        "cb67eacf681855780da97b286accb4c03fa375cb858bc64ccb711ad14b8ab3d8"
+      ],
+      "linkerSHA256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "elfSHA256": "77da877c729176ce984b7c7b1522a7d5019e66ab321ccd45b64eb2ba3cc8648c",
+      "commands": {
+        "assemblerArgs": [
+          "-march=rv64ima_zicsr_zifencei",
+          "-mabi=lp64",
+          "-mno-relax",
+          "-g",
+          "lesson.s",
+          "-o",
+          "hello.o"
+        ],
+        "linkerArgs": [
+          "--no-relax",
+          "--require-defined=_start",
+          "-T",
+          "lab.ld",
+          "hello.o",
+          "-o",
+          "hello.elf"
+        ]
+      },
+      "entry": 2147483648,
+      "expected": 13,
+      "count": 3,
+      "initial": 7,
+      "linkedResult": 2147483784
+    },
+    {
+      "id": "lost-update",
+      "sourceSHA256": "b9367e89ac22fe9619db7a6ade38f300966ce9dbb7c4c43df2b6865669757e80",
+      "fileSHA256": [
+        "b9367e89ac22fe9619db7a6ade38f300966ce9dbb7c4c43df2b6865669757e80"
+      ],
+      "linkerSHA256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "elfSHA256": "2770a6ee1b9d0e487e7f842227228c41b0e9771a805d8980c2fd09a38c515355",
+      "commands": {
+        "assemblerArgs": [
+          "-march=rv64ima_zicsr_zifencei",
+          "-mabi=lp64",
+          "-mno-relax",
+          "-g",
+          "lesson.s",
+          "-o",
+          "hello.o"
+        ],
+        "linkerArgs": [
+          "--no-relax",
+          "--require-defined=_start",
+          "-T",
+          "lab.ld",
+          "hello.o",
+          "-o",
+          "hello.elf"
+        ]
+      },
+      "entry": 2147483648,
+      "expected": 1,
+      "count": 1,
+      "initial": 0,
+      "linkedResult": 2147483800
+    },
+    {
+      "id": "lr-sc",
+      "sourceSHA256": "cc080f84be6a166e2ddf8b2e8a580b5bbb3c0c3b3b65ff7f367f7f2e607c8644",
+      "fileSHA256": [
+        "cc080f84be6a166e2ddf8b2e8a580b5bbb3c0c3b3b65ff7f367f7f2e607c8644"
+      ],
+      "linkerSHA256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "elfSHA256": "82e6e8eb73f8dbf660b13bfa0f188104e43feeb7dbb28e60ba5226748adcae69",
+      "commands": {
+        "assemblerArgs": [
+          "-march=rv64ima_zicsr_zifencei",
+          "-mabi=lp64",
+          "-mno-relax",
+          "-g",
+          "lesson.s",
+          "-o",
+          "hello.o"
+        ],
+        "linkerArgs": [
+          "--no-relax",
+          "--require-defined=_start",
+          "-T",
+          "lab.ld",
+          "hello.o",
+          "-o",
+          "hello.elf"
+        ]
+      },
+      "entry": 2147483648,
+      "expected": 2,
+      "count": 1,
+      "initial": 0,
+      "linkedResult": 2147483796
+    },
+    {
+      "id": "lock",
+      "sourceSHA256": "b2cd76ec493d3cdc786dadc87e7867f7728c4bcfadfa0ce1c1664c200b1338cd",
+      "fileSHA256": [
+        "b2cd76ec493d3cdc786dadc87e7867f7728c4bcfadfa0ce1c1664c200b1338cd"
+      ],
+      "linkerSHA256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "elfSHA256": "5548d53616d38c19f21809cc05beda69b731777976256c2f4f7ab8571a304f10",
+      "commands": {
+        "assemblerArgs": [
+          "-march=rv64ima_zicsr_zifencei",
+          "-mabi=lp64",
+          "-mno-relax",
+          "-g",
+          "lesson.s",
+          "-o",
+          "hello.o"
+        ],
+        "linkerArgs": [
+          "--no-relax",
+          "--require-defined=_start",
+          "-T",
+          "lab.ld",
+          "hello.o",
+          "-o",
+          "hello.elf"
+        ]
+      },
+      "entry": 2147483648,
+      "expected": 2,
+      "count": 1,
+      "initial": 0,
+      "linkedResult": 2147483804
+    },
+    {
+      "id": "amo-cancel",
+      "sourceSHA256": "47afdb85cff0dff52d9464bbe99f2602b198bf2e096374853aa36d17f2f58e8e",
+      "fileSHA256": [
+        "47afdb85cff0dff52d9464bbe99f2602b198bf2e096374853aa36d17f2f58e8e"
+      ],
+      "linkerSHA256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "elfSHA256": "ce284cf094a3e574ff3c499be48e864f53ea5ac4d267a4c9433190591069a819",
+      "commands": {
+        "assemblerArgs": [
+          "-march=rv64ima_zicsr_zifencei",
+          "-mabi=lp64",
+          "-mno-relax",
+          "-g",
+          "lesson.s",
+          "-o",
+          "hello.o"
+        ],
+        "linkerArgs": [
+          "--no-relax",
+          "--require-defined=_start",
+          "-T",
+          "lab.ld",
+          "hello.o",
+          "-o",
+          "hello.elf"
+        ]
+      },
+      "entry": 2147483648,
+      "expected": 2000,
+      "count": 1000,
+      "initial": 0,
+      "linkedResult": 2147483784
+    },
+    {
+      "id": "single-hart-lr-sc",
+      "sourceSHA256": "56dda7ea4e2fc1d6b4458ed3e26cf9d1312ce6ad5453c7deaa6c961efbf813c5",
+      "fileSHA256": [
+        "56dda7ea4e2fc1d6b4458ed3e26cf9d1312ce6ad5453c7deaa6c961efbf813c5"
+      ],
+      "linkerSHA256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "elfSHA256": "bc1258cb66ea3ea5dba7208eeea04571736fbe4ea09f2c3acf8a8baa6641b7cd",
+      "commands": {
+        "assemblerArgs": [
+          "-march=rv64ima_zicsr_zifencei",
+          "-mabi=lp64",
+          "-mno-relax",
+          "-g",
+          "lesson.s",
+          "-o",
+          "hello.o"
+        ],
+        "linkerArgs": [
+          "--no-relax",
+          "--require-defined=_start",
+          "-T",
+          "lab.ld",
+          "hello.o",
+          "-o",
+          "hello.elf"
+        ]
+      },
+      "entry": 2147483648,
+      "linkedResult": 2147483684
+    },
+    {
+      "id": "timer-counter",
+      "sourceSHA256": "21dd7246c70e3b4f72e99d422f3071edbfdf9e249added9608bc4c7f14d90a9b",
+      "fileSHA256": [
+        "21dd7246c70e3b4f72e99d422f3071edbfdf9e249added9608bc4c7f14d90a9b"
+      ],
+      "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+      "elfSHA256": "c3c0856df04ffceb61f93c012d7f19e89499c91d1ff6ce21cc919e4642a32560",
+      "commands": {
+        "assemblerArgs": [
+          "-march=rv64ima_zicsr_zifencei",
+          "-mabi=lp64",
+          "-mno-relax",
+          "-g",
+          "lesson.s",
+          "-o",
+          "hello.o"
+        ],
+        "linkerArgs": [
+          "--no-relax",
+          "--require-defined=_start",
+          "-T",
+          "lab.ld",
+          "hello.o",
+          "-o",
+          "hello.elf"
+        ]
+      },
+      "entry": 2147483648,
+      "linkedResult": 2147483768
+    },
+    {
+      "id": "fp-positive",
+      "sourceSHA256": "6e2a7ee80b51ffbeecb08d0d5f75ab5d19270c134c2a6e9201d30d5a0bef7dcd",
+      "fileSHA256": [
+        "6e2a7ee80b51ffbeecb08d0d5f75ab5d19270c134c2a6e9201d30d5a0bef7dcd"
+      ],
+      "linkerSHA256": "c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079",
+      "elfSHA256": "26257110151201e353512c884f5a39b91352a3bc4e65e8735524f1a478596473",
+      "entry": 65536,
+      "linkedResult": 65596
+    },
+    {
+      "id": "mixed-hard-float",
+      "sourceSHA256": "ff32d292377aa0052e7311100ae0df7b5652536c731cecee0193b834764f3af4",
+      "fileSHA256": [
+        "ff32d292377aa0052e7311100ae0df7b5652536c731cecee0193b834764f3af4",
+        "f4052f4a36e9fd3b5a706aa90a6c635925e0d82e4f97530c1ad4ee507c66c5aa"
+      ],
+      "linkerSHA256": "c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079",
+      "elfSHA256": "64abefd7a81506faf7daff274e9a7fb60cc8d3b4a45c75bb5b64416c3a864994",
+      "commands": [
+        {
+          "tool": "GNU as",
+          "args": [
+            "-march=rv64gc",
+            "-mabi=lp64d",
+            "-mno-relax",
+            "-g",
+            "caller.s",
+            "-o",
+            "caller.o"
+          ]
+        },
+        {
+          "tool": "TinyCC compile_program",
+          "args": [
+            "-c",
+            "-nostdinc",
+            "-fno-common",
+            "bridge.c"
+          ]
+        },
+        {
+          "tool": "GNU ld",
+          "args": [
+            "--no-relax",
+            "--require-defined=_start",
+            "-T",
+            "user.ld",
+            "caller.o",
+            "bridge.o",
+            "-o",
+            "project.elf"
+          ]
+        }
+      ],
+      "entry": 65536,
+      "linkedResult": 65600
+    }
+  ],
+  "pairRows": [
+    {
+      "id": "amo-base",
+      "steps": 69,
+      "pc": "2147483784",
+      "final": "2",
+      "done": "4294967297",
+      "initialHarts": [
+        {
+          "pc": "2147483648",
+          "hartId": "0"
+        },
+        {
+          "pc": "2147483648",
+          "hartId": "1"
+        }
+      ],
+      "finalHarts": [
+        {
+          "pc": "2147483784",
+          "hartId": "0"
+        },
+        {
+          "pc": "2147483792",
+          "hartId": "1"
+        }
+      ],
+      "oldValues": [
+        "0",
+        "1"
+      ],
+      "success": 0,
+      "events": []
+    },
+    {
+      "id": "amo-edit",
+      "steps": 85,
+      "pc": "2147483784",
+      "final": "13",
+      "done": "4294967297",
+      "initialHarts": [
+        {
+          "pc": "2147483648",
+          "hartId": "0"
+        },
+        {
+          "pc": "2147483648",
+          "hartId": "1"
+        }
+      ],
+      "finalHarts": [
+        {
+          "pc": "2147483784",
+          "hartId": "0"
+        },
+        {
+          "pc": "2147483792",
+          "hartId": "1"
+        }
+      ],
+      "oldValues": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "success": 0,
+      "events": []
+    },
+    {
+      "id": "lost-update",
+      "steps": 75,
+      "pc": "2147483800",
+      "final": "1",
+      "done": "4294967297",
+      "initialHarts": [
+        {
+          "pc": "2147483648",
+          "hartId": "0"
+        },
+        {
+          "pc": "2147483648",
+          "hartId": "1"
+        }
+      ],
+      "finalHarts": [
+        {
+          "pc": "2147483800",
+          "hartId": "0"
+        },
+        {
+          "pc": "2147483808",
+          "hartId": "1"
+        }
+      ],
+      "oldValues": [],
+      "success": 0,
+      "events": [
+        {
+          "hart": 0,
+          "op": "load",
+          "before": "0",
+          "after": "0"
+        },
+        {
+          "hart": 1,
+          "op": "load",
+          "before": "0",
+          "after": "0"
+        },
+        {
+          "hart": 0,
+          "op": "store",
+          "before": "0",
+          "after": "1"
+        },
+        {
+          "hart": 1,
+          "op": "store",
+          "before": "1",
+          "after": "1"
+        },
+        {
+          "hart": 0,
+          "op": "load",
+          "before": "1",
+          "after": "1"
+        }
+      ]
+    },
+    {
+      "id": "lr-sc",
+      "steps": 79,
+      "pc": "2147483796",
+      "final": "2",
+      "done": "4294967297",
+      "initialHarts": [
+        {
+          "pc": "2147483648",
+          "hartId": "0"
+        },
+        {
+          "pc": "2147483648",
+          "hartId": "1"
+        }
+      ],
+      "finalHarts": [
+        {
+          "pc": "2147483796",
+          "hartId": "0"
+        },
+        {
+          "pc": "2147483804",
+          "hartId": "1"
+        }
+      ],
+      "oldValues": [],
+      "success": 2,
+      "events": [
+        {
+          "hart": 0,
+          "op": "sc",
+          "status": "0"
+        },
+        {
+          "hart": 1,
+          "op": "sc",
+          "status": "1"
+        },
+        {
+          "hart": 1,
+          "op": "sc",
+          "status": "0"
+        }
+      ]
+    },
+    {
+      "id": "lock",
+      "steps": 87,
+      "pc": "2147483804",
+      "final": "2",
+      "done": "4294967297",
+      "initialHarts": [
+        {
+          "pc": "2147483648",
+          "hartId": "0"
+        },
+        {
+          "pc": "2147483648",
+          "hartId": "1"
+        }
+      ],
+      "finalHarts": [
+        {
+          "pc": "2147483804",
+          "hartId": "0"
+        },
+        {
+          "pc": "2147483812",
+          "hartId": "1"
+        }
+      ],
+      "oldValues": [],
+      "success": 0,
+      "events": []
+    }
+  ],
+  "singleHartBaseline": [
+    {
+      "id": "single-hart-lr-sc",
+      "selected": {
+        "pc": "2147483684",
+        "word": "1",
+        "scStatus": "0"
+      },
+      "cumulative": {
+        "pc": "2147483684",
+        "word": "1",
+        "scStatus": "0"
+      }
+    },
+    {
+      "id": "timer-counter",
+      "selected": {
+        "pc": "2147483768",
+        "interrupts": "3",
+        "consumed": "3",
+        "uart": "1\n2\n3"
+      },
+      "cumulative": {
+        "pc": "2147483768",
+        "interrupts": "3",
+        "consumed": "3",
+        "uart": "1\n2\n3"
+      }
+    },
+    {
+      "id": "fp-positive",
+      "mode": "cold",
+      "selected": {
+        "pc": "65596",
+        "fcsr": "1",
+        "fpr": [
+          "18446744070479937536",
+          "18446744070278610944",
+          "18446744070479937536",
+          "18446744070479937537",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "regs": [
+          "1",
+          "1065353216",
+          "1",
+          "1065353217",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "cumulative": {
+        "pc": "65596",
+        "fcsr": "1",
+        "fpr": [
+          "18446744070479937536",
+          "18446744070278610944",
+          "18446744070479937536",
+          "18446744070479937537",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "regs": [
+          "1",
+          "1065353216",
+          "1",
+          "1065353217",
+          "1",
+          "1",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "fp-positive",
+      "mode": "restored",
+      "selected": {
+        "pc": "65596",
+        "fcsr": "1",
+        "fpr": [
+          "18446744070479937536",
+          "18446744070278610944",
+          "18446744070479937536",
+          "18446744070479937537",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "regs": [
+          "1",
+          "1065353216",
+          "1",
+          "1065353217",
+          "1",
+          "1",
+          "1"
+        ]
+      },
+      "cumulative": {
+        "pc": "65596",
+        "fcsr": "1",
+        "fpr": [
+          "18446744070479937536",
+          "18446744070278610944",
+          "18446744070479937536",
+          "18446744070479937537",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "regs": [
+          "1",
+          "1065353216",
+          "1",
+          "1065353217",
+          "1",
+          "1",
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "mixed-hard-float",
+      "mode": "cold",
+      "selected": {
+        "pc": "65600",
+        "fcsr": "0",
+        "fpr": [
+          "9221140253039434428",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "4619567317775286272",
+          "9223372036854775808",
+          "4619567317775286272",
+          "4619567317775286272",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "regs": [
+          "20384",
+          "85840",
+          "77792",
+          "100",
+          "32",
+          "11112",
+          "361700864190383365"
+        ]
+      },
+      "cumulative": {
+        "pc": "65600",
+        "fcsr": "0",
+        "fpr": [
+          "9221140253039434428",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "4619567317775286272",
+          "9223372036854775808",
+          "4619567317775286272",
+          "4619567317775286272",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "regs": [
+          "20384",
+          "85840",
+          "77792",
+          "100",
+          "32",
+          "11112",
+          "361700864190383365"
+        ]
+      }
+    },
+    {
+      "id": "mixed-hard-float",
+      "mode": "restored",
+      "selected": {
+        "pc": "65600",
+        "fcsr": "0",
+        "fpr": [
+          "9221140253039434428",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "4619567317775286272",
+          "9223372036854775808",
+          "4619567317775286272",
+          "4619567317775286272",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "regs": [
+          "20384",
+          "85840",
+          "77792",
+          "100",
+          "32",
+          "11112",
+          "361700864190383365"
+        ]
+      },
+      "cumulative": {
+        "pc": "65600",
+        "fcsr": "0",
+        "fpr": [
+          "9221140253039434428",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "4619567317775286272",
+          "9223372036854775808",
+          "4619567317775286272",
+          "4619567317775286272",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "regs": [
+          "20384",
+          "85840",
+          "77792",
+          "100",
+          "32",
+          "11112",
+          "361700864190383365"
+        ]
+      }
+    }
+  ],
+  "offline": {
+    "cached": 6,
+    "manifest": [
+      {
+        "path": "/shell.html",
+        "bytes": 67,
+        "sha256": "95b57362ad5bc4ff8df44e301dd560d1b0a7ac1098082962726a824249cd5d40"
+      },
+      {
+        "path": "/technical-worker.mjs",
+        "bytes": 4010,
+        "sha256": "32bb41cdab170e1fe6103c9f68e64412a0d25ebdbdf59ba0b09aab69cae4dbcb"
+      },
+      {
+        "path": "/riscv_emu_rust_wasm.js",
+        "bytes": 20716,
+        "sha256": "e1e8382399922827d38f7c37e4f5337f55db2a5cbfe408b118d65733c8edf26f"
+      },
+      {
+        "path": "/riscv_emu_rust_wasm_bg.wasm",
+        "bytes": 327918,
+        "sha256": "0ba28484098f7392088466d0e5f698d660ec29f330fc92875f8522e49d4982cc"
+      },
+      {
+        "path": "/normal.json",
+        "bytes": 14155,
+        "sha256": "02b89410d09fb846eccd9edabc8a5774846526a1c062f141dfc01084b39df620"
+      },
+      {
+        "path": "/long.json",
+        "bytes": 14162,
+        "sha256": "c7720a1c251aea40e3e51810c3da432943eee8fb8bfc38226ee6f8eb1c502ec0"
+      }
+    ],
+    "serverRequests": 0,
+    "lifecycle": {
+      "step": 1,
+      "cancelledSteps": 129,
+      "reset": 0,
+      "normalResult": "13",
+      "normalSourceSHA256": "cb67eacf681855780da97b286accb4c03fa375cb858bc64ccb711ad14b8ab3d8",
+      "normalELFSHA256": "77da877c729176ce984b7c7b1522a7d5019e66ab321ccd45b64eb2ba3cc8648c",
+      "activeTerminationAndReplacement": true
+    }
+  }
+}

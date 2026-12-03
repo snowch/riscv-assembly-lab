@@ -1,0 +1,71 @@
+{
+  "scope": "Historical same-source accepted positive evidence comparison; QEMU not rerun",
+  "pairRows": [
+    {
+      "id": "amo-base",
+      "sourceSHA256": "7f891bee2fcf235293045461b0b016da25f3e4b551f66d217d35bc825a4d2eb4",
+      "currentELFSHA256": "cf31d633f1924058e4feaab5daa64d759543c4ab8843e1fd52fd56f126395d04",
+      "currentResult": "2",
+      "linkedResultPC": "2147483784",
+      "currentSteps": 69,
+      "matchingAcceptedBrowserRows": 2,
+      "matchingRecordedQemuRows": 1,
+      "recordedQemuELFSHA256": [
+        "46fcc8896c2be0f2d7f43fe63812e48e6531313fcdd5200762dd5f28450c7207"
+      ]
+    },
+    {
+      "id": "amo-edit",
+      "sourceSHA256": "cb67eacf681855780da97b286accb4c03fa375cb858bc64ccb711ad14b8ab3d8",
+      "currentELFSHA256": "77da877c729176ce984b7c7b1522a7d5019e66ab321ccd45b64eb2ba3cc8648c",
+      "currentResult": "13",
+      "linkedResultPC": "2147483784",
+      "currentSteps": 85,
+      "matchingAcceptedBrowserRows": 2,
+      "matchingRecordedQemuRows": 1,
+      "recordedQemuELFSHA256": [
+        "e440357ea04c4bec12e89068a465fa69fc87d03c2fb281c42cdbb7ec604dee05"
+      ]
+    },
+    {
+      "id": "lost-update",
+      "sourceSHA256": "b9367e89ac22fe9619db7a6ade38f300966ce9dbb7c4c43df2b6865669757e80",
+      "currentELFSHA256": "2770a6ee1b9d0e487e7f842227228c41b0e9771a805d8980c2fd09a38c515355",
+      "currentResult": "1",
+      "linkedResultPC": "2147483800",
+      "currentSteps": 75,
+      "matchingAcceptedBrowserRows": 2,
+      "matchingRecordedQemuRows": 1,
+      "recordedQemuELFSHA256": [
+        "3606212242d972d6ed956748ff7a3e54936b7f1338d4b60300664c10f171ce18"
+      ]
+    },
+    {
+      "id": "lr-sc",
+      "sourceSHA256": "cc080f84be6a166e2ddf8b2e8a580b5bbb3c0c3b3b65ff7f367f7f2e607c8644",
+      "currentELFSHA256": "82e6e8eb73f8dbf660b13bfa0f188104e43feeb7dbb28e60ba5226748adcae69",
+      "currentResult": "2",
+      "linkedResultPC": "2147483796",
+      "currentSteps": 79,
+      "matchingAcceptedBrowserRows": 2,
+      "matchingRecordedQemuRows": 2,
+      "recordedQemuELFSHA256": [
+        "cd727a9abf50f89c8f8d9bd5b28f76814202837ab8017d7de02dfa87dbb706fe"
+      ]
+    },
+    {
+      "id": "lock",
+      "sourceSHA256": "b2cd76ec493d3cdc786dadc87e7867f7728c4bcfadfa0ce1c1664c200b1338cd",
+      "currentELFSHA256": "5548d53616d38c19f21809cc05beda69b731777976256c2f4f7ab8571a304f10",
+      "currentResult": "2",
+      "linkedResultPC": "2147483804",
+      "currentSteps": 87,
+      "matchingAcceptedBrowserRows": 1,
+      "matchingRecordedQemuRows": 1,
+      "recordedQemuELFSHA256": [
+        "f18f94f29bb35606126cd2c29ae55b0478a63840abb4d57faaccc76211a115c7"
+      ]
+    }
+  ],
+  "singleHartMatchingRecordedQemuRows": 1
+}

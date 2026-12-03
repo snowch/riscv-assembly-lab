@@ -1,0 +1,39 @@
+{
+  "unchanged": [
+    "Cargo.lock",
+    "Cargo.toml",
+    "LICENSE",
+    "README.md",
+    "THIRD_PARTY_NOTICES.txt",
+    "cli/Cargo.toml",
+    "cli/src/dummy_terminal.rs",
+    "cli/src/main.rs",
+    "cli/src/popup_terminal.rs",
+    "src/default_terminal.rs",
+    "src/device/clint.rs",
+    "src/device/dtb.dtb",
+    "src/device/dts.dts",
+    "src/device/mod.rs",
+    "src/device/plic.rs",
+    "src/device/uart.rs",
+    "src/device/virtio_block_disk.rs",
+    "src/terminal.rs",
+    "wasm/Cargo.toml",
+    "wasm/build.sh"
+  ],
+  "changed": [
+    "REBUILD.md",
+    "src/cpu.rs",
+    "src/elf_analyzer.rs",
+    "src/lib.rs",
+    "src/memory.rs",
+    "src/mmu.rs",
+    "wasm/src/lib.rs"
+  ],
+  "added": [
+    "src/chapter_x.rs"
+  ],
+  "removed": [],
+  "selectedFiles": 27,
+  "candidateFiles": 28
+}
