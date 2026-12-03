@@ -137,7 +137,7 @@ export function activityFpSummary(view,fp,mode,atResult,next,accrued){
   }
   if(mode==="rounding"&&activity==="negative")return {current,last:fpText(fp,"RDN slot ft2",2,32),destination:fpText(fp,"RUP slot ft3",3,32)};
   if(mode==="rounding"&&["divisionS","divisionD"].includes(activity))return {current,destination:fpText(fp,"Quotient slot ft2",2,activity==="divisionD"?64:32)};
-  if(mode==="rounding"&&activity==="fused")return {current,last:fpText(fp,"Separate slot ft3",3,32)+" · "+regText(view,"s0"),destination:fpText(fp,"Fused slot ft4",4,32)+" · "+regText(view,"s1")};
+  if(mode==="rounding"&&activity==="fused")return {current,last:fpText(fp,"Separate slot ft3",3,32)+" · flags "+regText(view,"s0"),destination:fpText(fp,"Fused slot ft4",4,32)+" · flags "+regText(view,"s1")};
   if(mode==="rounding"&&activity==="conversion")return {current,last:"RNE slot "+regText(view,"s1")+" · flags "+signedGpr(view,"s0"),destination:"RMM slot "+regText(view,"s3")+" · flags "+signedGpr(view,"s2")};
   if(mode==="rounding"&&activity==="compare")return {current,inputs:"±0 FEQ "+signedGpr(view,"s0")+" · flags "+signedGpr(view,"s1")+"\nNaN FEQ "+signedGpr(view,"s2")+" · flags "+signedGpr(view,"s3"),last:"NaN FLT "+signedGpr(view,"s4")+" · flags "+signedGpr(view,"s5"),destination:"Class s6/s7/s8: "+["s6","s7","s8"].map(n=>signedGpr(view,n)).join("/")};
   if(mode==="rounding"&&activity==="sticky")return {current,last:"Saved flags s0/s1/s2",destination:["s0","s1","s2"].map(n=>signedGpr(view,n)).join(" → ")};

@@ -453,7 +453,7 @@ for(const [index,[id,mode]] of fpModes.entries()){
     lesson.chapterDrafts.exercise.hint="FLW and FSW transfer 4 bytes; FLD and FSD transfer 8 bytes.";
    } else if(mode==="rounding"){
     lesson.summary="Compare real FP results and flags.";
-    lesson.firstRun="Run to result. Compare ft2 and ft3.";
+    lesson.firstRun="Run to result. Read the active results.";
     lesson.chapterStartBreakpoint=fpBreak("fadd.s ft2,ft0,ft1,rne","Before FADD.S");
     const starts={double:["fadd.d ft2,ft0,ft1,rne","Before FADD.D"],negative:["fadd.s ft2,ft0,ft1,rdn","Before FADD.S"],divisionS:["fdiv.s ft2,ft0,ft1,rne","Before FDIV.S"],divisionD:["fdiv.d ft2,ft0,ft1,rne","Before FDIV.D"],fused:["fmul.s ft3,ft0,ft1,rne","Before FMUL.S"],conversion:["fcvt.w.d s1,ft0,rne","Before FCVT.W.D"],compare:["feq.d s0,ft0,ft1","Before FEQ.D"],sticky:["fdiv.d ft3,ft0,ft1,rne","Before FDIV.D"]};
     for(const [key,values] of Object.entries(starts))lesson.chapterDrafts[key].startBreakpoint=fpBreak(...values);
@@ -480,7 +480,7 @@ for(const [index,[id,mode]] of fpModes.entries()){
       lesson.before.push("A separately compiled C bridge and assembly caller are available below. This call lab is not a process-switch experiment. The exact learner context subactivity remains pending independent source approval.");
     } else {
       lesson.summary="Compute y=m×x+b and compare raw results.";
-      lesson.firstRun="Attempt the TODO, then Run to result.";
+      lesson.firstRun="Attempt first; compare actual ft3 and flags.";
       lesson.projectAttemptGatedReference="reference";lesson.chapterReturnLabel="Return to my attempt";
       lesson.chapterDrafts.reference.caseColumns=lesson.caseColumns;
       lesson.chapterDrafts.reference.cases=lesson.cases;
