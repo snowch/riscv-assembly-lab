@@ -1,0 +1,175 @@
+{
+  "mainHead": "dc9ec80ba99a2899e52d07faa987cc7ee5fc3651",
+  "authoredHead": "495ec7625f23d7ffa9988ab7e4b6ff2d1445b4f4",
+  "chromium": "156.0.8078.79",
+  "selectedRuntime": {
+    "hashes": [
+      "503ab01a18c755bfb7798c4fb355ae533706737f0cfa2d59e05a1cd78b291583",
+      "01759512e75181040300b1980d32f9cdac7f65d59a3da24bb550a128cb219ec1"
+    ],
+    "hartPairExports": []
+  },
+  "prototypeRuntime": {
+    "hashes": [
+      "a19117f5ed6edad283a9e03a983804feccd18e7bcf39cdba58ea42ac2dd3b253",
+      "fcbd27ae3692a095a25f74dd14f11ce9643fb10438164491b1c897dff9a4888b"
+    ],
+    "hartPairExports": [
+      "chapterxhartpair_load",
+      "chapterxhartpair_step",
+      "chapterxhartpair_snapshot",
+      "chapterxhartpair_read_ram"
+    ]
+  },
+  "projectGate": "Use explicit RV64GC/LP64D project options and boolean assembler/linker relaxation settings.",
+  "builds": [
+    {
+      "sourceSHA256": "7f891bee2fcf235293045461b0b016da25f3e4b551f66d217d35bc825a4d2eb4",
+      "linkerSHA256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "elfSHA256": "cf31d633f1924058e4feaab5daa64d759543c4ab8843e1fd52fd56f126395d04",
+      "options": {
+        "assemblerArgs": [
+          "-march=rv64ima_zicsr_zifencei",
+          "-mabi=lp64",
+          "-mno-relax",
+          "-g",
+          "lesson.s",
+          "-o",
+          "hello.o"
+        ],
+        "linkerArgs": [
+          "--no-relax",
+          "--require-defined=_start",
+          "-T",
+          "lab.ld",
+          "hello.o",
+          "-o",
+          "hello.elf"
+        ]
+      },
+      "entry": 2147483648,
+      "counter": 2147483800,
+      "result": 2147483784,
+      "amo": 2147483736,
+      "id": "atomic-add",
+      "count": 1,
+      "initial": 0,
+      "historicalELFSHA256": "46fcc8896c2be0f2d7f43fe63812e48e6531313fcdd5200762dd5f28450c7207",
+      "historicalOldValues": [
+        "0",
+        "1"
+      ],
+      "historicalSteps": 69
+    },
+    {
+      "sourceSHA256": "cb67eacf681855780da97b286accb4c03fa375cb858bc64ccb711ad14b8ab3d8",
+      "linkerSHA256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "elfSHA256": "77da877c729176ce984b7c7b1522a7d5019e66ab321ccd45b64eb2ba3cc8648c",
+      "options": {
+        "assemblerArgs": [
+          "-march=rv64ima_zicsr_zifencei",
+          "-mabi=lp64",
+          "-mno-relax",
+          "-g",
+          "lesson.s",
+          "-o",
+          "hello.o"
+        ],
+        "linkerArgs": [
+          "--no-relax",
+          "--require-defined=_start",
+          "-T",
+          "lab.ld",
+          "hello.o",
+          "-o",
+          "hello.elf"
+        ]
+      },
+      "entry": 2147483648,
+      "counter": 2147483800,
+      "result": 2147483784,
+      "amo": 2147483736,
+      "id": "atomic-add",
+      "count": 3,
+      "initial": 7,
+      "historicalELFSHA256": "e440357ea04c4bec12e89068a465fa69fc87d03c2fb281c42cdbb7ec604dee05",
+      "historicalOldValues": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "historicalSteps": 85
+    },
+    {
+      "sourceSHA256": "56dda7ea4e2fc1d6b4458ed3e26cf9d1312ce6ad5453c7deaa6c961efbf813c5",
+      "linkerSHA256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "elfSHA256": "bc1258cb66ea3ea5dba7208eeea04571736fbe4ea09f2c3acf8a8baa6641b7cd",
+      "options": {
+        "assemblerArgs": [
+          "-march=rv64ima_zicsr_zifencei",
+          "-mabi=lp64",
+          "-mno-relax",
+          "-g",
+          "lesson.s",
+          "-o",
+          "hello.o"
+        ],
+        "linkerArgs": [
+          "--no-relax",
+          "--require-defined=_start",
+          "-T",
+          "lab.ld",
+          "hello.o",
+          "-o",
+          "hello.elf"
+        ]
+      },
+      "entry": 2147483648,
+      "counter": 2147483696,
+      "result": 2147483684,
+      "id": "single-hart-lr-sc"
+    }
+  ],
+  "observations": [
+    {
+      "id": "atomic-add",
+      "engine": "accepted-prototype",
+      "count": 1,
+      "initial": 0,
+      "steps": 69,
+      "resultPC": "2147483784",
+      "final": "2",
+      "oldValues": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "id": "atomic-add",
+      "engine": "accepted-prototype",
+      "count": 3,
+      "initial": 7,
+      "steps": 85,
+      "resultPC": "2147483784",
+      "final": "13",
+      "oldValues": [
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "id": "single-hart-lr-sc",
+      "engine": "selected-single-hart",
+      "pc": "2147483684",
+      "final": "1",
+      "scStatus": "0"
+    }
+  ]
+}
