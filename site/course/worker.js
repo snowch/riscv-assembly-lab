@@ -9,6 +9,7 @@ const createObjdump = Module;
 let projectOperation = null, projectCapture = null, projectModule = null, projectIdentity = null,
   runtimeContext = null;
 let singleReservationIdentity=null,staticFenceIdentity=null,typedBootIdentity=null,typedBootEntry=null;
+let typedTimerIdentity=null,typedTimerCheckpoint=null;
 let pair = null, pairIdentity = null, selectedHart = 0, pairTurn = 0,
   pairSteps = 0, pairEvents = [], pairEventsTruncated = false, pairPastResult = false, pairSkipBreak = null;
 const send = (type, data = {}) => postMessage({ type, ...data,
@@ -80,11 +81,25 @@ function finish(error) {
   if (error) send("error", { message: error.message || String(error) });
   else send("done");
 }
-// #108 12.1 explicit project: the pinned UART can still have one byte in
-// its holding register when the real code first reaches park. Tick only
-// after that actual park boundary, bounded, and forward only emitted bytes.
-// This is not a hardware timing guarantee or a guest OS exit.
+// 12.5 fixed documented compare readback, only for the validated current
+// ordinary timer fixture at its actual result and disarm boundaries.
+function timerCompareReadback(){
+  const error=new Uint8Array(1);
+  const value=vm.load_doubleword(0x02004000n,error);
+  return {error:error[0],value:error[0]===0?text(value):null};
+}
 function finishPark() {
+  if(typedTimerIdentity&&built.timerScope&&vm.read_pc()===BigInt(built.timerScope.park)){
+    const pc=text(vm.read_pc());
+    // An actual result snapshot is required before a post-disarm observation.
+    // No extra CPU instructions or generic device/memory probes are needed.
+    send("park",{arrivalPC:pc,afterPC:pc,timerObservation:typedTimerCheckpoint?{
+      ...typedTimerIdentity,phase:"park",pc,checkpointPauseId:typedTimerCheckpoint.pauseId,
+      checkpointPC:typedTimerCheckpoint.pc,compareReadback:timerCompareReadback()
+    }:null});
+  }
+  // #108 12.1 explicit project: the final emitted UART byte can be pending
+  // at park. Tick only at that actual boundary, bounded; no OS exit claim.
   if (built.buildOptions && lesson.id === "boot-print") {
     const arrivalPC = vm.read_pc();
     // The authored 12.1 park is exactly the visible WFI/self-loop. Do not
@@ -306,10 +321,10 @@ function snapshot(when, trace = null) {
     lesson.registerNames.map((name, i) => [name, text(vm.read_register(i))]),
   );
   if (initialSp === null) initialSp = registers.sp;
-  const detail = (staticFenceIdentity||typedBootIdentity)?{stack:{address:text(vm.read_register(2)),bytes:[]},watches:[]}:inspection.inspectionState(vm, built, watches);
+  const detail = (staticFenceIdentity||typedBootIdentity||typedTimerIdentity)?{stack:{address:text(vm.read_register(2)),bytes:[]},watches:[]}:inspection.inspectionState(vm, built, watches);
   const address =
     lesson.memory === "stack" ? vm.read_register(2) : BigInt(built.data);
-  const bytes = (staticFenceIdentity||typedBootIdentity)?[]:
+  const bytes = (staticFenceIdentity||typedBootIdentity||typedTimerIdentity)?[]:
     lesson.memory === "stack"
       ? detail.stack.bytes
       : inspection.observedBytes(vm, address);
@@ -332,6 +347,15 @@ function snapshot(when, trace = null) {
     }
     singleReservation={...singleReservationIdentity,pauseId,pc,atResult,counter};
   }
+  let timerObservation=null;
+  if(typedTimerIdentity&&built.timerScope){
+    const atResult=BigInt(pc)===BigInt(built.timerScope.result);
+    timerObservation={...typedTimerIdentity,phase:"pause",pauseId,pc,atResult};
+    if(atResult){
+      Object.assign(timerObservation,{delta:built.timerScope.delta,s0:registers.s0,s1:registers.s1,s2:registers.s2,compareReadback:timerCompareReadback()});
+      typedTimerCheckpoint={pauseId,pc};
+    }
+  }
   const bootObservation=typedBootIdentity?{...typedBootIdentity,entryPC:typedBootEntry,pauseId,pc,observedBytes:outputBytes,supported:uartTextSupported}:null;
   const staticFence=staticFenceIdentity&&built.staticFence?{
     ...staticFenceIdentity,pauseId,pc,atResult:BigInt(pc)===BigInt(built.staticFence.result),
@@ -348,6 +372,7 @@ function snapshot(when, trace = null) {
       ...(singleReservation?{singleReservation}:{}),
       ...(staticFence?{staticFence}:{}),
       ...(bootObservation?{bootObservation}:{}),
+      ...(timerObservation?{timerObservation}:{}),
     },
     pc,
     pauseId,
@@ -575,7 +600,11 @@ async function publishBuild(data) {
   typedBootIdentity=lesson.id==="boot-print"&&lesson.typedBootReference&&data.project?.buildOptions?.hartCount===1&&projectMode(data)==="run"
     ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
   typedBootEntry=null;
+  typedTimerIdentity=lesson.id==="timer-compare"&&lesson.typedTimerReference===true&&built.timerScope&&projectMode(data)==="run"
+    ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
+  typedTimerCheckpoint=null;
   send("built", {
+    ...(typedTimerIdentity?{typedTimerIdentity}:{}),
     ...(typedBootIdentity?{typedBootIdentity}:{}),
     ...(staticFenceIdentity?{staticFenceIdentity}:{}),
     ...(singleReservationIdentity?{singleReservationIdentity}:{}),
@@ -671,6 +700,8 @@ async function completeProjectMode(data) {
     return;
   }
   built = await projectModule.linkProject(projectCapture,{linkerRelax:data.project.buildOptions.linkerRelax});
+  if(requested==="run"&&lesson.id==="timer-compare"&&lesson.typedTimerReference===true&&!built.timerScope)
+    throw new Error("Current timer source has no verified linked result and disarm boundary.");
   if (requested === "run" && lesson.staticFenceReference && !built.staticFence) throw new Error("Current static fixture has no verified linked FENCE.I and held result checkpoint.");
   if (requested === "run" && runtimeContext.bareMetal && (!built.park || built.park === built.entry ||
       !built.text.some(({start,end})=>built.park>=start&&built.park<end)))
@@ -693,6 +724,7 @@ function resetForRelink(data) {
   outputBytes = stepCount = 0;
   decoder = new TextDecoder();
   fpIdentity = pairIdentity = singleReservationIdentity = staticFenceIdentity = typedBootIdentity = null;typedBootEntry=null;
+  typedTimerIdentity=typedTimerCheckpoint=null;
   uartTextSupported = true;
   initialSp = initialPc = pendingStep = null;
   stopped = false;
@@ -785,6 +817,8 @@ onmessage = async ({ data }) => {
     // A separate visible-linker field is the opt-in for the approved complete
     // Chapter XII project. Existing legacy target requests remain unchanged.
     const explicitBareMetal = Object.hasOwn(data, "linkerSource");
+    if(lesson.id==="timer-compare"&&lesson.typedTimerReference===true&&!data.project?.buildOptions)
+      throw new Error("Use the currently submitted complete typed timer source and visible linker.");
     if (data.project) {
       if (explicitBareMetal) throw new Error("Use only the visible project linker script for this submitted project.");
       projectModule = await import("./project-builder.js");
