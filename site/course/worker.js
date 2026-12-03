@@ -8,7 +8,7 @@ importScripts("../vendor/binutils/riscv64-linux-gnu-objdump.js");
 const createObjdump = Module;
 let projectOperation = null, projectCapture = null, projectModule = null, projectIdentity = null,
   runtimeContext = null;
-let singleReservationIdentity=null,staticFenceIdentity=null;
+let singleReservationIdentity=null,staticFenceIdentity=null,typedBootIdentity=null,typedBootEntry=null;
 let pair = null, pairIdentity = null, selectedHart = 0, pairTurn = 0,
   pairSteps = 0, pairEvents = [], pairEventsTruncated = false, pairPastResult = false, pairSkipBreak = null;
 const send = (type, data = {}) => postMessage({ type, ...data,
@@ -100,7 +100,7 @@ function finishPark() {
     const afterPC = vm.read_pc();
     if (afterPC !== arrivalPC && afterPC !== arrivalPC + 4n)
       throw new Error("Execution did not remain in the visible park loop.");
-    send("park", { arrivalPC: text(arrivalPC), afterPC: text(afterPC), drainCycles });
+    send("park", { arrivalPC: text(arrivalPC), afterPC: text(afterPC), drainCycles, ...(typedBootIdentity?{bootObservation:{...typedBootIdentity,entryPC:typedBootEntry,observedBytes:outputBytes,supported:uartTextSupported}}:{}) });
   }
   finish();
 }
@@ -306,10 +306,10 @@ function snapshot(when, trace = null) {
     lesson.registerNames.map((name, i) => [name, text(vm.read_register(i))]),
   );
   if (initialSp === null) initialSp = registers.sp;
-  const detail = staticFenceIdentity?{stack:{address:text(vm.read_register(2)),bytes:[]},watches:[]}:inspection.inspectionState(vm, built, watches);
+  const detail = (staticFenceIdentity||typedBootIdentity)?{stack:{address:text(vm.read_register(2)),bytes:[]},watches:[]}:inspection.inspectionState(vm, built, watches);
   const address =
     lesson.memory === "stack" ? vm.read_register(2) : BigInt(built.data);
-  const bytes = staticFenceIdentity?[]:
+  const bytes = (staticFenceIdentity||typedBootIdentity)?[]:
     lesson.memory === "stack"
       ? detail.stack.bytes
       : inspection.observedBytes(vm, address);
@@ -332,6 +332,7 @@ function snapshot(when, trace = null) {
     }
     singleReservation={...singleReservationIdentity,pauseId,pc,atResult,counter};
   }
+  const bootObservation=typedBootIdentity?{...typedBootIdentity,entryPC:typedBootEntry,pauseId,pc,observedBytes:outputBytes,supported:uartTextSupported}:null;
   const staticFence=staticFenceIdentity&&built.staticFence?{
     ...staticFenceIdentity,pauseId,pc,atResult:BigInt(pc)===BigInt(built.staticFence.result),
     ...(trace&&BigInt(trace.from)===BigInt(built.staticFence.fence)&&/fence\.i/i.test(trace.instruction)&&BigInt(trace.to)===BigInt(built.staticFence.fence)+4n?{executedFence:{from:trace.from,to:trace.to}}:{})
@@ -346,6 +347,7 @@ function snapshot(when, trace = null) {
       ...(fpIdentity ? { fpObservation: currentUserFp(pc) } : {}),
       ...(singleReservation?{singleReservation}:{}),
       ...(staticFence?{staticFence}:{}),
+      ...(bootObservation?{bootObservation}:{}),
     },
     pc,
     pauseId,
@@ -570,7 +572,11 @@ async function publishBuild(data) {
     ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
   staticFenceIdentity=lesson.staticFenceReference&&lesson.id==="fence-i-local"&&built.staticFence&&projectMode(data)==="run"
     ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
+  typedBootIdentity=lesson.id==="boot-print"&&lesson.typedBootReference&&data.project?.buildOptions?.hartCount===1&&projectMode(data)==="run"
+    ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
+  typedBootEntry=null;
   send("built", {
+    ...(typedBootIdentity?{typedBootIdentity}:{}),
     ...(staticFenceIdentity?{staticFenceIdentity}:{}),
     ...(singleReservationIdentity?{singleReservationIdentity}:{}),
     ...(pairIdentity?{pairIdentity}:{}),
@@ -619,6 +625,7 @@ async function beginBuiltRun(data, context) {
   } else if (bareMetal) {
     vm = runtime.WasmRiscv.new();
     vm.setup_program(built.elf);
+    if(typedBootIdentity)typedBootEntry=text(vm.read_pc());
     if (
       lesson.debug &&
       (!startAtBreakpoint ||
@@ -685,7 +692,7 @@ function resetForRelink(data) {
   pending = token = "";
   outputBytes = stepCount = 0;
   decoder = new TextDecoder();
-  fpIdentity = pairIdentity = singleReservationIdentity = staticFenceIdentity = null;
+  fpIdentity = pairIdentity = singleReservationIdentity = staticFenceIdentity = typedBootIdentity = null;typedBootEntry=null;
   uartTextSupported = true;
   initialSp = initialPc = pendingStep = null;
   stopped = false;

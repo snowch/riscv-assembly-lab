@@ -71,7 +71,7 @@ const programStructure = lesson.id === "program-structure";
 const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
 const objectiveObserver=mountObjectiveFollowup(document.getElementById("number-observation"),lesson);
 const branchObserver = lesson.branchReference ? mountBranchReference(document.getElementById("number-observation"), lesson) : null;
-const projectObserver=lesson.projectReference&&!lesson.baremetalReference?mountProjectReference(document.getElementById("number-observation"),lesson):null;
+const projectObserver=lesson.projectReference&&(!lesson.baremetalReference||lesson.typedBootReference)?mountProjectReference(document.getElementById("number-observation"),lesson):null;
 const callStackObserver = lesson.callStackReference ? mountCallStack(document.getElementById("number-observation"),lesson) : null;
 const chapterFourObserver = lesson.chapterFourMemory ? mountChapterFour(document.getElementById("number-observation"),lesson) : null;
 const loadStoreObserver = lesson.memoryReference ? mountLoadStore(document.getElementById("number-observation"), lesson) : null;
@@ -98,7 +98,7 @@ const controller = createWorkbench(lesson, {
     if (programStructure) renderProgramStructure(view);
     openingStep?.(view);
     renderAdd?.(view);
-    if(projectObserver){projectObserver(view);if(fpObserver)fpObserver(view);return;}
+    if(projectObserver){projectObserver(view);if(fpObserver)fpObserver(view);if(lesson.typedBootReference)baremetalObserver?.(view);return;}
     if (objectiveObserver(view)) return;
     if (fpObserver) fpObserver(view);
     else if (baremetalObserver) baremetalObserver(view);
@@ -129,5 +129,5 @@ if(!lesson.projectReference)manager = mountProjects(projectConfig, { layout, con
 else host.hidden=true;
 
 if (lesson.module === "debugging") layout.select("debugger");
-else if (requiredMemory && !lesson.hartPairReference&&!lesson.staticFenceReference) layout.select("memory");
-if(lesson.hartPairReference||lesson.staticFenceReference)layout.setToolsOpen(false);
+else if (requiredMemory && !lesson.hartPairReference&&!lesson.staticFenceReference&&!lesson.typedBootReference) layout.select("memory");
+if(lesson.hartPairReference||lesson.staticFenceReference||lesson.typedBootReference)layout.setToolsOpen(false);

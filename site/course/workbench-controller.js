@@ -789,6 +789,7 @@ export function createWorkbench(
   }
   function renderMemory() {
     if (!lesson.memory) return;
+    if(lesson.typedBootReference){$("memory-grid").replaceChildren();$("memory-note").textContent="This UART reference observes the actual device output and linked ELF; no additional runtime memory inspection.";return;}
     if(lesson.staticFenceReference){$("memory-grid").replaceChildren();$("memory-note").textContent="This static fixture uses linked ELF instructions; no runtime memory inspection.";return;}
     const after =
       lesson.kind === "program" ||
@@ -1073,11 +1074,11 @@ export function createWorkbench(
       const objectiveBranchStep = !resultRun && ["priority-conditions","unsigned-maximum","exclusive-count","early-zero-halving"].includes(activeObjective()?.id);
       const memoryActivityStep = !resultRun && lesson.chapterDrafts?.[activity]?.memoryObservation?.widenedArray;
       if (paused && curriculum && ($("workbench").dataset.referenceShell === "step" || objectiveBranchStep || memoryActivityStep ||
-          (resultRun && resultReached && !resultRevealed) || fpContextCheckpoints() || lesson.staticFenceReference)) {
+          (resultRun && resultReached && !resultRevealed) || fpContextCheckpoints() || lesson.staticFenceReference || lesson.typedBootReference)) {
         resultRevealed = resultReached;
         requestAnimationFrame(() => {
           if (!paused || builtFingerprint !== fingerprint()) return;
-          const target = (lesson.staticFenceReference||lesson.singleReservationReference&&activity==="single") ? document.querySelector('#chapter-live-step [data-live-step="interpretation"]') : lesson.hartPairReference ? $("pair-select-label") : lesson.id === "add-inside-processor"
+          const target = (lesson.typedBootReference||lesson.staticFenceReference||lesson.singleReservationReference&&activity==="single") ? document.querySelector('#chapter-live-step [data-live-step="interpretation"]') : lesson.hartPairReference ? $("pair-select-label") : lesson.id === "add-inside-processor"
             ? $("add-immediate")?.hidden ? $("add-observation") : $("add-immediate")
             : document.querySelector("#number-step-summary:not([hidden])")
               ?? document.querySelector("#chapter-live-step[data-opening-summary]:not([hidden]) [data-live-step=current]:not([hidden])")

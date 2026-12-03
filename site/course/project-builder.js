@@ -1,6 +1,7 @@
 // Copyright © 2026 Christopher Snow
 // Explicit multi-object freestanding project build. Every linked object comes
 // from one named, visible source file in the submitted immutable snapshot.
+import { typedBootSource } from "./boot-typed-scope.js";
 import { staticFenceProject, linkedStaticFence } from "./static-fence.js";
 import { MAX_SOURCE_BYTES } from "../build.js";
 import { compileObject } from "./compiler.js";
@@ -60,6 +61,7 @@ export function validateProjectRequest(input, lesson, mode) {
   if (!["assemble","link","run"].includes(mode))
     throw new Error("Choose Assemble, Link, or Run for the current explicit project.");
   if (mode === "run" && target === "bare-metal") {
+    if(lesson.id==="boot-print"&&lesson.typedBootReference&&!typedBootSource(snapshot,lesson))throw new Error("Run this one-hart UART reference with the supplied source/linker and a supported ordinary message; other edits may be assembled or linked only.");
     const staticFence=lesson.id==="fence-i-local"&&lesson.staticFenceReference;
     if(staticFence&&!staticFenceProject(snapshot))throw new Error("Run this static one-hart fixture with the supplied linker and the second immediate 9, 5 or -1. Other edits can be assembled or linked only.");
     const single=lesson.id==="reservation-retry"&&lesson.singleReservationReference&&snapshot.entry==="lesson-single-hart.s"&&lesson.projectDrafts?.single?.entry===snapshot.entry;
