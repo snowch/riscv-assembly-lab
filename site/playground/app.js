@@ -106,7 +106,9 @@ export function mountProjects(
         ? lesson.title
         : project.name;
       const intro = document.querySelector(".intro");
-      let description = intro.querySelector(":scope > p");
+      let description = intro.querySelector(":scope > p:not(.optional-guide)");
+      const optionalGuide = intro.querySelector(":scope > .optional-guide");
+      if (optionalGuide) optionalGuide.hidden = !inLesson;
       // Composed reference lessons explain the task beside the editor rather
       // than duplicating the lesson summary under its title. Project mode
       // still needs its own description; preserve both views on return.

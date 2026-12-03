@@ -6,14 +6,14 @@
       "id": "run-an-example",
       "title": "Edit, run and compare",
       "paragraphs": [
-        "Registers are the processor’s working storage. Open the addition workbench. If a saved draft differs from the example below, choose Restore starter. Undo restore recovers your previous draft. The first two lines load values into registers. The third adds them into t2.",
-        "Predict t2, choose Build & Run and record t2 in Registers after the run finishes. In the editor, change `li t0, 7` to `li t0, 19`. Predict t2 again, then choose Build & Run. How did increasing t0 change t2? Each run starts a fresh machine. Stop ends the current run.",
-        "A prediction is checked against the code you run, including your edits. A valid edit can produce a different result from the original example."
+        "Registers are the processor’s working storage. Open the addition workbench. If a saved draft differs from the example below, choose Restore starter. Undo restore recovers your previous draft. The first two instructions after _start load values into registers. ADD puts their sum in t2; the complete program also demonstrates ADDI, SUB and x0.",
+        "Predict t2, choose Run to result and read the actual registers at inspect_result. Choose Continue to finish. In the editor, change `li t0, 7` to `li t0, 19`. Predict t2 again, then choose Run to result. How did increasing t0 change t2? Each run starts a fresh machine. Stop ends the current run.",
+        "Compare your prediction against the actual observed register value, including your edits. A valid edit can produce a different result from the original example."
       ],
       "example": true,
       "link": {
         "label": "Open the addition workbench",
-        "href": "../lessons/addition/#workbench"
+        "href": "../lessons/add-subtract/#workbench"
       }
     },
     {
@@ -65,7 +65,7 @@
       "title": "Follow execution",
       "paragraphs": [
         "Start stepping pauses before the first machine instruction of your code. Step instruction executes one machine instruction. In assembly, the execution highlight identifies the source line for the next instruction. A source line can expand into several machine instructions.",
-        "A breakpoint pauses before its instruction runs. In the addition example, choose the numbered button beside `add` and open Tools if it is closed. Choose Start debugging. Read t0, t1 and t2 at the pause. Can t2 hold the sum yet? Choose Continue and compare t2 after the program finishes.",
+        "A breakpoint pauses before its instruction runs. In the addition example, select Before ADD in Tools → Debugger and choose Start debugging. Read t0, t1 and t2 at the pause before ADD. Can t2 hold the sum yet? Choose Step instruction and compare the actual t2. Choose Continue to finish.",
         "C debugging uses actual instruction addresses because this compiler provides no C source-line mappings. In Tools → Program, choose Machine instructions to inspect the executable from the last successful build."
       ]
     },
@@ -73,7 +73,7 @@
       "id": "optional-exercise",
       "title": "Try an optional exercise",
       "paragraphs": [
-        "After the experiment, open Optional exercise. Read the task and choose Load exercise. The editor opens your saved exercise draft, or the starter if none exists. The task stays visible above that editor. Build & Run tries the selected case. Choose Check all cases to run your current code on fresh inputs, and read the case results below the editor. Return to example brings back your example draft."
+        "After the experiment in addition, open the Independent exercise. The editor opens your saved exercise draft, or the starter if none exists. Read the task and edit the two visible input instructions for each fresh case. Choose Run to result and compare the actual registers, then Continue to finish. Return to example brings back your separate example draft. Earlier fragment exercises may instead offer Load exercise and Check all cases."
       ]
     },
     {
@@ -106,7 +106,7 @@
       "title": "Keep or restore your work",
       "paragraphs": [
         "The example and optional exercise keep separate drafts. Drafts save in this browser when storage is available; check the save message. Download code keeps a source file.",
-        "Restore starter and Load reference solution replace the active draft. Undo restore recovers the previous draft in that activity. In Tools → Program you can read the supplied entry, reporting and exit code.",
+        "Restore starter and Load reference solution replace the active draft. Undo restore recovers the previous draft in that activity. In Tools → Program you can read the complete current program and linked instructions. Earlier fragment activities also show their supplied entry, reporting and exit code.",
         "A saved project keeps source and starting setup together. Export project saves both in one JSON file. Saved drafts and projects do not keep a running or paused machine."
       ]
     },
@@ -127,6 +127,6 @@
   ],
   "endLink": {
     "label": "Start with addition",
-    "href": "../lessons/addition/"
+    "href": "../lessons/add-subtract/"
   }
 }

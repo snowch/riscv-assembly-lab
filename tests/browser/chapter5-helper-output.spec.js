@@ -9,14 +9,33 @@ const read=name=>readFile(new URL(name,dir),"utf8");
 const starter=await read("helper-stdout.s"),summary=p=>p.locator("#chapter-live-step");
 const primary=await readFile(new URL("../../content/chapter-5/leaf-call.s",import.meta.url),"utf8");
 const badge=p=>p.locator("#state-badge"),dest=p=>p.locator('[data-live-step="destination"]');
+async function primaryGuidance(p){
+ await expect(p.locator("#experiment")).toBeVisible();
+ await expect(p.locator("#arithmetic-worked-cases")).toBeVisible();
+ await expect(p.locator("#arithmetic-worked-cases")).toContainText("Expected t2");
+}
+async function helperGuidance(p){
+ await expect(p.locator("#experiment")).toBeHidden();
+ await expect(p.locator("#arithmetic-worked-cases")).toBeHidden();
+ const helper=p.locator("#chapter-helper-stdout");
+ await expect(helper).toBeVisible();
+ await expect(helper).toContainText("Edit only the visible message and byte count together");
+ await expect(helper.locator("table thead")).toContainText("Expected stdout (escaped text)");
+ await expect(helper.locator("table tbody tr")).toHaveCount(4);
+ await expect(helper.locator("table tbody tr").last()).toContainText('"A"');
+ await expect(helper.locator("details > summary")).toHaveText("A hint");
+ await expect(p.locator('[data-chapter-draft="explore"]').first()).toBeVisible();
+}
 async function open(p,base=""){
  await p.goto(base+"/lessons/leaf-call/");
  await expect(p.locator("#run")).toHaveText("Run to result");
  await expect(p.locator("#source")).toHaveValue(primary);
+ await primaryGuidance(p);
  await p.locator('#chapter-helper-stdout [data-chapter-draft="helper-stdout"]').click();
  await expect(p.locator("#run")).toHaveText("Build & Run");
  await expect(p.locator("#source")).toHaveValue(starter);
  await expect(summary(p)).toBeHidden();
+ await helperGuidance(p);
 }
 async function normal(p,text){
  await p.locator("#run").click();
@@ -40,8 +59,10 @@ test("V5.1 helper genuine normal stdout, empty completion, named draft and expor
  }
  const one=await read("helper-stdout-one-byte.s");
  const pending=p.waitForEvent("download");await p.locator("#download").click();expect(await readFile(await (await pending).path(),"utf8")).toBe(one);
- await p.locator('[data-chapter-draft="explore"]').first().click();await expect(p.locator("#source")).toHaveValue(primary);await expect(p.locator("#run")).toHaveText("Run to result");
- await p.locator('#chapter-helper-stdout [data-chapter-draft="helper-stdout"]').click();await expect(p.locator("#source")).toHaveValue(one);await expect(summary(p)).toBeHidden();
+ await p.locator('[data-chapter-draft="explore"]').first().click();await expect(p.locator("#source")).toHaveValue(primary);await expect(p.locator("#run")).toHaveText("Run to result");await primaryGuidance(p);
+ await p.locator('#chapter-helper-stdout [data-chapter-draft="helper-stdout"]').click();await expect(p.locator("#source")).toHaveValue(one);await expect(summary(p)).toBeHidden();await helperGuidance(p);
+ await p.locator("#chapter-helper-stdout").scrollIntoViewIfNeeded();
+ await p.screenshot({path:".artifacts/helper-guidance-"+info.project.name+".png",fullPage:true});
  console.log("HELPER_NORMAL",JSON.stringify({project:info.project.name,geometry,outputs:["Lab ready\n","Code runs\n","","A"],exactExport:one.length}));
 });
 test("V5.1 helper actual linked JAL and RET plus write return",async({page:p},info)=>{
@@ -78,7 +99,7 @@ test("V5.1 helper current draft saved immutable release offline",async({page:p,c
   await p.goto(pack.base+"/");await p.locator("#app-status-open").click();await p.locator("#download-update").click();
   await expect(p.locator("#version-status")).toContainText("Downloaded and ready",{timeout:110000});await context.setOffline(true);
   await p.goto(pack.base+"/lessons/leaf-call/");await p.locator('#chapter-helper-stdout [data-chapter-draft="helper-stdout"]').click();
-  await expect(p.locator("#source")).toHaveValue(src);await normal(p,"A");
+  await expect(p.locator("#source")).toHaveValue(src);await helperGuidance(p);await normal(p,"A");
   const download=p.waitForEvent("download");await p.locator("#download").click();expect(await readFile(await (await download).path(),"utf8")).toBe(src);
   await p.screenshot({path:".artifacts/helper-stdout-offline.png"});
   console.log("HELPER_OFFLINE",JSON.stringify({bytes:Buffer.byteLength(src),actual:await dest(p).textContent()}));

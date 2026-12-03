@@ -10,7 +10,7 @@ import path from "node:path";
 const routes = [
   "hello-world", "meet-the-machine", "source-to-machine", "program-structure",
   "add-inside-processor", "focus-on-instructions", "write-your-own-program",
-  "take-program-outside", "addition",
+  "take-program-outside", "add-subtract",
 ];
 
 // Inspect the actual rendered CSS, including translucent backgrounds and
@@ -136,7 +136,7 @@ async function assertInteractionStates(page,description) {
 }
 
 for(const route of routes){
-  test(`adjacent lesson title and caption contrast stay readable through theme changes: ${route}`,async({page},info)=>{
+  test(`adjacent lesson title and caption contrast stay readable through theme changes: ${route==="add-subtract"?"addition":route}`,async({page},info)=>{
     test.setTimeout(120000);
     await page.emulateMedia({colorScheme:"light",reducedMotion:"no-preference"});
     await page.goto(`/lessons/${route}/`);
@@ -243,7 +243,7 @@ test("packaged release theme controls keep special-template navigation contrast"
   await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
   try{
     const base="http://127.0.0.1:"+server.address().port;
-    for(const route of ["hello-world","take-program-outside","addition"]){
+    for(const route of ["hello-world","take-program-outside","add-subtract"]){
       await page.emulateMedia({colorScheme:"light",reducedMotion:"no-preference"});
       await page.goto(base+`/lessons/${route}/`);
       await setTheme(page,"light");

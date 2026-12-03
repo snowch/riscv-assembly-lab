@@ -1517,6 +1517,16 @@ export function createWorkbench(
       event.preventDefault();
       await workbench.close();
       const program = $("complete-program");
+      // Complete-source reference lessons intentionally hide the duplicate
+      // read-only listing. Return to the actual editable source instead of
+      // opening and focusing an invisible summary.
+      if (curriculum && lesson.kind === "program" && !program.getClientRects().length) {
+        const editor = $("source-editor");
+        location.hash = "source-editor";
+        source.focus({ preventScroll: true });
+        editor.scrollIntoView({ block: "start" });
+        return;
+      }
       program.open = true;
       location.hash = "complete-program";
       program.querySelector("summary").focus({ preventScroll: true });

@@ -60,8 +60,8 @@ test("the canonical course catalogue contains ordered Chapters I, II, III, IV, V
 
 test("retired mapped routes are not active pages, aliases or links; technical corpus retained",async()=>{
  const retired=[...retiredLessonIds];
- assert.equal(Object.keys(earlyRetiredLessons).length,7);
- assert.equal((await loadPublishedLegacyLessons()).length,34);
+ assert.equal(Object.keys(earlyRetiredLessons).length,9);
+ assert.equal((await loadPublishedLegacyLessons()).length,32);
  const fixture=await loadLessons();
  assert.equal(fixture.length,60);
  for(const id of retired)assert.ok(fixture.some(l=>l.id===id),id);
@@ -73,8 +73,9 @@ test("retired mapped routes are not active pages, aliases or links; technical co
  const catalogue=JSON.parse(await read("course/catalog.json"));
  for(const replacements of Object.values(earlyRetiredLessons)) for(const unit of replacements) assert.ok(catalogue.some(l=>l.unit===unit),unit);
  assert.equal(catalogue.filter(l=>!l.legacy).length,56);
- assert.equal(catalogue.length,90);
- assert.ok(catalogue.some(l=>l.id==="addition") && catalogue.some(l=>l.id==="constants-and-inputs"));
+ assert.equal(catalogue.length,88);
+ assert.ok(!catalogue.some(l=>["addition","constants-and-inputs"].includes(l.id)));
+ assert.ok(catalogue.some(l=>l.id==="add-subtract") && catalogue.some(l=>l.id==="addition-wraps"));
  const files=await readdir(site,{recursive:true,withFileTypes:true});
  const retiredHref=new RegExp('href="[^"]*\\/(?:'+retired.join('|')+')\\/');
  for(const f of files.filter(x=>x.isFile()&&x.name.endsWith(".html"))){
@@ -83,6 +84,9 @@ test("retired mapped routes are not active pages, aliases or links; technical co
  }
  const playground=await read("playground/index.html");
  assert.match(playground,/href="..\/lessons\/array-indexing\/"/);
+ assert.match(playground,/href="..\/lessons\/add-subtract\/lesson.s"/);
+ const guide=await read("using-the-workbench/index.html");
+ assert.match(guide,/href="..\/lessons\/add-subtract\/#workbench"/);
  const guard=await read("lessons/alignment-and-target-behavior/index.html");
  assert.doesNotMatch(guard,/data-chapter-draft="guard"|Inaccessible guest guard experiment/);
  assert.match(guard,/In Chapter XI, lesson 11.7/);

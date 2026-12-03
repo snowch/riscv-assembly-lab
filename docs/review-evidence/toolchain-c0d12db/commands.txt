@@ -1,0 +1,8 @@
+Source baseline: main c0d12db6cd4d50792afec82a07ee68488d0087e6, #89 d16ced69976664aee33cf743a3e750dfcde70a74 for exact aggregate files, literal #83 comment 7295634203 VI files.
+RISCV_QEMU=/tmp/riscv-qemu.qvV4FR/usr/bin/qemu-riscv64 RISCV_READELF=readelf node tools/check-pinned-toolchain.js
+node tools/check-pinned-toolchain-browser.js (Playwright Chromium 141.0.7390.37)
+npm run check:assets
+npm run build:course
+Initial standalone run before link-only boundary additions passed 15 guest/13 QEMU. Initial boundary fixture run replaced placeholder in its comment rather than address, GNU ld rejected nonconstant address expression; corrected explicit replaceAll, then reran all checks. Only final all-case run retained as passing evidence.
+Diagnostic options -O0/-O2 fail with WASM unreachable, exact 5.7 link fails, not counted as successes.
+Trailing whitespace removed from saved GNU readelf logs only.
