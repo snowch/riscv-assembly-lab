@@ -106,5 +106,92 @@
       ]
     ]
   },
-  "integrationGate": "Technical fixtures only; explicit real project/artifact inspector and browser multi-file worker/edit/import/export/cancel qualification required; no route activation before local reference acceptance."
+  "integrationGate": "Technical fixtures only; explicit real project/artifact inspector and browser multi-file worker/edit/import/export/cancel qualification required; no route activation before local reference acceptance.",
+  "activityGuidance": {
+    "missing": {
+      "task": "Assemble and link this separate draft. There is no current executable until a real link succeeds. Change call double_missing to call double_value in start.s. Reassemble, link, edit the visible input and Run to result; compare actual s1.",
+      "cases": {
+        "columns": [
+          "Input",
+          "Repaired double s1"
+        ],
+        "rows": [
+          [
+            "5",
+            "10"
+          ],
+          [
+            "-2",
+            "-4"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "9",
+            "18"
+          ]
+        ]
+      }
+    },
+    "exercise": {
+      "task": "Assemble and link this separate draft. There is no current executable until a real link succeeds. Change call multiply_value to call double_value in start.s. Reassemble, link, edit the visible input and Run to result; compare actual s1.",
+      "cases": {
+        "columns": [
+          "Input",
+          "Repaired double s1"
+        ],
+        "rows": [
+          [
+            "5",
+            "10"
+          ],
+          [
+            "-2",
+            "-4"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "9",
+            "18"
+          ]
+        ]
+      }
+    },
+    "local": {
+      "task": "Assemble and link this separate draft. There is no current executable until a real link succeeds. Restore .globl double_value in double.s. Reassemble, link, edit the visible input and Run to result; compare actual s1.",
+      "cases": {
+        "columns": [
+          "Input",
+          "Repaired double s1"
+        ],
+        "rows": [
+          [
+            "5",
+            "10"
+          ],
+          [
+            "-2",
+            "-4"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "9",
+            "18"
+          ]
+        ]
+      }
+    },
+    "triple": {
+      "task": "Build the separate visible triple_value pair. Change the visible input in start-triple.s for each case and Run to result; compare actual s1.",
+      "hint": "The triple_value function adds three copies of the input."
+    }
+  }
 }

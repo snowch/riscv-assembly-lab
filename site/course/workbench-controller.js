@@ -281,7 +281,7 @@ export function createWorkbench(
     if (cases) {
       cases.hidden = !draft?.cases || Boolean(activeObjective()) || Boolean(lesson.chapterFourMemory);
       if(completeOutputDraft())cases.hidden=true;
-      cases.textContent = draft?.cases && !activeObjective() ? (draft.caseColumns?.length>2 ? "Use the fresh cases in the activity table below. Run to result and compare the actual readings." : "Fresh cases (input t0 → expected t2): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case.") : "";
+      cases.textContent = draft?.cases && !activeObjective() ? (draft.caseColumns?.length>2 ? "Use the fresh cases in the activity table below. Run to result and compare the actual readings." : "Fresh cases (" + (isProjectReference()&&draft.caseColumns?.length===2?draft.caseColumns.join(" → "):"input t0 → expected t2") + "): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case.") : "";
     }
     if($("project-reference-availability"))$("project-reference-availability").hidden=independentAttempted;
     for (const button of document.querySelectorAll("[data-chapter-draft]"))

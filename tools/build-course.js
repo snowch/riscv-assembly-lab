@@ -342,9 +342,10 @@ for(const id of viIds){
       const secondary=projectId==="countedLoop"?lesson.countedLoopActivity??lesson.secondaryActivity??lesson.followupActivity:projectId==="saturationPolicy"?lesson.secondaryActivities?.saturationPolicy:null;
       const counted=projectId==="countedLoop",saturation=projectId==="saturationPolicy";
       const title=counted?(draftKey==="explore"?"Follow a compiled C loop":draftKey==="reference"?"Inclusive-sum reference":"Repair the counted C loop"):saturation?(draftKey==="explore"?"Choose an unsigned saturation policy":"Repair the saturation policy"):{exercise:"Repair or extend the specified source",missing:"Missing symbol",local:"Local definition",triple:"Triple value",sourceNoRelax:"Source disables relaxation",linkError:"Repair the external name",wrongResult:"Repair the arithmetic"}[key]??key;
-      const cases=saturation?(draftKey==="exercise"?secondary?.exerciseCases:secondary?.workedCases):counted?(draftKey==="explore"?secondary?.workedCases:secondary?.exerciseCases):lesson.projectCases;
+      const guidance=lesson.activityGuidance?.[key];
+      const cases=guidance?.cases??(saturation?(draftKey==="exercise"?secondary?.exerciseCases:secondary?.workedCases):counted?(draftKey==="explore"?secondary?.workedCases:secondary?.exerciseCases):lesson.projectCases);
       const task=saturation?(draftKey==="exercise"?secondary?.exercise:secondary?.before):counted?(draftKey==="explore"?secondary?.before+" "+secondary?.firstObservation:draftKey==="reference"?"Compare the separate inclusive-sum reference with the actual linked path.":secondary?.exercise):lesson.experiment.task;
-      lesson.chapterDrafts[key]={title,starter,task:task??lesson.experiment.task,hint:lesson.experiment.hint,
+      lesson.chapterDrafts[key]={title,starter,task:guidance?.task??task??lesson.experiment.task,hint:guidance?.hint??secondary?.hint??lesson.experiment.hint,
         ...(counted||saturation?{projectSecondary:true}:{}),
         ...(cases?.rows?{cases:cases.rows,caseColumns:cases.columns,caseInstructions:"Edit the visible project inputs, build and run to result. Compare the actual current readings."}:{})};
     }

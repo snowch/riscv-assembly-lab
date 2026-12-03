@@ -97,5 +97,42 @@
       ]
     ]
   },
-  "integrationGate": "Technical fixtures only; explicit real project/artifact inspector and browser multi-file worker/edit/import/export/cancel qualification required; no route activation before local reference acceptance."
+  "integrationGate": "Technical fixtures only; explicit real project/artifact inspector and browser multi-file worker/edit/import/export/cancel qualification required; no route activation before local reference acceptance.",
+  "activityGuidance": {
+    "exercise": {
+      "task": "The separate exercise supplies the decrement (addi a0,a0,-1) in increment.s. Edit li a0,7 in start.s for each input. Keep the exact assembled object pair unchanged between the two links; compare actual result, call width and return address."
+    },
+    "sourceNoRelax": {
+      "task": "In this project start.s uses .option norelax and increment.s adds one. Assemble once, turn on Linker relaxation, and link the captured objects. Confirm no R_RISCV_RELAX record for the call, an 8-byte linked call span, and the same actual return/result.",
+      "cases": {
+        "columns": [
+          "Input",
+          "Expected s1"
+        ],
+        "rows": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            "-3",
+            "-2"
+          ],
+          [
+            "2147483647",
+            "2147483648"
+          ],
+          [
+            "-2147483648",
+            "-2147483647"
+          ]
+        ]
+      },
+      "hint": "The .option norelax directive suppresses the call's RELAX relocation; the function still adds one."
+    }
+  }
 }

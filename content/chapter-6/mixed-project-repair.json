@@ -238,7 +238,8 @@
       ]
     },
     "observation": "Lead with actual s1 beside Run and preserve actual current linked disassembly, PC trace and entry/return. Any conceptual loop diagram is separately labelled. The worked activity assesses actual test/backward path, never fixed C-line instruction counts or register assignment. If compilation transforms the loop, report the actual form and request qualification before asserting counts.",
-    "gate": "Staged source/technical evidence; no route creation or activation. Actual browser project/source/edit/export/import/offline and independently approved local multi-file UX gate remain required; c-loops legacy replacement remains unaccepted."
+    "gate": "Staged source/technical evidence; no route creation or activation. Actual browser project/source/edit/export/import/offline and independently approved local multi-file UX gate remain required; c-loops legacy replacement remains unaccepted.",
+    "hint": "Compare the loop bound with the required count: i < a stops before a; the inclusive sum must include a."
   },
   "secondaryActivities": {
     "saturationPolicy": {
@@ -335,7 +336,8 @@
         ]
       },
       "observation": "Actual unsigned full-width s1 and s4 at the real checkpoint, separate from the policy explanation; actual sat_add and sat_inc call boundaries, current linked instructions and actual SP/all saved registers. Do not infer condition flags or assume compiler scheduling.",
-      "gate": "Staged authored/technical evidence only. No new route or activation. Use approved shared project reference after local artifact/editor qualification; browser exact-file build, edit, import/export, offline and independent integrated full CI/review remain required."
+      "gate": "Staged authored/technical evidence only. No new route or activation. Use approved shared project reference after local artifact/editor qualification; browser exact-file build, edit, import/export, offline and independent integrated full CI/review remain required.",
+      "hint": "Compare b with UINT64_MAX − a before adding; saturate if b exceeds the remaining range."
     }
   }
 }

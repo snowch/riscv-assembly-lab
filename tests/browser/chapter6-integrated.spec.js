@@ -334,3 +334,67 @@ test("6.8 exact visible edit/export/reimport rebuild and actual binary identity"
  await run(p,"Actual s1 = 18");await finish(p);
  console.log("VI_68",JSON.stringify({objects:capture(assembled),source:assembled.files,options:exported.buildOptions,elf:elf.sha256}));
 });
+
+async function activityGuidance(p,key,taskText,columns,rows){
+ const section=p.locator("#chapter-"+key);
+ await expect(section.locator("p").first()).toContainText(taskText);
+ await expect(section.locator("thead th")).toHaveText(columns);
+ await expect(section.locator("tbody td code")).toHaveText(rows.flat());
+ await selectDraft(p,key);
+ await expect(p.locator("#chapter-active-task")).toBeVisible();
+ await expect(p.locator("#chapter-active-task")).toContainText(taskText);
+ await expect(p.locator("#chapter-active-cases")).toContainText(columns.join(" → "));
+ for(const [input,expected] of rows)await expect(p.locator("#chapter-active-cases")).toContainText(input+" → "+expected);
+}
+
+test("6.2 selected repair drafts teach doubling, separate triple teaches tripling",async({page:p})=>{
+ test.setTimeout(240000);
+ await open(p,"object-unresolved-symbols",["start.s","double.s","user.ld"]);
+ const doubled=[["5","10"],["-2","-4"],["0","0"],["9","18"]];
+ for(const [key,file,oldText,newText,instruction] of [
+  ["missing","start.s","call double_missing","call double_value","Change call double_missing to call double_value"],
+  ["exercise","start.s","call multiply_value","call double_value","Change call multiply_value to call double_value"],
+  ["local","double.s","double_value:",".globl double_value\ndouble_value:","Restore .globl double_value in double.s"]
+ ]){
+  await activityGuidance(p,key,instruction,["Input","Repaired double s1"],doubled);
+  await expect(p.locator("#chapter-active-task")).toContainText("no current executable until a real link succeeds");
+  await choose(p,"double.s");
+  await expect(source(p)).toHaveValue(/add a0,a0,a0/);
+  await choose(p,file);const broken=await source(p).inputValue();
+  expect(broken).toContain(oldText);
+  await assemble(p,2);
+  await p.locator("#project-link").click();await waitStatus(p,"Error");
+  await expect(elfView(p)).toBeHidden();
+  await expect(p.locator("#chapter-live-step")).toBeHidden();
+  await fillSource(p,broken.replace(oldText,newText));
+  await choose(p,"start.s");
+  await fillSource(p,(await source(p).inputValue()).replace("input: .dword 21","input: .dword 5"));
+  await run(p,"Actual s1 = 10");await finish(p);
+ }
+ await activityGuidance(p,"triple","Change the visible input in start-triple.s",["Input","Triple s1"],[["5","15"],["-2","-6"],["0","0"],["9","27"]]);
+ await expect(picker(p).locator("option")).toHaveText(["start-triple.s","triple.s","user.ld"]);
+ await choose(p,"start-triple.s");await expect(source(p)).toHaveValue(/input: .dword 5/);
+ await choose(p,"triple.s");await expect(source(p)).toHaveValue(/triple_value:/);
+ await run(p,"Actual s1 = 15");await finish(p);
+});
+
+test("6.4 source norelax activity teaches increment and actual eight-byte call",async({page:p})=>{
+ test.setTimeout(180000);
+ await open(p,"linker-relaxation",["start.s","increment.s","user.ld"]);
+ await activityGuidance(p,"exercise","supplies the decrement",["Input","Expected s1 both builds"],[["0","-1"],["1","0"],["-3","-4"],["2147483647","2147483646"],["-2147483648","-2147483649"]]);
+ await choose(p,"increment.s");await expect(source(p)).toHaveValue(/addi a0,a0,-1/);
+ await activityGuidance(p,"sourceNoRelax","start.s uses .option norelax and increment.s adds one",["Input","Expected s1"],[["0","1"],["1","2"],["-3","-2"],["2147483647","2147483648"],["-2147483648","-2147483647"]]);
+ await choose(p,"increment.s");await expect(source(p)).toHaveValue(/addi a0,a0,1/);
+ await choose(p,"start.s");const original=await source(p).inputValue();
+ expect(original).toContain(".option norelax");
+ await fillSource(p,original.replace("li a0,7","li a0,0"));
+ const assembled=await assemble(p,2),relocations=assembled.objects.find(o=>o.name==="start.o").relocations;
+ expect(relocations.some(r=>r.typeName.includes("CALL"))).toBeTruthy();
+ expect(relocations.some(r=>r.type===51)).toBeFalsy();
+ await openDetails(p,"project-build-details");await p.locator("#project-linker-relax").check();
+ const elf=await link(p);
+ expect(capture(await raw(p,"assembly"))).toEqual(capture(assembled));
+ expect(sym(elf,"return_here")-sym(elf,"call_site")).toBe(8n);
+ await expect(elfView(p)).toContainText("linked span 8 bytes");
+ await run(p,"Actual s1 = 1");await finish(p);
+});
