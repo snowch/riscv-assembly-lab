@@ -116,15 +116,15 @@ test("actual selected one-hart reservation normal-success project observes t4, t
   function execute(project,op){
    return new Promise((resolve,reject)=>{
     const worker=new Worker("/course/worker.js"),timer=setTimeout(()=>end(Error("worker timeout")),30000);
-    let built,actual,regs,pc,park;
-    function end(error){clearTimeout(timer);worker.terminate();error?reject(error):resolve({built,actual,regs,pc,park});}
+    let built,actual,regs,pc,completion;
+    function end(error){clearTimeout(timer);worker.terminate();error?reject(error):resolve({built,actual,regs,pc,completion});}
     worker.onerror=e=>end(Error(e.message));
     worker.onmessage=({data:m})=>{try{
       if(m.projectOperation!==op)throw Error("wrong project operation");
       if(m.type==="error")throw Error(m.message);
       if(m.type==="built")built={identity:m.singleReservationIdentity,project:m.project,elf:Array.from(m.elf)};
       if(m.type==="snapshot"){if(actual)throw Error("duplicate result");actual=m.state.singleReservation;regs=m.state.registers;pc=m.pc;worker.postMessage({action:"continue",projectOperation:op});}
-      if(m.type==="park")park=m;if(m.type==="done")end();
+      if(m.type==="done"){completion=m.projectOperation;end();}
     }catch(e){end(e);}};
     worker.postMessage({source:project.files[0].source,project,lesson,projectOperation:op,projectMode:"run",prepared,debug:true,startAtBreakpoint:true,breakpoints:{symbols:["inspect_result"]},requiredResult:true});
    });
@@ -138,7 +138,7 @@ test("actual selected one-hart reservation normal-success project observes t4, t
   expect(id.elfSHA256).toBe(sha(Uint8Array.from(r.built.elf)));expect(a.elfSHA256).toBe(id.elfSHA256);
   expect(a.projectSHA256).toBe(id.projectSHA256);expect(r.built.project.artifact.files).toEqual(p.files.map(f=>({name:f.name,sha256:sha(f.source)})));
   expect(BigInt(r.regs.t4)).toBe(0n);expect(BigInt(r.regs.t5)).toBe(BigInt(expected));expect(BigInt(a.counter.value)).toBe(BigInt(expected));expect(a.counter.bytes).toEqual([expected,0,0,0,0,0,0,0]);
-  expect(BigInt(a.counter.address)).toBe(BigInt(r.built.project.singleCounter.address));expect(r.park.projectOperation).toBe(i+1);
+  expect(BigInt(a.counter.address)).toBe(BigInt(r.built.project.singleCounter.address));expect(r.completion).toBe(i+1);
  }
  expect(runs[0].built.identity.runId).not.toBe(runs[1].built.identity.runId);
 });
