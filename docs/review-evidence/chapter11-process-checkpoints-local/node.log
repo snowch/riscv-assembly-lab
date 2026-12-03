@@ -1,0 +1,16 @@
+✔ 11.9 actual linked output symbol and mapped 32-byte extent for ordinary complete inputs (306.505432ms)
+✔ 11.9 bounded sample stays current only at matching actual checkpoint, address and run/pause (0.976424ms)
+✔ ordinary 11.3 linked actual four-byte ECALL and exact distinct checkpoints (1.706657ms)
+✔ ordinary user write observations distinguish actual pre-call arguments, step return and saved result (0.587853ms)
+✔ 11.2 selected program binds exact linked entry and eight-byte marker (1.540683ms)
+✔ 11.2 current entry and result observations separate linked declarations from actual samples (0.56544ms)
+✔ ordinary 11.5 distinct actual linked user checkpoints (2.898077ms)
+✔ ordinary parent/child checkpoint history is current and not inferred on normal Run (1.118653ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 532.839721
