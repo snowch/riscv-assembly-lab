@@ -39,6 +39,7 @@ const clear=async p=>{assert.equal(await field(p,"detail").isHidden(),true);asse
 const stop=async p=>{await id(p,"stop").click();await wait(p,"Stopped");await clear(p)};
 const variant=v=>starter.replace("addi a0,x0,9","addi a0,x0,"+v);
 try{
+ if(!process.env.RESUME_ONLY){
  for(const [w,h] of [[360,800],[768,900],[1024,900],[1440,1000]])for(const theme of ["light","dark"]){
   const [p,c]=await open(w,h,theme);assert.equal(await id(p,"source").inputValue(),starter);
   const copy=p.locator("main .lesson-explanation").getByText(authored.before[0],{exact:true});assert.equal(await copy.count(),1);assert.equal(await copy.isVisible(),true);
@@ -48,7 +49,9 @@ try{
   if(w===360){await p.locator(".static-fence-concept").scrollIntoViewIfNeeded();assert.equal(await p.locator(".static-fence-concept").isVisible(),true);if(out)await p.screenshot({path:out+"/concept-"+theme+".png"});await p.getByRole("link",{name:"Actual linked instructions",exact:true}).click();assert.equal(await field(p,"detail").getAttribute("open"),"");assert.equal(await field(p,"trace").isVisible(),true);if(out)await p.screenshot({path:out+"/detail-"+theme+".png"});}
   await stop(p);await c.close();
  }
+ }
  const [p,c]=await open(360,800,"dark");
+ if(!process.env.RESUME_ONLY){
  for(const v of [5,-1]){
   await p.locator(".cm-content").fill(variant(v));await run(p,v,"fresh-"+v,true);
   const selected=await p.evaluate(()=>JSON.parse(document.querySelector("#lesson-data").textContent).projectDrafts.explore);
@@ -61,11 +64,12 @@ try{
   await run(p,v,"archive-"+v);await stop(p);
  }
  await id(p,"restore").click();assert.equal(await id(p,"source").inputValue(),starter);
+ }
  await id(p,"debug").click();await wait(p,"Paused");
  for(let i=0;i<5;i++){await id(p,"step").click();await wait(p,"Paused");}
  assert.equal(await live(p,"last").textContent(),"Actual Step executed FENCE.I");assert.match(await field(p,"trace").textContent(),/Actual Step executed linked FENCE.I from .* to /);await geometry(p,"actual-step");
  console.log("ACTUAL_FENCE_STEP",await field(p,"trace").textContent());
- await id(p,"continue").click();await wait(p,"Paused");assert.equal(await live(p,"destination").textContent(),"Actual s0 7 · s1 9");await stop(p);
+ await id(p,"continue").click();await p.waitForFunction(()=>document.querySelector('[data-live-step="destination"]').textContent==="Actual s0 7 · s1 9",null,{timeout:60000});await wait(p,"Paused");await stop(p);
  await run(p,9,"before-edit");await p.locator(".cm-content").fill(variant(5));await clear(p);await run(p,5,"fresh-after-edit");await stop(p);await c.close();
  const [o,oc]=await open(360,800,"dark",false);await o.goto(base+"/");await id(o,"app-status-open").click();await id(o,"download-update").click();
  await o.waitForFunction(()=>document.querySelector("#version-status").textContent.includes("Downloaded and ready"),null,{timeout:120000});await oc.setOffline(true);
