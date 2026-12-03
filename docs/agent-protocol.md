@@ -117,6 +117,12 @@ the required unmerged VI/XIV objectives. Coordinated V integration uses the
 approved 5.6 adjacent project shell and existing generic debugger watches, not
 an invented memory panel; use current actual linked addresses and field offsets.
 
+Mapped duplicate routes may be removed only after their still-current real
+regressions have been moved to actual canonical or still-supported workbench
+activities. Keep the test inventory and real assertions; update guide,
+reference scope, project origins, catalogue/navigation and release together.
+Never add an alias or test-only published page to make a retirement pass.
+
 ## P0 parallel verification (#128)
 
 The stable required hosted gate is **check**: deterministic build/assets/

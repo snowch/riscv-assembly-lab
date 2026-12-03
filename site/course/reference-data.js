@@ -2086,15 +2086,6 @@ export default {
     }
   ],
   "used": {
-    "addition": [
-      "li",
-      "add"
-    ],
-    "constants-and-inputs": [
-      "li",
-      "addi",
-      "add"
-    ],
     "addition-wraps": [
       "li",
       "add",

@@ -6,8 +6,8 @@ Baseline main commit `4babf918345b53b868f7be7e392bf739ecd5d4de`. The generator o
 
 | Current lesson | Cases | Proposed disposition | Epic units | Reason |
 | --- | ---: | --- | --- | --- |
-| [Add two register values](../../site/lessons/addition/index.html) | 3 | rewrite | 1.5; 2.3 | Use exact full-source reference first; retain fresh fixture concepts. |
-| [Add a constant](../../site/lessons/constants-and-inputs/index.html) | 3 | merge | 2.3 | ADDI and input setup overlap with base arithmetic. |
+| Add two register values (original technical fixture) | 3 | rewrite | 1.5; 2.3 | Use exact full-source reference first; retain fresh fixture concepts. |
+| Add a constant (original technical fixture) | 3 | merge | 2.3 | ADDI and input setup overlap with base arithmetic. |
 | Read and replace a register (retirement candidate; technical fixture retained) | 3 | merge | 2.3 | Read-before-write belongs with operand order. |
 | Follow instructions in order (retirement candidate; technical fixture retained) | 3 | merge | 1.2; 3.6 | Reuse state progression after full source is introduced. |
 | Use the zero register (retirement candidate; technical fixture retained) | 3 | move | 1.2; 2.3 | Introduce x0 before relying on it in operands. |
@@ -159,4 +159,4 @@ Owner navigation feedback [7354415948](https://github.com/snowch/riscv-assembly-
 | `building-constants` | 3.4 U immediate/linked target and 3.5 actual LI expansion and signed low adjustment |
 | `word-arithmetic` | 2.5 actual ADDW/SUBW/ADDIW sign extension, low wrap and high-input bits |
 
-Two early duplicate routes remain temporarily: `addition` and `constants-and-inputs`. Their teaching objectives are already mapped to 1.5/2.3, but live full-CI regressions still depend on their actual example/challenge, paused-state, same editor, prediction, calculator/reference, fullscreen, fallback, transfer, current draft and offline/update flows. The workbench guide and Playground noscript link also point to addition. Removing these pages before retargeting the still-relevant assertions would lose real coverage or break current functionality. Do not add aliases or test-only fake published routes; next batch explicitly migrate those shared-regression assertions to accepted complete-source or remaining actual workbench activities and update the guide/link, then retire both together. No claim of completed #76 or publication. Other legacy objective retirements must follow their own accepted replacements.
+The next coordinated candidate removes the remaining two early duplicate routes, addition and constants-and-inputs together, after migrating actual shared-workbench regression assertions to accepted complete-source activities or still-current workbenches. Their canonical replacements are 1.5 actual ADD operand/read/write observation and 2.3 actual arithmetic and immediate input/range/fresh cases. Original six technical challenge cases and source remain in state-arithmetic.json; no aliases. Optional guide, Playground source/example and reference scope now point to actual canonical add/subtract. All 48 I–V canonical routes preserved, 34→32 earlier (82→80 total), fundamentals module removed (17→16 modules). Current exact integrated CI and independent acceptance/publication remain mandatory; no claim of #76 closure. Other legacy objective retirements must follow their own accepted replacements.

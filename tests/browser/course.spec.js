@@ -330,7 +330,7 @@ test("compiler warnings and download failures remain visible, tab drafts survive
   const code = "long lesson(long a,long b){long *p=a;return a+b;}";
   await fillSource(page, code);
   const projectId=await page.locator("#project-picker").inputValue();
-  await choosePlaygroundExample(page,"addition");
+  await choosePlaygroundExample(page,"add-subtract");
   await openTools(page,"projects");
   await page.locator("#project-picker").selectOption(projectId);
   await expect(page.locator("#source")).toHaveValue(code);

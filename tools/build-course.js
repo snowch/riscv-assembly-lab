@@ -352,16 +352,6 @@ function document(
     .map((line) => line.trimEnd())
     .join("\n");
 }
-function operandDiagram(lesson) {
-  if (lesson.id !== "addition") return "";
-  const instruction = lesson.starter
-    .split("\n")
-    .find((line) => /^add\s/.test(line));
-  const [, destination, left, right] = instruction.match(
-    /^add\s+(\w+),\s*(\w+),\s*(\w+)/,
-  );
-  return `<figure class="operand-diagram"><figcaption>Reading <code>${escape(instruction)}</code></figcaption><div class="operand-flow" role="img" aria-label="add reads ${left} and ${right}, then writes their sum to ${destination}."><div class="operand-box"><code>${left}</code><span>Input</span></div><span class="operand-symbol" aria-hidden="true">+</span><div class="operand-box"><code>${right}</code><span>Input</span></div><span class="operand-symbol" aria-hidden="true">→</span><div class="operand-box operand-destination"><code>${destination}</code><span>Destination</span></div></div><p>The last two operands are read. The first operand is written.</p></figure>`;
-}
 function validate() {
   const ids = new Set();
   for (const lesson of lessons) {
@@ -469,7 +459,7 @@ for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo
   };
   const body = `<div class="course-layout"><main id="main"${opening ? ' class="machine-lesson"' : ""}>${courseNavigation.navigation(lesson.id)}<div class="intro"><h1>${escape(lesson.title)}</h1>${composition?"":`<p>${inline(lesson.summary)}</p>`}${lesson.id === "add-subtract" ? '<p class="optional-guide">Optional guide: <a href="../../using-the-workbench/">Using the workbench</a></p>' : ""}</div>
  ${lesson.id === "riscv-and-arm" ? transferGuideMarkup(transferGuide) : ""}
- ${composition?compactIntro:`<section class="lesson-guide" aria-label="Before you run">${programStructure ? paragraphs(lesson.before.slice(0, 1)) : paragraphs(lesson.before.slice(0, 2)) + operandDiagram(lesson) + paragraphs(lesson.before.slice(2))}</section>
+ ${composition?compactIntro:`<section class="lesson-guide" aria-label="Before you run">${programStructure ? paragraphs(lesson.before.slice(0, 1)) : paragraphs(lesson.before.slice(0, 2)) + paragraphs(lesson.before.slice(2))}</section>
  ${numberReadings && !lesson.arithmeticMode ? scratchMarkup(lesson) : ""}`}
  ${lesson.prediction ? `<section id="prediction-block" class="prediction-block" aria-labelledby="prediction-heading"><h2 id="prediction-heading">Predict the result</h2><p>For your first comparison, run the starting code unchanged. If the editor holds a draft, choose Restore starter. Undo restore brings back your draft.</p><p>${inline(lesson.prediction.prompt)}</p><div class="prediction-entry"><label for="prediction">Your prediction <span>(optional, ${escape(lesson.ui.signed || lesson.prediction.reading === "hex" ? (lesson.prediction.reading ?? "signed") : "decimal")} reading)</span></label><input id="prediction" inputmode="text" autocomplete="off"><button id="prediction-hint-button" type="button" aria-expanded="false" aria-controls="prediction-hint">Hint</button></div><p id="prediction-hint" hidden>${inline(lesson.prediction.hint)}</p><p id="prediction-feedback" role="status">Choose Build &amp; Run to see the CPU’s result and check your prediction.</p></section>` : ""}
  <noscript><p>Building and stepping require JavaScript and WebAssembly.${independent ? "" : ` <a href="./${lesson.language === "c" ? "lesson.c" : "lesson.s"}">Read the starting code</a>.`}</p></noscript>
@@ -703,14 +693,14 @@ const defaultProject = newProject("asm", "Register addition");
 defaultProject.id = "default-project";
 const independentCExample = (await loadLessons()).find(lesson=>lesson.id==="c-return-values");
 const examples = [
-  "addition",
+  "add-subtract",
   "array-indexing",
   "stack-frame",
   "c-return-values",
   "system-calls",
   "boot-trip-computer",
 ].map((id) => {
-  const lesson = id==="c-return-values" ? independentCExample : [...lessons,...chapterFour,...chapterFive].find((l) => l.id === id);
+  const lesson = id==="c-return-values" ? independentCExample : [...lessons,...chapterTwo,...chapterFour,...chapterFive].find((l) => l.id === id);
   const project = fromLesson(lesson, lesson.starter);
   project.id = "example-" + id;
   if(id==="c-return-values")delete project.origin;

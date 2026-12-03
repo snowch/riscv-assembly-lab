@@ -384,22 +384,6 @@
     "unit": "5.8"
   },
   {
-    "id": "addition",
-    "title": "Add two register values",
-    "summary": "Read two inputs and write their sum into a separate register.",
-    "module": "fundamentals",
-    "moduleTitle": "First instructions",
-    "legacy": true
-  },
-  {
-    "id": "constants-and-inputs",
-    "title": "Add a constant",
-    "summary": "Use an instruction with a number written directly into it.",
-    "module": "fundamentals",
-    "moduleTitle": "First instructions",
-    "legacy": true
-  },
-  {
     "id": "addition-wraps",
     "title": "Keep the bits that fit",
     "summary": "Observe a sum that exceeds a 64-bit register’s unsigned range.",
