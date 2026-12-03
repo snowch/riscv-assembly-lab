@@ -70,7 +70,7 @@ test("step, continue, challenge feedback and case inspection use actual observat
   page,
 }) => {
   test.setTimeout(90000);
-  await go(page, "addition");
+  await go(page, "addition-wraps");
   await page.locator("#step").click();
   await expect(page.locator("#state-badge")).toHaveText("Paused", {
     timeout: 45000,
@@ -78,12 +78,12 @@ test("step, continue, challenge feedback and case inspection use actual observat
   await expect(page.locator("#t0-decimal")).toHaveText("0");
   await page.locator("#step").click();
   await expect(page.locator("#state-badge")).toHaveText("Paused");
-  await expect(page.locator("#t0-decimal")).toHaveText("7");
+  await expect(page.locator("#t0-decimal")).toHaveText("18446744073709551614");
   await page.locator("#continue").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished", {
     timeout: 45000,
   });
-  await expect(page.locator("#t2-decimal")).toHaveText("12");
+  await expect(page.locator("#t2-decimal")).toHaveText("3");
   await expect(page.locator("#current-instruction")).toContainText(
     "reporting checkpoint",
   );
@@ -103,7 +103,7 @@ test("step, continue, challenge feedback and case inspection use actual observat
     timeout: 45000,
   });
   await expect(page.locator("#case-results .passed")).toHaveCount(
-    lessonBy("addition").challenge.cases.length,
+    lessonBy("addition-wraps").challenge.cases.length,
   );
   await page.getByRole("button", { name: "Inspect this case" }).first().click();
   await expect(page.locator("#register-note")).toContainText(
@@ -187,7 +187,7 @@ test("C really compiles, exports complete source and reports source-line errors"
 test("completion and independent drafts survive navigation without forcing progress gates", async ({
   page,
 }) => {
-  await go(page, "addition");
+  await go(page, "addition-wraps");
   const contents = page.locator("#course-navigation");
   await expect(contents).toBeHidden();
   await expect(page.locator("#course-toggle")).toBeEnabled();
@@ -224,7 +224,7 @@ test("completion and independent drafts survive navigation without forcing progr
     "open",
     false,
   );
-  await expect(page.locator("#fundamentals")).toHaveJSProperty("open", false);
+  await expect(page.locator("#arithmetic")).toHaveJSProperty("open", false);
   await expect(page.locator(".home-hero-art img")).toBeVisible();
   await expect
     .poll(() =>
@@ -234,13 +234,15 @@ test("completion and independent drafts survive navigation without forcing progr
     )
     .toBe(true);
   await page.locator("#course-contents > summary").click();
-  await page.locator("#fundamentals > summary").click();
-  await page.locator('.course-module a[href="./lessons/addition/"]').click();
+  await page.locator("#arithmetic > summary").click();
+  await page.locator('.course-module a[href="./lessons/addition-wraps/"]').click();
   await expect(page.locator("#source")).toHaveValue(
     "li t0,8\nli t1,9\nadd t2,t0,t1",
   );
   await expect(page.locator("#lesson-complete")).toBeChecked();
-  await go(page, "signed-readings");
+  // Same still-active general legacy register view; the canonical signed
+  // lesson has its own actual state tests and the retired source/cases stay in the corpus.
+  await go(page, "compare-values");
   await openTools(page, "registers");
   await expect(page.locator("#reading")).toBeVisible();
   await expect(page.locator("#bit-view")).toBeVisible();
@@ -266,7 +268,7 @@ test("prediction accepts the minus sign used in the lesson prose", async ({
 test("fixture controls stay locked while paused and restoring code starts a fresh CPU", async ({
   page,
 }) => {
-  await go(page, "addition");
+  await go(page, "addition-wraps");
   await fillSource(page, "li t0,99\nli t1,5\nadd t2,t0,t1");
   await page.locator("#step").click();
   await expect(page.locator("#state-badge")).toHaveText("Paused", {
@@ -279,7 +281,7 @@ test("fixture controls stay locked while paused and restoring code starts a fres
     timeout: 45000,
   });
   await page.locator("#step").click();
-  await expect(page.locator("#t0-decimal")).toHaveText("7");
+  await expect(page.locator("#t0-decimal")).toHaveText("18446744073709551614");
   await loadExercise(page);
   await page.locator("#step").click();
   await expect(page.locator("#state-badge")).toHaveText("Paused", {
@@ -328,7 +330,7 @@ test("compiler warnings and download failures remain visible, tab drafts survive
   const code = "long lesson(long a,long b){long *p=a;return a+b;}";
   await fillSource(page, code);
   const projectId=await page.locator("#project-picker").inputValue();
-  await choosePlaygroundExample(page,"addition");
+  await choosePlaygroundExample(page,"add-subtract");
   await openTools(page,"projects");
   await page.locator("#project-picker").selectOption(projectId);
   await expect(page.locator("#source")).toHaveValue(code);

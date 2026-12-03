@@ -2,7 +2,7 @@
 import { test, expect } from "@playwright/test";
 import { fillSource, loadExercise, openTools, openPlaygroundExample } from "./editor-helpers.js";
 
-const go = async (page, id = "addition") => {
+const go = async (page, id = "addition-wraps") => {
   await page.goto(`/lessons/${id}/`);
   await expect(page.locator("#run")).toBeEnabled();
 };
@@ -76,6 +76,7 @@ test("resizing and fullscreen preserve a paused machine and return focus", async
   page,
 }) => {
   await go(page);
+  await fillSource(page,"li t0, 7\nli t1, 5\nadd t2, t0, t1\n");
   await page.locator("#source-editor").scrollIntoViewIfNeeded();
   const editor = page.locator("#source-editor");
   const initial = await editor.boundingBox();

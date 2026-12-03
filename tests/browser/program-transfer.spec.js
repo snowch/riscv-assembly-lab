@@ -487,9 +487,25 @@ test.describe("Playground preparation cancellation", () => {
     await expect(page.locator("#workspace-tools-dock")).toBeHidden();
     await fillSource(page, hello.replace("Hello, RISC-V!", "New playground output"));
     await expect(page.locator("#playground-output-preview")).toBeHidden();
-    await page.locator("#run").click();
+    // Hold the actual next worker script request to distinguish the previous
+    // Finished from this newly submitted run, even on a slow network.
+    const workerRequested = Promise.withResolvers(), workerRelease = Promise.withResolvers();
+    await context.route("**/course/worker.js", async route => {
+      workerRequested.resolve();
+      await workerRelease.promise;
+      await route.continue().catch(() => {});
+    });
+    try {
+      await page.locator("#run").click();
+      await workerRequested.promise;
+      await expect(page.locator("#state-badge")).toHaveText("Starting");
+      await expect(page.locator("#playground-output-preview")).toBeHidden();
+    } finally {
+      workerRelease.resolve();
+    }
     await expect(page.locator("#state-badge")).toHaveText("Finished", {timeout: 45000});
     await expect(page.locator("#playground-output-preview")).toHaveJSProperty("textContent", "New playground output\n");
+    await expect(page.locator("#playground-output-preview")).toBeVisible();
   });
 });
 

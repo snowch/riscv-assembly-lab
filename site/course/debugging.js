@@ -6,6 +6,28 @@ export function linkedInstruction(build, name) {
   return symbol && build.disassembly.find(row => row.address === symbol.address);
 }
 
+// GNU as can accept two definitions at the same address and collapse them
+// into one linked symbol. Count direct, visible definitions of a requested
+// single-file result label separately from that actual linked observation.
+// This is not a general assembler parser: tool diagnostics and linked
+// instruction resolution remain authoritative for all other syntax.
+export function directAssemblyLabelCount(source, label) {
+  if (typeof label !== "string" || !label) return 0;
+  const visible = source.replace(
+    /"(?:\\[\s\S]|[^"\\])*"|\/(?:\*[\s\S]*?\*\/)|#[^\r\n]*|'(?:\\.|[^\r\n])'?/g,
+    text => text.replace(/[^\r\n]/g, " "),
+  );
+  let count = 0;
+  for (let statement of visible.split(/[;\r\n]/)) {
+    let definition;
+    while ((definition = statement.match(/^\s*([A-Za-z_.$][\w.$]*|\d+)\s*:/))) {
+      if (definition[1] === label) count++;
+      statement = statement.slice(definition[0].length);
+    }
+  }
+  return count;
+}
+
 export function resolveBreakpoints(built, selection = {}) {
   const allowed = new Set(built.disassembly.map((i) => i.address));
   const addresses = new Set();

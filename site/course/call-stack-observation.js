@@ -45,13 +45,18 @@ export function callStackMissingSave(source,lesson) {
   const nop=lines.flatMap((line,i)=>i>outer&&i<inner&&line==="nop"?[i+1]:[]);
   return nop.length===1?nop[0]:null;
 }
-export function callStackStartLine(source,lesson) {
+export function callStackStartLine(source,lesson,activity) {
   const lines=sourceLines(source),missing=callStackMissingSave(source,lesson);
   if(missing!==null)return missing;
   if(lesson.id==="stack-arguments-recursion"){
     const boundary=lines.indexOf("ninth_plus_first:");
     const reservations=lines.flatMap((line,i)=>i<boundary&&line==="addi sp,sp,-16"?[i+1]:[]);
     return reservations.length===1?reservations[0]:null;
+  }
+  const configured=lesson.chapterDrafts?.[activity]?.completeOutput&&lesson.chapterDrafts[activity].startBreakpoint?.instruction;
+  if(configured){
+    const needle=sourceLines(configured)[0],matches=lines.flatMap((line,i)=>line===needle?[i+1]:[]);
+    return matches.length===1?matches[0]:null;
   }
   const target=lines.includes("combine:")?"combine":lesson.id==="leaf-call"||lesson.id==="argument-return-convention"?"add_pair":"add_then_double";
   const matches=lines.flatMap((line,i)=>line==="jal ra,"+target?[i+1]:[]);
@@ -168,7 +173,12 @@ export function mountCallStack(root,lesson){
   };
   return view=>{
     root.hidden=view.context.id!==lesson.id;
-    const target=callStackStartLine(view.source??"",lesson);
+    const target=callStackStartLine(view.source??"",lesson,view.activity);
+    const completeOutput=Boolean(lesson.chapterDrafts?.[view.activity]?.completeOutput);
+    if(Object.values(lesson.chapterDrafts??{}).some(d=>d.completeOutput)){
+      const heading=document.getElementById("chapter-live-step-heading");
+      if(heading) heading.textContent=completeOutput&&view.badge==="Finished"&&!view.stale?"Program output":"Live machine step";
+    }
     const checkpoint=view.stale?null:view.build?.symbols?.find(s=>s.name==="inspect_result");
     const linked=!view.stale&&view.build?.disassembly?.find(i=>target!=null&&i.sourceLine-view.build.lineOffset===target);
     const startSelected=document.getElementById("chapter-start-breakpoint")?.checked;
@@ -176,8 +186,15 @@ export function mountCallStack(root,lesson){
     if(status)status.textContent=!startSelected||view.resultRun?checkpoint?"Linked inspect_result at "+hex(checkpoint.address)+".":"Build to resolve inspect_result.":linked?"Linked source line "+target+" at "+hex(linked.address)+".":target===null?"Expected call or save site absent/ambiguous; use actual Debugger selection.":"Build to resolve the current breakpoint.";
     const data=track(view);
     if(!data){
-      clear();renderLiveStepSummary();
-      set("callstack-status",view.stale?"Source changed. Start debugging again for current observations.":view.badge==="Finished"?"Program finished; live readings cleared.":view.badge==="Stopped"?"Stopped; live readings cleared.":view.badge==="Error"?"Execution or build error; no current pause. See diagnostics.":callStackMissingSave(view.source??"",lesson)!==null?"Start debugging the missing save; no result is promised before repair.":"Run to result or Start debugging to observe the current program.");
+      clear();
+      if(completeOutput&&!view.stale&&!view.busy&&view.badge==="Finished"&&view.build){
+        const output=view.output,bytes=new TextEncoder().encode(output).length;
+        renderLiveStepSummary({current:"Program finished · no live register readings",destination:"Actual stdout: "+JSON.stringify(output)+" · "+bytes+" UTF-8 bytes displayed"+(bytes?(output.endsWith("\n")?" · trailing LF":" · no trailing LF"):" · empty output")});
+        set("callstack-status","Program finished; live readings cleared. Actual output shown beside the editor and in Tools.");
+        return;
+      }
+      renderLiveStepSummary();
+      set("callstack-status",view.stale?"Source changed. Start debugging again for current observations.":view.badge==="Finished"?"Program finished; live readings cleared.":view.badge==="Stopped"?"Stopped; live readings cleared.":view.badge==="Error"?"Execution or build error; no current pause. See diagnostics.":callStackMissingSave(view.source??"",lesson)!==null?"Start debugging the missing save; no result is promised before repair.":completeOutput?"Build & Run to completion or Start debugging to observe the current program.":"Run to result or Start debugging to observe the current program.");
       return;
     }
     const {pc,state,ra,sp,slot,slot0,last,frame,saved,saved0,depth,pauseId,instruction,name}=data;
@@ -204,7 +221,7 @@ export function mountCallStack(root,lesson){
         derived="Derived from linked JAL: next sequential address "+hex(last.expectedLink)+" · decoded target "+hex(last.expectedTarget)+(last.ra===last.expectedLink&&last.to===last.expectedTarget?" (matches observed)":" (compare actual values)");
       }else if(last.kind==="return"){
         lastText="Last actual step: JALR return through ra";
-        destination="Actual next PC "+hex(last.to)+(last.name?" ("+last.name+")":"");
+        destination="Actual next PC "+hex(last.to)+(last.name?" ("+last.name+")":"")+(completeOutput&&reg(state,"a0")!==null?" · Actual a0 = "+signed(reg(state,"a0")):"");
         derived=last.expectedTarget===null?"Prior ra unavailable.":"Derived from prior observed ra: "+hex(last.expectedTarget)+(last.to===last.expectedTarget?" (matches actual next PC)":" (differs from actual next PC)");
       }else if(last.kind==="allocate"||last.kind==="release"){
         lastText="Last actual step: "+(last.kind==="allocate"?"Reserve 16 bytes":"Release 16 bytes");

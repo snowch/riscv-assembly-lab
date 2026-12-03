@@ -1,7 +1,7 @@
 // Copyright © 2026 Christopher Snow
 import { fillSource, selectedSource, openTools, openPlaygroundExample } from "./editor-helpers.js";
 import { test, expect } from "@playwright/test";
-const go = async (page, id = "addition") => {
+const go = async (page, id = "compare-values") => {
   await page.goto("/lessons/" + id + "/");
   await expect(page.locator("#run")).toBeEnabled();
   await openTools(page, "debugger");

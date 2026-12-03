@@ -344,7 +344,7 @@ export function createSourceEditor(
     search({ top: false }),
     highlightSelectionMatches(),
     syntaxHighlighting(highlighting),
-    languageSupport.of(language === "c" ? cpp() : assembly),
+    languageSupport.of(language === "c" ? cpp() : language==="linker" ? [] : assembly),
     language === "c" || !breakpoints ? lineNumbers() : breakpointGutter,
     keymap.of([
       ...searchKeymap,
@@ -386,7 +386,7 @@ export function createSourceEditor(
     }),
   ];
   const projectLanguageEffects=()=>[
-    languageSupport.reconfigure(activeLanguage==="ld"?[]:activeLanguage==="c"?cpp():assembly),
+    languageSupport.reconfigure(activeLanguage==="c"?cpp():activeLanguage==="linker"?[]:assembly),
     editorPresentation.reconfigure(EditorView.editorAttributes.of({class:`source-code-editor language-${activeLanguage}`})),
     sourceAttributes.reconfigure(EditorView.contentAttributes.of({...attributes,"aria-label":activeLabel})),
   ];
