@@ -1,0 +1,5 @@
+riscv32-pico-elf-gcc (g40a0c160a) 16.1.0
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+bca4d49413abc5d36b51a15c8188f8eddcf907705cfe5310bfa3d28c8b7356bf  /dev/shm/rv32-host-downloaded-firmware/lab.S
+9a6fc301774971969d1684ea95344e81ead8fba2689ba772e731f2ab089176e2  /dev/shm/rv32-host-downloaded-result/sum-check.elf
+Actual current lab.S: QEMU RV32 CPU-only six numerical/ABI cases PASS

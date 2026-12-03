@@ -459,5 +459,45 @@
       "failure": "Unexpected failure/timeout is reported with nonzero host exit status; do not interpret it as a successful check.",
       "scope": "Separate CPU-only sources/download; do not add to the five firmware files or link/flash checker binaries. No SDK USB/board transport or physical observations."
     }
+  },
+  "externalHostReference": {
+    "scope": "Optional 13.2 ordinary sum host workflow only; physical NOT PERFORMED. No browser RP2350 Run or build. The decimal follow-up remains a separate instructor-reviewed activity within this unit.",
+    "firmwareFiles": [
+      "main.c",
+      "lab.S",
+      "CMakeLists.txt",
+      "build.sh",
+      "acquire.sh"
+    ],
+    "checkerFiles": [
+      "run-rv32-sum.sh",
+      "rv32-sum-cases.c",
+      "rv32-test.S",
+      "rv32-test.ld"
+    ],
+    "prerequisites": "Linux x86_64 host, Bash, CMake 3.31.10, GNU Make, Git, curl, tar, unzip and coreutils. Acquire pinned SDK/toolchain/picotool once into an empty tools directory. The CPU-only check additionally needs QEMU system RV32 10.0.13.",
+    "setupCommands": [
+      "unzip rv32-sum-source.zip -d rv32-sum-current",
+      "cd rv32-sum-current",
+      "TOOLS=\"$PWD/../rv32-tools\"",
+      "bash acquire.sh \"$TOOLS\""
+    ],
+    "buildCommand": "bash build.sh \"$TOOLS/pico-sdk\" \"$TOOLS/toolchain\" \"$TOOLS/picotool\" \"$PWD/build-fresh\"",
+    "currentExportCommands": [
+      "sha256sum main.c lab.S CMakeLists.txt build.sh acquire.sh > current-source.sha256",
+      "tar -czf ../rv32-sum-current.tar.gz main.c lab.S CMakeLists.txt build.sh acquire.sh"
+    ],
+    "checkerCommand": "bash run-rv32-sum.sh \"$TOOLS/toolchain\" \"$QEMU_SYSTEM_RISCV32\" \"$NEW_CHECK_DIR\" \"$PROJECT_DIR/lab.S\"",
+    "recordedFirmware": {
+      "elf": "b62370a6660ca1be5ea58ac5827a49aab443948e99300cd3fed733eb5cb1cec6",
+      "uf2": "ad853a722c5ec653fcab182492a9c16087a8d4cc59229250def3157763f9399e",
+      "evidence": "https://github.com/snowch/riscv-assembly-lab/blob/0191d3e071f628ac04fe6ad6a5dc293551a878e6/docs/course-audit/chapter13-content-integration.md"
+    },
+    "recordedCPU": {
+      "labSHA256": "bca4d49413abc5d36b51a15c8188f8eddcf907705cfe5310bfa3d28c8b7356bf",
+      "elf": "9d566539cac2634da1db7e695eca2996d92bad83b6120667b1616a62e98f5d07",
+      "result": "Actual current lab.S: QEMU RV32 CPU-only six numerical/ABI cases PASS"
+    },
+    "physical": "NOT PERFORMED"
   }
 }

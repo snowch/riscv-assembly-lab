@@ -1,9 +1,10 @@
+import {rv32HostMarkup} from "./rv32-host-reference-markup.js";
 import { liveStepSummaryMarkup, openingStepDetailMarkup } from "../site/course/live-step-summary.js";
 import { branchReferenceMarkup } from "./branch-reference-markup.js";
 import { scratchMarkup, scratchPracticeMarkup, chapterSourceControls, numberObservationMarkup, numberPracticeMarkup, caseTable } from "./number-readings-markup.js";
 import { addReferenceMarkup, addEncodingMarkup } from "./add-reference-markup.js";
 // Copyright © 2026 Christopher Snow
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { loadLessons, MODULES, REFERENCES } from "./course-data.js";
 import { writeReference } from "./reference-data.js";
 import {
@@ -71,7 +72,17 @@ const chapterTwo = await Promise.all(["read-bits", "one-pattern-two-readings", "
     draft.starter = await readFile(new URL(draft.sourceFile,directory),"utf8");
   return lesson;
 }));
-const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo);
+// Optional local external host reference, never in the default catalogue.
+const localRv32=[];
+const rv32Dir=new URL("lessons/rv32-sum/",root),rv32Marker=new URL(".local-rv32-host-review",rv32Dir);
+if(process.argv.includes("--review-rv32-sum-host")){
+ const lesson=JSON.parse(await readFile(new URL("../content/chapter-13/rv32-sum.json",import.meta.url),"utf8"));
+ lesson.unit="13.2";localRv32.push(lesson);await mkdir(rv32Dir,{recursive:true});await writeFile(rv32Marker,"#114 local ordinary RV32 host reference\n");
+}else{
+ const marker=await readFile(rv32Marker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
+ if(marker==="#114 local ordinary RV32 host reference\n")await rm(rv32Dir,{recursive:true,force:true});
+}
+const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo,localRv32.map(l=>({...l,title:l.unit+" — "+l.title})));
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -400,6 +411,25 @@ const helloCommonPage = helloTemplate
 await writeFile(new URL("lessons/hello-world/index.html", root),
   helloCommonPage.replace("<!-- course-navigation -->", courseNavigation.navigation(openingLesson.id))
     .replace("<!-- lesson-navigation -->", courseNavigation.adjacent(openingLesson.id)));
+for(const lesson of localRv32){
+ const h=lesson.externalHostReference,p=lesson.projects.starter;
+ if(JSON.stringify(h.firmwareFiles)!==JSON.stringify(p.files)||JSON.stringify(p.files)!==JSON.stringify(p.exportFiles))throw new Error("RV32 source manifest mismatch");
+ const src=new URL("../content/chapter-13/"+p.folder+"/",import.meta.url),fixture=new URL("../tests/fixtures/chapter13/",import.meta.url);
+ const files=Object.fromEntries(await Promise.all(h.firmwareFiles.map(async n=>[n,await readFile(new URL(n,src),"utf8")])));
+ const checker=Object.fromEntries(await Promise.all(h.checkerFiles.map(async n=>[n,await readFile(new URL(n,fixture),"utf8")])));
+ for(const [folder,contents] of [["source",files],["checker",checker]]){
+  await mkdir(new URL(folder+"/",rv32Dir),{recursive:true});
+  for(const [name,source] of Object.entries(contents))await writeFile(new URL(folder+"/"+name,rv32Dir),source);
+ }
+ const notices=Object.fromEntries(await Promise.all(["GCC-GPL-3.txt","GCC-runtime-exception.txt","Newlib-LICENSE.txt","Pico-SDK-LICENSE.txt","Pico-printf-MIT.txt","Picotool-LICENSE.txt"].map(async n=>[n,await readFile(new URL("../firmware/pico2-led/licenses/"+n,import.meta.url),"utf8")])));
+ notices["LICENSE.txt"]=await readFile(new URL("../LICENSE",import.meta.url),"utf8");
+ for(const [name,contents] of [["rv32-sum-source.zip",files],["rv32-sum-checker.zip",checker],["license-notices.zip",notices]])await writeFile(new URL(name,rv32Dir),new Uint8Array(await sourceZip(contents).arrayBuffer()));
+ const body=rv32HostMarkup(lesson,files,checker,courseNavigation.navigation(lesson.id),courseNavigation.adjacent(lesson.id));
+ await writeFile(new URL("index.html",rv32Dir),document(lesson.unit+" — "+lesson.title,body,{
+  script:"../../course/rv32-host-reference-page.js",styles:["../../course/program-transfer.css","../../course/rv32-host-reference.css"],composition:true,
+  data:`<script type="application/json" id="lesson-data">${JSON.stringify({id:lesson.id,unit:lesson.unit,kind:"external-host",optional:true,physicalEvidence:"NOT PERFORMED"}).replaceAll("<","\\u003c")}</script>`
+ }));
+}
 const courseContents = courseNavigation.contents();
 const home = `<main id="main" class="course-home"><section class="intro home-hero"><div class="home-hero-copy"><h1>Learn <span class="architecture-name">RISC-V</span> assembly by running it.</h1><p>Run a complete RISC-V assembly program in xv6.</p><h2>Before you start</h2><p>You should know basic C, including variables, if statements, loops, functions and arrays. You can read small binary numbers using place values. No assembly, hexadecimal, two’s complement or pointers are assumed. <a href="https://snowch.github.io/bit-lab/">Bit Lab</a> offers an optional binary refresher.</p><a class="primary home-start" href="./lessons/${courseNavigation.catalogue[0].id}/">Start the course →</a></div><div class="home-hero-art"><img src="./assets/riscv-hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></div></section>${courseContents}<section class="course-introduction"><p><a href="./playground/">${escape(playgroundCopy.links.homeLabel)}</a> · ${escape(playgroundCopy.links.homeDescription)}</p><p>Optional guide: <a href="./using-the-workbench/">Using the workbench</a>.</p><h2>Registers hold bits. Instructions decide what they mean.</h2><p>Start with a complete program in Chapter 1. Predict a result, run or step the code, and inspect actual observations. Earlier course modules remain available and include fragment exercises with supplied entry and reporting code.</p><p>The target is 64-bit RISC-V with the RV64GC instruction set and the standard integer calling convention. Programs run as real xv6 user processes. RISC-V has no Arm condition flags; the arithmetic and branch lessons teach its own mechanisms.</p><p>An assembler turns assembly text into machine-code bytes. A linker joins those pieces and resolves their addresses to make an executable file. The GNU assembler and linker do that locally here. The C lessons add the pinned TinyCC compiler. Source drafts and completion marks stay in this browser; guest files are disposable. <a href="./NOTICE.md">Sources and runtime details</a>.</p></section></main>`;
 await writeFile(
