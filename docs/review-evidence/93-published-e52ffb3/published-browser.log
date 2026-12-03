@@ -1,0 +1,79 @@
+
+Running 8 tests using 1 worker
+
+[1A[2K(node:1440968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1440968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/8] [desktop] › tests/browser/published-vi-integrated.spec.js:188:1 › 6.8 exact visible edit/export/reimport rebuild and actual binary identity
+[1A[2K[desktop] › tests/browser/published-vi-integrated.spec.js:188:1 › 6.8 exact visible edit/export/reimport rebuild and actual binary identity
+VI_PUBLISHED {"commit":"e52ffb300c169a5a184581474775b1f81c344c99","id":"7dbb46cb150ff39a02da044956fe037f2a90169e07fc826b71370a3eeae05333","files":379}
+
+[1A[2KVI_INITIAL {"id":"rebuild-exported-source","width":1440,"height":1000,"overflow":0,"gap":0,"assemble":690.84375,"link":690.84375,"run":690.84375,"scroll":0}
+
+[1A[2KVI_ACTION {"label":"6.8 exercise","width":1440,"height":1000,"overflow":0,"gap":0,"resultBottom":969.4375,"resultTop":945.59375}
+
+[1A[2KVI_EVIDENCE_ZIP {"files":["start.s","calculate.c","add.s","user.ld","project-options.json","start.o","calculate.o","add.o","project.elf","build.json"],"source":[{"name":"start.s","sha256":"3fe83d4383d3279cdfe8f5aae83b6f4d03ca311bd20df083ebdbf94fb72d8de9"},{"name":"calculate.c","sha256":"c705af141c0960436182295685813f1eb4ed8abc411a72f7ddad0404762c1cfc"},{"name":"add.s","sha256":"74bd283b9b37eaf684fc06397cc3c523f7b53a29295c6c820cc4cae17d2c9c93"},{"name":"user.ld","sha256":"d6b9b10df1e355280199e68db16995b65f7745a7ea055f2d870cfdbacc376025"}],"objects":[{"name":"start.o","sha256":"938a7ec2800b2704e80ff782d81050ec60495171d47341bdbe4c7235fb4be77d"},{"name":"calculate.o","sha256":"d7c9e2f1b1a7d8c12c5d7e27fae3c48540797d9fa339861e55726dff68fc96d4"},{"name":"add.o","sha256":"fcf37396dc9ed6bd11845ebdc43395125657b2af9cad6e3cf3a08d8a3557e481"}],"elf":"dff60ed798eb4ea59f3d759e18c9acdfdffda7dc5846e75babc9ec25d09ce3a3","tools":[{"name":"GNU as","sha256":"42153e6788cfb8bd93353bd3d86a18ad7e7a9565e259784f42949a321963a2fb","pinnedIdentity":"GNU Binutils 2.46.0.20260210"},{"name":"GNU ld","sha256":"6f6931033fdbb4d4c19274e138d88fa7b89a3f65f5febd9e4597037385dc20fc","pinnedIdentity":"GNU Binutils 2.46.0.20260210"},{"name":"GNU objdump","sha256":"194b8229f7ca602626c35873107de001db1501d77eb46a42afc9ea8947f7d4cd","pinnedIdentity":"GNU Binutils 2.46.0.20260210"},{"name":"TinyCC","sha256":"047bba88a9c036598d8d3e7e76750736e8304dc9b8f0604f4e33ecc3b5217b0d","pinnedIdentity":"Pinned TinyCC source 8cffa69ed303d80206b7cb6e6e3737506243777c"}]}
+
+[1A[2KVI_68 {"objects":[{"name":"start.o","sha256":"938a7ec2800b2704e80ff782d81050ec60495171d47341bdbe4c7235fb4be77d"},{"name":"calculate.o","sha256":"d7c9e2f1b1a7d8c12c5d7e27fae3c48540797d9fa339861e55726dff68fc96d4"},{"name":"add.o","sha256":"fcf37396dc9ed6bd11845ebdc43395125657b2af9cad6e3cf3a08d8a3557e481"}],"source":[{"name":"start.s","sha256":"3fe83d4383d3279cdfe8f5aae83b6f4d03ca311bd20df083ebdbf94fb72d8de9"},{"name":"calculate.c","sha256":"c705af141c0960436182295685813f1eb4ed8abc411a72f7ddad0404762c1cfc"},{"name":"add.s","sha256":"74bd283b9b37eaf684fc06397cc3c523f7b53a29295c6c820cc4cae17d2c9c93"},{"name":"user.ld","sha256":"d6b9b10df1e355280199e68db16995b65f7745a7ea055f2d870cfdbacc376025"}],"options":{"march":"rv64gc","mabi":"lp64d","assemblerRelax":false,"linkerRelax":false,"linkerScript":"user.ld"},"elf":"dff60ed798eb4ea59f3d759e18c9acdfdffda7dc5846e75babc9ec25d09ce3a3"}
+
+[1A[2K[2/8] [desktop] › tests/browser/published-vi-integrated.spec.js:223:1 › 6.2 selected repair drafts teach doubling, separate triple teaches tripling
+[1A[2K[desktop] › tests/browser/published-vi-integrated.spec.js:223:1 › 6.2 selected repair drafts teach doubling, separate triple teaches tripling
+VI_PUBLISHED {"commit":"e52ffb300c169a5a184581474775b1f81c344c99","id":"7dbb46cb150ff39a02da044956fe037f2a90169e07fc826b71370a3eeae05333","files":379}
+
+[1A[2KVI_INITIAL {"id":"object-unresolved-symbols","width":1440,"height":1000,"overflow":0,"gap":0,"assemble":706.84375,"link":706.84375,"run":706.84375,"scroll":0}
+
+[1A[2K[3/8] [desktop] › tests/browser/published-vi-integrated.spec.js:254:1 › 6.4 source norelax activity teaches increment and actual eight-byte call
+[1A[2K[desktop] › tests/browser/published-vi-integrated.spec.js:254:1 › 6.4 source norelax activity teaches increment and actual eight-byte call
+VI_PUBLISHED {"commit":"e52ffb300c169a5a184581474775b1f81c344c99","id":"7dbb46cb150ff39a02da044956fe037f2a90169e07fc826b71370a3eeae05333","files":379}
+
+[1A[2KVI_INITIAL {"id":"linker-relaxation","width":1440,"height":1000,"overflow":0,"gap":0,"assemble":706.84375,"link":706.84375,"run":706.84375,"scroll":0}
+
+[1A[2K[4/8] [desktop] › tests/browser/published-vi-offline.spec.js:50:1 › VI explicit project persists files/options, builds and runs from saved immutable release offline
+[1A[2K[desktop] › tests/browser/published-vi-offline.spec.js:50:1 › VI explicit project persists files/options, builds and runs from saved immutable release offline
+VI_PUBLISHED {"commit":"e52ffb300c169a5a184581474775b1f81c344c99","id":"7dbb46cb150ff39a02da044956fe037f2a90169e07fc826b71370a3eeae05333","files":379}
+
+[1A[2KVI_PUBLISHED_OFFLINE {"commit":"e52ffb300c169a5a184581474775b1f81c344c99","release":"7dbb46cb150ff39a02da044956fe037f2a90169e07fc826b71370a3eeae05333","files":379,"sourceNames":["start.s","double.s","user.ld"],"capture":[{"name":"start.o","sha256":"30e0e68722e38381293e253d3cf492fa6ae625ac9313c3b3973821c1aab96b30"},{"name":"double.o","sha256":"d654e870f295bc546d790ef66c91a737c39334e4f0d0c3c111bf31f48f34ad5b"}],"linked":"51e859783c74d5c0473bb21a968db69069aeb33ae882e168bc40a5ba456967aa","relinked":"51e859783c74d5c0473bb21a968db69069aeb33ae882e168bc40a5ba456967aa","restoredOptions":{"march":"rv64gc","mabi":"lp64d","assemblerRelax":false,"linkerRelax":true,"linkerScript":"user.ld"},"result":"Actual s1 = 14 · sp matches actual entry","networkOffline":true,"serviceWorker":true}
+
+[1A[2K(node:1441405) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1441405) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[5/8] [phone] › tests/browser/published-vi-integrated.spec.js:188:1 › 6.8 exact visible edit/export/reimport rebuild and actual binary identity
+[1A[2K[phone] › tests/browser/published-vi-integrated.spec.js:188:1 › 6.8 exact visible edit/export/reimport rebuild and actual binary identity
+VI_PUBLISHED {"commit":"e52ffb300c169a5a184581474775b1f81c344c99","id":"7dbb46cb150ff39a02da044956fe037f2a90169e07fc826b71370a3eeae05333","files":379}
+
+[1A[2KVI_INITIAL {"id":"rebuild-exported-source","width":360,"height":800,"overflow":0,"gap":0,"assemble":681.71875,"link":725.71875,"run":725.71875,"scroll":0}
+
+[1A[2KVI_ACTION {"label":"6.8 exercise","width":360,"height":800,"overflow":0,"gap":0,"resultBottom":791.9375,"resultTop":744.25}
+
+[1A[2KVI_EVIDENCE_ZIP {"files":["start.s","calculate.c","add.s","user.ld","project-options.json","start.o","calculate.o","add.o","project.elf","build.json"],"source":[{"name":"start.s","sha256":"3fe83d4383d3279cdfe8f5aae83b6f4d03ca311bd20df083ebdbf94fb72d8de9"},{"name":"calculate.c","sha256":"c705af141c0960436182295685813f1eb4ed8abc411a72f7ddad0404762c1cfc"},{"name":"add.s","sha256":"74bd283b9b37eaf684fc06397cc3c523f7b53a29295c6c820cc4cae17d2c9c93"},{"name":"user.ld","sha256":"d6b9b10df1e355280199e68db16995b65f7745a7ea055f2d870cfdbacc376025"}],"objects":[{"name":"start.o","sha256":"938a7ec2800b2704e80ff782d81050ec60495171d47341bdbe4c7235fb4be77d"},{"name":"calculate.o","sha256":"d7c9e2f1b1a7d8c12c5d7e27fae3c48540797d9fa339861e55726dff68fc96d4"},{"name":"add.o","sha256":"fcf37396dc9ed6bd11845ebdc43395125657b2af9cad6e3cf3a08d8a3557e481"}],"elf":"dff60ed798eb4ea59f3d759e18c9acdfdffda7dc5846e75babc9ec25d09ce3a3","tools":[{"name":"GNU as","sha256":"42153e6788cfb8bd93353bd3d86a18ad7e7a9565e259784f42949a321963a2fb","pinnedIdentity":"GNU Binutils 2.46.0.20260210"},{"name":"GNU ld","sha256":"6f6931033fdbb4d4c19274e138d88fa7b89a3f65f5febd9e4597037385dc20fc","pinnedIdentity":"GNU Binutils 2.46.0.20260210"},{"name":"GNU objdump","sha256":"194b8229f7ca602626c35873107de001db1501d77eb46a42afc9ea8947f7d4cd","pinnedIdentity":"GNU Binutils 2.46.0.20260210"},{"name":"TinyCC","sha256":"047bba88a9c036598d8d3e7e76750736e8304dc9b8f0604f4e33ecc3b5217b0d","pinnedIdentity":"Pinned TinyCC source 8cffa69ed303d80206b7cb6e6e3737506243777c"}]}
+
+[1A[2KVI_68 {"objects":[{"name":"start.o","sha256":"938a7ec2800b2704e80ff782d81050ec60495171d47341bdbe4c7235fb4be77d"},{"name":"calculate.o","sha256":"d7c9e2f1b1a7d8c12c5d7e27fae3c48540797d9fa339861e55726dff68fc96d4"},{"name":"add.o","sha256":"fcf37396dc9ed6bd11845ebdc43395125657b2af9cad6e3cf3a08d8a3557e481"}],"source":[{"name":"start.s","sha256":"3fe83d4383d3279cdfe8f5aae83b6f4d03ca311bd20df083ebdbf94fb72d8de9"},{"name":"calculate.c","sha256":"c705af141c0960436182295685813f1eb4ed8abc411a72f7ddad0404762c1cfc"},{"name":"add.s","sha256":"74bd283b9b37eaf684fc06397cc3c523f7b53a29295c6c820cc4cae17d2c9c93"},{"name":"user.ld","sha256":"d6b9b10df1e355280199e68db16995b65f7745a7ea055f2d870cfdbacc376025"}],"options":{"march":"rv64gc","mabi":"lp64d","assemblerRelax":false,"linkerRelax":false,"linkerScript":"user.ld"},"elf":"dff60ed798eb4ea59f3d759e18c9acdfdffda7dc5846e75babc9ec25d09ce3a3"}
+
+[1A[2K[6/8] [phone] › tests/browser/published-vi-integrated.spec.js:223:1 › 6.2 selected repair drafts teach doubling, separate triple teaches tripling
+[1A[2K[phone] › tests/browser/published-vi-integrated.spec.js:223:1 › 6.2 selected repair drafts teach doubling, separate triple teaches tripling
+VI_PUBLISHED {"commit":"e52ffb300c169a5a184581474775b1f81c344c99","id":"7dbb46cb150ff39a02da044956fe037f2a90169e07fc826b71370a3eeae05333","files":379}
+
+[1A[2KVI_INITIAL {"id":"object-unresolved-symbols","width":360,"height":800,"overflow":0,"gap":0,"assemble":705.515625,"link":749.515625,"run":749.515625,"scroll":0}
+
+[1A[2K[7/8] [phone] › tests/browser/published-vi-integrated.spec.js:254:1 › 6.4 source norelax activity teaches increment and actual eight-byte call
+[1A[2K[phone] › tests/browser/published-vi-integrated.spec.js:254:1 › 6.4 source norelax activity teaches increment and actual eight-byte call
+VI_PUBLISHED {"commit":"e52ffb300c169a5a184581474775b1f81c344c99","id":"7dbb46cb150ff39a02da044956fe037f2a90169e07fc826b71370a3eeae05333","files":379}
+
+[1A[2KVI_INITIAL {"id":"linker-relaxation","width":360,"height":800,"overflow":0,"gap":0,"assemble":671.921875,"link":715.921875,"run":715.921875,"scroll":0}
+
+[1A[2K[8/8] [phone] › tests/browser/published-vi-offline.spec.js:50:1 › VI explicit project persists files/options, builds and runs from saved immutable release offline
+[1A[2K[phone] › tests/browser/published-vi-offline.spec.js:50:1 › VI explicit project persists files/options, builds and runs from saved immutable release offline
+VI_PUBLISHED {"commit":"e52ffb300c169a5a184581474775b1f81c344c99","id":"7dbb46cb150ff39a02da044956fe037f2a90169e07fc826b71370a3eeae05333","files":379}
+
+[1A[2K  1 skipped
+  7 passed (2.3m)
