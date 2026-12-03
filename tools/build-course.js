@@ -1,3 +1,4 @@
+import { externalLessonMarkup } from "./chapter9-external-markup.js";
 import { mixedWidthMarkup, mixedWidthIntroMarkup } from "../site/course/mixed-width-observation.js";
 import { pipelineMarkup, purePerformanceMarkup, tracePerformanceMarkup, traceCaptureMarkup } from "./performance-reference-markup.js";
 import { trapReferenceMarkup } from "../site/course/trap-reference.js";
@@ -428,7 +429,7 @@ if(process.argv.includes("--review-trap")){
 }
 const localChapterNine=[];
 const mixedDir=new URL("lessons/compressed-mixed-width/",root),mixedMarker=new URL(".local-mixed-width-review",mixedDir);
-if(process.argv.includes("--review-mixed-width")){
+if(process.argv.includes("--review-mixed-width")||process.argv.includes("--review-chapter-nine-external")){
  const directory=new URL("../content/chapter-9/",import.meta.url);
  const lesson=JSON.parse(await readFile(new URL("compressed-mixed-width.json",directory),"utf8"));
  lesson.starter=await readFile(new URL("compressed-mixed-width.s",directory),"utf8");
@@ -446,6 +447,42 @@ if(process.argv.includes("--review-mixed-width")){
 }else{
  const old=await readFile(mixedMarker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
  if(old==="#101 local 9.1 review only\n")await rm(mixedDir,{recursive:true,force:true});
+}
+const externalIXIds=["zbb-bit-operations","vector-length","vector-load-add-store","vector-mask-strip-mining","scalar-vector-add"];
+const externalIXPreview=process.argv.includes("--review-chapter-nine-external");
+const externalIXSource=new URL("../content/chapter-9/",import.meta.url);
+const externalIXObservations=externalIXPreview?JSON.parse(await readFile(new URL("external-observations.json",externalIXSource),"utf8")):null;
+for(const [index,id] of externalIXIds.entries()){
+ const dir=new URL("lessons/"+id+"/",root),marker=new URL(".local-external-ix-review",dir);
+ if(!externalIXPreview){
+  const old=await readFile(marker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
+  if(old==="#101 external IX local reference only\n")await rm(dir,{recursive:true,force:true});
+  continue;
+ }
+ const lesson=JSON.parse(await readFile(new URL(id+".json",externalIXSource),"utf8"));
+ lesson.unit="9."+(index+2);lesson.externalOnly=true;
+ lesson.externalMarch=index===0?"rv64gc_zbb":"rv64gcv";
+ lesson.externalCpu=index===0?"rv64,zbb=true":"rv64,v=true,vlen=128,elen=64,vext_spec=v1.0";
+ lesson.externalInspect=[
+  ["info registers t0 t1 s0 s1 s2 s3"],["info registers t0 t1 t2 t3 t4"],
+  ["info registers t1","x/4dw &a","x/4dw &b","x/4dw &out","x/4xw &out","x/1xw &guard"],
+  ["info registers a0 a1 t0","p/d $a0-(long)&values","x/11dw &values","x/1xw &guard"],
+  ["info registers a3","x/11dw &scalar_out","x/11dw &vector_out","x/1xw &guard_scalar","x/1xw &guard_vector"]
+ ][index];
+ lesson.externalDrafts={explore:{title:index===4?"Your arithmetic repair":"Example",source:await readFile(new URL(lesson.externalSource,externalIXSource),"utf8"),task:index===4?"Repair the ordinary vector arithmetic in your current source before running externally.":lesson.firstRun}};
+ for(const [key,draft] of Object.entries(lesson.chapterDrafts)){
+  // The existing pointer-scale repair variant is held, not exposed as an
+  // executable/downloadable external draft until an approved safe activity.
+  if(id==="vector-mask-strip-mining"&&key==="exercise")continue;
+  if(!draft.externalSource&&key!=="blank")continue;
+  lesson.externalDrafts[key]={title:draft.title,source:await readFile(new URL(draft.externalSource??draft.sourceFile,externalIXSource),"utf8"),task:draft.task};
+ }
+ if(id==="vector-mask-strip-mining"){
+  lesson.experiment.task="Use the valid allocated array and exact element count; compare fresh n=0,1,5,11,17. For n=17 extend the buffer to 17 words explicitly. The pointer-repair and direct tail-state activities remain independently gated.";
+ }
+ if(id==="scalar-vector-add")lesson.externalReferenceAttempt="reference";
+ localChapterNine.push(lesson);
+ await mkdir(dir,{recursive:true});await writeFile(marker,"#101 external IX local reference only\n");
 }
 const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve, localChapterNine);
 const counterWrapCopy = JSON.parse(
@@ -817,7 +854,7 @@ for(const lesson of chapterSeven){
  }));
  if(program)await writeFile(new URL("lesson.s",dir),lesson.starter);
 }
-for(const lesson of localChapterNine){
+for(const lesson of localChapterNine.filter(lesson=>!lesson.externalOnly)){
  const actual=workbenchMarkup(lesson,{identity:toolCopy.identity,feedback:toolCopy.lessonFeedback,
   liveSummary:liveStepSummaryMarkup("mixed-width"),overview:mixedWidthMarkup()});
  const body=`<div class="course-layout"><main id="main" class="machine-lesson">${courseNavigation.navigation(lesson.id)}
@@ -835,6 +872,20 @@ for(const lesson of localChapterNine){
  styles:["../../course/machine-state.css","../../course/number-readings.css","../../course/reference-workbench.css","../../course/mixed-width-observation.css"],
  data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`}));
  await writeFile(new URL("lesson.s",mixedDir),lesson.starter);
+}
+for(const lesson of localChapterNine.filter(lesson=>lesson.externalOnly)){
+ const dir=new URL("lessons/"+lesson.id+"/",root);
+ const body=`<div class="course-layout"><main id="main" class="machine-lesson external-isa-lesson">${courseNavigation.navigation(lesson.id)}
+ <div class="intro"><h1>${escape(lesson.title)}</h1></div>
+ ${externalLessonMarkup(lesson,externalIXObservations)}
+ <section class="next-step" aria-label="Explanation"><div><h2>How it works</h2>${paragraphs(lesson.before)}</div></section>
+ <details id="lesson-references" class="explanation resource-row"><summary>References</summary><ul>${lesson.referenceVersions.map(r=>`<li><a href="${escape(r.url)}">${escape(r.title)}</a></li>`).join("")}</ul></details>
+ <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${courseNavigation.adjacent(lesson.id)}</main></div>`;
+ await writeFile(new URL("index.html",dir),document(lesson.title,body,{composition:true,script:"../../course/external-isa-reference.js",
+ styles:["../../course/external-isa-reference.css"],
+ data:`<script type="application/json" id="external-lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`}));
+ // Expose the same canonical complete Linux starter as the default source.
+ await writeFile(new URL("lesson.s",dir),lesson.externalDrafts.explore.source);
 }
 const courseContents = courseNavigation.contents();
 const home = `<main id="main" class="course-home"><section class="intro home-hero"><div class="home-hero-copy"><h1>Learn <span class="architecture-name">RISC-V</span> assembly by running it.</h1><p>Run a complete RISC-V assembly program in xv6.</p><h2>Before you start</h2><p>You should know basic C, including variables, if statements, loops, functions and arrays. You can read small binary numbers using place values. No assembly, hexadecimal, two’s complement or pointers are assumed. <a href="https://snowch.github.io/bit-lab/">Bit Lab</a> offers an optional binary refresher.</p><a class="primary home-start" href="./lessons/${courseNavigation.catalogue[0].id}/">Start the course →</a></div><div class="home-hero-art"><img src="./assets/riscv-hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></div></section>${courseContents}<section class="course-introduction"><p><a href="./playground/">${escape(playgroundCopy.links.homeLabel)}</a> · ${escape(playgroundCopy.links.homeDescription)}</p><p>Optional guide: <a href="./using-the-workbench/">Using the workbench</a>.</p><h2>Registers hold bits. Instructions decide what they mean.</h2><p>Start with a complete program in Chapter 1. Predict a result, run or step the code, and inspect actual observations. Earlier course modules remain available and include fragment exercises with supplied entry and reporting code.</p><p>The target is 64-bit RISC-V with the RV64GC instruction set and the standard integer calling convention. Programs run as real xv6 user processes. RISC-V has no Arm condition flags; the arithmetic and branch lessons teach its own mechanisms.</p><p>An assembler turns assembly text into machine-code bytes. A linker joins those pieces and resolves their addresses to make an executable file. The GNU assembler and linker do that locally here. The C lessons add the pinned TinyCC compiler. Source drafts and completion marks stay in this browser; guest files are disposable. <a href="./NOTICE.md">Sources and runtime details</a>.</p></section></main>`;
