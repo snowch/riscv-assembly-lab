@@ -1,3 +1,4 @@
+import { tlbMarkup } from "../site/course/tlb-reference.js";
 import { elfStackMarkup } from "../site/course/elf-stack-observation.js";
 import { asciiOutputMarkup } from "../site/course/ascii-output.js";
 import { liveStepSummaryMarkup } from "../site/course/live-step-summary.js";
@@ -110,7 +111,30 @@ if(process.argv.includes("--review-elf-stack")){
  const marker=await readFile(elfMarker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
  if(marker==="#107 local ordinary ELF/stack reference\n")await rm(elfDir,{recursive:true,force:true});
 }
-const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo,localAscii);
+// Local-only pure 11.8. Copy the independently accepted module bytes unchanged.
+const localTlb=[];
+const tlbDir=new URL("lessons/tlb-sfence/",root),tlbMarker=new URL(".local-tlb-review",tlbDir);
+if(process.argv.includes("--review-tlb")){
+ const src=new URL("../content/chapter-11/",import.meta.url),lesson=JSON.parse(await readFile(new URL("tlb-sfence.json",src),"utf8"));
+ lesson.unit="11.8";lesson.title="11.8 — "+lesson.title;
+ localTlb.push(lesson);await mkdir(tlbDir,{recursive:true});await writeFile(tlbMarker,"#107 local pure translation-cache reference\n");
+ await writeFile(new URL("tlb-model.js",tlbDir),await readFile(new URL(lesson.model.implementation,src)));
+ await writeFile(new URL("model-page.js",tlbDir),`import {createTlbTimeline} from "./tlb-model.js";
+import {mountTlbReference} from "../../course/tlb-reference.js";
+import {setupTheme,renderCompletion,completion,setComplete} from "../../course/home.js";
+import {setupCourseNavigation} from "../../course/navigation.js";
+setupTheme();setupCourseNavigation();renderCompletion();
+const lesson=JSON.parse(document.getElementById("lesson-data").textContent);
+const done=document.getElementById("lesson-complete");
+done.checked=completion().includes(lesson.id);
+done.addEventListener("change",()=>{setComplete(lesson.id,done.checked);renderCompletion();});
+mountTlbReference(document.getElementById("tlb-model"),createTlbTimeline,lesson.model);
+`);
+}else{
+ const marker=await readFile(tlbMarker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
+ if(marker==="#107 local pure translation-cache reference\n")await rm(tlbDir,{recursive:true,force:true});
+}
+const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo,[...localAscii,...localTlb].sort((a,b)=>Number(a.unit)-Number(b.unit)));
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -412,6 +436,19 @@ const helloTemplate = await readFile(new URL("../content/opening/hello-world.htm
 await writeFile(new URL("lessons/hello-world/index.html", root),
   helloTemplate.replace("<!-- course-navigation -->", courseNavigation.navigation(openingLesson.id))
     .replace("<!-- lesson-navigation -->", courseNavigation.adjacent(openingLesson.id)));
+for(const lesson of localTlb){
+ const body=`<div class="course-layout"><main id="main" class="machine-lesson tlb-lesson">${courseNavigation.navigation(lesson.id)}
+ <div class="intro"><h1>${escape(lesson.title)}</h1></div>
+ <p class="tlb-context">A TLB caches page translations. Two entries for 4 KiB pages, least-recently-used (LRU). Model counters, not hardware measurements.</p>
+ ${tlbMarkup(lesson)}
+ <details class="explanation"><summary>What the model means</summary><p>TLB means translation lookaside buffer. This fully associative model can hold any two of its fixed translations. A hit becomes newest; a full miss replaces the oldest.</p>${paragraphs(lesson.before)}<p>${inline(lesson.experiment.task)}</p><p>${inline(lesson.experiment.hint)}</p><ul>${lesson.referenceVersions.map(ref=>`<li><a href="${escape(ref.url)}">${escape(ref.title)}</a></li>`).join("")}</ul></details>
+ <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>
+ ${courseNavigation.adjacent(lesson.id)}</main></div>`;
+ await writeFile(new URL("index.html",tlbDir),document(lesson.title,body,{
+  asciiComposition:true,script:"./model-page.js",styles:["../../course/reference-composition.css","../../course/tlb-reference.css"],
+  data:`<script type="application/json" id="lesson-data">${JSON.stringify({id:lesson.id,model:lesson.model}).replaceAll("<","\\u003c")}</script>`
+ }));
+}
 const courseContents = courseNavigation.contents();
 const home = `<main id="main" class="course-home"><section class="intro home-hero"><div class="home-hero-copy"><h1>Learn <span class="architecture-name">RISC-V</span> assembly by running it.</h1><p>Run a complete RISC-V assembly program in xv6.</p><h2>Before you start</h2><p>You should know basic C, including variables, if statements, loops, functions and arrays. You can read small binary numbers using place values. No assembly, hexadecimal, two’s complement or pointers are assumed. <a href="https://snowch.github.io/bit-lab/">Bit Lab</a> offers an optional binary refresher.</p><a class="primary home-start" href="./lessons/${courseNavigation.catalogue[0].id}/">Start the course →</a></div><div class="home-hero-art"><img src="./assets/riscv-hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></div></section>${courseContents}<section class="course-introduction"><p><a href="./playground/">${escape(playgroundCopy.links.homeLabel)}</a> · ${escape(playgroundCopy.links.homeDescription)}</p><p>Optional guide: <a href="./using-the-workbench/">Using the workbench</a>.</p><h2>Registers hold bits. Instructions decide what they mean.</h2><p>Start with a complete program in Chapter 1. Predict a result, run or step the code, and inspect actual observations. Earlier course modules remain available and include fragment exercises with supplied entry and reporting code.</p><p>The target is 64-bit RISC-V with the RV64GC instruction set and the standard integer calling convention. Programs run as real xv6 user processes. RISC-V has no Arm condition flags; the arithmetic and branch lessons teach its own mechanisms.</p><p>An assembler turns assembly text into machine-code bytes. A linker joins those pieces and resolves their addresses to make an executable file. The GNU assembler and linker do that locally here. The C lessons add the pinned TinyCC compiler. Source drafts and completion marks stay in this browser; guest files are disposable. <a href="./NOTICE.md">Sources and runtime details</a>.</p></section></main>`;
 await writeFile(
