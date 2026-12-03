@@ -26,34 +26,12 @@ _start:
     la s5,lock
     li s6,COUNT
     li t6,1
-    .if MODE == 0
-      ld t2,0(s1)
-      addi t2,t2,1
-      fence rw,w
-      sw t6,0(s2)
-wait_ready:
-      lw t3,0(s4)
-      beqz t3,wait_ready
-      fence r,rw
-      sd t2,0(s1)
-    .else
 loop:
       beqz s6,complete
-      .if MODE == 1
         # TODO: perform an indivisible increment
         nop
-      .else
-acquire:
-        amoswap.w.aq t3,t6,(s5)
-        bnez t3,acquire
-        ld t2,0(s1)
-        addi t2,t2,1
-        sd t2,0(s1)
-        amoswap.w.rl zero,zero,(s5)
-      .endif
       addi s6,s6,-1
       j loop
-    .endif
 complete:
     fence rw,w
     sw t6,0(s3)
