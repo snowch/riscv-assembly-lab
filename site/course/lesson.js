@@ -1,3 +1,4 @@
+import { mountElfStack } from "./elf-stack-observation.js";
 import { mountAsciiOutput } from "./ascii-output.js";
 import { mountBranchReference } from "./branch-observation.js";
 // Copyright © 2026 Christopher Snow
@@ -54,6 +55,7 @@ const programStructure = lesson.id === "program-structure";
 const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
 const branchObserver = lesson.branchReference ? mountBranchReference(document.getElementById("number-observation"), lesson) : null;
 const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
+const elfStackObserver=lesson.elfStackReference?mountElfStack():null;
 const asciiObserver=lesson.asciiReference?mountAsciiOutput():null;
 const controller = createWorkbench(lesson, {
   messages: independentProgram ? {
@@ -67,7 +69,8 @@ const controller = createWorkbench(lesson, {
     if (instructionLesson) renderSourceInstructions(view, lesson.id);
     if (programStructure) renderProgramStructure(view);
     renderAdd?.(view);
-    if(asciiObserver)asciiObserver(view);
+    if(elfStackObserver)elfStackObserver(view);
+    else if(asciiObserver)asciiObserver(view);
     else if (branchObserver) branchObserver(view);
     else if (arithmeticObserver) arithmeticObserver(view);
     else if (lesson.numberReadings) renderNumberObservation(document.getElementById("number-observation"),view,lesson);
@@ -85,5 +88,5 @@ layout.bindWorkspaceClose(controller.closeWorkspace);
 manager = mountProjects(projectConfig, { layout, controller, lesson });
 
 if (lesson.module === "debugging") layout.select("debugger");
-else if (requiredMemory&&!lesson.asciiReference) layout.select("memory");
-if(lesson.asciiReference)layout.setToolsOpen(false);
+else if (requiredMemory&&!lesson.asciiReference&&!lesson.elfStackReference) layout.select("memory");
+if(lesson.asciiReference||lesson.elfStackReference)layout.setToolsOpen(false);

@@ -27,7 +27,7 @@ let vm,
   watches = [],
   pendingStep = null,
   startAtBreakpoint = false;
-let asciiRunRevision=null,asciiOutputSampler=null;
+let asciiRunRevision=null,asciiOutputSampler=null,elfStackSampler=null,elfStackIdentity=null;
 const decoder = new TextDecoder();
 const text = (value) =>
   "0x" + BigInt.asUintN(64, BigInt(value)).toString(16).padStart(16, "0");
@@ -103,6 +103,7 @@ function snapshot(when, trace = null) {
   );
   if (initialSp === null) initialSp = registers.sp;
   const detail = inspection.inspectionState(vm, built, watches);
+  const elfStack=elfStackSampler?.({lesson,binding:built.elfStackBinding,registers,entry:{pc:initialPc,sp:initialSp},pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,identity:elfStackIdentity,observe:(address,count)=>inspection.observedBytes(vm,address,count)});
   const asciiOutput=asciiOutputSampler?.({lesson,binding:built.asciiOutputBinding,registers,pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,observe:(address,count)=>inspection.observedBytes(vm,address,count)});
   const address =
     lesson.memory === "stack" ? vm.read_register(2) : BigInt(built.data);
@@ -125,6 +126,7 @@ function snapshot(when, trace = null) {
       ...(lesson.id === "program-structure" && Number.isSafeInteger(built.messageAddress) && Number.isSafeInteger(built.messageLength) && built.messageLength >= 0 ? { message: { address: text(built.messageAddress), length: built.messageLength, bytes: inspection.observedBytes(vm, BigInt(built.messageAddress), Math.min(built.messageLength, 64)) } } : {}),
       ...detail,
       ...(asciiOutput?{asciiOutput}:{}),
+      ...(elfStack?{elfStack}:{}),
     },
     pc: text(vm.read_pc()),
     pauseId,
@@ -351,6 +353,10 @@ onmessage = async ({ data }) => {
       asciiRunRevision=data.asciiRunRevision;
       asciiOutputSampler=(await import("./ascii-output.js")).sampleAsciiOutput;
     }
+    if(lesson.id==="elf-load-stack"&&lesson.elfStackReference){
+      asciiRunRevision=data.asciiRunRevision;
+      elfStackSampler=(await import("./elf-stack-observation.js")).sampleElfStack;
+    }
     breakpointSelection = data.breakpoints ?? {};
     watches = Array.isArray(data.watches) ? data.watches.slice(0, 8) : [];
     startAtBreakpoint = !!data.startAtBreakpoint;
@@ -442,9 +448,13 @@ onmessage = async ({ data }) => {
       breakpointSelection,
     );
     if(data.requiredResult && selectedBreakpoints.length!==1)throw new Error("No unique linked inspect_result instruction. Restore or repair the result label, then Run to result again.");
+    if(elfStackSampler){
+      const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
+      elfStackIdentity={source:await sha(new TextEncoder().encode(data.source)),elf:await sha(built.elf)};
+    }
     send("built", {
       bytes: built.elf.length,
-      ...(bareMetal || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
+      ...(bareMetal || lesson.elfStackReference || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
       objectBytes: built.objectBytes,
       elfMetadata: built.elfMetadata,
       diagnostics: built.diagnostics,
@@ -461,6 +471,7 @@ onmessage = async ({ data }) => {
       data: built.data,
       hasDataSymbol: built.hasDataSymbol,
       ...(built.asciiOutputBinding?{asciiOutputBinding:built.asciiOutputBinding}:{}),
+      ...(built.elfStackBinding?{elfStackBinding:built.elfStackBinding,elfStackIdentity}:{}),
     });
     await runtime.default({
       module_or_path: assets.modules.runtime,

@@ -3,6 +3,7 @@ import { buildProgram } from "../build.js";
 import { compileObject } from "./compiler.js";
 import { makeProgram } from "./model.js";
 import { readElf } from "./elf.js";
+import { linkedElfStack } from "./elf-stack-observation.js";
 import { linkedAsciiOutput } from "./ascii-output.js";
 import { independentProgramId } from "./independent-program.js";
 export async function buildLesson(
@@ -45,8 +46,10 @@ export async function buildLesson(
     throw new Error("Define park on an instruction after startup, where the hart can wait.");
   const segments=readSegments(built.elf);
   const asciiOutputBinding=linkedAsciiOutput(lesson,elf,segments);
+  const elfStackBinding=linkedElfStack(lesson,elf,segments);
   return {
     ...(asciiOutputBinding?{asciiOutputBinding}:{}),
+    ...(elfStackBinding?{elfStackBinding}:{}),
     park,
     ...built,
     diagnostics: [...compilerDiagnostics, built.diagnostics]
