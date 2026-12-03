@@ -36,6 +36,7 @@ async function finish(p,expected,tag,geo=false){
  await id(p,"continue").click();await wait(p,"Finished");await p.waitForFunction(()=>!document.querySelector("#boot-park").hidden,null,{timeout:60000});
  assert.equal(await id(p,"project-uart").textContent(),expected);assert.match(await id(p,"baremetal-result").textContent(),new RegExp("Actual final UART: "+expected.length+" bytes"));assert.equal(await id(p,"boot-registers").isHidden(),true);
  assert.match(await id(p,"boot-park").textContent(),/Actual park .* bounded 1000 cycles, not physical timing or OS exit/);
+ assert.equal(await id(p,"project-assemble").isHidden(),true);assert.equal(await id(p,"project-link").isHidden(),true);
  console.log("FINAL",tag,JSON.stringify(expected),await id(p,"boot-park").textContent());if(geo)await geometry(p,"final-"+tag);
 }
 const clear=async p=>{assert.equal(await id(p,"project-uart").isHidden(),true);assert.equal(await id(p,"chapter-live-step").isHidden(),true)};

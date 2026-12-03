@@ -981,7 +981,7 @@ export function createWorkbench(
       $("diagnostic-lines").append(el);
     }
     $("diagnostics").open = error || !!message;
-    if (error || (message&&!lesson.hartPairReference)) workbench.inspect("diagnostics");
+    if (error || (message&&!lesson.hartPairReference&&!lesson.typedBootReference)) workbench.inspect("diagnostics");
     $("diagnostics-summary").textContent = error
       ? "Check messages"
       : message
