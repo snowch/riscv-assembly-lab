@@ -1,0 +1,18 @@
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:33:19] "GET / HTTP/1.1" 200 -
+
+
+Running 1 test using 1 worker
+
+[1A[2K(node:1355290) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1355290) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/1] [desktop] › tests/browser/chapter5-project-reference.spec.js:86:1 › saved immutable release offline project file drafts and real execution
+[1A[2K[desktop] › tests/browser/chapter5-project-reference.spec.js:86:1 › saved immutable release offline project file drafts and real execution
+PROJECT_OFFLINE {"geometry":{"gap":0,"feedback":0,"overflow":0,"primaryCount":1,"visible":220,"destTop":844.015625,"destBottom":867.859375,"height":1000,"header":53},"result":"Actual s1 = -4 · sp matches actual entry","pc":"Paused at inspect_result · 0x0000000000010014"}
+
+[1A[2K  1 passed (14.8s)

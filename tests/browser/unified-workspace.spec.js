@@ -6,7 +6,7 @@ test("custom lesson setup explains its project copy and preserves unapplied fiel
   page,
 }) => {
   test.setTimeout(90000);
-  await page.goto("/lessons/addition/");
+  await page.goto("/lessons/addition-wraps/");
   await expect(page.locator("#run")).toBeEnabled();
   await fillSource(page, "add t2, t0, t1");
   await tools(page, "setup");
@@ -60,7 +60,7 @@ test("one editor retains lesson drafts and exercise case when projects use real 
   test.setTimeout(150000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/lessons/addition/");
+  await page.goto("/lessons/addition-wraps/");
   await expect(page.locator("#run")).toBeEnabled();
   await expect(page.locator("#workspace-tools-dock")).toBeHidden();
   await fillSource(page, "li t0, 19\nli t1, 23\nadd t2, t0, t1");
@@ -123,7 +123,7 @@ test("all advanced views share the editor; original and edited memory results co
   test.setTimeout(120000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/lessons/addition/");
+  await page.goto("/lessons/addition-wraps/");
   await expect(page.locator("#run")).toBeEnabled();
   const source = await page.locator("#source").inputValue();
   for (const tab of [

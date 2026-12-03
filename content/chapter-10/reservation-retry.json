@@ -1,0 +1,142 @@
+{
+  "id": "reservation-retry",
+  "module": "chapter-10",
+  "title": "Reservation and retry",
+  "summary": "Trace actual LR/SC reservation/status and retry under contention.",
+  "before": [
+    "LR reads the word and records a reservation. SC attempts a store; zero means success, nonzero means failure. A failed SC does not write the word. Retry using a fresh LR."
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V unprivileged ISA 20240411 (A v2.1, Zifencei v2.0, RVWMO v2.0)",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    },
+    {
+      "title": "RISC-V privileged ISA",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    }
+  ],
+  "experiment": {
+    "task": "Use single-hart success and bounded two-hart fresh counts. Separate barrier diagnostic demonstrates H1 interfering store between H0 LR and SC; verify actual nonzero and preserved distinct value, not promise exact failure code.",
+    "hint": "The long diagnostic LR/SC sequence is unconstrained; constrained retry loop is separate."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": false,
+  "observe": [
+    "s0",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "result": "t4",
+  "firstRun": "At actual qualified target inspect LR/SC status and old/new bytes, then bounded completion.",
+  "firstObservation": "Expected counter initial+2*COUNT mod2^64; actual retry count/status only from captured execution.",
+  "projects": {
+    "a": {
+      "folder": "reservation-retry",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 2,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "-T lab.ld --no-relax",
+        "command": "qemu-system-riscv64 -machine virt -smp 2 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234"
+      },
+      "gate": "Selected bounded ordinary hart reference; current exact integrated runtime/UX and independent chapter review/publication gates required."
+    },
+    "single": {
+      "folder": "reservation-retry",
+      "entry": "lesson-single-hart.s",
+      "files": [
+        "lesson-single-hart.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson-single-hart.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 1,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "-T lab.ld --no-relax",
+        "command": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234"
+      },
+      "gate": "Selected bounded ordinary hart reference; current exact integrated runtime/UX and independent chapter review/publication gates required."
+    },
+    "failure": {
+      "folder": "reservation-retry",
+      "entry": "lesson-failure-diagnostic.s",
+      "files": [
+        "lesson-failure-diagnostic.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson-failure-diagnostic.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 2,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "-T lab.ld --no-relax",
+        "command": "qemu-system-riscv64 -machine virt -smp 2 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234"
+      },
+      "gate": "Selected bounded ordinary hart reference; current exact integrated runtime/UX and independent chapter review/publication gates required."
+    }
+  },
+  "integrationGate": "Selected bounded ordinary hart reference; current exact integrated runtime/UX and independent chapter review/publication gates required.",
+  "caseColumns": [
+    "Count",
+    "Initial",
+    "Expected counter"
+  ],
+  "cases": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      2
+    ],
+    [
+      5,
+      0,
+      10
+    ],
+    [
+      17,
+      0,
+      34
+    ],
+    [
+      3,
+      7,
+      13
+    ],
+    [
+      1,
+      -1,
+      1
+    ]
+  ],
+  "bounds": "COUNT 0..1000; actual timeout is failure."
+}

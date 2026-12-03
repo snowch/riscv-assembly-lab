@@ -1,0 +1,20 @@
+
+Running 2 tests using 2 workers
+(node:1599069) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1599070) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1599069) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1599070) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+EXTERNAL_GEOMETRY {"width":1440,"height":1000,"scrollY":0,"overflow":0,"editor":{"t":313.78125,"b":673.78125,"h":360},"action":{"t":682.421875,"b":731.15625,"h":48.734375},"first":{"t":450.78125,"b":474.78125,"h":24},"second":{"t":474.78125,"b":498.78125,"h":24},"pitch":24,"font":16,"ordered":true}
+INITIAL {"width":1440,"height":1000,"overflow":0,"editor":{"top":287.84375,"bottom":647.84375,"height":360},"toolbar":{"top":647.84375,"bottom":728.734375,"height":80.890625},"action":{"top":656.84375,"bottom":696.84375,"height":40},"reading":{"top":0,"bottom":0,"height":0},"next":{"top":0,"bottom":0,"height":0},"last":{"top":0,"bottom":0,"height":0},"window":{"top":0,"bottom":0,"height":0},"folds":0}
+MODEL_GEOMETRY {"height":1000,"controls":131.921875,"range":167.796875,"slots":212.75}
+ENTRY 65536 [ 2, 4, 2 ]
+ACTUAL_STEP 7 65538
+ACTUAL_STEP 12 65542
+ACTUAL_STEP 10 65544
+RESULT {"width":1440,"height":1000,"overflow":0,"editor":{"top":287.84375,"bottom":647.84375,"height":360},"toolbar":{"top":647.84375,"bottom":728.734375,"height":80.890625},"action":{"top":656.84375,"bottom":696.84375,"height":40},"reading":{"top":858.328125,"bottom":882.171875,"height":23.84375},"next":{"top":774.765625,"bottom":798.609375,"height":23.84375},"last":{"top":831.4375,"bottom":855.28125,"height":23.84375},"window":{"top":310.203125,"bottom":516.9375,"height":206.734375},"folds":0}
+·
+  2 passed (8.5s)

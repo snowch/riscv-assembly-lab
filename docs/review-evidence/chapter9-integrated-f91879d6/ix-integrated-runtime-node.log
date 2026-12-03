@@ -1,0 +1,21 @@
+✔ 8.1 production decoder agrees with independent authored fixture for every worked/fresh pattern (22.582592ms)
+✔ 8.2 production binary64 decoder keeps all bits and decimal approximation uses exact dyadic arithmetic (5.307461ms)
+✔ 8.2 production exact midpoint arithmetic matches every independent mode and authored midpoint/fresh case (10.601122ms)
+✔ 9.1 actual mixed-width PC, source breakpoint boundaries and fresh outputs (13370.75115ms)
+✔ 9.1 actual invalid compressed immediate diagnostic and full-width repaired path (3909.250276ms)
+✔ only the current direct pause with matching build identity supplies FP data (6.486428ms)
+✔ actual raw format has exact derived readings and requires valid boxing (1.025184ms)
+✔ actual bytes require current named, linked and present observed range (1.273782ms)
+✔ compact teaching feedback preserves distinct actual FP and accrued flag readings (1.516601ms)
+✔ compact transfer feedback uses the actual current named memory windows and a traced ordinary store (1.351156ms)
+✔ distinct activity-local reading slots use actual current FPR or integer register snapshots (0.588589ms)
+✔ ABI result shows current direct fa0 and fs0 with actual entry/current stack relation (0.421483ms)
+✔ context named current observations use actual distinct address-space readings and do not relabel inherited PID (0.441823ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17695.991773

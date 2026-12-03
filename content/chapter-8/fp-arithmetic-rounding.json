@@ -1,0 +1,96 @@
+{
+  "id": "fp-arithmetic-rounding",
+  "module": "chapter-8",
+  "title": "Execute arithmetic, compare, convert, round",
+  "summary": "Observe real FP arithmetic flags, explicit rounding and fused versus separate results.",
+  "before": [
+    "FP instructions operate on floating registers, with an explicit or dynamic rounding mode. fflags records accrued exception flags: NV=16, DZ=8, OF=4, UF=2, NX=1. Clear flags before an experiment; they are sticky until software clears them. A comparison writes an integer result. FMA rounds once rather than rounding a product and sum separately."
+  ],
+  "referenceVersions": [
+    {
+      "title": "IEEE 754-2019",
+      "url": "https://standards.ieee.org/standard/754-2019.html"
+    },
+    {
+      "title": "RISC-V unprivileged ISA 20240411, F/D v2.2",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/f-st-ext.html"
+    },
+    {
+      "title": "RISC-V D v2.2",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/d-st-ext.html"
+    },
+    {
+      "title": "RISC-V ELF psABI (LP64D)",
+      "url": "https://riscv-non-isa.github.io/riscv-elf-psabi-doc/"
+    }
+  ],
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "observe": [
+    "s0",
+    "s1",
+    "s2",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+  ],
+  "result": "s1",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "firstRun": "Step actual FADD.S with RNE then RUP and inspect actual FPR/CSR, compare/convert.",
+  "firstObservation": "Expected s0/s2/s6=1,s1=3f800000,s3=3f800001,s4/s5=1. Raw FMV.X.W sign-extends low word; use low32 display with actual GPR raw.",
+  "experiment": {
+    "task": "Open each complete variant. Compare actual raw results and flags, including exception/special values, negative rounding and accrued flags.",
+    "hint": "Conceptual rounding is separately labelled, never a CPU observation."
+  },
+  "chapterDrafts": {
+    "double": {
+      "title": "Binary64 halfway",
+      "sourceFile": "fp-arithmetic-rounding-double.s",
+      "task": "Compare RNE/RUP expected raw 3ff0000000000000/...001 and NX."
+    },
+    "negative": {
+      "title": "Negative halfway",
+      "sourceFile": "fp-arithmetic-rounding-negative.s",
+      "task": "Compare RDN/RUP bf800001/bf800000 with NX."
+    },
+    "divisionS": {
+      "title": "Binary32 division",
+      "sourceFile": "fp-division-s.s",
+      "task": "Edit raw operands: 1/3→3eaaaaab/NX; 1/+0,+inf/DZ; 1/-0,-inf/DZ; 0/0 canonical NaN/NV."
+    },
+    "divisionD": {
+      "title": "Binary64 division",
+      "sourceFile": "fp-division-d.s",
+      "task": "1/3→3fd5555555555555/NX; 1/+0,+inf/DZ; 1/-0,-inf/DZ; 0/0 canonical NaN/NV."
+    },
+    "fused": {
+      "title": "Fused versus separate S",
+      "sourceFile": "fp-fused-comparison.s",
+      "task": "Separate product rounds to +1/NX and add yields +0; fused result a8800000 (-2^-46), flags0."
+    },
+    "conversion": {
+      "title": "Binary64 conversion",
+      "sourceFile": "fp-conversion-double.s",
+      "task": "±2.5 RNE→±2/NX; RMM→±3/NX."
+    },
+    "compare": {
+      "title": "Binary64 comparisons and class",
+      "sourceFile": "fp-compare-class-double.s",
+      "task": "+0=-0 true/no flags; qNaN FEQ false/no flags, FLT false/NV. Classes -0=8,+subnormal=32,qNaN=512."
+    },
+    "sticky": {
+      "title": "Sticky flags",
+      "sourceFile": "fp-sticky-flags.s",
+      "task": "Observe DZ then DZ|NX then explicit clear: 8,9,0."
+    }
+  },
+  "integrationGate": "BLOCKED for learner activation until #84 scoped operations, genuine browser direct FPR/CSR/memory state, ABI/context as applicable, #98 integrated runtime and independent 8.3/8.4 novel FPR/rounding reference. Qualify each listed operation, rounding/trap and actual browser flags, not general F/D.",
+  "numberReadings": "raw-floating-point"
+}

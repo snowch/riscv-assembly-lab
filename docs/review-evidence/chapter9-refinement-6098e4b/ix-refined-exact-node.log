@@ -1,0 +1,10 @@
+✔ mixed-width listing reads actual supplied byte counts and maps source lines (3.299125ms)
+✔ bounded linked window preserves three teaching rows and follows changed actual rows (0.421233ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77.844628

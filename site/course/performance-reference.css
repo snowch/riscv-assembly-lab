@@ -1,0 +1,82 @@
+/* Copyright © 2026 Christopher Snow */
+.performance-model { border:1px solid var(--border); border-radius:.5rem; padding:.65rem; margin:1rem 0; min-width:0; max-width:48rem; }
+.performance-model h2 { font-size:1.08rem; margin:0 0 .35rem; }
+.performance-model p { margin:.35rem 0; }
+.performance-controls { display:flex; align-items:end; gap:.4rem; flex-wrap:wrap; margin:.45rem 0; }
+.performance-controls label { display:grid; gap:.15rem; font-size:.9rem; }
+.performance-controls select, .performance-controls button { min-height:44px; }
+.performance-controls select { width:100%; max-width:100%; }
+.performance-controls label {min-width:0;}
+.performance-stream {font-size:.9rem;}
+.performance-prerequisites, .performance-next {font-size:.9rem;line-height:1.35;}
+.performance-actions {display:flex; gap:.35rem; flex-wrap:wrap;}
+.performance-state {margin:.4rem 0; display:grid; gap:.35rem;}
+.performance-stage-grid {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.2rem; margin:.35rem 0;}
+.performance-stage {border:1px solid var(--border); border-radius:.3rem; text-align:center; padding:.35rem .15rem; min-width:0;}
+.performance-stage[data-active="true"] {background:var(--notice); border-color:var(--accent);}
+.performance-stage strong, .performance-stage span {display:block;}
+.performance-stage span {font-family:monospace; font-weight:700; font-size:1.05rem;}
+.performance-legend {font-size:.85rem;}
+.performance-fields {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.3rem; margin:.35rem 0;}
+.performance-fields div {line-height:1.35;border:1px solid var(--border); border-radius:.3rem; padding:.3rem; min-width:0;}
+.performance-fields dt {font-size:.8rem; font-weight:600;}
+.performance-fields dd {margin:0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums;}
+.performance-fields .wide {grid-column:span 2;}
+.performance-fields .wide-three {grid-column:span 3;}
+.performance-model pre {white-space:pre-wrap; overflow-wrap:anywhere;}
+.performance-model details {margin-top:.4rem;}
+.performance-model .sr-only {position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0;}
+.performance-cache .performance-model {max-width:45rem;}
+@media(max-width:480px){.performance-model {padding:.5rem;} .performance-cache .performance-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));} .performance-cache .performance-actions{grid-column:1/-1;} .performance-fields{grid-template-columns:repeat(4,minmax(0,1fr));gap:.2rem;} .performance-cache .performance-fields .wide-three{grid-column:span 1;} .performance-fields div{padding:.25rem;} .performance-fields dt{font-size:.73rem;} .performance-fields dd{font-size:.9rem;}.performance-controls button{padding:.35rem .55rem;}}
+
+/* Local 7.2 uses the existing actual current-source observer, not a second
+   competing register card overlaid in the same workspace grid cell. */
+.performance-pipeline #workbench .phone-observation {display:none!important;}
+.performance-pipeline #number-observation .number-registers {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;}
+.performance-pipeline #number-observation .number-register {border:1px solid var(--border);background:var(--surface);border-radius:.35rem;padding:.35rem;}
+.performance-pipeline #number-observation .compact-reading {display:grid;gap:.15rem;}
+.performance-pipeline #number-observation [data-read="unsigned"] {font-weight:700;}
+.performance-pipeline .reference-first-action {margin:4px 0;}
+
+/* Keep the prediction prerequisites visible without displacing the current
+   outcome below the first narrow viewport. These rules scope only the pure
+   performance cache reference; the shared page chrome is unchanged. */
+@media(max-width:480px){
+  .performance-cache .reference-introduction {margin-block:4px;}
+  .performance-cache .reference-introduction-copy p {margin:0;}
+  .performance-cache .performance-model {margin-block:.45rem;}
+  .performance-cache .performance-model h2 {line-height:1.25;}
+  .performance-cache .performance-fields {grid-template-columns:1.25fr repeat(3,minmax(0,1fr));}
+}
+.performance-input {display:grid;gap:.15rem;max-width:30rem;}
+.performance-input input {min-height:44px;width:100%;min-width:0;}
+.locality-strip {grid-template-columns:repeat(4,minmax(0,1fr));}
+.performance-controls input[type="number"] {width:6rem;max-width:100%;min-height:44px;}
+.performance-trace {margin-block:.65rem;}
+.performance-trace #performance-trace-identity {overflow-wrap:anywhere;font-size:.85rem;}
+.performance-trace li {overflow-wrap:anywhere;}
+.performance-trace-lesson .performance-model {max-width:48rem;}
+/* Case comparison tables are secondary to the compact primary model. Keep
+   min-content widths inside their own accessible region on narrow screens. */
+.performance-cache .next-step>div,.performance-pipeline .next-step>div {min-width:0;max-width:100%;}
+.performance-case-region {max-width:100%;min-width:0;overflow-x:auto;}
+.performance-case-region .chapter-cases {width:100%;table-layout:fixed;}
+.performance-case-region th,.performance-case-region td,.performance-case-region code {white-space:normal;overflow-wrap:anywhere;}
+@media(max-width:480px){
+ .performance-pipeline .reference-first-action{margin:2px 0;}
+ .performance-trace-lesson .reference-first-action{font-size:.9rem;line-height:1.3;}
+ .performance-trace-lesson .reference-introduction-copy p{margin:0;font-size:.9rem;}
+}
+@media(max-width:480px){
+ /* Complete source remains expanded and editable; only the normal scrolling
+    surface is capped at the accepted reference's twelve-plus visible lines. */
+ main.performance-trace-lesson .reference-workbench[data-reference-active="true"] .workspace .editor:not(.expanded){
+   height:var(--editor-fixed-height,clamp(220px,var(--editor-content-height,240px),322px));
+ }
+}
+@media(max-width:480px){
+ main.performance-pipeline .reference-introduction {margin-block:4px;}
+ main.performance-pipeline .intro {margin-bottom:4px;}
+}
+.performance-trace details p{overflow-wrap:anywhere;}
+.control-stage-grid {grid-template-columns:repeat(3,minmax(0,1fr));}

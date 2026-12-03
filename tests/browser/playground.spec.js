@@ -180,7 +180,7 @@ test("lesson exercise copy uses selected case inputs and restores the lesson dra
   page,
 }) => {
   test.setTimeout(120000);
-  await page.goto("/lessons/addition/");
+  await page.goto("/lessons/compare-values/");
   await expect(page.locator("#run")).toBeEnabled();
   await loadExercise(page);
   await page.locator("#case-picker button").nth(1).click();
@@ -203,11 +203,11 @@ test("lesson exercise copy uses selected case inputs and restores the lesson dra
   await expect(page.locator("#project-origin")).toContainText(selected);
   await openTools(page, "setup");
   const setup = await page.locator("#project-inputs").inputValue();
-  expect(setup).toContain("t0 = 0x0000000000000000");
-  expect(setup).toContain("t1 = 0x0000000000000009");
+  expect(setup).toContain("t0 = 0x0000000000000008");
+  expect(setup).toContain("t1 = 0x0000000000000008");
   await page.locator("#run").click();
   await finished(page);
-  await expect(page.locator("#t2-decimal")).toHaveText("9");
+  await expect(page.locator("#t2-decimal")).toHaveText("16");
   await fillSource(page, "li t2, 88\n");
   await page.locator("#run").click();
   // Wait for this run's result, not the preceding run's Finished badge.
@@ -224,7 +224,7 @@ test("lesson exercise copy uses selected case inputs and restores the lesson dra
   await expect(page.locator("#state-badge")).toHaveText("Ready");
   await page.locator("#run").click();
   await finished(page);
-  await expect(page.locator("#t2-decimal")).toHaveText("9");
+  await expect(page.locator("#t2-decimal")).toHaveText("16");
 });
 
 test("multiple tabs keep newer saved projects when an untouched editor switches projects", async ({
@@ -269,7 +269,7 @@ test("tab-only projects remain usable when browser storage is blocked", async ({
   await go(page);
   await expect(page.locator("#save-state")).toContainText("tab-only");
   await fillSource(page, "li t2, 42\n");
-  await example(page, "sum-array");
+  await example(page, "array-indexing");
   await openTools(page, "projects");
   await page
     .locator("#project-picker")
@@ -371,7 +371,7 @@ test("lesson footers omit the redundant playground link and projects remain acce
     expect(lesson.ok()).toBe(true);
     expect(await lesson.text(), id).not.toContain('id="open-playground"');
   }
-  await page.goto("/lessons/addition/");
+  await page.goto("/lessons/add-subtract/");
   await expect(page.locator("#run")).toBeEnabled();
   await openTools(page, "projects");
   await actions(page);

@@ -1,0 +1,102 @@
+{
+  "id": "record-layout",
+  "module": "chapter-4",
+  "title": "Record layout, padding and arrays of records",
+  "summary": "Read explicit field offsets and update only one record.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5"
+  ],
+  "result": "t5",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t5"
+  ],
+  "foldSource": true,
+  "before": [
+    "A record groups fields of different sizes. Here a one-byte tag is followed by three padding bytes, a signed four-byte reading and an eight-byte total. The record stride is 16 bytes. Padding is part of the layout, not another field. This is our explicit assembly layout; C compiler layout and ABI come later."
+  ],
+  "firstRun": "Run to result. Compare the actual selected address, tag, reading and updated total with the surrounding bytes.",
+  "firstObservation": "t2=A+16, t3=2, t4=42, t5=210; totals [100,210,300]. Tags, readings and padding are unchanged.",
+  "explanation": [
+    "Index 0..2 addresses a record at base+16*index. The selected fields begin at offsets 0, 4 and 8.",
+    "A 64-bit add wraps modulo 2^64; this is not a claim about signed C overflow."
+  ],
+  "experiment": {
+    "task": "Select index 2 and predict the selected address and total 310 before running.",
+    "hint": "The eight-byte total does not make the record eight bytes long."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent repair",
+      "sourceFile": "record-layout-exercise.s",
+      "task": "Repair the stride shift. Edit the selected record's tag, reading and total and select its index for each row; keep unselected records unchanged.",
+      "hints": [
+        "The stride includes every field and padding.",
+        "16 is 2 to the fourth power."
+      ],
+      "caseColumns": [
+        "Index",
+        "Tag",
+        "Reading",
+        "Total",
+        "Updated total"
+      ],
+      "cases": [
+        [
+          "0",
+          "255",
+          "-2147483648",
+          "0",
+          "10"
+        ],
+        [
+          "1",
+          "0",
+          "2147483647",
+          "-10",
+          "0"
+        ],
+        [
+          "2",
+          "7",
+          "-1",
+          "300",
+          "310"
+        ],
+        [
+          "2",
+          "128",
+          "0",
+          "-100",
+          "-90"
+        ],
+        [
+          "0",
+          "3",
+          "12",
+          "9223372036854775807",
+          "-9223372036854775799"
+        ]
+      ]
+    }
+  }
+}

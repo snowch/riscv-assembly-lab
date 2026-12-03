@@ -1,0 +1,18 @@
+✔ the canonical course catalogue contains ordered Chapters I–IX and every still-active legacy lesson (120.864756ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (95.541356ms)
+✔ compressed-mixed-width complete explicit source and scoped target manifest (106.511812ms)
+✔ zbb-bit-operations complete explicit source and scoped target manifest (122.065244ms)
+✔ vector-length complete explicit source and scoped target manifest (92.781454ms)
+✔ vector-load-add-store complete explicit source and scoped target manifest (98.691261ms)
+✔ vector-mask-strip-mining complete explicit source and scoped target manifest (126.354205ms)
+✔ scalar-vector-add complete explicit source and scoped target manifest (74.022338ms)
+✔ recorded external observations bind exact authored Linux source and scoped profiles (14.274667ms)
+✔ 9.5 safe repair and preservation records match exact source, bounds and actual CSR/store readings (5.590939ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 850.922006

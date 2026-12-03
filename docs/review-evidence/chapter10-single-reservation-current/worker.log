@@ -1,0 +1,9 @@
+
+Running 1 test using 1 worker
+
+
+
+
+
+[1A[2K[1/1] [desktop] › tests/browser/chapter10-typed-project-worker.spec.js:283:1 › actual selected one-hart reservation normal-success project observes t4, t5 and named RAM
+[1A[2K  1 passed (4.0s)

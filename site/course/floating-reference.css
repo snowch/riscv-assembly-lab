@@ -1,0 +1,56 @@
+/* Copyright © 2026 Christopher Snow */
+/* Chapter VIII only: compact, flowing conceptual controls (no CPU workspace). */
+.floating-model {border:1px solid var(--border);border-radius:.5rem;padding:.65rem;margin:.75rem 0;max-width:48rem;min-width:0;box-sizing:border-box}
+.floating-model h2 {font-size:1.08rem;margin:0 0 .35rem}
+.floating-model h3 {font-size:1rem;margin:.4rem 0}
+.floating-model p {margin:.35rem 0}
+.floating-model .floating-note,.floating-validation {font-size:.85rem;line-height:1.35;color:var(--muted)}
+.floating-validation:empty {display:none}
+.floating-controls {display:flex;align-items:end;gap:.4rem;flex-wrap:wrap;margin:.4rem 0}
+.floating-model label,.floating-fields>div {display:grid;gap:.15rem;min-width:0;font-size:.88rem;line-height:1.3}
+.floating-controls label {flex:1 1 11rem}
+.floating-model input,.floating-model select,.floating-model button {min-width:0;max-width:100%;min-height:44px;box-sizing:border-box}
+.floating-model input,.floating-model select {width:100%}
+.floating-model input {font-family:monospace}
+.floating-fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin:.35rem 0}
+.floating-readings {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem;margin:.4rem 0}
+.floating-readings>div,.floating-neighbors>div {border:1px solid var(--border);border-radius:.3rem;min-width:0;padding:.35rem;line-height:1.35}
+.floating-readings dt,.floating-neighbors strong {font-size:.78rem;font-weight:600}
+.floating-model dd {margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.floating-model code {overflow-wrap:anywhere;white-space:normal}
+.floating-model details,.floating-select {margin:.35rem 0}
+.floating-bit-detail {display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .4rem}
+.floating-fresh {border-top:1px solid var(--border);margin-top:.5rem}
+.floating-neighbors {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.3rem}
+.floating-neighbors>div>* {display:block;overflow-wrap:anywhere}
+.floating-neighbors [data-selected="true"] {border-color:var(--accent);background:var(--soft)}
+@media(max-width:480px){
+ .floating-model {padding:.45rem}
+ .floating-model h2 {font-size:1rem}
+ .floating-controls label {flex-basis:9rem}
+ .floating-controls button {flex:0 0 auto}
+ .floating-fields {grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.5fr)}
+ .floating-fields label,.floating-fields>div {font-size:.75rem}
+ .floating-fields input {padding:.35rem .2rem}
+ .floating-readings>div,.floating-neighbors>div {padding:.25rem}
+ .floating-neighbors code {font-size:.8rem}
+}
+.floating-model input {color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.45rem; font-size:.9rem}
+.floating-model input:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+.floating-model input[aria-invalid="true"] {border-color:var(--error)}
+@media(max-width:480px){.floating-fields input {font-size:.78rem;padding:.35rem .1rem}}
+
+@media(max-width:480px){
+ /* Avoid font-metric-dependent control wrapping at the narrow viewport. */
+ [data-float-rounding] .floating-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:.3rem}
+ [data-float-rounding] .floating-controls button {font-size:.82rem;line-height:1.25;padding:.4rem .4rem;white-space:normal}
+ [data-float-rounding] .floating-controls label {min-width:0}
+ [data-float-rounding]>p {font-size:.85rem;line-height:1.35;margin:.25rem 0}
+ [data-float-rounding] [data-round-result] {font-size:.85rem;line-height:1.3}
+ [data-float-rounding] .floating-neighbors {font-size:.85rem}
+}
+@media(max-width:480px){
+ [data-float-decoder] .floating-readings {gap:.2rem;line-height:1.25;margin:.25rem 0}
+ [data-float-decoder] .floating-readings>div {line-height:1.25;padding:.2rem}
+ [data-float-decoder] .floating-note {font-size:.78rem;line-height:1.25}
+}

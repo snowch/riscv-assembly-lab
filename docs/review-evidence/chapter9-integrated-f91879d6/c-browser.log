@@ -1,0 +1,115 @@
+
+Running 20 tests using 2 workers
+
+(node:1592460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1592461) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1592460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1592461) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+INITIAL {"width":1024,"height":900,"overflow":0,"editor":{"top":279.515625,"bottom":639.515625,"height":360},"toolbar":{"top":639.515625,"bottom":720.40625,"height":80.890625},"action":{"top":648.515625,"bottom":688.515625,"height":40},"reading":{"top":0,"bottom":0,"height":0},"next":{"top":0,"bottom":0,"height":0},"last":{"top":0,"bottom":0,"height":0},"window":{"top":0,"bottom":0,"height":0},"folds":0}
+INITIAL {"width":1440,"height":1000,"overflow":0,"editor":{"top":285.84375,"bottom":645.84375,"height":360},"toolbar":{"top":645.84375,"bottom":726.734375,"height":80.890625},"action":{"top":654.84375,"bottom":694.84375,"height":40},"reading":{"top":0,"bottom":0,"height":0},"next":{"top":0,"bottom":0,"height":0},"last":{"top":0,"bottom":0,"height":0},"window":{"top":0,"bottom":0,"height":0},"folds":0}
+ENTRY 65536 [ 2, 4, 2 ]
+ACTUAL_STEP 7 65538
+ACTUAL_STEP 12 65542
+ACTUAL_STEP 10 65544
+RESULT {"width":1440,"height":1000,"overflow":0,"editor":{"top":285.84375,"bottom":645.84375,"height":360},"toolbar":{"top":645.84375,"bottom":726.734375,"height":80.890625},"action":{"top":654.84375,"bottom":694.84375,"height":40},"reading":{"top":856.328125,"bottom":880.171875,"height":23.84375},"next":{"top":772.765625,"bottom":796.609375,"height":23.84375},"last":{"top":829.4375,"bottom":853.28125,"height":23.84375},"window":{"top":308.203125,"bottom":514.9375,"height":206.734375},"folds":0}
+ENTRY 65536 [ 2, 4, 2 ]
+ACTUAL_STEP 7 65538
+ACTUAL_STEP 12 65542
+ACTUAL_STEP 10 65544
+RESULT {"width":1024,"height":900,"overflow":0,"editor":{"top":279.515625,"bottom":639.515625,"height":360},"toolbar":{"top":639.515625,"bottom":720.40625,"height":80.890625},"action":{"top":648.515625,"bottom":688.515625,"height":40},"reading":{"top":850,"bottom":873.84375,"height":23.84375},"next":{"top":766.4375,"bottom":790.28125,"height":23.84375},"last":{"top":823.109375,"bottom":846.953125,"height":23.84375},"window":{"top":301.875,"bottom":532.171875,"height":230.296875},"folds":0}
+  ✓   1 [desktop] › tests/browser/mixed-width-reference.spec.js:61:40 › actual starter mixed width light (7.9s)
+  ✓   2 [desktop-medium] › tests/browser/mixed-width-reference.spec.js:61:40 › actual starter mixed width light (8.2s)
+INITIAL {"width":1440,"height":1000,"overflow":0,"editor":{"top":285.84375,"bottom":645.84375,"height":360},"toolbar":{"top":645.84375,"bottom":726.734375,"height":80.890625},"action":{"top":654.84375,"bottom":694.84375,"height":40},"reading":{"top":0,"bottom":0,"height":0},"next":{"top":0,"bottom":0,"height":0},"last":{"top":0,"bottom":0,"height":0},"window":{"top":0,"bottom":0,"height":0},"folds":0}
+INITIAL {"width":1024,"height":900,"overflow":0,"editor":{"top":279.515625,"bottom":639.515625,"height":360},"toolbar":{"top":639.515625,"bottom":720.40625,"height":80.890625},"action":{"top":648.515625,"bottom":688.515625,"height":40},"reading":{"top":0,"bottom":0,"height":0},"next":{"top":0,"bottom":0,"height":0},"last":{"top":0,"bottom":0,"height":0},"window":{"top":0,"bottom":0,"height":0},"folds":0}
+ENTRY 65536 [ 2, 4, 2 ]
+ACTUAL_STEP 7 65538
+ACTUAL_STEP 12 65542
+ENTRY 65536 [ 2, 4, 2 ]
+ACTUAL_STEP 10 65544
+ACTUAL_STEP 7 65538
+RESULT {"width":1440,"height":1000,"overflow":0,"editor":{"top":285.84375,"bottom":645.84375,"height":360},"toolbar":{"top":645.84375,"bottom":726.734375,"height":80.890625},"action":{"top":654.84375,"bottom":694.84375,"height":40},"reading":{"top":856.328125,"bottom":880.171875,"height":23.84375},"next":{"top":772.765625,"bottom":796.609375,"height":23.84375},"last":{"top":829.4375,"bottom":853.28125,"height":23.84375},"window":{"top":308.203125,"bottom":514.9375,"height":206.734375},"folds":0}
+ACTUAL_STEP 12 65542
+ACTUAL_STEP 10 65544
+RESULT {"width":1024,"height":900,"overflow":0,"editor":{"top":279.515625,"bottom":639.515625,"height":360},"toolbar":{"top":639.515625,"bottom":720.40625,"height":80.890625},"action":{"top":648.515625,"bottom":688.515625,"height":40},"reading":{"top":850,"bottom":873.84375,"height":23.84375},"next":{"top":766.4375,"bottom":790.28125,"height":23.84375},"last":{"top":823.109375,"bottom":846.953125,"height":23.84375},"window":{"top":301.875,"bottom":532.171875,"height":230.296875},"folds":0}
+  ✓   3 [desktop] › tests/browser/mixed-width-reference.spec.js:61:40 › actual starter mixed width dark (7.3s)
+  ✓   4 [desktop-medium] › tests/browser/mixed-width-reference.spec.js:61:40 › actual starter mixed width dark (7.1s)
+  -   6 [desktop-medium] › tests/browser/mixed-width-reference.spec.js:145:1 › fresh source edits, normal full-width repair, stale and cancellation
+  -   7 [desktop-medium] › tests/browser/mixed-width-reference.spec.js:182:1 › fresh disconnected replay in saved local release
+  -   8 [desktop-medium] › tests/browser/mixed-width-reference.spec.js:211:1 › visible 9.1 drafts and repaired source export/import
+(node:1594284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1594284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+INITIAL {"width":768,"height":1024,"overflow":0,"editor":{"top":328.25,"bottom":688.25,"height":360},"toolbar":{"top":688.25,"bottom":769.140625,"height":80.890625},"action":{"top":697.25,"bottom":737.25,"height":40},"reading":{"top":0,"bottom":0,"height":0},"next":{"top":0,"bottom":0,"height":0},"last":{"top":0,"bottom":0,"height":0},"window":{"top":0,"bottom":0,"height":0},"folds":0}
+ENTRY 65536 [ 2, 4, 2 ]
+ACTUAL_STEP 3 65538
+ACTUAL_STEP 7 65542
+ACTUAL_STEP 6 65544
+ENTRY 65536 [ 2, 4, 2 ]
+ACTUAL_STEP 7 65538
+ACTUAL_STEP 12 65542
+ACTUAL_STEP 10 65544
+RESULT {"width":768,"height":1024,"overflow":0,"editor":{"top":328.25,"bottom":688.25,"height":360},"toolbar":{"top":688.25,"bottom":769.140625,"height":80.890625},"action":{"top":697.25,"bottom":737.25,"height":40},"reading":{"top":898.734375,"bottom":922.578125,"height":23.84375},"next":{"top":815.171875,"bottom":839.015625,"height":23.84375},"last":{"top":871.84375,"bottom":895.6875,"height":23.84375},"window":{"top":1074.8125,"bottom":1281.546875,"height":206.734375},"folds":0}
+  ✓   9 [tablet] › tests/browser/mixed-width-reference.spec.js:61:40 › actual starter mixed width light (8.0s)
+ENTRY 65536 [ 2, 4, 2 ]
+ACTUAL_STEP -5 65538
+INITIAL {"width":768,"height":1024,"overflow":0,"editor":{"top":328.25,"bottom":688.25,"height":360},"toolbar":{"top":688.25,"bottom":769.140625,"height":80.890625},"action":{"top":697.25,"bottom":737.25,"height":40},"reading":{"top":0,"bottom":0,"height":0},"next":{"top":0,"bottom":0,"height":0},"last":{"top":0,"bottom":0,"height":0},"window":{"top":0,"bottom":0,"height":0},"folds":0}
+ACTUAL_STEP 2 65542
+ACTUAL_STEP 4 65544
+ENTRY 65536 [ 2, 4, 2 ]
+ACTUAL_STEP 7 65538
+ACTUAL_STEP 12 65542
+ENTRY 65536 [ 2, 4, 2 ]
+ACTUAL_STEP 31 65538
+ACTUAL_STEP 10 65544
+ACTUAL_STEP 15 65542
+ACTUAL_STEP -17 65544
+RESULT {"width":768,"height":1024,"overflow":0,"editor":{"top":328.25,"bottom":688.25,"height":360},"toolbar":{"top":688.25,"bottom":769.140625,"height":80.890625},"action":{"top":697.25,"bottom":737.25,"height":40},"reading":{"top":898.734375,"bottom":922.578125,"height":23.84375},"next":{"top":815.171875,"bottom":839.015625,"height":23.84375},"last":{"top":871.84375,"bottom":895.6875,"height":23.84375},"window":{"top":1074.8125,"bottom":1281.546875,"height":206.734375},"folds":0}
+  ✓  10 [tablet] › tests/browser/mixed-width-reference.spec.js:61:40 › actual starter mixed width dark (12.8s)
+  -  11 [tablet] › tests/browser/mixed-width-reference.spec.js:145:1 › fresh source edits, normal full-width repair, stale and cancellation
+  -  12 [tablet] › tests/browser/mixed-width-reference.spec.js:182:1 › fresh disconnected replay in saved local release
+  -  13 [tablet] › tests/browser/mixed-width-reference.spec.js:211:1 › visible 9.1 drafts and repaired source export/import
+(node:1596857) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1596857) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+INITIAL {"width":360,"height":800,"overflow":0,"editor":{"top":398.375,"bottom":698.375,"height":300},"toolbar":{"top":698.375,"bottom":779.265625,"height":80.890625},"action":{"top":707.375,"bottom":747.375,"height":40},"reading":{"top":0,"bottom":0,"height":0},"next":{"top":0,"bottom":0,"height":0},"last":{"top":0,"bottom":0,"height":0},"window":{"top":0,"bottom":0,"height":0},"folds":0}
+ENTRY 65536 [ 4, 4, 2 ]
+ACTUAL_STEP 32 65540
+ACTUAL_STEP 37 65544
+ACTUAL_STEP 35 65546
+  ✓   5 [desktop] › tests/browser/mixed-width-reference.spec.js:145:1 › fresh source edits, normal full-width repair, stale and cancellation (34.1s)
+ENTRY 65536 [ 2, 4, 2 ]
+ACTUAL_STEP 7 65538
+ACTUAL_STEP 12 65542
+ACTUAL_STEP 10 65544
+RESULT {"width":360,"height":800,"overflow":0,"editor":{"top":162.375,"bottom":462.375,"height":300},"toolbar":{"top":462.375,"bottom":543.265625,"height":80.890625},"action":{"top":471.375,"bottom":511.375,"height":40},"reading":{"top":744.390625,"bottom":792.078125,"height":47.6875},"next":{"top":589.296875,"bottom":636.984375,"height":47.6875},"last":{"top":693.65625,"bottom":741.34375,"height":47.6875},"window":{"top":944.3125,"bottom":1198.171875,"height":253.859375},"folds":0}
+  ✓  14 [phone] › tests/browser/mixed-width-reference.spec.js:61:40 › actual starter mixed width light (10.1s)
+INITIAL {"width":360,"height":800,"overflow":0,"editor":{"top":398.375,"bottom":698.375,"height":300},"toolbar":{"top":698.375,"bottom":779.265625,"height":80.890625},"action":{"top":707.375,"bottom":747.375,"height":40},"reading":{"top":0,"bottom":0,"height":0},"next":{"top":0,"bottom":0,"height":0},"last":{"top":0,"bottom":0,"height":0},"window":{"top":0,"bottom":0,"height":0},"folds":0}
+ENTRY 65536 [ 2, 4, 2 ]
+ACTUAL_STEP 7 65538
+ACTUAL_STEP 12 65542
+ACTUAL_STEP 10 65544
+RESULT {"width":360,"height":800,"overflow":0,"editor":{"top":162.375,"bottom":462.375,"height":300},"toolbar":{"top":462.375,"bottom":543.265625,"height":80.890625},"action":{"top":471.375,"bottom":511.375,"height":40},"reading":{"top":744.390625,"bottom":792.078125,"height":47.6875},"next":{"top":589.296875,"bottom":636.984375,"height":47.6875},"last":{"top":693.65625,"bottom":741.34375,"height":47.6875},"window":{"top":944.3125,"bottom":1198.171875,"height":253.859375},"folds":0}
+  ✓  16 [phone] › tests/browser/mixed-width-reference.spec.js:61:40 › actual starter mixed width dark (8.1s)
+  -  17 [phone] › tests/browser/mixed-width-reference.spec.js:145:1 › fresh source edits, normal full-width repair, stale and cancellation
+  -  18 [phone] › tests/browser/mixed-width-reference.spec.js:182:1 › fresh disconnected replay in saved local release
+  -  19 [phone] › tests/browser/mixed-width-reference.spec.js:211:1 › visible 9.1 drafts and repaired source export/import
+ENTRY 65536 [ 2, 4, 2 ]
+ACTUAL_STEP 3 65538
+ACTUAL_STEP 7 65542
+ACTUAL_STEP 6 65544
+  ✓  15 [desktop] › tests/browser/mixed-width-reference.spec.js:182:1 › fresh disconnected replay in saved local release (18.2s)
+ENTRY 65536 [ 4, 4, 2 ]
+ACTUAL_STEP 32 65540
+ACTUAL_STEP 37 65544
+ACTUAL_STEP 35 65546
+DRAFT_TRANSFER {"bytes":198,"t0":35,"exactSource":true,"separateDraft":true}
+  ✓  20 [desktop] › tests/browser/mixed-width-reference.spec.js:211:1 › visible 9.1 drafts and repaired source export/import (12.9s)
+
+  9 skipped
+  11 passed (1.4m)

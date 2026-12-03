@@ -1,0 +1,10 @@
+{
+  schema: 1,
+  point: 'fsinit',
+  pc: '0x80004d5e',
+  runtime: 'b05d156b7fb0764c9777fc17761ebe6a5717217ac486cb15400a1c87ad40031e',
+  kernel: '4a0a1555faa8160bf5e445cbb95af73d6cff28f1a45257db98e30417dc4507af',
+  disk: '90397a946f1a5d458361df39e54056512f083b2a3fb3ecf750889a4eed6d0d4b',
+  checkpoint: 'cb5c63016a15667dab4307b9bff991bf6af43e1758db67789f08af411d6622f0',
+  bytes: 419708
+}

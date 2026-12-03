@@ -161,7 +161,7 @@ export function renderNumberObservation(root, view, lesson) {
       if(element)element.textContent=reading?.[key]??"—";
     }
     const low=row.querySelector('[data-read="low"]');
-    low.textContent=reading?`0x${reading.low.hex} · ${reading.low.binary.slice(0,4)} ${reading.low.binary.slice(4)}`:"—";
+    if(low)low.textContent=reading?`0x${reading.low.hex} · ${reading.low.binary.slice(0,4)} ${reading.low.binary.slice(4)}`:"—";
   }
   const disassembly=root.querySelector("#number-disassembly");
   if(disassembly){

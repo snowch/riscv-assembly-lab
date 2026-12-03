@@ -1,0 +1,142 @@
+{
+  "id": "saturation-policy",
+  "unit": "6.7",
+  "spec": "https://github.com/snowch/riscv-assembly-lab/issues/81#issuecomment-7336351158",
+  "copy": "Unsigned wrap is legal C, but the application may require saturation. Check whether b fits in the remaining range before adding; return the largest value if it does not. Increment is the same policy with b=1.",
+  "task": "Edit the two source inputs and observe both returned values.",
+  "contract": "Literal hex MAX/MAX−1 in source; no signed overflow or flags claim.",
+  "repairTask": "Restore the pre-add saturation check in sat_add; both calls use this policy.",
+  "files": [
+    {
+      "path": "start.s",
+      "sourceFile": "start.s"
+    },
+    {
+      "path": "policy.c",
+      "sourceFile": "policy.c"
+    }
+  ],
+  "repairFiles": [
+    {
+      "path": "start.s",
+      "sourceFile": "start.s"
+    },
+    {
+      "path": "policy.c",
+      "sourceFile": "policy-exercise.c"
+    }
+  ],
+  "inputs": [
+    "s2",
+    "s3"
+  ],
+  "results": [
+    "s1",
+    "s4"
+  ],
+  "worked": [
+    "0xffffffffffffffff",
+    "1",
+    "18446744073709551615",
+    "18446744073709551615"
+  ],
+  "cases": [
+    [
+      "0",
+      "0",
+      "0",
+      "1"
+    ],
+    [
+      "7",
+      "5",
+      "12",
+      "8"
+    ],
+    [
+      "0xfffffffffffffffe",
+      "1",
+      "18446744073709551615",
+      "18446744073709551615"
+    ],
+    [
+      "0xfffffffffffffffe",
+      "2",
+      "18446744073709551615",
+      "18446744073709551615"
+    ],
+    [
+      "0xffffffffffffffff",
+      "0",
+      "18446744073709551615",
+      "18446744073709551615"
+    ],
+    [
+      "0xffffffffffffffff",
+      "1",
+      "18446744073709551615",
+      "18446744073709551615"
+    ],
+    [
+      "0",
+      "0xffffffffffffffff",
+      "18446744073709551615",
+      "1"
+    ],
+    [
+      "0xfffffffffffffffe",
+      "0",
+      "18446744073709551614",
+      "18446744073709551615"
+    ]
+  ],
+  "target": "rv64 xv6 LP64; exact visible GNU assembly and freestanding C objects linked together before inspect_result; no hidden support file",
+  "sourceEdits": {
+    "start.s": [
+      "li s2,0xffffffffffffffff",
+      "li s3,1"
+    ]
+  },
+  "entry": "start.s",
+  "exportFiles": [
+    "start.s",
+    "policy.c"
+  ],
+  "toolchainCommands": [
+    "Pinned GNU as: -march=rv64gc -mabi=lp64d -mno-relax -g start.s -o hello.o",
+    "Pinned TinyCC compile_program adapter: -c -nostdinc -fno-common policy.c (object named policy.o)",
+    "Pinned GNU ld: --no-relax --require-defined=_start -T user.ld hello.o policy.o -o hello.elf",
+    "xv6 guest: run the linked RV64 ELF; inspect inspect_result before visible xv6 exit ecall (a7=2)."
+  ],
+  "integrationGate": "Complete two-file worked and repair drafts must persist/export exact visible file bytes; actual browser multi-object build/link/observations and project UX remain independently gated. No activation by this authored fixture.",
+  "discriminatingRepairCases": [
+    {
+      "inputs": [
+        "0xffffffffffffffff",
+        "1"
+      ],
+      "wrong": [
+        "0",
+        "0"
+      ],
+      "repaired": [
+        "18446744073709551615",
+        "18446744073709551615"
+      ]
+    },
+    {
+      "inputs": [
+        "0xfffffffffffffffe",
+        "2"
+      ],
+      "wrong": [
+        "0",
+        "18446744073709551615"
+      ],
+      "repaired": [
+        "18446744073709551615",
+        "18446744073709551615"
+      ]
+    }
+  ]
+}

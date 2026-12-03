@@ -1,0 +1,923 @@
+{
+  "qualification": "Recorded ordinary external execution on the original complete source; not current edited or browser state.",
+  "gnu": "GNU Binutils 2.44",
+  "qemu": "QEMU 10.0.13 Linux user mode",
+  "gdb": "GNU GDB 17.2 (RV64-capable)",
+  "records": [
+    {
+      "cpu": "rv64,zbb=true",
+      "elfSHA256": "565e6d9c4acd5896a8307ea6f89af3dff991f2ba5b45de6443bb4e10e40f907a",
+      "iterations": [],
+      "label": "9.2 Zbb starter",
+      "sourceSHA256": "ec1d592ac97100ca4a9f2b8fc2f5f7ceffff4126ded5426f94a04117e33a2a2c",
+      "values": [
+        2,
+        0,
+        0,
+        "0xc000000000000000",
+        "0x8000000000000001",
+        1
+      ]
+    },
+    {
+      "cpu": "rv64,zbb=true",
+      "elfSHA256": "b2ff7867b03e818c4a62c801a00d48dd248dd5ba1a6738358ebdb993a0e07cfb",
+      "iterations": [],
+      "label": "9.2 scalar comparison",
+      "sourceSHA256": "3c63202fa232cb8c0a1ab5e686879b31565f9c1a3e3b84e440c3e96136f892ab",
+      "values": [
+        2,
+        0,
+        "0x8000000000000001"
+      ]
+    },
+    {
+      "cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0",
+      "elfSHA256": "098a75d60e9011ad8fb08daf26c593fcb52cddc8692a5ac382c5e308a06d713b",
+      "iterations": [],
+      "label": "9.3 length VLEN128",
+      "sourceSHA256": "85c676b45ce837c3fe786b631dbdbb141318be9736600767637760c91a995389",
+      "values": [
+        11,
+        4,
+        16,
+        4,
+        208
+      ]
+    },
+    {
+      "cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0",
+      "elfSHA256": "8df90bc6be997323a7f54eb7558ca6f2190d7ddf49f12245970354b072893811",
+      "iterations": [],
+      "label": "9.4 loads VLEN128",
+      "sourceSHA256": "53a27e36300e3b310d1fc14ba3d762b3b6c975ac48ab79b93a08b074054bbbc7",
+      "values": [
+        4,
+        1,
+        -2,
+        3,
+        2147483647,
+        10,
+        20,
+        -30,
+        1,
+        11,
+        18,
+        -27,
+        -2147483648,
+        324508639
+      ]
+    },
+    {
+      "cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0",
+      "elfSHA256": "a39b9143ab9792ff1e505cb49fa1612d48d8fbccaa1448e2c2fc4f0902a8a399",
+      "iterations": [
+        [
+          4,
+          0,
+          11
+        ],
+        [
+          4,
+          16,
+          7
+        ],
+        [
+          3,
+          32,
+          3
+        ]
+      ],
+      "label": "9.5 mask VLEN128",
+      "sourceSHA256": "6ef462481b56a8e1d0c2f188eedcd2d9b8c3ec7516fa2f6d7538f152840f8fa2",
+      "values": [
+        0,
+        44,
+        7,
+        0,
+        2,
+        9,
+        5,
+        2,
+        7,
+        0,
+        8,
+        9,
+        0,
+        324508639
+      ]
+    },
+    {
+      "cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0",
+      "elfSHA256": "8bd4636f24ce4d2b861758543ad428b18e9204cfdbaaf693f02e587d2c84d48e",
+      "iterations": [],
+      "label": "9.6 repaired array add VLEN128",
+      "sourceSHA256": "93ac27d730c67cbef58e1ed45e34ec71f6eca6728b4e9fde97103ae2a598c96f",
+      "values": [
+        0,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        324508639,
+        610839776
+      ]
+    },
+    {
+      "cpu": "rv64,v=true,vlen=256,elen=64,vext_spec=v1.0",
+      "elfSHA256": "098a75d60e9011ad8fb08daf26c593fcb52cddc8692a5ac382c5e308a06d713b",
+      "iterations": [],
+      "label": "9.3 length VLEN256",
+      "sourceSHA256": "85c676b45ce837c3fe786b631dbdbb141318be9736600767637760c91a995389",
+      "values": [
+        11,
+        8,
+        32,
+        8,
+        208
+      ]
+    },
+    {
+      "cpu": "rv64,v=true,vlen=256,elen=64,vext_spec=v1.0",
+      "elfSHA256": "8df90bc6be997323a7f54eb7558ca6f2190d7ddf49f12245970354b072893811",
+      "iterations": [],
+      "label": "9.4 loads VLEN256",
+      "sourceSHA256": "53a27e36300e3b310d1fc14ba3d762b3b6c975ac48ab79b93a08b074054bbbc7",
+      "values": [
+        4,
+        1,
+        -2,
+        3,
+        2147483647,
+        10,
+        20,
+        -30,
+        1,
+        11,
+        18,
+        -27,
+        -2147483648,
+        324508639
+      ]
+    },
+    {
+      "cpu": "rv64,v=true,vlen=256,elen=64,vext_spec=v1.0",
+      "elfSHA256": "a39b9143ab9792ff1e505cb49fa1612d48d8fbccaa1448e2c2fc4f0902a8a399",
+      "iterations": [
+        [
+          8,
+          0,
+          11
+        ],
+        [
+          3,
+          32,
+          3
+        ]
+      ],
+      "label": "9.5 mask VLEN256",
+      "sourceSHA256": "6ef462481b56a8e1d0c2f188eedcd2d9b8c3ec7516fa2f6d7538f152840f8fa2",
+      "values": [
+        0,
+        44,
+        7,
+        0,
+        2,
+        9,
+        5,
+        2,
+        7,
+        0,
+        8,
+        9,
+        0,
+        324508639
+      ]
+    },
+    {
+      "cpu": "rv64,v=true,vlen=256,elen=64,vext_spec=v1.0",
+      "elfSHA256": "8bd4636f24ce4d2b861758543ad428b18e9204cfdbaaf693f02e587d2c84d48e",
+      "iterations": [],
+      "label": "9.6 repaired array add VLEN256",
+      "sourceSHA256": "93ac27d730c67cbef58e1ed45e34ec71f6eca6728b4e9fde97103ae2a598c96f",
+      "values": [
+        0,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        324508639,
+        610839776
+      ]
+    }
+  ],
+  "elen64Configuration": {
+    "sourceEdit": "Replace e32,m1 with e64,m1 in the complete vector-length-linux.s; no other change.",
+    "records": [
+      {
+        "cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0",
+        "elfSHA256": "0bf9ffb96d27037181b128bcafac01c315511d689fd6ade190410ca9e663fc2f",
+        "iterations": [],
+        "label": "ELEN64 configuration VLEN128",
+        "sourceSHA256": "8cd28b852d96c76bf3d726b3cf069ebf44e12a65184c2c5ecfdb26406926092a",
+        "values": [
+          11,
+          2,
+          16,
+          2,
+          216
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=256,elen=64,vext_spec=v1.0",
+        "elfSHA256": "408dd18449ff6378c57b85654e6c28162cd312a034be5dcee328562e96a49a1d",
+        "iterations": [],
+        "label": "ELEN64 configuration VLEN256",
+        "sourceSHA256": "8cd28b852d96c76bf3d726b3cf069ebf44e12a65184c2c5ecfdb26406926092a",
+        "values": [
+          11,
+          4,
+          32,
+          4,
+          216
+        ]
+      }
+    ]
+  },
+  "safe95": {
+    "qualification": "Actual ordinary bounded source and architectural store preservation; no direct vector register read.",
+    "records": [
+      {
+        "cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0",
+        "elfSHA256": "5cd4cd54c45efd992b4e56c73959f9486fa32164242b4cb49d795bbedb1edadc",
+        "iterations": [
+          [
+            4,
+            0,
+            11
+          ],
+          [
+            4,
+            0,
+            7
+          ],
+          [
+            3,
+            0,
+            3
+          ]
+        ],
+        "label": "9.5 zero-stride VLEN128",
+        "sourceSHA256": "9006c15dc500db045a118cd9fdcaf13faec4f698229f9eb31722c801a5e1ec6f",
+        "values": [
+          0,
+          0,
+          7,
+          0,
+          2,
+          9,
+          5,
+          -8,
+          7,
+          0,
+          -2,
+          9,
+          -10,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0",
+        "elfSHA256": "752ee42064d18f67ceee811625c2ad37c2376ef7fd62c76a22a82bd88efe405d",
+        "iterations": [
+          [
+            4,
+            0,
+            11
+          ],
+          [
+            4,
+            16,
+            7
+          ],
+          [
+            3,
+            32,
+            3
+          ]
+        ],
+        "label": "9.5 corrected n11 VLEN128",
+        "sourceSHA256": "f186d4de756c97847b68e8033edc84c74b7c84dbb6bd5dd477369d2d1401a9e4",
+        "values": [
+          0,
+          44,
+          7,
+          0,
+          2,
+          9,
+          5,
+          2,
+          7,
+          0,
+          8,
+          9,
+          0,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0",
+        "elfSHA256": "641fe9136229f029ecd72c48a5109313ab12e07a77c48b941bd62b5081d7b4ee",
+        "iterations": [],
+        "label": "9.5 corrected n0 VLEN128",
+        "sourceSHA256": "1b3b33095efbceb694752147468b3a4105bab4b80a3a3252de08fa247920f375",
+        "values": [
+          0,
+          0,
+          -3,
+          0,
+          2,
+          -1,
+          5,
+          -8,
+          7,
+          0,
+          -2,
+          9,
+          -10,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0",
+        "elfSHA256": "c8a12582cf99615ca4028e3416e053c317541d37704e88a4e818e935297834f6",
+        "iterations": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "label": "9.5 corrected n1 VLEN128",
+        "sourceSHA256": "2a8a70f560b601ea2e26f776c5d41a5a8ed6486c9acb60cf2763b529bd072d69",
+        "values": [
+          0,
+          4,
+          7,
+          0,
+          2,
+          -1,
+          5,
+          -8,
+          7,
+          0,
+          -2,
+          9,
+          -10,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0",
+        "elfSHA256": "11ce1d36fc12a99e374f613b4c1f93c496799db4ecb500e2b3e32111bc03869f",
+        "iterations": [
+          [
+            4,
+            0,
+            5
+          ],
+          [
+            1,
+            16,
+            1
+          ]
+        ],
+        "label": "9.5 corrected n5 VLEN128",
+        "sourceSHA256": "f6497ed9f55c5db17b7dea06f18b98e7ca0bc759f868fa76acc947af49911351",
+        "values": [
+          0,
+          20,
+          7,
+          0,
+          2,
+          9,
+          5,
+          -8,
+          7,
+          0,
+          -2,
+          9,
+          -10,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0",
+        "elfSHA256": "fff67f34a93dfd96a0e337c4dafd9181fe17259dbfaced4df81c69fce487b793",
+        "iterations": [
+          [
+            4,
+            0,
+            17
+          ],
+          [
+            4,
+            16,
+            13
+          ],
+          [
+            4,
+            32,
+            9
+          ],
+          [
+            4,
+            48,
+            5
+          ],
+          [
+            1,
+            64,
+            1
+          ]
+        ],
+        "label": "9.5 corrected n17 VLEN128",
+        "sourceSHA256": "741e489c2bb7f197a8459596a0d8fabe10070de43f330e228b4cc70ac231b438",
+        "values": [
+          0,
+          68,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0,
+          -1,
+          -2,
+          -3,
+          -4,
+          -5,
+          -6,
+          -7,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0",
+        "csr": [
+          [
+            4,
+            16
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            4,
+            16
+          ]
+        ],
+        "elfSHA256": "6856e612eef5d1dd27c443c252aa12e1aaf40ff0ab7aebbc4da147e0ea782c09",
+        "iterations": [],
+        "label": "9.5 preservation starter VLEN128",
+        "sourceSHA256": "64ff404795eb03f22a0ec9e03d5403311b2bcbd440de423b16532121a772ab94",
+        "values": [
+          4,
+          3,
+          4,
+          4,
+          16,
+          10,
+          10,
+          7,
+          7,
+          -99,
+          -99,
+          -99,
+          -99,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0",
+        "csr": [
+          [
+            4,
+            16
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            4,
+            16
+          ]
+        ],
+        "elfSHA256": "5db98a4cd1d031086bcb1daee7587cf26352287a80418fc56f5583f391adb0fc",
+        "iterations": [],
+        "label": "9.5 preservation fresh A VLEN128",
+        "sourceSHA256": "e42ce5ab5a900fc5065f49c9d2c8ae6be21219413f22c1d902444142fb3b7b74",
+        "values": [
+          4,
+          3,
+          4,
+          4,
+          16,
+          5,
+          7,
+          7,
+          7,
+          -99,
+          -99,
+          -99,
+          -99,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0",
+        "csr": [
+          [
+            4,
+            16
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            4,
+            16
+          ]
+        ],
+        "elfSHA256": "77a154e8e7d10e00a0b2c643c4fbe78de95725dd2693239c5dc7663d268f1155",
+        "iterations": [],
+        "label": "9.5 preservation fresh B VLEN128",
+        "sourceSHA256": "724ea3078d7b7e95c4085a38704ae928bcbd696379b0aa9cbcbe36790587a591",
+        "values": [
+          4,
+          2,
+          4,
+          4,
+          16,
+          12,
+          12,
+          7,
+          7,
+          -99,
+          -99,
+          -99,
+          -99,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=256,elen=64,vext_spec=v1.0",
+        "elfSHA256": "5cd4cd54c45efd992b4e56c73959f9486fa32164242b4cb49d795bbedb1edadc",
+        "iterations": [
+          [
+            8,
+            0,
+            11
+          ],
+          [
+            3,
+            0,
+            3
+          ]
+        ],
+        "label": "9.5 zero-stride VLEN256",
+        "sourceSHA256": "9006c15dc500db045a118cd9fdcaf13faec4f698229f9eb31722c801a5e1ec6f",
+        "values": [
+          0,
+          0,
+          7,
+          0,
+          2,
+          9,
+          5,
+          2,
+          7,
+          0,
+          -2,
+          9,
+          -10,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=256,elen=64,vext_spec=v1.0",
+        "elfSHA256": "752ee42064d18f67ceee811625c2ad37c2376ef7fd62c76a22a82bd88efe405d",
+        "iterations": [
+          [
+            8,
+            0,
+            11
+          ],
+          [
+            3,
+            32,
+            3
+          ]
+        ],
+        "label": "9.5 corrected n11 VLEN256",
+        "sourceSHA256": "f186d4de756c97847b68e8033edc84c74b7c84dbb6bd5dd477369d2d1401a9e4",
+        "values": [
+          0,
+          44,
+          7,
+          0,
+          2,
+          9,
+          5,
+          2,
+          7,
+          0,
+          8,
+          9,
+          0,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=256,elen=64,vext_spec=v1.0",
+        "elfSHA256": "1f228dbccbc7be195a8e7b1d3751eb85e71dc450e178f15151e7f26ed4b6ff36",
+        "iterations": [],
+        "label": "9.5 corrected n0 VLEN256",
+        "sourceSHA256": "1b3b33095efbceb694752147468b3a4105bab4b80a3a3252de08fa247920f375",
+        "values": [
+          0,
+          0,
+          -3,
+          0,
+          2,
+          -1,
+          5,
+          -8,
+          7,
+          0,
+          -2,
+          9,
+          -10,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=256,elen=64,vext_spec=v1.0",
+        "elfSHA256": "dabb9b52ec556da3584d7bff55eebf0e862a656aeb2a363ad2b0ba04a36d3177",
+        "iterations": [
+          [
+            1,
+            0,
+            1
+          ]
+        ],
+        "label": "9.5 corrected n1 VLEN256",
+        "sourceSHA256": "2a8a70f560b601ea2e26f776c5d41a5a8ed6486c9acb60cf2763b529bd072d69",
+        "values": [
+          0,
+          4,
+          7,
+          0,
+          2,
+          -1,
+          5,
+          -8,
+          7,
+          0,
+          -2,
+          9,
+          -10,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=256,elen=64,vext_spec=v1.0",
+        "elfSHA256": "976d206df65834c95b162381d6eb46a388c242423d8eeb538e981e3bd337fb91",
+        "iterations": [
+          [
+            5,
+            0,
+            5
+          ]
+        ],
+        "label": "9.5 corrected n5 VLEN256",
+        "sourceSHA256": "f6497ed9f55c5db17b7dea06f18b98e7ca0bc759f868fa76acc947af49911351",
+        "values": [
+          0,
+          20,
+          7,
+          0,
+          2,
+          9,
+          5,
+          -8,
+          7,
+          0,
+          -2,
+          9,
+          -10,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=256,elen=64,vext_spec=v1.0",
+        "elfSHA256": "56b686cd0abe9581fd709f60b048ccd33c23414c00dd1a7a059eabd53c8210dc",
+        "iterations": [
+          [
+            8,
+            0,
+            17
+          ],
+          [
+            8,
+            32,
+            9
+          ],
+          [
+            1,
+            64,
+            1
+          ]
+        ],
+        "label": "9.5 corrected n17 VLEN256",
+        "sourceSHA256": "741e489c2bb7f197a8459596a0d8fabe10070de43f330e228b4cc70ac231b438",
+        "values": [
+          0,
+          68,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0,
+          -1,
+          -2,
+          -3,
+          -4,
+          -5,
+          -6,
+          -7,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=256,elen=64,vext_spec=v1.0",
+        "csr": [
+          [
+            8,
+            16
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            8,
+            16
+          ]
+        ],
+        "elfSHA256": "6856e612eef5d1dd27c443c252aa12e1aaf40ff0ab7aebbc4da147e0ea782c09",
+        "iterations": [],
+        "label": "9.5 preservation starter VLEN256",
+        "sourceSHA256": "64ff404795eb03f22a0ec9e03d5403311b2bcbd440de423b16532121a772ab94",
+        "values": [
+          8,
+          3,
+          8,
+          8,
+          16,
+          10,
+          10,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=256,elen=64,vext_spec=v1.0",
+        "csr": [
+          [
+            8,
+            16
+          ],
+          [
+            3,
+            16
+          ],
+          [
+            8,
+            16
+          ]
+        ],
+        "elfSHA256": "279876a52b024742b3956fbd221644f57ef1c77a65b6e0399cc4ee1ee45ef5f1",
+        "iterations": [],
+        "label": "9.5 preservation fresh A VLEN256",
+        "sourceSHA256": "e42ce5ab5a900fc5065f49c9d2c8ae6be21219413f22c1d902444142fb3b7b74",
+        "values": [
+          8,
+          3,
+          8,
+          8,
+          16,
+          5,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          324508639
+        ]
+      },
+      {
+        "cpu": "rv64,v=true,vlen=256,elen=64,vext_spec=v1.0",
+        "csr": [
+          [
+            8,
+            16
+          ],
+          [
+            2,
+            16
+          ],
+          [
+            8,
+            16
+          ]
+        ],
+        "elfSHA256": "7dfe89058de4c8382011fe1bff0c138c223fa20cf95ad10a478866cfd2596cc4",
+        "iterations": [],
+        "label": "9.5 preservation fresh B VLEN256",
+        "sourceSHA256": "724ea3078d7b7e95c4085a38704ae928bcbd696379b0aa9cbcbe36790587a591",
+        "values": [
+          8,
+          2,
+          8,
+          8,
+          16,
+          12,
+          12,
+          7,
+          7,
+          7,
+          7,
+          7,
+          7,
+          324508639
+        ]
+      }
+    ]
+  }
+}

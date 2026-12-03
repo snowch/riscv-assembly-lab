@@ -1,0 +1,5 @@
+CONTEXT parent_before_fork {"pc":"0x0000000000010028","rawFprViaInteger":"0x3ff8000000000000","frm":"0x0000000000000001","fflags":"0x0000000000000008","observedKernelSwitches":0}
+CONTEXT child_checkpoint {"pc":"0x0000000000010090","rawFprViaInteger":"0x4004000000000000","frm":"0x0000000000000003","fflags":"0x0000000000000001","observedKernelSwitches":2}
+CONTEXT child_resumed {"pc":"0x00000000000100a8","rawFprViaInteger":"0x4004000000000000","frm":"0x0000000000000003","fflags":"0x0000000000000001","observedKernelSwitches":4}
+CONTEXT parent_resumed {"pc":"0x0000000000010058","rawFprViaInteger":"0x3ff8000000000000","frm":"0x0000000000000001","fflags":"0x0000000000000008","observedKernelSwitches":8}
+SUMMARY {"actualKernelSwitches":8,"parentPreserved":true,"childPreserved":true,"actualGuestReturn":true,"contextQualified":true}

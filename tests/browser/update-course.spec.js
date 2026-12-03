@@ -84,7 +84,7 @@ test("two-window update preserves real results and independent drafts, vetoes fa
   await context.addInitScript(() =>
     localStorage.setItem("riscv-assembly-lab:runner-intro:1", "1"),
   );
-  await page.goto(base + "/lessons/addition/");
+  await page.goto(base + "/lessons/addition-wraps/");
   await expect(page.locator("#run")).toBeEnabled();
   await page
     .locator("#source-editor .cm-content")
@@ -92,7 +92,7 @@ test("two-window update preserves real results and independent drafts, vetoes fa
   await page.locator("#prediction").fill("42");
   await page.locator("#lesson-complete").check();
   const other = await context.newPage();
-  await other.goto(base + "/lessons/constants-and-inputs/");
+  await other.goto(base + "/lessons/compare-values/");
   await expect(other.locator("#run")).toBeEnabled();
   const otherCode =
     (await other.locator("#source").inputValue()) + "\n# independent draft";
@@ -173,7 +173,7 @@ test("missing runtime has persistent recovery, retains source and restores keybo
     localStorage.setItem("riscv-assembly-lab:runner-intro:1", "1"),
   );
   unavailable = true;
-  await page.goto(base + "/lessons/addition/");
+  await page.goto(base + "/lessons/addition-wraps/");
   await expect(page.locator("#run")).toBeEnabled();
   const source =
     (await page.locator("#source").inputValue()) +

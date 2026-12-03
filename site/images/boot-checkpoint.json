@@ -1,10 +1,10 @@
 {
   "schema": 1,
   "point": "fsinit",
-  "pc": "0x80004d5e",
-  "runtime": "cd7b6dea1a60592e8d50905b72ec791f72730fd7d33de926b8be2981b1db3976",
-  "kernel": "4a0a1555faa8160bf5e445cbb95af73d6cff28f1a45257db98e30417dc4507af",
+  "pc": "0x800054b6",
+  "runtime": "0ba28484098f7392088466d0e5f698d660ec29f330fc92875f8522e49d4982cc",
+  "kernel": "9b9e5becd8bb83a2a0946fb1596cbe6b13183c227e3a54c04f52f80900de05e4",
   "disk": "90397a946f1a5d458361df39e54056512f083b2a3fb3ecf750889a4eed6d0d4b",
-  "checkpoint": "c551d7b8c54691d16d095fb7029a1686e544e36016ba8e9458022043a0de9b86",
-  "bytes": 419708
+  "checkpoint": "262630ac50ceb1c0d7dd720000ac03d2bede0c122420fec3f11d94ae54d9196a",
+  "bytes": 406591
 }

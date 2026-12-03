@@ -1,0 +1,94 @@
+{
+  "id": "memory-hierarchy-locality",
+  "module": "chapter-7",
+  "title": "Memory hierarchy, cache lines and locality",
+  "summary": "Track nearby addresses and reuse in an initially empty unlimited line model.",
+  "kind": "conceptual-model",
+  "before": [
+    "A cache holds copies of memory in fixed-size lines. Spatial locality means nearby addresses are used; temporal locality means an address is used again. A hit finds a resident line. A miss fetches a line in this simplified model. Real hardware has several levels; this exercise is a single data cache model."
+  ],
+  "model": {
+    "title": "Conceptual model — not measured CPU timing",
+    "type": "line-locality",
+    "assumptions": [
+      "Nonnegative integer byte addresses; line sizes 8/16/32; initially empty unlimited lines, no eviction. Each address denotes one byte access here.",
+      "Block start = floor(addr/line)*line. No latency assumption."
+    ],
+    "worked": {
+      "addresses": [
+        0,
+        8,
+        16,
+        24,
+        0
+      ],
+      "line": 16,
+      "starts": [
+        0,
+        0,
+        16,
+        16,
+        0
+      ],
+      "outcomes": "MHMHH"
+    },
+    "caseColumns": [
+      "Addresses",
+      "Line bytes",
+      "Misses",
+      "Hits"
+    ],
+    "cases": [
+      [
+        [
+          0,
+          16,
+          32,
+          48
+        ],
+        16,
+        4,
+        0
+      ],
+      [
+        [
+          8,
+          0,
+          8,
+          0
+        ],
+        16,
+        1,
+        3
+      ],
+      [
+        [
+          15,
+          16,
+          17,
+          15
+        ],
+        16,
+        2,
+        2
+      ],
+      [
+        [
+          0,
+          8,
+          16,
+          24,
+          0
+        ],
+        8,
+        4,
+        1
+      ]
+    ]
+  },
+  "experiment": {
+    "task": "Change the line size and address stream; predict a hit before stepping. Distinguish spatial locality (same nearby block) and temporal reuse (previous address).",
+    "hint": "These addresses are illustrative offsets, not physical cache tags."
+  },
+  "integrationGate": "Pure conceptual model, no fake editor or CPU run; local 7.2/7.7 novel reference gates."
+}

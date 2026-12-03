@@ -1,0 +1,83 @@
+{
+  "id": "fp-load-store",
+  "module": "chapter-8",
+  "title": "Real loads/stores and floating registers",
+  "summary": "Observe actual FLW/FLD and FSW/FSD raw bits, storage widths and boxing.",
+  "before": [
+    "FLW loads four bytes into a floating-point register. On this 64-bit floating register architecture the upper 32 bits must be ones (NaN boxing); FSW stores only the low four bytes. FLD/FSD transfer all eight bytes. They move bit patterns, not numeric integer-to-float conversions."
+  ],
+  "referenceVersions": [
+    {
+      "title": "IEEE 754-2019",
+      "url": "https://standards.ieee.org/standard/754-2019.html"
+    },
+    {
+      "title": "RISC-V unprivileged ISA 20240411, F/D v2.2",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/f-st-ext.html"
+    },
+    {
+      "title": "RISC-V D v2.2",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/d-st-ext.html"
+    },
+    {
+      "title": "RISC-V ELF psABI (LP64D)",
+      "url": "https://riscv-non-isa.github.io/riscv-elf-psabi-doc/"
+    }
+  ],
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "observe": [
+    "t0",
+    "t1",
+    "t2"
+  ],
+  "result": "t1",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "firstRun": "Step from actual FLW, through stores; inspect raw FPR and actual bytes/address/width, then Run to result.",
+  "firstObservation": "Expected ft0=ffffffff3fc00000, ft1=c004000000000000, t1/t2 same raw; dst_s/dst_d exact bytes, guard unchanged. Treat as predictions until genuine current pause.",
+  "experiment": {
+    "task": "Repair faulty FSW offset20 to16. Edit paired source declarations and compare actual guard and destination bytes.",
+    "hint": "FSW writes only four low bytes."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Repair the destination offset",
+      "sourceFile": "fp-load-store-exercise.s",
+      "task": "Repair FSW and verify bit-preserving stores and guards.",
+      "caseColumns": [
+        "S raw",
+        "D raw",
+        "Expected boxed S"
+      ],
+      "cases": [
+        [
+          "80000000",
+          "0000000000000001",
+          "ffffffff80000000"
+        ],
+        [
+          "7fc00000",
+          "7ff0000000000000",
+          "ffffffff7fc00000"
+        ],
+        [
+          "00000001",
+          "8000000000000000",
+          "ffffffff00000001"
+        ],
+        [
+          "bf000000",
+          "3ff8000000000000",
+          "ffffffffbf000000"
+        ]
+      ]
+    }
+  },
+  "integrationGate": "BLOCKED for learner activation until #84 scoped operations, genuine browser direct FPR/CSR/memory state, ABI/context as applicable, #98 integrated runtime and independent 8.3/8.4 novel FPR/rounding reference. Actual FLW/FSD width/boxing and direct FPR read distinct from visible fmv.x.d cross-check."
+}

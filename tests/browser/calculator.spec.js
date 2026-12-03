@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test";
 test("calculator handles exact prefixes, width boundaries, aligned carries and recovery", async ({
   page,
 }) => {
-  await page.goto("/lessons/addition/");
+  await page.goto("/lessons/add-subtract/");
   await page.locator("#open-calculator").click();
   await expect(page.locator("#calculator-dialog")).toBeVisible();
   await expect(page.locator("#calc-width")).toHaveValue("64");
@@ -69,10 +69,9 @@ test("calculator handles exact prefixes, width boundaries, aligned carries and r
 test("opening calculator preserves a paused lesson, draft, prediction and viewport", async ({
   page,
 }) => {
-  await page.goto("/lessons/addition/");
+  await page.goto("/lessons/add-subtract/");
   await expect(page.locator("#run")).toBeEnabled();
-  await page.locator("#prediction").fill("12");
-  await page.locator("#step").click();
+  await page.locator("#debug").click();
   await expect(page.locator("#state-badge")).toHaveText("Paused", {
     timeout: 45000,
   });
@@ -95,12 +94,17 @@ test("opening calculator preserves a paused lesson, draft, prediction and viewpo
   await expect(page.locator("#source")).toHaveValue(source);
   await expect(page.locator("#step-location")).toHaveText(pc);
   await expect(page.locator("#state-badge")).toHaveText("Paused");
-  await expect(page.locator("#prediction")).toHaveValue("12");
+  // Canonical full-source lesson asks for a prediction from actual inputs rather than a legacy form.
+  await expect(page.locator("#t0-decimal")).toHaveText("7");
+  await expect(page.locator("#t1-decimal")).toHaveText("5");
+  await expect(page.locator("#chapter-start-breakpoint")).toBeChecked();
   expect(await page.evaluate(() => scrollY)).toBe(position);
-  await page.locator("#continue").click();
+  await page.locator("#step").click();
   await expect(page.locator("#t2-decimal")).toHaveText("12", {
     timeout: 45000,
   });
+  await page.locator("#continue").click();
+  await expect(page.locator("#state-badge")).toHaveText("Finished", {timeout:45000});
 });
 
 test("calculator is available on Hello World and survives blocked browser storage", async ({

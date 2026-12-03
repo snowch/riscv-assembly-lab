@@ -1,0 +1,9 @@
+check	Run npm test	2026-12-01T03:18:34.3258843Z ℹ tests 118
+check	Run npm test	2026-12-01T03:18:34.3259087Z ℹ pass 117
+check	Run npm test	2026-12-01T03:18:34.3259350Z ℹ fail 1
+check	Run npm test	2026-12-01T03:18:34.3260043Z ✖ failing tests:
+check	Run npm test	2026-12-01T03:18:34.3260232Z test at tests/program-structure.test.js:28:1
+check	Run npm test	2026-12-01T03:18:34.3261085Z   AssertionError [ERR_ASSERTION]: The input did not match the regular expression /^__COURSE_DONE__\n/. Input:
+check	Run npm test	2026-12-01T03:18:34.3261584Z   '__COURSE_DONE__'
+check	Run npm test	2026-12-01T03:18:34.3264219Z     actual: '__COURSE_DONE__',
+check	Run npm test	2026-12-01T03:18:34.3264467Z     expected: /^__COURSE_DONE__\n/,

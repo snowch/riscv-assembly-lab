@@ -1,0 +1,61 @@
+/* Compact actual readings; no fixed width or second execution toolbar. */
+.fp-observation table { width:100%; table-layout:fixed; }
+.fp-observation th:first-child { width: 30%; }
+.fp-observation td, .fp-observation p, #chapter-live-step p { overflow-wrap:anywhere; }
+.fp-observation td { font-variant-numeric:tabular-nums; }
+.fp-observation details { margin-block:.4rem; }
+#fp-result { font-weight:600; }
+@media (max-width:640px) {
+  .machine-lesson .reference-workbench[data-reference-active="true"]:has(.fp-observation) .workspace .editor:not(.expanded) {
+    height:var(--editor-fixed-height,clamp(220px,var(--editor-content-height,240px),240px));
+  }
+}
+@media (max-width:640px) {
+  .reference-workbench:has(.fp-observation) .run-actions button {
+    font-size:.75rem;
+    padding-inline:4px;
+  }
+}
+
+/* The common summary already includes a named current pause and one detail
+   link. Keep all task-primary observed rows next to the action without
+   repeating the heading or changing editor code size. */
+.reference-workbench:has(.fp-observation) #chapter-live-step:not([hidden]) {
+  position:relative;
+  padding:.3rem .6rem;
+}
+.reference-workbench:has(.fp-observation) #chapter-live-step h3 {
+  position:absolute;
+  width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;border:0;
+}
+.reference-workbench:has(.fp-observation) #chapter-live-step p {
+  line-height:1.25;
+  margin:.1rem 0;
+  white-space:pre-line;
+}
+.reference-workbench:has(.fp-observation) #chapter-live-step .live-step-last:has([data-live-step="last"]:not([hidden])) {
+  margin:0;padding:0;border:0;
+}
+.reference-workbench:has(.fp-observation) #chapter-live-step [data-live-step="last"] {
+  font-weight:normal;font-family:var(--mono,monospace);
+}
+.reference-workbench:has(.fp-observation):has(#chapter-live-step:not([hidden])) :is(#sticky-operation,#step-location){display:none!important;}
+
+/* Local tables preserve readable complete raw hex without widening the page. */
+.machine-lesson:has(.fp-observation) .next-step>div {min-width:0;max-width:100%}
+.fp-case-region {overflow-x:auto;max-width:100%;min-width:0}
+.fp-case-region table {min-width:max-content}
+.machine-lesson:has(.fp-observation) .reference-introduction-copy {min-width:0}
+.machine-lesson:has(.fp-observation) .next-step p {overflow-wrap:anywhere}
+.fp-case-region table {table-layout:auto;min-width:32rem}
+/* Historical per-process rows are adjacent but progressively disclosed. */
+#fp-context-history {margin-top:.25rem}
+#fp-context-history summary {min-height:44px;padding:.4rem 0;font-size:.85rem}
+.fp-context-history-region {overflow-x:auto;max-width:100%}
+.fp-context-history-region table {width:max-content;min-width:100%;border-collapse:collapse;font-size:.82rem}
+.fp-context-history-region :is(th,td) {padding:.3rem;border:1px solid var(--border);text-align:start;white-space:normal;max-width:16rem;overflow-wrap:anywhere}
+
+/* Normal context path needs only Run, Continue and Stop. The shared Tools
+   disclosure retains explicit assembly/link and manual Step controls. */
+.reference-workbench[data-fp-context="true"]:not([data-tools-open="true"]) :is(#project-assemble,#project-link,#step) {display:none!important}
