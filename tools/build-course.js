@@ -1,3 +1,5 @@
+import { positiveWalkConfig } from "../site/course/sv39-positive-model.js";
+import { positiveWalkMarkup } from "../site/course/sv39-positive-reference.js";
 import { tlbMarkup } from "../site/course/tlb-reference.js";
 import { ecallWriteMarkup } from "../site/course/ecall-write-observation.js";
 import { elfStackMarkup } from "../site/course/elf-stack-observation.js";
@@ -154,7 +156,19 @@ mountTlbReference(document.getElementById("tlb-model"),createTlbTimeline,lesson.
  const marker=await readFile(tlbMarker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
  if(marker==="#107 local pure translation-cache reference\n")await rm(tlbDir,{recursive:true,force:true});
 }
-const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo,[...localAscii,...localTlb].sort((a,b)=>Number(a.unit)-Number(b.unit)));
+// Local-only fixed ordinary mapped 11.6; no alternate mapping or invalid-address input.
+const localSv39=[];
+const walkDir=new URL("lessons/sv39-page-walk/",root),walkMarker=new URL(".local-positive-walk-review",walkDir);
+if(process.argv.includes("--review-sv39-positive")){
+ const src=new URL("../content/chapter-11/",import.meta.url),lesson=JSON.parse(await readFile(new URL("sv39-page-walk.json",src),"utf8"));
+ lesson.unit="11.6";lesson.title="11.6 — "+lesson.title;
+ lesson.model=positiveWalkConfig(lesson.model);
+ localSv39.push(lesson);await mkdir(walkDir,{recursive:true});await writeFile(walkMarker,"#107 local pure fixed positive walk reference\n");
+}else{
+ const marker=await readFile(walkMarker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
+ if(marker==="#107 local pure fixed positive walk reference\n")await rm(walkDir,{recursive:true,force:true});
+}
+const courseNavigation = createCourseNavigation(openingSequence, lessons, MODULES, chapterTwo,[...localAscii,...localSv39,...localTlb].sort((a,b)=>Number(a.unit)-Number(b.unit)));
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -466,6 +480,19 @@ for(const lesson of localTlb){
  ${courseNavigation.adjacent(lesson.id)}</main></div>`;
  await writeFile(new URL("index.html",tlbDir),document(lesson.title,body,{
   asciiComposition:true,script:"./model-page.js",styles:["../../course/reference-composition.css","../../course/tlb-reference.css"],
+  data:`<script type="application/json" id="lesson-data">${JSON.stringify({id:lesson.id,model:lesson.model}).replaceAll("<","\\u003c")}</script>`
+ }));
+}
+for(const lesson of localSv39){
+ const body=`<div class="course-layout"><main id="main" class="machine-lesson tlb-lesson">${courseNavigation.navigation(lesson.id)}
+ <div class="intro"><h1>${escape(lesson.title)}</h1></div>
+ <p class="tlb-context">Conceptual page table, not actual guest. Three 9-bit indices and a 12-bit byte offset.</p>
+ ${positiveWalkMarkup(lesson.model)}
+ <details class="explanation"><summary>What the model means</summary>${paragraphs(lesson.before)}<p>The model uses a fixed 4 KiB leaf; Sv39 also supports larger pages, not modelled here. The authored table entries contain V, and the leaf has these illustrative flags: ${escape(lesson.model.leafFlags.join(", "))}. This is not a memory-access or permission test.</p><ul>${lesson.referenceVersions.map(ref=>`<li><a href="${escape(ref.url)}">${escape(ref.title)}</a></li>`).join("")}</ul></details>
+ <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>
+ ${courseNavigation.adjacent(lesson.id)}</main></div>`;
+ await writeFile(new URL("index.html",walkDir),document(lesson.title,body,{
+  asciiComposition:true,script:"../../course/sv39-positive-page.js",styles:["../../course/reference-composition.css","../../course/tlb-reference.css","../../course/sv39-positive-reference.css"],
   data:`<script type="application/json" id="lesson-data">${JSON.stringify({id:lesson.id,model:lesson.model}).replaceAll("<","\\u003c")}</script>`
  }));
 }
