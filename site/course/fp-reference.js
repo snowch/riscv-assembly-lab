@@ -41,11 +41,49 @@ export function fpBytes(view,name,width){
   if(!bytes.every(b=>Number.isInteger(b)&&b>=0&&b<=255))return null;
   return ["0x"+window.address.toString(16),bytes.map(b=>b.toString(16).padStart(2,"0")).join(" ")];
 }
+// The compact view is a projection of the same *current* identity-matched
+// observation. Shorten a binary32 reading only when actual upper bits are ones.
+function compactRaw(raw,bits){
+  return bits===32&&raw.startsWith("0xffffffff")? "0x"+raw.slice(-8)+" (boxed S)" : raw;
+}
+// For an ordinary single store step, its linked instruction and post-step
+// base register (stores do not write the GPR) identify a named teaching window.
+// Do not attribute data to a store if the trace, linked operand, address or
+// observed bytes are absent; do not calculate any bytes from register values.
+export function touchedDestination(view){
+  const trace=view.lastStep;
+  if(!trace||trace.to!==view.pc||!hex64.test(trace.from)||!hex64.test(trace.to)||
+    BigInt(trace.to)!==BigInt(trace.from)+4n)return null;
+  const ins=view.build?.disassembly?.find(i=>BigInt(i.address)===BigInt(trace.from));
+  const match=ins?.text?.match(/^(fsw|fsd)\s+[^,]+,\s*(-?\d+)\((\w+)\)/);
+  if(!match)return null;
+  const [name,width]=match[1]==="fsw"?["dst_s",4]:["dst_d",8];
+  const base=view.state?.registers?.[match[3]], observed=fpBytes(view,name,width);
+  if(!hex64.test(base)||!observed||BigInt(observed[0])!==BigInt.asUintN(64,BigInt(base)+BigInt(match[2])))return null;
+  return name;
+}
+export function compactFpSummary(view,fp,transfer,bits,atResult,next,accrued){
+  const pause=atResult?"Actual inspect_result":"Before "+(next?.text?.split(/\s+/)[0]??("PC "+fp.pc))+" · current (may be incoming)";
+  const current=pause+" · fflags "+fp.fflags+" ("+accrued+")";
+  if(transfer){
+    const touched=touchedDestination(view);
+    const bytes=(name,width)=>{
+      const value=fpBytes(view,name,width);
+      return name+(touched===name?" (stored)":"")+": "+(value?value[1]:"Unavailable");
+    };
+    return {current,
+      inputs:"ft0 "+compactRaw(fp.registers[0],32)+"\nft1 "+fp.registers[1],
+      last:bytes("dst_s",4),destination:bytes("dst_d",8)};
+  }
+  return {current,
+    last:"RNE ft2 "+compactRaw(fp.registers[2],bits),
+    destination:"RUP ft3 "+compactRaw(fp.registers[3],bits)};
+}
 export function fpReferenceMarkup(lesson){
   return `<section id="number-observation" class="number-observation fp-observation" aria-labelledby="fp-heading"><h2 id="fp-heading">Actual floating-point observations</h2><p id="fp-status" role="status">Run to result or Start debugging to observe the current program.</p>
   <p id="fp-result" hidden></p>
   <details id="fp-details" hidden><summary>Raw FPR and decoded readings, CSR${lesson.fpReference==="transfer"?", memory":""}</summary>
-  <p>Direct architectural floating-register readings, not values inferred from integer moves. Decodes interpret the named teaching registers as S or D for this activity; arbitrary edited instructions may use other formats. Incoming registers before their writes are not results.</p>
+  <p>Direct architectural floating-register readings, not values inferred from integer moves. Decodes interpret the named teaching registers as S or D for this activity; arbitrary edited instructions may use other formats. Incoming registers before their writes are not results. RNE/RUP name the teaching register slots, not proof of any rounding instruction in edited source.</p>
   <table><thead><tr><th scope="col">FPR</th><th scope="col">Actual raw and decoded</th></tr></thead><tbody id="fp-registers"></tbody></table>
   <p id="fp-flags"></p><p>frm is the current dynamic rounding mode in fcsr, not the explicit rounding operand of an individual instruction.</p>
   ${lesson.fpReference==="transfer"?'<table><thead><tr><th scope="col">Linked byte window</th><th scope="col">Actual address and little-endian bytes</th></tr></thead><tbody id="fp-memory"></tbody></table><p>Four-byte S and eight-byte D windows use current linked labels and observed memory only. Guard words are ordinary adjacent data.</p>':""}
@@ -80,6 +118,6 @@ export function mountFpReference(root,lesson){
     const summary=resultNames.map(([name,i])=>name+" "+fp.registers[i]).join(" · ");
     put("fp-status",atResult?"At actual inspect_result; Continue to finish.":"At a current architectural pause; registers may still be incoming.");
     put("fp-result",summary+" · fflags "+fp.fflags);
-    renderLiveStepSummary({current:atResult?"Actual pause inspect_result":"Before "+(next?.text??("PC "+fp.pc)),destination:summary,interpretation:"Actual fflags "+fp.fflags+" ("+accrued+")"});
+    renderLiveStepSummary(compactFpSummary(view,fp,transfer,bits,atResult,next,accrued));
   };
 }
