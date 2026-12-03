@@ -22,7 +22,7 @@
   },
   "kind": "program",
   "language": "asm",
-  "foldSource": true,
+  "foldSource": false,
   "observe": [
     "s0",
     "t2"
@@ -51,10 +51,10 @@
         "linker": "-T lab.ld --no-relax",
         "command": "qemu-system-riscv64 -machine virt -smp 2 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234"
       },
-      "gate": "BLOCKED actual execution activation: C real multi-hart engine, shared coherent memory, per-hart PC/register identity, A/FENCE.I/fence and privilege/debugger pause scope qualification, plus local 10.1/10.2 novel UX reference. External QEMU virt is a separately reviewed target candidate, never silently replaces required browser core."
+      "gate": "Selected bounded ordinary hart reference; current exact integrated runtime/UX and independent chapter review/publication gates required."
     }
   },
-  "integrationGate": "BLOCKED actual execution activation: C real multi-hart engine, shared coherent memory, per-hart PC/register identity, A/FENCE.I/fence and privilege/debugger pause scope qualification, plus local 10.1/10.2 novel UX reference. External QEMU virt is a separately reviewed target candidate, never silently replaces required browser core.",
+  "integrationGate": "Selected bounded ordinary hart reference; current exact integrated runtime/UX and independent chapter review/publication gates required.",
   "caseColumns": [
     "Initial",
     "Expected counter"

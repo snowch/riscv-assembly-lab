@@ -11,6 +11,6 @@ test("actual assembly of all bounded source-edit cases and explicit reservation/
  for(const n of [0,2,1001])await assert.rejects(artifact(s.replace(".equ COUNT,1",".equ COUNT,"+n),ld),/Invalid bounded/);
  for(const n of ["lesson-failure-diagnostic.s","lesson-single-hart.s"])await artifact(await source("reservation-retry",n),await source("reservation-retry","lab.ld"));
  const f=await source("fence-i-local","lesson.s"),fl=await source("fence-i-local","lab.ld");
- for(const raw of ["0x00900513","0x00500513","0xfff00513"]){const b=await artifact(f.replace("0x00900513",raw),fl);const pc=b.parsed.symbols.get("target").value;assert.equal(b.parsed.view.getUint32(b.parsed.offset(pc),true),0x00700513);}
+ for(const immediate of [9,5,-1]){const s=f.replace("addi a0,x0,9","addi a0,x0,"+immediate),b=await artifact(s,fl),first=b.parsed.symbols.get("first").value,second=b.parsed.symbols.get("second").value;assert.equal(b.parsed.view.getUint32(b.parsed.offset(first),true),0x00700513);assert.equal(b.parsed.view.getUint32(b.parsed.offset(second),true)>>>20,immediate&0xfff);assert.equal(b.parsed.view.getUint32(b.parsed.offset(b.parsed.entry+8),true),0x0000100f);}
  for(const n of ["lesson-atomic-reference.s","lesson-lr-reference.s","lesson-scaffold.s"])await artifact(await source("shared-counter-repair",n),await source("shared-counter-repair","lab.ld"));
 });

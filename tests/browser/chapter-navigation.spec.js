@@ -28,7 +28,7 @@ async function menu(page,id) {
   await expect(panel.locator(".course-menu-legacy")).toHaveJSProperty("open",false);
   await expect(panel.locator('.chapter-menu-group[data-course-module="chapter-1"] a')).toHaveCount(8);
   await expect(panel.locator('a[aria-current="page"]')).toHaveAttribute("href",`../${id}/`);
-  await expect(marks(page)).toHaveCount(110);
+  await expect(marks(page)).toHaveCount(118);
   return toggle;
 }
 async function capture(page,moment,selector) {
@@ -49,7 +49,7 @@ async function capture(page,moment,selector) {
 test("Start follows all eight opening lessons, with the same compact menu and completion state",async({page},info)=>{
   test.setTimeout(140000);
   await page.goto("/");
-  await expect(page.locator("#course-progress")).toHaveText("110 lessons · 0 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("118 lessons · 0 marked complete in this browser.");
   await page.locator("#course-contents > summary").click();
   await page.locator("#chapter-1 > summary").click();
   await expect(page.locator("#chapter-1 li")).toHaveCount(8);
@@ -96,22 +96,22 @@ test("Start follows all eight opening lessons, with the same compact menu and co
   await expect(page).toHaveURL(/\/#chapter-1$/);
   await expect(page.locator("#course-contents")).toHaveJSProperty("open",true);
   await expect(page.locator("#chapter-1")).toHaveJSProperty("open",true);
-  await expect(page.locator("#course-progress")).toHaveText("110 lessons · 2 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("118 lessons · 2 marked complete in this browser.");
 });
 test("progress counts only catalogue IDs and refreshes across tabs",async({page,context})=>{
   await page.goto("/");
   await page.evaluate(()=>localStorage.setItem("riscv-assembly-lab:complete:v1",JSON.stringify(["add-subtract","retired-route"])));
   await page.reload();
-  await expect(page.locator("#course-progress")).toHaveText("110 lessons · 1 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("118 lessons · 1 marked complete in this browser.");
   const tab=await context.newPage();
   await tab.goto("/lessons/take-program-outside/");
   await tab.locator("#lesson-complete").check();
-  await expect(page.locator("#course-progress")).toHaveText("110 lessons · 2 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("118 lessons · 2 marked complete in this browser.");
   const toggle=await menu(tab,"take-program-outside");
   await expect(tab.locator('#course-navigation [data-completion="take-program-outside"]')).toBeVisible();
   await toggle.press("Escape");
   await tab.locator("#lesson-complete").uncheck();
-  await expect(page.locator("#course-progress")).toHaveText("110 lessons · 1 marked complete in this browser.");
+  await expect(page.locator("#course-progress")).toHaveText("118 lessons · 1 marked complete in this browser.");
   expect(await tab.evaluate(()=>JSON.parse(localStorage.getItem("riscv-assembly-lab:complete:v1")))).toContain("retired-route");
   await tab.close();
 });
@@ -159,7 +159,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await page.goto(base+"/");
     const catalogue=await page.evaluate(()=>fetch("./course/catalog.json").then(r=>r.json()));
     expect(catalogue.slice(0,8).map(x=>x.id)).toEqual(sequence);
-    expect(catalogue.length).toBe(110);
+    expect(catalogue.length).toBe(118);
     await page.getByRole("link",{name:/Start the course/}).click();
     for(const id of sequence){
       await expect(page).toHaveURL(new RegExp(`/lessons/${id}/$`));
@@ -366,6 +366,16 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
         await expect(page.locator("#run,#debug,#step")).toHaveCount(0);
         expect(page.workers()).toHaveLength(0);
       }
+      console.log("OFFLINE_JOURNEY",id);
+    }
+    const chapterTen=["two-harts-shared-word","reservation-retry","atomic-add","lock-acquire-release","rvwmo-message-passing","coherence-consistency","fence-i-local","shared-counter-repair"];
+    expect(catalogue.filter(l=>l.module==="chapter-10").map(l=>l.id)).toEqual(chapterTen);
+    for(const [i,id] of chapterTen.entries()){
+      await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
+      await expect(page.getByRole("navigation",{name:"Breadcrumb"})).toContainText("Chapter 10 — Harts and atomics");
+      expect(await page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+      if([4,5].includes(i)){await expect(page.locator("#ordering-model")).toBeVisible();await expect(page.locator("#run,#debug,#step")).toHaveCount(0);}
+      else{await expect(page.locator("#source")).toHaveValue(/\.option norvc/);await expect(page.locator("#run")).toBeEnabled();}
       console.log("OFFLINE_JOURNEY",id);
     }
     await next(page).click();

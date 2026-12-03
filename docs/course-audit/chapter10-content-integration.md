@@ -25,3 +25,10 @@ assets and typed project profile now exercise ordinary actual two-hart
 Run/Step/current-state and archive/offline in an opt-in package only.
 See [bounded actual evidence](chapter10-hartpair-reference.md); independent
 local reference review and all final gates remain. Default routes unchanged.
+
+**Superseding scope, #103 SPEC_READY 7388733557:** the historical 10.7
+instruction-modification fixture and artifact qualification described
+above are not the canonical learner demonstration. The approved
+replacement uses two prelinked static functions with FENCE.I between
+them and fresh source builds; it does not modify executable memory or
+test protection or cache coherence. See [current integrated scope](chapter10-final-integration.md).

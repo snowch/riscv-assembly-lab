@@ -632,6 +632,70 @@
     "unit": "9.6"
   },
   {
+    "id": "two-harts-shared-word",
+    "title": "10.1 — Two harts, one shared word",
+    "summary": "Compare an intentionally synchronized lost-update case with a conceptual event model.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.1"
+  },
+  {
+    "id": "reservation-retry",
+    "title": "10.2 — Reservation and retry",
+    "summary": "Trace actual LR/SC reservation/status and retry under contention.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.2"
+  },
+  {
+    "id": "atomic-add",
+    "title": "10.3 — Atomic add",
+    "summary": "Compare actual indivisible AMOADD and returned old value.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.3"
+  },
+  {
+    "id": "lock-acquire-release",
+    "title": "10.4 — Lock acquire/release",
+    "summary": "Observe real lock acquisition/release and protected shared increments.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.4"
+  },
+  {
+    "id": "rvwmo-message-passing",
+    "title": "10.5 — RVWMO and message passing",
+    "summary": "Compare possible observations in a stated simplified weak-order model.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.5"
+  },
+  {
+    "id": "coherence-consistency",
+    "title": "10.6 — Coherence versus consistency",
+    "summary": "Distinguish a per-address coherent order from cross-address visibility.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.6"
+  },
+  {
+    "id": "fence-i-local",
+    "title": "10.7 — Instruction fetch and FENCE.I",
+    "summary": "Observe two statically linked functions and local instruction-fetch synchronization; no instruction memory is modified.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.7"
+  },
+  {
+    "id": "shared-counter-repair",
+    "title": "10.8 — Independent shared counter repair",
+    "summary": "Repair a deterministic lost-update draft with real qualified atomic or LR/SC code.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.8"
+  },
+  {
     "id": "addition-wraps",
     "title": "Keep the bits that fit",
     "summary": "Observe a sum that exceeds a 64-bit register’s unsigned range.",

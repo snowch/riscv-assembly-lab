@@ -394,11 +394,11 @@ function objectiveOverview(lesson, markup) {
   const extra='<section id="objective-followup-readings" hidden aria-labelledby="objective-followup-heading"><h2 id="objective-followup-heading">Actual RV64 register readings</h2><p id="objective-followup-status" role="status">Choose Run to result to observe the current program.</p><table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody id="objective-followup-rows"></tbody></table><p id="objective-branch-trace" hidden></p></section>';
   return markup.replace(/(<section id="number-observation"[^>]*>)/,'$1'+extra);
 }
-// Local-only ordinary two-hart reference, never part of the default catalogue.
+// Canonical Chapter X, integrated approved positive two-hart references.
 const localChapterTen=[];
 for(const [id,unit] of [["two-harts-shared-word","10.1"],["reservation-retry","10.2"],["atomic-add","10.3"],["lock-acquire-release","10.4"],["shared-counter-repair","10.8"]]){
  const dir=new URL("lessons/"+id+"/",root),marker=new URL(".local-hartpair-review",dir);
- if(process.argv.includes("--review-hartpair")&&(id!=="reservation-retry"||process.argv.includes("--review-reservation"))&&(!["lock-acquire-release","shared-counter-repair"].includes(id)||process.argv.includes("--review-lock-repair"))){
+ {
   const src=new URL("../content/chapter-10/",import.meta.url),lesson=JSON.parse(await readFile(new URL(id+".json",src),"utf8"));
   const spec=lesson.projects.a,files=await Promise.all(spec.files.map(async name=>({name,source:await readFile(new URL(spec.folder+"/"+name,src),"utf8")})));
   lesson.starter=files.find(f=>f.name===spec.entry).source;
@@ -439,7 +439,7 @@ for(const [id,unit] of [["two-harts-shared-word","10.1"],["reservation-retry","1
    lesson.experiment={task:"Run this complete deliberate lost-update example. Then open the separate independent repair draft below. Compare actual result and atomic or LR/SC evidence, not source spelling; use the fresh inputs and export complete current source and linker.",hint:"Ordering does not make load/add/store one operation."};
   }
   if(id==="reservation-retry"){
-   const diagnostic=process.argv.includes("--review-reservation-diagnostic");
+   const diagnostic=true;
    lesson.experiment={task:"Edit COUNT and the starting counter. Compare actual LR reads, SC status and RAM before/after; Step the selected hart or Run to result. A nonzero SC status means retry with a fresh LR.",hint:diagnostic?"Do not infer a retry count from final RAM. The separate one-attempt diagnostic below observes a peer write between LR and SC.":"Do not infer a retry count from final RAM. The separate diagnostic and additional target scope are not part of this bounded reference."};
    if(diagnostic){
     const single=lesson.projects.single,singleFiles=await Promise.all(single.files.map(async name=>({name,source:await readFile(new URL(single.folder+"/"+name,src),"utf8")})));
@@ -457,24 +457,31 @@ for(const [id,unit] of [["two-harts-shared-word","10.1"],["reservation-retry","1
    }
   }
   if(id!=="shared-counter-repair")lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
-  localChapterTen.push(lesson);await mkdir(dir,{recursive:true});await writeFile(marker,"#106 local ordinary two-hart reference\n");
- }else{
-  const old=await readFile(marker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
-  if(old==="#106 local ordinary two-hart reference\n")await rm(dir,{recursive:true,force:true});
+  localChapterTen.push(lesson);await mkdir(dir,{recursive:true});await rm(marker,{force:true});
  }
 }
-// Local-only 10.5/10.6 conceptual models, separately opt-in from actual harts.
+// Canonical 10.5/10.6 conceptual models, explicitly not CPU runs.
 const localOrdering=[];
 for(const [id,unit] of [["rvwmo-message-passing","10.5"],["coherence-consistency","10.6"]]){
  const dir=new URL("lessons/"+id+"/",root),marker=new URL(".local-ordering-review",dir);
- if(process.argv.includes("--review-ordering")){
+ {
   const src=new URL("../content/chapter-10/",import.meta.url),lesson=JSON.parse(await readFile(new URL(id+".json",src),"utf8"));
   lesson.unit=unit;lesson.title=unit+" — "+lesson.title;
-  localOrdering.push(lesson);await mkdir(dir,{recursive:true});await writeFile(marker,"#106 local pure ordering model review\n");
- }else{
-  const old=await readFile(marker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
-  if(old==="#106 local pure ordering model review\n")await rm(dir,{recursive:true,force:true});
+  localOrdering.push(lesson);await mkdir(dir,{recursive:true});await rm(marker,{force:true});
  }
+}
+// 10.7 architect-approved static one-hart replacement; no code-memory modification.
+{
+ const id="fence-i-local",src=new URL("../content/chapter-10/",import.meta.url);
+ const lesson=JSON.parse(await readFile(new URL(id+".json",src),"utf8")),spec=lesson.projects.a;
+ const files=await Promise.all(spec.files.map(async name=>({name,source:await readFile(new URL(spec.folder+"/"+name,src),"utf8")})));
+ lesson.starter=files.find(f=>f.name===spec.entry).source;
+ lesson.unit="10.7";lesson.title="10.7 — "+lesson.title;lesson.target="bare-metal";lesson.memory="data";lesson.foldSource=false;lesson.referenceShell="result";
+ lesson.projectReference=true;lesson.staticFenceReference=true;lesson.numberReadings="arithmetic";lesson.chapterResultLabel="inspect_result";
+ lesson.projectDrafts={explore:{entry:spec.entry,files,boundaries:[],debugLabels:["_start"],results:["s0","s1"],dataLabels:[],artifactFocus:"elf",buildOptions:{target:"bare-metal",hartCount:1,march:"rv64ima_zicsr_zifencei",mabi:"lp64",assemblerRelax:false,linkerRelax:false,linkerScript:"lab.ld"}}};
+ lesson.chapterDrafts={};lesson.references=["rv64","qemu-virt"];lesson.explanation=[...lesson.before,lesson.firstObservation,"This static fixture holds at its named result; Stop ends the run without executing the self-loop. Other source edits are assemble/link only."];
+ lesson.before=[];lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
+ localChapterTen.push(lesson);await mkdir(new URL("lessons/"+id+"/",root),{recursive:true});
 }
 // Local-only bounded Chapter XII reference; default catalogue remains intact.
 const localChapterTwelve=[];
@@ -817,7 +824,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
   <p>${inline(lesson.firstRun)}</p>${independent || lesson.algorithmHints || (numberReadings && !lesson.arithmeticMode) ? `<p>${inline(lesson.firstObservation)}</p>` : ""}${lesson.algorithmHints ? `<ol class="algorithm-hints" role="list">${lesson.algorithmHints.map((hint,i)=>`<li><details><summary>Hint ${i+1}</summary><p>${escape(hint)}</p></details></li>`).join("")}</ol>` : ""}
  </section>\n` : ""} ${workbenchMarkup(lesson, {
    identity: toolCopy.identity,
-   liveSummary: lesson.hartPairReference ? liveStepSummaryMarkup("encoding").replace('<a href="#number-observation">','<label id="pair-select-label" hidden>Inspect hart <select id="pair-hart-select" disabled><option value="0">Hart 0</option><option value="1">Hart 1</option></select></label><a href="#number-observation">') : lesson.fpReference?(lesson.fpReference==="abi"?liveStepSummaryMarkup("encoding").replace("</section>",fpContextHistoryMarkup()+"</section>"):liveStepSummaryMarkup("encoding")):lesson.baremetalReference ? liveStepSummaryMarkup("encoding") : lesson.loopTrace ? loopTraceLiveMarkup() : lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : openingReference ? liveStepSummaryMarkup(openingReference) : "",
+   liveSummary: lesson.staticFenceReference ? liveStepSummaryMarkup("encoding") : lesson.hartPairReference ? liveStepSummaryMarkup("encoding").replace('<a href="#number-observation">','<label id="pair-select-label" hidden>Inspect hart <select id="pair-hart-select" disabled><option value="0">Hart 0</option><option value="1">Hart 1</option></select></label><a href="#number-observation">') : lesson.fpReference?(lesson.fpReference==="abi"?liveStepSummaryMarkup("encoding").replace("</section>",fpContextHistoryMarkup()+"</section>"):liveStepSummaryMarkup("encoding")):lesson.baremetalReference ? liveStepSummaryMarkup("encoding") : lesson.loopTrace ? loopTraceLiveMarkup() : lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : openingReference ? liveStepSummaryMarkup(openingReference) : "",
    feedback: toolCopy.lessonFeedback,
    sourceControls: (focus || numberReadings&&!lesson.projectReference ? `<section id="source-folding" aria-label="Source folding">
     <button type="button" id="focus-source" aria-pressed="false" aria-controls="source-editor">Focus on instructions</button>

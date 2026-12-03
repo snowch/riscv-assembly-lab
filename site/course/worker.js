@@ -8,7 +8,7 @@ importScripts("../vendor/binutils/riscv64-linux-gnu-objdump.js");
 const createObjdump = Module;
 let projectOperation = null, projectCapture = null, projectModule = null, projectIdentity = null,
   runtimeContext = null;
-let singleReservationIdentity=null;
+let singleReservationIdentity=null,staticFenceIdentity=null;
 let pair = null, pairIdentity = null, selectedHart = 0, pairTurn = 0,
   pairSteps = 0, pairEvents = [], pairEventsTruncated = false, pairPastResult = false, pairSkipBreak = null;
 const send = (type, data = {}) => postMessage({ type, ...data,
@@ -306,10 +306,10 @@ function snapshot(when, trace = null) {
     lesson.registerNames.map((name, i) => [name, text(vm.read_register(i))]),
   );
   if (initialSp === null) initialSp = registers.sp;
-  const detail = inspection.inspectionState(vm, built, watches);
+  const detail = staticFenceIdentity?{stack:{address:text(vm.read_register(2)),bytes:[]},watches:[]}:inspection.inspectionState(vm, built, watches);
   const address =
     lesson.memory === "stack" ? vm.read_register(2) : BigInt(built.data);
-  const bytes =
+  const bytes = staticFenceIdentity?[]:
     lesson.memory === "stack"
       ? detail.stack.bytes
       : inspection.observedBytes(vm, address);
@@ -332,6 +332,10 @@ function snapshot(when, trace = null) {
     }
     singleReservation={...singleReservationIdentity,pauseId,pc,atResult,counter};
   }
+  const staticFence=staticFenceIdentity&&built.staticFence?{
+    ...staticFenceIdentity,pauseId,pc,atResult:BigInt(pc)===BigInt(built.staticFence.result),
+    ...(trace&&BigInt(trace.from)===BigInt(built.staticFence.fence)&&/fence\.i/i.test(trace.instruction)&&BigInt(trace.to)===BigInt(built.staticFence.fence)+4n?{executedFence:{from:trace.from,to:trace.to}}:{})
+  }:null;
   send("snapshot", {
     state: {
       registers,
@@ -341,6 +345,7 @@ function snapshot(when, trace = null) {
       ...detail,
       ...(fpIdentity ? { fpObservation: currentUserFp(pc) } : {}),
       ...(singleReservation?{singleReservation}:{}),
+      ...(staticFence?{staticFence}:{}),
     },
     pc,
     pauseId,
@@ -361,6 +366,7 @@ function insideText(pc) {
 }
 function step() {
   if (mode !== "paused" || stopped) return;
+  if(staticFenceIdentity&&built.staticFence&&vm.read_pc()===BigInt(built.staticFence.result))return;
   try {
     if(pair){
       if(pairAtPark(selectedHart))throw Error("Selected hart is parked; select the other hart or Continue.");
@@ -395,7 +401,7 @@ function step() {
       vm.run_until_breakpoints(new BigUint64Array(built.breakpoints), 1000000);
     consume();
     if (stopped) return;
-    if (built.park !== undefined && vm.read_pc() === BigInt(built.park)) finishPark();
+    if (built.park !== undefined && vm.read_pc() === BigInt(built.park)&&!staticFenceIdentity) finishPark();
     else observeStep(before, instruction, syscall);
   } catch (error) {
     finish(error);
@@ -492,7 +498,7 @@ function tick() {
           "Execution left the program’s code. Check the startup, addresses and jumps.",
         );
       if (vm.read_pc() === park) {
-        finishPark();
+        if(staticFenceIdentity)paused("At linked inspect_result; Stop to end the held checkpoint.");else finishPark();
         return;
       }
       if (found) {
@@ -562,7 +568,10 @@ async function publishBuild(data) {
   singleReservationIdentity=lesson.id==="reservation-retry"&&lesson.singleReservationReference&&data.project?.buildOptions?.hartCount===1&&
     data.project?.entry===lesson.projectDrafts?.single?.entry&&projectMode(data)==="run"
     ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
+  staticFenceIdentity=lesson.staticFenceReference&&lesson.id==="fence-i-local"&&built.staticFence&&projectMode(data)==="run"
+    ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
   send("built", {
+    ...(staticFenceIdentity?{staticFenceIdentity}:{}),
     ...(singleReservationIdentity?{singleReservationIdentity}:{}),
     ...(pairIdentity?{pairIdentity}:{}),
     ...(fpIdentity ? { fpIdentity } : {}),
@@ -655,6 +664,7 @@ async function completeProjectMode(data) {
     return;
   }
   built = await projectModule.linkProject(projectCapture,{linkerRelax:data.project.buildOptions.linkerRelax});
+  if (requested === "run" && lesson.staticFenceReference && !built.staticFence) throw new Error("Current static fixture has no verified linked FENCE.I and held result checkpoint.");
   if (requested === "run" && runtimeContext.bareMetal && (!built.park || built.park === built.entry ||
       !built.text.some(({start,end})=>built.park>=start&&built.park<end)))
     throw new Error("Define park on an instruction after startup, where the hart can wait.");
@@ -675,7 +685,7 @@ function resetForRelink(data) {
   pending = token = "";
   outputBytes = stepCount = 0;
   decoder = new TextDecoder();
-  fpIdentity = pairIdentity = singleReservationIdentity = null;
+  fpIdentity = pairIdentity = singleReservationIdentity = staticFenceIdentity = null;
   uartTextSupported = true;
   initialSp = initialPc = pendingStep = null;
   stopped = false;
@@ -739,6 +749,7 @@ onmessage = async ({ data }) => {
   }
   if (data.action === "continue") {
     if (mode === "paused") {
+      if(staticFenceIdentity&&built.staticFence&&vm.read_pc()===BigInt(built.staticFence.result))return;
       if(pair){
         if(pair.snapshot(0)[0]===pairResultPC())pairPastResult=true;
         pairSkipBreak=pair.snapshot(selectedHart)[0];

@@ -46,3 +46,9 @@
 #chapter-live-step #pair-select-label:not([hidden]){display:flex;align-items:center;gap:8px;margin:4px 0;min-width:0}
 #chapter-live-step #pair-select-label[hidden]{display:none}
 .reference-workbench:has(#pair-hart-select)[data-reference-paused="true"] :is(#project-assemble,#project-link,#debug){display:none!important}
+
+/* Read-only conceptual local instruction-fetch scope; not a cache simulator. */
+.static-fence-concept{border:1px solid var(--border);padding:.6rem;border-radius:.4rem;margin-block:.75rem}
+.static-fence-concept>div{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.35rem}
+.static-fence-concept span{padding:.4rem;border-inline-start:2px solid var(--accent);overflow-wrap:anywhere}
+#static-fence-identity{overflow-wrap:anywhere}
