@@ -18,8 +18,8 @@ async function open(w=360,h=800,theme="light",route=true){
  p.on("pageerror",e=>errors.push(e.stack??e.message));if(route)await p.goto(base+"/lessons/fence-i-local/");return[p,c];
 }
 async function geometry(p,tag,initial=false){
- const g=await p.evaluate(()=>{const r=e=>{const v=e.getBoundingClientRect();return{top:v.top,bottom:v.bottom,left:v.left,right:v.right}};const rows=[...document.querySelectorAll("#chapter-live-step [data-live-step]:not([hidden])")].flatMap(e=>{if(e.closest("[hidden]"))return [];const v=document.createRange();v.selectNodeContents(e);return [...v.getClientRects()].map(x=>({top:x.top,bottom:x.bottom,left:x.left,right:x.right}));});const primary=document.querySelector(".build-toolbar .primary");return{w:innerWidth,h:innerHeight,overflow:document.documentElement.scrollWidth-innerWidth,scroll:scrollY,action:r(primary),rows};});
- assert.equal(g.overflow,0);for(const r of [g.action,...g.rows])assert.ok(r.top>=0&&r.bottom<=g.h&&r.left>=0&&r.right<=g.w,tag+" "+JSON.stringify(g));if(initial)assert.equal(g.scroll,0);
+ const g=await p.evaluate(()=>{const r=e=>{const v=e.getBoundingClientRect();return{top:v.top,bottom:v.bottom,left:v.left,right:v.right}};const rows=[...document.querySelectorAll("#chapter-live-step [data-live-step]:not([hidden])")].flatMap(e=>{if(e.closest("[hidden]"))return [];const v=document.createRange();v.selectNodeContents(e);return [...v.getClientRects()].map(x=>({top:x.top,bottom:x.bottom,left:x.left,right:x.right}));});const primary=document.querySelector(".build-toolbar .primary");return{run:r(document.querySelector("#run")),debug:r(document.querySelector("#debug")),editor:r(document.querySelector("#source-editor")),w:innerWidth,h:innerHeight,overflow:document.documentElement.scrollWidth-innerWidth,scroll:scrollY,action:r(primary),rows};});
+ assert.equal(g.overflow,0);for(const r of [g.action,...g.rows])assert.ok(r.top>=0&&r.bottom<=g.h&&r.left>=0&&r.right<=g.w,tag+" "+JSON.stringify(g));if(initial){assert.equal(g.scroll,0);assert.equal(g.run.top,g.debug.top);assert.ok(g.run.top-g.editor.bottom<12);}
  console.log("GEOMETRY",tag,JSON.stringify(g));if(out)await p.screenshot({path:out+"/"+tag+".png"});
 }
 async function run(p,v,tag,geo=false){
@@ -43,9 +43,9 @@ try{
   const [p,c]=await open(w,h,theme);assert.equal(await id(p,"source").inputValue(),starter);
   const copy=p.locator("main .lesson-explanation").getByText(authored.before[0],{exact:true});assert.equal(await copy.count(),1);assert.equal(await copy.isVisible(),true);
   assert.match(await p.locator(".static-fence-concept").textContent(),/Conceptual, not a measured cache model.*Data stores visible to this hart.*FENCE.I → subsequent local instruction fetch/s);
-  await p.waitForFunction(()=>!document.querySelector("#run").disabled);await geometry(p,"initial-"+w+"-"+theme,true);
+  await p.waitForFunction(()=>!document.querySelector("#run").disabled);assert.equal(await id(p,"project-assemble").isHidden(),true);assert.equal(await id(p,"project-link").isHidden(),true);await geometry(p,"initial-"+w+"-"+theme,true);
   await run(p,9,"starter-"+w+"-"+theme,true);
-  if(w===360){await p.getByRole("link",{name:"Actual linked instructions",exact:true}).click();assert.equal(await field(p,"detail").getAttribute("open"),"");assert.equal(await field(p,"trace").isVisible(),true);if(out)await p.screenshot({path:out+"/detail-"+theme+".png"});}
+  if(w===360){await p.locator(".static-fence-concept").scrollIntoViewIfNeeded();assert.equal(await p.locator(".static-fence-concept").isVisible(),true);if(out)await p.screenshot({path:out+"/concept-"+theme+".png"});await p.getByRole("link",{name:"Actual linked instructions",exact:true}).click();assert.equal(await field(p,"detail").getAttribute("open"),"");assert.equal(await field(p,"trace").isVisible(),true);if(out)await p.screenshot({path:out+"/detail-"+theme+".png"});}
   await stop(p);await c.close();
  }
  const [p,c]=await open(360,800,"dark");
@@ -53,6 +53,8 @@ try{
   await p.locator(".cm-content").fill(variant(v));await run(p,v,"fresh-"+v,true);
   const selected=await p.evaluate(()=>JSON.parse(document.querySelector("#lesson-data").textContent).projectDrafts.explore);
   await p.getByRole("link",{name:"Actual linked instructions",exact:true}).click();
+  const expectedHash=(await field(p,"identity").textContent()).match(/ELF SHA-256 ([0-9a-f]{64})/)[1];
+  const elfPending=p.waitForEvent("download");await id(p,"download-elf").click();assert.equal(sha(await readFile(await(await elfPending).path())),expectedHash);
   const pending=p.waitForEvent("download");await id(p,"download").click();const path=await(await pending).path(),parsed=await readProjectArchive(new Blob([await readFile(path)]),selected);
   assert.equal(parsed.files["lesson.s"],variant(v));assert.equal(parsed.files["lab.ld"],linker);assert.deepEqual(parsed.buildOptions,selected.buildOptions);
   await id(p,"project-import-input").setInputFiles(path);await p.waitForFunction(()=>document.querySelector("#project-import-status").textContent.includes("All project files imported"));await clear(p);
