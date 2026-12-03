@@ -113,3 +113,47 @@ current-main accepted VIII/IX and #121 integration, keep one shared
 catalogue/worker lane. Final integrated positive runtime/UX and exact
 full CI, independent review and guarded publication still required.
 No public activation or merge.
+
+## Bounded CHANGES_REQUESTED correction (7378753437)
+
+Exact local corrected product `359d772ad53109ee26efc1ace64c857612047743`
+against reviewed `2344ccc29c4765ccf191a36ebbc294e08566d48d`.
+Only the opt-in teaching/title/navigation and current observer presentation
+change; no runtime, authored source, identity gate, worker, controller
+state, CSS size or default route changes. Default initial Tools closed:
+adjacent Run to result/Start debugging, build-only actions revealed by
+existing Tools. The cue gives distinct approved what/why and prediction
+from shared 0, one increment per hart. Full approved explanation is
+actually learner-visible, no hidden duplicate. Native same-editor
+keyboard navigation reached current LD/SD or AMOADD and back to setup;
+no additional toolbar or default code fold needed. MODE, COUNT and counter
+were initially in the editor viewport. Detailed current done words are
+two independently decoded 32-bit little-endian observed RAM words, not
+an expected or inferred packed value. Selected Step holds the peer,
+not physical concurrent timing.
+
+Exact opt-in product package: 101 lessons / 19 modules / 419 verified
+files. The focused actual browser invocation passed:
+`BASE_URL=http://127.0.0.1:4687 ARTIFACTS=/dev/shm/ch10-review-correction-exact node tools/check-hartpair-reference-browser.mjs --review-correction`.
+Both 360×800 themes and both activities at actual scroll=0: full current
+source value; initially visible MODE/COUNT/counter; initial Run bottom
+657.92 (10.1) /648.13 (10.3) px, same row as Start debugging. Both build-only
+controls available through existing Tools; not visible in initial row.
+Normal actual Run counter 1 and 2 respectively, read-read-store-store
+and actual last AMO old 1/RAM 2, separate actual H0/H1 done words 1/1.
+At all four profiles no horizontal overflow: actual action bottom ≤485.13,
+live rendered rows bottom ≤741.40 and hart picker bottom ≤792.24 px.
+Opened existing detailed actual observation to verify visible explanatory
+done-word text. Ordinary current selected-hart Step preserves peer PC,
+Stop clears live reading, fresh positive initial counter 7 gives current
+shared counter 9, old 8/RAM 9, Continue clears current on finish.
+Previous expanded runtime/current/export/offline and four-width positive
+proof retained; no reruns of unchanged technical matrix.
+
+[All eight exact corrected actual screenshots/logs/checksums](../review-evidence/chapter10-hartpair-correction/)
+are preserved alongside the prior evidence, all PNGs true360×800. Default
+regeneration 99 lessons/18 modules returned index, catalogue and all
+generated lesson routes byte-identical to the previous draft; opt-in
+routes removed. Browser inventory remains 848 tests/84 files. No hosted
+full CI for local-only correction yet; coordinated accepted main restack,
+scoped architect re-review and final full CI/integration gates remain.
