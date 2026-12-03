@@ -83,6 +83,10 @@ async function transfer(p){
 }
 async function rounding(p){
  await go(p,routes[3]);
+ await open(p,"double");const doubleSource=await starter(p);
+ await run(p,"double halfway",{fp:{ft2:"0x3ff0000000000000",ft3:"0x3ff0000000000001"},gpr:{s0:1,s2:1},flags:1,summary:[/RNE slot ft2/,/RUP slot ft3/]});await stop(p);
+ await edit(p,replaceOnce(doubleSource,"fadd.d ft2,ft0,ft1,rne","fadd.d ft2,ft0,ft1,rup"));
+ await run(p,"edited double operand",{fp:{ft2:"0x3ff0000000000001",ft3:"0x3ff0000000000001"},flags:1,summary:[/RNE slot ft2 0x3ff0000000000001/]});await stop(p);
  await open(p,"negative");await run(p,"negative",{fp:{ft2:boxed("bf800001"),ft3:boxed("bf800000")},flags:1,summary:[/RDN slot ft2/,/RUP slot ft3/]});await stop(p);
  for(const [key,a,z,one,three,quot] of [["divisionS","3f800000","40400000","3f800000","40400000","3eaaaaab"],["divisionD","3ff0000000000000","4008000000000000","3ff0000000000000","4008000000000000","3fd5555555555555"]]){
   await open(p,key);const src=await starter(p),isS=key==="divisionS",zero=isS?"00000000":"0000000000000000",negZero=isS?"80000000":"8000000000000000",inf=isS?"7f800000":"7ff0000000000000",negInf=isS?"ff800000":"fff0000000000000",nan=isS?"7fc00000":"7ff8000000000000";
