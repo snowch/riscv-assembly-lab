@@ -168,6 +168,13 @@ for (const choice of viewports) {
     await viewport(page,choice);
     await page.goto("/lessons/cache-mapping-lru/");
     await theme(page,choice);
+    await expect(id(page,"cache-prerequisites")).toBeVisible();
+    await expect(id(page,"cache-prerequisites")).toHaveText("16-byte blocks, four total cache lines; direct: four sets, one line each; two-way: two sets, two lines each. Block = floor(address/16), set = block mod sets, tag = floor(block/sets).");
+    await expect(id(page,"cache-next-label")).toHaveText("Next address:");
+    await expect(id(page,"cache-address").locator("..").locator("dt")).toHaveText("Last access");
+    await expect(page.getByText("LRU: least recently used · MRU: most recently used.",{exact:true})).toBeVisible();
+    const prerequisites = await id(page,"cache-prerequisites").boundingBox(), next = await modelNext(page).boundingBox();
+    expect(prerequisites.y + prerequisites.height).toBeLessThanOrEqual(next.y);
     await page.screenshot({path:`.artifacts/performance-cache-${name}-initial.png`});
     await expect(id(page,"source")).toHaveCount(0);
     await expect(id(page,"run")).toHaveCount(0);
@@ -221,6 +228,10 @@ for (const choice of viewports) {
     for(let i=0;i<worked.length;i++){
       await keyboard(modelNext(page));const [addr,hit,tags,evicted,h,m]=worked[i];
       await reading(i+1,addr,2,hit,tags,evicted,h,m);
+      if (i+1<worked.length) {
+        await expect(id(page,"cache-next-label")).toHaveText("Next address:");
+        await number(page,"cache-next-address",worked[i+1][0]);
+      } else await expect(id(page,"cache-next-address")).toHaveText("Stream finished");
       if(i===4){
         await keyboard(modelPrevious(page));await reading(4,64,2,true,[0,2],null,2,2);
         await keyboard(modelNext(page));await reading(5,32,2,false,[2,1],[0,0],2,3);
