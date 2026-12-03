@@ -390,9 +390,9 @@ function objectiveOverview(lesson, markup) {
 }
 // Local-only ordinary two-hart reference, never part of the default catalogue.
 const localChapterTen=[];
-for(const [id,unit] of [["two-harts-shared-word","10.1"],["atomic-add","10.3"]]){
+for(const [id,unit] of [["two-harts-shared-word","10.1"],["reservation-retry","10.2"],["atomic-add","10.3"]]){
  const dir=new URL("lessons/"+id+"/",root),marker=new URL(".local-hartpair-review",dir);
- if(process.argv.includes("--review-hartpair")){
+ if(process.argv.includes("--review-hartpair")&&(id!=="reservation-retry"||process.argv.includes("--review-reservation"))){
   const src=new URL("../content/chapter-10/",import.meta.url),lesson=JSON.parse(await readFile(new URL(id+".json",src),"utf8"));
   const spec=lesson.projects.a,files=await Promise.all(spec.files.map(async name=>({name,source:await readFile(new URL(spec.folder+"/"+name,src),"utf8")})));
   lesson.starter=files.find(f=>f.name===spec.entry).source;
@@ -405,7 +405,10 @@ for(const [id,unit] of [["two-harts-shared-word","10.1"],["atomic-add","10.3"]])
   lesson.before=[];
   lesson.firstRun=id==="two-harts-shared-word"
     ?"Each hart has its own registers and PC. Both read shared 0 before writing. Each adds 1: how many survive?"
-    :"AMOADD adds atomically, returning the old value, not the sum. Each hart adds 1 to shared 0: predict last old value and final RAM.";
+    :id==="reservation-retry"
+      ?"LR reads and reserves the word. SC status 0 writes; nonzero means retry. Each hart adds 1 to shared 0: predict RAM."
+      :"AMOADD adds atomically, returning the old value, not the sum. Each hart adds 1 to shared 0: predict last old value and final RAM.";
+  if(id==="reservation-retry")lesson.experiment={task:"Edit COUNT and the starting counter. Compare actual LR reads, SC status and RAM before/after; Step the selected hart or Run to result. A nonzero SC status means retry with a fresh LR.",hint:"Do not infer a retry count from final RAM. The separate diagnostic and additional target scope are not part of this bounded reference."};
   lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
   localChapterTen.push(lesson);await mkdir(dir,{recursive:true});await writeFile(marker,"#106 local ordinary two-hart reference\n");
  }else{

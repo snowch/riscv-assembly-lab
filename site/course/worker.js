@@ -206,7 +206,8 @@ function pairSnapshot(when,trace=null) {
   const raw=[pair.snapshot(0),pair.snapshot(1)];
   const harts=raw.map((r,hart)=>{
     if(r[1]!==BigInt(hart))throw Error("Selected hart identity unavailable.");
-    return {hart,pc:text(r[0]),hartId:text(r[1]),registers:pairRegisters(r)};
+    return {hart,pc:text(r[0]),hartId:text(r[1]),registers:pairRegisters(r),
+      ...(lesson.id==="reservation-retry"?{reservation:{active:r[4]===1n,address:r[4]===1n?text(r[5]):null}}:{})};
   });
   const actual=harts[selectedHart],counter=pairWord("counter"),done=pairWord("done");
   const memory={address:counter?.address??text(built.data),bytes:counter?[...counter.bytes,...Array(56).fill(null)]:Array(64).fill(null)};
@@ -221,16 +222,25 @@ function pairAdvance(hart) {
   if(!instruction)throw Error("No linked instruction at selected hart PC.");
   const op=instruction.trim(),counter=pairWord("counter");
   const kind=counter&&before[6+9]===BigInt(counter.address)
-    ?(/^amoadd\.d\.aqrl\s+t2,t6,\(s1\)$/.test(op)?"amoadd":/^ld\s+t2,0\(s1\)$/.test(op)?"read":/^sd\s+t2,0\(s1\)$/.test(op)?"store":null):null;
+    ?(/^amoadd\.d\.aqrl\s+t2,t6,\(s1\)$/.test(op)?"amoadd":/^ld\s+t2,0\(s1\)$/.test(op)?"read":/^sd\s+t2,0\(s1\)$/.test(op)?"store":
+      lesson.id==="reservation-retry"&&/^lr\.d\.aq\s+t2,\(s1\)$/.test(op)?"lr":
+      lesson.id==="reservation-retry"&&/^sc\.d\.rl\s+t4,t3,\(s1\)$/.test(op)?"sc":null):null;
   if(!pair.step(hart))throw Error("Selected hart cannot advance.");
   pairSteps++;
   const after=pair.snapshot(hart),peerAfter=pair.snapshot(1-hart);
-  if(peer.length!==peerAfter.length||peer.some((v,i)=>v!==peerAfter[i]))
+  // A valid successful SC on the shared observed word may clear the peer's
+  // overlapping reservation without executing a peer instruction. Keep all
+  // peer PC/clock/register/CSR state and reservation address strictly held.
+  const peerReservationCleared=kind==="sc"&&after[6+29]===0n&&peer[4]===1n&&
+    peer[5]===BigInt(counter.address)&&peerAfter[4]===0n&&peerAfter[5]===peer[5];
+  if(peer.length!==peerAfter.length||peer.some((v,i)=>v!==peerAfter[i]&&!(i===4&&peerReservationCleared)))
     throw Error("Peer architectural state did not remain stopped during the selected ISA step.");
   if(kind&&pairEvents.length<256){
     const observed=pairWord("counter");
     pairEvents.push({hart,kind,pc:text(pc),afterPC:text(after[0]),oldMemory:counter.value,
-      newMemory:observed?.value??null,returned:kind==="store"?null:text(after[6+7])});
+      newMemory:observed?.value??null,returned:["store","sc"].includes(kind)?null:text(after[6+7]),
+      ...(kind==="lr"?{reservationActive:after[4]===1n,reservationAddress:after[4]===1n?text(after[5]):null}:{}),
+      ...(kind==="sc"?{status:text(after[6+29]),candidate:text(before[6+28]),peerReservationCleared}:{} )});
   }
   else if(kind)pairEventsTruncated=true;
   if(pairSteps>100000)throw Error("Stopped at the bounded two-hart step limit.");

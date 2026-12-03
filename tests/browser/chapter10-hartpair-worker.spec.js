@@ -7,6 +7,7 @@ test("selected HartPair worker ordinary positive cases preserve actual peer and 
  test.setTimeout(90000);
  const cases=[{id:"two-harts-shared-word",files:await files("two-harts-shared-word"),final:1},{id:"atomic-add",files:await files("atomic-add"),final:2},{id:"atomic-add",files:await files("atomic-add"),final:13}];
  cases[2].files[0].source=cases[2].files[0].source.replace(".equ COUNT,1",".equ COUNT,3").replace("counter: .dword 0","counter: .dword 7");
+ cases.push({id:"reservation-retry",files:await files("reservation-retry"),final:2});
  await page.route("**/__hartpair_test__",r=>r.fulfill({contentType:"text/html",body:"<!doctype html><title>Shared worker</title>"}));await page.goto("/__hartpair_test__");
  const rows=await page.evaluate(async cases=>{
   const get=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);return new Uint8Array(await r.arrayBuffer());};
@@ -47,7 +48,18 @@ test("selected HartPair worker ordinary positive cases preserve actual peer and 
   expect(r.final.harts.map(h=>BigInt(h.hartId))).toEqual([0n,1n]);expect(r.final.peerPolicy).toBe("both-paused");
   expect(r.peer.selectedHart).toBe(1);expect(r.peer.harts).toEqual(r.final.harts);expect(r.peer.counter).toEqual(r.final.counter);
   if(i===0)expect(r.final.events.slice(0,4).map(e=>e.kind)).toEqual(["read","read","store","store"]);
-  else expect(r.final.events.filter(e=>e.kind==="amoadd").map(e=>BigInt(e.returned))).toEqual(Array.from({length:i===1?2:6},(_,j)=>BigInt((i===1?0:7)+j)));
+  else if(cases[i].id==="reservation-retry"){
+   const events=r.final.events,sc=events.filter(e=>e.kind==="sc"),lr=events.filter(e=>e.kind==="lr");
+   expect(sc.filter(e=>BigInt(e.status)===0n)).toHaveLength(2);
+   expect(lr).toHaveLength(sc.length);
+   for(const e of lr){expect(e.reservationActive).toBe(true);expect(e.reservationAddress).toBe(r.final.counter.address);expect(e.returned).toBe(e.oldMemory);expect(e.oldMemory).toBe(e.newMemory);}
+   for(const e of sc){
+    if(BigInt(e.status)===0n)expect(BigInt(e.newMemory)).toBe(BigInt(e.oldMemory)+1n);
+    else{expect(e.newMemory).toBe(e.oldMemory);expect(e.peerReservationCleared).toBe(false);expect(events.slice(events.indexOf(e)+1).some(x=>x.kind==="lr"&&x.hart===e.hart)).toBe(true);}
+   }
+   expect(sc.some(e=>BigInt(e.status)!==0n)).toBe(true);
+   expect(sc.some(e=>e.peerReservationCleared)).toBe(true);
+  }else expect(r.final.events.filter(e=>e.kind==="amoadd").map(e=>BigInt(e.returned))).toEqual(Array.from({length:i===1?2:6},(_,j)=>BigInt((i===1?0:7)+j)));
   console.log("ACTUAL_SHARED_PAIR",JSON.stringify({id:cases[i].id,identity:r.built.identity,initial:r.first.harts.map(h=>h.pc),afterSelectedStep:r.step.harts.map(h=>h.pc),final:r.final.harts.map(h=>h.pc),counter:r.final.counter,done:r.final.done,events:r.final.events}));
  }
 });
