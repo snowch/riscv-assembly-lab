@@ -1,0 +1,30 @@
+{
+  "scope": "Local staged merge tree versus saved main-equivalent #131 782-identity inventory; main browser test sources unchanged, one prior #116 worker spec added",
+  "mainCount": 782,
+  "candidateCount": 784,
+  "missing": [],
+  "added": [
+    {
+      "file": "tests/browser/baremetal-project-worker.spec.js",
+      "project": "desktop",
+      "repeat": 0,
+      "title": [
+        "",
+        "desktop",
+        "baremetal-project-worker.spec.js",
+        "12.1 exact visible files, LP64 link, real checkpoint and full normal UART park completion"
+      ]
+    },
+    {
+      "file": "tests/browser/baremetal-project-worker.spec.js",
+      "project": "phone",
+      "repeat": 0,
+      "title": [
+        "",
+        "phone",
+        "baremetal-project-worker.spec.js",
+        "12.1 exact visible files, LP64 link, real checkpoint and full normal UART park completion"
+      ]
+    }
+  ]
+}

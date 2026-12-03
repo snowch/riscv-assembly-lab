@@ -1,0 +1,13 @@
+BASELINE arithmetic.s did not reach result unreachable
+BASELINE_CLEANUP attempted to take ownership of Rust value while it was borrowed
+BASELINE calibration.s {
+  s0: '0x0000000000004f70',
+  s1: '0x0000000000014f50',
+  s2: '0xffffffffffffffff',
+  s3: '0x0000000000000064',
+  s4: '0x0000000000000020',
+  s5: '0x0000000000002b68',
+  s6: '0x0505050505050505',
+  t1: '0x0000000000000000',
+  t2: '0x401c000000000000'
+}

@@ -7,16 +7,18 @@
   },
   "xv6Lab": {
     "commit": "021d59ebe9112af3ebd1fd7823c3d70e94b85895",
-    "upstream": "snowch/xv6-lab"
+    "upstream": "snowch/xv6-lab",
+    "source": "site/sources/xv6-lab-fp-context-source.tar.gz",
+    "changes": "Eager per-process raw FLEN=64/fcsr lifecycle, integer-only kernel with explicit context save/restore; original user disk unchanged"
   },
   "riscvRust": {
     "commit": "8ee69d7a5dc7ef6d8b2bda96bf86d2923f2cf176",
-    "changes": "User/Supervisor page permissions, SUM/MXR, MPRV and translation-cache invalidation; Rust1.85.1, wasm-bindgen0.2.100; typed pre-filesystem xv6 boot checkpoint; JALR target bit-zero clearing; scoped raw FLEN=64/NaN-boxing and deterministic FADD.S/D and FCVT.S.D/D.S stage 1 (#84); scoped deterministic FDIV.S/D and exception boundaries (#84 stage 2); corrected main-memory misaligned doubleword little-endian assembly (#87); combined exact FP/LD source rebuild (#96)",
-    "source": "site/sources/riscv-rust-combined-runtime-source.tar.gz"
+    "changes": "User/Supervisor page permissions, SUM/MXR, MPRV and translation-cache invalidation; Rust1.85.1, wasm-bindgen0.2.100; typed pre-filesystem xv6 boot checkpoint; JALR target bit-zero clearing; scoped raw FLEN=64/NaN-boxing and deterministic FADD.S/D and FCVT.S.D/D.S stage 1 (#84); scoped deterministic FDIV.S/D and exception boundaries (#84 stage 2); corrected main-memory misaligned doubleword little-endian assembly (#87); combined exact FP/LD source rebuild (#96); scoped lesson FP multiply/fused/compare/class/word conversion (#84 stage3); stage 4 architectural FP FS lifecycle checks and eager guest per-process context (#84/#97); stage 5 scoped read-only direct RV64 user FP observation (#84/#97); stage 6 scoped level-sensitive CLINT MTIP deassert/reassert (#108)",
+    "source": "site/sources/riscv-rust-clint-pending-source.tar.gz"
   },
   "sha256": {
     "site/images/fs.img": "90397a946f1a5d458361df39e54056512f083b2a3fb3ecf750889a4eed6d0d4b",
-    "site/images/kernel": "4a0a1555faa8160bf5e445cbb95af73d6cff28f1a45257db98e30417dc4507af",
+    "site/images/kernel": "9b9e5becd8bb83a2a0946fb1596cbe6b13183c227e3a54c04f52f80900de05e4",
     "site/sources/binutils-2.46.0.tar.xz": "d75a94f4d73e7a4086f7513e67e439e8fcdcbb726ffe63f4661744e6256b2cf2",
     "site/sources/build-binutils.sh": "a1c0e63c70ed7820b76bc77b34b8a52f49869d0b6437857f440418ff4594023c",
     "site/sources/xv6-lab-guest.tar.gz": "1f163ef85195b20becc521892791bfcf3551bcaa7f243200b2b554de7230f927",
@@ -29,8 +31,8 @@
     "site/vendor/binutils/riscv64-linux-gnu-ld.js": "d7f070c408969f00e5ea2627c75cfc80942b6a74050737e69da2542795217e9f",
     "site/vendor/runtime/LICENSE-riscv-rust": "8acf4083ad9a498e4a10554ea52814a414e5f4401a3f9cf6db59b9aa6640a95b",
     "site/vendor/runtime/LICENSE-xv6": "677302f30c9882c1f81b9be8ceda6efd4edff5576b9e02963b6114cf70c3162c",
-    "site/vendor/runtime/riscv_emu_rust_wasm.js": "16907bd03561b33a7f06f8e846f6fc9edaf214c65e7514b880ceec653800d31c",
-    "site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm": "cd7b6dea1a60592e8d50905b72ec791f72730fd7d33de926b8be2981b1db3976",
+    "site/vendor/runtime/riscv_emu_rust_wasm.js": "503ab01a18c755bfb7798c4fb355ae533706737f0cfa2d59e05a1cd78b291583",
+    "site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm": "01759512e75181040300b1980d32f9cdac7f65d59a3da24bb550a128cb219ec1",
     "site/sources/riscv-rust-permissions-source.tar.gz": "5559f947b5483a6e85d02acd5141551e56a9dd3c21cf3e6aaac97c899e1df226",
     "site/sources/riscv-rust-permissions.patch": "1da2839b6458e4a6453daedbdd14299f7802174b7e55132de30fc41b268a3709",
     "site/sources/tcc-source.tar.gz": "abff0af6154eecc427c0ea1d17ea3614f42390f55d9be2c10eb99d100eea6603",
@@ -49,8 +51,8 @@
     "site/pico2/runtime.ld": "f3e3438fa4998fce46996b6ce989ffe99a1f39bac2cd8eba68d04dad3d7611b2",
     "site/sources/riscv-rust-checkpoint-source.tar.gz": "6fa593b173c46552abefaa85bc96f6ecb4cdc494b22b3234f0481b5e73215312",
     "site/sources/riscv-rust-checkpoint.patch": "82e8839beab049a78ae9c1e1dc9dce91f39a30c6cbd7de9fbf6b81e3d87a6c8a",
-    "site/images/boot-checkpoint.bin": "c551d7b8c54691d16d095fb7029a1686e544e36016ba8e9458022043a0de9b86",
-    "site/images/boot-checkpoint.json": "0b80455e94ff658606d1544323025c0e116954fb897ce8eaeaa2b742484394c7",
+    "site/images/boot-checkpoint.bin": "262630ac50ceb1c0d7dd720000ac03d2bede0c122420fec3f11d94ae54d9196a",
+    "site/images/boot-checkpoint.json": "170e294c937d1fccbc6d13a125e1148310921cec42b47a84ffe3d738422baa4f",
     "site/sources/riscv-rust-jalr-source.tar.gz": "03f76b829db733d4493083af2ca345d60d34f78265be9182c1b2b273efd3043e",
     "site/sources/riscv-rust-jalr.patch": "29e7f7cce344adf924641b1a86d01fa872913488f9c970a3bc887172531a204c",
     "site/sources/riscv-rust-fp-stage1-source.tar.gz": "ea011a2a96e56941f8a686eb89bd4279fe8945ee15e0358c733f006725b86080",
@@ -60,7 +62,17 @@
     "site/sources/riscv-rust-misaligned-ld-source.tar.gz": "c28ddb00c0af12838025b483eb20eb93ab6e793fd69d702f9c3b9e72214725a8",
     "site/sources/riscv-rust-misaligned-ld.patch": "8d086f107126a10ae11e58ed33e9e957a6639ba225ff29d4016147ba7bd27f28",
     "site/sources/riscv-rust-combined-runtime.patch": "73ea2e43f4cd39f0bf4c4195f40606513934e8359074236abfdcec1e93b4a2d5",
-    "site/sources/riscv-rust-combined-runtime-source.tar.gz": "cb14d54173e32f4c5e7f485bda3efc096e3c3e64122b594a23c3c93d0fd0448a"
+    "site/sources/riscv-rust-combined-runtime-source.tar.gz": "cb14d54173e32f4c5e7f485bda3efc096e3c3e64122b594a23c3c93d0fd0448a",
+    "site/sources/riscv-rust-fp-stage3-lesson-ops-source.tar.gz": "ab40c59f7b04b780be262d25f8b5ca3291efccb65497d847d8258ae8fb28f70c",
+    "site/sources/riscv-rust-fp-stage3-lesson-ops.patch": "f686d0e92902db41bb89cb0732524376340b88e11ad08c60cc26861216431219",
+    "site/sources/riscv-rust-fp-context-source.tar.gz": "2144f957f6675b7fc16ed905544b7378d0127b570c1e205b29d9e4081dd3e919",
+    "site/sources/riscv-rust-fp-context.patch": "d29fb8e5048e59dc1889366b4416f9a229fe5e804f48cb4ad5c54bdad1dae9a3",
+    "site/sources/xv6-lab-fp-context-source.tar.gz": "c995911d2b679f19cd4dd30bcb7b79fe842ad3a878a7acf5b25fead0a63779dd",
+    "site/sources/xv6-lab-fp-context.patch": "5facc509a768f2a88fd8bf2e70072e5308fff426c40ec50fbfb7db616a5dc204",
+    "site/sources/riscv-rust-fp-direct-observation-source.tar.gz": "fa9e3096d2c61982ba2af323acc3a6cd61a6773ffe637f0b082e58a7d46fb3b8",
+    "site/sources/riscv-rust-fp-direct-observation.patch": "eb0a93a5f5805ab2f81ca93de4236c96add8dc88dcd154d0771904864ac16b6b",
+    "site/sources/riscv-rust-clint-pending-source.tar.gz": "2b94116b7654d189f18a00fd0067f73691cb5a3929a05607220a039a67724572",
+    "site/sources/riscv-rust-clint-pending.patch": "3a72e1e935b899ad7b81ffb2043ec11376a7aee2edfc8a48a6aebdc31a29c762"
   },
   "compiler": {
     "upstream": "lupyuen/tcc-riscv32-wasm",

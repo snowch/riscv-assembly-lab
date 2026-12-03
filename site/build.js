@@ -13,6 +13,18 @@ export async function buildProgram(
   if (new TextEncoder().encode(source).length > MAX_SOURCE_BYTES)
     throw new Error("This prototype accepts at most 64 KiB of source.");
   const pico2 = assets.target === "pico2";
+  // Explicit Chapter XII lab project only. Legacy bare-metal, xv6 and Pico
+  // callers retain their established flags until their own integration gate.
+  const explicitBareMetal = assets.target === "bare-metal";
+  if (explicitBareMetal && (typeof assets.script !== "string" || !assets.script.trim() ||
+      new TextEncoder().encode(assets.script).length > MAX_SOURCE_BYTES))
+    throw new Error("Supply a complete lab.ld of at most 64 KiB.");
+  const assemblerArgs = [
+    pico2 ? "-march=rv32imac" : explicitBareMetal ? "-march=rv64ima_zicsr_zifencei" : "-march=rv64gc",
+    pico2 ? "-mabi=ilp32" : explicitBareMetal ? "-mabi=lp64" : "-mabi=lp64d",
+    "-mno-relax", ...(assets.debug ? ["-g"] : []), filename, "-o", "hello.o",
+  ];
+  const linkerFilename = explicitBareMetal ? "lab.ld" : "user.ld";
   let diagnostics = "";
   const report = (line) => {
     if (diagnostics.length < 32000) diagnostics += line + "\n";
@@ -22,15 +34,7 @@ export async function buildProgram(
   assembler.FS.writeFile(filename, source);
   let status;
   try {
-    status = assembler.callMain([
-      pico2 ? "-march=rv32imac" : "-march=rv64gc",
-      pico2 ? "-mabi=ilp32" : "-mabi=lp64d",
-      "-mno-relax",
-      ...(assets.debug ? ["-g"] : []),
-      filename,
-      "-o",
-      "hello.o",
-    ]);
+    status = assembler.callMain([...assemblerArgs]);
   } catch (error) {
     throw new Error(diagnostics.trim() || String(error));
   }
@@ -41,21 +45,17 @@ export async function buildProgram(
   // callers keep the existing size-only result and do not retain an object.
   const retainedObject = assets.retainObject === true ? Uint8Array.from(object) : undefined;
   linker.FS.writeFile("hello.o", object);
-  linker.FS.writeFile("user.ld", assets.script);
+  linker.FS.writeFile(linkerFilename, assets.script);
   const objects = Object.entries(assets.objects ?? {});
   for (const [name, bytes] of objects) linker.FS.writeFile(name, bytes);
+  const linkerArgs = [
+    ...(pico2
+      ? ["-melf32lriscv", "--gc-sections", "-z", "max-page-size=4096", "--no-warn-rwx-segments", "--require-defined=main"]
+      : ["--no-relax", "--require-defined=_start"]),
+    "-T", linkerFilename, "hello.o", ...objects.map(([name]) => name), "-o", "hello.elf",
+  ];
   try {
-    status = linker.callMain([
-      ...(pico2
-        ? ["-melf32lriscv", "--gc-sections", "-z", "max-page-size=4096", "--no-warn-rwx-segments", "--require-defined=main"]
-        : ["--no-relax", "--require-defined=_start"]),
-      "-T",
-      "user.ld",
-      "hello.o",
-      ...objects.map(([name]) => name),
-      "-o",
-      "hello.elf",
-    ]);
+    status = linker.callMain([...linkerArgs]);
   } catch (error) {
     throw new Error(diagnostics.trim() || String(error));
   }
@@ -64,5 +64,6 @@ export async function buildProgram(
   if (elf.length > 256 * 1024)
     throw new Error("The executable exceeds this prototype’s 256 KiB limit.");
   return { elf, objectBytes: object.length, diagnostics: diagnostics.trim(),
-    ...(retainedObject ? { object: retainedObject } : {}) };
+    ...(retainedObject ? { object: retainedObject } : {}),
+    ...(explicitBareMetal ? { buildOptions: { assemblerArgs, linkerArgs } } : {}) };
 }

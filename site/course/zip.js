@@ -87,9 +87,9 @@ export async function readSourceZip(blob, { explicitProject = false } = {}) {
        d+46+n>end||u16(d+28)!==n||u32(d+20)!==size||u32(d+24)!==size||
        u32(d+16)!==u32(p+14))throw new Error("Invalid source archive entry.");
     const name=decode.decode(bytes.subarray(p+30,start));
-    if(!(explicitProject ? (/^[a-zA-Z0-9_-]+\.(?:s|c|ld)$/.test(name)||name==="project-options.json") : /^[a-zA-Z0-9_-]+\.[sc]$/.test(name))||Object.hasOwn(files,name)||
+    if(!(explicitProject ? (/^[a-zA-Z0-9_-]+\.(?:s|c|ld)$/.test(name)||name==="project-options.json") : /^[a-zA-Z0-9_-]+\.(?:s|c|ld)$/.test(name))||Object.hasOwn(files,name)||
        decode.decode(bytes.subarray(d+46,d+46+n))!==name)
-      throw new Error(explicitProject ? "Expected unique simple .s, .c, .ld files and project-options.json." : "Source filenames must be unique simple .s or .c names.");
+      throw new Error(explicitProject ? "Expected unique simple .s, .c, .ld files and project-options.json." : "Source filenames must be unique simple .s, .c or .ld names.");
     const data=bytes.subarray(start,finish);
     if(crc32(data)!==u32(p+14))throw new Error("Source archive checksum mismatch.");
     files[name]=decode.decode(data);

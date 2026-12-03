@@ -1,0 +1,21 @@
+Exact positive local product 9d5efec873827938bb75d317596c690b37c42dc1; actual current accepted main 8e2877d5c5b91df478caf90541fe6faf018663e1.
+ACTUAL_POSITIVE_TRAP {"frame":"Saved frame · pause 2 at 0x000000008000007c · t0 [0x00000000800010a0] = 0x0000000000001234 · t1 [0x00000000800010a8] = 0x0000000000005678 · t2 [0x00000000800010b0] = 0x0000000000000008 · t3 [0x00000000800010b8] = 0x0000000000000000","compare":"Actual stepped compare store · pause 6 at 0x000000008000008c · address operand 0x0000000002004000 · value operand 0xffffffffffffffff · next actual pause 7 at 0x0000000080000090. No device readback observed here.","before":"Before mret · pause 8 · actual t2 = 8 · SP 0x00000000800010c0 (matches observed handler entry SP at pause 1) · mepc copied to s2 0x0000000080000060","resumed":"After actual mret Step · pause 9 · resumed PC 0x0000000080000060 · t2 = 8 · matches observed mepc","checkpoint":"Actual t2 = 8 · t0 0x0000000000001234 · t1 0x0000000000005678 · SP 0x00000000800010c0 · mcause copied to s1 0x8000000000000007 · mepc copied to s2 0x0000000080000060 · Observed scratch values and SP match the visible program."}
+  ✓  1 [desktop] › tests/review/trap-reference.spec.js:19:1 › normal 12.6 exact complete visible files and real named debugger boundaries (5.4s)
+TRAP_EDIT_GEOMETRY {"theme":"light","old":".equ DELTA,10000","geometry":{"left":54.875,"right":208.515625,"editorLeft":15,"editorRight":345,"scrollLeft":0}}
+TRAP_EDIT_GEOMETRY {"theme":"light","old":"li t0,0x1234","geometry":{"left":54.875,"right":208.515625,"editorLeft":15,"editorRight":345,"scrollLeft":0}}
+TRAP_EDIT_GEOMETRY {"theme":"light","old":"li t1,0x5678","geometry":{"left":54.875,"right":208.515625,"editorLeft":15,"editorRight":345,"scrollLeft":0}}
+ACTUAL_POSITIVE_TRAP_PHONE {"theme":"light","geometry":{"gap":0,"resultTop":642.578125,"resultBottom":670.625,"height":800,"width":360,"pageWidth":360},"result":"Actual t2 = 8 · t0 0x0000000000000007 · t1 0x0000000000000009 · SP 0x00000000800010b0 · mcause copied to s1 0x8000000000000007 · mepc copied to s2 0x0000000080000054 · Observed scratch values and SP match the visible program.","summary":"Actual t2 = 8"}
+  ✓  2 [desktop] › tests/review/trap-reference.spec.js:56:37 › positive phone direct sentinel and DELTA edits give current actual t2 at result light (1.9s)
+TRAP_EDIT_GEOMETRY {"theme":"dark","old":".equ DELTA,10000","geometry":{"left":54.875,"right":208.515625,"editorLeft":15,"editorRight":345,"scrollLeft":0}}
+TRAP_EDIT_GEOMETRY {"theme":"dark","old":"li t0,0x1234","geometry":{"left":54.875,"right":208.515625,"editorLeft":15,"editorRight":345,"scrollLeft":0}}
+TRAP_EDIT_GEOMETRY {"theme":"dark","old":"li t1,0x5678","geometry":{"left":54.875,"right":208.515625,"editorLeft":15,"editorRight":345,"scrollLeft":0}}
+ACTUAL_POSITIVE_TRAP_PHONE {"theme":"dark","geometry":{"gap":0,"resultTop":642.578125,"resultBottom":670.625,"height":800,"width":360,"pageWidth":360},"result":"Actual t2 = 8 · t0 0x0000000000000007 · t1 0x0000000000000009 · SP 0x00000000800010b0 · mcause copied to s1 0x8000000000000007 · mepc copied to s2 0x0000000080000054 · Observed scratch values and SP match the visible program.","summary":"Actual t2 = 8"}
+  ✓  3 [desktop] › tests/review/trap-reference.spec.js:56:37 › positive phone direct sentinel and DELTA edits give current actual t2 at result dark (2.2s)
+  3 passed (10.6s)
+Built 90 lessons in 18 modules.
+Wrote 13 Pico 2 original instructional SVGs.
+Built 90 lessons in 18 modules.
+Wrote 13 Pico 2 original instructional SVGs.
+Built 386 verified files, 57.2 MB.
+Verified 56 pinned assets.
+Verified reproducible xv6 boot checkpoint

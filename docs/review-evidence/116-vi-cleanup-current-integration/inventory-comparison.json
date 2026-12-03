@@ -1,0 +1,33 @@
+{
+  "acceptedMain": "efda77f22cc58ccaad409d159f14fc2b1c997a4c",
+  "acceptedMainTree": "8417756905ef1bd149929df98249ff944340a576",
+  "independentlyApprovedCleanupHead": "b98763cc347085f2b29c4537dd497f614d900fb3",
+  "baseInventorySource": "473c6f4a4c1cc40019216e1e7c022b53fc4caba5",
+  "baseCount": 818,
+  "candidateCount": 820,
+  "missing": [],
+  "added": [
+    {
+      "project": "desktop",
+      "file": "tests/browser/baremetal-project-worker.spec.js",
+      "title": [
+        "",
+        "desktop",
+        "baremetal-project-worker.spec.js",
+        "12.1 exact visible files, LP64 link, real checkpoint and full normal UART park completion"
+      ],
+      "repeat": 0
+    },
+    {
+      "project": "phone",
+      "file": "tests/browser/baremetal-project-worker.spec.js",
+      "title": [
+        "",
+        "phone",
+        "baremetal-project-worker.spec.js",
+        "12.1 exact visible files, LP64 link, real checkpoint and full normal UART park completion"
+      ],
+      "repeat": 0
+    }
+  ]
+}

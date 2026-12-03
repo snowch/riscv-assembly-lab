@@ -191,6 +191,7 @@ test("7.11 complete faulty and repaired source, genuine trace and additive model
  for(const [i,parts] of [["repaired ADD source","genuine current sum","20-step trace","four observed offsets","TTTN"],["predict and compare","fresh input values","model costs"],["ideal base","RAW penalties","branch penalty","serialized cache costs","ignore other hazards and overlap"],["same instruction count","different modeled costs","actual value unchanged","browser elapsed time is not hardware CPI"]].entries()){
   await expect(criteria.nth(i)).toBeVisible();for(const part of parts)await expect(criteria.nth(i)).toContainText(part);
  }
+ await rubric.scrollIntoViewIfNeeded();await p.screenshot({path:".artifacts/vii-capstone-rubric-"+p.viewportSize().width+".png"});
  await expect(p.locator('[data-chapter-draft="reference"]')).toBeDisabled();
  await capture(p,20,false);await expect(reading(p,"t2")).toHaveText("-10");await expect(p.locator('[data-chapter-draft="reference"]')).toBeEnabled();
  const fault=await el(p,"source").inputValue(),repaired=fault.replace("sub t2,t2,t3","add t2,t2,t3");await fillSource(p,repaired);await capture(p,20);await expect(reading(p,"t2")).toHaveText("10");await apply(p);
