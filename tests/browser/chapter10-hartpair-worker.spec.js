@@ -2,12 +2,14 @@
 // Actual normal arithmetic on the selected cumulative shared worker.
 import {test,expect} from "@playwright/test";
 import {readFile} from "node:fs/promises";
-const files=async(id)=>Promise.all(["lesson.s","lab.ld"].map(async name=>({name,source:await readFile(new URL("../../content/chapter-10/"+id+"/"+name,import.meta.url),"utf8")})));
+const files=async(id,entry="lesson.s")=>Promise.all([entry,"lab.ld"].map(async name=>({name,source:await readFile(new URL("../../content/chapter-10/"+id+"/"+name,import.meta.url),"utf8")})));
 test("selected HartPair worker ordinary positive cases preserve actual peer and shared observations",async({page})=>{
  test.setTimeout(90000);
  const cases=[{id:"two-harts-shared-word",files:await files("two-harts-shared-word"),final:1},{id:"atomic-add",files:await files("atomic-add"),final:2},{id:"atomic-add",files:await files("atomic-add"),final:13}];
  cases[2].files[0].source=cases[2].files[0].source.replace(".equ COUNT,1",".equ COUNT,3").replace("counter: .dword 0","counter: .dword 7");
  cases.push({id:"reservation-retry",files:await files("reservation-retry"),final:2});
+ const entry="lesson-failure-diagnostic.s";
+ cases.push({id:"reservation-retry",entry,files:await files("reservation-retry",entry),final:42,diagnostic:true});
  await page.route("**/__hartpair_test__",r=>r.fulfill({contentType:"text/html",body:"<!doctype html><title>Shared worker</title>"}));await page.goto("/__hartpair_test__");
  const rows=await page.evaluate(async cases=>{
   const get=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);return new Uint8Array(await r.arrayBuffer());};
@@ -36,7 +38,7 @@ test("selected HartPair worker ordinary positive cases preserve actual peer and 
      }
      if(m.type==="done"){clearTimeout(timer);w.terminate();resolve({built:{identity:built.pairIdentity,entry:built.entry},first,selected,step,final,peer});}
     }catch(e){fail(e);}};
-    w.postMessage({project:{entry:"lesson.s",files:c.files,buildOptions:{target:"bare-metal",hartCount:2,march:"rv64ima_zicsr_zifencei",mabi:"lp64",assemblerRelax:false,linkerRelax:false,linkerScript:"lab.ld"}},source:c.files[0].source,lesson:{id:c.id,kind:"program",language:"asm",memory:"data",target:"bare-metal",hartPairReference:true},prepared,projectOperation:1,projectMode:"run",debug:true,startAtBreakpoint:false,requiredResult:true,breakpoints:{symbols:["inspect_result"]}});
+    w.postMessage({project:{entry:c.entry??"lesson.s",files:c.files,buildOptions:{target:"bare-metal",hartCount:2,march:"rv64ima_zicsr_zifencei",mabi:"lp64",assemblerRelax:false,linkerRelax:false,linkerScript:"lab.ld"}},source:c.files[0].source,lesson:{id:c.id,kind:"program",language:"asm",memory:"data",target:"bare-metal",hartPairReference:true,...(c.diagnostic?{projectDrafts:{diagnostic:{entry:c.entry}}}:{})},prepared,projectOperation:1,projectMode:"run",debug:true,startAtBreakpoint:false,requiredResult:true,breakpoints:{symbols:["inspect_result"]}});
    });result.push(row);
   }
   return result;
@@ -44,11 +46,19 @@ test("selected HartPair worker ordinary positive cases preserve actual peer and 
  for(const [i,r] of rows.entries()){
   expect(r.first.selectedHart).toBe(0);expect(r.selected.selectedHart).toBe(1);expect(r.selected.pauseId).toBe(r.first.pauseId);
   expect(r.selected.harts).toEqual(r.first.harts);expect(r.step.harts[0]).toEqual(r.first.harts[0]);expect(r.step.harts[1].pc).not.toBe(r.first.harts[1].pc);
-  expect(r.final.selectedHart).toBe(0);expect(BigInt(r.final.counter.value)).toBe(BigInt(cases[i].final));expect(r.final.done.value).toBe("0x0000000100000001");
+  expect(r.final.selectedHart).toBe(0);expect(BigInt(r.final.counter.value)).toBe(BigInt(cases[i].final));if(cases[i].diagnostic){expect(r.final.diagnostic).toBe(true);expect(r.final.done).toBeNull();expect(BigInt(r.final.handshake.ready)).toBe(1n);expect(BigInt(r.final.handshake.done)).toBe(1n);}
+  else expect(r.final.done.value).toBe("0x0000000100000001");
   expect(r.final.harts.map(h=>BigInt(h.hartId))).toEqual([0n,1n]);expect(r.final.peerPolicy).toBe("both-paused");
   expect(r.peer.selectedHart).toBe(1);expect(r.peer.harts).toEqual(r.final.harts);expect(r.peer.counter).toEqual(r.final.counter);
   if(i===0)expect(r.final.events.slice(0,4).map(e=>e.kind)).toEqual(["read","read","store","store"]);
-  else if(cases[i].id==="reservation-retry"){
+  else if(cases[i].diagnostic){
+   const events=r.final.events;expect(events.map(e=>e.kind)).toEqual(["lr","store","sc","read"]);
+   expect(events.map(e=>e.hart)).toEqual([0,1,0,0]);
+   expect(events[0].reservationActive).toBe(true);expect(BigInt(events[0].returned)).toBe(0n);
+   expect(events[1].peerReservationCleared).toBe(true);expect(BigInt(events[1].oldMemory)).toBe(0n);expect(BigInt(events[1].newMemory)).toBe(42n);
+   expect(BigInt(events[2].status)).not.toBe(0n);expect(events[2].oldMemory).toBe(events[2].newMemory);expect(BigInt(events[2].newMemory)).toBe(42n);
+   expect(BigInt(events[3].returned)).toBe(42n);
+  }else if(cases[i].id==="reservation-retry"){
    const events=r.final.events,sc=events.filter(e=>e.kind==="sc"),lr=events.filter(e=>e.kind==="lr");
    expect(sc.filter(e=>BigInt(e.status)===0n)).toHaveLength(2);
    expect(lr).toHaveLength(sc.length);
@@ -60,6 +70,6 @@ test("selected HartPair worker ordinary positive cases preserve actual peer and 
    expect(sc.some(e=>BigInt(e.status)!==0n)).toBe(true);
    expect(sc.some(e=>e.peerReservationCleared)).toBe(true);
   }else expect(r.final.events.filter(e=>e.kind==="amoadd").map(e=>BigInt(e.returned))).toEqual(Array.from({length:i===1?2:6},(_,j)=>BigInt((i===1?0:7)+j)));
-  console.log("ACTUAL_SHARED_PAIR",JSON.stringify({id:cases[i].id,identity:r.built.identity,initial:r.first.harts.map(h=>h.pc),afterSelectedStep:r.step.harts.map(h=>h.pc),final:r.final.harts.map(h=>h.pc),counter:r.final.counter,done:r.final.done,events:r.final.events}));
+  console.log("ACTUAL_SHARED_PAIR",JSON.stringify({id:cases[i].id,identity:r.built.identity,initial:r.first.harts.map(h=>h.pc),afterSelectedStep:r.step.harts.map(h=>h.pc),final:r.final.harts.map(h=>h.pc),counter:r.final.counter,done:r.final.done,handshake:r.final.handshake,events:r.final.events}));
  }
 });

@@ -62,6 +62,12 @@ export function validateProjectRequest(input, lesson, mode) {
     if (snapshot.buildOptions.hartCount === 2) {
       if (!lesson.hartPairReference || !["two-harts-shared-word","reservation-retry","atomic-add","lock-acquire-release","shared-counter-repair"].includes(lesson.id))
         throw new Error("Two-hart execution is not qualified for this activity; assemble or link only.");
+      // The separate authored 10.2 diagnostic has no MODE/COUNT loop.
+      // It is a distinct complete project available only by explicit local
+      // activity opt-in, never a fallback from the normal retry source.
+      const diagnostic=lesson.id==="reservation-retry"&&snapshot.entry==="lesson-failure-diagnostic.s"&&
+        lesson.projectDrafts?.diagnostic?.entry===snapshot.entry;
+      if(diagnostic)return snapshot;
       const source=snapshot.files.find(f=>f.name===snapshot.entry).source;
       const modes=[...source.matchAll(/^\s*\.equ\s+MODE\s*,\s*(\d+)\s*$/gm)];
       const counts=[...source.matchAll(/^\s*\.equ\s+COUNT\s*,\s*(\d+)\s*$/gm)];

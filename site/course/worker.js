@@ -197,6 +197,19 @@ function pairWord(name,width=8) {
   return value===undefined?null:{address:text(address),value:text(BigInt.asUintN(width*8,value)),
     bytes:Array.from({length:width},(_,i)=>Number((value>>BigInt(i*8))&255n))};
 }
+function pairDiagnostic(){
+  return lesson.id==="reservation-retry"&&built.project?.entry==="lesson-failure-diagnostic.s"&&
+    lesson.projectDrafts?.diagnostic?.entry===built.project.entry;
+}
+function pairHandshake(){
+  // The authored diagnostic places two ordinary uint32 words together
+  // at one aligned, file-backed 8-byte RAM window. Observe that exact
+  // linked window, not an unaligned doubleword or invented done flags.
+  const ready=pairWord("ready"),done=built.project?.dataSymbols?.find(s=>s.name==="done");
+  if(!ready||!done||BigInt(done.address)!==BigInt(ready.address)+4n)return null;
+  const raw=BigInt(ready.value);
+  return {...ready,ready:text(raw&0xffffffffn),done:text((raw>>32n)&0xffffffffn)};
+}
 function pairRegisters(raw) {
   if(raw.length!==38)throw Error("Selected hart architectural snapshot unavailable.");
   return Object.fromEntries(lesson.registerNames.map((name,i)=>[name,text(raw[6+i])]));
@@ -209,13 +222,13 @@ function pairSnapshot(when,trace=null) {
     return {hart,pc:text(r[0]),hartId:text(r[1]),registers:pairRegisters(r),
       ...(["reservation-retry","shared-counter-repair"].includes(lesson.id)?{reservation:{active:r[4]===1n,address:r[4]===1n?text(r[5]):null}}:{})};
   });
-  const actual=harts[selectedHart],counter=pairWord("counter"),done=pairWord("done");
+  const actual=harts[selectedHart],counter=pairWord("counter"),diagnostic=pairDiagnostic(),done=diagnostic?null:pairWord("done");
   const lock=lesson.id==="lock-acquire-release"?pairWord("lock",4):null;
   const memory={address:counter?.address??text(built.data),bytes:counter?[...counter.bytes,...Array(56).fill(null)]:Array(64).fill(null)};
   send("snapshot",{state:{registers:actual.registers,memory,initial:{sp:null,pc:text(built.entry)},
     stack:{address:actual.registers.sp,bytes:Array(64).fill(null)},watches:[],
     pairObservation:{...pairIdentity,pauseId,selectedHart,peerPolicy:"both-paused",harts,counter,done,...(lesson.id==="lock-acquire-release"?{lock}:{}),
-      events:pairEvents.slice(),eventsTruncated:pairEventsTruncated}},
+      events:pairEvents.slice(),eventsTruncated:pairEventsTruncated,...(diagnostic?{diagnostic:true,handshake:pairHandshake()}:{} )}},
     pc:actual.pc,pauseId,when,trace,nextInstruction:pairInstruction(raw[selectedHart][0]),complete:false});
 }
 function pairAdvance(hart) {
@@ -245,10 +258,11 @@ function pairAdvance(hart) {
   if(!pair.step(hart))throw Error("Selected hart cannot advance.");
   pairSteps++;
   const after=pair.snapshot(hart),peerAfter=pair.snapshot(1-hart);
-  // A valid successful SC on the shared observed word may clear the peer's
-  // overlapping reservation without executing a peer instruction. Keep all
+  // A valid successful SC, or the separate diagnostic's ordinary
+  // shared store, may clear the matching peer reservation without peer execution. Keep all
   // peer PC/clock/register/CSR state and reservation address strictly held.
-  const peerReservationCleared=kind==="sc"&&rd!=="zero"&&raw(after,rd)===0n&&peer[4]===1n&&
+  const committedSharedWrite=(kind==="sc"&&rd!=="zero"&&raw(after,rd)===0n)||(pairDiagnostic()&&kind==="store");
+  const peerReservationCleared=committedSharedWrite&&peer[4]===1n&&
     peer[5]===BigInt(counter.address)&&peerAfter[4]===0n&&peerAfter[5]===peer[5];
   if(peer.length!==peerAfter.length||peer.some((v,i)=>v!==peerAfter[i]&&!(i===4&&peerReservationCleared)))
     throw Error("Peer architectural state did not remain stopped during the selected ISA step.");
@@ -258,7 +272,8 @@ function pairAdvance(hart) {
       newMemory:observed?.value??null,returned:["store","sc","release"].includes(kind)||rd==="zero"?null:text(raw(after,rd)),
       ...(lesson.id==="lock-acquire-release"&&!lockKind?{lockAtAccess:lock?.value??null}:{}),
       ...(kind==="lr"?{reservationActive:after[4]===1n,reservationAddress:after[4]===1n?text(after[5]):null}:{}),
-      ...(kind==="sc"?{status:rd==="zero"?null:text(raw(after,rd)),candidate:text(raw(before,rs)),peerReservationCleared}:{} )});
+      ...(kind==="sc"?{status:rd==="zero"?null:text(raw(after,rd)),candidate:text(raw(before,rs)),peerReservationCleared}:{}),
+      ...(kind==="store"&&pairDiagnostic()?{peerReservationCleared}:{} )});
   }
   else if(kind)pairEventsTruncated=true;
   if(pairSteps>100000)throw Error("Stopped at the bounded two-hart step limit.");

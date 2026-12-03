@@ -434,7 +434,20 @@ for(const [id,unit] of [["two-harts-shared-word","10.1"],["reservation-retry","1
    await makeDraft("lr-reference",lesson.projects.lrReference,"Separate LR/SC reference","After your own completed repair attempt, compare this complete LR/SC program, actual SC status, retry and shared RAM.","Nonzero SC status means retry with a fresh LR.",true);
    lesson.experiment={task:"Run this complete deliberate lost-update example. Then open the separate independent repair draft below. Compare actual result and atomic or LR/SC evidence, not source spelling; use the fresh inputs and export complete current source and linker.",hint:"Ordering does not make load/add/store one operation."};
   }
-  if(id==="reservation-retry")lesson.experiment={task:"Edit COUNT and the starting counter. Compare actual LR reads, SC status and RAM before/after; Step the selected hart or Run to result. A nonzero SC status means retry with a fresh LR.",hint:"Do not infer a retry count from final RAM. The separate diagnostic and additional target scope are not part of this bounded reference."};
+  if(id==="reservation-retry"){
+   const diagnostic=process.argv.includes("--review-reservation-diagnostic");
+   lesson.experiment={task:"Edit COUNT and the starting counter. Compare actual LR reads, SC status and RAM before/after; Step the selected hart or Run to result. A nonzero SC status means retry with a fresh LR.",hint:diagnostic?"Do not infer a retry count from final RAM. The separate one-attempt diagnostic below observes a peer write between LR and SC.":"Do not infer a retry count from final RAM. The separate diagnostic and additional target scope are not part of this bounded reference."};
+   if(diagnostic){
+    const spec=lesson.projects.failure,draftFiles=await Promise.all(spec.files.map(async name=>({name,source:await readFile(new URL(spec.folder+"/"+name,src),"utf8")})));
+    lesson.chapterExploreLabel="Normal reservation/retry";
+    lesson.chapterReturnLabel="Return to retry loop";
+    lesson.projectDrafts.diagnostic={...lesson.projectDrafts.explore,entry:spec.entry,files:draftFiles,results:["t4","t5"],dataLabels:["counter","ready","done"]};
+    lesson.chapterDrafts.diagnostic={title:"Separate one-attempt diagnostic",starter:draftFiles.find(f=>f.name===spec.entry).source,
+      cue:"H0 reserves the shared word. H1 writes 42. Predict H0 SC status and the preserved RAM.",
+      task:"Open the complete separate diagnostic. Compare actual H0 LR, H1 write of a distinct value, H0 SC status and the preserved word. Edit the starting counter and H1's value, keeping them distinct.",
+      hint:"This deliberately long one-attempt sequence is not the constrained retry loop; a nonzero SC status means no store. Do not promise a specific nonzero code or eventual success."};
+   }
+  }
   if(id!=="shared-counter-repair")lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
   localChapterTen.push(lesson);await mkdir(dir,{recursive:true});await writeFile(marker,"#106 local ordinary two-hart reference\n");
  }else{

@@ -136,9 +136,10 @@ export function mountProjectReference(root,lesson){
   }else if(!valid){rendered=null;for(const id of ["project-commands","project-objects","project-linker-script","project-disassembly"])set(id,"");}
   if(lesson.hartPairReference){
    const p=view.state?.pairObservation,b=view.build?.pairIdentity;
+   const diagnostic=lesson.id==="reservation-retry"&&view.activity==="diagnostic";
    const actual=valid&&view.paused&&!view.busy&&p&&b&&p.runId===b.runId&&p.elfSHA256===b.elfSHA256&&
      p.projectSHA256===b.projectSHA256&&p.projectOperation===b.projectOperation&&p.pauseId===view.pauseId&&
-     p.peerPolicy==="both-paused"&&p.harts?.[p.selectedHart]?.pc===view.pc&&p.harts.length===2;
+     p.peerPolicy==="both-paused"&&p.harts?.[p.selectedHart]?.pc===view.pc&&p.harts.length===2&&Boolean(p.diagnostic)===diagnostic;
    const picker=document.getElementById("pair-hart-select"),label=document.getElementById("pair-select-label");
    label.hidden=!actual;picker.disabled=!actual;$( "pair-details").hidden=!actual;
    $(resultId).hidden=true;if($("project-result-detail"))$("project-result-detail").hidden=true;
@@ -159,19 +160,20 @@ export function mountProjectReference(root,lesson){
    const step=last?.kind==="amoadd"?"Actual H"+last.hart+" AMO returned "+v(last.returned)+"; RAM "+v(last.newMemory):
       last?"Actual H"+last.hart+" "+last.kind+"; RAM "+v(last.newMemory):"No observed counter access yet.";
    const counter="Shared counter "+v(p.counter?.value),lockReading=lockLesson?" · Lock "+v(p.lock?.value):"";
-   set("project-observation-status",atResult?"Both harts paused at actual hart 0 inspect_result; Continue to park.":reservation?"Both harts paused; Step advances the selected hart and holds peer instructions/registers. A successful shared SC may clear the peer reservation.":"Both harts paused; Step advances the selected hart and holds the peer paused, not physical concurrent timing.");
+   set("project-observation-status",atResult?"Both harts paused at actual hart 0 inspect_result; Continue to park.":diagnostic?"Both harts paused; Step advances the selected hart and holds peer instructions/registers. The shared numerical store may clear the other reservation.":reservation?"Both harts paused; Step advances the selected hart and holds peer instructions/registers. A successful shared SC may clear the peer reservation.":"Both harts paused; Step advances the selected hart and holds the peer paused, not physical concurrent timing.");
    set("pair-registers",p.harts.map(x=>"Hart "+x.hart+" · ID "+v(x.hartId)+" · PC "+x.pc+" · t2 "+x.registers.t2+
-     (reservation?" · t3 "+x.registers.t3+" · t4 "+x.registers.t4+" · reservation "+(x.reservation?.active?x.reservation.address:"none"):"")).join(" / "));
+     (reservation?" · t3 "+x.registers.t3+" · t4 "+x.registers.t4+(diagnostic?" · t5 "+x.registers.t5:"")+" · reservation "+(x.reservation?.active?x.reservation.address:"none"):"")).join(" / "));
    const doneBytes=p.done?.bytes;
    const doneWords=doneBytes?.length===8?new DataView(Uint8Array.from(doneBytes).buffer):null;
    const done=doneWords?"H0 "+doneWords.getUint32(0,true)+" · H1 "+doneWords.getUint32(4,true):"H0 unavailable · H1 unavailable";
-   set("pair-memory",counter+" · "+(p.counter?p.counter.address+" · bytes "+p.counter.bytes.map(x=>x.toString(16).padStart(2,"0")).join(" "):"unavailable")+" · done words (32 bits each): "+done+(lockLesson?" · lock (32 bits) "+v(p.lock?.value)+(p.lock?" · "+p.lock.address+" · bytes "+p.lock.bytes.map(x=>x.toString(16).padStart(2,"0")).join(" "):""):""));
+   set("pair-memory",counter+" · "+(p.counter?p.counter.address+" · bytes "+p.counter.bytes.map(x=>x.toString(16).padStart(2,"0")).join(" "):"unavailable")+(diagnostic?" · handshake (32 bits each): ready "+v(p.handshake?.ready)+" · done "+v(p.handshake?.done)+(p.handshake?" · "+p.handshake.address+" · bytes "+p.handshake.bytes.map(x=>x.toString(16).padStart(2,"0")).join(" "):""):" · done words (32 bits each): "+done)+(lockLesson?" · lock (32 bits) "+v(p.lock?.value)+(p.lock?" · "+p.lock.address+" · bytes "+p.lock.bytes.map(x=>x.toString(16).padStart(2,"0")).join(" "):""):""));
    $("pair-events").replaceChildren(...p.events.map(e=>node("li",e.kind==="lr"?"H"+e.hart+" LR at "+e.pc+" · read "+v(e.returned)+" · actual RAM "+v(e.oldMemory)+"→"+v(e.newMemory)+" · reservation "+(e.reservationActive?e.reservationAddress:"none"):
      e.kind==="sc"?"H"+e.hart+" SC at "+e.pc+" · candidate "+v(e.candidate)+" · status "+v(e.status)+" · actual RAM "+v(e.oldMemory)+"→"+v(e.newMemory)+(e.peerReservationCleared?" · peer reservation cleared":""):
      e.kind==="acquire"?"H"+e.hart+" acquire at "+e.pc+" · returned old "+v(e.returned)+" · actual lock "+v(e.oldMemory)+"→"+v(e.newMemory)+(e.returned==null?" · outcome unavailable":BigInt(e.returned)===0n?" · enters critical section":" · retries"):
      e.kind==="release"?"H"+e.hart+" release at "+e.pc+" · actual lock "+v(e.oldMemory)+"→"+v(e.newMemory):
+     diagnostic&&e.kind==="store"?"H"+e.hart+" store at "+e.pc+" · actual RAM "+v(e.oldMemory)+"→"+v(e.newMemory)+(e.peerReservationCleared?" · peer reservation cleared":""):
      "H"+e.hart+" "+e.kind+" at "+e.pc+" · returned "+v(e.returned)+" · actual RAM before "+v(e.oldMemory)+" / after "+v(e.newMemory)+(lockLesson?" · actual lock "+v(e.lockAtAccess):""))));
-   set("pair-events-note",p.eventsTruncated?"First 256 recorded counter events; more may have occurred.":reservation?"Actual selected ISA steps; SC status 0 means success, nonzero means retry. t4 is a raw register at other pauses. Not physical concurrent timing.":"Actual selected ISA steps; not physical concurrent timing.");
+   set("pair-events-note",p.eventsTruncated?"First 256 recorded counter events; more may have occurred.":diagnostic?"Actual selected ISA steps; nonzero SC means no store. This is the separate one-attempt diagnostic, not the retry loop. t4 is raw at other pauses.":reservation?"Actual selected ISA steps; SC status 0 means success, nonzero means retry. t4 is a raw register at other pauses. Not physical concurrent timing.":"Actual selected ISA steps; not physical concurrent timing.");
    // Show the last AMO rather than the unrelated final result load when appropriate.
    const amo=p.events.filter(e=>e.kind==="amoadd").at(-1),order=p.events.slice(0,4).map(e=>"H"+e.hart+" "+e.kind).join(" → ");
    const lastReservation=p.events.filter(e=>e.kind==="lr"||e.kind==="sc").at(-1);

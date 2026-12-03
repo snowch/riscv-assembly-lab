@@ -292,7 +292,12 @@ export function createWorkbench(
     }
     const manualLabel=$("chapter-breakpoint")?.closest("label")?.querySelector("code");
     if(manualLabel)manualLabel.textContent=resultCheckpoint();
-    task.hidden = !draft;
+    const reservationDiagnostic=lesson.id==="reservation-retry"&&lesson.chapterDrafts?.diagnostic;
+    if(reservationDiagnostic){
+      const cue=document.querySelector(".reference-first-action");
+      if(cue)cue.textContent=activity==="diagnostic"?reservationDiagnostic.cue:lesson.firstRun;
+    }
+    task.hidden = !draft || Boolean(reservationDiagnostic&&activity==="diagnostic");
     task.textContent = draft?.task ?? "";
     const cases = $("chapter-active-cases");
     if (cases) {
