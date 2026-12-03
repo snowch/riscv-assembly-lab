@@ -1,0 +1,2 @@
+{"commit": "97441f96a098e554ec52b0300ab4a78470f437bb", "release": "b796b9591158f32683a78673792ed8a93e975fdd89296e3041223ece29168537", "payloads": 466, "catalogue": 118, "x": ["two-harts-shared-word", "reservation-retry", "atomic-add", "lock-acquire-release", "rvwmo-message-passing", "coherence-consistency", "fence-i-local", "shared-counter-repair"]}
+PUBLIC_X_INTEGRITY_PASS 932

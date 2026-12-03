@@ -1,0 +1,72 @@
+{
+  "commit": "97441f96a098e554ec52b0300ab4a78470f437bb",
+  "sourceMatches": [
+    {
+      "path": "content/chapter-10/atomic-add/lab.ld",
+      "sha256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-10/atomic-add/lesson.s",
+      "sha256": "7f891bee2fcf235293045461b0b016da25f3e4b551f66d217d35bc825a4d2eb4",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-10/fence-i-local/lab.ld",
+      "sha256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-10/fence-i-local/lesson.s",
+      "sha256": "3d4f3bed2b4fdc9520b925b9c2bee33fb96fc394c80dc7c9df090bca4de98c7b",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-10/lock-acquire-release/lab.ld",
+      "sha256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-10/lock-acquire-release/lesson.s",
+      "sha256": "b2cd76ec493d3cdc786dadc87e7867f7728c4bcfadfa0ce1c1664c200b1338cd",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-10/reservation-retry/lab.ld",
+      "sha256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-10/reservation-retry/lesson.s",
+      "sha256": "cc080f84be6a166e2ddf8b2e8a580b5bbb3c0c3b3b65ff7f367f7f2e607c8644",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-10/shared-counter-repair/lab.ld",
+      "sha256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-10/shared-counter-repair/lesson-scaffold.s",
+      "sha256": "44eaa8dcffea2f162c528577b723aa4893e3d3bc5a0970767a326005358a6ee5",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-10/shared-counter-repair/lesson.s",
+      "sha256": "32ca1b14be3d229712c970597c1643652c40366cd87c005d36efa9ed41880ce9",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-10/two-harts-shared-word/lab.ld",
+      "sha256": "6ea71e021fa911e37c03a6d4da6d33f1e61b5f3436de285d921af97491794f32",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-10/two-harts-shared-word/lesson.s",
+      "sha256": "b9367e89ac22fe9619db7a6ade38f300966ce9dbb7c4c43df2b6865669757e80",
+      "exact": true
+    }
+  ],
+  "catalogueMatches": true,
+  "catalogueCount": 118
+}
