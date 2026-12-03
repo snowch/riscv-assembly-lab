@@ -1,0 +1,67 @@
+
+Running 8 tests using 1 worker
+
+[1A[2K(node:1474623) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1474623) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/8] [desktop] › tests/browser/published-guide.spec.js:22:1 › the optional guide is readable and uses the actual addition source without changing progress
+[1A[2K[desktop] › tests/browser/published-guide.spec.js:22:1 › the optional guide is readable and uses the actual addition source without changing progress
+132_PUBLISHED {"commit":"efda77f22cc58ccaad409d159f14fc2b1c997a4c","id":"2d4686efd64034186fa3b8a4254cfe609b728af5c22b14ee98a1178eb82ae0ef","files":375}
+
+[1A[2K[2/8] [desktop] › tests/browser/published-guide.spec.js:104:1 › guide entry links work and help opens a new tab without disturbing a paused example
+[1A[2K[desktop] › tests/browser/published-guide.spec.js:104:1 › guide entry links work and help opens a new tab without disturbing a paused example
+132_PUBLISHED {"commit":"efda77f22cc58ccaad409d159f14fc2b1c997a4c","id":"2d4686efd64034186fa3b8a4254cfe609b728af5c22b14ee98a1178eb82ae0ef","files":375}
+
+[1A[2K132_ADD_GUIDE {"width":1440,"overflow":0,"gap":0,"toolbarY":685.890625}
+
+[1A[2K132_ACTUAL_ADD {"project":"desktop","t2":"12","focusRestored":true,"pcUnchanged":true}
+
+[1A[2K[3/8] [desktop] › tests/browser/published-helper-output.spec.js:62:1 › V5.1 helper genuine normal stdout, empty completion, named draft and export
+[1A[2K[desktop] › tests/browser/published-helper-output.spec.js:62:1 › V5.1 helper genuine normal stdout, empty completion, named draft and export
+132_PUBLISHED {"commit":"efda77f22cc58ccaad409d159f14fc2b1c997a4c","id":"2d4686efd64034186fa3b8a4254cfe609b728af5c22b14ee98a1178eb82ae0ef","files":375}
+
+[1A[2KHELPER_NORMAL {"project":"desktop","geometry":{"width":1440,"height":1000,"overflow":0,"gap":0,"resultTop":957.359375,"resultBottom":981.203125,"actionTop":812.546875},"outputs":["Lab ready\n","Code runs\n","","A"],"exactExport":233}
+
+[1A[2K[4/8] [desktop] › tests/browser/published-helper-output.spec.js:81:1 › Published V5.1 helper current draft saved actual immutable release offline
+[1A[2K[desktop] › tests/browser/published-helper-output.spec.js:81:1 › Published V5.1 helper current draft saved actual immutable release offline
+132_PUBLISHED {"commit":"efda77f22cc58ccaad409d159f14fc2b1c997a4c","id":"2d4686efd64034186fa3b8a4254cfe609b728af5c22b14ee98a1178eb82ae0ef","files":375}
+
+[1A[2K132_OFFLINE {"bytes":233,"actual":"Actual stdout: \"A\" · 1 UTF-8 bytes displayed · no trailing LF","networkOffline":true,"release":"2d4686efd64034186fa3b8a4254cfe609b728af5c22b14ee98a1178eb82ae0ef","serviceWorker":true}
+
+[1A[2K(node:1475051) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1475051) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[5/8] [phone] › tests/browser/published-guide.spec.js:22:1 › the optional guide is readable and uses the actual addition source without changing progress
+[1A[2K[phone] › tests/browser/published-guide.spec.js:22:1 › the optional guide is readable and uses the actual addition source without changing progress
+132_PUBLISHED {"commit":"efda77f22cc58ccaad409d159f14fc2b1c997a4c","id":"2d4686efd64034186fa3b8a4254cfe609b728af5c22b14ee98a1178eb82ae0ef","files":375}
+
+[1A[2K[6/8] [phone] › tests/browser/published-guide.spec.js:104:1 › guide entry links work and help opens a new tab without disturbing a paused example
+[1A[2K[phone] › tests/browser/published-guide.spec.js:104:1 › guide entry links work and help opens a new tab without disturbing a paused example
+132_PUBLISHED {"commit":"efda77f22cc58ccaad409d159f14fc2b1c997a4c","id":"2d4686efd64034186fa3b8a4254cfe609b728af5c22b14ee98a1178eb82ae0ef","files":375}
+
+[1A[2K132_ADD_GUIDE {"width":360,"overflow":0,"gap":0,"toolbarY":816.5}
+
+[1A[2K132_ACTUAL_ADD {"project":"phone","t2":"12","focusRestored":true,"pcUnchanged":true}
+
+[1A[2K[7/8] [phone] › tests/browser/published-helper-output.spec.js:62:1 › V5.1 helper genuine normal stdout, empty completion, named draft and export
+[1A[2K[phone] › tests/browser/published-helper-output.spec.js:62:1 › V5.1 helper genuine normal stdout, empty completion, named draft and export
+132_PUBLISHED {"commit":"efda77f22cc58ccaad409d159f14fc2b1c997a4c","id":"2d4686efd64034186fa3b8a4254cfe609b728af5c22b14ee98a1178eb82ae0ef","files":375}
+
+[1A[2KHELPER_NORMAL {"project":"phone","geometry":{"width":360,"height":800,"overflow":0,"gap":0,"resultTop":545.015625,"resultBottom":616.546875,"actionTop":380.3125},"outputs":["Lab ready\n","Code runs\n","","A"],"exactExport":233}
+
+[1A[2K[8/8] [phone] › tests/browser/published-helper-output.spec.js:81:1 › Published V5.1 helper current draft saved actual immutable release offline
+[1A[2K[phone] › tests/browser/published-helper-output.spec.js:81:1 › Published V5.1 helper current draft saved actual immutable release offline
+132_PUBLISHED {"commit":"efda77f22cc58ccaad409d159f14fc2b1c997a4c","id":"2d4686efd64034186fa3b8a4254cfe609b728af5c22b14ee98a1178eb82ae0ef","files":375}
+
+[1A[2K  1 skipped
+  7 passed (1.6m)
