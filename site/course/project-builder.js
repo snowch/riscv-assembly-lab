@@ -2,7 +2,7 @@
 // Explicit multi-object freestanding project build. Every linked object comes
 // from one named, visible source file in the submitted immutable snapshot.
 import { typedBootSource } from "./boot-typed-scope.js";
-import { typedTimerScope, linkedTimerScope } from "./timer-typed-scope.js";
+import { typedTimerScope, linkedTimerScope, typedTimerInterruptScope, linkedTimerInterruptScope } from "./timer-typed-scope.js";
 import { staticFenceProject, linkedStaticFence } from "./static-fence.js";
 import { MAX_SOURCE_BYTES } from "../build.js";
 import { compileObject } from "./compiler.js";
@@ -65,6 +65,12 @@ export function validateProjectRequest(input, lesson, mode) {
     if(lesson.id==="boot-print"&&lesson.typedBootReference&&!typedBootSource(snapshot,lesson))throw new Error("Run this one-hart UART reference with the supplied source/linker and a supported ordinary message; other edits may be assembled or linked only.");
     const timer=lesson.id==="timer-compare"&&lesson.typedTimerReference===true;
     if(timer&&!typedTimerScope(snapshot))throw new Error("Run this one-hart timer polling reference with the supplied source/linker and DELTA 0, 100, 10000 or 100000. Other edits may be assembled or linked only.");
+    const irq=lesson.typedTimerInterruptReference===true&&["trap-save-restore","uart-timer-counter"].includes(lesson.id);
+    if(irq){
+      const scope=typedTimerInterruptScope(snapshot);
+      if(!scope||scope.kind!==(lesson.id==="trap-save-restore"?"trap":"counter"))
+        throw new Error("Run this one-hart timer reference with the supplied source/linker and approved ordinary sentinel/count and DELTA inputs. Other edits may be assembled or linked only.");
+    }
     const staticFence=lesson.id==="fence-i-local"&&lesson.staticFenceReference;
     if(staticFence&&!staticFenceProject(snapshot))throw new Error("Run this static one-hart fixture with the supplied linker and the second immediate 9, 5 or -1. Other edits can be assembled or linked only.");
     const single=lesson.id==="reservation-retry"&&lesson.singleReservationReference&&snapshot.entry==="lesson-single-hart.s"&&lesson.projectDrafts?.single?.entry===snapshot.entry;
@@ -85,7 +91,7 @@ export function validateProjectRequest(input, lesson, mode) {
         selectedMode=Number(modes[0]?.[1]),n=Number(counts[0]?.[1]);
       if(modes.length!==1||counts.length!==1||!allowed.includes(selectedMode)||!Number.isSafeInteger(n)||n>1000||(selectedMode===0&&n!==1))
         throw new Error("Choose this activity's specified MODE and bounded COUNT before running.");
-    } else if (!timer&&!staticFence&&!single&&(lesson.id !== "boot-print" || !lesson.baremetalReference))
+    } else if (!timer&&!irq&&!staticFence&&!single&&(lesson.id !== "boot-print" || !lesson.baremetalReference))
       throw new Error("This typed bare-metal activity is not yet qualified for execution; assemble or link only.");
   }
   return snapshot;
@@ -265,6 +271,7 @@ export async function linkProject(handle, settings = {}) {
   }
   const staticFence=bare?linkedStaticFence(project,elf,linked):null;
   const timerScope=bare?linkedTimerScope(project,elf,linked):null;
+  const timerInterruptScope=bare?linkedTimerInterruptScope(project,elf,linked):null;
   // Selected static checkpoint is a held boundary, not an executed loop.
   if(staticFence)park=staticFence.result;
   const data = elf.symbols.get("lesson_data")?.value ?? segments.find(s => s.flags & 2)?.address ?? text[0].start;
@@ -297,11 +304,11 @@ export async function linkProject(handle, settings = {}) {
     elf: bytes, objectBytes: objects.reduce((n, o) => n + o.bytes.length, 0),
     diagnostics: diagnostics.join("\n").trim(), program: source, lineOffset: 0,
     elfMetadata: { entry: elf.entry, elfClass: elf.elfClass, machine: elf.machine },
-    ...(bare ? {park,buildOptions:project.buildOptions,...(staticFence?{staticFence}: {}),...(timerScope?{timerScope}: {})} : {}),
+    ...(bare ? {park,buildOptions:project.buildOptions,...(staticFence?{staticFence}: {}),...(timerScope?{timerScope}: {}),...(timerInterruptScope?{timerInterruptScope}: {})} : {}),
     entry, end: 0, data, hasDataSymbol: elf.symbols.has("lesson_data"),
     symbols: textSymbols(elf, text), text, segments, ...linked,
     project: { ...(bare?{target:"bare-metal",hartCount:project.buildOptions.hartCount}:{}), entry: project.entry, files: project.files.map(f => f.name),
-      commands, objects: objects.map(o => objectMetadata(o.name, o.bytes)), linkedBytes: bytes.length, dataSymbols, ...(singleCounter?{singleCounter}:{}), ...(staticFence?{staticFence}:{}),...(timerScope?{timerScope}:{}),
+      commands, objects: objects.map(o => objectMetadata(o.name, o.bytes)), linkedBytes: bytes.length, dataSymbols, ...(singleCounter?{singleCounter}:{}), ...(staticFence?{staticFence}:{}),...(timerScope?{timerScope}:{}),...(timerInterruptScope?{timerInterruptScope}:{}),
       linkerScript: script,
       ...(artifact ? {artifact,...(objects.reduce((n,o)=>n+o.bytes.length,0)<=2*1024*1024?{artifactObjects:objects.map(o=>({name:o.name,bytes:o.bytes.slice()}))}:{})} : {}) },
   };

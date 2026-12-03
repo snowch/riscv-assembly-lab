@@ -10,6 +10,7 @@ let projectOperation = null, projectCapture = null, projectModule = null, projec
   runtimeContext = null;
 let singleReservationIdentity=null,staticFenceIdentity=null,typedBootIdentity=null,typedBootEntry=null;
 let typedTimerIdentity=null,typedTimerCheckpoint=null;
+let timerInterruptIdentity=null,timerInterruptCheckpoint=null,timerInterruptTrace=null;
 let pair = null, pairIdentity = null, selectedHart = 0, pairTurn = 0,
   pairSteps = 0, pairEvents = [], pairEventsTruncated = false, pairPastResult = false, pairSkipBreak = null;
 const send = (type, data = {}) => postMessage({ type, ...data,
@@ -88,6 +89,54 @@ function timerCompareReadback(){
   const value=vm.load_doubleword(0x02004000n,error);
   return {error:error[0],value:error[0]===0?text(value):null};
 }
+
+// The ordinary exact timer handler is observed only at its linked entry,
+// saved-frame and return boundaries. All readings are current architectural
+// registers or the four fixed words of the validated linked stack frame.
+function irqRegisters(){
+  return {t0:text(vm.read_register(5)),t1:text(vm.read_register(6)),t2:text(vm.read_register(7)),
+    t3:text(vm.read_register(28)),sp:text(vm.read_register(2))};
+}
+function irqAfterExecution(){
+  if(!timerInterruptIdentity)return;
+  const scope=built.timerInterruptScope,trace=timerInterruptTrace,pc=vm.read_pc();
+  if(trace.pendingReturn){
+    trace.pendingReturn=false;
+    trace.trap.resumed={pc:text(pc),registers:irqRegisters()};
+  }
+  if(pc===BigInt(scope.handler)){
+    if(++trace.handlerEntries>(scope.kind==="trap"?1:scope.count))
+      throw Error("Unexpected extra ordinary handler entry; no completed normal result.");
+    trace.entries.push({pc:text(pc),s0:text(vm.read_register(8))});
+    if(scope.kind==="trap")trace.trap={handlerPC:text(pc),incoming:irqRegisters()};
+  }
+  if(scope.kind!=="trap"||!trace.trap)return;
+  if(pc===BigInt(scope.saved)){
+    const sp=vm.read_register(2),top=BigInt(scope.stackTop);
+    const fixedFrame=sp===top-32n&&BigInt(trace.trap.incoming.sp)===top&&sp>=BigInt(scope.stackBottom);
+    trace.trap.saved={pc:text(pc),sp:text(sp),words:fixedFrame?Array.from({length:4},(_,i)=>{
+      const error=new Uint8Array(1),value=vm.load_doubleword(sp+BigInt(i*8),error);
+      return {error:error[0],value:error[0]===0?text(value):null};
+    }):null};
+  }
+  if(pc===BigInt(scope.mret)){
+    trace.trap.beforeReturn={pc:text(pc),registers:irqRegisters(),
+      cause:text(vm.read_register(9)),mepc:text(vm.read_register(18))};
+    trace.pendingReturn=true;
+  }
+}
+function irqInternalBreakpoints(){
+  if(!timerInterruptIdentity)return [];
+  const scope=built.timerInterruptScope;
+  return (scope.kind==="trap"?[scope.handler,scope.saved,scope.mret]:[scope.handler]).map(BigInt);
+}
+function irqParkObservation(pc,extra={}){
+  if(!timerInterruptCheckpoint)return null;
+  const scope=built.timerInterruptScope;
+  return {...timerInterruptIdentity,phase:"park",pc,checkpointPauseId:timerInterruptCheckpoint.pauseId,
+    checkpointPC:timerInterruptCheckpoint.pc,handlerEntries:timerInterruptTrace.handlerEntries,
+    compareReadback:scope.kind==="counter"&&scope.count===0?null:timerCompareReadback(),...extra};
+}
 function finishPark() {
   if(typedTimerIdentity&&built.timerScope&&vm.read_pc()===BigInt(built.timerScope.park)){
     const pc=text(vm.read_pc());
@@ -98,9 +147,14 @@ function finishPark() {
       checkpointPC:typedTimerCheckpoint.pc,compareReadback:timerCompareReadback()
     }:null});
   }
+  const irqCounter=timerInterruptIdentity&&built.timerInterruptScope.kind==="counter";
+  if(timerInterruptIdentity&&!irqCounter){
+    const pc=text(vm.read_pc());
+    send("park",{arrivalPC:pc,afterPC:pc,timerInterruptObservation:irqParkObservation(pc)});
+  }
   // #108 12.1 explicit project: the final emitted UART byte can be pending
   // at park. Tick only at that actual boundary, bounded; no OS exit claim.
-  if (built.buildOptions && lesson.id === "boot-print") {
+  if (built.buildOptions && (lesson.id === "boot-print"||irqCounter)) {
     const arrivalPC = vm.read_pc();
     // The authored 12.1 park is exactly the visible WFI/self-loop. Do not
     // continue running arbitrary edited code beyond a declared park label.
@@ -109,13 +163,18 @@ function finishPark() {
     if (at(arrivalPC) !== "wfi" || !jump || BigInt("0x" + jump[1]) !== arrivalPC)
       throw new Error("The visible park must wait and loop back to park to finish UART output.");
     const drainCycles = 1000;
-    vm.run_cycles(drainCycles);
+    const extraHandler=irqCounter?vm.run_until_breakpoints(new BigUint64Array([BigInt(built.timerInterruptScope.handler)]),drainCycles):null;
+    if(!irqCounter)vm.run_cycles(drainCycles);
     consume();
+    if(extraHandler===true)throw Error("Unexpected handler entry during the bounded normal park observation.");
     if (stopped) return;
     const afterPC = vm.read_pc();
     if (afterPC !== arrivalPC && afterPC !== arrivalPC + 4n)
       throw new Error("Execution did not remain in the visible park loop.");
-    send("park", { arrivalPC: text(arrivalPC), afterPC: text(afterPC), drainCycles, ...(typedBootIdentity?{bootObservation:{...typedBootIdentity,entryPC:typedBootEntry,observedBytes:outputBytes,supported:uartTextSupported}}:{}) });
+    send("park", { arrivalPC: text(arrivalPC), afterPC: text(afterPC), drainCycles, ...(typedBootIdentity?{bootObservation:{...typedBootIdentity,entryPC:typedBootEntry,observedBytes:outputBytes,supported:uartTextSupported}}:{}),
+      ...(irqCounter?{timerInterruptObservation:irqParkObservation(text(arrivalPC),{observedBytes:outputBytes,supported:uartTextSupported,
+        boundedParkHandlerObserved:extraHandler,observationCycles:drainCycles,
+        ...(built.timerInterruptScope.count>0?{postDisarmHandlerObserved:extraHandler}:{})})}:{}) });
   }
   finish();
 }
@@ -123,7 +182,7 @@ function consume() {
   // The approved 12.1 text path counts the actual nonzero bytes returned
   // by the runtime, not a re-encoding of display text. NUL is the API's
   // empty sentinel; this is deliberately not a general raw-byte recorder.
-  if (built.buildOptions && lesson.id === "boot-print") {
+  if (built.buildOptions && (lesson.id === "boot-print"||timerInterruptIdentity&&built.timerInterruptScope.kind==="counter")) {
     const bytes = drainBytes();
     if (!bytes.length) return;
     outputBytes += bytes.length;
@@ -321,10 +380,10 @@ function snapshot(when, trace = null) {
     lesson.registerNames.map((name, i) => [name, text(vm.read_register(i))]),
   );
   if (initialSp === null) initialSp = registers.sp;
-  const detail = (staticFenceIdentity||typedBootIdentity||typedTimerIdentity)?{stack:{address:text(vm.read_register(2)),bytes:[]},watches:[]}:inspection.inspectionState(vm, built, watches);
+  const detail = (staticFenceIdentity||typedBootIdentity||typedTimerIdentity||timerInterruptIdentity)?{stack:{address:text(vm.read_register(2)),bytes:[]},watches:[]}:inspection.inspectionState(vm, built, watches);
   const address =
     lesson.memory === "stack" ? vm.read_register(2) : BigInt(built.data);
-  const bytes = (staticFenceIdentity||typedBootIdentity||typedTimerIdentity)?[]:
+  const bytes = (staticFenceIdentity||typedBootIdentity||typedTimerIdentity||timerInterruptIdentity)?[]:
     lesson.memory === "stack"
       ? detail.stack.bytes
       : inspection.observedBytes(vm, address);
@@ -356,6 +415,18 @@ function snapshot(when, trace = null) {
       typedTimerCheckpoint={pauseId,pc};
     }
   }
+  let timerInterruptObservation=null;
+  if(timerInterruptIdentity){
+    const scope=built.timerInterruptScope,atResult=BigInt(pc)===BigInt(scope.result);
+    timerInterruptObservation={...timerInterruptIdentity,phase:"pause",pauseId,pc,atResult};
+    if(atResult){
+      Object.assign(timerInterruptObservation,{kind:scope.kind,delta:scope.delta,s0:registers.s0,s1:registers.s1,s2:registers.s2,sp:registers.sp,
+        handlerEntries:timerInterruptTrace.handlerEntries,entries:timerInterruptTrace.entries,
+        compareReadback:scope.kind==="counter"&&scope.count===0?null:timerCompareReadback(),
+        ...(scope.kind==="trap"?{trap:timerInterruptTrace.trap}:{count:scope.count,observedBytes:outputBytes,supported:uartTextSupported})});
+      timerInterruptCheckpoint={pauseId,pc};
+    }
+  }
   const bootObservation=typedBootIdentity?{...typedBootIdentity,entryPC:typedBootEntry,pauseId,pc,observedBytes:outputBytes,supported:uartTextSupported}:null;
   const staticFence=staticFenceIdentity&&built.staticFence?{
     ...staticFenceIdentity,pauseId,pc,atResult:BigInt(pc)===BigInt(built.staticFence.result),
@@ -373,6 +444,7 @@ function snapshot(when, trace = null) {
       ...(staticFence?{staticFence}:{}),
       ...(bootObservation?{bootObservation}:{}),
       ...(timerObservation?{timerObservation}:{}),
+      ...(timerInterruptObservation?{timerInterruptObservation}:{}),
     },
     pc,
     pauseId,
@@ -410,6 +482,7 @@ function step() {
     // observation must not infer the requested service from post-call registers.
     const syscall = /\becall\b/i.test(instruction) ? text(vm.read_register(17)) : null;
     vm.run_cycles(1);
+    irqAfterExecution();
     // A user ecall enters xv6. Returning to user text or completing exit can
     // take several chunks; neither is an execution fault or a new user step.
     if (
@@ -515,10 +588,14 @@ function tick() {
     } else if (built.park !== undefined) {
       const park = BigInt(built.park);
       const breakpoints = mode === "continue" ? selectedBreakpoints : [];
-      const found = vm.run_until_breakpoints(
-        new BigUint64Array([park, ...breakpoints]),
-        100000,
-      );
+      let found;
+      if(timerInterruptIdentity&&timerInterruptTrace.pendingReturn){
+        // The linked ordinary mret is the next actual instruction. One real
+        // step preserves its resumed PC instead of skipping it in a chunk.
+        vm.run_cycles(1);
+        found=breakpoints.includes(vm.read_pc())||vm.read_pc()===park;
+      }else found=vm.run_until_breakpoints(new BigUint64Array([park,...breakpoints,...irqInternalBreakpoints()]),100000);
+      irqAfterExecution();
       consume();
       if (!insideText(vm.read_pc()))
         throw new Error(
@@ -528,7 +605,7 @@ function tick() {
         if(staticFenceIdentity)paused("At linked inspect_result; Stop to end the held checkpoint.");else finishPark();
         return;
       }
-      if (found) {
+      if (found&&(!timerInterruptIdentity||breakpoints.includes(vm.read_pc()))) {
         paused("Breakpoint reached, before this instruction");
         return;
       }
@@ -603,7 +680,11 @@ async function publishBuild(data) {
   typedTimerIdentity=lesson.id==="timer-compare"&&lesson.typedTimerReference===true&&built.timerScope&&projectMode(data)==="run"
     ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
   typedTimerCheckpoint=null;
+  timerInterruptIdentity=lesson.typedTimerInterruptReference===true&&["trap-save-restore","uart-timer-counter"].includes(lesson.id)&&built.timerInterruptScope&&projectMode(data)==="run"
+    ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
+  timerInterruptCheckpoint=null;timerInterruptTrace=timerInterruptIdentity?{handlerEntries:0,entries:[],trap:null,pendingReturn:false}:null;
   send("built", {
+    ...(timerInterruptIdentity?{timerInterruptIdentity}:{}),
     ...(typedTimerIdentity?{typedTimerIdentity}:{}),
     ...(typedBootIdentity?{typedBootIdentity}:{}),
     ...(staticFenceIdentity?{staticFenceIdentity}:{}),
@@ -702,6 +783,8 @@ async function completeProjectMode(data) {
   built = await projectModule.linkProject(projectCapture,{linkerRelax:data.project.buildOptions.linkerRelax});
   if(requested==="run"&&lesson.id==="timer-compare"&&lesson.typedTimerReference===true&&!built.timerScope)
     throw new Error("Current timer source has no verified linked result and disarm boundary.");
+  if(requested==="run"&&lesson.typedTimerInterruptReference===true&&["trap-save-restore","uart-timer-counter"].includes(lesson.id)&&!built.timerInterruptScope)
+    throw new Error("Current ordinary timer source has no verified linked handler, stack and result boundaries.");
   if (requested === "run" && lesson.staticFenceReference && !built.staticFence) throw new Error("Current static fixture has no verified linked FENCE.I and held result checkpoint.");
   if (requested === "run" && runtimeContext.bareMetal && (!built.park || built.park === built.entry ||
       !built.text.some(({start,end})=>built.park>=start&&built.park<end)))
@@ -725,6 +808,7 @@ function resetForRelink(data) {
   decoder = new TextDecoder();
   fpIdentity = pairIdentity = singleReservationIdentity = staticFenceIdentity = typedBootIdentity = null;typedBootEntry=null;
   typedTimerIdentity=typedTimerCheckpoint=null;
+  timerInterruptIdentity=timerInterruptCheckpoint=timerInterruptTrace=null;
   uartTextSupported = true;
   initialSp = initialPc = pendingStep = null;
   stopped = false;
@@ -817,7 +901,8 @@ onmessage = async ({ data }) => {
     // A separate visible-linker field is the opt-in for the approved complete
     // Chapter XII project. Existing legacy target requests remain unchanged.
     const explicitBareMetal = Object.hasOwn(data, "linkerSource");
-    if(lesson.id==="timer-compare"&&lesson.typedTimerReference===true&&!data.project?.buildOptions)
+    if((lesson.id==="timer-compare"&&lesson.typedTimerReference===true||
+      lesson.typedTimerInterruptReference===true&&["trap-save-restore","uart-timer-counter"].includes(lesson.id))&&!data.project?.buildOptions)
       throw new Error("Use the currently submitted complete typed timer source and visible linker.");
     if (data.project) {
       if (explicitBareMetal) throw new Error("Use only the visible project linker script for this submitted project.");
