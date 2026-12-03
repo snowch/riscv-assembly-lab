@@ -179,3 +179,17 @@ published smoke remain mandatory; no final acceptance is claimed here.
 ## Chapter VII integrated delivery checkpoint
 
 [#91](https://github.com/snowch/riscv-assembly-lab/issues/91) is implemented as one eleven-unit candidate on existing [#95](https://github.com/snowch/riscv-assembly-lab/pull/95), on an explicit compatible stack with #132's cleanup and accepted VI. [Integrated ledger](chapter7-content-integration.md) records actual current-source trace identity and conceptual model boundaries, no new legacy route retirement. Seven complete executable programs use the existing workbench; four model-only units do not start a CPU. The approved local 7.2/7.7 reference is reused. Current exact-head integrated full CI, independent acceptance and published verification remain required. #116 runtime restack uses the same single shared integration lane, not a duplicate runtime/editor.
+
+## Chapter VIII integrated delivery checkpoint
+
+[#97](https://github.com/snowch/riscv-assembly-lab/issues/97) is now a single
+six-route canonical candidate on existing [#100](https://github.com/snowch/riscv-assembly-lab/pull/100).
+The independent 8.3/8.4 reference and exact 8.5 process-context specification
+are retained. [Context and integration evidence](chapter8-process-context.md)
+covers actual same-source cold/restored guest, browser worker, independent
+compatible native system QEMU and current-source context action/feedback.
+The superseded integer-only FP route's representation and extraction
+objectives map to 8.1/8.3/2.7/4.3, with original source/cases retained; no
+alias or compatibility route. The selected runtime qualification remains
+scoped. Full exact-head hosted CI, independent integrated acceptance,
+guarded merge and published replacement checks remain mandatory.

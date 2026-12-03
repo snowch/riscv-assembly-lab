@@ -1,0 +1,22 @@
+
+Running 8 tests using 2 workers
+
+(node:1540836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1540835) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1540836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1540835) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [phone] › tests/browser/chapter8-context.spec.js:38:1 › Chapter VIII actual two-process named context checkpoints and historical rows (8.2s)
+  -  3 [phone] › tests/browser/chapter8-context.spec.js:41:1 › Chapter VIII actual fresh role edits, cancellation and ordinary diagnostic clear the context history
+  ✓  1 [desktop] › tests/browser/chapter8-context.spec.js:38:1 › Chapter VIII actual two-process named context checkpoints and historical rows (8.4s)
+  ✓  4 [phone] › tests/browser/chapter8-context.spec.js:57:1 › Chapter VIII canonical conceptual routes and genuine scalar/ABI/calibration result routes (22.3s)
+  -  6 [phone] › tests/browser/chapter8-context.spec.js:70:1 › Chapter VIII exact immutable offline context and source archive
+  ✓  5 [desktop] › tests/browser/chapter8-context.spec.js:41:1 › Chapter VIII actual fresh role edits, cancellation and ordinary diagnostic clear the context history (29.3s)
+  ✓  7 [desktop] › tests/browser/chapter8-context.spec.js:57:1 › Chapter VIII canonical conceptual routes and genuine scalar/ABI/calibration result routes (19.5s)
+  ✓  8 [desktop] › tests/browser/chapter8-context.spec.js:70:1 › Chapter VIII exact immutable offline context and source archive (56.9s)
+
+  2 skipped
+  6 passed (1.9m)

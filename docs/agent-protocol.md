@@ -158,3 +158,16 @@ review for 6.1/6.2 was independently accepted at 45c33f2 (7359768322); wider VI 
 hidden linker, unqualified targets, or waiver of exact integrated CI.
 
 Build evidence for VI 6.8 is a separate current-fingerprint archive of actual captured object bytes, ELF, visible source/options, invocations and loaded tool hashes; source ZIP remains the only importable project. No binary is substituted into current execution.
+
+Chapter VIII (#97/#100) reuses the independently approved scalar FP
+reference (8.3/8.4) and the exact separate 8.5 normal process-context
+activity specified in #97 comment 7372723081. Scope is the selected
+qualified F/D guest, not general hardware/target support. Keep direct
+current user FPR/CSR and address-space identity distinct from disclosed
+independently captured kernel lifecycle traces; do not present a historical
+row or predicted value as a live reading. Current named checkpoint
+history belongs only to its actual run; clear on edit, restart, stop or
+diagnostic. Use one shared complete editable project controller. For
+this integrated candidate retain the selected all-register technical
+coverage, actual same-source native/guest/worker proof, and exact full
+CI, independent integrated review and publication smoke; no self-merge.

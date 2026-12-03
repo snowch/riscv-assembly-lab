@@ -112,3 +112,9 @@ errors. The full harness is reproducible with the final added detail and
 edited-rounding assertions; the separately focused final-product log and
 screenshots preserve those extra assertions without repeating unchanged
 scope. Hosted exact-head CI and independent review remain required.
+
+**Superseding integration**: architect #97 SPEC_READY 7372723081 resolved the
+exact learner context specification. See [canonical Chapter VIII context and
+integration evidence](chapter8-process-context.md) for actual same-source
+native/worker/browser validation and candidate activation. The local-only
+hold and historical route counts above describe the earlier candidate.

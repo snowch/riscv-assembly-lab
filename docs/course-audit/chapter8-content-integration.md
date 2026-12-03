@@ -16,3 +16,9 @@ Pinned main GNU assembler/linker can build these exact texts, producing actual E
 Model expectations use exact integer coefficients and powers; decimal approximation never the input. IEEE 754-2019 and RISC-V unprivileged specification 20240411 F/D 2.2, psABI LP64D references in authored configs. Treat historical observation/build identity honestly after edits, errors, stop/reset. New independent 8.3/8.4 FPR/rounding reference gate, compact controls/actual live result, true current raw FPR/CSR/bytes, no inferred physical state, source/export/replay/cancel/offline/theme/viewport/accessibility remain. A owns all shared/generator/UI integration; no route activation, no final CI/approval/merge.
 
 Commands: node --test tests/chapter8-authored-content.test.js tests/chapter8-model.test.js (assembly/model only); RISCV_QEMU=qemu-riscv64 node tests/fixtures/chapter8-qemu.mjs (independent actual results).
+
+**Superseding integration**: the scoped selected-runtime qualification,
+8.3/8.4 reference approval and 8.5 exact context SPEC_READY have since
+resolved the historical local-only hold. See [canonical integrated
+candidate](chapter8-process-context.md). Exact integrated independent
+acceptance, CI and published checks remain mandatory.
