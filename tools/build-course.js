@@ -1,5 +1,6 @@
 import { fpReferenceMarkup } from "../site/course/fp-reference.js";
 import { floatingReferenceMarkup } from "../site/course/floating-reference.js";
+import { pipelineMarkup, purePerformanceMarkup, tracePerformanceMarkup, traceCaptureMarkup } from "./performance-reference-markup.js";
 import { trapReferenceMarkup } from "../site/course/trap-reference.js";
 import { baremetalReferenceMarkup } from "../site/course/baremetal-reference.js";
 import { projectReferenceMarkup } from "../site/course/project-reference.js";
@@ -356,6 +357,34 @@ for(const id of viIds){
   }
   chapterSix.push(lesson);
 }
+// VII uses the independently approved pipeline/cache references. The actual
+// executable activities share the existing complete-source workbench.
+const chapterSeven=[];
+const performanceSource=new URL("../content/chapter-7/",import.meta.url);
+for(const [id,start] of [
+ ["clock-latency-throughput","_start"],["five-stage-pipeline","_start"],
+ ["data-hazards-forwarding","load_begin"],["control-hazards-flush","loop"],
+ ["branch-prediction-model",null],["memory-hierarchy-locality",null],["cache-mapping-lru",null],
+ ["cache-write-policies",null],["sequential-strided-arrays","loop"],
+ ["superscalar-renaming-ooo","begin"],["integrated-performance-comparison","loop"]
+]){
+ const lesson=JSON.parse(await readFile(new URL(id+".json",performanceSource),"utf8"));
+ if(start){
+  lesson.starter=await readFile(new URL(id+".s",performanceSource),"utf8");
+  lesson.chapterDrafts??={};
+  if(id==="integrated-performance-comparison"){lesson.projectAttemptGatedReference="reference";lesson.chapterReturnLabel="Return to my attempt";lesson.chapterDrafts.reference.startAtBranch=true;}
+  for(const draft of Object.values(lesson.chapterDrafts))draft.starter=await readFile(new URL(draft.sourceFile,performanceSource),"utf8");
+  lesson.performanceTrace={start,...(id==="data-hazards-forwarding"?{dataSymbol:"value"}:["sequential-strided-arrays","integrated-performance-comparison"].includes(id)?{dataSymbol:"array"}:{})};
+  lesson.referenceShell=id==="five-stage-pipeline"?"result":"step";
+  lesson.referenceComposition=true;lesson.foldSource=false;
+  lesson.numberReadings="unsigned";delete lesson.arithmeticMode;
+  lesson.chapterResultLabel="inspect_result";
+  if(id!=="five-stage-pipeline")lesson.chapterStartBreakpoint={symbol:start,label:start==="loop"?"At the first loop instruction":start==="load_begin"?"Before the linked load":start==="begin"?"At begin":"At entry"};
+  lesson.ui={stack:false,signed:true,hex:true};
+  lesson.explanation=[lesson.firstObservation];
+ }
+ chapterSeven.push(lesson);
+}
 function objectiveOverview(lesson, markup) {
   if(!Object.values(lesson.chapterDrafts??{}).some(d=>d.objectiveFollowup))return markup;
   const extra='<section id="objective-followup-readings" hidden aria-labelledby="objective-followup-heading"><h2 id="objective-followup-heading">Actual RV64 register readings</h2><p id="objective-followup-status" role="status">Choose Run to result to observe the current program.</p><table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody id="objective-followup-rows"></tbody></table><p id="objective-branch-trace" hidden></p></section>';
@@ -429,7 +458,7 @@ for(const [id,unit,mode] of [["fp-load-store","8.3","transfer"],["fp-arithmetic-
     if(old==="#100 local 8.3/8.4 positive reference review\n")await rm(dir,{recursive:true,force:true});
   }
 }
-const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, localChapterTwelve, localChapterEight);
+const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve, localChapterEight);
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -754,6 +783,51 @@ const helloCommonPage = helloTemplate
 await writeFile(new URL("lessons/hello-world/index.html", root),
   helloCommonPage.replace("<!-- course-navigation -->", courseNavigation.navigation(openingLesson.id))
     .replace("<!-- lesson-navigation -->", courseNavigation.adjacent(openingLesson.id)));
+for(const lesson of chapterSeven){
+ const program=lesson.kind==="program", pipeline=lesson.model.type==="pipeline";
+ const actual=program?workbenchMarkup(lesson,{
+  identity:toolCopy.identity,feedback:toolCopy.lessonFeedback,
+  sourceControls:pipeline?chapterSourceControls(lesson):"",
+  liveSummary:pipeline?"":liveStepSummaryMarkup("performance"),
+  overview:`<section id="number-observation" class="number-observation compact-register-observation" aria-labelledby="number-observation-heading">
+   <h2 id="number-observation-heading">Actual execution</h2><p id="number-observation-status" role="status">Choose ${pipeline?"Run to result":"Start debugging"} to observe the current source.</p>
+   <div class="number-registers">${lesson.observe.map(reg=>`<div class="number-register" data-number-register="${escape(reg)}"><div class="compact-reading"><strong><code>${escape(reg)}</code></strong><span>${pipeline?"Unsigned":"Signed"} <code data-read="${pipeline?"unsigned":"signed"}">—</code></span></div></div>`).join("")}</div>
+   <p>Actual paused register values, not hardware timing. Continue finishes the program.</p></section>`
+ }):"";
+ const sourceResources=program?programResourcesMarkup(lesson)+`<details id="lesson-references" class="explanation resource-row"><summary>References</summary><ul>${sourceReferences(lesson)}</ul></details></section>`:"";
+ const context=pipeline?"A five-stage pipeline overlaps independent instructions. One model cycle per stage; one new instruction can enter per cycle.":lesson.model.type==="cache-mapping"?"Compare one versus two slots per set with exact least-recently-used (LRU) eviction.":lesson.summary;
+ const tasks={
+  "clock-latency-throughput":"Start debugging. Step four instructions to inspect_result. Use the captured count below.",
+  "data-hazards-forwarding":"Start debugging at load_begin. Step the LD and two ADDs to inspect_result.",
+  "control-hazards-flush":"Start debugging at loop. Step to inspect_result; use loop count 1–8.",
+  "sequential-strided-arrays":"Start debugging at loop. Step to inspect_result; keep count 4, stride 8/16/32.",
+  "superscalar-renaming-ooo":"Start debugging at begin. Step four body instructions to inspect_result.",
+  "integrated-performance-comparison":"Debug the four-load loop (stride 8/16/32). Step to inspect_result, repair SUB to ADD and recapture."
+ };
+ const task=pipeline?"Run to result and inspect actual t0–t3 (3, 4, 5, 6). The model below is separate.":tasks[lesson.id];
+ const manualChoices=program&&!pipeline?(lesson.chapterDrafts.reference?chapterSourceControls(lesson):`<details class="explanation performance-manual"><summary>Manual breakpoint choices</summary>${chapterSourceControls(lesson)}</details>`):"";
+ const body=`<div class="course-layout"><main id="main" class="machine-lesson ${program?"performance-pipeline":"performance-cache"}${program&&!pipeline?" performance-trace-lesson":""}">${courseNavigation.navigation(lesson.id)}
+  <div class="intro"><h1>${escape(lesson.title)}</h1></div>${["integrated-performance-comparison","cache-write-policies"].includes(lesson.id)?"":`<section class="reference-introduction" aria-label="Context"><div class="reference-introduction-copy"><p>${escape(context)}</p></div></section>`}
+  ${program?`<p class="reference-first-action">${inline(task)}</p>`:""}${actual}
+  ${manualChoices}
+  ${program?traceCaptureMarkup(lesson):""}
+  ${program?(pipeline?pipelineMarkup(lesson):tracePerformanceMarkup(lesson)):purePerformanceMarkup(lesson)}
+  <details class="explanation"><summary>Read the model explanation</summary>${paragraphs(lesson.before)}${program?paragraphs([lesson.firstRun,lesson.firstObservation]):""}</details>
+  <section class="next-step"><div><h2>Change it and compare</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details>
+  ${lesson.experiment.selfCheck?`<section id="performance-self-check" aria-labelledby="performance-self-check-heading"><h3 id="performance-self-check-heading">Check your work</h3><ol>${lesson.experiment.selfCheck.map(criterion=>`<li>${escape(criterion)}</li>`).join("")}</ol></section>`:""}${lesson.model.caseColumns&&lesson.model.cases?`<div class="performance-case-region" role="region" aria-label="Conceptual and actual comparison cases" tabindex="0">${caseTable(lesson.model.caseColumns,lesson.model.cases.map(row=>row.map(v=>Array.isArray(v)?v.join(", "):String(v))),"Conceptual / actual comparison as labelled")}</div>`:""}
+  ${lesson.actualExecution?.caseColumns?`<div class="performance-case-region" role="region" aria-label="Expected actual register readings" tabindex="0">${caseTable(lesson.actualExecution.caseColumns,lesson.actualExecution.cases,"Expected actual register readings")}</div>`:""}
+  ${Object.keys(lesson.chapterDrafts??{}).length?numberPracticeMarkup(lesson):""}
+  ${program?'<a href="#workbench">Return to the actual program</a>':""}</div></section>${sourceResources}
+  <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${courseNavigation.adjacent(lesson.id)}</main></div>`;
+ const dir=new URL(`lessons/${lesson.id}/`,root);
+ await mkdir(dir,{recursive:true});
+ await writeFile(new URL("index.html",dir),document(lesson.title,body,{
+  composition:true,script:program?"../../course/pipeline-reference-page.js":"../../course/cache-reference-page.js",
+  styles:["../../course/performance-reference.css",...(program?["../../course/number-readings.css","../../course/reference-workbench.css"]:[])],
+  data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`
+ }));
+ if(program)await writeFile(new URL("lesson.s",dir),lesson.starter);
+}
 const courseContents = courseNavigation.contents();
 const home = `<main id="main" class="course-home"><section class="intro home-hero"><div class="home-hero-copy"><h1>Learn <span class="architecture-name">RISC-V</span> assembly by running it.</h1><p>Run a complete RISC-V assembly program in xv6.</p><h2>Before you start</h2><p>You should know basic C, including variables, if statements, loops, functions and arrays. You can read small binary numbers using place values. No assembly, hexadecimal, two’s complement or pointers are assumed. <a href="https://snowch.github.io/bit-lab/">Bit Lab</a> offers an optional binary refresher.</p><a class="primary home-start" href="./lessons/${courseNavigation.catalogue[0].id}/">Start the course →</a></div><div class="home-hero-art"><img src="./assets/riscv-hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></div></section>${courseContents}<section class="course-introduction"><p><a href="./playground/">${escape(playgroundCopy.links.homeLabel)}</a> · ${escape(playgroundCopy.links.homeDescription)}</p><p>Optional guide: <a href="./using-the-workbench/">Using the workbench</a>.</p><h2>Registers hold bits. Instructions decide what they mean.</h2><p>Start with a complete program in Chapter 1. Predict a result, run or step the code, and inspect actual observations. Earlier course modules remain available and include fragment exercises with supplied entry and reporting code.</p><p>The target is 64-bit RISC-V with the RV64GC instruction set and the standard integer calling convention. Programs run as real xv6 user processes. RISC-V has no Arm condition flags; the arithmetic and branch lessons teach its own mechanisms.</p><p>An assembler turns assembly text into machine-code bytes. A linker joins those pieces and resolves their addresses to make an executable file. The GNU assembler and linker do that locally here. The C lessons add the pinned TinyCC compiler. Source drafts and completion marks stay in this browser; guest files are disposable. <a href="./NOTICE.md">Sources and runtime details</a>.</p></section></main>`;
 await writeFile(

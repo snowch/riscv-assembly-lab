@@ -1,5 +1,7 @@
 import { mountFloatingReference } from "./floating-reference.js";
 import { mountFpReference } from "./fp-reference.js";
+import { mountPerformanceTrace } from "./performance-trace.js";
+import { mountTraceModel } from "./performance-reference.js";
 import { mountTrapReference } from "./trap-reference.js";
 import { mountBaremetalReference } from "./baremetal-reference.js";
 import { mountProjectReference } from "./project-reference.js";
@@ -80,6 +82,7 @@ const fpObserver=lesson.fpReference?mountFpReference(document.getElementById("nu
 const baremetalObserver=lesson.trapReference?mountTrapReference(document.getElementById("number-observation"),lesson):lesson.baremetalReference?mountBaremetalReference(document.getElementById("number-observation"),lesson):null;
 const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference && !lesson.callStackReference && !lesson.projectReference && !lesson.memoryReference && !lesson.encodingMode && !lesson.inspectObject && !lesson.fetchModel && !lesson.loopTrace ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
 const openingStep = lesson.referenceComposition && (machineLesson || instructionLesson || programStructure) ? createOpeningStepObserver(lesson.id) : null;
+const performanceObserver=lesson.performanceTrace?mountPerformanceTrace(lesson,mountTraceModel(lesson)):null;
 const controller = createWorkbench(lesson, {
   messages: independentProgram ? {
     ready: "Write your program in the editor, then choose Run to result to pause at inspect_result.",
@@ -107,6 +110,7 @@ const controller = createWorkbench(lesson, {
     else if (callStackObserver) callStackObserver(view);
     else if (arithmeticObserver) arithmeticObserver(view);
     else if (lesson.numberReadings) renderNumberObservation(document.getElementById("number-observation"),view,lesson);
+    performanceObserver?.(view);
   },
   onDraft: (...args) => manager?.onDraft(...args),
   onPinsChange: (pins) => manager?.onPins(pins),

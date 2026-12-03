@@ -448,6 +448,94 @@
     "unit": "6.8"
   },
   {
+    "id": "clock-latency-throughput",
+    "title": "Clock, latency, throughput and CPI",
+    "summary": "Compare instruction count with a transparent assumed timing calculation.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.1"
+  },
+  {
+    "id": "five-stage-pipeline",
+    "title": "Five-stage pipeline",
+    "summary": "Overlap independent instructions in a five-stage model.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.2"
+  },
+  {
+    "id": "data-hazards-forwarding",
+    "title": "Data hazards, forwarding and stalls",
+    "summary": "Compare a load-use dependency with and without forwarding.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.3"
+  },
+  {
+    "id": "control-hazards-flush",
+    "title": "Control hazards and flush",
+    "summary": "Distinguish a real branch trace from speculative wrong-path model slots.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.4"
+  },
+  {
+    "id": "branch-prediction-model",
+    "title": "Branch prediction model",
+    "summary": "Step one-bit and two-bit predictors through a bounded outcome string.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.5"
+  },
+  {
+    "id": "memory-hierarchy-locality",
+    "title": "Memory hierarchy, cache lines and locality",
+    "summary": "Track nearby addresses and reuse in an initially empty unlimited line model.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.6"
+  },
+  {
+    "id": "cache-mapping-lru",
+    "title": "Direct-mapped and set-associative cache",
+    "summary": "Compare actual deterministic mapping conflicts in a conceptual LRU model.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.7"
+  },
+  {
+    "id": "cache-write-policies",
+    "title": "Writes, allocation and eviction",
+    "summary": "Compare fills and memory-write transactions for three explicit cache policies.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.8"
+  },
+  {
+    "id": "sequential-strided-arrays",
+    "title": "Sequential versus strided arrays",
+    "summary": "Compare genuine access traces and separate normalized cache predictions.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.9"
+  },
+  {
+    "id": "superscalar-renaming-ooo",
+    "title": "Superscalar, renaming and out-of-order",
+    "summary": "Compare actual functional arithmetic with a separate oldest-ready issue model.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.10"
+  },
+  {
+    "id": "integrated-performance-comparison",
+    "title": "Integrated independent trace and performance comparison",
+    "summary": "Repair the complete array source; compare actual trace and explicitly additive model estimates.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.11"
+  },
+  {
     "id": "addition-wraps",
     "title": "Keep the bits that fit",
     "summary": "Observe a sum that exceeds a 64-bit register’s unsigned range.",

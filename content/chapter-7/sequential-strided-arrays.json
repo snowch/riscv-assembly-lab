@@ -1,0 +1,108 @@
+{
+  "id": "sequential-strided-arrays",
+  "module": "chapter-7",
+  "title": "Sequential versus strided arrays",
+  "summary": "Compare genuine access traces and separate normalized cache predictions.",
+  "kind": "program",
+  "before": [
+    "Four array loads can visit different addresses when the stride changes. Nearby reads may reuse a model cache line; the actual array sum may differ because the selected elements differ."
+  ],
+  "model": {
+    "title": "Conceptual model — not measured CPU timing",
+    "type": "trace-cache",
+    "assumptions": [
+      "Cold direct 4 sets, 16-byte line (optional line32). Normalize actual linked addresses to offsets from linked A explicitly; A aligned32; no actual physical cache or timing claims.",
+      "Count4 and stride8/16/32 only, within 16 declared elements."
+    ],
+    "caseColumns": [
+      "Stride",
+      "Observed offsets",
+      "Sum",
+      "16-byte line misses",
+      "32-byte line misses"
+    ],
+    "cases": [
+      [
+        8,
+        [
+          0,
+          8,
+          16,
+          24
+        ],
+        10,
+        2,
+        1
+      ],
+      [
+        16,
+        [
+          0,
+          16,
+          32,
+          48
+        ],
+        16,
+        4,
+        2
+      ],
+      [
+        32,
+        [
+          0,
+          32,
+          64,
+          96
+        ],
+        28,
+        4,
+        4
+      ]
+    ]
+  },
+  "experiment": {
+    "task": "Edit stride16 then stride32; predict sum and model misses. Capture four actual load addresses, normalize after explicit action, compare observed sums.",
+    "hint": "Same access count does not mean same selected values or modeled cache behavior."
+  },
+  "integrationGate": "Actual trace/checkpoint and separate explicit model input; local 7.2/7.7 novel reference approval before reuse.",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "result": "t2",
+  "foldSource": true,
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "firstRun": "Pause at loop and capture actual four LD addresses, then compare actual final sum.",
+  "firstObservation": "Stride8 offsets 0,8,16,24 relative to actual A, actual t2=10.",
+  "actualExecution": {
+    "title": "Actual execution",
+    "observe": [
+      "t0",
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+    ],
+    "result": "t2",
+    "firstRun": "Pause at loop and capture actual four LD addresses, then compare actual final sum.",
+    "firstObservation": "Stride8 offsets 0,8,16,24 relative to actual A, actual t2=10."
+  }
+}

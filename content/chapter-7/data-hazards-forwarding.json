@@ -1,0 +1,176 @@
+{
+  "id": "data-hazards-forwarding",
+  "module": "chapter-7",
+  "title": "Data hazards, forwarding and stalls",
+  "summary": "Compare a load-use dependency with and without forwarding.",
+  "kind": "program",
+  "before": [
+    "A read-after-write (RAW) dependency means an instruction needs a value an earlier instruction produces. A pipeline may forward a completed ALU result instead of waiting for writeback. A load has its data only after MEM in this model, so its immediately dependent ADD still waits one cycle with forwarding."
+  ],
+  "model": {
+    "title": "Conceptual model — not measured CPU timing",
+    "type": "raw-pipeline",
+    "assumptions": [
+      "Five stages, WB writes before same-cycle ID reads; one-cycle MEM; separate instruction/data ports; no cache or structural stalls.",
+      "IF may fetch the third instruction in cycle3 and HOLD it behind stalled decode. No extra fetch/bubble."
+    ],
+    "worked": {
+      "forwarding": [
+        [
+          "1",
+          "2",
+          3,
+          4,
+          5
+        ],
+        [
+          "2",
+          "3–4",
+          5,
+          6,
+          7
+        ],
+        [
+          "3–4 held",
+          "5",
+          6,
+          7,
+          8
+        ]
+      ],
+      "noForwarding": [
+        [
+          "1",
+          "2",
+          3,
+          4,
+          5
+        ],
+        [
+          "2",
+          "3–5",
+          6,
+          7,
+          8
+        ],
+        [
+          "3–5 held",
+          "6–8",
+          9,
+          10,
+          11
+        ]
+      ],
+      "cycles": [
+        8,
+        11
+      ],
+      "stalls": [
+        1,
+        4
+      ]
+    },
+    "caseColumns": [
+      "Sequence",
+      "Forwarding cycles",
+      "No forwarding cycles"
+    ],
+    "cases": [
+      [
+        "Independent pair",
+        6,
+        6
+      ],
+      [
+        "ALU→ALU",
+        6,
+        8
+      ],
+      [
+        "LD→ADD",
+        7,
+        8
+      ],
+      [
+        "Three dependent ALUs",
+        7,
+        11
+      ]
+    ]
+  },
+  "experiment": {
+    "task": "Predict actual values and which dependency stalls. Edit visible value and t1 input; compare actual linked load bytes and registers. Explicitly feed only the three actual body instructions; invalidate predefined mapping if dependency graph changes.",
+    "hint": "With forwarding the dependent ADD still waits until the load’s MEM completes."
+  },
+  "integrationGate": "Actual trace/checkpoint and separate explicit model input; local 7.2/7.7 novel reference approval before reuse.",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "result": "t4",
+  "foldSource": true,
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "firstRun": "Pause at load_begin after setup. Step LD and ADDs; observe actual bytes and register changes.",
+  "firstObservation": "t2=7,t3=12,t4=17; three actual body instructions, not assumed pipeline stages.",
+  "actualExecution": {
+    "title": "Actual execution",
+    "observe": [
+      "t0",
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+    ],
+    "result": "t4",
+    "firstRun": "Pause at load_begin after setup. Step LD and ADDs; observe actual bytes and register changes.",
+    "firstObservation": "t2=7,t3=12,t4=17; three actual body instructions, not assumed pipeline stages.",
+    "cases": [
+      [
+        0,
+        9,
+        0,
+        9,
+        18
+      ],
+      [
+        -4,
+        2,
+        -4,
+        -2,
+        0
+      ],
+      [
+        13,
+        13,
+        13,
+        26,
+        39
+      ]
+    ],
+    "caseColumns": [
+      "value",
+      "t1",
+      "t2",
+      "t3",
+      "t4"
+    ]
+  }
+}
