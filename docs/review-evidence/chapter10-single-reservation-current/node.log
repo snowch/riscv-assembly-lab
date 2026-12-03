@@ -1,0 +1,16 @@
+✔ 10.5 production model agrees with authored outcomes for both fence choices, all fresh data and reversed stores (5.338595ms)
+✔ 10.6 production model tracks per-address writes independently for both observers (1.541888ms)
+✔ 10.1 production direct-event model agrees with authored serial and interleaved expectations including fresh wrap (3.03988ms)
+✔ 10.1 all six legal orders, single read/write per hart, history replay and Back/Reset (10.070795ms)
+✔ exact Chapter X visible assembly/linker typed build, artifact and source ZIP (314.545786ms)
+✔ unsupported typed profile, target, missing script and C rejected before tools (2.196845ms)
+✔ selected positive one-hart UART source is accepted only for existing qualified reference (53.819398ms)
+✔ separate 10.2 one-hart authored normal-success project retains actual named extent and typed options (55.876376ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 664.685024

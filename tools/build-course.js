@@ -1,3 +1,5 @@
+import { sharedCounterMarkup } from "../site/course/shared-counter-reference.js";
+import { orderingMarkup } from "../site/course/ordering-reference.js";
 import { fpReferenceMarkup, fpContextHistoryMarkup } from "../site/course/fp-reference.js";
 import { floatingReferenceMarkup } from "../site/course/floating-reference.js";
 import { externalLessonMarkup } from "./chapter9-external-markup.js";
@@ -392,6 +394,95 @@ function objectiveOverview(lesson, markup) {
   const extra='<section id="objective-followup-readings" hidden aria-labelledby="objective-followup-heading"><h2 id="objective-followup-heading">Actual RV64 register readings</h2><p id="objective-followup-status" role="status">Choose Run to result to observe the current program.</p><table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody id="objective-followup-rows"></tbody></table><p id="objective-branch-trace" hidden></p></section>';
   return markup.replace(/(<section id="number-observation"[^>]*>)/,'$1'+extra);
 }
+// Canonical Chapter X, integrated approved positive two-hart references.
+const localChapterTen=[];
+for(const [id,unit] of [["two-harts-shared-word","10.1"],["reservation-retry","10.2"],["atomic-add","10.3"],["lock-acquire-release","10.4"],["shared-counter-repair","10.8"]]){
+ const dir=new URL("lessons/"+id+"/",root),marker=new URL(".local-hartpair-review",dir);
+ {
+  const src=new URL("../content/chapter-10/",import.meta.url),lesson=JSON.parse(await readFile(new URL(id+".json",src),"utf8"));
+  const spec=lesson.projects.a,files=await Promise.all(spec.files.map(async name=>({name,source:await readFile(new URL(spec.folder+"/"+name,src),"utf8")})));
+  lesson.starter=files.find(f=>f.name===spec.entry).source;
+  lesson.unit=unit;lesson.title=unit+" — "+lesson.title;lesson.target="bare-metal";lesson.memory="data";lesson.foldSource=false;lesson.referenceShell="result";
+  lesson.projectReference=true;lesson.hartPairReference=true;lesson.numberReadings="arithmetic";lesson.chapterResultLabel="inspect_result";
+  lesson.projectDrafts={explore:{entry:spec.entry,files,boundaries:[],debugLabels:["_start"],results:["t2"],dataLabels:["counter","done"],artifactFocus:"elf",buildOptions:{target:"bare-metal",hartCount:2,march:"rv64ima_zicsr_zifencei",mabi:"lp64",assemblerRelax:false,linkerRelax:false,linkerScript:"lab.ld"}}};
+  lesson.chapterDrafts={};lesson.references=["rv64","qemu-virt"];
+  lesson.explanation=[...lesson.before,lesson.firstObservation,"The selected browser engine executes one real hart instruction at a time. Both stop at each pause; Step advances the selected hart and holds the other hart paused. The shared counter is observed from actual linked memory. This is not physical concurrent timing."];
+  if(lesson.model)lesson.explanation.push(lesson.model.title+": "+lesson.model.orders.map((o,i)=>o+" → "+lesson.model.results[i]).join("; ")+". The conceptual initial counter is zero.");
+  lesson.before=[];
+  lesson.firstRun=id==="two-harts-shared-word"
+    ?"Each hart has its own registers and PC. Both read shared 0 before writing. Each adds 1: how many survive?"
+    :id==="reservation-retry"
+      ?"LR reads and reserves the word. SC status 0 writes; nonzero means retry. Each hart adds 1 to shared 0: predict RAM."
+      :id==="lock-acquire-release"
+        ?"AMOSWAP returns the old lock. Only 0 admits a hart; release writes 0. Each hart adds 1 to shared 0: predict counter and lock."
+        :id==="shared-counter-repair"
+          ?"Both harts read shared 0 before writing. Each adds 1: predict the wrong result, then repair in a separate complete draft."
+          :"AMOADD adds atomically, returning the old value, not the sum. Each hart adds 1 to shared 0: predict last old value and final RAM.";
+  if(id==="lock-acquire-release"){
+   lesson.projectDrafts.explore.dataLabels.push("lock");
+   lesson.explanation.push("Lock 0 means free, 1 means held. The lock word does not encode the owner; inspect actual per-hart acquisition, critical read/store and release events. No fairness or timing claim.");
+   lesson.experiment={task:"Run and compare actual lock and counter. Edit COUNT to 5 and the critical section addi t2,t2,1 to addi t2,t2,3; compare the actual counter 30 and released lock 0. Keep acquire, release and done synchronization.",hint:"Only an actual AMOSWAP old value 0 enters; observe critical-section events and the release. Missing release cannot establish a result. The existing bounded step/time budgets or Stop end the attempt; start a fresh normal run to observe the released lock."};
+  }
+  if(id==="shared-counter-repair"){
+   lesson.chapterExploreLabel="Deliberate lost-update example";
+   lesson.chapterReturnLabel="Return to lost-update example";
+   lesson.projectAttemptGatedReference=["atomic-reference","lr-reference"];
+   lesson.projectAttemptActivity="repair";
+   const makeDraft=async(key,project,title,task,hint,cases)=>{
+    const draftFiles=await Promise.all(project.files.map(async name=>({name,source:await readFile(new URL(project.folder+"/"+name,src),"utf8")})));
+    lesson.projectDrafts[key]={...lesson.projectDrafts.explore,entry:project.entry,files:draftFiles};
+    lesson.chapterDrafts[key]={title,starter:draftFiles.find(f=>f.name===project.entry).source,task,hint,...(cases?{caseColumns:lesson.caseColumns,cases:lesson.cases,caseInstructions:"Edit COUNT and the starting counter in your complete draft; compare the actual shared bytes and atomic or LR/SC events. For increment 3, COUNT 5 and initial 0, expect 30."}:{})};
+   };
+   await makeDraft("repair",lesson.projects.scaffold,"Your independent repair","Complete the visible TODO in the separate full scaffold using AMOADD or LR/SC. Preserve initialization, loop, waits and inspect_result. Explain why ordering alone is not indivisibility.","Compare actual operations and result; no source-pattern grading.",true);
+   await makeDraft("atomic-reference",lesson.projects.atomicReference,"Separate AMOADD reference","After your own completed repair attempt, compare the complete separate AMOADD program and actual returned old values and shared RAM.","The destination is the old value.",true);
+   await makeDraft("lr-reference",lesson.projects.lrReference,"Separate LR/SC reference","After your own completed repair attempt, compare this complete LR/SC program, actual SC status, retry and shared RAM.","Nonzero SC status means retry with a fresh LR.",true);
+   lesson.experiment={task:"Run this complete deliberate lost-update example. Then open the separate independent repair draft below. Compare actual result and atomic or LR/SC evidence, not source spelling; use the fresh inputs and export complete current source and linker.",hint:"Ordering does not make load/add/store one operation."};
+  }
+  if(id==="reservation-retry"){
+   const diagnostic=true;
+   lesson.experiment={task:"Edit COUNT and the starting counter. Compare actual LR reads, SC status and RAM before/after; Step the selected hart or Run to result. A nonzero SC status means retry with a fresh LR.",hint:diagnostic?"Do not infer a retry count from final RAM. The separate one-attempt diagnostic below observes a peer write between LR and SC.":"Do not infer a retry count from final RAM. The separate diagnostic and additional target scope are not part of this bounded reference."};
+   if(diagnostic){
+    const single=lesson.projects.single,singleFiles=await Promise.all(single.files.map(async name=>({name,source:await readFile(new URL(single.folder+"/"+name,src),"utf8")})));
+    lesson.singleReservationReference=true;
+    lesson.projectDrafts.single={...lesson.projectDrafts.explore,entry:single.entry,files:singleFiles,results:["t4","t5"],dataLabels:["counter"],buildOptions:{...lesson.projectDrafts.explore.buildOptions,hartCount:1}};
+    lesson.chapterDrafts.single={title:"Separate one-hart normal success",starter:singleFiles.find(f=>f.name===single.entry).source,cue:"One hart reserves the counter address in the starter. Predict t4 and RAM after adding 1.",task:"Run the separate complete one-hart project. Compare actual t4 and t5 with the linked shared word. Edit the initial counter to 7 and predict 8.",hint:"This activity actually selects one hart, not a two-hart wrapper. In the starter, a zero SC status denotes success."};
+    const spec=lesson.projects.failure,draftFiles=await Promise.all(spec.files.map(async name=>({name,source:await readFile(new URL(spec.folder+"/"+name,src),"utf8")})));
+    lesson.chapterExploreLabel="Normal reservation/retry";
+    lesson.chapterReturnLabel="Return to retry loop";
+    lesson.projectDrafts.diagnostic={...lesson.projectDrafts.explore,entry:spec.entry,files:draftFiles,results:["t4","t5"],dataLabels:["counter","ready","done"]};
+    lesson.chapterDrafts.diagnostic={title:"Separate one-attempt diagnostic",starter:draftFiles.find(f=>f.name===spec.entry).source,
+      cue:"H0 reserves the shared word. H1 writes 42. Predict H0 SC status and the preserved RAM.",
+      task:"Open the complete separate diagnostic. Compare actual H0 LR, H1 write of a distinct value, H0 SC status and the preserved word. Edit the starting counter and H1's value, keeping them distinct.",
+      hint:"This deliberately long one-attempt sequence is not the constrained retry loop; a nonzero SC status means no store. Do not promise a specific nonzero code or eventual success."};
+   }
+  }
+  if(id!=="shared-counter-repair")lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
+  localChapterTen.push(lesson);await mkdir(dir,{recursive:true});await rm(marker,{force:true});
+ }
+}
+// Canonical 10.5/10.6 conceptual models, explicitly not CPU runs.
+const localOrdering=[];
+for(const [id,unit] of [["rvwmo-message-passing","10.5"],["coherence-consistency","10.6"]]){
+ const dir=new URL("lessons/"+id+"/",root),marker=new URL(".local-ordering-review",dir);
+ {
+  const src=new URL("../content/chapter-10/",import.meta.url),lesson=JSON.parse(await readFile(new URL(id+".json",src),"utf8"));
+  lesson.unit=unit;lesson.title=unit+" — "+lesson.title;
+  localOrdering.push(lesson);await mkdir(dir,{recursive:true});await rm(marker,{force:true});
+ }
+}
+// 10.7 architect-approved static one-hart replacement; no code-memory modification.
+{
+ const id="fence-i-local",src=new URL("../content/chapter-10/",import.meta.url);
+ const lesson=JSON.parse(await readFile(new URL(id+".json",src),"utf8")),spec=lesson.projects.a;
+ const files=await Promise.all(spec.files.map(async name=>({name,source:await readFile(new URL(spec.folder+"/"+name,src),"utf8")})));
+ lesson.starter=files.find(f=>f.name===spec.entry).source;
+ lesson.unit="10.7";lesson.title="10.7 — "+lesson.title;lesson.target="bare-metal";lesson.memory="data";lesson.foldSource=false;lesson.referenceShell="result";
+ lesson.projectReference=true;lesson.staticFenceReference=true;lesson.numberReadings="arithmetic";lesson.chapterResultLabel="inspect_result";
+ lesson.projectDrafts={explore:{entry:spec.entry,files,boundaries:[],debugLabels:["_start"],results:["s0","s1"],dataLabels:[],artifactFocus:"elf",buildOptions:{target:"bare-metal",hartCount:1,march:"rv64ima_zicsr_zifencei",mabi:"lp64",assemblerRelax:false,linkerRelax:false,linkerScript:"lab.ld"}}};
+ lesson.chapterDrafts={};lesson.references=["rv64","qemu-virt"];lesson.explanation=[...lesson.before,lesson.firstObservation,"This static fixture holds at its named result; Stop ends the run without executing the self-loop. Other source edits are assemble/link only."];
+ lesson.before=[];lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
+ localChapterTen.push(lesson);await mkdir(new URL("lessons/"+id+"/",root),{recursive:true});
+}
 // Local-only bounded Chapter XII reference; default catalogue remains intact.
 const localChapterTwelve=[];
 const baremetalDir=new URL("lessons/boot-print/",root), baremetalMarker=new URL(".local-baremetal-review",baremetalDir);
@@ -550,7 +641,7 @@ for(const [index,id] of externalIXIds.entries()){
  chapterNine.push(lesson);
  await mkdir(dir,{recursive:true});
 }
-const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve, chapterEight, chapterNine);
+const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve, chapterEight, chapterNine, [...localChapterTen,...localOrdering]);
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -684,7 +775,7 @@ function validate() {
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive, ...chapterSix, ...chapterEight.filter(lesson=>lesson.fpReference), ...localChapterTwelve]) {
+for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive, ...chapterSix, ...chapterEight.filter(lesson=>lesson.fpReference), ...localChapterTen, ...localChapterTwelve]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;
@@ -733,7 +824,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
   <p>${inline(lesson.firstRun)}</p>${independent || lesson.algorithmHints || (numberReadings && !lesson.arithmeticMode) ? `<p>${inline(lesson.firstObservation)}</p>` : ""}${lesson.algorithmHints ? `<ol class="algorithm-hints" role="list">${lesson.algorithmHints.map((hint,i)=>`<li><details><summary>Hint ${i+1}</summary><p>${escape(hint)}</p></details></li>`).join("")}</ol>` : ""}
  </section>\n` : ""} ${workbenchMarkup(lesson, {
    identity: toolCopy.identity,
-   liveSummary: lesson.fpReference?(lesson.fpReference==="abi"?liveStepSummaryMarkup("encoding").replace("</section>",fpContextHistoryMarkup()+"</section>"):liveStepSummaryMarkup("encoding")):lesson.baremetalReference ? liveStepSummaryMarkup("encoding") : lesson.loopTrace ? loopTraceLiveMarkup() : lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : openingReference ? liveStepSummaryMarkup(openingReference) : "",
+   liveSummary: lesson.staticFenceReference ? liveStepSummaryMarkup("encoding").replace('id="chapter-live-step"','id="chapter-live-step" data-static-fence') : lesson.hartPairReference ? liveStepSummaryMarkup("encoding").replace('<a href="#number-observation">','<label id="pair-select-label" hidden>Inspect hart <select id="pair-hart-select" disabled><option value="0">Hart 0</option><option value="1">Hart 1</option></select></label><a href="#number-observation">') : lesson.fpReference?(lesson.fpReference==="abi"?liveStepSummaryMarkup("encoding").replace("</section>",fpContextHistoryMarkup()+"</section>"):liveStepSummaryMarkup("encoding")):lesson.baremetalReference ? liveStepSummaryMarkup("encoding") : lesson.loopTrace ? loopTraceLiveMarkup() : lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : openingReference ? liveStepSummaryMarkup(openingReference) : "",
    feedback: toolCopy.lessonFeedback,
    sourceControls: (focus || numberReadings&&!lesson.projectReference ? `<section id="source-folding" aria-label="Source folding">
     <button type="button" id="focus-source" aria-pressed="false" aria-controls="source-editor">Focus on instructions</button>
@@ -790,7 +881,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
 
 </section>
 ` : addReference ? addReferenceMarkup() : "",
- })}${lesson.id === "add-subtract" ? '<p class="optional-guide">Optional guide: <a href="../../using-the-workbench/">Using the workbench</a></p>' : ""}${composition?"\n"+(numberModel?scratchPracticeMarkup(lesson):"")+ (notation?"":`<section class="reference-followup" aria-label="Explore the program"><h2>Explore the program</h2>${signedReference||independent?paragraphs([...lesson.before,lesson.firstRun,lesson.firstObservation]):lesson.encodingMode?paragraphs([...lesson.before,lesson.firstRun.replace(/^Leave .*? selected\. /,""),lesson.firstObservation]):lesson.arithmeticMode?paragraphs([lesson.firstObservation])+ (lesson.algorithmHints?'<ol class="algorithm-hints" role="list">'+lesson.algorithmHints.map((hint,i)=>'<li><details><summary>Hint '+(i+1)+'</summary><p>'+escape(hint)+'</p></details></li>').join("")+'</ol>':""):paragraphs(lesson.projectDrafts?.explore?.buildOptions?[lesson.firstObservation]:[...lesson.before,lesson.firstRun])}</section>`):""}
+ })}${lesson.id === "two-harts-shared-word" ? sharedCounterMarkup(lesson) : ""}${lesson.id === "add-subtract" ? '<p class="optional-guide">Optional guide: <a href="../../using-the-workbench/">Using the workbench</a></p>' : ""}${composition?"\n"+(numberModel?scratchPracticeMarkup(lesson):"")+ (notation?"":`<section class="reference-followup" aria-label="Explore the program"><h2>Explore the program</h2>${signedReference||independent?paragraphs([...lesson.before,lesson.firstRun,lesson.firstObservation]):lesson.encodingMode?paragraphs([...lesson.before,lesson.firstRun.replace(/^Leave .*? selected\. /,""),lesson.firstObservation]):lesson.arithmeticMode?paragraphs([lesson.firstObservation])+ (lesson.algorithmHints?'<ol class="algorithm-hints" role="list">'+lesson.algorithmHints.map((hint,i)=>'<li><details><summary>Hint '+(i+1)+'</summary><p>'+escape(hint)+'</p></details></li>').join("")+'</ol>':""):paragraphs(lesson.projectDrafts?.explore?.buildOptions?[lesson.firstObservation]:[...lesson.before,lesson.firstRun])}</section>`):""}
 ${programStructure ? `  <figure id="program-boundary" class="program-boundary" aria-labelledby="program-boundary-caption">
     <figcaption id="program-boundary-caption">Conceptual explanation: user program and xv6 inside the emulated machine</figcaption>
     <div class="program-boundary-grid"><strong>User program</strong><span class="program-flow-spacer" aria-hidden="true"></span><strong>xv6 operating system</strong>
@@ -836,8 +927,9 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
     new URL("index.html", dir),
     document(lesson.title, body, {
       composition,
+      ...(lesson.id==="two-harts-shared-word"?{script:"../../course/shared-counter-reference-page.js"}:{}),
       styles:
-        lesson.baremetalReference ? ["../../course/machine-state.css","../../course/reference-workbench.css","../../course/project-reference.css"] : numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.fpReference?["../../course/fp-reference.css","../../course/floating-reference.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[]), ...(lesson.encodingMode?["../../course/encoding.css"]:[]), ...(lesson.inspectObject?["../../course/pseudo-link.css"]:[]), ...(lesson.fetchModel?["../../course/fetch-observation.css"]:[]), ...(lesson.datapathModel?["../../course/datapath-observation.css"]:[]), ...(lesson.multicycleModel?["../../course/multicycle-observation.css"]:[]), ...((lesson.memoryReference||lesson.chapterFourMemory)?["../../course/ldst-reference.css"]:[]), ...(lesson.callStackReference?["../../course/call-stack-reference.css"]:[]), ...(lesson.projectReference?["../../course/project-reference.css"]:[]), ...(lesson.loopTrace?["../../course/loop-decode-observation.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css", "../../course/reference-workbench.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css", "../../course/reference-workbench.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css", "../../course/reference-workbench.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/reference-workbench.css"] : machine ? ["../../course/machine-state.css", "../../course/reference-workbench.css"] : lesson.id === "addition-wraps"
+        lesson.baremetalReference ? ["../../course/machine-state.css","../../course/reference-workbench.css","../../course/project-reference.css"] : numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.fpReference?["../../course/fp-reference.css","../../course/floating-reference.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[]), ...(lesson.encodingMode?["../../course/encoding.css"]:[]), ...(lesson.inspectObject?["../../course/pseudo-link.css"]:[]), ...(lesson.fetchModel?["../../course/fetch-observation.css"]:[]), ...(lesson.datapathModel?["../../course/datapath-observation.css"]:[]), ...(lesson.multicycleModel?["../../course/multicycle-observation.css"]:[]), ...((lesson.memoryReference||lesson.chapterFourMemory)?["../../course/ldst-reference.css"]:[]), ...(lesson.callStackReference?["../../course/call-stack-reference.css"]:[]), ...(lesson.projectReference?["../../course/project-reference.css"]:[]), ...(lesson.id==="two-harts-shared-word"?["../../course/ordering-reference.css","../../course/shared-counter-reference.css"]:[]), ...(lesson.loopTrace?["../../course/loop-decode-observation.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css", "../../course/reference-workbench.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css", "../../course/reference-workbench.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css", "../../course/reference-workbench.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/reference-workbench.css"] : machine ? ["../../course/machine-state.css", "../../course/reference-workbench.css"] : lesson.id === "addition-wraps"
           ? ["../../course/counter-wrap.css"]
           : lesson.id === "riscv-and-arm"
             ? ["../../course/transfer-guide.css"]
@@ -929,6 +1021,22 @@ for(const lesson of chapterSeven){
   data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`
  }));
  if(program)await writeFile(new URL("lesson.s",dir),lesson.starter);
+}
+for(const lesson of localOrdering){
+ const context=lesson.id==="rvwmo-message-passing"
+  ?"Conceptual model, not a CPU run. H0 writes data then flag. H1 reads data only if flag=1."
+  :"Conceptual model, not a CPU run. Coherence orders each address, not all addresses.";
+ const body=`<div class="course-layout"><main id="main" class="machine-lesson performance-cache ordering-lesson">${courseNavigation.navigation(lesson.id)}
+  <div class="intro"><h1>${escape(lesson.title)}</h1></div>
+  <p class="ordering-limit">${escape(context)}</p>
+  ${orderingMarkup(lesson)}
+  <details class="explanation"><summary>Change it and compare</summary><p>${inline(lesson.experiment.task)}</p><p>${inline(lesson.experiment.hint)}</p><ul>${lesson.referenceVersions.map(ref=>`<li><a href="${escape(ref.url)}">${escape(ref.title)}</a></li>`).join("")}</ul></details>
+  <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>
+  ${courseNavigation.adjacent(lesson.id)}</main></div>`;
+ await writeFile(new URL("lessons/"+lesson.id+"/index.html",root),document(lesson.title,body,{
+  composition:true,script:"../../course/ordering-reference-page.js",styles:["../../course/performance-reference.css","../../course/ordering-reference.css"],
+  data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`
+ }));
 }
 for(const lesson of chapterEight.filter(l=>!l.fpReference)){
  const body=`<div class="course-layout"><main id="main" class="machine-lesson">${courseNavigation.navigation(lesson.id)}

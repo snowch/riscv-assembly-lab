@@ -186,6 +186,9 @@ export class Session {
   inspect() {
     this.send({ action: "inspect" });
   }
+  selectHart(hart) {
+    this.send({ action: "select-hart", hart });
+  }
   step() {
     this.send({ action: "step" });
   }

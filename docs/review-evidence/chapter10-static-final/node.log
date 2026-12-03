@@ -1,0 +1,29 @@
+✔ the canonical course catalogue contains ordered Chapters I–X and every still-active legacy lesson (172.491763ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (249.214443ms)
+✔ actual bare-metal GNU objects/ELF, exact explicit source/linker/ISA flags, no execution claims (374.882257ms)
+✔ actual assembly of all bounded source-edit cases and explicit reservation/FENCE.I variants (1059.316037ms)
+✔ two-harts-shared-word explicit authored scope and complete projects (82.607492ms)
+✔ reservation-retry explicit authored scope and complete projects (137.570393ms)
+✔ atomic-add explicit authored scope and complete projects (58.2501ms)
+✔ lock-acquire-release explicit authored scope and complete projects (72.118462ms)
+✔ rvwmo-message-passing explicit authored scope and complete projects (34.154684ms)
+✔ coherence-consistency explicit authored scope and complete projects (0.908504ms)
+✔ fence-i-local explicit authored scope and complete projects (33.107495ms)
+✔ shared-counter-repair explicit authored scope and complete projects (247.845267ms)
+✔ 10.5 production model agrees with authored outcomes for both fence choices, all fresh data and reversed stores (10.977335ms)
+✔ 10.6 production model tracks per-address writes independently for both observers (4.234852ms)
+✔ 10.1 production direct-event model agrees with authored serial and interleaved expectations including fresh wrap (2.488015ms)
+✔ 10.1 all six legal orders, single read/write per hart, history replay and Back/Reset (5.22096ms)
+✔ approved static 10.7 fresh builds retain actual linked fence and functions; held checkpoint (419.220274ms)
+✔ exact Chapter X visible assembly/linker typed build, artifact and source ZIP (358.834007ms)
+✔ unsupported typed profile, target, missing script and C rejected before tools (18.23011ms)
+✔ selected positive one-hart UART source is accepted only for existing qualified reference (62.80817ms)
+✔ separate 10.2 one-hart authored normal-success project retains actual named extent and typed options (72.441387ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1633.546315

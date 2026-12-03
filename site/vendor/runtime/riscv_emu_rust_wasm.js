@@ -113,6 +113,72 @@ function passStringToWasm0(arg, malloc, realloc) {
     return ptr;
 }
 
+const ChapterXHartPairFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_chapterxhartpair_free(ptr >>> 0, 1));
+
+export class ChapterXHartPair {
+
+    static __wrap(ptr) {
+        ptr = ptr >>> 0;
+        const obj = Object.create(ChapterXHartPair.prototype);
+        obj.__wbg_ptr = ptr;
+        ChapterXHartPairFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        ChapterXHartPairFinalization.unregister(this);
+        return ptr;
+    }
+
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_chapterxhartpair_free(ptr, 0);
+    }
+    /**
+     * @param {Uint8Array} elf
+     * @returns {ChapterXHartPair}
+     */
+    static load(elf) {
+        const ptr0 = passArray8ToWasm0(elf, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.chapterxhartpair_load(ptr0, len0);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return ChapterXHartPair.__wrap(ret[0]);
+    }
+    /**
+     * @param {number} hart
+     * @returns {boolean}
+     */
+    step(hart) {
+        const ret = wasm.chapterxhartpair_step(this.__wbg_ptr, hart);
+        return ret !== 0;
+    }
+    /**
+     * @param {number} hart
+     * @returns {BigUint64Array}
+     */
+    snapshot(hart) {
+        const ret = wasm.chapterxhartpair_snapshot(this.__wbg_ptr, hart);
+        var v1 = getArrayU64FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 8, 8);
+        return v1;
+    }
+    /**
+     * @param {bigint} address
+     * @returns {bigint | undefined}
+     */
+    read_ram(address) {
+        const ret = wasm.chapterxhartpair_read_ram(this.__wbg_ptr, address);
+        return ret[0] === 0 ? undefined : BigInt.asUintN(64, ret[1]);
+    }
+}
+
 const WasmRiscvFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_wasmriscv_free(ptr >>> 0, 1));

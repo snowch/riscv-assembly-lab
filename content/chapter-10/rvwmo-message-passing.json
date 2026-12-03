@@ -1,0 +1,56 @@
+{
+  "id": "rvwmo-message-passing",
+  "module": "chapter-10",
+  "title": "RVWMO and message passing",
+  "summary": "Compare possible observations in a stated simplified weak-order model.",
+  "before": [
+    "Two locations begin data=0 and flag=0. H0 writes data=42 then flag=1; H1 reads flag and if 1 reads data. Ordering can constrain observations; a model is not a promise any particular real target exhibits a weak outcome."
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V unprivileged ISA 20240411 (A v2.1, Zifencei v2.0, RVWMO v2.0)",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    },
+    {
+      "title": "RISC-V privileged ISA",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    }
+  ],
+  "experiment": {
+    "task": "Toggle correctly placed producer fence rw,w and consumer fence r,rw, compare allowed outcomes for data42,-7,99. Reversed data/flag writes are not repaired by wrong fence placement.",
+    "hint": "Simplified one-writer/reader illustration, not complete RVWMO enumerator."
+  },
+  "kind": "conceptual-model",
+  "model": {
+    "title": "Conceptual message-passing model — no CPU Run",
+    "unordered": [
+      [
+        "flag0",
+        "no data read"
+      ],
+      [
+        "flag1",
+        "data0"
+      ],
+      [
+        "flag1",
+        "data42"
+      ]
+    ],
+    "ordered": [
+      [
+        "flag0",
+        "no data read"
+      ],
+      [
+        "flag1",
+        "data42"
+      ]
+    ],
+    "fresh": [
+      -7,
+      99
+    ]
+  },
+  "integrationGate": "Pure direct buttons/back/reset table and architect review; herd/RVWMO independent formal validation not available in this B scope."
+}

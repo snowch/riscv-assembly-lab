@@ -211,3 +211,18 @@ in this batch: no approved IX mapping calls for removing an active route,
 and all 60 original technical source/challenge fixtures remain retained.
 Independent exact-head integrated acceptance, full CI, protected merge and
 published smoke are required before describing IX as delivered.
+
+### Chapter X integrated candidate
+
+[#103](https://github.com/snowch/riscv-assembly-lab/issues/103) / existing
+[#106](https://github.com/snowch/riscv-assembly-lab/pull/106) now integrates
+all eight canonical units on independently accepted IX. Existing shared
+project editor, selected ordinary actual hart observations and explicit
+conceptual order models remain one course. The architect's 10.7
+[replacement disposition](https://github.com/snowch/riscv-assembly-lab/issues/103#issuecomment-7388733557)
+is static instruction fetch and FENCE.I between two prelinked functions,
+not the former instruction-modification experiment. The coverage ledger
+and historical provenance distinguish retained scope and changed learner
+demonstration. No additional legacy route retirement. Exact full CI and
+independent acceptance, protected merge, published smoke and closure
+remain mandatory; see [integration](chapter10-final-integration.md).

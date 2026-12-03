@@ -129,4 +129,5 @@ if(!lesson.projectReference)manager = mountProjects(projectConfig, { layout, con
 else host.hidden=true;
 
 if (lesson.module === "debugging") layout.select("debugger");
-else if (requiredMemory) layout.select("memory");
+else if (requiredMemory && !lesson.hartPairReference&&!lesson.staticFenceReference) layout.select("memory");
+if(lesson.hartPairReference||lesson.staticFenceReference)layout.setToolsOpen(false);

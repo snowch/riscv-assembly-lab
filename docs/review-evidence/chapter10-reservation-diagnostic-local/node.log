@@ -1,0 +1,20 @@
+✔ exact Chapter X visible assembly/linker typed build, artifact and source ZIP (219.997461ms)
+✔ unsupported typed profile, target, missing script and C rejected before tools (4.148988ms)
+✔ selected positive one-hart UART source is accepted only for existing qualified reference (59.792854ms)
+✔ project snapshot validation refuses absent entry, duplicate object names and unknown path (1.776604ms)
+✔ actual explicit separate object build and linked result interop-asm-calls-c (2740.408483ms)
+✔ actual explicit separate object build and linked result interop-c-calls-asm (2570.873622ms)
+✔ explicit fresh C edit changes actual result, absent named symbol fails linking (2652.718285ms)
+✔ exact source ZIP roundtrip and invalid archive rejection (9.297199ms)
+✔ explicit source/linker/options archive round trip preserves every byte and typed setting (7.930694ms)
+✔ fixed V archives retain exact original source-only contract (0.668677ms)
+✔ archive options must match visible project identity and exact supported profile (0.919568ms)
+✔ only real named tool file/line diagnostics provide editor focus (0.455222ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8172.162101
