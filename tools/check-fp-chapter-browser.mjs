@@ -129,6 +129,11 @@ async function abi(p){
  assert.match(await text(p,"project-commands"),/TinyCC|tcc/i);
  assert.match(await text(p,"project-disassembly"),/asm_mul_add|fadd.d/);
  assert.match(await text(p,"project-linked-records"),/flags|Flags/);
+ const abiFlags=await text(p,"fp-abi-build");
+ assert.match(abiFlags,/caller\.o e_flags 0x[45] \(double-float ABI\)/);
+ assert.match(abiFlags,/bridge\.o e_flags 0x[45] \(double-float ABI\)/);
+ assert.match(abiFlags,/Linked ELF e_flags 0x[45] \(double-float ABI\)/);
+ console.log("ACTUAL ABI ELF FLAGS",abiFlags);
  const dl=p.waitForEvent("download");await p.locator("#download").click();const download=await dl,path=await download.path(),zip=await readFile(path);assert.equal(zip.subarray(0,2).toString(),"PK");await stop(p);
  await p.locator("#project-import-input").setInputFiles(path);
  await p.waitForFunction(()=>document.querySelector("#project-import-status").textContent.toLowerCase().includes("import"),null,{timeout:20000});

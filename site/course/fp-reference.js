@@ -125,6 +125,21 @@ function projectParams(view){
   if(!bytes.every(b=>Number.isInteger(b)&&b>=0&&b<=255))return null;
   return ["m","x","b"].map((name,i)=>[name+" @ 0x"+(address+8*i).toString(16),byteText(bytes.slice(i*8,i*8+8))]);
 }
+// Read only the actual current build's RISC-V ELF64 little-endian
+// header. e_flags encodes the floating ABI; it does not prove every ABI rule.
+export function fpElfFlags(bytes){
+  if(!(bytes instanceof Uint8Array)||bytes.length<64||
+    ![0x7f,0x45,0x4c,0x46,2,1].every((b,i)=>bytes[i]===b))return null;
+  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  if(v.getUint16(18,true)!==243)return null;
+  const flags=v.getUint32(48,true);
+  return "0x"+flags.toString(16)+" ("+["soft-float","single-float","double-float","quad-float"][(flags&6)>>1]+" ABI)";
+}
+function abiBuildFlags(view){
+  const objects=view.build?.project?.artifactObjects;
+  const entries=Array.isArray(objects)?objects.map(o=>o.name+" e_flags "+(fpElfFlags(o.bytes)??"Unavailable")):[];
+  return [...entries,"Linked ELF e_flags "+(fpElfFlags(view.build?.elf)??"Unavailable")].join(" · ");
+}
 function fpStatus(view,fp,atResult,next,accrued){
   return (atResult?"Actual inspect_result":"Before "+(next?.text?.split(/\s+/)[0]??("PC "+fp.pc))+" · current (may be incoming)")+" · fflags "+fp.fflags+" ("+accrued+")";
 }
@@ -161,7 +176,7 @@ export function fpReferenceMarkup(lesson){
   <table><thead><tr><th scope="col">FPR</th><th scope="col">Actual raw and decoded</th></tr></thead><tbody id="fp-registers"></tbody></table>
   <p id="fp-flags"></p><p>frm is the current dynamic rounding mode in fcsr, not the explicit rounding operand of an individual instruction.</p>
   ${["transfer","abi","calibration"].includes(lesson.fpReference)?'<table><thead><tr><th scope="col">Observed byte window</th><th scope="col">Actual address and little-endian bytes</th></tr></thead><tbody id="fp-memory"></tbody></table><p>Current captured bytes only, never reconstructed from register bits.</p>':""}
-  ${lesson.fpReference==="abi"?'<p id="fp-abi-state"></p>':""}
+  ${lesson.fpReference==="abi"?'<p id="fp-abi-state"></p><p id="fp-abi-build"></p><p>ELF floating ABI flags are actual linked/object header readings, not proof of all ABI behavior.</p>':""}
   <h3>Actual integer cross-checks</h3><p>Integer registers are separate observations, not the source of the FPR display.</p><table><thead><tr><th scope="col">GPR</th><th scope="col">Raw RV64</th></tr></thead><tbody id="fp-integers"></tbody></table></details></section>`;
 }
 export function mountFpReference(root,lesson){
@@ -172,7 +187,7 @@ export function mountFpReference(root,lesson){
     $("fp-details").hidden=!fp;$("fp-result").hidden=!fp;
     if(!fp){
       put("fp-status",view.stale?"Source changed; rebuild for current observations.":view.badge==="Stopped"?"Stopped; live readings cleared.":view.paused?"Direct floating-point state is unavailable at this pause.":"Run to result or Start debugging to observe the current program.");
-      put("fp-result","");put("fp-flags","");if($("fp-abi-state"))put("fp-abi-state","");
+      put("fp-result","");put("fp-flags","");if($("fp-abi-state")){put("fp-abi-state","");put("fp-abi-build","");}
       for(const id of ["fp-registers","fp-memory","fp-integers"])$(id)?.replaceChildren();
       renderLiveStepSummary();return;
     }
@@ -189,6 +204,7 @@ export function mountFpReference(root,lesson){
     if(mode==="abi"){
       const slot=stackWindow(view);
       $("fp-memory").replaceChildren(row(["Current sp+8 (8 B)",slot?slot.join(" · "):"Unavailable in current frame"]));
+      put("fp-abi-build",abiBuildFlags(view));
       put("fp-abi-state","Current PC "+fp.pc+" · ra "+(gpr(view,"ra")??"Unavailable")+" · entry sp "+(view.state.initial?.sp??"Unavailable")+" · current sp "+(gpr(view,"sp")??"Unavailable"));
     }
     if(mode==="calibration")$("fp-memory").replaceChildren(...(projectParams(view)??[["params","Unavailable in current linked observed window"]]).map(r=>row(r)));
