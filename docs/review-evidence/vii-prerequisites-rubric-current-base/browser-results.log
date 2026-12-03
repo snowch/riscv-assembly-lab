@@ -1,0 +1,60 @@
+  ✓   1 [desktop] › tests/browser/baremetal-project-worker.spec.js:14:1 › 12.1 exact visible files, LP64 link, real checkpoint and full normal UART park completion (7.3s)
+VII_INITIAL {"id":"clock-latency-throughput","width":1440,"documentWidth":1440,"overflow":0,"height":1000,"gap":0,"primaryBottom":668.546875}
+VII_CLOCK_CURRENT {"theme":"light","viewport":[1440,1000],"documentWidth":1440,"overflow":0,"boxes":[{"id":"model-next","top":783.484375,"bottom":832.21875,"width":67.953125},{"id":"clock-cycles","top":864.296875,"bottom":887.234375,"width":181.96875},{"id":"clock-ns","top":864.296875,"bottom":887.234375,"width":181.96875},{"id":"clock-ipc","top":864.296875,"bottom":887.234375,"width":181.96875},{"id":"clock-gips","top":864.296875,"bottom":887.234375,"width":181.96875}]}
+  ✓   2 [desktop] › tests/browser/chapter6-integrated.spec.js:332:1 › 6.4 same actual objects linked twice, widths and genuine return address (15.0s)
+CHAPTER7_PURE_GEOMETRY {"label":"write-dirty-eviction","viewport":[1440,1000],"overflow":0,"boxes":[{"id":"model-next","top":360.4375,"bottom":409.171875,"width":67.953125},{"id":"write-hit","top":441.25,"bottom":464.1875,"width":169.21875},{"id":"write-eviction","top":499.8125,"bottom":522.75,"width":355.71875},{"id":"write-writes","top":441.25,"bottom":464.1875,"width":169.21875}]}
+  ✓   4 [desktop] › tests/browser/chapter7-pure-models.spec.js:295:1 › 7.8 canonical write policy distinguishes dirty eviction, bypass, allocation and no final flush (2.7s)
+VII_GEOMETRY {"name":"clock","width":1440,"height":1000,"overflow":0,"gap":0,"actionY":-706.453125,"actionBottom":-601.171875}
+  ✓   3 [desktop] › tests/browser/chapter7-actual-models.spec.js:225:1 › 7.1 current actual count and assumed clock model, stale clearance and fresh inputs (12.9s)
+VII_INITIAL {"id":"five-stage-pipeline","width":1440,"documentWidth":1440,"overflow":0,"height":1000,"gap":0,"primaryBottom":694.890625}
+  ✓   5 [phone] › tests/browser/baremetal-project-worker.spec.js:14:1 › 12.1 exact visible files, LP64 link, real checkpoint and full normal UART park completion (5.3s)
+VII_GEOMETRY {"name":"pipeline","width":1440,"height":1000,"overflow":0,"gap":0,"actionY":-1834.109375,"actionBottom":-1753.21875}
+  ✓   6 [desktop] › tests/browser/chapter7-actual-models.spec.js:281:1 › 7.2 approved ideal pipeline is separate from actual four-step program (12.2s)
+VII_INITIAL {"id":"data-hazards-forwarding","width":1440,"documentWidth":1440,"overflow":0,"height":1000,"gap":0,"primaryBottom":706.546875}
+  ✓   7 [phone] › tests/browser/chapter6-integrated.spec.js:332:1 › 6.4 same actual objects linked twice, widths and genuine return address (12.1s)
+VII_INITIAL {"id":"clock-latency-throughput","width":360,"documentWidth":360,"overflow":0,"height":800,"gap":0,"primaryBottom":791.5}
+VII_GEOMETRY {"name":"hazard","width":1440,"height":1000,"overflow":0,"gap":0,"actionY":-456.453125,"actionBottom":-351.171875}
+VII_CLOCK_CURRENT {"theme":"light","viewport":[360,800],"documentWidth":360,"overflow":0,"boxes":[{"id":"model-next","top":377.78125,"bottom":421.78125,"width":57.765625},{"id":"clock-cycles","top":451.40625,"bottom":472.046875,"width":65.203125},{"id":"clock-ns","top":451.40625,"bottom":472.046875,"width":65.203125},{"id":"clock-ipc","top":451.40625,"bottom":472.046875,"width":65.203125},{"id":"clock-gips","top":451.40625,"bottom":472.046875,"width":65.21875}]}
+VII_CLOCK_CURRENT {"theme":"dark","viewport":[360,800],"documentWidth":360,"overflow":0,"boxes":[{"id":"model-next","top":377.78125,"bottom":421.78125,"width":57.765625},{"id":"clock-cycles","top":451.40625,"bottom":472.046875,"width":65.203125},{"id":"clock-ns","top":451.40625,"bottom":472.046875,"width":65.203125},{"id":"clock-ipc","top":451.40625,"bottom":472.046875,"width":65.203125},{"id":"clock-gips","top":451.40625,"bottom":472.046875,"width":65.21875}]}
+  ✓   8 [desktop] › tests/browser/chapter7-actual-models.spec.js:321:1 › 7.3 actual linked load dependency and bytes, forwarding model and changed graph invalidation (12.2s)
+VII_INITIAL {"id":"control-hazards-flush","width":1440,"documentWidth":1440,"overflow":0,"height":1000,"gap":0,"primaryBottom":706.546875}
+VII_GEOMETRY {"name":"clock","width":360,"height":800,"overflow":0,"gap":0,"actionY":-1669.5,"actionBottom":-1499.828125}
+  ✓   9 [phone] › tests/browser/chapter7-actual-models.spec.js:225:1 › 7.1 current actual count and assumed clock model, stale clearance and fresh inputs (13.4s)
+VII_INITIAL {"id":"five-stage-pipeline","width":360,"documentWidth":360,"overflow":0,"height":800,"gap":0,"primaryBottom":795.328125}
+VII_GEOMETRY {"name":"control","width":1440,"height":1000,"overflow":0,"gap":0,"actionY":-421.453125,"actionBottom":-316.171875}
+  ✓  10 [desktop] › tests/browser/chapter7-actual-models.spec.js:365:1 › 7.4 real branch target and fallthrough supply static prediction penalties (14.4s)
+VII_INITIAL {"id":"sequential-strided-arrays","width":1440,"documentWidth":1440,"overflow":0,"height":1000,"gap":0,"primaryBottom":706.546875}
+VII_GEOMETRY {"name":"pipeline","width":360,"height":800,"overflow":0,"gap":0,"actionY":-3521.671875,"actionBottom":-3396.78125}
+  ✓  11 [phone] › tests/browser/chapter7-actual-models.spec.js:281:1 › 7.2 approved ideal pipeline is separate from actual four-step program (13.5s)
+VII_INITIAL {"id":"data-hazards-forwarding","width":360,"documentWidth":360,"overflow":0,"height":800,"gap":0,"primaryBottom":791.5}
+VII_GEOMETRY {"name":"hazard","width":360,"height":800,"overflow":0,"gap":0,"actionY":-1860.5,"actionBottom":-1690.828125}
+  ✓  13 [phone] › tests/browser/chapter7-actual-models.spec.js:321:1 › 7.3 actual linked load dependency and bytes, forwarding model and changed graph invalidation (11.1s)
+VII_INITIAL {"id":"control-hazards-flush","width":360,"documentWidth":360,"overflow":0,"height":800,"gap":0,"primaryBottom":757.90625}
+VII_GEOMETRY {"name":"control","width":360,"height":800,"overflow":0,"gap":0,"actionY":-1546.09375,"actionBottom":-1376.421875}
+VII_GEOMETRY {"name":"stride","width":1440,"height":1000,"overflow":0,"gap":0,"actionY":-421.453125,"actionBottom":-316.171875}
+  ✓  12 [desktop] › tests/browser/chapter7-actual-models.spec.js:403:1 › 7.9 actual sequential and strided load addresses before separate cache comparisons (24.2s)
+VII_INITIAL {"id":"superscalar-renaming-ooo","width":1440,"documentWidth":1440,"overflow":0,"height":1000,"gap":0,"primaryBottom":706.546875}
+  ✓  14 [phone] › tests/browser/chapter7-actual-models.spec.js:365:1 › 7.4 real branch target and fallthrough supply static prediction penalties (13.9s)
+VII_INITIAL {"id":"sequential-strided-arrays","width":360,"documentWidth":360,"overflow":0,"height":800,"gap":0,"primaryBottom":791.5}
+VII_GEOMETRY {"name":"issue","width":1440,"height":1000,"overflow":0,"gap":0,"actionY":-997.453125,"actionBottom":-892.171875}
+  ✓  15 [desktop] › tests/browser/chapter7-actual-models.spec.js:429:1 › 7.10 actual functional arithmetic and independent issue delay and rename (6.8s)
+VII_INITIAL {"id":"integrated-performance-comparison","width":1440,"documentWidth":1440,"overflow":0,"height":1000,"gap":0,"primaryBottom":711.390625}
+VII_GEOMETRY {"name":"estimate","width":1440,"height":1000,"overflow":0,"gap":0,"actionY":-361.609375,"actionBottom":-256.328125}
+  ✓  17 [desktop] › tests/browser/chapter7-actual-models.spec.js:463:1 › 7.11 complete faulty and repaired source, genuine trace and additive model (15.4s)
+VII_GEOMETRY {"name":"stride","width":360,"height":800,"overflow":0,"gap":0,"actionY":-1329.5,"actionBottom":-1159.828125}
+  ✓  16 [phone] › tests/browser/chapter7-actual-models.spec.js:403:1 › 7.9 actual sequential and strided load addresses before separate cache comparisons (23.4s)
+VII_INITIAL {"id":"superscalar-renaming-ooo","width":360,"documentWidth":360,"overflow":0,"height":800,"gap":0,"primaryBottom":791.5}
+VII_GEOMETRY {"name":"issue","width":360,"height":800,"overflow":0,"gap":0,"actionY":-2091.5,"actionBottom":-1921.828125}
+  ✓  19 [phone] › tests/browser/chapter7-actual-models.spec.js:429:1 › 7.10 actual functional arithmetic and independent issue delay and rename (7.8s)
+VII_INITIAL {"id":"integrated-performance-comparison","width":360,"documentWidth":360,"overflow":0,"height":800,"gap":0,"primaryBottom":796.625}
+VII_GEOMETRY {"name":"offline","width":1440,"height":1000,"overflow":0,"gap":0,"actionY":-421.453125,"actionBottom":-316.171875}
+  ✓  18 [desktop] › tests/browser/chapter7-actual-models.spec.js:521:1 › VII saved immutable release offline edited actual trace and independent estimate (17.0s)
+CHAPTER7_PURE_GEOMETRY {"label":"write-dirty-eviction","viewport":[360,800],"overflow":0,"boxes":[{"id":"model-next","top":607,"bottom":651,"width":57.765625},{"id":"write-hit","top":680.625,"bottom":701.265625,"width":60.75},{"id":"write-eviction","top":731.890625,"bottom":773.171875,"width":135.40625},{"id":"write-writes","top":680.625,"bottom":701.265625,"width":60.765625}]}
+CHAPTER7_PURE_GEOMETRY {"label":"write-dirty-eviction-other-theme","viewport":[360,800],"overflow":0,"boxes":[{"id":"model-next","top":607,"bottom":651,"width":57.765625},{"id":"write-hit","top":680.625,"bottom":701.265625,"width":60.75},{"id":"write-eviction","top":731.890625,"bottom":773.171875,"width":135.40625},{"id":"write-writes","top":680.625,"bottom":701.265625,"width":60.765625}]}
+CHAPTER7_PURE_GEOMETRY {"label":"write-bypass-other-theme","viewport":[360,800],"overflow":0,"boxes":[{"id":"model-next","top":607,"bottom":651,"width":57.765625},{"id":"write-hit","top":680.625,"bottom":721.90625,"width":60.75},{"id":"write-fills","top":680.625,"bottom":701.265625,"width":60.75},{"id":"write-writes","top":680.625,"bottom":701.265625,"width":60.765625}]}
+  ✓  21 [phone] › tests/browser/chapter7-pure-models.spec.js:295:1 › 7.8 canonical write policy distinguishes dirty eviction, bypass, allocation and no final flush (2.4s)
+VII_GEOMETRY {"name":"estimate","width":360,"height":800,"overflow":0,"gap":0,"actionY":-1727.375,"actionBottom":-1557.703125}
+  ✓  20 [phone] › tests/browser/chapter7-actual-models.spec.js:463:1 › 7.11 complete faulty and repaired source, genuine trace and additive model (17.7s)
+  -  22 [phone] › tests/browser/chapter7-actual-models.spec.js:521:1 › VII saved immutable release offline edited actual trace and independent estimate
+  1 skipped
+  21 passed (2.3m)

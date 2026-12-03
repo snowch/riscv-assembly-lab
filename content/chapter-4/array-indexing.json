@@ -1,0 +1,108 @@
+{
+  "id": "array-indexing",
+  "module": "chapter-4",
+  "title": "Array indexing, sum, minimum and maximum",
+  "summary": "Compute a signed sum and extrema while checking the element count before each load.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t4",
+    "t5",
+    "t6"
+  ],
+  "result": "t4",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2",
+    "t4",
+    "t5",
+    "t6"
+  ],
+  "foldSource": true,
+  "before": [
+    "An array stores equal-sized elements consecutively. For eight-byte elements, index i is at base + 8*i. Shift left by three to multiply the index by eight. The loop checks the count before reading memory."
+  ],
+  "firstRun": "Run to result at inspect_result. For the optional manual trace, pause at the indexed LD and compare the actual address for index 2 with A+16.",
+  "firstObservation": "t2=5, t4=21, t5=-3, t6=12. At index 2 the loaded value is 12.",
+  "explanation": [
+    "An empty array has sum zero but no minimum or maximum. t5/t6 are zero placeholders when count is zero.",
+    "This exercise constrains the count to 0..5. The loop reads exactly n elements."
+  ],
+  "experiment": {
+    "task": "Change 12 to -12 and rerun. Compare sum -3, min -12 and max 7.",
+    "hint": "Signed comparisons distinguish negatives from positive values."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent repair",
+      "sourceFile": "array-indexing-exercise.s",
+      "task": "Repair only the minimum comparison. Edit the five declarations and count (0..5) for each case.",
+      "hints": [
+        "The minimum uses signed order."
+      ],
+      "caseColumns": [
+        "Array",
+        "n",
+        "Sum",
+        "Minimum",
+        "Maximum"
+      ],
+      "cases": [
+        [
+          "9, 1, 8, 2, 3",
+          "0",
+          "0",
+          "absent",
+          "absent"
+        ],
+        [
+          "-4, 99, 88, 77, 66",
+          "1",
+          "-4",
+          "-4",
+          "-4"
+        ],
+        [
+          "5, -2, -7, 0, 4",
+          "5",
+          "0",
+          "-7",
+          "5"
+        ],
+        [
+          "-9, -2, -5, 0, 0",
+          "3",
+          "-16",
+          "-9",
+          "-2"
+        ],
+        [
+          "3, 3, 3, 3, 3",
+          "5",
+          "15",
+          "3",
+          "3"
+        ],
+        [
+          "0, -1, 8, 0, 0",
+          "2",
+          "-1",
+          "-1",
+          "0"
+        ]
+      ]
+    }
+  }
+}

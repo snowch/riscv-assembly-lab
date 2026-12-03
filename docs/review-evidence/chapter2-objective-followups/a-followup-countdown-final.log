@@ -1,0 +1,16 @@
+FOLLOWUP_XV6 {"id":"countdown-halving","input":["128","3"],"result":{"zero":"0","t0":"128","t1":"3","t2":"16","t3":"0"}}
+FOLLOWUP_XV6 {"id":"countdown-halving","input":["128","0"],"result":{"zero":"0","t0":"128","t1":"0","t2":"128","t3":"0"}}
+FOLLOWUP_XV6 {"id":"countdown-halving","input":["5","1"],"result":{"zero":"0","t0":"5","t1":"1","t2":"2","t3":"0"}}
+FOLLOWUP_XV6 {"id":"countdown-halving","input":["0","8"],"result":{"zero":"0","t0":"0","t1":"8","t2":"0","t3":"0"}}
+FOLLOWUP_XV6 {"id":"countdown-halving","input":["0xffffffffffffffff","64"],"result":{"zero":"0","t0":"18446744073709551615","t1":"64","t2":"0","t3":"0"}}
+FOLLOWUP_NEGATIVE {"id":"countdown-halving","file":"countdown-halving-wrong-zero-check.s","actual":"128","repaired":"16"}
+✔ complete actual 2.11 countdown-halving (18848.381532ms)
+✔ all legacy input/result cases survive the explicit approved mappings (5.903206ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19042.541315

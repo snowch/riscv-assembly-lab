@@ -1,0 +1,98 @@
+{
+  "id": "argument-return-convention",
+  "module": "chapter-5",
+  "title": "Agree on argument and return registers",
+  "summary": "Compare the integer calling convention and a callee-saved sentinel.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "a0",
+    "a1",
+    "ra",
+    "sp",
+    "t2",
+    "s0",
+    "t3"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "a0",
+    "a1",
+    "ra",
+    "sp",
+    "t2",
+    "s0",
+    "t3"
+  ],
+  "foldSource": true,
+  "before": [
+    "The ABI is an agreement between independently written callers and functions, not a hardware rule. The first two integer arguments here are in a0 and a1; return the result in a0. ra is x1, sp is x2."
+  ],
+  "firstRun": "Run to result for the original leaf or the independent sentinel draft. Start debugging to trace the actual call and t2/t3 copies.",
+  "firstObservation": "The sentinel draft t2=12, t3=99. Compare actual sp and s0 before the call and after return.",
+  "explanation": [
+    "The t registers are caller-saved: a caller that needs a value after a call must arrange to preserve it. Caller-saved does not mean always destroyed.",
+    "The s registers are callee-saved: if a function changes them it must restore them before returning. Here add_pair never changes s0."
+  ],
+  "experiment": {
+    "task": "Edit inputs in the complete sentinel draft for each fresh case and observe t2 and t3.",
+    "hint": "Leave every instruction in add_pair unchanged."
+  },
+  "chapterDrafts": {
+    "sentinel": {
+      "title": "Independent callee-saved sentinel",
+      "sourceFile": "argument-return-convention-sentinel.s",
+      "task": "Set the two visible input immediates, trace the leaf and confirm t2 and t3 after return.",
+      "caseColumns": [
+        "a0",
+        "a1",
+        "t2",
+        "t3"
+      ],
+      "cases": [
+        [
+          "0",
+          "9",
+          "9",
+          "99"
+        ],
+        [
+          "7",
+          "5",
+          "12",
+          "99"
+        ],
+        [
+          "-4",
+          "2",
+          "-2",
+          "99"
+        ],
+        [
+          "13",
+          "13",
+          "26",
+          "99"
+        ]
+      ],
+      "startAtBranch": true,
+      "caseInstructions": "Open the sentinel draft. Edit the two visible input immediates; start debugging before JAL and step through the actual caller return, t2 copy and t3 sentinel copy. Compare the actual values; Continue to finish before the next case.",
+      "hint": "Keep add_pair unchanged; compare s0 before the call and after return."
+    }
+  },
+  "chapterStartBreakpoint": {
+    "instruction": "jal ra, add_pair",
+    "label": "Before JAL",
+    "includeResult": true
+  },
+  "callStackReference": true,
+  "chapterResultLabel": "inspect_result"
+}

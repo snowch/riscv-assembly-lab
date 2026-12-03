@@ -54,6 +54,11 @@ function passArray64ToWasm0(arg, malloc) {
     return ptr;
 }
 
+function getArrayU64FromWasm0(ptr, len) {
+    ptr = ptr >>> 0;
+    return getBigUint64ArrayMemory0().subarray(ptr / 8, ptr / 8 + len);
+}
+
 const cachedTextEncoder = (typeof TextEncoder !== 'undefined' ? new TextEncoder('utf-8') : { encode: () => { throw Error('TextEncoder not available') } } );
 
 const encodeString = (typeof cachedTextEncoder.encodeInto === 'function'
@@ -361,6 +366,18 @@ export class WasmRiscv {
     read_register(reg) {
         const ret = wasm.wasmriscv_read_register(this.__wbg_ptr, reg);
         return BigInt.asUintN(64, ret);
+    }
+    /**
+     * Read actual RV64 user FP state without executing any instruction.
+     * Empty when unavailable; otherwise [FS, fcsr, SATP, f0..f31] as raw
+     * u64 values. No floating conversion, memory reporter or write API.
+     * @returns {BigUint64Array}
+     */
+    read_user_fp_state() {
+        const ret = wasm.wasmriscv_read_user_fp_state(this.__wbg_ptr);
+        var v1 = getArrayU64FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 8, 8);
+        return v1;
     }
     /**
      * Reads Program Counter content.

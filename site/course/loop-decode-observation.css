@@ -1,0 +1,20 @@
+/* 3.9 reuses the compact actual feedback and one execution action row. */
+.loop-decode-observation { min-width:0; overflow-wrap:anywhere; }
+.loop-prediction-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:6px; margin:8px 0; }
+.loop-prediction-fields label { display:grid; gap:2px; font-size:.82rem; }
+.loop-prediction-fields :is(input,select) { min-width:0; width:100%; min-height:44px; }
+#loop-decoded { border-inline-start:3px solid var(--accent); padding-inline-start:8px; margin-block:8px; }
+#loop-return-step { display:inline-flex; min-height:40px; align-items:center; margin-inline-end:12px; }
+.loop-trace-rows { list-style:none; padding:0; margin:6px 0; display:grid; gap:4px; }
+.loop-trace-rows li { display:grid; grid-template-columns:1fr; gap:4px; border:1px solid var(--border); border-radius:5px; padding:6px; font-size:.82rem; }
+.loop-trace-rows li[data-trace-kind="gap"] { border-style:dashed; }
+.loop-trace-rows strong { font-weight:700; margin-inline-end:4px; }
+.loop-trace-rows span { overflow-wrap:anywhere; }
+.reference-workbench:has(.loop-decode-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-start="debug"]:not([data-reference-paused="true"]):not([data-tools-open="true"]) #step{display:none!important;}
+.reference-workbench:has(.loop-decode-observation)[data-reference-active="true"][data-reference-shell="step"][data-reference-paused="true"]:not([data-tools-open="true"]) #debug{display:none!important;}
+.reference-workbench:has(.loop-decode-observation):has(#chapter-live-step:not([hidden])) :is(#sticky-operation,#step-location){display:none!important;}
+@media(min-width:951px){
+ .machine-workbench.unified-workbench .workspace > #number-observation.loop-decode-observation { grid-column:1/-1; grid-row:2; }
+ .loop-trace-rows li { grid-template-columns:minmax(3rem,.5fr) minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr); }
+ .loop-trace-rows strong { display:block; }
+}

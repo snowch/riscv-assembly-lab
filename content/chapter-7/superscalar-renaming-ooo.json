@@ -1,0 +1,138 @@
+{
+  "id": "superscalar-renaming-ooo",
+  "module": "chapter-7",
+  "title": "Superscalar, renaming and out-of-order",
+  "summary": "Compare actual functional arithmetic with a separate oldest-ready issue model.",
+  "kind": "program",
+  "before": [
+    "Independent operations may overlap. Out-of-order issue can select a ready operation while an older one waits. Register renaming can distinguish old and new versions of a register name; a true RAW dependency remains. The functional browser CPU does not expose physical registers or issue timing."
+  ],
+  "model": {
+    "title": "Conceptual model — not measured CPU timing",
+    "type": "issue-renaming",
+    "assumptions": [
+      "Four model ops: I0 MUL latency3, I1 ADD latency1, I2 depends on I0, I3 on I1. Single issue/cycle, independent functional units, operands ready at start after prior completion, completion at cycle end. No front-end/retire cost.",
+      "Compare oldest-ready vs in-order issue; architectural retirement remains separate, no retirement speedup claim.",
+      "Two ALUs and issue width2 for four independent one-cycle ADDs: two issue cycles; width1 four. Rename old t0 read by I0 and I1 new t0 to Pold/Pnew, resolves WAR/WAW naming not RAW."
+    ],
+    "worked": {
+      "inOrder": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "ooo": [
+        1,
+        2,
+        4,
+        3
+      ],
+      "completion": [
+        5,
+        4
+      ]
+    },
+    "caseColumns": [
+      "MUL latency",
+      "In-order completion",
+      "OOO completion"
+    ],
+    "cases": [
+      [
+        4,
+        6,
+        5
+      ],
+      [
+        2,
+        4,
+        4
+      ]
+    ]
+  },
+  "experiment": {
+    "task": "Predict issue constraints and completion before advancing. Test different latency and independent width. Edit real arithmetic inputs only for actual result comparison.",
+    "hint": "Conceptual schedule is not actual CPU execution order."
+  },
+  "integrationGate": "Actual trace/checkpoint and separate explicit model input; local 7.2/7.7 novel reference approval before reuse.",
+  "language": "asm",
+  "observe": [
+    "t4",
+    "t5",
+    "t6",
+    "a1"
+  ],
+  "result": "t4",
+  "foldSource": true,
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t4",
+    "t5",
+    "t6",
+    "a1"
+  ],
+  "firstRun": "Pause at begin and step four real functional operations.",
+  "firstObservation": "Actual 12,11,15,15; real functional arithmetic is separate from model.",
+  "actualExecution": {
+    "title": "Actual execution",
+    "observe": [
+      "t4",
+      "t5",
+      "t6",
+      "a1"
+    ],
+    "result": "t4",
+    "firstRun": "Pause at begin and step four real functional operations.",
+    "firstObservation": "Actual 12,11,15,15; real functional arithmetic is separate from model.",
+    "cases": [
+      [
+        3,
+        4,
+        5,
+        6,
+        12,
+        11,
+        15,
+        15
+      ],
+      [
+        0,
+        9,
+        -4,
+        2,
+        0,
+        -2,
+        0,
+        7
+      ],
+      [
+        -2,
+        7,
+        8,
+        -1,
+        -14,
+        7,
+        -16,
+        14
+      ]
+    ],
+    "caseColumns": [
+      "t0 input",
+      "t1 input",
+      "t2 input",
+      "t3 input",
+      "t4 result",
+      "t5 result",
+      "t6 result",
+      "a1 result"
+    ]
+  }
+}

@@ -2086,51 +2086,6 @@ export default {
     }
   ],
   "used": {
-    "addition": [
-      "li",
-      "add"
-    ],
-    "constants-and-inputs": [
-      "li",
-      "addi",
-      "add"
-    ],
-    "register-reuse": [
-      "li",
-      "add",
-      "sub"
-    ],
-    "instruction-order": [
-      "li",
-      "add",
-      "addi"
-    ],
-    "zero-register": [
-      "li",
-      "add",
-      "sub",
-      "addi"
-    ],
-    "hexadecimal": [
-      "li",
-      "addi"
-    ],
-    "signed-readings": [
-      "li",
-      "addi"
-    ],
-    "building-constants": [
-      "lui",
-      "addi",
-      "add"
-    ],
-    "word-arithmetic": [
-      "li",
-      "add",
-      "addw",
-      "subw",
-      "addiw"
-    ],
     "addition-wraps": [
       "li",
       "add",
@@ -2225,71 +2180,6 @@ export default {
       "j",
       "bltu"
     ],
-    "stopping-sentinel": [
-      "li",
-      "mv",
-      "beq",
-      "srli",
-      "addi",
-      "bne"
-    ],
-    "memory-bytes": [
-      "la",
-      "lbu",
-      "li"
-    ],
-    "loads-and-stores": [
-      "la",
-      "ld",
-      "sd",
-      "lbu",
-      "li"
-    ],
-    "load-widths": [
-      "la",
-      "lb",
-      "lbu",
-      "li",
-      "lw",
-      "lwu",
-      "lh",
-      "lhu"
-    ],
-    "narrowing-stores": [
-      "la",
-      "li",
-      "sb",
-      "lbu",
-      "sh",
-      "lhu",
-      "sw"
-    ],
-    "array-addresses": [
-      "la",
-      "li",
-      "slli",
-      "add",
-      "lwu"
-    ],
-    "sum-array": [
-      "li",
-      "la",
-      "bgeu",
-      "lwu",
-      "add",
-      "addi",
-      "j"
-    ],
-    "zero-terminated-strings": [
-      "li",
-      "la",
-      "bgeu",
-      "lbu",
-      "beq",
-      "addi",
-      "j",
-      "sb"
-    ],
     "products": [
       "li",
       "mul",
@@ -2318,51 +2208,6 @@ export default {
       "j",
       "mulw"
     ],
-    "calls-and-returns": [
-      "li",
-      "call",
-      "addi",
-      "j",
-      "srli",
-      "ret",
-      "slli"
-    ],
-    "preserving-return-address": [
-      "li",
-      "call",
-      "j",
-      "addi",
-      "sd",
-      "ld",
-      "ret",
-      "srli"
-    ],
-    "stack-frames": [
-      "li",
-      "mv",
-      "addi",
-      "sd",
-      "ld",
-      "sub",
-      "call",
-      "j",
-      "add",
-      "ret",
-      "srli"
-    ],
-    "recursive-progress": [
-      "li",
-      "call",
-      "j",
-      "beqz",
-      "addi",
-      "sd",
-      "srli",
-      "ld",
-      "add",
-      "ret",
-      "beq"
-    ],
     "debug-loop-boundary": [
       "la",
       "li",
@@ -2374,14 +2219,6 @@ export default {
       "bgeu",
       "sb"
     ],
-    "debug-load-width": [
-      "la",
-      "lb",
-      "mul",
-      "lbu",
-      "li",
-      "sb"
-    ],
     "debug-return-address": [
       "call",
       "j",
@@ -2391,20 +2228,7 @@ export default {
       "ret",
       "slli"
     ],
-    "debug-memory-boundary": [
-      "la",
-      "add",
-      "lbu",
-      "bltu",
-      "li",
-      "bgeu"
-    ],
-    "c-return-values": [],
-    "c-decisions": [],
     "c-loops": [],
-    "c-memory": [],
-    "c-integer-widths": [],
-    "c-overflow-contracts": [],
     "checked-addition": [],
     "system-calls": [
       "li",
@@ -2492,6 +2316,13 @@ export default {
       "srli",
       "andi",
       "slti"
+    ],
+    "add-subtract": [
+      "li",
+      "add",
+      "addi",
+      "sub",
+      "ecall"
     ]
   }
 };

@@ -1,0 +1,190 @@
+--- a/Makefile
++++ b/Makefile
+@@ -16,6 +16,7 @@
+   $K/swtch.o \
+   $K/trampoline.o \
+   $K/trap.o \
++  $K/fpcontext.o \
+   $K/syscall.o \
+   $K/sysproc.o \
+   $K/bio.o \
+@@ -73,7 +74,12 @@
+ 
+ ASFLAGS = $(CFLAGS)
+ 
+-LDFLAGS = -z max-page-size=4096
++# Only the explicit fpcontext.S entry points may use F/D in supervisor mode.
++# Target-specific variables on OBJECTS, not kernel target (user initcode is separate).
++$(OBJS): CFLAGS += -fdebug-prefix-map=$(CURDIR)=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64
++$(OBJS): ASFLAGS += -march=rv64imac_zicsr_zifencei -mabi=lp64
++
++LDFLAGS = -melf64lriscv -z max-page-size=4096
+ 
+ $K/kernel: $(OBJS) $K/kernel.ld $U/initcode
+ 	$(LD) $(LDFLAGS) -T $K/kernel.ld -o $K/kernel $(OBJS) 
+--- a/kernel/proc.h
++++ b/kernel/proc.h
+@@ -100,6 +100,8 @@
+   pagetable_t pagetable;       // User page table
+   struct trapframe *trapframe; // data page for trampoline.S
+   struct context context;      // swtch() here to run process
++  // Eager user FLEN=64 state; kernel runs integer-only except fpcontext.S.
++  uint64 fpstate[33];          // f0–f31 raw bits, then fcsr
+   struct file *ofile[NOFILE];  // Open files
+   struct inode *cwd;           // Current directory
+   char name[16];               // Process name (debugging)
+--- a/kernel/proc.c
++++ b/kernel/proc.c
+@@ -113,6 +113,7 @@
+ 
+ found:
+   p->pid = allocpid();
++  memset(p->fpstate, 0, sizeof(p->fpstate));
+ 
+   // Allocate a trapframe page.
+   if((p->trapframe = (struct trapframe *)kalloc()) == 0){
+@@ -156,6 +157,7 @@
+   p->chan = 0;
+   p->killed = 0;
+   p->xstate = 0;
++  memset(p->fpstate, 0, sizeof(p->fpstate));
+   p->state = UNUSED;
+ }
+ 
+@@ -286,6 +288,7 @@
+ 
+   // copy saved user registers.
+   *(np->trapframe) = *(p->trapframe);
++  memmove(np->fpstate, p->fpstate, sizeof(p->fpstate));
+ 
+   // Cause fork to return 0 in the child.
+   np->trapframe->a0 = 0;
+--- a/kernel/trap.c
++++ b/kernel/trap.c
+@@ -47,6 +47,11 @@
+ 
+   struct proc *p = myproc();
+   
++  // Interrupts are still disabled, and no kernel FP code has run. Save
++  // the entire user FP state before any syscall, yield, or process switch.
++  extern void fp_save(uint64 *);
++  fp_save(p->fpstate);
++
+   // save user program counter.
+   p->trapframe->epc = r_sepc();
+   
+@@ -115,6 +120,11 @@
+   x |= SSTATUS_SPIE; // enable interrupts in user mode
+   w_sstatus(x);
+ 
++  // Restore the selected process with interrupts disabled; FP remains Clean
++  // for the integer-only trampoline and user return.
++  extern void fp_restore(uint64 *);
++  fp_restore(p->fpstate);
++
+   // set S Exception Program Counter to the saved user pc.
+   w_sepc(p->trapframe->epc);
+ 
+--- a/kernel/exec.c
++++ b/kernel/exec.c
+@@ -108,7 +108,8 @@
+       last = s+1;
+   safestrcpy(p->name, last, sizeof(p->name));
+     
+-  // Commit to the user image.
++  // Commit to the user image. A successful exec starts with fresh FP state.
++  memset(p->fpstate, 0, sizeof(p->fpstate));
+   oldpagetable = p->pagetable;
+   p->pagetable = pagetable;
+   p->sz = sz;
+--- a/kernel/fpcontext.S
++++ b/kernel/fpcontext.S
+@@ -0,0 +1,88 @@
++// Eager user FP context; only kernel FP instructions live in these entry points.
++// a0 = pointer to 33 uint64 values. Kernel is compiled without F/D.
++.section .text
++.option push
++.option arch,+f,+d
++.align 2
++.globl fp_save
++fp_save:
++    li t0, 0x6000
++    csrs sstatus, t0
++    fsd f0, 0(a0)
++    fsd f1, 8(a0)
++    fsd f2, 16(a0)
++    fsd f3, 24(a0)
++    fsd f4, 32(a0)
++    fsd f5, 40(a0)
++    fsd f6, 48(a0)
++    fsd f7, 56(a0)
++    fsd f8, 64(a0)
++    fsd f9, 72(a0)
++    fsd f10, 80(a0)
++    fsd f11, 88(a0)
++    fsd f12, 96(a0)
++    fsd f13, 104(a0)
++    fsd f14, 112(a0)
++    fsd f15, 120(a0)
++    fsd f16, 128(a0)
++    fsd f17, 136(a0)
++    fsd f18, 144(a0)
++    fsd f19, 152(a0)
++    fsd f20, 160(a0)
++    fsd f21, 168(a0)
++    fsd f22, 176(a0)
++    fsd f23, 184(a0)
++    fsd f24, 192(a0)
++    fsd f25, 200(a0)
++    fsd f26, 208(a0)
++    fsd f27, 216(a0)
++    fsd f28, 224(a0)
++    fsd f29, 232(a0)
++    fsd f30, 240(a0)
++    fsd f31, 248(a0)
++    frcsr t1
++    sd t1, 256(a0)
++    csrc sstatus, t0
++    ret
++.globl fp_restore
++fp_restore:
++    li t0, 0x6000
++    csrs sstatus, t0
++    ld t1, 256(a0)
++    fscsr t1
++    fld f0, 0(a0)
++    fld f1, 8(a0)
++    fld f2, 16(a0)
++    fld f3, 24(a0)
++    fld f4, 32(a0)
++    fld f5, 40(a0)
++    fld f6, 48(a0)
++    fld f7, 56(a0)
++    fld f8, 64(a0)
++    fld f9, 72(a0)
++    fld f10, 80(a0)
++    fld f11, 88(a0)
++    fld f12, 96(a0)
++    fld f13, 104(a0)
++    fld f14, 112(a0)
++    fld f15, 120(a0)
++    fld f16, 128(a0)
++    fld f17, 136(a0)
++    fld f18, 144(a0)
++    fld f19, 152(a0)
++    fld f20, 160(a0)
++    fld f21, 168(a0)
++    fld f22, 176(a0)
++    fld f23, 184(a0)
++    fld f24, 192(a0)
++    fld f25, 200(a0)
++    fld f26, 208(a0)
++    fld f27, 216(a0)
++    fld f28, 224(a0)
++    fld f29, 232(a0)
++    fld f30, 240(a0)
++    fld f31, 248(a0)
++    li t0, 0x2000 # clear low FS bit: Dirty (11) -> Clean (10)
++    csrc sstatus, t0
++    ret
++.option pop

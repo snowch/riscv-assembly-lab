@@ -1,0 +1,101 @@
+{
+  "id": "pointer-reversal",
+  "module": "chapter-4",
+  "title": "Pointer traversal and in-place reversal",
+  "summary": "Reverse a bounded prefix using two pointers and observe both guards.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t6"
+  ],
+  "result": "t6",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "t6"
+  ],
+  "foldSource": true,
+  "before": [
+    "An index counts elements; a pointer holds a byte address. Two pointers can approach each other from the ends. Swap the values, move both pointers by eight bytes, and stop when they meet or cross. Check n before forming the last element address."
+  ],
+  "firstRun": "Run to result. For the first swap, pause at before_swap and step to after_swap, observing both actual cells.",
+  "firstObservation": "Array [5,4,3,2,1], t6=2. After the first swap: [5,2,3,4,1]. Guard words stay 0x1234 and 0x5678.",
+  "explanation": [
+    "Equal elements cannot expose a defective swap; diverse inputs matter.",
+    "Only the first n elements are reversed (n between 0 and 5)."
+  ],
+  "experiment": {
+    "task": "Set count to 4 and compare the first four elements, the unselected fifth and guards.",
+    "hint": "Pointers meet or cross after the last required exchange."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Independent repair",
+      "sourceFile": "pointer-reversal-exercise.s",
+      "task": "Repair the second store, leaving every other instruction unchanged. Edit the five data values and count for each case.",
+      "hints": [
+        "Both original values must be preserved in registers before either store."
+      ],
+      "caseColumns": [
+        "Input",
+        "n",
+        "Observed array",
+        "Swaps"
+      ],
+      "cases": [
+        [
+          "9, 8, 7, 6, 5",
+          "0",
+          "9, 8, 7, 6, 5",
+          "0"
+        ],
+        [
+          "9, 8, 7, 6, 5",
+          "1",
+          "9, 8, 7, 6, 5",
+          "0"
+        ],
+        [
+          "9, 8, 7, 6, 5",
+          "2",
+          "8, 9, 7, 6, 5",
+          "1"
+        ],
+        [
+          "9, 8, 7, 6, 5",
+          "4",
+          "6, 7, 8, 9, 5",
+          "2"
+        ],
+        [
+          "-1, 0, 9, -4, 2",
+          "5",
+          "2, -4, 9, 0, -1",
+          "2"
+        ],
+        [
+          "3, 3, 3, 3, 3",
+          "5",
+          "3, 3, 3, 3, 3",
+          "2"
+        ]
+      ]
+    }
+  }
+}

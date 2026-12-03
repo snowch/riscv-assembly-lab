@@ -14,10 +14,12 @@ import {chromium} from 'playwright';
 const run=promisify(execFile),hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const dir=fileURLToPath(new URL('../site/',import.meta.url));
 const cases=[];
-for(const [tool,fixture,count] of [['check-fp-representation.js','runtime-fp-representation',56],['check-fp-division.js','runtime-fp-division',134]]){
+const stage3Only=process.argv.includes('--stage3-only');
+const suites=stage3Only?[['check-fp-lesson-ops.js','runtime-fp-lesson-ops','scalar.s',154]]:[['check-fp-representation.js','runtime-fp-representation','program.s',56],['check-fp-division.js','runtime-fp-division','program.s',134]];
+for(const [tool,fixture,filename,count] of suites){
  const {stdout}=await run(process.execPath,[fileURLToPath(new URL(tool,import.meta.url)),'--expectations-only'],{timeout:60000});
  const expected=JSON.parse(stdout);assert.equal(expected.length,count);
- const source=await readFile(new URL('../tests/fixtures/'+fixture+'/program.s',import.meta.url),'utf8');
+ const source=await readFile(new URL('../tests/fixtures/'+fixture+'/'+filename,import.meta.url),'utf8');
  cases.push({fixture,source,expected});
 }
 const server=createServer(async(req,res)=>{
@@ -58,7 +60,7 @@ let browser;try{
       if(m.type==='snapshot'){
        const expected=c.expected[info.snapshots.length];
        if(!expected){fail('Unexpected extra snapshot');return;}
-       const regs=['t1','t2','t3','t5'].map(r=>m.state.registers[r]);
+       const regs=(expected.registerNames??['t1','t2','t3','t5']).map(r=>m.state.registers[r]);
        const bytes=m.state.memory.bytes.slice(expected.offset,expected.offset+expected.bytes.length);
        info.snapshots.push({pc:m.pc,pauseId:m.pauseId,regs,bytes});
        worker.postMessage({action:'continue'});

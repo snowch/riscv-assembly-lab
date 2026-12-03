@@ -1,0 +1,77 @@
+{
+  "id": "leaf-call",
+  "module": "chapter-5",
+  "title": "Call and return from a leaf function",
+  "summary": "Follow the actual program counter and return address through JAL and JALR.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "a0",
+    "a1",
+    "ra",
+    "sp",
+    "t2"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "a0",
+    "a1",
+    "ra",
+    "sp",
+    "t2"
+  ],
+  "foldSource": true,
+  "before": [
+    "A function is a named body of instructions. JAL writes the address of the following instruction to ra (x1) and jumps to the target. JALR x0,0(ra) jumps back without saving another return address."
+  ],
+  "firstRun": "Run to result to observe t2 and actual sp. For the call trace choose Start debugging before JAL; Step the call, ADD, return and t2 copy.",
+  "firstObservation": "For the starter, ra = C+4 = after_call, a0 = 12 after ADD, t2 = 12 after the copy. sp is unchanged at its actual initial value.",
+  "explanation": [
+    "A leaf function calls no other function. It can return using ra directly when it does not overwrite ra. No stack frame is necessary for this leaf.",
+    "Use the actual machine PC, linked symbol and emitted instruction, not a simulated call arrow. No console output is expected."
+  ],
+  "experiment": {
+    "task": "Change the two visible inputs for each row; predict a0 and t2. Rebuild, step and compare actual return address, stack pointer and values.",
+    "hint": "The return PC is the following machine instruction, not a fixed address."
+  },
+  "chapterDrafts": {},
+  "chapterStartBreakpoint": {
+    "instruction": "jal ra, add_pair",
+    "label": "Before JAL",
+    "includeResult": true
+  },
+  "workedCases": {
+    "columns": [
+      "a0",
+      "a1",
+      "Expected t2"
+    ],
+    "rows": [
+      [
+        "7",
+        "5",
+        "12"
+      ],
+      [
+        "3",
+        "8",
+        "11"
+      ],
+      [
+        "-4",
+        "2",
+        "-2"
+      ]
+    ]
+  },
+  "callStackReference": true,
+  "chapterResultLabel": "inspect_result"
+}

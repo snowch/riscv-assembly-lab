@@ -39,12 +39,16 @@ export function scratchPracticeMarkup(lesson) {
 }
 export function chapterSourceControls(lesson) {
   const startInExample = lesson.chapterStartBreakpoint?.startInExample !== false;
-  const namedBreakpoints = lesson.chapterStartBreakpoint
+  const namedBreakpoints = lesson.callStackReference
+    ? '<fieldset class="chapter-breakpoints"><legend>Pause at</legend><label><input id="chapter-start-breakpoint" name="chapter-breakpoint-mode" type="radio" checked> Before the specified call or missing save</label><input id="chapter-breakpoint" type="radio" name="chapter-breakpoint-mode" hidden></fieldset>'
+      : lesson.memoryReference
+    ? '<fieldset class="chapter-breakpoints"><legend>Pause at</legend><label><input id="chapter-start-breakpoint" name="chapter-breakpoint-mode" type="radio" checked> Before the unique load</label><input id="chapter-breakpoint" type="radio" name="chapter-breakpoint-mode" hidden></fieldset>'
+    : lesson.chapterStartBreakpoint
     ? `<fieldset class="chapter-breakpoints"><legend>Pause at</legend><label><input id="chapter-start-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?" checked":""}> ${escape(lesson.chapterStartBreakpoint.label)}</label><label><input id="chapter-breakpoint" name="chapter-breakpoint-mode" type="radio"${startInExample?"":" checked"}> At <code>${escape(lesson.chapterResultLabel??"inspect_result")}</code></label></fieldset>`
     : '<label><input id="chapter-breakpoint" type="checkbox" checked> Pause at <code>inspect_result</code></label>';
   const feedback = '<p id="chapter-breakpoint-status" role="status">Build to resolve this label.</p>';
   const manual = lesson.referenceComposition && lesson.arithmeticMode
-    ? `<div id="chapter-manual-breakpoint"><p>These choices control Start debugging. Run to result uses the linked result checkpoint.</p>${namedBreakpoints}${feedback}</div>`
+    ? `<div id="chapter-manual-breakpoint"><p>${lesson.callStackReference?"Start debugging uses the specified current linked call or missing-save site. After repair use the outer call. For other edits, select an actual instruction in Debugger.":lesson.memoryReference?"Start debugging pauses at the unique linked load if one is present. For ambiguous or different code, use the actual Debugger to select an instruction.":lesson.encodingMode?"These choices control Start debugging.":"These choices control Start debugging. Run to result uses the linked result checkpoint."}</p>${namedBreakpoints}${feedback}</div>`
     : lesson.referenceShell==="result"
       ? '<div id="chapter-manual-breakpoint"><p><strong>Manual debugging only.</strong> Run to result always pauses at inspect_result.</p><label><input id="chapter-breakpoint" type="checkbox" checked> Manual debug: pause at <code>inspect_result</code></label>'+feedback+'</div>'
       : namedBreakpoints+feedback;
@@ -163,15 +167,20 @@ function divisionEvidenceMarkup() {
 }
 
 export function caseTable(columns,rows,caption="Try these fresh inputs", mode = "") {
-  if (["multiply","division"].includes(mode)) {
+  if (mode==="chapter4-wide") return `<div class="chapter4-wide-cases" role="region" aria-label="${escape(caption)}" tabindex="0">${caseTable(columns,rows,caption)}</div>`;
+  if (["multiply","division","encoding"].includes(mode)) {
     return `<table class="chapter-cases ${mode}-cases" role="table"><caption>${escape(caption)}</caption><thead role="rowgroup"><tr role="row">${columns.map(c=>`<th scope="col" role="columnheader">${escape(c)}</th>`).join("")}</tr></thead><tbody role="rowgroup">${rows.map(row=>`<tr role="row">${row.map((cell, i)=>`<td role="cell"><span class="${mode}-case-label" aria-hidden="true">${escape(columns[i])}</span><code>${escape(cell)}</code></td>`).join("")}</tr>`).join("")}</tbody></table>`;
   }
   return `<table class="chapter-cases"><caption>${escape(caption)}</caption><thead><tr>${columns.map(c=>`<th scope="col">${escape(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(cell=>`<td><code>${escape(cell)}</code></td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 export function numberPracticeMarkup(lesson, keyFilter) {
-  return Object.entries(lesson.chapterDrafts).filter(([key])=>keyFilter===undefined || key===keyFilter).map(([key,draft])=>`<section class="next-step" id="chapter-${key}"><div><h2>${escape(draft.title)}</h2><p>${escape(draft.task)}</p>
+  const entries=Object.entries(lesson.chapterDrafts).filter(([key])=>keyFilter===undefined || key===keyFilter);
+  const render=([key,draft])=>`<section class="next-step" id="chapter-${key}"><div><h2>${escape(draft.title)}</h2><p>${escape(draft.task)}</p>
     ${draft.cases?`<p>${escape(draft.caseInstructions??"Open the exercise draft. Edit the explicit first immediate for each case, then leave Pause at inspect_result selected and choose Start debugging. At the pause, compare t0 to the input and t2 to the full expected result. Choose Continue to finish before the next case.")}</p>
-    ${caseTable(draft.caseColumns??["Input t0 (unchanged)","Expected t2"],draft.cases,"Try these fresh inputs",lesson.arithmeticMode)}<details><summary>A hint</summary><p>${escape(draft.hint)}</p></details>`:""}
-    <p><button type="button" data-chapter-draft="${key}">${escape(draft.buttonLabel ?? "Open "+draft.title.toLowerCase())}</button> <a href="#workbench">Return to the code workbench</a></p></div>
-  </section>`).join("");
+    ${lesson.projectReference&&draft.caseColumns?.length>5?`<div class="project-case-region" role="region" tabindex="0" aria-label="Try these fresh inputs">${caseTable(draft.caseColumns,draft.cases)}</div>`:caseTable(draft.caseColumns??["Input t0 (unchanged)","Expected t2"],draft.cases,"Try these fresh inputs",lesson.chapterFourMemory&&draft.caseColumns?.length>5?"chapter4-wide":lesson.arithmeticMode)}${draft.hints ? draft.hints.map((hint,i)=>`<details><summary>Hint ${i+1}</summary><p>${escape(hint)}</p></details>`).join("") : `<details><summary>A hint</summary><p>${escape(draft.hint)}</p></details>`}`:""}
+    ${lesson.projectAttemptGatedReference===key?(lesson.performanceTrace?'<p id="project-reference-availability">Reach inspect_result with your own complete program before opening the reference.</p>':'<p id="project-reference-availability">Run your own complete project to the actual result checkpoint before opening the reference.</p>'):""}${lesson.chapterFourMemory && lesson.id==="array-string-library" && key==="reference"?'<p id="chapter-reference-availability">Run your own program first to unlock the deliberate reference reveal.</p>\n    ':""}<p><button type="button" data-chapter-draft="${key}"${lesson.projectAttemptGatedReference===key?" disabled":""}>${escape(draft.buttonLabel ?? "Open "+draft.title.toLowerCase())}</button> <a href="#workbench">Return to the code workbench</a></p></div>
+  </section>`;
+  const primary=entries.filter(([,d])=>!d.projectSecondary).map(render).join("");
+  const secondary=entries.filter(([,d])=>d.projectSecondary).map(render).join("");
+  return primary+(secondary?`<details id="project-secondary-activities"><summary>Optional — more C integer operations</summary>${secondary}</details>`:"");
 }

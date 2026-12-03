@@ -1,10 +1,11 @@
 // Copyright © 2026 Christopher Snow
+import { openTools } from "./editor-helpers.js";
 import { test, expect } from "@playwright/test";
 
 const height = (editor) =>
   editor.evaluate((el) => el.getBoundingClientRect().height);
 for (const fallback of [false, true]) {
-  for (const path of ["/lessons/addition/", "/playground/"]) {
+  for (const [path, route] of [["/lessons/addition/", "/lessons/add-inside-processor/"], ["/playground/", "/playground/"]]) {
     test(`${path} editor collapses inside ${fallback ? "modal" : "native"} fullscreen without changing the paused machine`, async ({
       page,
     }) => {
@@ -18,7 +19,8 @@ for (const fallback of [false, true]) {
         );
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
-      await page.goto(path);
+      await page.goto(route);
+      if(route!=="/playground/") await openTools(page,"setup");
       await expect(page.locator("#run")).toBeEnabled();
       const editor = page.locator("#source-editor");
       const expand = page.locator("#expand-editor");
@@ -63,10 +65,18 @@ for (const fallback of [false, true]) {
       await expect(expand).toHaveText("Collapse editor");
       await expand.click();
       await expect.poll(() => height(editor)).toBeCloseTo(compactHeight, 0);
-      await page.locator("#continue").click();
+      if(route!=="/playground/"){
+        await page.locator("#step").click();
+        await expect(page.locator("#t1-decimal")).toHaveText("5");
+        await page.locator("#step").click();
+      } else await page.locator("#continue").click();
       await expect(page.locator("#t2-decimal")).toHaveText("12", {
         timeout: 45000,
       });
+      if(route!=="/playground/"){
+        await page.locator("#continue").click();
+        await expect(page.locator("#state-badge")).toHaveText("Finished", {timeout:45000});
+      }
       expect(errors).toEqual([]);
     });
   }

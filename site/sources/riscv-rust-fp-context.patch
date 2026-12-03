@@ -1,0 +1,131 @@
+--- a/src/cpu.rs
++++ b/src/cpu.rs
+@@ -464,9 +464,23 @@
+ 			}
+ 		};
+ 
++		// The managed xv6 guest deliberately keeps FS Off while running kernel
++		// integer code. F/D instructions (including decompressed forms) and
++		// floating CSRs require non-Off FS in every privilege mode.
++		let opcode = word & 0x7f;
++		let funct3 = (word >> 12) & 7;
++		let fp_instruction = matches!(opcode, 0x43 | 0x47 | 0x4b | 0x4f | 0x53)
++			|| (matches!(opcode, 0x07 | 0x27) && matches!(funct3, 2 | 3));
++		let fp_csr = opcode == 0x73 && funct3 != 0 && matches!(word >> 20, 1 | 2 | 3);
++		if (fp_instruction || fp_csr) && self.read_csr_raw(CSR_MSTATUS_ADDRESS) & (3 << 13) == 0 {
++			return Err(Trap { trap_type: TrapType::IllegalInstruction, value: original_word as u64 });
++		}
+ 		match self.decode(word) {
+ 			Ok(inst) => {
+ 				let result = (inst.operation)(self, word, instruction_address);
++				// Conservatively mark successfully executed FP instructions dirty;
++				// the architecture permits false-positive dirtiness.
++				if result.is_ok() && fp_instruction { self.mark_fp_dirty(); }
+ 				self.x[0] = 0; // hardwired zero
+ 				return result;
+ 			},
+@@ -831,6 +845,7 @@
+ 				}
+ 				*/
+ 				self.write_csr_raw(address, value);
++				if matches!(address, CSR_FFLAGS_ADDRESS | CSR_FRM_ADDRESS | CSR_FCSR_ADDRESS) { self.mark_fp_dirty(); }
+ 				if address == CSR_SATP_ADDRESS {
+ 					self.update_addressing_mode(value);
+ 				}
+@@ -843,13 +858,24 @@
+ 		}
+ 	}
+ 
++	fn mark_fp_dirty(&mut self) {
++		self.csr[CSR_MSTATUS_ADDRESS as usize] |= 3 << 13;
++	}
++
++	fn architectural_mstatus(&self) -> u64 {
++		let status = self.csr[CSR_MSTATUS_ADDRESS as usize] & !(1u64 << 63);
++		let dirty = [9, 13, 15].iter().any(|shift| ((status >> shift) & 3) == 3);
++		status | ((dirty as u64) << 63)
++	}
++
+ 	// SSTATUS, SIE, and SIP are subsets of MSTATUS, MIE, and MIP
+ 	fn read_csr_raw(&self, address: u16) -> u64 {
+ 		match address {
+ 			// @TODO: Mask shuld consider of 32-bit mode
+ 			CSR_FFLAGS_ADDRESS => self.csr[CSR_FCSR_ADDRESS as usize] & 0x1f,
+ 			CSR_FRM_ADDRESS => (self.csr[CSR_FCSR_ADDRESS as usize] >> 5) & 0x7,
+-			CSR_SSTATUS_ADDRESS => self.csr[CSR_MSTATUS_ADDRESS as usize] & 0x80000003000de162,
++			CSR_MSTATUS_ADDRESS => self.architectural_mstatus(),
++			CSR_SSTATUS_ADDRESS => self.architectural_mstatus() & 0x80000003000de162,
+ 			CSR_SIE_ADDRESS => self.csr[CSR_MIE_ADDRESS as usize] & 0x222,
+ 			CSR_SIP_ADDRESS => self.csr[CSR_MIP_ADDRESS as usize] & 0x222,
+ 			CSR_TIME_ADDRESS => self.mmu.get_clint().read_mtime(),
+@@ -867,9 +893,10 @@
+ 				self.csr[CSR_FCSR_ADDRESS as usize] &= !0xe0;
+ 				self.csr[CSR_FCSR_ADDRESS as usize] |= (value << 5) & 0xe0;
+ 			},
++			CSR_FCSR_ADDRESS => self.csr[CSR_FCSR_ADDRESS as usize] = value & 0xff,
+ 			CSR_SSTATUS_ADDRESS => {
+ 				self.csr[CSR_MSTATUS_ADDRESS as usize] &= !0x80000003000de162;
+-				self.csr[CSR_MSTATUS_ADDRESS as usize] |= value & 0x80000003000de162;
++				self.csr[CSR_MSTATUS_ADDRESS as usize] |= value & 0x00000003000de162;
+ 				self.mmu.update_mstatus(self.read_csr_raw(CSR_MSTATUS_ADDRESS));
+ 			},
+ 			CSR_SIE_ADDRESS => {
+@@ -884,7 +911,7 @@
+ 				self.csr[address as usize] = value & 0x666; // from qemu
+ 			},
+ 			CSR_MSTATUS_ADDRESS => {
+-				self.csr[address as usize] = value;
++				self.csr[address as usize] = value & !(1u64 << 63);
+ 				self.mmu.update_mstatus(self.read_csr_raw(CSR_MSTATUS_ADDRESS));
+ 			},
+ 			CSR_TIME_ADDRESS => {
+@@ -3964,10 +3991,36 @@
+ 	}
+ 
+ 	fn execute_test_word(cpu: &mut Cpu, word: u32) {
++		if cpu.read_csr_raw(CSR_MSTATUS_ADDRESS) & (3 << 13) == 0 {
++			cpu.write_csr_raw(CSR_MSTATUS_ADDRESS, cpu.read_csr_raw(CSR_MSTATUS_ADDRESS) | (1 << 13));
++		}
+ 		cpu.update_pc(DRAM_BASE);
+ 		cpu.get_mut_mmu().store_word(DRAM_BASE, word).ok().expect("write instruction");
+ 		cpu.tick();
+ 		assert_eq!(DRAM_BASE + 4, cpu.read_pc());
++	}
++
++	#[test]
++	fn fp_fs_disabled_traps_and_enabled_marks_dirty() {
++		for word in [0xf2000053u32, 0x003022f3, 0x00329073] {
++			let mut cpu=create_cpu();
++			cpu.get_mut_mmu().init_memory(64);
++			cpu.update_pc(DRAM_BASE);
++			cpu.get_mut_mmu().store_word(DRAM_BASE, word).ok().unwrap();
++			let old_f=cpu.f; let old_fcsr=cpu.read_csr_raw(CSR_FCSR_ADDRESS);
++			let trap=cpu.tick_operate().unwrap_err();
++			assert!(matches!(trap.trap_type, TrapType::IllegalInstruction));
++			assert_eq!(word as u64,trap.value);
++			assert_eq!(old_f,cpu.f); assert_eq!(old_fcsr,cpu.read_csr_raw(CSR_FCSR_ADDRESS));
++		}
++		let mut cpu=create_cpu();cpu.get_mut_mmu().init_memory(64);
++		cpu.write_csr_raw(CSR_MSTATUS_ADDRESS,1<<13);
++		execute_test_word(&mut cpu,0xf2000053); // fmv.d.x f0,x0
++		assert_eq!(cpu.read_csr_raw(CSR_SSTATUS_ADDRESS)&(3<<13),3<<13);
++		assert_ne!(cpu.read_csr_raw(CSR_SSTATUS_ADDRESS)&(1u64<<63),0);
++		cpu.write_csr_raw(CSR_SSTATUS_ADDRESS,2<<13);
++		assert_eq!(cpu.read_csr_raw(CSR_MSTATUS_ADDRESS)&(3<<13),2<<13);
++		assert_eq!(cpu.read_csr_raw(CSR_MSTATUS_ADDRESS)&(1u64<<63),0);
+ 	}
+ 
+ 	#[test]
+--- a/REBUILD.md
++++ b/REBUILD.md
+@@ -129,3 +129,10 @@
+ The exact reviewed memory.rs remains unchanged. Lock/licenses and
+ Rust 1.85.1/wasm-bindgen 0.2.100 are unchanged; regenerate the actual
+ runtime-bound checkpoint as before.
++
++## Eager guest FP process context (#84/#97)
++The stage-4 CPU enforces FS Off for decoded F/D and floating CSRs, including
++compressed forms, derives SD from dirty state, masks fcsr to 8 architecture
++bits, and conservatively marks successful FP instructions/CSR writes Dirty.
++Build as above, with the matching separately pinned xv6 FP-context kernel.
++No broad FP/privileged/ABI qualification is implied. See course evidence.

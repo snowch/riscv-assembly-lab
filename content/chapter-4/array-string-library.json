@@ -1,0 +1,139 @@
+{
+  "id": "array-string-library",
+  "module": "chapter-4",
+  "title": "Independent array and string routine library",
+  "summary": "Implement two leaf routines in a complete visible caller program.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "a0",
+    "a1",
+    "ra",
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "result": "s2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "a0",
+    "a1",
+    "ra",
+    "s1",
+    "s2",
+    "s3"
+  ],
+  "foldSource": true,
+  "before": [
+    "Use two small reusable routines in one complete program. A call jumps to a label and puts the return address in ra; return with jalr x0,0(ra). Each routine has its own input and result registers. A caller can change inputs without rewriting the routines."
+  ],
+  "firstRun": "Implement the two TODO bodies before comparing the result. Run to result with the explicit caller; change its input declarations and arguments for each case.",
+  "firstObservation": "The intended starter result is s1=11, s2=0, s3=2, destination [65,66,0,170] and guard 204. The TODO scaffold does not yet compute these values.",
+  "explanation": [
+    "sum_array(a0=base,a1=count) returns a0=sum. copy_bounded(a0=src,a1=dst,a2=source capacity,a3=destination capacity) returns a0=status,a1=length or scanned count.",
+    "Neither routine calls another routine. The caller owns s1/s2/s3. Do not write callee-saved registers in the routines. Full ABI and stack are next."
+  ],
+  "experiment": {
+    "task": "Preserve caller and data. Implement both routines from the contracts; test diverse inputs, including no NUL and insufficient capacity.",
+    "hint": "Review 4.5–4.7. Use only the visible caller for input."
+  },
+  "chapterDrafts": {
+    "reference": {
+      "title": "Reference (deliberate reveal after attempt)",
+      "sourceFile": "array-string-library-reference.s",
+      "task": "Compare with your solution only after trying the routine contracts."
+    }
+  },
+  "workedCases": {
+    "columns": [
+      "Array",
+      "Count",
+      "Source",
+      "Src cap",
+      "Dst cap",
+      "Sum",
+      "Status",
+      "Length or scanned",
+      "Destination"
+    ],
+    "rows": [
+      [
+        "9, 8, 7, 6",
+        "0",
+        "0, 1, 2, 3",
+        "4",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0, 170, 170, 170"
+      ],
+      [
+        "-5, 2, 8, 9",
+        "1",
+        "65, 0, 1, 2",
+        "4",
+        "2",
+        "-5",
+        "0",
+        "1",
+        "65, 0, 170, 170"
+      ],
+      [
+        "1, 2, 3, 4",
+        "4",
+        "65, 66, 67, 0",
+        "4",
+        "3",
+        "10",
+        "2",
+        "3",
+        "170, 170, 170, 170"
+      ],
+      [
+        "-7, 7, -2, 2",
+        "4",
+        "1, 2, 3, 4",
+        "4",
+        "4",
+        "0",
+        "1",
+        "4",
+        "170, 170, 170, 170"
+      ],
+      [
+        "9223372036854775807, 1, 0, 0",
+        "2",
+        "65, 66, 67, 0",
+        "4",
+        "4",
+        "-9223372036854775808",
+        "0",
+        "3",
+        "65, 66, 67, 0"
+      ],
+      [
+        "1, -3, 4, 9",
+        "3",
+        "65, 0, 1, 2",
+        "0",
+        "4",
+        "2",
+        "1",
+        "0",
+        "170, 170, 170, 170"
+      ]
+    ]
+  },
+  "afterAttemptEvidence": [
+    "Check actual sum/count, NUL included, no writes on failure, guards unchanged.",
+    "Observe actual call/return and export the exact source."
+  ]
+}

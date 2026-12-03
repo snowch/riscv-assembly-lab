@@ -3,76 +3,71 @@ import { fillSource, selectedSource } from "./editor-helpers.js";
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
+import { chooseChapterBreakpoint, startChapterActivity } from "./chapter2-actions.js";
+
+const starter = await readFile(new URL("../../content/chapter-2/add-subtract.s", import.meta.url), "utf8");
+const reading = (page,reg,type="signed") => page.locator(`[data-number-register="${reg}"] [data-read="${type}"]`);
+
+// Keep the historical regression identity, but exercise the accepted complete
+// source instead of asserting a hidden fragment wrapper or reporter.
 test("focused lesson executes three editable lines and exposes the complete program", async ({
   page,
 }, info) => {
+  test.setTimeout(120000);
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto("/lessons/addition/");
-  await expect(page.locator("#run")).toBeEnabled();
-  await page.locator("#run").scrollIntoViewIfNeeded();
-  await expect(page.locator("#workbench #run")).toBeInViewport();
-  await expect(page.locator("#source")).toHaveValue(
-    "li t0, 7\nli t1, 5\nadd t2, t0, t1\n",
-  );
-  await expect(page.locator("#t2-decimal")).toHaveText("—");
+  await page.goto("/lessons/add-subtract/");
+  await expect(page.locator("#debug")).toBeEnabled();
+  await expect(page.locator("#source")).toHaveValue(starter);
+  await expect(reading(page,"t2")).toHaveText("—");
   await expect(page.locator("#complete-source")).not.toBeVisible();
-  await page.locator("#run").click();
-  await expect(page.locator("#state-badge")).toHaveText("Finished", {
-    timeout: 45000,
-  });
-  await expect(page.locator("#t0-decimal")).toHaveText("7");
-  await expect(page.locator("#t1-decimal")).toHaveText("5");
-  await expect(page.locator("#t2-decimal")).toHaveText("12");
-  await expect(page.locator("#t2-hex")).not.toBeVisible();
-  await page.screenshot({
-    path: `.artifacts/${info.project.name}-addition-light.png`,
-    fullPage: true,
-    animations: "disabled",
-  });
-  await page.locator("#complete-program > summary").click();
-  await expect(page.locator("#complete-source")).toContainText(
-    "add t2, t0, t1",
-  );
-  await expect(page.locator("#complete-source")).toContainText("sd t2, 56(sp)");
+  await chooseChapterBreakpoint(page,"chapter-breakpoint");
+  await page.locator(".build-toolbar button.primary").scrollIntoViewIfNeeded();
+  await expect(page.locator(".build-toolbar button.primary")).toBeInViewport();
+  await startChapterActivity(page);
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+  await expect(reading(page,"t0")).toHaveText("7");
+  await expect(reading(page,"t1")).toHaveText("5");
+  await expect(reading(page,"t2")).toHaveText("12");
+  await expect(page.locator("#chapter-live-step")).toBeVisible();
+  await page.screenshot({path:`.artifacts/${info.project.name}-addition-light.png`,fullPage:true,animations:"disabled"});
+  await page.locator("#continue").click();
+  await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+  await expect(reading(page,"t2")).toHaveText("—");
+  await expect(page.locator("#complete-program")).toBeHidden();
   const downloadEvent = page.waitForEvent("download");
-  await page.locator("#download-complete").click();
+  await page.getByRole("button",{name:"Download code",exact:true}).click();
   const download = await downloadEvent;
-  expect(download.suggestedFilename()).toBe("addition-complete.s");
-  expect(await readFile(await download.path(), "utf8")).toBe(
-    await page.locator("#complete-source").textContent(),
-  );
-  await page.locator("#complete-program > summary").click();
-  await fillSource(page, "li t0, 19\nli t1, 23\nadd t2, t0, t1");
-  await expect(page.locator("#snapshot-note")).toBeVisible();
-  await expect(page.locator("#complete-source")).toContainText("li t0, 19");
-  await page.locator("#run").click();
-  await expect(page.locator("#t2-decimal")).toHaveText("42", {
-    timeout: 45000,
-  });
-  await fillSource(page, "li t0, 19\nli t1, 23\nsub t2, t0, t1");
-  await page.locator("#run").click();
-  await expect(page.locator("#t2-decimal")).toHaveText("-4", {
-    timeout: 45000,
-  });
-  await setTheme(page, "dark");
-  await page.screenshot({
-    path: `.artifacts/${info.project.name}-addition-dark.png`,
-    fullPage: true,
-    animations: "disabled",
-  });
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth,
-    ),
-  ).toBe(true);
+  expect(download.suggestedFilename()).toBe("lesson.s");
+  expect(await readFile(await download.path(),"utf8")).toBe(starter);
+  const edited=starter.replace("li t0, 7","li t0, 19").replace("li t1, 5","li t1, 23");
+  await fillSource(page,edited);
+  await expect(page.locator("#chapter-live-step")).toBeHidden();
+  await expect(page.locator("#source")).toHaveValue(edited);
+  await expect(reading(page,"t2")).toHaveText("—");
+  await chooseChapterBreakpoint(page,"chapter-breakpoint");
+  await startChapterActivity(page);
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+  await expect(reading(page,"t2")).toHaveText("42");
+  await fillSource(page,edited.replace("add t2, t0, t1","sub t2, t0, t1"));
+  await chooseChapterBreakpoint(page,"chapter-breakpoint");
+  await startChapterActivity(page);
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+  await expect(reading(page,"t2")).toHaveText("-4");
+  await setTheme(page,"dark");
+  await page.screenshot({path:`.artifacts/${info.project.name}-addition-dark.png`,fullPage:true,animations:"disabled"});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.locator("#continue").click();
+  await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:45000});
+  await expect(reading(page,"t2")).toHaveText("—");
   expect(errors).toEqual([]);
 });
 
 test("lesson errors point to the editable line and missing reports stay empty", async ({
   page,
 }) => {
-  await page.goto("/lessons/addition/");
+  // Missing-report behavior remains relevant on still-current fragment lessons.
+  await page.goto("/lessons/compare-values/");
   await expect(page.locator("#run")).toBeEnabled();
   await fillSource(page, "li t0, 7\nli t1, 5\nwrong_instruction t2, t0, t1");
   await page.locator("#run").click();

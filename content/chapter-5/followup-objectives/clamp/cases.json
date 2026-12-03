@@ -1,0 +1,135 @@
+{
+  "id": "clamp",
+  "unit": "5.6",
+  "spec": "https://github.com/snowch/riscv-assembly-lab/issues/81#issuecomment-7336351158",
+  "copy": "C signed comparison is a language operation; the compiler chooses how to implement it. Inspect this build's instructions.",
+  "task": "Edit x below/at/inside/at/above boundaries. Inspect actual compiled comparisons/selection.",
+  "contract": "lo<=hi; long is RV64 LP64 signed.",
+  "repairTask": "Repair the first return to return lo. Test both boundaries.",
+  "files": [
+    {
+      "path": "start.s",
+      "sourceFile": "start.s"
+    },
+    {
+      "path": "clamp.c",
+      "sourceFile": "clamp.c"
+    }
+  ],
+  "repairFiles": [
+    {
+      "path": "start.s",
+      "sourceFile": "start.s"
+    },
+    {
+      "path": "clamp.c",
+      "sourceFile": "clamp-exercise.c"
+    }
+  ],
+  "inputs": [
+    "a0",
+    "a1",
+    "a2"
+  ],
+  "results": [
+    "s1"
+  ],
+  "worked": [
+    "-9",
+    "-5",
+    "7",
+    "-5"
+  ],
+  "cases": [
+    [
+      "-6",
+      "-5",
+      "7",
+      "-5"
+    ],
+    [
+      "-5",
+      "-5",
+      "7",
+      "-5"
+    ],
+    [
+      "0",
+      "-5",
+      "7",
+      "0"
+    ],
+    [
+      "7",
+      "-5",
+      "7",
+      "7"
+    ],
+    [
+      "8",
+      "-5",
+      "7",
+      "7"
+    ],
+    [
+      "3",
+      "3",
+      "3",
+      "3"
+    ],
+    [
+      "-10",
+      "-20",
+      "-15",
+      "-15"
+    ]
+  ],
+  "target": "rv64 xv6 LP64; exact visible GNU assembly and freestanding C objects linked together before inspect_result; no hidden support file",
+  "sourceEdits": {
+    "start.s": [
+      "li a0,-9",
+      "li a1,-5",
+      "li a2,7"
+    ]
+  },
+  "entry": "start.s",
+  "exportFiles": [
+    "start.s",
+    "clamp.c"
+  ],
+  "toolchainCommands": [
+    "Pinned GNU as: -march=rv64gc -mabi=lp64d -mno-relax -g start.s -o hello.o",
+    "Pinned TinyCC compile_program adapter: -c -nostdinc -fno-common clamp.c (object named clamp.o)",
+    "Pinned GNU ld: --no-relax --require-defined=_start -T user.ld hello.o clamp.o -o hello.elf",
+    "xv6 guest: run the linked RV64 ELF; inspect inspect_result before visible xv6 exit ecall (a7=2)."
+  ],
+  "integrationGate": "Complete two-file worked and repair drafts must persist/export exact visible file bytes; actual browser multi-object build/link/observations and project UX remain independently gated. No activation by this authored fixture.",
+  "discriminatingRepairCases": [
+    {
+      "inputs": [
+        "-9",
+        "-5",
+        "7"
+      ],
+      "wrong": [
+        "7"
+      ],
+      "repaired": [
+        "-5"
+      ]
+    },
+    {
+      "inputs": [
+        "-6",
+        "-5",
+        "7"
+      ],
+      "wrong": [
+        "7"
+      ],
+      "repaired": [
+        "-5"
+      ]
+    }
+  ]
+}
