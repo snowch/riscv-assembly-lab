@@ -96,6 +96,7 @@ export function createWorkbench(
   const isHelloOutput = () => curriculum && lesson.id === "hello-world" &&
     lesson.kind === "program" && lesson.referenceShell === "output";
   const isIndependent = () => curriculum && lesson.id === independentProgramId;
+  const projectReferenceGated = key => [lesson.projectAttemptGatedReference].flat().includes(key);
   const hasAttemptGatedReference = () => curriculum && lesson.chapterFourMemory && lesson.id === "array-string-library";
   const isChapterDraft = () => curriculum && Boolean(lesson.chapterDrafts);
   const activeObjective = () => isChapterDraft() && lesson.chapterDrafts[activity]?.objectiveFollowup;
@@ -299,15 +300,15 @@ export function createWorkbench(
       if(completeOutputDraft())cases.hidden=true;
       cases.textContent = draft?.cases && !activeObjective() ? (draft.caseColumns?.length>2 ? "Use the fresh cases in the activity table below. Run to result and compare the actual readings." : "Fresh cases (" + (isProjectReference()&&draft.caseColumns?.length===2?draft.caseColumns.join(" → "):"input t0 → expected t2") + "): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case.") : "";
     }
-    if($("project-reference-availability"))$("project-reference-availability").hidden=independentAttempted;
+    for(const note of document.querySelectorAll("#project-reference-availability,[data-project-reference-availability]"))note.hidden=independentAttempted;
     for (const button of document.querySelectorAll("[data-chapter-draft]"))
-      button.disabled = button.dataset.chapterDraft === activity || (hasAttemptGatedReference() && button.dataset.chapterDraft === "reference" && !independentAttempted || lesson.projectAttemptGatedReference===button.dataset.chapterDraft&&!independentAttempted);
+      button.disabled = button.dataset.chapterDraft === activity || (hasAttemptGatedReference() && button.dataset.chapterDraft === "reference" && !independentAttempted || projectReferenceGated(button.dataset.chapterDraft)&&!independentAttempted);
     if ($("chapter-reference-availability")) $("chapter-reference-availability").hidden = independentAttempted;
   }
   function recordProjectAttempt(event){
-    if(!lesson.projectAttemptGatedReference||activity!=="explore"||independentAttempted||builtFingerprint!==fingerprint())return;
+    if(!lesson.projectAttemptGatedReference||activity!==(lesson.projectAttemptActivity??"explore")||independentAttempted||builtFingerprint!==fingerprint())return;
     const checkpoint=linkedInstruction(builtInfo,resultCheckpoint());
-    if(!checkpoint||BigInt(event.pc)!==BigInt(checkpoint.address))return;
+    if(!checkpoint||BigInt(event.pc)!==BigInt(checkpoint.address)||(event.state?.pairObservation&&event.state.pairObservation.selectedHart!==0))return;
     independentAttempted=true;
     try{localStorage.setItem(attemptKey,"1");}catch{}
     updateChapterDraft();
@@ -1735,7 +1736,7 @@ export function createWorkbench(
   function switchIndependentDraft(next) {
     const allowed = isIndependent() && independentAttempted || isChapterDraft() &&
       (next === "explore" || Object.hasOwn(lesson.chapterDrafts,next));
-    if (!allowed || next === activity || (hasAttemptGatedReference() && next === "reference" && !independentAttempted) || (lesson.projectAttemptGatedReference===next&&!independentAttempted)) return;
+    if (!allowed || next === activity || (hasAttemptGatedReference() && next === "reference" && !independentAttempted) || (projectReferenceGated(next)&&!independentAttempted)) return;
     workbench.preservePosition(() => {
       cancelExecution();
       saveDraft();

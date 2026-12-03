@@ -190,12 +190,12 @@ async function sha256(bytes) {
 // The selected cumulative runtime owns both real harts and shared RAM.
 // This scheduler serializes real ISA steps; it never simulates an AMO value
 // or claims hardware timing. Only actual linked named data is sampled.
-function pairWord(name) {
+function pairWord(name,width=8) {
   const symbol=built.project?.dataSymbols?.find(s=>s.name===name);
-  if(!symbol||symbol.address%8!==0||!built.segments.some(s=>(s.flags&2)&&symbol.address>=s.address&&symbol.address+8<=s.address+s.memorySize))return null;
+  if(!symbol||symbol.address%8!==0||!built.segments.some(s=>(s.flags&2)&&symbol.address>=s.address&&symbol.address+width<=s.address+s.memorySize))return null;
   const address=BigInt(symbol.address),value=pair.read_ram(address);
-  return value===undefined?null:{address:text(address),value:text(value),
-    bytes:Array.from({length:8},(_,i)=>Number((value>>BigInt(i*8))&255n))};
+  return value===undefined?null:{address:text(address),value:text(BigInt.asUintN(width*8,value)),
+    bytes:Array.from({length:width},(_,i)=>Number((value>>BigInt(i*8))&255n))};
 }
 function pairRegisters(raw) {
   if(raw.length!==38)throw Error("Selected hart architectural snapshot unavailable.");
@@ -207,40 +207,58 @@ function pairSnapshot(when,trace=null) {
   const harts=raw.map((r,hart)=>{
     if(r[1]!==BigInt(hart))throw Error("Selected hart identity unavailable.");
     return {hart,pc:text(r[0]),hartId:text(r[1]),registers:pairRegisters(r),
-      ...(lesson.id==="reservation-retry"?{reservation:{active:r[4]===1n,address:r[4]===1n?text(r[5]):null}}:{})};
+      ...(["reservation-retry","shared-counter-repair"].includes(lesson.id)?{reservation:{active:r[4]===1n,address:r[4]===1n?text(r[5]):null}}:{})};
   });
   const actual=harts[selectedHart],counter=pairWord("counter"),done=pairWord("done");
+  const lock=lesson.id==="lock-acquire-release"?pairWord("lock",4):null;
   const memory={address:counter?.address??text(built.data),bytes:counter?[...counter.bytes,...Array(56).fill(null)]:Array(64).fill(null)};
   send("snapshot",{state:{registers:actual.registers,memory,initial:{sp:null,pc:text(built.entry)},
     stack:{address:actual.registers.sp,bytes:Array(64).fill(null)},watches:[],
-    pairObservation:{...pairIdentity,pauseId,selectedHart,peerPolicy:"both-paused",harts,counter,done,
+    pairObservation:{...pairIdentity,pauseId,selectedHart,peerPolicy:"both-paused",harts,counter,done,...(lesson.id==="lock-acquire-release"?{lock}:{}),
       events:pairEvents.slice(),eventsTruncated:pairEventsTruncated}},
     pc:actual.pc,pauseId,when,trace,nextInstruction:pairInstruction(raw[selectedHart][0]),complete:false});
 }
 function pairAdvance(hart) {
   const before=pair.snapshot(hart),peer=pair.snapshot(1-hart),pc=before[0],instruction=pairInstruction(pc);
   if(!instruction)throw Error("No linked instruction at selected hart PC.");
-  const op=instruction.trim(),counter=pairWord("counter");
-  const kind=counter&&before[6+9]===BigInt(counter.address)
-    ?(/^amoadd\.d\.aqrl\s+t2,t6,\(s1\)$/.test(op)?"amoadd":/^ld\s+t2,0\(s1\)$/.test(op)?"read":/^sd\s+t2,0\(s1\)$/.test(op)?"store":
-      lesson.id==="reservation-retry"&&/^lr\.d\.aq\s+t2,\(s1\)$/.test(op)?"lr":
-      lesson.id==="reservation-retry"&&/^sc\.d\.rl\s+t4,t3,\(s1\)$/.test(op)?"sc":null):null;
+  const op=instruction.trim(),counter=pairWord("counter"),lock=lesson.id==="lock-acquire-release"?pairWord("lock",4):null;
+  const reservation=["reservation-retry","shared-counter-repair"].includes(lesson.id);
+  // Recognize actual linked instructions and actual effective address, not
+  // learner source spelling. Only the previously qualified named words.
+  const reg=name=>lesson.registerNames.indexOf(name),raw=(snapshot,name)=>snapshot[6+reg(name)];
+  const at=(word,snapshot,base)=>word&&reg(base)>=0&&raw(snapshot,base)===BigInt(word.address);
+  const atomic=op.match(/^(amoadd\.d\.aqrl|lr\.d\.aq|sc\.d\.rl|amoswap\.w\.aq|amoswap\.w\.rl)\s+(\w+),(?:(\w+),)?\((\w+)\)$/);
+  const loadStore=op.match(/^(ld|sd)\s+(\w+),0\((\w+)\)$/);
+  let kind=null,rd=null,rs=null,lockKind=false;
+  if(atomic&&reg(atomic[2])>=0&&(!atomic[3]||reg(atomic[3])>=0)){
+    const [,mnemonic,destination,operand,base]=atomic;
+    if(at(counter,before,base)){
+      kind=mnemonic==="amoadd.d.aqrl"?"amoadd":reservation&&mnemonic==="lr.d.aq"?"lr":reservation&&mnemonic==="sc.d.rl"?"sc":null;
+    }else if(at(lock,before,base)){
+      kind=mnemonic==="amoswap.w.aq"?"acquire":mnemonic==="amoswap.w.rl"?"release":null;
+      lockKind=kind!==null;
+    }
+    rd=destination;rs=operand;
+  }else if(loadStore&&reg(loadStore[2])>=0&&at(counter,before,loadStore[3])){
+    kind=loadStore[1]==="ld"?"read":"store";rd=loadStore[2];
+  }
   if(!pair.step(hart))throw Error("Selected hart cannot advance.");
   pairSteps++;
   const after=pair.snapshot(hart),peerAfter=pair.snapshot(1-hart);
   // A valid successful SC on the shared observed word may clear the peer's
   // overlapping reservation without executing a peer instruction. Keep all
   // peer PC/clock/register/CSR state and reservation address strictly held.
-  const peerReservationCleared=kind==="sc"&&after[6+29]===0n&&peer[4]===1n&&
+  const peerReservationCleared=kind==="sc"&&rd!=="zero"&&raw(after,rd)===0n&&peer[4]===1n&&
     peer[5]===BigInt(counter.address)&&peerAfter[4]===0n&&peerAfter[5]===peer[5];
   if(peer.length!==peerAfter.length||peer.some((v,i)=>v!==peerAfter[i]&&!(i===4&&peerReservationCleared)))
     throw Error("Peer architectural state did not remain stopped during the selected ISA step.");
   if(kind&&pairEvents.length<256){
-    const observed=pairWord("counter");
-    pairEvents.push({hart,kind,pc:text(pc),afterPC:text(after[0]),oldMemory:counter.value,
-      newMemory:observed?.value??null,returned:["store","sc"].includes(kind)?null:text(after[6+7]),
+    const observed=lockKind?pairWord("lock",4):pairWord("counter"),memory=lockKind?lock:counter;
+    pairEvents.push({hart,kind,pc:text(pc),afterPC:text(after[0]),oldMemory:memory.value,
+      newMemory:observed?.value??null,returned:["store","sc","release"].includes(kind)||rd==="zero"?null:text(raw(after,rd)),
+      ...(lesson.id==="lock-acquire-release"&&!lockKind?{lockAtAccess:lock?.value??null}:{}),
       ...(kind==="lr"?{reservationActive:after[4]===1n,reservationAddress:after[4]===1n?text(after[5]):null}:{}),
-      ...(kind==="sc"?{status:text(after[6+29]),candidate:text(before[6+28]),peerReservationCleared}:{} )});
+      ...(kind==="sc"?{status:rd==="zero"?null:text(raw(after,rd)),candidate:text(raw(before,rs)),peerReservationCleared}:{} )});
   }
   else if(kind)pairEventsTruncated=true;
   if(pairSteps>100000)throw Error("Stopped at the bounded two-hart step limit.");

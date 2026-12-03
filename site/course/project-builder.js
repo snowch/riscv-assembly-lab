@@ -60,13 +60,14 @@ export function validateProjectRequest(input, lesson, mode) {
     throw new Error("Choose Assemble, Link, or Run for the current explicit project.");
   if (mode === "run" && target === "bare-metal") {
     if (snapshot.buildOptions.hartCount === 2) {
-      if (!lesson.hartPairReference || !["two-harts-shared-word","reservation-retry","atomic-add"].includes(lesson.id))
+      if (!lesson.hartPairReference || !["two-harts-shared-word","reservation-retry","atomic-add","lock-acquire-release","shared-counter-repair"].includes(lesson.id))
         throw new Error("Two-hart execution is not qualified for this activity; assemble or link only.");
       const source=snapshot.files.find(f=>f.name===snapshot.entry).source;
       const modes=[...source.matchAll(/^\s*\.equ\s+MODE\s*,\s*(\d+)\s*$/gm)];
       const counts=[...source.matchAll(/^\s*\.equ\s+COUNT\s*,\s*(\d+)\s*$/gm)];
-      const expected=lesson.id==="two-harts-shared-word"?0:1,n=Number(counts[0]?.[1]);
-      if(modes.length!==1||counts.length!==1||Number(modes[0][1])!==expected||!Number.isSafeInteger(n)||n>1000||(expected===0&&n!==1))
+      const allowed=lesson.id==="two-harts-shared-word"?[0]:lesson.id==="lock-acquire-release"?[2]:lesson.id==="shared-counter-repair"?[0,1]:[1],
+        selectedMode=Number(modes[0]?.[1]),n=Number(counts[0]?.[1]);
+      if(modes.length!==1||counts.length!==1||!allowed.includes(selectedMode)||!Number.isSafeInteger(n)||n>1000||(selectedMode===0&&n!==1))
         throw new Error("Choose this activity's specified MODE and bounded COUNT before running.");
     } else if (lesson.id !== "boot-print" || !lesson.baremetalReference)
       throw new Error("This typed bare-metal activity is not yet qualified for execution; assemble or link only.");

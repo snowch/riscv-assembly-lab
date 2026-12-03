@@ -391,9 +391,9 @@ function objectiveOverview(lesson, markup) {
 }
 // Local-only ordinary two-hart reference, never part of the default catalogue.
 const localChapterTen=[];
-for(const [id,unit] of [["two-harts-shared-word","10.1"],["reservation-retry","10.2"],["atomic-add","10.3"]]){
+for(const [id,unit] of [["two-harts-shared-word","10.1"],["reservation-retry","10.2"],["atomic-add","10.3"],["lock-acquire-release","10.4"],["shared-counter-repair","10.8"]]){
  const dir=new URL("lessons/"+id+"/",root),marker=new URL(".local-hartpair-review",dir);
- if(process.argv.includes("--review-hartpair")&&(id!=="reservation-retry"||process.argv.includes("--review-reservation"))){
+ if(process.argv.includes("--review-hartpair")&&(id!=="reservation-retry"||process.argv.includes("--review-reservation"))&&(!["lock-acquire-release","shared-counter-repair"].includes(id)||process.argv.includes("--review-lock-repair"))){
   const src=new URL("../content/chapter-10/",import.meta.url),lesson=JSON.parse(await readFile(new URL(id+".json",src),"utf8"));
   const spec=lesson.projects.a,files=await Promise.all(spec.files.map(async name=>({name,source:await readFile(new URL(spec.folder+"/"+name,src),"utf8")})));
   lesson.starter=files.find(f=>f.name===spec.entry).source;
@@ -408,9 +408,33 @@ for(const [id,unit] of [["two-harts-shared-word","10.1"],["reservation-retry","1
     ?"Each hart has its own registers and PC. Both read shared 0 before writing. Each adds 1: how many survive?"
     :id==="reservation-retry"
       ?"LR reads and reserves the word. SC status 0 writes; nonzero means retry. Each hart adds 1 to shared 0: predict RAM."
-      :"AMOADD adds atomically, returning the old value, not the sum. Each hart adds 1 to shared 0: predict last old value and final RAM.";
+      :id==="lock-acquire-release"
+        ?"AMOSWAP returns the old lock. Only 0 admits a hart; release writes 0. Each hart adds 1 to shared 0: predict counter and lock."
+        :id==="shared-counter-repair"
+          ?"Both harts read shared 0 before writing. Each adds 1: predict the wrong result, then repair in a separate complete draft."
+          :"AMOADD adds atomically, returning the old value, not the sum. Each hart adds 1 to shared 0: predict last old value and final RAM.";
+  if(id==="lock-acquire-release"){
+   lesson.projectDrafts.explore.dataLabels.push("lock");
+   lesson.explanation.push("Lock 0 means free, 1 means held. The lock word does not encode the owner; inspect actual per-hart acquisition, critical read/store and release events. No fairness or timing claim.");
+   lesson.experiment={task:"Run and compare actual lock and counter. Edit COUNT to 5 and the critical section addi t2,t2,1 to addi t2,t2,3; compare the actual counter 30 and released lock 0. Keep acquire, release and done synchronization.",hint:"Only an actual AMOSWAP old value 0 enters; observe critical-section events and the release. This bounded reference covers normal completed operations."};
+  }
+  if(id==="shared-counter-repair"){
+   lesson.chapterExploreLabel="Deliberate lost-update example";
+   lesson.chapterReturnLabel="Return to lost-update example";
+   lesson.projectAttemptGatedReference=["atomic-reference","lr-reference"];
+   lesson.projectAttemptActivity="repair";
+   const makeDraft=async(key,project,title,task,hint,cases)=>{
+    const draftFiles=await Promise.all(project.files.map(async name=>({name,source:await readFile(new URL(project.folder+"/"+name,src),"utf8")})));
+    lesson.projectDrafts[key]={...lesson.projectDrafts.explore,entry:project.entry,files:draftFiles};
+    lesson.chapterDrafts[key]={title,starter:draftFiles.find(f=>f.name===project.entry).source,task,hint,...(cases?{caseColumns:lesson.caseColumns,cases:lesson.cases,caseInstructions:"Edit COUNT and the starting counter in your complete draft; compare the actual shared bytes and atomic or LR/SC events. For increment 3, COUNT 5 and initial 0, expect 30."}:{})};
+   };
+   await makeDraft("repair",lesson.projects.scaffold,"Your independent repair","Complete the visible TODO in the separate full scaffold using AMOADD or LR/SC. Preserve initialization, loop, waits and inspect_result. Explain why ordering alone is not indivisibility.","Compare actual operations and result; no source-pattern grading.",true);
+   await makeDraft("atomic-reference",lesson.projects.atomicReference,"Separate AMOADD reference","After your own completed repair attempt, compare the complete separate AMOADD program and actual returned old values and shared RAM.","The destination is the old value.",true);
+   await makeDraft("lr-reference",lesson.projects.lrReference,"Separate LR/SC reference","After your own completed repair attempt, compare this complete LR/SC program, actual SC status, retry and shared RAM.","Nonzero SC status means retry with a fresh LR.",true);
+   lesson.experiment={task:"Run this complete deliberate lost-update example. Then open the separate independent repair draft below. Compare actual result and atomic or LR/SC evidence, not source spelling; use the fresh inputs and export complete current source and linker.",hint:"Ordering does not make load/add/store one operation."};
+  }
   if(id==="reservation-retry")lesson.experiment={task:"Edit COUNT and the starting counter. Compare actual LR reads, SC status and RAM before/after; Step the selected hart or Run to result. A nonzero SC status means retry with a fresh LR.",hint:"Do not infer a retry count from final RAM. The separate diagnostic and additional target scope are not part of this bounded reference."};
-  lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
+  if(id!=="shared-counter-repair")lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
   localChapterTen.push(lesson);await mkdir(dir,{recursive:true});await writeFile(marker,"#106 local ordinary two-hart reference\n");
  }else{
   const old=await readFile(marker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
