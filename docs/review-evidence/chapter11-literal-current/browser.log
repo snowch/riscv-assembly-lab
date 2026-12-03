@@ -1,0 +1,31 @@
+
+Running 2 tests using 1 worker
+
+(node:1736705) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1736705) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+LITERAL_GEOMETRY ascii {"w":360,"h":800,"overflow":0,"values":[{"top":519.96875,"bottom":559.96875,"left":23,"right":123.765625},{"top":683.890625,"bottom":702.890625,"left":28.59375,"right":172.78125},{"top":713.671875,"bottom":732.671875,"left":39.234375,"right":310.6875},{"top":741.5625,"bottom":757.5625,"left":39.234375,"right":204.390625},{"top":770.34375,"bottom":789.34375,"left":28.59375,"right":145.921875}]}
+LITERAL_ASCII 41 5a 30 39 21 0a 99 6 b56faaa5099253cf07623204e33a301faadb0960d35e586f7db42405e89ef2d0
+LITERAL_GEOMETRY stack {"w":360,"h":800,"overflow":0,"values":[{"top":472.375,"bottom":512.375,"left":23,"right":123.765625},{"top":636.296875,"bottom":655.296875,"left":28.59375,"right":259.5625},{"top":666.078125,"bottom":685.078125,"left":39.234375,"right":249.296875},{"top":693.96875,"bottom":709.96875,"left":39.234375,"right":326.078125},{"top":717.8125,"bottom":733.8125,"left":39.234375,"right":65.3125},{"top":746.59375,"bottom":765.59375,"left":28.59375,"right":309.46875},{"top":770.4375,"bottom":789.4375,"left":28.59375,"right":67.75}]}
+LITERAL_STACK 0x0000000000000063 7 0 fe138cc7845a059e415072cf09dc9306f28bfd1c5978adeb3e67da9a38c55f19
+LITERAL_GEOMETRY process {"w":360,"h":800,"overflow":0,"values":[{"top":519.375,"bottom":559.375,"left":23,"right":123.765625},{"top":683.296875,"bottom":702.296875,"left":28.59375,"right":313.71875},{"top":713.078125,"bottom":732.078125,"left":39.234375,"right":124.40625},{"top":740.96875,"bottom":756.96875,"left":39.234375,"right":134.859375},{"top":769.75,"bottom":788.75,"left":28.59375,"right":233.515625}]}
+LITERAL_PROCESS s2 5 · s3 5 · equal positive values inspect_result · PC 0x000000000001005c · s0 17 · s1 29 · s2 5 · s3 5 ea6a9364b23a1cbc5d0307580bc69e0bda1d361abca5e5be258a71b509c9d7de
+LITERAL_GEOMETRY write {"w":360,"h":800,"overflow":0,"values":[{"top":519.578125,"bottom":559.578125,"left":23,"right":123.765625},{"top":683.5,"bottom":702.5,"left":28.59375,"right":234.53125},{"top":713.28125,"bottom":732.28125,"left":39.234375,"right":191.734375},{"top":741.171875,"bottom":757.171875,"left":39.234375,"right":204.390625},{"top":769.953125,"bottom":788.953125,"left":28.59375,"right":145.921875}]}
+LITERAL_ECALL Actual a0 3 Actual s0 99 7538c651240ed99081b4632ae1829136e079c0f071e892afb68b3d670993ae12
+  ✓  1 [desktop] › tests/browser/chapter11-literal-registers.spec.js:9:1 › Chapter XI current edited checkpoints label literal registers, not inferred service results (25.2s)
+(node:1738913) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1738913) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+LITERAL_GEOMETRY ascii {"w":360,"h":800,"overflow":0,"values":[{"top":519.96875,"bottom":559.96875,"left":23,"right":123.765625},{"top":683.890625,"bottom":702.890625,"left":28.59375,"right":172.78125},{"top":713.671875,"bottom":732.671875,"left":39.234375,"right":310.6875},{"top":741.5625,"bottom":757.5625,"left":39.234375,"right":204.390625},{"top":770.34375,"bottom":789.34375,"left":28.59375,"right":145.921875}]}
+LITERAL_ASCII 41 5a 30 39 21 0a 99 6 b56faaa5099253cf07623204e33a301faadb0960d35e586f7db42405e89ef2d0
+LITERAL_GEOMETRY stack {"w":360,"h":800,"overflow":0,"values":[{"top":472.375,"bottom":512.375,"left":23,"right":123.765625},{"top":636.296875,"bottom":655.296875,"left":28.59375,"right":259.5625},{"top":666.078125,"bottom":685.078125,"left":39.234375,"right":249.296875},{"top":693.96875,"bottom":709.96875,"left":39.234375,"right":326.078125},{"top":717.8125,"bottom":733.8125,"left":39.234375,"right":65.3125},{"top":746.59375,"bottom":765.59375,"left":28.59375,"right":309.46875},{"top":770.4375,"bottom":789.4375,"left":28.59375,"right":67.75}]}
+LITERAL_STACK 0x0000000000000063 7 0 fe138cc7845a059e415072cf09dc9306f28bfd1c5978adeb3e67da9a38c55f19
+LITERAL_GEOMETRY process {"w":360,"h":800,"overflow":0,"values":[{"top":519.375,"bottom":559.375,"left":23,"right":123.765625},{"top":683.296875,"bottom":702.296875,"left":28.59375,"right":313.71875},{"top":713.078125,"bottom":732.078125,"left":39.234375,"right":124.40625},{"top":740.96875,"bottom":756.96875,"left":39.234375,"right":134.859375},{"top":769.75,"bottom":788.75,"left":28.59375,"right":233.515625}]}
+LITERAL_PROCESS s2 5 · s3 5 · equal positive values inspect_result · PC 0x000000000001005c · s0 17 · s1 29 · s2 5 · s3 5 ea6a9364b23a1cbc5d0307580bc69e0bda1d361abca5e5be258a71b509c9d7de
+LITERAL_GEOMETRY write {"w":360,"h":800,"overflow":0,"values":[{"top":519.578125,"bottom":559.578125,"left":23,"right":123.765625},{"top":683.5,"bottom":702.5,"left":28.59375,"right":234.53125},{"top":713.28125,"bottom":732.28125,"left":39.234375,"right":191.734375},{"top":741.171875,"bottom":757.171875,"left":39.234375,"right":204.390625},{"top":769.953125,"bottom":788.953125,"left":28.59375,"right":145.921875}]}
+LITERAL_ECALL Actual a0 3 Actual s0 99 7538c651240ed99081b4632ae1829136e079c0f071e892afb68b3d670993ae12
+  ✓  2 [phone] › tests/browser/chapter11-literal-registers.spec.js:9:1 › Chapter XI current edited checkpoints label literal registers, not inferred service results (25.2s)
+
+  2 passed (52.4s)

@@ -1,0 +1,26 @@
+✔ 11.9 actual linked output symbol and mapped 32-byte extent for ordinary complete inputs (237.019671ms)
+✔ 11.9 bounded sample stays current only at matching actual checkpoint, address and run/pause (1.051435ms)
+✔ privilege-csr authored source, explicit gate and actual assembled complete source (117.425578ms)
+✔ elf-load-stack authored source, explicit gate and actual assembled complete source (73.056581ms)
+✔ ecall-write authored source, explicit gate and actual assembled complete source (38.345075ms)
+✔ exceptions-interrupts authored source, explicit gate and actual assembled complete source (35.160776ms)
+✔ timer-context-switch authored source, explicit gate and actual assembled complete source (33.989439ms)
+✔ sv39-page-walk authored source, explicit gate and actual assembled complete source (1.561248ms)
+✔ guard-page-fault authored source, explicit gate and actual assembled complete source (24.695584ms)
+✔ tlb-sfence authored source, explicit gate and actual assembled complete source (24.714837ms)
+✔ ascii-uppercase authored source, explicit gate and actual assembled complete source (73.47199ms)
+✔ 11.9 authored integration specifies actual byte and count co-primary results (2.650554ms)
+✔ ordinary 11.3 linked actual four-byte ECALL and exact distinct checkpoints (5.795969ms)
+✔ ordinary user write observations distinguish actual pre-call arguments, step return and saved result (0.513519ms)
+✔ 11.2 selected program binds exact linked entry and eight-byte marker (2.96873ms)
+✔ 11.2 current entry and result observations separate linked declarations from actual samples (0.618555ms)
+✔ ordinary 11.5 distinct actual linked user checkpoints (2.342724ms)
+✔ ordinary parent/child checkpoint history is current and not inferred on normal Run (0.716599ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 590.961902
