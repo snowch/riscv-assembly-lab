@@ -171,3 +171,7 @@ Current standalone Playground C function functionality retains an explicit
 independent example, without a link or alias to the retired lesson.
 Exact candidate tests, independent integrated acceptance, guarded merge and actual
 published smoke remain mandatory; no final acceptance is claimed here.
+
+### Chapter VI integration (#93)
+
+6.1/6.2 reference accepted in 7359768322; integrate all eight VI units in one candidate on accepted #131 main. Shared artifact shell keeps exact current source/options and real build/run observations. Legacy elf-entry and c-loops remain pending independent objective disposition, not compatibility redirects. Exact integrated CI, independent review, guarded merge and published smoke remain mandatory.

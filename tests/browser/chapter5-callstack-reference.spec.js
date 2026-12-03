@@ -176,6 +176,7 @@ test("normal call result missing or duplicate label clears current observations 
  await expect(p.locator("#callstack-detail")).toBeHidden();await expect(p.locator("#diagnostic-lines")).toContainText("No unique linked inspect_result");
  await fillSource(p,edited.replace("inspect_result:","inspect_result:\ninspect_result:"));await p.locator("#run").click();
  await expect(p.locator("#state-badge")).toHaveText("Error",{timeout:45000});await expect(summary(p)).toBeHidden();
+ await expect(p.locator("#diagnostic-lines")).toContainText("More than one direct source definition");
  await fillSource(p,edited);if(await p.locator("#workspace-tools-toggle").getAttribute("aria-expanded")==="true")await p.locator("#workspace-tools-toggle").click();
  await directResult(p,11);await p.locator("#stop").click();await expect(p.locator("#state-badge")).toHaveText("Stopped");await expect(summary(p)).toBeHidden();
  await directResult(p,11);await p.locator("#continue").click();await expect(p.locator("#state-badge")).toHaveText("Finished",{timeout:45000});

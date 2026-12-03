@@ -140,3 +140,21 @@ verified current main, after exact manifest verification/retention;
 main-only deployment requires successful packaging and a fresh remote
 main check. No PR/feature dispatch can deploy. Independent exact-head
 review/merge and published smoke remain mandatory.
+
+## Shared explicit project capability (#129)
+
+Chapter V is the accepted common editor/controller/worker/backend. For VI
+extension use the same named file picker and complete visible .ld input,
+typed RV64GC/LP64D relaxation options, full current file/options identity,
+real object/ELF metadata and exact archive. Distinguish assembled ET_REL
+(no linked executable), linked ELF (no CPU observation), and actual current
+runtime checkpoint. A secondary build-only action may retain a private,
+same-session object capture for exact relinking; source or assembler-option
+changes invalidate it, and a linker-only option edit explicitly invalidates
+the previous linked result. Never infer source mapping from an object
+offset. C owns target qualification; A owns common project API/editor and
+catalogue; B owns authored chapter adapters. Local novel artifact reference
+review for 6.1/6.2 was independently accepted at 45c33f2 (7359768322); wider VI may reuse this pattern, subject to integrated exact-head review. No alternate editor,
+hidden linker, unqualified targets, or waiver of exact integrated CI.
+
+Build evidence for VI 6.8 is a separate current-fingerprint archive of actual captured object bytes, ELF, visible source/options, invocations and loaded tool hashes; source ZIP remains the only importable project. No binary is substituted into current execution.

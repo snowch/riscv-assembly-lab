@@ -1,0 +1,22 @@
+✔ 6.1/6.2 shared project build-only captures actual ET_REL identity and named references (3133.912602ms)
+✔ 6.4 shared relink uses one exact object capture, explicit options, real widths and return PC (4620.746204ms)
+✔ 6.6 shared visible linker script, exact two-file input and actual segments/memory (4653.902851ms)
+✔ 6.7 shared actual mixed C and assembly objects with explicit script (2290.785059ms)
+✔ 6.3 actual relocation records, linked pair and byte-identical explicit replay (2217.508684ms)
+✔ project snapshot validation refuses absent entry, duplicate object names and unknown path (1.464782ms)
+✔ actual explicit separate object build and linked result interop-asm-calls-c (2437.699129ms)
+✔ actual explicit separate object build and linked result interop-c-calls-asm (2486.003901ms)
+✔ explicit fresh C edit changes actual result, absent named symbol fails linking (2300.299185ms)
+✔ exact source ZIP roundtrip and invalid archive rejection (4.605902ms)
+✔ explicit source/linker/options archive round trip preserves every byte and typed setting (3.122752ms)
+✔ fixed V archives retain exact original source-only contract (0.581679ms)
+✔ archive options must match visible project identity and exact supported profile (0.886539ms)
+✔ only real named tool file/line diagnostics provide editor focus (0.376245ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24531.394626

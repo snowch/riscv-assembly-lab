@@ -1,0 +1,12 @@
+✔ direct result-label definitions are distinct from assembler-collapsed linked symbols (109.597531ms)
+✔ line breakpoints resolve exact emitted instructions and repeated loop hits advance on the CPU (2812.162176ms)
+✔ memory watches and stack slots read actual bytes and mark inaccessible addresses (2603.478183ms)
+✔ adjacent breakpoints and the final checkpoint never skip an instruction boundary (2527.785616ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8210.431409
