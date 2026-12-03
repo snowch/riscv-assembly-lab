@@ -490,6 +490,9 @@ for(const [index,[id,mode]] of fpModes.entries()){
       lesson.chapterDrafts.reference.caseInstructions="After your own attempt, edit the three explicit .dword values in the complete source and compare the actual ft3, flags and observed parameter bytes.";
       lesson.chapterDrafts.reference.hint="FMADD.D rounds once.";
     }
+    // Explicit project composition omits the compact before-copy and uses
+    // the existing explanation section; retain every approved paragraph there.
+    lesson.explanation=[...lesson.before,...(lesson.explanation??[])];
    }
   }
   chapterEight.push(lesson);
