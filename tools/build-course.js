@@ -1,4 +1,4 @@
-import { mixedWidthMarkup } from "../site/course/mixed-width-observation.js";
+import { mixedWidthMarkup, mixedWidthIntroMarkup } from "../site/course/mixed-width-observation.js";
 import { pipelineMarkup, purePerformanceMarkup, tracePerformanceMarkup, traceCaptureMarkup } from "./performance-reference-markup.js";
 import { trapReferenceMarkup } from "../site/course/trap-reference.js";
 import { baremetalReferenceMarkup } from "../site/course/baremetal-reference.js";
@@ -822,13 +822,13 @@ for(const lesson of localChapterNine){
   liveSummary:liveStepSummaryMarkup("mixed-width"),overview:mixedWidthMarkup()});
  const body=`<div class="course-layout"><main id="main" class="machine-lesson">${courseNavigation.navigation(lesson.id)}
  <div class="intro"><h1>${escape(lesson.title)}</h1></div>
- <p class="reference-first-action">Start debugging. Step 3 times; compare PC, bytes and t0.</p>
- ${actual}<details class="explanation"><summary>Program and pause choices</summary>${chapterSourceControls(lesson)}</details>
- <section class="next-step"><div><h2>Edit and compare</h2><p>${inline(lesson.firstObservation)}</p>
+ ${mixedWidthIntroMarkup()}
+ ${actual}${chapterSourceControls(lesson)}
+ <section class="next-step"><div><h2>Edit and compare</h2>${paragraphs(lesson.before.slice(1))}<p>${inline(lesson.firstObservation)}</p>
  <p>Change the three immediate inputs in the complete program and repeat the actual steps. Compare these expected readings.</p>
  ${caseTable(lesson.caseColumns,lesson.cases,"Fresh inputs and expected t0")}
  ${numberPracticeMarkup(lesson)}<p><a href="#workbench">Return to the workbench</a></p></div></section>
- <details class="explanation"><summary>Instruction boundaries</summary>${paragraphs(lesson.before)}<p>Use the linked listing's address check to confirm an instruction start. The check does not change CPU state.</p></details>
+ <details class="explanation"><summary>Instruction boundaries</summary>${paragraphs(lesson.before.slice(0,1))}<p>${inline(lesson.experiment.hint)}</p></details>
  ${programResourcesMarkup(lesson)}<details id="lesson-references" class="explanation resource-row"><summary>References</summary><ul>${lesson.referenceVersions.map(r=>`<li><a href="${escape(r.url)}">${escape(r.title)}</a></li>`).join("")}</ul></details></section>
  <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${courseNavigation.adjacent(lesson.id)}</main></div>`;
  await writeFile(new URL("index.html",mixedDir),document(lesson.title,body,{composition:true,script:"../../course/lesson.js",

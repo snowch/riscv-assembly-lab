@@ -11,6 +11,18 @@
    visible source lines; the complete source remains expanded and editable. */
 @media(max-width:420px){
  .reference-workbench:has(.mixed-width-observation) .workspace .editor:not(.expanded) {
-   max-height:340px;
+   max-height:300px;
  }
+}
+#mixed-width-window table {width:100%;table-layout:fixed;border-collapse:collapse;font-family:monospace;font-size:.82rem;}
+#mixed-width-window :is(th,td) {padding:5px 4px;text-align:left;border-block-end:1px solid var(--border);overflow-wrap:anywhere;}
+#mixed-width-window th:first-child {width:28%;}
+#mixed-width-window th:nth-child(2) {width:18%;}
+#mixed-width-window tr[aria-current=step] {background:var(--notice);font-weight:700;}
+#mixed-width-window tr[data-last=true] td:first-child {border-inline-start:3px solid var(--accent);}
+.mixed-width-row-marker {display:block;font:600 .71rem/1.3 sans-serif;}
+.mixed-width-boundary-note {font-size:.78rem;}
+#mixed-width-window-note:empty {display:none;}
+@media(max-width:420px){
+ .mixed-width-intro {font-size:.9rem;line-height:1.35;}
 }

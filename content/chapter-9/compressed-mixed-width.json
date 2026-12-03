@@ -7,7 +7,9 @@
   "language": "asm",
   "foldSource": true,
   "before": [
-    "With C enabled an instruction may occupy two or four bytes; PC advances by the actual instruction length when execution falls through. A four-byte instruction can begin at a two-byte boundary. The assembler may also compress suitable instructions when permitted."
+    "With C enabled an instruction may occupy two or four bytes. For these sequential instructions, the PC advances by the actual linked length; a four-byte instruction can begin at a two-byte boundary.",
+    "`.option rvc` permits compressed encodings; `.option norvc` disables them. They are assembler controls, not instructions executed by the CPU. `c.li` loads a small signed immediate into a register; `c.addi` adds a small signed immediate to its register.",
+    "The linked sequential boundary is calculated from instruction width. It is not a prediction of taken control flow."
   ],
   "references": [
     "integer",
@@ -29,22 +31,23 @@
     "t0"
   ],
   "result": "t0",
-  "firstRun": "Start actual stepping at linked base A; inspect actual linked bytes/length and actual selected PC.",
-  "firstObservation": "A→A+2→A+6→A+8; t0 7→12→10.",
+  "firstRun": "Predict how far the PC advances in each of the three steps; compare the actual NEXT and LAST rows, linked bytes and t0.",
+  "firstObservation": "A\u2192A+2\u2192A+6\u2192A+8; t0 7\u219212\u219210.",
   "experiment": {
-    "task": "Edit fresh inputs, then repair invalid C.LI immediate32 with a full-width ADDI. Check actual offsets 4/4/2 and result35.",
-    "hint": "Reject interior halfword A+4 as source breakpoint; do not claim it is a universally illegal CPU target."
+    "task": "Edit the three inputs, then repair the c.li immediate 32 with a normal full-width ADDI. Compare actual linked 4/4/2-byte widths and t0 = 35.",
+    "hint": "The address check is listing-only: inspect a current linked instruction start. It does not set a breakpoint or execute an address."
   },
   "chapterDrafts": {
     "exercise": {
-      "title": "Invalid immediate diagnostic",
+      "title": "Repair the immediate",
       "sourceFile": "compressed-mixed-width-exercise.s",
-      "task": "Repair with full-width ADDI; build and compare actual boundaries."
+      "task": "Replace c.li t0,32 with a full-width ADDI using .option norvc, then Start debugging and compare actual linked widths 4/4/2 and t0 = 35. Use the listing-only address check; it does not set a breakpoint.",
+      "hint": "Use the listing-only address check to confirm the current instruction starts. It does not set a breakpoint."
     },
     "repair": {
       "title": "Deliberate repaired reference",
       "sourceFile": "compressed-mixed-width-repair.s",
-      "task": "Inspect after repair attempt."
+      "task": "Compare the deliberate full-width repaired reference with your own current edits. The listing-only check does not change CPU state."
     }
   },
   "track": "required-browser",

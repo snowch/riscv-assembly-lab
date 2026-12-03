@@ -12,6 +12,21 @@ export function linkedRows(build) {
       line: row.sourceLine == null ? null : row.sourceLine - build.lineOffset }];
   });
 }
+// The three teaching instructions remain together when the linked program has
+// exactly three instructions before its actual result checkpoint. Other edits
+// get a bounded window around the current/previous actual instruction instead.
+export function linkedWindow(rows, current, previous, checkpoint) {
+  const at = rows.findIndex(row=>row.address===current);
+  const before = rows.findIndex(row=>row.address===checkpoint);
+  if(before===3 && at>=0 && at<=before) return rows.slice(0,before);
+  if(at<0) return [];
+  const last = rows.findIndex(row=>row.address===previous);
+  const start = Math.max(0,Math.min(rows.length-3,last===at-1?at-1:at));
+  return rows.slice(start,start+3);
+}
+export function mixedWidthIntroMarkup() {
+  return `<p class="reference-first-action mixed-width-intro">Compressed instructions occupy 2 bytes; ordinary instructions here occupy 4. Predict how far the PC advances in each of these three steps. Start debugging; Step 3 times.</p>`;
+}
 export function selectionMessage(rows, input) {
   if (!/^0x[0-9a-f]+$/i.test(input.trim())) return "Enter a hexadecimal linked address (0x…).";
   const address = BigInt(input.trim());
@@ -24,9 +39,14 @@ export function mixedWidthMarkup() {
   return `<section id="number-observation" class="number-observation mixed-width-observation" aria-labelledby="mixed-width-heading">
   <h2 id="mixed-width-heading">Actual linked instructions</h2>
   <p id="mixed-width-status" role="status">Start debugging to inspect this program.</p>
+  <div id="mixed-width-window" hidden>
+    <table aria-label="Current linked instruction comparison"><thead><tr><th scope="col">Address</th><th scope="col">Bytes</th><th scope="col">Linked instruction</th></tr></thead><tbody id="mixed-width-window-rows"></tbody></table>
+    <p id="mixed-width-window-note"></p>
+    <p class="mixed-width-boundary-note">Sequential boundary uses linked width, not a prediction of taken control flow.</p>
+  </div>
   <details id="mixed-width-details" hidden><summary>Linked bytes and source lines</summary>
   <ol id="mixed-width-rows" aria-label="Current linked instructions"></ol>
-  <label for="mixed-width-address">Check a linked instruction start (hexadecimal)</label>
+  <label for="mixed-width-address">Listing-only check of a linked instruction start (hexadecimal)</label>
   <input id="mixed-width-address" autocomplete="off" spellcheck="false" maxlength="18">
   <p id="mixed-width-selection" role="status">This checks the linked listing only; it does not execute or set the PC.</p>
   </details></section>`;
@@ -35,11 +55,12 @@ export function mountMixedWidth(root, lesson) {
   const $ = id => root.querySelector("#"+id);
   const status = $("mixed-width-status"), details = $("mixed-width-details"),
     listing = $("mixed-width-rows"), input = $("mixed-width-address"),
-    selection = $("mixed-width-selection");
+    selection = $("mixed-width-selection"), window=$("mixed-width-window"),
+    windowRows=$("mixed-width-window-rows"), windowNote=$("mixed-width-window-note");
   let build = null, rows = [], previous = null, last = null;
   const clear = () => {
     build=null; rows=[]; previous=last=null; details.hidden=true;
-    listing.replaceChildren(); input.value="";
+    listing.replaceChildren(); windowRows.replaceChildren(); window.hidden=true; windowNote.textContent=""; input.value="";
     selection.textContent="This checks the linked listing only; it does not execute or set the PC.";
     renderLiveStepSummary();
   };
@@ -67,6 +88,7 @@ export function mountMixedWidth(root, lesson) {
     details.hidden=!rows.length;
     if(!view.paused || view.busy || view.pc==null || view.pauseId==null || view.state?.registers?.t0==null){
       for(const li of listing.children) li.removeAttribute("aria-current");
+      window.hidden=true; windowRows.replaceChildren(); windowNote.textContent="";
       status.textContent="Linked listing available; no current paused reading.";
       renderLiveStepSummary(); return;
     }
@@ -83,12 +105,32 @@ export function mountMixedWidth(root, lesson) {
       else li.removeAttribute("aria-current");
     }
     const checkpoint=build.symbols?.find(s=>s.name==="inspect_result");
-    const atResult=checkpoint && BigInt(checkpoint.address)===pc;
+    const checkpointPC=checkpoint?BigInt(checkpoint.address):null;
+    const atResult=checkpointPC===pc;
+    const shown=linkedWindow(rows,pc,last?.pc,checkpointPC);
+    window.hidden=!shown.length;
+    windowRows.replaceChildren(...shown.map(linked=>{
+      const tr=document.createElement("tr");
+      tr.dataset.address=hex(linked.address);
+      const isNext=linked.address===pc,isLast=linked.address===last?.pc;
+      if(isNext)tr.setAttribute("aria-current","step");
+      if(isLast)tr.dataset.last="true";
+      for(const value of [hex(linked.address),String(linked.width),linked.text.trim()]){
+        const cell=document.createElement("td");cell.textContent=value;tr.append(cell);
+      }
+      if(isNext||isLast){
+        const marker=document.createElement("span");marker.className="mixed-width-row-marker";
+        marker.textContent=isNext?"NEXT":"LAST";tr.lastElementChild.append(marker);
+      }
+      return tr;
+    }));
+    windowNote.textContent=shown.some(linked=>linked.address===pc)?"":atResult?"NEXT is the linked result checkpoint, after these rows.":"NEXT is outside this comparison.";
+
     status.textContent="Actual pause · PC "+hex(pc)+" · t0 = "+t0;
     renderLiveStepSummary({
-      current: "PC "+hex(pc)+(row?" · "+row.text.trim()+" · "+row.width+" bytes · "+row.bytes:" · linked row unavailable"),
+      current: "NEXT PC "+hex(pc)+(row?" · "+row.text.trim()+" · "+row.width+" bytes · "+row.bytes:" · linked row unavailable"),
       inputs: row?(row.line>0?"Source line "+row.line+" · ":"")+"Sequential boundary "+hex(pc+BigInt(row.width)):"",
-      last: last?"Executed "+(last.row?.text.trim()??"linked instruction")+" · "+hex(last.pc)+" → "+hex(pc):"",
+      last: last?"LAST "+(last.row?last.row.text.trim()+" · "+last.row.width+" bytes · "+last.row.bytes:"linked row unavailable")+" · "+hex(last.pc)+" → "+hex(pc):"",
       destination: "Actual t0 = "+t0+(atResult?" · result checkpoint":""),
       interpretation: atResult?"Continue finishes the program.":"Step observes one actual instruction."
     });
