@@ -1,0 +1,36 @@
+
+Running 2 tests using 1 worker
+
+(node:1499920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:1499920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/2] [desktop] › tests/browser/published-vii-pure.spec.js:100:1 › 7.8 canonical write policy distinguishes dirty eviction, bypass, allocation and no final flush
+[desktop] › tests/browser/published-vii-pure.spec.js:100:1 › 7.8 canonical write policy distinguishes dirty eviction, bypass, allocation and no final flush
+VII_PUBLISHED {"commit":"dc9ec80ba99a2899e52d07faa987cc7ee5fc3651","id":"5137eab019b251cd61c29302e2ba6969323f49b191d45cfbf61b13b0aaacffe5","files":411}
+
+CHAPTER7_PURE_GEOMETRY {"label":"write-dirty-eviction","viewport":[1440,1000],"overflow":0,"boxes":[{"id":"model-next","top":358.4375,"bottom":407.171875,"width":67.953125},{"id":"write-hit","top":439.25,"bottom":462.1875,"width":169.21875},{"id":"write-eviction","top":497.8125,"bottom":520.75,"width":355.71875},{"id":"write-writes","top":439.25,"bottom":462.1875,"width":169.21875}]}
+
+(node:1500098) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:1500098) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[2/2] [phone] › tests/browser/published-vii-pure.spec.js:100:1 › 7.8 canonical write policy distinguishes dirty eviction, bypass, allocation and no final flush
+[phone] › tests/browser/published-vii-pure.spec.js:100:1 › 7.8 canonical write policy distinguishes dirty eviction, bypass, allocation and no final flush
+VII_PUBLISHED {"commit":"dc9ec80ba99a2899e52d07faa987cc7ee5fc3651","id":"5137eab019b251cd61c29302e2ba6969323f49b191d45cfbf61b13b0aaacffe5","files":411}
+
+CHAPTER7_PURE_GEOMETRY {"label":"write-dirty-eviction","viewport":[360,800],"overflow":0,"boxes":[{"id":"model-next","top":604.125,"bottom":648.125,"width":57.765625},{"id":"write-hit","top":677.75,"bottom":698.390625,"width":60.75},{"id":"write-eviction","top":729.015625,"bottom":770.296875,"width":135.40625},{"id":"write-writes","top":677.75,"bottom":698.390625,"width":60.765625}]}
+
+CHAPTER7_PURE_GEOMETRY {"label":"write-dirty-eviction-other-theme","viewport":[360,800],"overflow":0,"boxes":[{"id":"model-next","top":604.125,"bottom":648.125,"width":57.765625},{"id":"write-hit","top":677.75,"bottom":698.390625,"width":60.75},{"id":"write-eviction","top":729.015625,"bottom":770.296875,"width":135.40625},{"id":"write-writes","top":677.75,"bottom":698.390625,"width":60.765625}]}
+
+CHAPTER7_PURE_GEOMETRY {"label":"write-bypass-other-theme","viewport":[360,800],"overflow":0,"boxes":[{"id":"model-next","top":604.125,"bottom":648.125,"width":57.765625},{"id":"write-hit","top":677.75,"bottom":719.03125,"width":60.75},{"id":"write-fills","top":677.75,"bottom":698.390625,"width":60.75},{"id":"write-writes","top":677.75,"bottom":698.390625,"width":60.765625}]}
+
+  2 passed (8.8s)

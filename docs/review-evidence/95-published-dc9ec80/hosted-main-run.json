@@ -1,0 +1,79 @@
+{
+  "id": 47045071853,
+  "name": "Check and deploy RISC-V Assembly Lab",
+  "status": "completed",
+  "conclusion": "success",
+  "run_number": 359,
+  "jobs_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/runs/47045071853/jobs",
+  "logs_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/runs/47045071853/logs",
+  "workflow_id": 419068398,
+  "headSha": "dc9ec80ba99a2899e52d07faa987cc7ee5fc3651",
+  "jobs": [
+    {
+      "id": 144042699838,
+      "name": "Independent QEMU and reference checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144042700045,
+      "name": "Node and native background protocol",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144042700069,
+      "name": "Complete lesson and challenge corpus",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144042700092,
+      "name": "Deterministic build and full browser inventory",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144042917819,
+      "name": "Browser shard 4/4",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144042917824,
+      "name": "Browser shard 1/4",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144042917864,
+      "name": "Browser shard 3/4",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144042917886,
+      "name": "Browser shard 2/4",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144061220569,
+      "name": "check",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144061365159,
+      "name": "Package exact tested main release",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144061593198,
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}

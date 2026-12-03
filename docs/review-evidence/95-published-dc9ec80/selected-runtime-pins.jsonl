@@ -1,0 +1,5 @@
+{"path": "site/vendor/runtime/riscv_emu_rust_wasm.js", "expectedSha256": "503ab01a18c755bfb7798c4fb355ae533706737f0cfa2d59e05a1cd78b291583", "match": true}
+{"path": "site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm", "expectedSha256": "01759512e75181040300b1980d32f9cdac7f65d59a3da24bb550a128cb219ec1", "match": true}
+{"path": "site/images/kernel", "expectedSha256": "9b9e5becd8bb83a2a0946fb1596cbe6b13183c227e3a54c04f52f80900de05e4", "match": true}
+{"path": "site/images/boot-checkpoint.bin", "expectedSha256": "262630ac50ceb1c0d7dd720000ac03d2bede0c122420fec3f11d94ae54d9196a", "match": true}
+{"path": "site/images/boot-checkpoint.json", "expectedSha256": "170e294c937d1fccbc6d13a125e1148310921cec42b47a84ffe3d738422baa4f", "match": true}

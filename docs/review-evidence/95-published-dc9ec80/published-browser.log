@@ -1,0 +1,105 @@
+
+Running 8 tests using 1 worker
+
+(node:1499058) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:1499058) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/8] [desktop] › tests/browser/published-vii-actual.spec.js:126:1 › 7.1 current actual count and assumed clock model, stale clearance and fresh inputs
+[desktop] › tests/browser/published-vii-actual.spec.js:126:1 › 7.1 current actual count and assumed clock model, stale clearance and fresh inputs
+VII_PUBLISHED {"commit":"dc9ec80ba99a2899e52d07faa987cc7ee5fc3651","id":"5137eab019b251cd61c29302e2ba6969323f49b191d45cfbf61b13b0aaacffe5","files":411}
+
+VII_INITIAL {"id":"clock-latency-throughput","width":1440,"documentWidth":1440,"overflow":0,"height":1000,"gap":0,"primaryBottom":666.546875}
+
+VII_CLOCK_CURRENT {"theme":"light","viewport":[1440,1000],"documentWidth":1440,"overflow":0,"boxes":[{"id":"model-next","top":783.484375,"bottom":832.21875,"width":67.953125},{"id":"clock-cycles","top":864.296875,"bottom":887.234375,"width":181.96875},{"id":"clock-ns","top":864.296875,"bottom":887.234375,"width":181.96875},{"id":"clock-ipc","top":864.296875,"bottom":887.234375,"width":181.96875},{"id":"clock-gips","top":864.296875,"bottom":887.234375,"width":181.96875}]}
+
+VII_GEOMETRY {"name":"clock","width":1440,"height":1000,"overflow":0,"gap":0,"actionY":-706.453125,"actionBottom":-601.171875}
+
+VII_PUBLISHED_CLOCK {"project":"desktop","actualEditedT2":10,"actualSteps":4,"modelFor20":30,"modelNsFor20":15}
+
+[2/8] [desktop] › tests/browser/published-vii-actual.spec.js:148:1 › 7.11 repaired complete editable source, genuine trace and additive model
+[desktop] › tests/browser/published-vii-actual.spec.js:148:1 › 7.11 repaired complete editable source, genuine trace and additive model
+VII_PUBLISHED {"commit":"dc9ec80ba99a2899e52d07faa987cc7ee5fc3651","id":"5137eab019b251cd61c29302e2ba6969323f49b191d45cfbf61b13b0aaacffe5","files":411}
+
+VII_INITIAL {"id":"integrated-performance-comparison","width":1440,"documentWidth":1440,"overflow":0,"height":1000,"gap":0,"primaryBottom":709.390625}
+
+VII_PUBLISHED_ROWS {"addresses":["0x11000","0x11008","0x11010","0x11018"],"offsets":[0,8,16,24],"branches":"TTTN","rows":["0x10014 → 0x10018 · ld\tt3,0(t0) · load address 0x11000 · observed bytes 01 00 00 00 00 00 00 00","0x10018 → 0x1001c · add\tt2,t2,t3","0x1001c → 0x10020 · add\tt0,t0,t4","0x10020 → 0x10024 · addi\tt1,t1,-1","0x10024 → 0x10014 · bne\tt1,zero,10014 <loop> · actual taken · linked target 0x10014 · fall-through 0x10028","0x10014 → 0x10018 · ld\tt3,0(t0) · load address 0x11008 · observed bytes 02 00 00 00 00 00 00 00","0x10018 → 0x1001c · add\tt2,t2,t3","0x1001c → 0x10020 · add\tt0,t0,t4","0x10020 → 0x10024 · addi\tt1,t1,-1","0x10024 → 0x10014 · bne\tt1,zero,10014 <loop> · actual taken · linked target 0x10014 · fall-through 0x10028","0x10014 → 0x10018 · ld\tt3,0(t0) · load address 0x11010 · observed bytes 03 00 00 00 00 00 00 00","0x10018 → 0x1001c · add\tt2,t2,t3","0x1001c → 0x10020 · add\tt0,t0,t4","0x10020 → 0x10024 · addi\tt1,t1,-1","0x10024 → 0x10014 · bne\tt1,zero,10014 <loop> · actual taken · linked target 0x10014 · fall-through 0x10028","0x10014 → 0x10018 · ld\tt3,0(t0) · load address 0x11018 · observed bytes 04 00 00 00 00 00 00 00","0x10018 → 0x1001c · add\tt2,t2,t3","0x1001c → 0x10020 · add\tt0,t0,t4","0x10020 → 0x10024 · addi\tt1,t1,-1","0x10024 → 0x10028 · bne\tt1,zero,10014 <loop> · actual not taken · linked target 0x10014 · fall-through 0x10028"]}
+
+VII_PUBLISHED_CAPSTONE {"project":"desktop","sourceHash":"2ea4dff31148bbd2ae255be74db440cc8fe1e83c8f86ad57c9a6fc475f082023","sum":10,"count":20,"offsets":[0,8,16,24],"branches":"TTTN"}
+
+VII_GEOMETRY {"name":"estimate","width":1440,"height":1000,"overflow":0,"gap":0,"actionY":-1482.609375,"actionBottom":-1377.328125}
+
+VII_PUBLISHED_ESTIMATE {"project":"desktop","actualSum":10,"conceptualTotals":[44,56,66],"currentModel":"66"}
+
+[3/8] [desktop] › tests/browser/published-vii-actual.spec.js:172:1 › VII saved immutable release offline edited actual trace and independent estimate
+[desktop] › tests/browser/published-vii-actual.spec.js:172:1 › VII saved immutable release offline edited actual trace and independent estimate
+VII_PUBLISHED {"commit":"dc9ec80ba99a2899e52d07faa987cc7ee5fc3651","id":"5137eab019b251cd61c29302e2ba6969323f49b191d45cfbf61b13b0aaacffe5","files":411}
+
+VII_PUBLISHED_ROWS {"addresses":["0x11000","0x11010","0x11020","0x11030"],"offsets":[0,16,32,48],"branches":"TTTN","rows":["0x10014 → 0x10018 · ld\tt3,0(t0) · load address 0x11000 · observed bytes 01 00 00 00 00 00 00 00","0x10018 → 0x1001c · add\tt2,t2,t3","0x1001c → 0x10020 · add\tt0,t0,t4","0x10020 → 0x10024 · addi\tt1,t1,-1","0x10024 → 0x10014 · bne\tt1,zero,10014 <loop> · actual taken · linked target 0x10014 · fall-through 0x10028","0x10014 → 0x10018 · ld\tt3,0(t0) · load address 0x11010 · observed bytes 03 00 00 00 00 00 00 00","0x10018 → 0x1001c · add\tt2,t2,t3","0x1001c → 0x10020 · add\tt0,t0,t4","0x10020 → 0x10024 · addi\tt1,t1,-1","0x10024 → 0x10014 · bne\tt1,zero,10014 <loop> · actual taken · linked target 0x10014 · fall-through 0x10028","0x10014 → 0x10018 · ld\tt3,0(t0) · load address 0x11020 · observed bytes 05 00 00 00 00 00 00 00","0x10018 → 0x1001c · add\tt2,t2,t3","0x1001c → 0x10020 · add\tt0,t0,t4","0x10020 → 0x10024 · addi\tt1,t1,-1","0x10024 → 0x10014 · bne\tt1,zero,10014 <loop> · actual taken · linked target 0x10014 · fall-through 0x10028","0x10014 → 0x10018 · ld\tt3,0(t0) · load address 0x11030 · observed bytes 07 00 00 00 00 00 00 00","0x10018 → 0x1001c · add\tt2,t2,t3","0x1001c → 0x10020 · add\tt0,t0,t4","0x10020 → 0x10024 · addi\tt1,t1,-1","0x10024 → 0x10028 · bne\tt1,zero,10014 <loop> · actual not taken · linked target 0x10014 · fall-through 0x10028"]}
+
+VII_GEOMETRY {"name":"offline","width":1440,"height":1000,"overflow":0,"gap":0,"actionY":-421.453125,"actionBottom":-316.171875}
+
+VII_PUBLISHED_OFFLINE {"networkOffline":true,"serviceWorker":true,"release":"5137eab019b251cd61c29302e2ba6969323f49b191d45cfbf61b13b0aaacffe5","sourceHash":"b56804ac7c0cd45575435f266a8fe1830f9f03e8b5d11b0a2bd763c67be8d381","actualSum":16,"conceptualMisses":4,"count":20,"offsets":[0,16,32,48],"branches":"TTTN"}
+
+[4/8] [desktop] › tests/browser/published-vii-pure.spec.js:100:1 › 7.8 canonical write policy distinguishes dirty eviction, bypass, allocation and no final flush
+[desktop] › tests/browser/published-vii-pure.spec.js:100:1 › 7.8 canonical write policy distinguishes dirty eviction, bypass, allocation and no final flush
+VII_PUBLISHED {"commit":"dc9ec80ba99a2899e52d07faa987cc7ee5fc3651","id":"5137eab019b251cd61c29302e2ba6969323f49b191d45cfbf61b13b0aaacffe5","files":411}
+
+CHAPTER7_PURE_GEOMETRY {"label":"write-dirty-eviction","viewport":[1440,1000],"overflow":0,"boxes":[{"id":"model-next","top":358.4375,"bottom":407.171875,"width":67.953125},{"id":"write-hit","top":439.25,"bottom":462.1875,"width":169.21875},{"id":"write-eviction","top":497.8125,"bottom":520.75,"width":355.71875},{"id":"write-writes","top":439.25,"bottom":462.1875,"width":169.21875}]}
+
+(node:1499477) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:1499477) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[5/8] [phone] › tests/browser/published-vii-actual.spec.js:126:1 › 7.1 current actual count and assumed clock model, stale clearance and fresh inputs
+[phone] › tests/browser/published-vii-actual.spec.js:126:1 › 7.1 current actual count and assumed clock model, stale clearance and fresh inputs
+VII_PUBLISHED {"commit":"dc9ec80ba99a2899e52d07faa987cc7ee5fc3651","id":"5137eab019b251cd61c29302e2ba6969323f49b191d45cfbf61b13b0aaacffe5","files":411}
+
+VII_INITIAL {"id":"clock-latency-throughput","width":360,"documentWidth":360,"overflow":0,"height":800,"gap":0,"primaryBottom":788.625}
+
+VII_CLOCK_CURRENT {"theme":"light","viewport":[360,800],"documentWidth":360,"overflow":0,"boxes":[{"id":"model-next","top":377.90625,"bottom":421.90625,"width":57.765625},{"id":"clock-cycles","top":451.53125,"bottom":472.171875,"width":65.203125},{"id":"clock-ns","top":451.53125,"bottom":472.171875,"width":65.203125},{"id":"clock-ipc","top":451.53125,"bottom":472.171875,"width":65.203125},{"id":"clock-gips","top":451.53125,"bottom":472.171875,"width":65.21875}]}
+
+VII_CLOCK_CURRENT {"theme":"dark","viewport":[360,800],"documentWidth":360,"overflow":0,"boxes":[{"id":"model-next","top":377.90625,"bottom":421.90625,"width":57.765625},{"id":"clock-cycles","top":451.53125,"bottom":472.171875,"width":65.203125},{"id":"clock-ns","top":451.53125,"bottom":472.171875,"width":65.203125},{"id":"clock-ipc","top":451.53125,"bottom":472.171875,"width":65.203125},{"id":"clock-gips","top":451.53125,"bottom":472.171875,"width":65.21875}]}
+
+VII_GEOMETRY {"name":"clock","width":360,"height":800,"overflow":0,"gap":0,"actionY":-1669.375,"actionBottom":-1499.703125}
+
+VII_PUBLISHED_CLOCK {"project":"phone","actualEditedT2":10,"actualSteps":4,"modelFor20":30,"modelNsFor20":15}
+
+[6/8] [phone] › tests/browser/published-vii-actual.spec.js:148:1 › 7.11 repaired complete editable source, genuine trace and additive model
+[phone] › tests/browser/published-vii-actual.spec.js:148:1 › 7.11 repaired complete editable source, genuine trace and additive model
+VII_PUBLISHED {"commit":"dc9ec80ba99a2899e52d07faa987cc7ee5fc3651","id":"5137eab019b251cd61c29302e2ba6969323f49b191d45cfbf61b13b0aaacffe5","files":411}
+
+VII_INITIAL {"id":"integrated-performance-comparison","width":360,"documentWidth":360,"overflow":0,"height":800,"gap":0,"primaryBottom":793.75}
+
+VII_PUBLISHED_ROWS {"addresses":["0x11000","0x11008","0x11010","0x11018"],"offsets":[0,8,16,24],"branches":"TTTN","rows":["0x10014 → 0x10018 · ld\tt3,0(t0) · load address 0x11000 · observed bytes 01 00 00 00 00 00 00 00","0x10018 → 0x1001c · add\tt2,t2,t3","0x1001c → 0x10020 · add\tt0,t0,t4","0x10020 → 0x10024 · addi\tt1,t1,-1","0x10024 → 0x10014 · bne\tt1,zero,10014 <loop> · actual taken · linked target 0x10014 · fall-through 0x10028","0x10014 → 0x10018 · ld\tt3,0(t0) · load address 0x11008 · observed bytes 02 00 00 00 00 00 00 00","0x10018 → 0x1001c · add\tt2,t2,t3","0x1001c → 0x10020 · add\tt0,t0,t4","0x10020 → 0x10024 · addi\tt1,t1,-1","0x10024 → 0x10014 · bne\tt1,zero,10014 <loop> · actual taken · linked target 0x10014 · fall-through 0x10028","0x10014 → 0x10018 · ld\tt3,0(t0) · load address 0x11010 · observed bytes 03 00 00 00 00 00 00 00","0x10018 → 0x1001c · add\tt2,t2,t3","0x1001c → 0x10020 · add\tt0,t0,t4","0x10020 → 0x10024 · addi\tt1,t1,-1","0x10024 → 0x10014 · bne\tt1,zero,10014 <loop> · actual taken · linked target 0x10014 · fall-through 0x10028","0x10014 → 0x10018 · ld\tt3,0(t0) · load address 0x11018 · observed bytes 04 00 00 00 00 00 00 00","0x10018 → 0x1001c · add\tt2,t2,t3","0x1001c → 0x10020 · add\tt0,t0,t4","0x10020 → 0x10024 · addi\tt1,t1,-1","0x10024 → 0x10028 · bne\tt1,zero,10014 <loop> · actual not taken · linked target 0x10014 · fall-through 0x10028"]}
+
+VII_PUBLISHED_CAPSTONE {"project":"phone","sourceHash":"2ea4dff31148bbd2ae255be74db440cc8fe1e83c8f86ad57c9a6fc475f082023","sum":10,"count":20,"offsets":[0,8,16,24],"branches":"TTTN"}
+
+VII_GEOMETRY {"name":"estimate","width":360,"height":800,"overflow":0,"gap":0,"actionY":-2995.25,"actionBottom":-2825.578125}
+
+VII_PUBLISHED_ESTIMATE {"project":"phone","actualSum":10,"conceptualTotals":[44,56,66],"currentModel":"66"}
+
+[7/8] [phone] › tests/browser/published-vii-actual.spec.js:172:1 › VII saved immutable release offline edited actual trace and independent estimate
+[phone] › tests/browser/published-vii-actual.spec.js:172:1 › VII saved immutable release offline edited actual trace and independent estimate
+VII_PUBLISHED {"commit":"dc9ec80ba99a2899e52d07faa987cc7ee5fc3651","id":"5137eab019b251cd61c29302e2ba6969323f49b191d45cfbf61b13b0aaacffe5","files":411}
+
+[8/8] [phone] › tests/browser/published-vii-pure.spec.js:100:1 › 7.8 canonical write policy distinguishes dirty eviction, bypass, allocation and no final flush
+[phone] › tests/browser/published-vii-pure.spec.js:100:1 › 7.8 canonical write policy distinguishes dirty eviction, bypass, allocation and no final flush
+VII_PUBLISHED {"commit":"dc9ec80ba99a2899e52d07faa987cc7ee5fc3651","id":"5137eab019b251cd61c29302e2ba6969323f49b191d45cfbf61b13b0aaacffe5","files":411}
+
+CHAPTER7_PURE_GEOMETRY {"label":"write-dirty-eviction","viewport":[360,800],"overflow":0,"boxes":[{"id":"model-next","top":604.125,"bottom":648.125,"width":57.765625},{"id":"write-hit","top":677.75,"bottom":698.390625,"width":60.75},{"id":"write-eviction","top":729.015625,"bottom":770.296875,"width":135.40625},{"id":"write-writes","top":677.75,"bottom":698.390625,"width":60.765625}]}
+
+CHAPTER7_PURE_GEOMETRY {"label":"write-dirty-eviction-other-theme","viewport":[360,800],"overflow":0,"boxes":[{"id":"model-next","top":604.125,"bottom":648.125,"width":57.765625},{"id":"write-hit","top":677.75,"bottom":698.390625,"width":60.75},{"id":"write-eviction","top":729.015625,"bottom":770.296875,"width":135.40625},{"id":"write-writes","top":677.75,"bottom":698.390625,"width":60.765625}]}
+
+CHAPTER7_PURE_GEOMETRY {"label":"write-bypass-other-theme","viewport":[360,800],"overflow":0,"boxes":[{"id":"model-next","top":604.125,"bottom":648.125,"width":57.765625},{"id":"write-hit","top":677.75,"bottom":719.03125,"width":60.75},{"id":"write-fills","top":677.75,"bottom":698.390625,"width":60.75},{"id":"write-writes","top":677.75,"bottom":698.390625,"width":60.765625}]}
+
+  1 skipped
+  7 passed (1.6m)

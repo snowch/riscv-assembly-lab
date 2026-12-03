@@ -1,0 +1,30 @@
+# Chapter VII — exact published smoke, 2026-12-03 UTC
+
+Read-only implementation publication evidence; independent acceptance and issue closure remain architect-owned. No product edits or route activation. This evidence-only branch is based on merged main **dc9ec80ba99a2899e52d07faa987cc7ee5fc3651**; its tree equals the reviewed PR head **5ea1ec28627475f02c7a67d8d7b50508967f63c9**. See the [guarded merge](https://github.com/snowch/riscv-assembly-lab/pull/95#issuecomment-7369107636), [Chapter VII PR #95](https://github.com/snowch/riscv-assembly-lab/pull/95) and [issue #91](https://github.com/snowch/riscv-assembly-lab/issues/91).
+
+## Hosted and published identity
+
+- [Exact main push run 47045071853](https://github.com/snowch/riscv-assembly-lab/actions/runs/47045071853): 11/11 jobs success (deterministic build, Node, QEMU/reference, full corpus, four browser shards, fail-closed check, package, deployment). Aggregate 844 listed identities (422 desktop + 422 phone), 726 expected, 118 skipped, zero unexpected/flaky. Check 144061220569 logged exact main at 06:31:01 UTC; package 144061365159 logged exact main and release at 06:31:23 UTC; deploy 144061593198 success before live tests.
+- Exact published ID **5137eab019b251cd61c29302e2ba6969323f49b191d45cfbf61b13b0aaacffe5**; package 825 files.
+- Actual [public root](https://snowch.github.io/riscv-assembly-lab/) and immutable manifest match each other and hosted package; **822/822** live payloads (411 × 2) bytes and SHA-256 match. Published catalogue exactly matches merged source, **99 lessons / 18 modules**. Nine retired and both non-activated preview URLs return HTTP 404. Runtime JS/WASM, kernel and checkpoint selected pins verified against exact source manifest. See raw hosted summaries, manifest, integrity JSONL and route/pin JSONL.
+
+## Positive live learner smoke
+
+Browser suite 06:33–06:35 UTC; **7 passed; one skipped** (duplicate phone offline only). Each independent context re-checked root, immutable manifest, catalogue; routes re-checked embedded release identity. Real Chromium 1440×1000 and true 360×800. All assertions passed, no page errors; pure model had no workbench/worker; no fault, exploit or unsafe cases.
+
+- 7.1 visible current prerequisites precede model controls. Actual four-step default and edited trace (13 → 10 in t2); assumed CPI/GHz model 8 cycles/8 ns then 20 supplied count gives 30 cycles/15 ns. Changed source clears old trace and derived model; fresh supply succeeds. Phone initial action bottom 788.625 < 800, editor/action gap 0, viewport genuinely 360, overflow 0. Light/dark Next and all four readings reached together via normal action (Next bottom 421.906; results bottom 472.172).
+- 7.8 visible definitions before model and no hidden runtime dependency. Literal independent policy vectors verified with keyboard Next, Previous, Reset, changes and reload. Example W0,W8,R64,R0 fills/writes respectively 3/1 (WB+WA), 3/2 (WT+WA), 2/2 (WT+NWA); dirty eviction and bypass without hidden flush. Phone geometry 360×800 with zero overflow, Next and dirty/eviction/writes visible together (bottom ≤770.297) in both themes, bypass shown at normal action.
+- 7.11 four visible rubric bullets cover repaired complete ADD source, actual and model separation. Edited repaired source SHA-256 2ea4dff31148bbd2ae255be74db440cc8fe1e83c8f86ad57c9a6fc475f082023; normal debug/Step 20 recorded actual PC/next-PC rows, four observed addresses 0x11000/08/10/18 (offsets 0/8/16/24), branch outcomes TTTN and actual t2=10. Current source and linked instruction hash visible, exact current-source download, reference gated until real attempt. Explicit trace supply → distinct conceptual totals 44, 56, 66 (base 24, RAW 4, branch 6, cache 10 on the first); model interactions do not alter actual snapshot, source or workers. Desktop and 360. Phone initial action bottom 793.75 < 800, gap 0 and no overflow.
+- Saved immutable release: edited stride (8 →16), downloaded release ready, network switched offline and real service worker controlling. Exact pinned release and persisted complete edited source SHA-256 b56804ac7c0cd45575435f266a8fe1830f9f03e8b5d11b0a2bd763c67be8d381; true 20-step capture, offsets 0/16/32/48, TTTN, actual t2=16. Model supplied from actual trace gives 4 misses. Download matches complete current edited source while offline. Actual finish and no page errors.
+
+Raw browser log contains all observed instruction rows and viewport assertions. Screenshots retained from the real public site, not a local build. Policy-only capture rerun preserves 7.8 light/dark screenshots in addition to the full positive suite; it is separately logged.
+
+## Reproduce at exact current release
+
+The harness was isolated from production, adapted from the accepted exact main VII tests. Use the exact merged package-lock.json and its pinned npm dependencies; symlink/copy this repository's npm-installed node_modules into this directory. Ensure .artifacts exists. To validate only when the current root still serves this exact main: run ./run-when-published.sh from this directory with an authorized GitHub CLI and installed Chromium. Alternatively after checking exact hosted aggregate/package/deploy with the GitHub connector, run:
+
+    python verify-current-publication.py https://snowch.github.io/riscv-assembly-lab/ 5137eab019b251cd61c29302e2ba6969323f49b191d45cfbf61b13b0aaacffe5
+    mkdir -p .artifacts
+    CHAPTER_SMOKE_BASE=https://snowch.github.io/riscv-assembly-lab/ CHAPTER_SMOKE_RELEASE=5137eab019b251cd61c29302e2ba6969323f49b191d45cfbf61b13b0aaacffe5 CHAPTER_SMOKE_PROXY="${HTTPS_PROXY:-}" CHROMIUM_PATH=/usr/bin/chromium node node_modules/playwright/cli.js test --config=.playwright-published.config.js --workers=1 --reporter=line
+
+The verifier asserts the exact current release and exact source catalogue before measuring. A newer root must not be misidentified as this exact publication. Offline browser save uses only the actual released origin; all edits and completion state are confined to disposable browser storage.
