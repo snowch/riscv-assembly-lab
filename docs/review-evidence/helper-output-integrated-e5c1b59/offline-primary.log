@@ -1,0 +1,397 @@
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:43] "GET / HTTP/1.1" 200 -
+
+
+Running 3 tests using 1 worker
+
+[1A[2K(node:1358202) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1358202) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/3] [desktop] › tests/browser/chapter5-callstack-reference.spec.js:73:2 › callstack leaf-call 360 light
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:44] "GET /lessons/leaf-call/ HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/debugger.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /style.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/course.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/workbench.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/machine-state.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/source-folding.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/unified-workspace.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/reference-workbench.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/number-readings.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/calculator.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/call-stack-reference.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /playground/playground.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/instruction-reference.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course-style.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/navigation.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/reference-composition.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /app-status.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /runtime-recovery.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /runner-controls.mjs HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/lesson.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/calculator.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/instruction-reference.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /fonts/plex-sans.woff2 HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /fonts/plex-mono-400.woff2 HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /runtime-recovery.mjs HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /experiment-state.mjs HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/reference-data.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/html.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/project-reference.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/call-stack-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/chapter4-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/ldst-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/fetch-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/loop-decode-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/pseudo-link-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/encoding-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/objective-followup.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/workbench-controller.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/branch-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/home.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/navigation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /playground/layout.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /playground/app.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/project-tools-config.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/source-instructions.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/independent-program.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/add-reference.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/machine-state.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/program-structure.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/counter-wrap.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/number-readings.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/live-step-summary.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/arithmetic-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/calculator-model.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/tool-context-copy.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/model.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/debugging.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/named-data-window.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/datapath-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/multicycle-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /playground/projects.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/unified-layout.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/reference-layout.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/jump-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /playground/context-view.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/session.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/draft-keys.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/debugger.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/zip.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/editor.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/workspace.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/source-folding.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/counter-wrap-model.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/product-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/division-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /runner-host.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/elf.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/multicycle-model.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /vendor/editor/codemirror.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /icon.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /vendor/binutils/as-new.wasm HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /vendor/binutils/ld-new.wasm HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /vendor/binutils/objdump.wasm HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /vendor/compiler/tcc.wasm HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /vendor/runtime/riscv_emu_rust_wasm_bg.wasm HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/user.ld HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /images/kernel HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /images/fs.img HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /images/boot-checkpoint.json HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /images/boot-checkpoint.bin HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /course/worker.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /vendor/binutils/riscv64-linux-gnu-as.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /vendor/binutils/riscv64-linux-gnu-ld.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:45] "GET /vendor/binutils/riscv64-linux-gnu-objdump.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:46] "GET /course/builder.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:46] "GET /vendor/runtime/riscv_emu_rust_wasm.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:46] "GET /filesystem.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:46] "GET /build.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:46] "GET /course/object-inspection.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:46] "GET /course/compiler.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:46] "GET /xv6-checkpoint.mjs HTTP/1.1" 200 -
+
+[1A[2K[desktop] › tests/browser/chapter5-callstack-reference.spec.js:73:2 › callstack leaf-call 360 light
+CALLSTACK_VIEW {"id":"leaf-call","width":360,"height":800,"theme":"light","initial":{"header":41,"editorHeight":360,"editorTop":532.453125,"lines":11,"gap":0,"feedback":-993.234375,"overflow":0,"primaryTop":901.453125,"primaryBottom":941.453125,"destTop":0,"destBottom":0,"visible":267.546875,"view":800,"scrollY":0,"primaryCount":1,"folds":0},"actual":{"C":"65544","R":"65548","S":"77792","geometry":{"header":41,"editorHeight":360,"editorTop":11.453125,"lines":15,"gap":0,"feedback":0,"overflow":0,"primaryTop":380.453125,"primaryBottom":420.453125,"destTop":650.5625,"destBottom":722.09375,"visible":360,"view":800,"scrollY":521,"primaryCount":1,"folds":0}}}
+
+[1A[2K[2/3] [desktop] › tests/browser/chapter5-callstack-reference.spec.js:73:2 › callstack leaf-call 360 dark
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /lessons/leaf-call/ HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /style.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/course.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/machine-state.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/workbench.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/debugger.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/unified-workspace.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/reference-workbench.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/source-folding.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/number-readings.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /playground/playground.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/call-stack-reference.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/calculator.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/instruction-reference.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course-style.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /runtime-recovery.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/reference-composition.css HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /app-status.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/navigation.css HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/calculator.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /runner-controls.mjs HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/instruction-reference.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/lesson.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /fonts/plex-sans.woff2 HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /fonts/plex-mono-400.woff2 HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/reference-data.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /runtime-recovery.mjs HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /experiment-state.mjs HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/project-reference.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/html.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/call-stack-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/chapter4-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/fetch-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/ldst-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/loop-decode-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/objective-followup.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/encoding-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/branch-observation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/pseudo-link-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/workbench-controller.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /playground/app.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/home.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /playground/layout.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/navigation.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/project-tools-config.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/source-instructions.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/independent-program.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/add-reference.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/program-structure.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/machine-state.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/counter-wrap.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/number-readings.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/live-step-summary.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/arithmetic-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/tool-context-copy.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /runner-host.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/calculator-model.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/named-data-window.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/model.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/debugging.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/multicycle-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/datapath-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/jump-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/zip.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/session.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/draft-keys.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/debugger.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/editor.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/workspace.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/source-folding.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/reference-layout.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/unified-layout.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /playground/projects.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /playground/context-view.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/counter-wrap-model.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/product-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/division-observation.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/multicycle-model.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /course/elf.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /vendor/editor/codemirror.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:50] "GET /icon.svg HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /vendor/binutils/ld-new.wasm HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /vendor/binutils/objdump.wasm HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /vendor/compiler/tcc.wasm HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /vendor/runtime/riscv_emu_rust_wasm_bg.wasm HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /vendor/binutils/as-new.wasm HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /course/user.ld HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /images/kernel HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /images/fs.img HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /images/boot-checkpoint.bin HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /images/boot-checkpoint.json HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /course/worker.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /vendor/binutils/riscv64-linux-gnu-as.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /vendor/binutils/riscv64-linux-gnu-ld.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /vendor/binutils/riscv64-linux-gnu-objdump.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /course/builder.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /vendor/runtime/riscv_emu_rust_wasm.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /filesystem.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /build.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /course/compiler.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /course/object-inspection.js HTTP/1.1" 200 -
+
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 21:51:51] "GET /xv6-checkpoint.mjs HTTP/1.1" 200 -
+
+[1A[2K[desktop] › tests/browser/chapter5-callstack-reference.spec.js:73:2 › callstack leaf-call 360 dark
+CALLSTACK_VIEW {"id":"leaf-call","width":360,"height":800,"theme":"dark","initial":{"header":41,"editorHeight":360,"editorTop":532.453125,"lines":11,"gap":0,"feedback":-993.234375,"overflow":0,"primaryTop":901.453125,"primaryBottom":941.453125,"destTop":0,"destBottom":0,"visible":267.546875,"view":800,"scrollY":0,"primaryCount":1,"folds":0},"actual":{"C":"65544","R":"65548","S":"77792","geometry":{"header":41,"editorHeight":360,"editorTop":11.453125,"lines":15,"gap":0,"feedback":0,"overflow":0,"primaryTop":380.453125,"primaryBottom":420.453125,"destTop":650.5625,"destBottom":722.09375,"visible":360,"view":800,"scrollY":521,"primaryCount":1,"folds":0}}}
+
+[1A[2K[3/3] [desktop] › tests/browser/chapter5-helper-output.spec.js:73:1 › V5.1 helper current draft saved immutable release offline
+[1A[2K[desktop] › tests/browser/chapter5-helper-output.spec.js:73:1 › V5.1 helper current draft saved immutable release offline
+HELPER_OFFLINE {"bytes":233,"actual":"Actual stdout: \"A\" · 1 UTF-8 bytes displayed · no trailing LF"}
+
+[1A[2K  3 passed (25.1s)

@@ -1,0 +1,16 @@
+.option norvc
+.text
+.globl _start
+_start:
+    addi a0, x0, 7
+    addi a1, x0, 5
+    jal ra, add_pair
+after_call:
+    addi t2, a0, 0
+inspect_result:
+    addi a0, x0, 0
+    addi a7, x0, 2
+    ecall
+add_pair:
+    add a0, a0, a1
+    jalr x0, 0(ra)

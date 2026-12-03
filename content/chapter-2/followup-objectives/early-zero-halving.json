@@ -1,0 +1,115 @@
+{
+  "id": "early-zero-halving",
+  "unit": "2.11",
+  "legacyObjective": "stopping-sentinel",
+  "title": "Stop at zero or count exhaustion",
+  "spec": "https://github.com/snowch/riscv-assembly-lab/issues/73#issuecomment-7335274265",
+  "sourceFile": "early-zero-halving.s",
+  "exerciseFile": "early-zero-halving-exercise.s",
+  "copy": "Stop when either the value becomes zero or the remaining count becomes zero. A right shift of a nonzero unsigned 64-bit value reaches zero within 64 shifts, so even an enormous count does not require an enormous loop.",
+  "contract": "Treat t0 and t1 as unsigned 64-bit values. li -1 encodes UINT64_MAX. Corrected source performs at most 64 shifts. Do not run the wrong draft with an enormous count to completion; inspect its first branch using Start debugging and Step. For finite wrong cases use count 3.",
+  "repairTask": "Restore only the first beqz t0,inspect_result before the count check.",
+  "inputs": [
+    "t0",
+    "t1"
+  ],
+  "results": [
+    "t0",
+    "t1",
+    "t2"
+  ],
+  "cases": [
+    [
+      "0",
+      "18446744073709551615",
+      "0",
+      "18446744073709551615",
+      "0"
+    ],
+    [
+      "1",
+      "18446744073709551615",
+      "0",
+      "18446744073709551614",
+      "1"
+    ],
+    [
+      "8",
+      "2",
+      "2",
+      "0",
+      "2"
+    ],
+    [
+      "8",
+      "0",
+      "8",
+      "0",
+      "0"
+    ],
+    [
+      "18446744073709551615",
+      "18446744073709551615",
+      "0",
+      "18446744073709551551",
+      "64"
+    ],
+    [
+      "0",
+      "3",
+      "0",
+      "3",
+      "0"
+    ],
+    [
+      "1",
+      "3",
+      "0",
+      "2",
+      "1"
+    ]
+  ],
+  "worked": [
+    "8",
+    "18446744073709551615",
+    "0",
+    "18446744073709551611",
+    "4"
+  ],
+  "faults": [
+    {
+      "sourceFile": "early-zero-halving-exercise.s",
+      "inputs": [
+        "0",
+        "3"
+      ],
+      "wrongResults": [
+        "0",
+        "0",
+        "3"
+      ],
+      "editHint": "Use the finite count 3; without the value-zero check three unnecessary shifts run even though the value is already zero."
+    },
+    {
+      "sourceFile": "early-zero-halving-exercise.s",
+      "inputs": [
+        "1",
+        "3"
+      ],
+      "wrongResults": [
+        "0",
+        "0",
+        "3"
+      ],
+      "editHint": "Use the finite count 3. The result is zero in both cases but the wrong program performs three shifts and uses all three counts."
+    }
+  ],
+  "wrongHuge": {
+    "inputs": [
+      "0",
+      "18446744073709551615"
+    ],
+    "manualOnly": true,
+    "expectedFirstBranch": "fall-through when value is already zero; stop debugging without running to completion"
+  }
+}

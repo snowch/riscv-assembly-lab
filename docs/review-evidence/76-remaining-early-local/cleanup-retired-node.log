@@ -1,0 +1,22 @@
+✔ the canonical course catalogue contains ordered Chapters I, II, III, IV, V and every still-active legacy lesson (107.382025ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (52.000143ms)
+✔ all current lessons use independent source and undo keys per activity (1.867688ms)
+✔ nested lesson assets pin to one release and every recorded byte hash matches (35.381585ms)
+✔ publication keeps current root bytes canonical while retaining verified modern immutable releases (78.903969ms)
+✔ project roundtrip retains exact source, kind and 64-bit starting setup (8.677272ms)
+✔ lesson transfer contains current code and selected fixture inputs/data without answer material (4.168515ms)
+✔ register and byte setup reject ambiguous or reserved inputs and preserve exact patterns (1.024273ms)
+✔ untrusted project metadata, versions and oversized source are rejected before use (1.883671ms)
+✔ project storage saves, reloads, removes and restores a named project (1.722133ms)
+✔ separate workspace tabs cannot drop each other’s new projects (0.287956ms)
+✔ simultaneous changes to one project keep the other tab’s source as a separate recovery copy (0.512427ms)
+✔ blocked/quota storage retains tab projects and never overwrites unreadable saved data (0.355235ms)
+✔ deleting a remotely edited project retains the other tab’s newer source (0.652784ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 279.901021

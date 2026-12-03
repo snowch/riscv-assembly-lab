@@ -1,0 +1,10 @@
+All 782 accepted main native identities preserved: compared prior #116 verified main + 2 worker identities, current 790 = 782 + eight helper test identities. No existing browser tests changed.
+Added:
+{"file": "tests/browser/chapter5-helper-output.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter5-helper-output.spec.js", "V5.1 helper actual linked JAL and RET plus write return"]}
+{"file": "tests/browser/chapter5-helper-output.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter5-helper-output.spec.js", "V5.1 helper current draft saved immutable release offline"]}
+{"file": "tests/browser/chapter5-helper-output.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter5-helper-output.spec.js", "V5.1 helper genuine normal stdout, empty completion, named draft and export"]}
+{"file": "tests/browser/chapter5-helper-output.spec.js", "project": "desktop", "repeat": 0, "title": ["", "desktop", "chapter5-helper-output.spec.js", "V5.1 helper remaining actual compact viewport and theme profiles"]}
+{"file": "tests/browser/chapter5-helper-output.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter5-helper-output.spec.js", "V5.1 helper actual linked JAL and RET plus write return"]}
+{"file": "tests/browser/chapter5-helper-output.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter5-helper-output.spec.js", "V5.1 helper current draft saved immutable release offline"]}
+{"file": "tests/browser/chapter5-helper-output.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter5-helper-output.spec.js", "V5.1 helper genuine normal stdout, empty completion, named draft and export"]}
+{"file": "tests/browser/chapter5-helper-output.spec.js", "project": "phone", "repeat": 0, "title": ["", "phone", "chapter5-helper-output.spec.js", "V5.1 helper remaining actual compact viewport and theme profiles"]}

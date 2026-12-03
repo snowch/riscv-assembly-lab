@@ -6,7 +6,10 @@ importScripts("../vendor/binutils/riscv64-linux-gnu-ld.js");
 const createLinker = Module;
 importScripts("../vendor/binutils/riscv64-linux-gnu-objdump.js");
 const createObjdump = Module;
-const send = (type, data = {}) => postMessage({ type, ...data });
+let projectOperation = null, projectCapture = null, projectModule = null, projectIdentity = null,
+  runtimeContext = null;
+const send = (type, data = {}) => postMessage({ type, ...data,
+  ...(projectOperation !== null ? {projectOperation} : {}) });
 let vm,
   built,
   lesson,
@@ -15,6 +18,7 @@ let vm,
   pending = "",
   token = "",
   outputBytes = 0,
+  uartTextSupported = true,
   activeStarted = 0,
   stopped = false,
   stepCount = 0,
@@ -26,8 +30,9 @@ let vm,
   selectedBreakpoints = [],
   watches = [],
   pendingStep = null,
-  startAtBreakpoint = false;
-const decoder = new TextDecoder();
+  startAtBreakpoint = false,
+  fpIdentity = null;
+let decoder = new TextDecoder();
 const text = (value) =>
   "0x" + BigInt.asUintN(64, BigInt(value)).toString(16).padStart(16, "0");
 async function loadLinkerScript(path) {
@@ -38,23 +43,77 @@ async function loadLinkerScript(path) {
     );
   return r.text();
 }
-function drain() {
+function drainBytes() {
   const bytes = [];
   let c;
   while ((c = vm.get_output()) !== 0) bytes.push(c);
-  return decoder.decode(new Uint8Array(bytes), { stream: true });
+  return new Uint8Array(bytes);
+}
+function drain() {
+  return decoder.decode(drainBytes(), { stream: true });
+}
+const qualifiedUartText = b => b === 10 || b === 13 || (b >= 32 && b <= 126);
+function freeMachine() {
+  const current = vm;
+  vm = null;
+  current?.free();
 }
 function finish(error) {
   if (stopped) return;
+  try { freeMachine(); } catch (cleanupError) { error ??= cleanupError; }
+  if (!error && projectCapture) {
+    // The program has genuinely finished. Only the immutable assembly
+    // capture remains; another link/run always creates a fresh machine.
+    mode = "project-ready";
+    send("done", {retainProjectCapture:true});
+    return;
+  }
   stopped = true;
   mode = "finished";
+  projectCapture = null;
   if (error) send("error", { message: error.message || String(error) });
-  else {
-    vm.free();
-    send("done");
+  else send("done");
+}
+// #108 12.1 explicit project: the pinned UART can still have one byte in
+// its holding register when the real code first reaches park. Tick only
+// after that actual park boundary, bounded, and forward only emitted bytes.
+// This is not a hardware timing guarantee or a guest OS exit.
+function finishPark() {
+  if (built.buildOptions && lesson.id === "boot-print") {
+    const arrivalPC = vm.read_pc();
+    // The authored 12.1 park is exactly the visible WFI/self-loop. Do not
+    // continue running arbitrary edited code beyond a declared park label.
+    const at = address => built.allInstructions.find(i => BigInt(i.address) === address)?.text.trim();
+    const jump = at(arrivalPC + 4n)?.match(/^j\s+([0-9a-f]+)(?:\s+<[^>]+>)?$/i);
+    if (at(arrivalPC) !== "wfi" || !jump || BigInt("0x" + jump[1]) !== arrivalPC)
+      throw new Error("The visible park must wait and loop back to park to finish UART output.");
+    const drainCycles = 1000;
+    vm.run_cycles(drainCycles);
+    consume();
+    if (stopped) return;
+    const afterPC = vm.read_pc();
+    if (afterPC !== arrivalPC && afterPC !== arrivalPC + 4n)
+      throw new Error("Execution did not remain in the visible park loop.");
+    send("park", { arrivalPC: text(arrivalPC), afterPC: text(afterPC), drainCycles });
   }
+  finish();
 }
 function consume() {
+  // The approved 12.1 text path counts the actual nonzero bytes returned
+  // by the runtime, not a re-encoding of display text. NUL is the API's
+  // empty sentinel; this is deliberately not a general raw-byte recorder.
+  if (built.buildOptions && lesson.id === "boot-print") {
+    const bytes = drainBytes();
+    if (!bytes.length) return;
+    outputBytes += bytes.length;
+    if (outputBytes > 65536) throw new Error("Stopped at the 64 KiB console output limit.");
+    uartTextSupported = uartTextSupported && bytes.every(qualifiedUartText);
+    const chunk = Array.from(bytes, b => qualifiedUartText(b) ? String.fromCharCode(b)
+      : "\\x" + b.toString(16).padStart(2, "0")).join("");
+    send("serial", { text: chunk });
+    send("output", { text: chunk, uartObservation: { observedBytes: outputBytes, supported: uartTextSupported } });
+    return;
+  }
   const chunk = drain();
   if (!chunk) return;
   outputBytes += chunk.length;
@@ -96,6 +155,33 @@ function consume() {
     pending = pending.slice(safe);
   }
 }
+// Explicit technical opt-in only; current learner routes do not request it.
+// The runtime returns no retained physical values outside actual RV64 User FS.
+function currentUserFp(pc) {
+  const identity = { ...fpIdentity, pc, pauseId };
+  if (mode !== "paused")
+    return { ...identity, available: false, reason: "not-current-pause" };
+  if (typeof vm.read_user_fp_state !== "function")
+    return { ...identity, available: false, reason: "runtime-unsupported" };
+  const raw = vm.read_user_fp_state();
+  if (raw.length !== 35)
+    return { ...identity, available: false, reason: "not-current-user-fp-state" };
+  const [fs, fcsr, addressSpace, ...registers] = raw;
+  return {
+    ...identity,
+    available: true,
+    source: "architectural-user-fpr",
+    fs: Number(fs),
+    fcsr: text(fcsr),
+    frm: Number((fcsr >> 5n) & 7n),
+    fflags: Number(fcsr & 31n),
+    addressSpace: text(addressSpace),
+    registers: registers.map(text),
+  };
+}
+async function sha256(bytes) {
+  return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), b => b.toString(16).padStart(2, "0")).join("");
+}
 function snapshot(when, trace = null) {
   const registers = Object.fromEntries(
     lesson.registerNames.map((name, i) => [name, text(vm.read_register(i))]),
@@ -115,6 +201,7 @@ function snapshot(when, trace = null) {
     vm.disassemble_next_instruction();
     nextInstruction = drain().trim();
   }
+  const pc = text(vm.read_pc());
   send("snapshot", {
     state: {
       registers,
@@ -122,8 +209,9 @@ function snapshot(when, trace = null) {
       initial: { sp: initialSp, pc: initialPc },
       ...(lesson.id === "program-structure" && Number.isSafeInteger(built.messageAddress) && Number.isSafeInteger(built.messageLength) && built.messageLength >= 0 ? { message: { address: text(built.messageAddress), length: built.messageLength, bytes: inspection.observedBytes(vm, BigInt(built.messageAddress), Math.min(built.messageLength, 64)) } } : {}),
       ...detail,
+      ...(fpIdentity ? { fpObservation: currentUserFp(pc) } : {}),
     },
-    pc: text(vm.read_pc()),
+    pc,
     pauseId,
     when,
     trace,
@@ -170,7 +258,7 @@ function step() {
       vm.run_until_breakpoints(new BigUint64Array(built.breakpoints), 1000000);
     consume();
     if (stopped) return;
-    if (built.park !== undefined && vm.read_pc() === BigInt(built.park)) finish();
+    if (built.park !== undefined && vm.read_pc() === BigInt(built.park)) finishPark();
     else observeStep(before, instruction, syscall);
   } catch (error) {
     finish(error);
@@ -202,7 +290,7 @@ function schedule() {
   }, 0);
 }
 function tick() {
-  if (stopped || mode === "paused") return;
+  if (stopped || mode === "paused" || mode === "project-ready" || mode === "building") return;
   try {
     if (performance.now() - activeStarted > 30000)
       throw new Error(
@@ -266,7 +354,7 @@ function tick() {
           "Execution left the program’s code. Check the startup, addresses and jumps.",
         );
       if (vm.read_pc() === park) {
-        finish();
+        finishPark();
         return;
       }
       if (found) {
@@ -302,7 +390,163 @@ function tick() {
     finish(new Error("CPU stopped. " + (error.message || String(error))));
   }
 }
+function configureRun(data) {
+  breakpointSelection = data.breakpoints ?? {};
+  watches = Array.isArray(data.watches) ? data.watches.slice(0, 8) : [];
+  startAtBreakpoint = !!data.startAtBreakpoint;
+  lesson.debug = !!data.debug;
+}
+async function publishBuild(data) {
+  built.breakpoints = built.allInstructions.map((i) => BigInt(i.address));
+  selectedBreakpoints = inspection.resolveBreakpoints(
+    built,
+    breakpointSelection,
+  );
+  if (data.requiredResult) {
+    // The single-file learner's visible result label must also be unique.
+    // The real assembler may accept repeated labels at the same address; its
+    // ELF symbol table alone cannot distinguish those direct definitions.
+    const resultName = breakpointSelection.symbols?.[0];
+    const repeated = !data.project && lesson.kind === "program" && lesson.language === "asm" &&
+      inspection.directAssemblyLabelCount(data.source, resultName) > 1;
+    if (repeated) throw new Error("No unique linked inspect_result instruction. More than one direct source definition of the result label. Keep one definition, then Run to result again.");
+    if (selectedBreakpoints.length !== 1)
+      throw new Error("No unique linked inspect_result instruction. Restore or repair the result label, then Run to result again.");
+  }
+  // Existing explicit technical FP opt-in; never retain a prior build reading.
+  fpIdentity = data.observeUserFp === true && data.debug === true && data.projectMode !== "link" && lesson.kind === "program" && !runtimeContext.bareMetal
+    ? { runId: crypto.randomUUID(), elfSHA256: await sha256(built.elf), programSHA256: await sha256(new TextEncoder().encode(built.program)) }
+    : null;
+  send("built", {
+    ...(fpIdentity ? { fpIdentity } : {}),
+    ...(runtimeContext.explicitBareMetal ? { project: {
+      target: "bare-metal",
+      files: { "lesson.s": built.program, "lab.ld": runtimeContext.linkerScript },
+      buildOptions: built.buildOptions,
+    } } : {}),
+    ...(projectCapture ? {retainProjectCapture:true} : {}),
+    bytes: built.elf.length,
+    ...(projectCapture || runtimeContext.bareMetal || lesson.datapathModel || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
+    objectBytes: built.objectBytes,
+    ...(built.project ? { project: built.project } : {}),
+    ...(lesson.inspectObject ? {objectInspection:built.objectInspection,objectInspectionError:built.objectInspectionError,elf:built.elf} : {}),
+    elfMetadata: built.elfMetadata,
+    diagnostics: built.diagnostics,
+    program: built.program,
+    disassembly: built.disassembly,
+    segments: built.segments,
+    entry: built.entry,
+    lineOffset: built.lineOffset,
+    messageAddress: built.messageAddress,
+    messageLength: built.messageLength,
+    allInstructions: built.allInstructions,
+    symbols: built.symbols,
+    end: built.end,
+    data: built.data,
+    hasDataSymbol: built.hasDataSymbol,
+    ...(built.dataSymbols?{dataSymbols:built.dataSymbols}:{}),
+  });
+}
+async function beginBuiltRun(data, context) {
+  const {runtime, filesystem, assets, kernel, disk, bareMetal} = context;
+  await runtime.default({
+    module_or_path: assets.modules.runtime,
+  });
+  activeStarted = performance.now();
+  if (bareMetal) {
+    vm = runtime.WasmRiscv.new();
+    vm.setup_program(built.elf);
+    if (
+      lesson.debug &&
+      (!startAtBreakpoint ||
+        !selectedBreakpoints.length ||
+        selectedBreakpoints.includes(vm.read_pc()))
+    ) {
+      paused("Before the first startup instruction");
+      return;
+    }
+    mode = lesson.debug ? "continue" : "fast";
+    send("phase", { phase: "running", message: "Booting the bare-metal ELF…" });
+  } else {
+    const { createXv6 } = await import("../xv6-checkpoint.mjs");
+    const machine = await createXv6(runtime, {
+      kernel, disk, runtimeBytes: assets.runtime, checkpoint: assets.checkpoint,
+      runDisk: filesystem.replaceGuestFile(disk, "workbench", built.elf),
+    });
+    vm = machine.vm;
+    token = "__COURSE_" + crypto.randomUUID().replaceAll("-", "") + "__";
+    mode = "boot";
+    send("phase", { phase: "running", message: machine.restored ? "Restoring xv6 checkpoint…" : "Starting xv6…" });
+  }
+  schedule();
+}
+function currentAssemblyIdentity(project) {
+  const snapshot = projectModule.validateProject(project);
+  if (!snapshot.buildOptions) throw new Error("Explicit project options are required.");
+  // The only permitted relink change is the actual linker relaxation choice.
+  const {linkerRelax, ...assemblyOptions} = snapshot.buildOptions;
+  return JSON.stringify({entry:snapshot.entry,files:snapshot.files,buildOptions:assemblyOptions});
+}
+function projectMode(data) {
+  const requested = data.projectMode ?? "run";
+  if (!["assemble","link","run"].includes(requested))
+    throw new Error("Choose Assemble, Link, or Run for the current explicit project.");
+  return requested;
+}
+async function completeProjectMode(data) {
+  const requested = projectMode(data);
+  if (requested === "assemble") {
+    const assembly = await projectModule.inspectAssembledProject(projectCapture);
+    mode = "project-ready";
+    send("project-ready", {stage:"assembled",assembly,retainProjectCapture:true});
+    return;
+  }
+  built = await projectModule.linkProject(projectCapture,{linkerRelax:data.project.buildOptions.linkerRelax});
+  // A link-only preview has no runtime breakpoint or PC observations.
+  await publishBuild(requested === "link" ? {...data,requiredResult:false} : data);
+  if (requested === "link") {
+    const assembly = await projectModule.inspectAssembledProject(projectCapture);
+    mode = "project-ready";
+    send("project-ready",{stage:"linked",assembly,retainProjectCapture:true});
+    return;
+  }
+  await beginBuiltRun(data,runtimeContext);
+}
+function resetForRelink(data) {
+  freeMachine();
+  built = null;
+  stage = "boot";
+  pending = token = "";
+  outputBytes = stepCount = 0;
+  decoder = new TextDecoder();
+  fpIdentity = null;
+  uartTextSupported = true;
+  initialSp = initialPc = pendingStep = null;
+  stopped = false;
+  mode = "building";
+  configureRun(data);
+}
 onmessage = async ({ data }) => {
+  if (data.action === "project-relink") {
+    // No second start can mutate an active session. Relink carries a new
+    // operation identity so late observations cannot update the new result.
+    if (!Number.isSafeInteger(data.projectOperation) ||
+        data.projectOperation <= projectOperation) return;
+    projectOperation = data.projectOperation;
+    try {
+      if (!projectCapture || !["paused","project-ready"].includes(mode) || stopped)
+        throw new Error("Assemble a current project before relinking.");
+      if (data.lesson?.id !== lesson.id || data.lesson?.kind !== lesson.kind ||
+          data.lesson?.target !== lesson.target || projectIdentity !== currentAssemblyIdentity(data.project) ||
+          projectMode(data) === "assemble")
+        throw new Error("Project files or assembly options changed. Assemble the current source again.");
+      resetForRelink(data);
+      send("phase",{phase:"building",message:"Relinking captured project objects…"});
+      await completeProjectMode(data);
+    } catch (error) { finish(error); }
+    return;
+  }
+  if (projectOperation !== null && data.action && data.projectOperation !== projectOperation) return;
   if (data.action === "breakpoints") {
     breakpointSelection = data.selection ?? {};
     if (built && inspection)
@@ -342,12 +586,22 @@ onmessage = async ({ data }) => {
     }
     return;
   }
+  if (mode !== "idle" || data.action) return;
+  mode = "building";
+  projectOperation = data.project?.buildOptions ? data.projectOperation : null;
   try {
     lesson = { ...data.lesson, debug: !!data.debug };
-    breakpointSelection = data.breakpoints ?? {};
-    watches = Array.isArray(data.watches) ? data.watches.slice(0, 8) : [];
-    startAtBreakpoint = !!data.startAtBreakpoint;
+    configureRun(data);
+    if (data.projectMode && data.projectMode !== "run" && !data.project?.buildOptions)
+      throw new Error("Artifact inspection requires a project with explicit build options.");
+    if (data.project?.buildOptions && !Number.isSafeInteger(projectOperation))
+      throw new Error("An explicit project needs a current session operation identity.");
     const bareMetal = lesson.target === "bare-metal";
+    // A separate visible-linker field is the opt-in for the approved complete
+    // Chapter XII project. Existing legacy target requests remain unchanged.
+    const explicitBareMetal = Object.hasOwn(data, "linkerSource");
+    if (explicitBareMetal && (!bareMetal || lesson.kind !== "program" || lesson.language !== "asm"))
+      throw new Error("An explicit lab.ld requires a complete bare-metal assembly project.");
     send("phase", {
       phase: "loading",
       message: bareMetal ? "Loading the RISC-V tools…" : "Loading tools and xv6…",
@@ -408,82 +662,37 @@ onmessage = async ({ data }) => {
     send("phase", {
       phase: "building",
       message:
-        lesson.language === "c"
+        data.project ? (data.projectMode === "assemble" ? "Assembling explicit project objects…" : "Building explicit project objects and linking…") : lesson.language === "c"
           ? "Compiling C, assembling and linking…"
           : "Assembling and linking…",
     });
-    built = await builder.buildLesson(
-      data.source,
-      lesson,
-      data.fixture ?? {},
-      {
-        as,
-        ld,
-        objdump,
-        compiler,
-        script: bareMetal ? await loadLinkerScript("./bare-metal.ld") : script,
-      },
-      {
-        as: cached(createAssembler, assets.modules.as),
-        ld: cached(createLinker, assets.modules.ld),
-        objdump: cached(createObjdump, assets.modules.objdump),
-      },
-    );
-    built.breakpoints = built.allInstructions.map((i) => BigInt(i.address));
-    selectedBreakpoints = inspection.resolveBreakpoints(
-      built,
-      breakpointSelection,
-    );
-    if(data.requiredResult && selectedBreakpoints.length!==1)throw new Error("No unique linked inspect_result instruction. Restore or repair the result label, then Run to result again.");
-    send("built", {
-      bytes: built.elf.length,
-      ...(bareMetal || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
-      objectBytes: built.objectBytes,
-      elfMetadata: built.elfMetadata,
-      diagnostics: built.diagnostics,
-      program: built.program,
-      disassembly: built.disassembly,
-      segments: built.segments,
-      entry: built.entry,
-      lineOffset: built.lineOffset,
-      messageAddress: built.messageAddress,
-      messageLength: built.messageLength,
-      allInstructions: built.allInstructions,
-      symbols: built.symbols,
-      end: built.end,
-      data: built.data,
-      hasDataSymbol: built.hasDataSymbol,
-    });
-    await runtime.default({
-      module_or_path: assets.modules.runtime,
-    });
-    activeStarted = performance.now();
-    if (bareMetal) {
-      vm = runtime.WasmRiscv.new();
-      vm.setup_program(built.elf);
-      if (
-        lesson.debug &&
-        (!startAtBreakpoint ||
-          !selectedBreakpoints.length ||
-          selectedBreakpoints.includes(vm.read_pc()))
-      ) {
-        paused("Before the first startup instruction");
+    const linkerScript = explicitBareMetal ? data.linkerSource :
+      bareMetal ? await loadLinkerScript("./bare-metal.ld") : script;
+    const buildAssets = {
+      as, ld, objdump, compiler,
+      script: linkerScript,
+      ...(explicitBareMetal ? { target: "bare-metal" } : {}),
+    };
+    const buildFactories = {
+      as: cached(createAssembler, assets.modules.as),
+      ld: cached(createLinker, assets.modules.ld),
+      objdump: cached(createObjdump, assets.modules.objdump),
+    };
+    runtimeContext = {runtime,filesystem,assets,kernel,disk,bareMetal,explicitBareMetal,linkerScript};
+    if (data.project) {
+      if (bareMetal || lesson.kind !== "program")
+        throw new Error("The explicit project reference is a complete freestanding xv6 program.");
+      projectModule = await import("./project-builder.js");
+      if (data.project.buildOptions) {
+        projectIdentity = currentAssemblyIdentity(data.project);
+        projectCapture = await projectModule.assembleProject(data.project,buildAssets,buildFactories);
+        await completeProjectMode(data);
         return;
       }
-      mode = lesson.debug ? "continue" : "fast";
-      send("phase", { phase: "running", message: "Booting the bare-metal ELF…" });
-    } else {
-      const { createXv6 } = await import("../xv6-checkpoint.mjs");
-      const machine = await createXv6(runtime, {
-        kernel, disk, runtimeBytes: assets.runtime, checkpoint: assets.checkpoint,
-        runDisk: filesystem.replaceGuestFile(disk, "workbench", built.elf),
-      });
-      vm = machine.vm;
-      token = "__COURSE_" + crypto.randomUUID().replaceAll("-", "") + "__";
-      mode = "boot";
-      send("phase", { phase: "running", message: machine.restored ? "Restoring xv6 checkpoint…" : "Starting xv6…" });
-    }
-    schedule();
+      built = await projectModule.buildProject(data.project, buildAssets, buildFactories);
+    } else built = await builder.buildLesson(data.source, lesson, data.fixture ?? {}, buildAssets, buildFactories);
+    await publishBuild(data);
+    await beginBuiltRun(data,runtimeContext);
   } catch (error) {
     finish(error);
   }

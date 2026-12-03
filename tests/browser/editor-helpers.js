@@ -35,3 +35,19 @@ export async function returnToExample(page) {
   await page.locator("#return-example").click();
   await expect(page.locator("#editor-context")).toHaveText("Example");
 }
+
+// The retired C lesson remains a genuine independent Playground example,
+// not an alias route. Keep the shared C editor/toolchain regressions here.
+export async function choosePlaygroundExample(page, id) {
+  await openTools(page, "projects");
+  const examples=page.locator(".project-examples");
+  if(!await examples.evaluate(el=>el.open))await examples.locator(":scope > summary").click();
+  await page.locator("#project-example").selectOption("example-"+id);
+  await page.locator("#open-example").click();
+  await expect(page.locator("#run")).toBeEnabled();
+}
+export async function openPlaygroundExample(page,id) {
+  await page.goto("/playground/");
+  await expect(page.locator("#run")).toBeEnabled();
+  await choosePlaygroundExample(page,id);
+}

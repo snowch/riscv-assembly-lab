@@ -1,0 +1,317 @@
+GCC_VERSION riscv32-pico-elf-gcc (g40a0c160a) 16.1.0
+QEMU_VERSION qemu-riscv64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+READELF_VERSION GNU readelf (GNU Binutils for Debian) 2.44
+C_OBJECT {"compiler":"pinned-tcc-wasm","sourceSHA256":"f4052f4a36e9fd3b5a706aa90a6c635925e0d82e4f97530c1ad4ee507c66c5aa","sha256":"06fb6375d17b5ae08d0c89b7a49cb964fe0d6a7014df018f96024216d3889b69","eFlags":4,"bytes":944}
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              REL (Relocatable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          0 (bytes into file)
+  Start of section headers:          368 (bytes into file)
+  Flags:                             0x4, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           0 (bytes)
+  Number of program headers:         0
+  Size of section headers:           64 (bytes)
+  Number of section headers:         9
+  Section header string table index: 8
+
+Relocation section '.rela.text' at offset 0x110 contains 1 entry:
+  Offset          Info           Type           Sym. Value    Sym. Name + Addend
+000000000024  000300000013 R_RISCV_CALL_PLT  0000000000000000 asm_mul_add + 0
+
+
+/tmp/riscv-hard-float-abi-oLZyYT/bridge-tcc.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+0000000000000000 <c_bridge>:
+   0:	fd010113         	addi	sp,sp,-48
+   4:	02113423         	sd	ra,40(sp)
+   8:	02813023         	sd	s0,32(sp)
+   c:	03010413         	addi	s0,sp,48
+  10:	00000013         	nop
+  14:	fea43427         	fsd	fa0,-24(s0)
+  18:	feb43027         	fsd	fa1,-32(s0)
+  1c:	fe043587         	fld	fa1,-32(s0)
+  20:	fe843507         	fld	fa0,-24(s0)
+  24:	00000097         	auipc	ra,0x0
+			24: R_RISCV_CALL_PLT	asm_mul_add
+  28:	000080e7         	jalr	ra # 24 <c_bridge+0x24>
+  2c:	fca43c27         	fsd	fa0,-40(s0)
+  30:	fd843507         	fld	fa0,-40(s0)
+  34:	fe043587         	fld	fa1,-32(s0)
+  38:	02b575d3         	fadd.d	fa1,fa0,fa1
+  3c:	22b58553         	fmv.d	fa0,fa1
+  40:	02813083         	ld	ra,40(sp)
+  44:	02013403         	ld	s0,32(sp)
+  48:	03010113         	addi	sp,sp,48
+  4c:	00008067         	ret
+
+ACTUAL_ABI {"compiler":"pinned-tcc-wasm","label":"starter","elfSHA256":"a7760a97585512bb4b3686f833ece5f2a2243bce37313f8a17190f07c8f5b158","calleeSaveViolation":false,"actualGuestReturn":true,"savedFs0":"0x401c000000000000","rows":[{"name":"before_c","pc":"0x0000000000010038","sp":"0x0000000000012fe0","ra":"0x000000000000038a","s2":"0x0000000000012fe0","fa0":"0x3ff8000000000000","fa1":"0x4000000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_entry","pc":"0x000000000001004c","sp":"0x0000000000012fb0","ra":"0x00000000000100bc","s2":"0x0000000000012fe0","fa0":"0x3ff8000000000000","fa1":"0x4000000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_saved","pc":"0x0000000000010054","sp":"0x0000000000012fa0","ra":"0x00000000000100bc","s2":"0x0000000000012fe0","fa0":"0x3ff8000000000000","fa1":"0x4000000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_return","pc":"0x000000000001008c","sp":"0x0000000000012fb0","ra":"0x00000000000100bc","s2":"0x0000000000012fe0","fa0":"0x4014000000000000","fa1":"0x7ff8123456789abc","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"},{"name":"after_c","pc":"0x0000000000010040","sp":"0x0000000000012fe0","ra":"0x0000000000010040","s2":"0x0000000000012fe0","fa0":"0x401c000000000000","fa1":"0x401c000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"}]}
+ACTUAL_LINKED pinned-tcc-wasm ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x10000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          5520 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         2
+  Size of section headers:           64 (bytes)
+  Number of section headers:         11
+  Section header string table index: 10
+Attribute Section: riscv
+File Attributes
+  Tag_RISCV_arch: "rv64i2p1_m2p0_a2p1_f2p2_d2p2_c2p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcd1p0"
+
+/tmp/riscv-hard-float-abi-oLZyYT/starter-pinned-tcc-wasm.elf:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+0000000000010000 <_start>:
+   10000:	00010913         	mv	s2,sp
+   10004:	7ff0029b         	addiw	t0,zero,2047
+   10008:	03329293         	slli	t0,t0,0x33
+   1000c:	f2028553         	fmv.d.x	fa0,t0
+   10010:	0010029b         	addiw	t0,zero,1
+   10014:	03e29293         	slli	t0,t0,0x3e
+   10018:	f20285d3         	fmv.d.x	fa1,t0
+   1001c:	000012b7         	lui	t0,0x1
+   10020:	0072829b         	addiw	t0,t0,7 # 1007 <_start-0xeff9>
+   10024:	03229293         	slli	t0,t0,0x32
+   10028:	f2028453         	fmv.d.x	fs0,t0
+   1002c:	fff0029b         	addiw	t0,zero,-1
+   10030:	03f29293         	slli	t0,t0,0x3f
+   10034:	f20284d3         	fmv.d.x	fs1,t0
+
+0000000000010038 <before_c>:
+   10038:	00000097         	auipc	ra,0x0
+   1003c:	058080e7         	jalr	88(ra) # 10090 <c_bridge>
+
+0000000000010040 <after_c>:
+   10040:	00000513         	li	a0,0
+   10044:	00200893         	li	a7,2
+   10048:	00000073         	ecall
+
+000000000001004c <asm_mul_add>:
+   1004c:	ff010113         	addi	sp,sp,-16
+   10050:	00813427         	fsd	fs0,8(sp)
+
+0000000000010054 <asm_saved>:
+   10054:	12b57453         	fmul.d	fs0,fa0,fa1
+   10058:	02b47553         	fadd.d	fa0,fs0,fa1
+   1005c:	01ffe2b7         	lui	t0,0x1ffe
+   10060:	0492829b         	addiw	t0,t0,73 # 1ffe049 <c_bridge+0x1fedfb9>
+   10064:	00d29293         	slli	t0,t0,0xd
+   10068:	a2b28293         	addi	t0,t0,-1493
+   1006c:	00c29293         	slli	t0,t0,0xc
+   10070:	3c528293         	addi	t0,t0,965
+   10074:	00d29293         	slli	t0,t0,0xd
+   10078:	abc28293         	addi	t0,t0,-1348
+   1007c:	f20285d3         	fmv.d.x	fa1,t0
+   10080:	f2028053         	fmv.d.x	ft0,t0
+   10084:	00813407         	fld	fs0,8(sp)
+   10088:	01010113         	addi	sp,sp,16
+
+000000000001008c <asm_return>:
+   1008c:	00008067         	ret
+
+0000000000010090 <c_bridge>:
+   10090:	fd010113         	addi	sp,sp,-48
+   10094:	02113423         	sd	ra,40(sp)
+   10098:	02813023         	sd	s0,32(sp)
+   1009c:	03010413         	addi	s0,sp,48
+   100a0:	00000013         	nop
+   100a4:	fea43427         	fsd	fa0,-24(s0)
+   100a8:	feb43027         	fsd	fa1,-32(s0)
+   100ac:	fe043587         	fld	fa1,-32(s0)
+   100b0:	fe843507         	fld	fa0,-24(s0)
+   100b4:	00000097         	auipc	ra,0x0
+   100b8:	f98080e7         	jalr	-104(ra) # 1004c <asm_mul_add>
+   100bc:	fca43c27         	fsd	fa0,-40(s0)
+   100c0:	fd843507         	fld	fa0,-40(s0)
+   100c4:	fe043587         	fld	fa1,-32(s0)
+   100c8:	02b575d3         	fadd.d	fa1,fa0,fa1
+   100cc:	22b58553         	fmv.d	fa0,fa1
+   100d0:	02813083         	ld	ra,40(sp)
+   100d4:	02013403         	ld	s0,32(sp)
+   100d8:	03010113         	addi	sp,sp,48
+   100dc:	00008067         	ret
+
+QEMU_REFERENCE {"compiler":"pinned-tcc-wasm","label":"starter","expectedExit":0,"actualExit":0,"elfSHA256":"3a404914848459aea8a93a280543b5692481bcc0fd57a043eb1b73683aae1de6"}
+ACTUAL_ABI {"compiler":"pinned-tcc-wasm","label":"fresh-positive","elfSHA256":"45efeb472c2bb96c57651952ca81dc6a424f9f823f2bded299540f0b218a0355","calleeSaveViolation":false,"actualGuestReturn":true,"savedFs0":"0x401c000000000000","rows":[{"name":"before_c","pc":"0x000000000001003c","sp":"0x0000000000012fe0","ra":"0x000000000000038a","s2":"0x0000000000012fe0","fa0":"0x4000000000000000","fa1":"0x4008000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_entry","pc":"0x0000000000010050","sp":"0x0000000000012fb0","ra":"0x00000000000100c4","s2":"0x0000000000012fe0","fa0":"0x4000000000000000","fa1":"0x4008000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_saved","pc":"0x0000000000010058","sp":"0x0000000000012fa0","ra":"0x00000000000100c4","s2":"0x0000000000012fe0","fa0":"0x4000000000000000","fa1":"0x4008000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_return","pc":"0x0000000000010090","sp":"0x0000000000012fb0","ra":"0x00000000000100c4","s2":"0x0000000000012fe0","fa0":"0x4022000000000000","fa1":"0x7ff8123456789abc","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"},{"name":"after_c","pc":"0x0000000000010044","sp":"0x0000000000012fe0","ra":"0x0000000000010044","s2":"0x0000000000012fe0","fa0":"0x4028000000000000","fa1":"0x4028000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"}]}
+QEMU_REFERENCE {"compiler":"pinned-tcc-wasm","label":"fresh-positive","expectedExit":0,"actualExit":0,"elfSHA256":"325bfbac32406cbb4f6cd78bc38b7feb043b5054d32f5e45c5f41f1c350d676a"}
+ACTUAL_ABI {"compiler":"pinned-tcc-wasm","label":"fresh-negative","elfSHA256":"b5681b64671e728cb548eb8f70d36b135e58a8780ec26761f31f880aef26e4cf","calleeSaveViolation":false,"actualGuestReturn":true,"savedFs0":"0x401c000000000000","rows":[{"name":"before_c","pc":"0x0000000000010038","sp":"0x0000000000012fe0","ra":"0x000000000000038a","s2":"0x0000000000012fe0","fa0":"0xc000000000000000","fa1":"0x3fe0000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_entry","pc":"0x000000000001004c","sp":"0x0000000000012fb0","ra":"0x00000000000100bc","s2":"0x0000000000012fe0","fa0":"0xc000000000000000","fa1":"0x3fe0000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_saved","pc":"0x0000000000010054","sp":"0x0000000000012fa0","ra":"0x00000000000100bc","s2":"0x0000000000012fe0","fa0":"0xc000000000000000","fa1":"0x3fe0000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_return","pc":"0x000000000001008c","sp":"0x0000000000012fb0","ra":"0x00000000000100bc","s2":"0x0000000000012fe0","fa0":"0xbfe0000000000000","fa1":"0x7ff8123456789abc","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"},{"name":"after_c","pc":"0x0000000000010040","sp":"0x0000000000012fe0","ra":"0x0000000000010040","s2":"0x0000000000012fe0","fa0":"0x0000000000000000","fa1":"0x0000000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"}]}
+QEMU_REFERENCE {"compiler":"pinned-tcc-wasm","label":"fresh-negative","expectedExit":0,"actualExit":0,"elfSHA256":"13ecfa2332c281017e3574842b8f94279073eca49bb0747cd890566a703d22dc"}
+ACTUAL_ABI {"compiler":"pinned-tcc-wasm","label":"fresh-zero","elfSHA256":"f0c7fb7694e6574c755059126b8edfb9ef3b1990b13d2b39c9ff0294e05f2e2d","calleeSaveViolation":false,"actualGuestReturn":true,"savedFs0":"0x401c000000000000","rows":[{"name":"before_c","pc":"0x0000000000010034","sp":"0x0000000000012fe0","ra":"0x000000000000038a","s2":"0x0000000000012fe0","fa0":"0x0000000000000000","fa1":"0x4010000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_entry","pc":"0x0000000000010048","sp":"0x0000000000012fb0","ra":"0x00000000000100bc","s2":"0x0000000000012fe0","fa0":"0x0000000000000000","fa1":"0x4010000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_saved","pc":"0x0000000000010050","sp":"0x0000000000012fa0","ra":"0x00000000000100bc","s2":"0x0000000000012fe0","fa0":"0x0000000000000000","fa1":"0x4010000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_return","pc":"0x0000000000010088","sp":"0x0000000000012fb0","ra":"0x00000000000100bc","s2":"0x0000000000012fe0","fa0":"0x4010000000000000","fa1":"0x7ff8123456789abc","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"},{"name":"after_c","pc":"0x000000000001003c","sp":"0x0000000000012fe0","ra":"0x000000000001003c","s2":"0x0000000000012fe0","fa0":"0x4020000000000000","fa1":"0x4020000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"}]}
+QEMU_REFERENCE {"compiler":"pinned-tcc-wasm","label":"fresh-zero","expectedExit":0,"actualExit":0,"elfSHA256":"fe8fe923727f34ac85c2ef80b7ccc2831ecb956dd0127d19eab28d693116c887"}
+ACTUAL_ABI {"compiler":"pinned-tcc-wasm","label":"missing-fld","elfSHA256":"1c740f93d71d2ca2c1513d7515d1b1b4c089f0f423ba83c1c62cea603740b14d","calleeSaveViolation":true,"actualGuestReturn":true,"savedFs0":"0x401c000000000000","rows":[{"name":"before_c","pc":"0x0000000000010038","sp":"0x0000000000012fe0","ra":"0x000000000000038a","s2":"0x0000000000012fe0","fa0":"0x3ff8000000000000","fa1":"0x4000000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_entry","pc":"0x000000000001004c","sp":"0x0000000000012fb0","ra":"0x00000000000100bc","s2":"0x0000000000012fe0","fa0":"0x3ff8000000000000","fa1":"0x4000000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_saved","pc":"0x0000000000010054","sp":"0x0000000000012fa0","ra":"0x00000000000100bc","s2":"0x0000000000012fe0","fa0":"0x3ff8000000000000","fa1":"0x4000000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_return","pc":"0x0000000000010088","sp":"0x0000000000012fb0","ra":"0x00000000000100bc","s2":"0x0000000000012fe0","fa0":"0x4014000000000000","fa1":"0x7ff8123456789abc","fs0":"0x4008000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"},{"name":"after_c","pc":"0x0000000000010040","sp":"0x0000000000012fe0","ra":"0x0000000000010040","s2":"0x0000000000012fe0","fa0":"0x401c000000000000","fa1":"0x401c000000000000","fs0":"0x4008000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"}]}
+QEMU_REFERENCE {"compiler":"pinned-tcc-wasm","label":"missing-fld","expectedExit":1,"actualExit":1,"elfSHA256":"9b26e5b3d53e15a2527cd6f2752169a1f65df05abf635e80ddf3c85a5d49fe5c"}
+C_OBJECT {"compiler":"native-gcc","sourceSHA256":"f4052f4a36e9fd3b5a706aa90a6c635925e0d82e4f97530c1ad4ee507c66c5aa","sha256":"ca4cc8e1c375eb464f352ddbb85dcecc29d10d0e73f28cdf8b3a1f72b2aca196","eFlags":5,"bytes":1456}
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              REL (Relocatable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          0 (bytes into file)
+  Start of section headers:          752 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           0 (bytes)
+  Number of program headers:         0
+  Size of section headers:           64 (bytes)
+  Number of section headers:         11
+  Section header string table index: 10
+
+Relocation section '.rela.text' at offset 0x278 contains 1 entry:
+  Offset          Info           Type           Sym. Value    Sym. Name + Addend
+000000000006  000a00000013 R_RISCV_CALL_PLT  0000000000000000 asm_mul_add + 0
+Attribute Section: riscv
+File Attributes
+  Tag_RISCV_stack_align: 16-bytes
+  Tag_RISCV_arch: "rv64i2p1_m2p0_a2p1_f2p2_d2p2_c2p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcd1p0"
+
+
+/tmp/riscv-hard-float-abi-oLZyYT/bridge-gcc.o:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+0000000000000000 <c_bridge>:
+   0:	1101             	addi	sp,sp,-32
+   2:	ec06             	sd	ra,24(sp)
+   4:	a42e             	fsd	fa1,8(sp)
+   6:	00000097         	auipc	ra,0x0
+			6: R_RISCV_CALL_PLT	asm_mul_add
+   a:	000080e7         	jalr	ra # 6 <c_bridge+0x6>
+   e:	25a2             	fld	fa1,8(sp)
+  10:	60e2             	ld	ra,24(sp)
+  12:	02a5f553         	fadd.d	fa0,fa1,fa0
+  16:	6105             	addi	sp,sp,32
+  18:	8082             	ret
+
+ACTUAL_ABI {"compiler":"native-gcc","label":"starter","elfSHA256":"d262bad260d693afd55b38d189c1684f536edce023f952381f0cea553fd4be61","calleeSaveViolation":false,"actualGuestReturn":true,"savedFs0":"0x401c000000000000","rows":[{"name":"before_c","pc":"0x0000000000010038","sp":"0x0000000000012fe0","ra":"0x000000000000038a","s2":"0x0000000000012fe0","fa0":"0x3ff8000000000000","fa1":"0x4000000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_entry","pc":"0x000000000001004c","sp":"0x0000000000012fc0","ra":"0x000000000001009e","s2":"0x0000000000012fe0","fa0":"0x3ff8000000000000","fa1":"0x4000000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_saved","pc":"0x0000000000010054","sp":"0x0000000000012fb0","ra":"0x000000000001009e","s2":"0x0000000000012fe0","fa0":"0x3ff8000000000000","fa1":"0x4000000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_return","pc":"0x000000000001008c","sp":"0x0000000000012fc0","ra":"0x000000000001009e","s2":"0x0000000000012fe0","fa0":"0x4014000000000000","fa1":"0x7ff8123456789abc","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"},{"name":"after_c","pc":"0x0000000000010040","sp":"0x0000000000012fe0","ra":"0x0000000000010040","s2":"0x0000000000012fe0","fa0":"0x401c000000000000","fa1":"0x4000000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"}]}
+ACTUAL_LINKED native-gcc ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x10000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          5744 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         3
+  Size of section headers:           64 (bytes)
+  Number of section headers:         12
+  Section header string table index: 11
+Attribute Section: riscv
+File Attributes
+  Tag_RISCV_stack_align: 16-bytes
+  Tag_RISCV_arch: "rv64i2p1_m2p0_a2p1_f2p2_d2p2_c2p0_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zca1p0_zcd1p0"
+
+/tmp/riscv-hard-float-abi-oLZyYT/starter-native-gcc.elf:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+0000000000010000 <_start>:
+   10000:	00010913         	mv	s2,sp
+   10004:	7ff0029b         	addiw	t0,zero,2047
+   10008:	03329293         	slli	t0,t0,0x33
+   1000c:	f2028553         	fmv.d.x	fa0,t0
+   10010:	0010029b         	addiw	t0,zero,1
+   10014:	03e29293         	slli	t0,t0,0x3e
+   10018:	f20285d3         	fmv.d.x	fa1,t0
+   1001c:	000012b7         	lui	t0,0x1
+   10020:	0072829b         	addiw	t0,t0,7 # 1007 <_start-0xeff9>
+   10024:	03229293         	slli	t0,t0,0x32
+   10028:	f2028453         	fmv.d.x	fs0,t0
+   1002c:	fff0029b         	addiw	t0,zero,-1
+   10030:	03f29293         	slli	t0,t0,0x3f
+   10034:	f20284d3         	fmv.d.x	fs1,t0
+
+0000000000010038 <before_c>:
+   10038:	00000097         	auipc	ra,0x0
+   1003c:	058080e7         	jalr	88(ra) # 10090 <c_bridge>
+
+0000000000010040 <after_c>:
+   10040:	00000513         	li	a0,0
+   10044:	00200893         	li	a7,2
+   10048:	00000073         	ecall
+
+000000000001004c <asm_mul_add>:
+   1004c:	ff010113         	addi	sp,sp,-16
+   10050:	00813427         	fsd	fs0,8(sp)
+
+0000000000010054 <asm_saved>:
+   10054:	12b57453         	fmul.d	fs0,fa0,fa1
+   10058:	02b47553         	fadd.d	fa0,fs0,fa1
+   1005c:	01ffe2b7         	lui	t0,0x1ffe
+   10060:	0492829b         	addiw	t0,t0,73 # 1ffe049 <c_bridge+0x1fedfb9>
+   10064:	00d29293         	slli	t0,t0,0xd
+   10068:	a2b28293         	addi	t0,t0,-1493
+   1006c:	00c29293         	slli	t0,t0,0xc
+   10070:	3c528293         	addi	t0,t0,965
+   10074:	00d29293         	slli	t0,t0,0xd
+   10078:	abc28293         	addi	t0,t0,-1348
+   1007c:	f20285d3         	fmv.d.x	fa1,t0
+   10080:	f2028053         	fmv.d.x	ft0,t0
+   10084:	00813407         	fld	fs0,8(sp)
+   10088:	01010113         	addi	sp,sp,16
+
+000000000001008c <asm_return>:
+   1008c:	00008067         	ret
+
+0000000000010090 <c_bridge>:
+   10090:	1101             	addi	sp,sp,-32
+   10092:	ec06             	sd	ra,24(sp)
+   10094:	a42e             	fsd	fa1,8(sp)
+   10096:	00000097         	auipc	ra,0x0
+   1009a:	fb6080e7         	jalr	-74(ra) # 1004c <asm_mul_add>
+   1009e:	25a2             	fld	fa1,8(sp)
+   100a0:	60e2             	ld	ra,24(sp)
+   100a2:	02a5f553         	fadd.d	fa0,fa1,fa0
+   100a6:	6105             	addi	sp,sp,32
+   100a8:	8082             	ret
+
+QEMU_REFERENCE {"compiler":"native-gcc","label":"starter","expectedExit":0,"actualExit":0,"elfSHA256":"e6e92d2a954f564f035a1d74c4c20e4528dea12f5c22ac67954280fa6cc01c2c"}
+ACTUAL_ABI {"compiler":"native-gcc","label":"fresh-positive","elfSHA256":"ee26e40d72551f2aead118eba10edc152e8225721451dce2d773796b808f53af","calleeSaveViolation":false,"actualGuestReturn":true,"savedFs0":"0x401c000000000000","rows":[{"name":"before_c","pc":"0x000000000001003c","sp":"0x0000000000012fe0","ra":"0x000000000000038a","s2":"0x0000000000012fe0","fa0":"0x4000000000000000","fa1":"0x4008000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_entry","pc":"0x0000000000010050","sp":"0x0000000000012fc0","ra":"0x00000000000100a2","s2":"0x0000000000012fe0","fa0":"0x4000000000000000","fa1":"0x4008000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_saved","pc":"0x0000000000010058","sp":"0x0000000000012fb0","ra":"0x00000000000100a2","s2":"0x0000000000012fe0","fa0":"0x4000000000000000","fa1":"0x4008000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_return","pc":"0x0000000000010090","sp":"0x0000000000012fc0","ra":"0x00000000000100a2","s2":"0x0000000000012fe0","fa0":"0x4022000000000000","fa1":"0x7ff8123456789abc","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"},{"name":"after_c","pc":"0x0000000000010044","sp":"0x0000000000012fe0","ra":"0x0000000000010044","s2":"0x0000000000012fe0","fa0":"0x4028000000000000","fa1":"0x4008000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"}]}
+QEMU_REFERENCE {"compiler":"native-gcc","label":"fresh-positive","expectedExit":0,"actualExit":0,"elfSHA256":"93f2109cd6170335793dd731140fc7e2c0a03b59d578de8443b0134395076732"}
+ACTUAL_ABI {"compiler":"native-gcc","label":"fresh-negative","elfSHA256":"9cb996771b5ca6fd416f2e948267890814056f23f27e0b548d22d9fd373f2172","calleeSaveViolation":false,"actualGuestReturn":true,"savedFs0":"0x401c000000000000","rows":[{"name":"before_c","pc":"0x0000000000010038","sp":"0x0000000000012fe0","ra":"0x000000000000038a","s2":"0x0000000000012fe0","fa0":"0xc000000000000000","fa1":"0x3fe0000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_entry","pc":"0x000000000001004c","sp":"0x0000000000012fc0","ra":"0x000000000001009e","s2":"0x0000000000012fe0","fa0":"0xc000000000000000","fa1":"0x3fe0000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_saved","pc":"0x0000000000010054","sp":"0x0000000000012fb0","ra":"0x000000000001009e","s2":"0x0000000000012fe0","fa0":"0xc000000000000000","fa1":"0x3fe0000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_return","pc":"0x000000000001008c","sp":"0x0000000000012fc0","ra":"0x000000000001009e","s2":"0x0000000000012fe0","fa0":"0xbfe0000000000000","fa1":"0x7ff8123456789abc","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"},{"name":"after_c","pc":"0x0000000000010040","sp":"0x0000000000012fe0","ra":"0x0000000000010040","s2":"0x0000000000012fe0","fa0":"0x0000000000000000","fa1":"0x3fe0000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"}]}
+QEMU_REFERENCE {"compiler":"native-gcc","label":"fresh-negative","expectedExit":0,"actualExit":0,"elfSHA256":"75cc887126c6de8c69699f6d195a8c5660e0e6b4c8905a54cc4cad9c212e1dec"}
+ACTUAL_ABI {"compiler":"native-gcc","label":"fresh-zero","elfSHA256":"75f42e098c9d75ef843c9178739a648ebb297f8078cc55e9254f71cb5bfca51a","calleeSaveViolation":false,"actualGuestReturn":true,"savedFs0":"0x401c000000000000","rows":[{"name":"before_c","pc":"0x0000000000010034","sp":"0x0000000000012fe0","ra":"0x000000000000038a","s2":"0x0000000000012fe0","fa0":"0x0000000000000000","fa1":"0x4010000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_entry","pc":"0x0000000000010048","sp":"0x0000000000012fc0","ra":"0x000000000001009a","s2":"0x0000000000012fe0","fa0":"0x0000000000000000","fa1":"0x4010000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_saved","pc":"0x0000000000010050","sp":"0x0000000000012fb0","ra":"0x000000000001009a","s2":"0x0000000000012fe0","fa0":"0x0000000000000000","fa1":"0x4010000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_return","pc":"0x0000000000010088","sp":"0x0000000000012fc0","ra":"0x000000000001009a","s2":"0x0000000000012fe0","fa0":"0x4010000000000000","fa1":"0x7ff8123456789abc","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"},{"name":"after_c","pc":"0x000000000001003c","sp":"0x0000000000012fe0","ra":"0x000000000001003c","s2":"0x0000000000012fe0","fa0":"0x4020000000000000","fa1":"0x4010000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"}]}
+QEMU_REFERENCE {"compiler":"native-gcc","label":"fresh-zero","expectedExit":0,"actualExit":0,"elfSHA256":"f666d2840b2547fc8aa26ade50ab487129529856a1fb0f1f15227d769b2490ef"}
+ACTUAL_ABI {"compiler":"native-gcc","label":"missing-fld","elfSHA256":"c44af20ae656ef5adc77cbd5e2421190f14130e5cc476e996bb5909a6da8f464","calleeSaveViolation":true,"actualGuestReturn":true,"savedFs0":"0x401c000000000000","rows":[{"name":"before_c","pc":"0x0000000000010038","sp":"0x0000000000012fe0","ra":"0x000000000000038a","s2":"0x0000000000012fe0","fa0":"0x3ff8000000000000","fa1":"0x4000000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_entry","pc":"0x000000000001004c","sp":"0x0000000000012fc0","ra":"0x000000000001009a","s2":"0x0000000000012fe0","fa0":"0x3ff8000000000000","fa1":"0x4000000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_saved","pc":"0x0000000000010054","sp":"0x0000000000012fb0","ra":"0x000000000001009a","s2":"0x0000000000012fe0","fa0":"0x3ff8000000000000","fa1":"0x4000000000000000","fs0":"0x401c000000000000","fs1":"0x8000000000000000","ft0":"0x0000000000000000"},{"name":"asm_return","pc":"0x0000000000010088","sp":"0x0000000000012fc0","ra":"0x000000000001009a","s2":"0x0000000000012fe0","fa0":"0x4014000000000000","fa1":"0x7ff8123456789abc","fs0":"0x4008000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"},{"name":"after_c","pc":"0x0000000000010040","sp":"0x0000000000012fe0","ra":"0x0000000000010040","s2":"0x0000000000012fe0","fa0":"0x401c000000000000","fa1":"0x4000000000000000","fs0":"0x4008000000000000","fs1":"0x8000000000000000","ft0":"0x7ff8123456789abc"}]}
+QEMU_REFERENCE {"compiler":"native-gcc","label":"missing-fld","expectedExit":1,"actualExit":1,"elfSHA256":"f012fa566df0c281a5fde2413f81c6d10118ea4fc32bf845222aad4b178d9696"}
+SUMMARY {"pinnedTccGuestPass":4,"nativeGccGuestPass":4,"actualNegativeAbiViolations":2,"independentQemuPositive":8,"independentQemuNegative":2}

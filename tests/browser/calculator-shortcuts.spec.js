@@ -1,14 +1,14 @@
 // Copyright © 2026 Christopher Snow
 import { test, expect } from "@playwright/test";
 
-for (const lesson of ["addition", "hello-world"]) {
+for (const [lesson, route] of [["addition", "add-subtract"], ["hello-world", "hello-world"]]) {
   test(`calculator shortcuts stay inside the dialog on ${lesson}`, async ({
     page,
   }) => {
-    await page.goto(`/lessons/${lesson}/`);
+    await page.goto(`/lessons/${route}/`);
     await expect(page.locator("#run")).toBeEnabled();
     if (lesson === "addition") {
-      await page.locator("#step").click();
+      await page.locator("#debug").click();
       await expect(page.locator("#state-badge")).toHaveText("Paused", {
         timeout: 45000,
       });
@@ -40,10 +40,12 @@ for (const lesson of ["addition", "hello-world"]) {
     await expect(page.locator("#calculator-dialog")).not.toBeVisible();
     await expect(page.locator("#open-calculator")).toBeFocused();
     if (lesson === "addition") {
-      await page.locator("#continue").click();
+      await page.locator("#step").click();
       await expect(page.locator("#t2-decimal")).toHaveText("12", {
         timeout: 45000,
       });
+      await page.locator("#continue").click();
+      await expect(page.locator("#state-badge")).toHaveText("Finished", {timeout:45000});
     }
   });
 }

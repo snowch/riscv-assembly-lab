@@ -2,8 +2,9 @@
 import { test, expect } from "@playwright/test";
 import { fillSource, loadExercise, returnToExample } from "./editor-helpers.js";
 
+// The batch/reference/case picker remain real on this current arithmetic fragment.
 const go = async (page) => {
-  await page.goto("/lessons/addition/");
+  await page.goto("/lessons/addition-wraps/");
   await expect(page.locator("#run")).toBeEnabled();
 };
 const barTop = (page) =>
@@ -72,7 +73,7 @@ test("the optional exercise leaves a paused example untouched until explicitly l
   await expect(page.locator(".cm-content")).toBeFocused();
   await expect(page.locator("#continue")).not.toBeVisible();
   await expect(page.locator("#t0-decimal")).toHaveText("—");
-  await expect(page.locator("#starting-state")).toContainText("t0 = 14");
+  await expect(page.locator("#starting-state")).toContainText("t0 = 24");
   await returnToExample(page);
   await expect(page.locator("#source")).toHaveValue(example);
   await expect(page.locator("#editor-context")).toBeFocused();
@@ -93,7 +94,7 @@ test("returning from a saved exercise keeps the toolbar and working height stead
   const exercise = "add t2,t0,t1\n";
   await page.evaluate(
     (value) =>
-      localStorage.setItem("riscv-assembly-lab:addition:challenge:v2", value),
+      localStorage.setItem("riscv-assembly-lab:addition-wraps:challenge:v2", value),
     exercise,
   );
   await fillSource(page, example);

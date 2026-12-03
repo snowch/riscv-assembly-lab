@@ -1,0 +1,1115 @@
+VERSIONS GNU readelf (GNU Binutils for Debian) 2.44 qemu-riscv64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+EXACT_AGGREGATE {"sourceSha256":"afc81fe59e95992cf5050377f969a6a7883be9bc2100f51e736f52cfefa31214","undefined":["memset"],"memsetRelocations":[{"section":".rela.text","offset":220,"kind":19,"symbol":"memset","addend":0}],"compilerDiagnostics":[]}
+ARTIFACT {"name":"record.o","sha256":"d3de851466d5445dbe9be9a220f275af090d10dc02fcbf6c4d641a71953f459e","bytes":1232}
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              REL (Relocatable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          0 (bytes into file)
+  Start of section headers:          656 (bytes into file)
+  Flags:                             0x4, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           0 (bytes)
+  Number of program headers:         0
+  Size of section headers:           64 (bytes)
+  Number of section headers:         9
+  Section header string table index: 8
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        0000000000000000 000040 000114 00  AX  0   0  8
+  [ 2] .data             PROGBITS        0000000000000000 000160 000000 00  WA  0   0  8
+  [ 3] .data.ro          PROGBITS        0000000000000000 000160 000000 00  WA  0   0  8
+  [ 4] .bss              NOBITS          0000000000000000 000160 000000 00  WA  0   0  8
+  [ 5] .symtab           SYMTAB          0000000000000000 000160 000090 18      6   2  8
+  [ 6] .strtab           STRTAB          0000000000000000 0001f0 000037 00      0   0  1
+  [ 7] .rela.text        RELA            0000000000000000 000230 000018 18      5   1  8
+  [ 8] .shstrtab         STRTAB          0000000000000000 000250 000040 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), p (processor specific)
+
+Relocation section '.rela.text' at offset 0x230 contains 1 entry:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+00000000000000dc  0000000500000013 R_RISCV_CALL_PLT       0000000000000000 memset + 0
+
+Symbol table '.symtab' contains 6 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND
+     1: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS record.c
+     2: 0000000000000000    88 FUNC    GLOBAL DEFAULT    1 record_score
+     3: 0000000000000058    92 FUNC    GLOBAL DEFAULT    1 record_layout
+     4: 00000000000000b4    96 FUNC    GLOBAL DEFAULT    1 pair_shift
+     5: 0000000000000000     0 FUNC    GLOBAL DEFAULT  UND memset
+
+ASSEMBLE {"name":"start.s","sourceSha256":"6e36cf600b95238ab5d1ed387c2d737adc1d7f31132effa0285b46f0118b19a3","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"f0508c4f8b632ad2a2dcfe6c85c49ff228a21fab9af04bb53a800c5e7014ff62"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"f0508c4f8b632ad2a2dcfe6c85c49ff228a21fab9af04bb53a800c5e7014ff62","record.o":"d3de851466d5445dbe9be9a220f275af090d10dc02fcbf6c4d641a71953f459e"},"status":1,"diagnostics":"/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js: record.o: in function `pair_shift':\nrecord.c:(.text+0xdc): undefined reference to `memset'"}
+C_OPTION_PROBE_FAILED {"args":["-c","-nostdinc","-fno-common","-O0","record.c"],"message":"unreachable","diagnostics":[]}
+C_OPTION_PROBE_FAILED {"args":["-c","-nostdinc","-fno-common","-O2","record.c"],"message":"unreachable","diagnostics":[]}
+C_OPTION_PROBE {"args":["-c","-nostdinc","-fno-common","-fno-builtin","-Wunsupported","record.c"],"sourceSha256":"afc81fe59e95992cf5050377f969a6a7883be9bc2100f51e736f52cfefa31214","objectSha256":"d3de851466d5445dbe9be9a220f275af090d10dc02fcbf6c4d641a71953f459e","undefined":["memset"],"diagnostics":[]}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"f0508c4f8b632ad2a2dcfe6c85c49ff228a21fab9af04bb53a800c5e7014ff62","record.o":"d3de851466d5445dbe9be9a220f275af090d10dc02fcbf6c4d641a71953f459e"},"status":1,"diagnostics":"/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js: record.o: in function `pair_shift':\nrecord.c:(.text+0xdc): undefined reference to `memset'"}
+C_OPTION_PROBE {"args":["-c","-nostdinc","-fno-common","-ffreestanding","-Wunsupported","record.c"],"sourceSha256":"afc81fe59e95992cf5050377f969a6a7883be9bc2100f51e736f52cfefa31214","objectSha256":"d3de851466d5445dbe9be9a220f275af090d10dc02fcbf6c4d641a71953f459e","undefined":["memset"],"diagnostics":[]}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"f0508c4f8b632ad2a2dcfe6c85c49ff228a21fab9af04bb53a800c5e7014ff62","record.o":"d3de851466d5445dbe9be9a220f275af090d10dc02fcbf6c4d641a71953f459e"},"status":1,"diagnostics":"/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js: record.o: in function `pair_shift':\nrecord.c:(.text+0xdc): undefined reference to `memset'"}
+C_OPTION_PROBE {"args":["-c","-nostdinc","-fno-common","-nostdlib","record.c"],"sourceSha256":"afc81fe59e95992cf5050377f969a6a7883be9bc2100f51e736f52cfefa31214","objectSha256":"d3de851466d5445dbe9be9a220f275af090d10dc02fcbf6c4d641a71953f459e","undefined":["memset"],"diagnostics":[]}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"f0508c4f8b632ad2a2dcfe6c85c49ff228a21fab9af04bb53a800c5e7014ff62","record.o":"d3de851466d5445dbe9be9a220f275af090d10dc02fcbf6c4d641a71953f459e"},"status":1,"diagnostics":"/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js: record.o: in function `pair_shift':\nrecord.c:(.text+0xdc): undefined reference to `memset'"}
+ASSEMBLE {"name":"start.s","sourceSha256":"6e36cf600b95238ab5d1ed387c2d737adc1d7f31132effa0285b46f0118b19a3","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"f0508c4f8b632ad2a2dcfe6c85c49ff228a21fab9af04bb53a800c5e7014ff62"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"f0508c4f8b632ad2a2dcfe6c85c49ff228a21fab9af04bb53a800c5e7014ff62","record.o":"b57a5a44ffc05e6c62fb9ad914c790b50d0e8546e2ef13ffb06625ec2c6b6168"},"status":0,"diagnostics":""}
+DIAGNOSTIC_ONLY_ASSIGNMENT {"sourceSha256":"2e251d3e9090b3ad83838a4d033e36d07a1c1f3f8dee80e2dd8e3dfed00cdbad","inputs":[7,-12,100,3,9],"results":[95,160408,4,8],"elfSha256":"753c920717da9281b7c2e57f8337a0099d72d5da521008fd46b8134216602660"}
+ASSEMBLE {"name":"start.s","sourceSha256":"0cfd930ca74ec15fd87e81e308664a53a3622fd06473fb7ea8b1a17946412014","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"522b422e7724b9a4d44a49516a937c5029a4ff0cfefa5fec648d191d75cbbc3a"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"522b422e7724b9a4d44a49516a937c5029a4ff0cfefa5fec648d191d75cbbc3a","record.o":"b57a5a44ffc05e6c62fb9ad914c790b50d0e8546e2ef13ffb06625ec2c6b6168"},"status":0,"diagnostics":""}
+QEMU_PASS {"elfSha256":"bc471b065b82580fecfa72bc8b381273b62c0742cdce7898537c40da5d0907fb","assertions":[["s1",95],["s2",160408],["s3",4],["s4",8]]}
+ASSEMBLE {"name":"start.s","sourceSha256":"0fcce0fc27aa1f55bb4d330a3c88c7f3ff7be10138cbe0ebd36c1c9b58996211","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"f2e629b32725d602df8ac22226d48d102de64963fbf559a773b8411c36f6ef16"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"f2e629b32725d602df8ac22226d48d102de64963fbf559a773b8411c36f6ef16","record.o":"b57a5a44ffc05e6c62fb9ad914c790b50d0e8546e2ef13ffb06625ec2c6b6168"},"status":0,"diagnostics":""}
+DIAGNOSTIC_ONLY_ASSIGNMENT {"sourceSha256":"2e251d3e9090b3ad83838a4d033e36d07a1c1f3f8dee80e2dd8e3dfed00cdbad","inputs":[0,-1,0,0,0],"results":[-1,160408,1,-1],"elfSha256":"66b82734548f854ca92bf943fdfb68c2cc9f1427ca5801156f34279c5d1f80b2"}
+ASSEMBLE {"name":"start.s","sourceSha256":"fa35de8d4f9c3b86e4533495b2256dce20ca95eda6b5882260fb293f0a900364","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"df6533e288cb5e41e9a90a050c3cae4f57ed51b2fa352714e6cd8c0323926de4"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"df6533e288cb5e41e9a90a050c3cae4f57ed51b2fa352714e6cd8c0323926de4","record.o":"b57a5a44ffc05e6c62fb9ad914c790b50d0e8546e2ef13ffb06625ec2c6b6168"},"status":0,"diagnostics":""}
+QEMU_PASS {"elfSha256":"303a27ab82cac8690d6bfc962b05df8d49dbbbcaae4aba42d9541e6c9264e928","assertions":[["s1",-1],["s2",160408],["s3",1],["s4",-1]]}
+ASSEMBLE {"name":"start.s","sourceSha256":"8b8e04466437d94afe8aff14d91e58ec592930c547ceca5da9f0f82aaa88bffa","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"725e1517a227b63717e02c74082ccc4d261f06b3802cca8945ded7dea15922d1"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"725e1517a227b63717e02c74082ccc4d261f06b3802cca8945ded7dea15922d1","record.o":"b57a5a44ffc05e6c62fb9ad914c790b50d0e8546e2ef13ffb06625ec2c6b6168"},"status":0,"diagnostics":""}
+DIAGNOSTIC_ONLY_ASSIGNMENT {"sourceSha256":"2e251d3e9090b3ad83838a4d033e36d07a1c1f3f8dee80e2dd8e3dfed00cdbad","inputs":[255,-2147483648,10,-4,2],"results":[-2147483383,160408,-3,1],"elfSha256":"00e1a1774da8e04c0d423050a9d26b3d51c4f0832ed68b4f2a4c2ad797c62efd"}
+ASSEMBLE {"name":"start.s","sourceSha256":"fe640c4dc9ee65402e2a2288a419562955c48e67246100e7abec964f1b0da88a","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"e02298d46f8c3f5de27436ccee92474d5c1d5b92017429ea48d8e777f7a653b9"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"e02298d46f8c3f5de27436ccee92474d5c1d5b92017429ea48d8e777f7a653b9","record.o":"b57a5a44ffc05e6c62fb9ad914c790b50d0e8546e2ef13ffb06625ec2c6b6168"},"status":0,"diagnostics":""}
+QEMU_PASS {"elfSha256":"3db762dd3d4cb90831ccdd7a8599c641392e9e3f6cf82f97ede862298432bf9b","assertions":[["s1",-2147483383],["s2",160408],["s3",-3],["s4",1]]}
+ASSEMBLE {"name":"start.s","sourceSha256":"74348158df99b249b9c1356d98884f75dee37d5ac2d6ca85dabf6d99f8e24ca6","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"40ee6f83caa2fc1f4eef951a469696778f52d1a8913835a32a9f8b15a933a7d3"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"40ee6f83caa2fc1f4eef951a469696778f52d1a8913835a32a9f8b15a933a7d3","record.o":"b57a5a44ffc05e6c62fb9ad914c790b50d0e8546e2ef13ffb06625ec2c6b6168"},"status":0,"diagnostics":""}
+DIAGNOSTIC_ONLY_ASSIGNMENT {"sourceSha256":"2e251d3e9090b3ad83838a4d033e36d07a1c1f3f8dee80e2dd8e3dfed00cdbad","inputs":[1,2147483647,-20,8,-8],"results":[2147483628,160408,9,-9],"elfSha256":"0fbc915361db1042563d96a9f4b0161ba56b500e989b603d06ea118892b6cde5"}
+ASSEMBLE {"name":"start.s","sourceSha256":"c1d3bcaebc0522c5d09c3e35cb2e6107d7b9a42c644a01a94977d4348968f95d","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"7430058432e41078a33950083c285371ca56c83ae7e74e154e161c7c05def183"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"7430058432e41078a33950083c285371ca56c83ae7e74e154e161c7c05def183","record.o":"b57a5a44ffc05e6c62fb9ad914c790b50d0e8546e2ef13ffb06625ec2c6b6168"},"status":0,"diagnostics":""}
+QEMU_PASS {"elfSha256":"f4f9933f5ba4a81b844942979d660aaf2fa00fffee61ea15cd295526d5a10339","assertions":[["s1",2147483628],["s2",160408],["s3",9],["s4",-9]]}
+ASSEMBLE {"name":"start.s","sourceSha256":"fbc9a58091fe6aa4fa003813965b776e1eeeeb5b2febeac071a2a7affc7d7c41","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"5b787225fed59d60fa5b3655ea81b8082bbdcd36ede42b2197df1f01c00fadf9"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"5b787225fed59d60fa5b3655ea81b8082bbdcd36ede42b2197df1f01c00fadf9","record.o":"b57a5a44ffc05e6c62fb9ad914c790b50d0e8546e2ef13ffb06625ec2c6b6168"},"status":0,"diagnostics":""}
+DIAGNOSTIC_ONLY_ASSIGNMENT {"sourceSha256":"2e251d3e9090b3ad83838a4d033e36d07a1c1f3f8dee80e2dd8e3dfed00cdbad","inputs":[128,0,-100,12,12],"results":[28,160408,13,11],"elfSha256":"1f93b71744e55ffbf0ca1e484f001206393a72d61eaa95252dd65cb03735fcf1"}
+ASSEMBLE {"name":"start.s","sourceSha256":"daa25ea0b85f252ff1766d4b1fa7d3a6b012dc2d0fe5e34b18734aca9477af2c","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"766bc73a47eff8e83d1709425c5662a6af5d0a9636ea4c3cc8583bffc8cdc39f"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"766bc73a47eff8e83d1709425c5662a6af5d0a9636ea4c3cc8583bffc8cdc39f","record.o":"b57a5a44ffc05e6c62fb9ad914c790b50d0e8546e2ef13ffb06625ec2c6b6168"},"status":0,"diagnostics":""}
+QEMU_PASS {"elfSha256":"315e21b837570f137febf9d97ce2bc0a1c0235d48328fafb34f4b7c5537a6a2d","assertions":[["s1",28],["s2",160408],["s3",13],["s4",11]]}
+ASSEMBLE {"name":"start.s","sourceSha256":"230ff5107897c26aee9d28c522670b36b96bcb45fe2b78a9278792a73de2d635","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"eb6acf13619b5879fc15e34c71013835f368b29918c2058b9d62100c09d7da6d"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"eb6acf13619b5879fc15e34c71013835f368b29918c2058b9d62100c09d7da6d","record.o":"b57a5a44ffc05e6c62fb9ad914c790b50d0e8546e2ef13ffb06625ec2c6b6168"},"status":0,"diagnostics":""}
+DIAGNOSTIC_ONLY_ASSIGNMENT {"sourceSha256":"2e251d3e9090b3ad83838a4d033e36d07a1c1f3f8dee80e2dd8e3dfed00cdbad","inputs":[5,-10,5,-99,99],"results":[0,160408,-98,98],"elfSha256":"1f2418a01ad501c0d48a5c2fd90a354163eac4b61cc5db9ddc5cdd93535418c4"}
+ASSEMBLE {"name":"start.s","sourceSha256":"c4de838e1d0d472fbc6dde1daecedf6d466b03634bd1ed96e622efbf9b80585f","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"5293bab11e5ac29c6502db883762567f6446d2de4665963ca7ac1ed29c84b31c"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","record.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"5293bab11e5ac29c6502db883762567f6446d2de4665963ca7ac1ed29c84b31c","record.o":"b57a5a44ffc05e6c62fb9ad914c790b50d0e8546e2ef13ffb06625ec2c6b6168"},"status":0,"diagnostics":""}
+QEMU_PASS {"elfSha256":"80d1afe7a8e4721ccc33f7cb948cd9c8f7888d92aa5233fd2628308ff0b8b717","assertions":[["s1",0],["s2",160408],["s3",-98],["s4",98]]}
+ASSEMBLE {"name":"start.s","sourceSha256":"c4d266485310ba84e7c3f32e33940896fbeb5956647b027def9e75652726050e","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"5563bf93640509148e26b87cbadd15a52cb43d09c51d543935e8b5ffb5eab06f"}
+ASSEMBLE {"name":"double.s","sourceSha256":"210caa471e30bdd158cc2702a5599ff4892da2577ece4b694e17231767f2a451","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","double.s","-o","double.o"],"objectSha256":"d654e870f295bc546d790ef66c91a737c39334e4f0d0c3c111bf31f48f34ad5b"}
+ARTIFACT {"name":"directives-start.o","sha256":"5563bf93640509148e26b87cbadd15a52cb43d09c51d543935e8b5ffb5eab06f","bytes":3496}
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              REL (Relocatable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          0 (bytes into file)
+  Start of section headers:          2408 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           0 (bytes)
+  Number of program headers:         0
+  Size of section headers:           64 (bytes)
+  Number of section headers:         17
+  Section header string table index: 16
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        0000000000000000 000040 000030 00  AX  0   0  2
+  [ 2] .rela.text        RELA            0000000000000000 000588 000078 18   I 14   1  8
+  [ 3] .data             PROGBITS        0000000000000000 000070 000008 00  WA  0   0  8
+  [ 4] .bss              NOBITS          0000000000000000 000078 000008 00  WA  0   0  8
+  [ 5] .debug_line       PROGBITS        0000000000000000 000078 000067 00      0   0  1
+  [ 6] .rela.debug_line  RELA            0000000000000000 000600 0001c8 18   I 14   5  8
+  [ 7] .debug_info       PROGBITS        0000000000000000 0000df 00002e 00      0   0  1
+  [ 8] .rela.debug_info  RELA            0000000000000000 0007c8 0000a8 18   I 14   7  8
+  [ 9] .debug_abbrev     PROGBITS        0000000000000000 00010d 000014 00      0   0  1
+  [10] .debug_aranges    PROGBITS        0000000000000000 000128 000030 00      0   0 16
+  [11] .rela.debug_aranges RELA            0000000000000000 000870 000060 18   I 14  10  8
+  [12] .debug_str        PROGBITS        0000000000000000 000158 000018 01  MS  0   0  1
+  [13] .riscv.attributes RISCV_ATTRIBUTES 0000000000000000 000170 000072 00      0   0  1
+  [14] .symtab           SYMTAB          0000000000000000 0001e8 000318 18     15  31  8
+  [15] .strtab           STRTAB          0000000000000000 000500 000087 00      0   0  1
+  [16] .shstrtab         STRTAB          0000000000000000 0008d0 000092 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), p (processor specific)
+
+Relocation section '.rela.text' at offset 0x588 contains 5 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000000  0000000500000017 R_RISCV_PCREL_HI20     0000000000000000 input + 0
+0000000000000004  0000001a00000018 R_RISCV_PCREL_LO12_I   0000000000000000 .L0  + 0
+000000000000000c  0000002000000013 R_RISCV_CALL_PLT       0000000000000000 double_value + 0
+0000000000000018  0000000a00000017 R_RISCV_PCREL_HI20     0000000000000000 scratch + 0
+000000000000001c  0000001b00000018 R_RISCV_PCREL_LO12_I   0000000000000018 .L0  + 0
+
+Relocation section '.rela.debug_line' at offset 0x600 contains 19 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000028  0000000600000002 R_RISCV_64             0000000000000000 .L0  + 0
+0000000000000034  0000000700000022 R_RISCV_ADD16          0000000000000008 .L0  + 0
+0000000000000034  0000000600000026 R_RISCV_SUB16          0000000000000000 .L0  + 0
+000000000000003a  0000000800000022 R_RISCV_ADD16          000000000000000c .L0  + 0
+000000000000003a  0000000700000026 R_RISCV_SUB16          0000000000000008 .L0  + 0
+0000000000000040  0000000900000022 R_RISCV_ADD16          0000000000000014 .L0  + 0
+0000000000000040  0000000800000026 R_RISCV_SUB16          000000000000000c .L0  + 0
+0000000000000046  0000000b00000022 R_RISCV_ADD16          0000000000000018 .L0  + 0
+0000000000000046  0000000900000026 R_RISCV_SUB16          0000000000000014 .L0  + 0
+000000000000004c  0000000c00000022 R_RISCV_ADD16          0000000000000020 .L0  + 0
+000000000000004c  0000000b00000026 R_RISCV_SUB16          0000000000000018 .L0  + 0
+0000000000000052  0000000e00000022 R_RISCV_ADD16          0000000000000024 .L0  + 0
+0000000000000052  0000000c00000026 R_RISCV_SUB16          0000000000000020 .L0  + 0
+0000000000000058  0000000f00000022 R_RISCV_ADD16          0000000000000028 .L0  + 0
+0000000000000058  0000000e00000026 R_RISCV_SUB16          0000000000000024 .L0  + 0
+000000000000005e  0000001000000022 R_RISCV_ADD16          000000000000002c .L0  + 0
+000000000000005e  0000000f00000026 R_RISCV_SUB16          0000000000000028 .L0  + 0
+0000000000000062  0000001100000022 R_RISCV_ADD16          0000000000000030 .L0  + 0
+0000000000000062  0000001000000026 R_RISCV_SUB16          000000000000002c .L0  + 0
+
+Relocation section '.rela.debug_info' at offset 0x7c8 contains 7 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000006  0000001800000001 R_RISCV_32             0000000000000000 .debug_abbrev + 0
+000000000000000c  0000001900000001 R_RISCV_32             0000000000000000 .debug_line + 0
+0000000000000010  0000001300000002 R_RISCV_64             0000000000000000 .L0  + 0
+0000000000000018  0000001400000002 R_RISCV_64             0000000000000030 .L0  + 0
+0000000000000020  0000001500000001 R_RISCV_32             0000000000000000 .L0  + 0
+0000000000000024  0000001600000001 R_RISCV_32             0000000000000008 .L0  + 0
+0000000000000028  0000001700000001 R_RISCV_32             000000000000000a .L0  + 0
+
+Relocation section '.rela.debug_aranges' at offset 0x870 contains 4 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000006  0000001200000001 R_RISCV_32             0000000000000000 .debug_info + 0
+0000000000000010  0000001300000002 R_RISCV_64             0000000000000000 .L0  + 0
+0000000000000018  0000001400000024 R_RISCV_ADD64          0000000000000030 .L0  + 0
+0000000000000018  0000001300000028 R_RISCV_SUB64          0000000000000000 .L0  + 0
+
+Symbol table '.symtab' contains 33 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND
+     1: 0000000000000000     0 SECTION LOCAL  DEFAULT    1 .text
+     2: 0000000000000000     0 SECTION LOCAL  DEFAULT    3 .data
+     3: 0000000000000000     0 SECTION LOCAL  DEFAULT    4 .bss
+     4: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    1 $xrv64i2p1_m2p0_a2p1_f2p2_d2p2_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0
+     5: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    3 input
+     6: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+     7: 0000000000000008     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+     8: 000000000000000c     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+     9: 0000000000000014     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    10: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    4 scratch
+    11: 0000000000000018     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    12: 0000000000000020     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    13: 0000000000000024     0 NOTYPE  LOCAL  DEFAULT    1 inspect_result
+    14: 0000000000000024     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    15: 0000000000000028     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    16: 000000000000002c     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    17: 0000000000000030     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    18: 0000000000000000     0 SECTION LOCAL  DEFAULT    7 .debug_info
+    19: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    20: 0000000000000030     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    21: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT   12 .L0
+    22: 0000000000000008     0 NOTYPE  LOCAL  DEFAULT   12 .L0
+    23: 000000000000000a     0 NOTYPE  LOCAL  DEFAULT   12 .L0
+    24: 0000000000000000     0 SECTION LOCAL  DEFAULT    9 .debug_abbrev
+    25: 0000000000000000     0 SECTION LOCAL  DEFAULT    5 .debug_line
+    26: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    27: 0000000000000018     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    28: 0000000000000000     0 SECTION LOCAL  DEFAULT   10 .debug_aranges
+    29: 0000000000000000     0 SECTION LOCAL  DEFAULT   12 .debug_str
+    30: 0000000000000000     0 SECTION LOCAL  DEFAULT   13 .riscv.attributes
+    31: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT    1 _start
+    32: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND double_value
+
+ARTIFACT {"name":"double.o","sha256":"d654e870f295bc546d790ef66c91a737c39334e4f0d0c3c111bf31f48f34ad5b","bytes":2528}
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              REL (Relocatable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          0 (bytes into file)
+  Start of section headers:          1504 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           0 (bytes)
+  Number of program headers:         0
+  Size of section headers:           64 (bytes)
+  Number of section headers:         16
+  Section header string table index: 15
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        0000000000000000 000040 000008 00  AX  0   0  2
+  [ 2] .data             PROGBITS        0000000000000000 000048 000000 00  WA  0   0  1
+  [ 3] .bss              NOBITS          0000000000000000 000048 000000 00  WA  0   0  1
+  [ 4] .debug_line       PROGBITS        0000000000000000 000048 00003e 00      0   0  1
+  [ 5] .rela.debug_line  RELA            0000000000000000 0003d0 000078 18   I 13   4  8
+  [ 6] .debug_info       PROGBITS        0000000000000000 000086 00002e 00      0   0  1
+  [ 7] .rela.debug_info  RELA            0000000000000000 000448 0000a8 18   I 13   6  8
+  [ 8] .debug_abbrev     PROGBITS        0000000000000000 0000b4 000014 00      0   0  1
+  [ 9] .debug_aranges    PROGBITS        0000000000000000 0000c8 000030 00      0   0 16
+  [10] .rela.debug_aranges RELA            0000000000000000 0004f0 000060 18   I 13   9  8
+  [11] .debug_str        PROGBITS        0000000000000000 0000f8 000019 01  MS  0   0  1
+  [12] .riscv.attributes RISCV_ATTRIBUTES 0000000000000000 000111 000072 00      0   0  1
+  [13] .symtab           SYMTAB          0000000000000000 000188 0001e0 18     14  19  8
+  [14] .strtab           STRTAB          0000000000000000 000368 000063 00      0   0  1
+  [15] .shstrtab         STRTAB          0000000000000000 000550 00008d 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), p (processor specific)
+
+Relocation section '.rela.debug_line' at offset 0x3d0 contains 5 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000029  0000000500000002 R_RISCV_64             0000000000000000 .L0  + 0
+0000000000000035  0000000600000022 R_RISCV_ADD16          0000000000000004 .L0  + 0
+0000000000000035  0000000500000026 R_RISCV_SUB16          0000000000000000 .L0  + 0
+0000000000000039  0000000700000022 R_RISCV_ADD16          0000000000000008 .L0  + 0
+0000000000000039  0000000600000026 R_RISCV_SUB16          0000000000000004 .L0  + 0
+
+Relocation section '.rela.debug_info' at offset 0x448 contains 7 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000006  0000000e00000001 R_RISCV_32             0000000000000000 .debug_abbrev + 0
+000000000000000c  0000000f00000001 R_RISCV_32             0000000000000000 .debug_line + 0
+0000000000000010  0000000900000002 R_RISCV_64             0000000000000000 .L0  + 0
+0000000000000018  0000000a00000002 R_RISCV_64             0000000000000008 .L0  + 0
+0000000000000020  0000000b00000001 R_RISCV_32             0000000000000000 .L0  + 0
+0000000000000024  0000000c00000001 R_RISCV_32             0000000000000009 .L0  + 0
+0000000000000028  0000000d00000001 R_RISCV_32             000000000000000b .L0  + 0
+
+Relocation section '.rela.debug_aranges' at offset 0x4f0 contains 4 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000006  0000000800000001 R_RISCV_32             0000000000000000 .debug_info + 0
+0000000000000010  0000000900000002 R_RISCV_64             0000000000000000 .L0  + 0
+0000000000000018  0000000a00000024 R_RISCV_ADD64          0000000000000008 .L0  + 0
+0000000000000018  0000000900000028 R_RISCV_SUB64          0000000000000000 .L0  + 0
+
+Symbol table '.symtab' contains 20 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND
+     1: 0000000000000000     0 SECTION LOCAL  DEFAULT    1 .text
+     2: 0000000000000000     0 SECTION LOCAL  DEFAULT    2 .data
+     3: 0000000000000000     0 SECTION LOCAL  DEFAULT    3 .bss
+     4: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    1 $xrv64i2p1_m2p0_a2p1_f2p2_d2p2_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0
+     5: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+     6: 0000000000000004     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+     7: 0000000000000008     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+     8: 0000000000000000     0 SECTION LOCAL  DEFAULT    6 .debug_info
+     9: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    10: 0000000000000008     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    11: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT   11 .L0
+    12: 0000000000000009     0 NOTYPE  LOCAL  DEFAULT   11 .L0
+    13: 000000000000000b     0 NOTYPE  LOCAL  DEFAULT   11 .L0
+    14: 0000000000000000     0 SECTION LOCAL  DEFAULT    8 .debug_abbrev
+    15: 0000000000000000     0 SECTION LOCAL  DEFAULT    4 .debug_line
+    16: 0000000000000000     0 SECTION LOCAL  DEFAULT    9 .debug_aranges
+    17: 0000000000000000     0 SECTION LOCAL  DEFAULT   11 .debug_str
+    18: 0000000000000000     0 SECTION LOCAL  DEFAULT   12 .riscv.attributes
+    19: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT    1 double_value
+
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","double.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"5563bf93640509148e26b87cbadd15a52cb43d09c51d543935e8b5ffb5eab06f","double.o":"d654e870f295bc546d790ef66c91a737c39334e4f0d0c3c111bf31f48f34ad5b"},"status":0,"diagnostics":""}
+ARTIFACT {"name":"directives.elf","sha256":"f787cb964e384b90f1352d78ebfc17f4c5e22465cb67c89834481223f10f8070","bytes":10328}
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x10000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          9496 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         3
+  Size of section headers:           64 (bytes)
+  Number of section headers:         13
+  Section header string table index: 12
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        0000000000010000 001000 000038 00  AX  0   0  2
+  [ 2] .data             PROGBITS        0000000000011000 002000 000008 00  WA  0   0  8
+  [ 3] .bss              NOBITS          0000000000011008 002008 000008 00  WA  0   0  8
+  [ 4] .riscv.attributes RISCV_ATTRIBUTES 0000000000000000 002008 000072 00      0   0  1
+  [ 5] .debug_line       PROGBITS        0000000000000000 00207a 0000a5 00      0   0  1
+  [ 6] .debug_info       PROGBITS        0000000000000000 00211f 00005c 00      0   0  1
+  [ 7] .debug_abbrev     PROGBITS        0000000000000000 00217b 000028 00      0   0  1
+  [ 8] .debug_aranges    PROGBITS        0000000000000000 0021b0 000060 00      0   0 16
+  [ 9] .debug_str        PROGBITS        0000000000000000 002210 000021 01  MS  0   0  1
+  [10] .symtab           SYMTAB          0000000000000000 002238 0001c8 18     11  17  8
+  [11] .strtab           STRTAB          0000000000000000 002400 000093 00      0   0  1
+  [12] .shstrtab         STRTAB          0000000000000000 002493 00007e 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  RISCV_ATTRIBUT 0x002008 0x0000000000000000 0x0000000000000000 0x000072 0x000000 R   0x1
+  LOAD           0x001000 0x0000000000010000 0x0000000000010000 0x000038 0x000038 R E 0x1000
+  LOAD           0x002000 0x0000000000011000 0x0000000000011000 0x000008 0x000010 RW  0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .riscv.attributes
+   01     .text
+   02     .data .bss
+
+Symbol table '.symtab' contains 19 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND
+     1: 0000000000010000     0 SECTION LOCAL  DEFAULT    1 .text
+     2: 0000000000011000     0 SECTION LOCAL  DEFAULT    2 .data
+     3: 0000000000011008     0 SECTION LOCAL  DEFAULT    3 .bss
+     4: 0000000000000000     0 SECTION LOCAL  DEFAULT    4 .riscv.attributes
+     5: 0000000000000000     0 SECTION LOCAL  DEFAULT    5 .debug_line
+     6: 0000000000000000     0 SECTION LOCAL  DEFAULT    6 .debug_info
+     7: 0000000000000000     0 SECTION LOCAL  DEFAULT    7 .debug_abbrev
+     8: 0000000000000000     0 SECTION LOCAL  DEFAULT    8 .debug_aranges
+     9: 0000000000000000     0 SECTION LOCAL  DEFAULT    9 .debug_str
+    10: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS start.o
+    11: 0000000000010000     0 NOTYPE  LOCAL  DEFAULT    1 $xrv64i2p1_m2p0_a2p1_f2p2_d2p2_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0
+    12: 0000000000011000     0 NOTYPE  LOCAL  DEFAULT    2 input
+    13: 0000000000011008     0 NOTYPE  LOCAL  DEFAULT    3 scratch
+    14: 0000000000010024     0 NOTYPE  LOCAL  DEFAULT    1 inspect_result
+    15: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS double.o
+    16: 0000000000010030     0 NOTYPE  LOCAL  DEFAULT    1 $xrv64i2p1_m2p0_a2p1_f2p2_d2p2_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0
+    17: 0000000000010030     0 NOTYPE  GLOBAL DEFAULT    1 double_value
+    18: 0000000000010000     0 NOTYPE  GLOBAL DEFAULT    1 _start
+
+ASSEMBLE {"name":"start.s","sourceSha256":"52f9d07163ccf17435c7c67022178b2db341afba7a4be894dd57149aa0337b96","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"2cda92c43dd6f125aab6f1ce50df2ac4444843e93866d785cc09266f5d388593"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","double.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"2cda92c43dd6f125aab6f1ce50df2ac4444843e93866d785cc09266f5d388593","double.o":"d654e870f295bc546d790ef66c91a737c39334e4f0d0c3c111bf31f48f34ad5b"},"status":0,"diagnostics":""}
+QEMU_PASS {"elfSha256":"acf9afcab53b96db19c366cf61247140942cf2dff1279b5f036e44333d2557bc","assertions":[["s1",42]]}
+ASSEMBLE {"name":"start.s","sourceSha256":"3460a7e6b9076516fcc5dc9734fc2fe30db1ce0da7565712877b48ce60f4305f","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"06cf65ff341e8be0ca1e643c846d5aae3e256fa73cafe7027da3567a3e871c9c"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","double.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"06cf65ff341e8be0ca1e643c846d5aae3e256fa73cafe7027da3567a3e871c9c","double.o":"d654e870f295bc546d790ef66c91a737c39334e4f0d0c3c111bf31f48f34ad5b"},"status":1,"diagnostics":"/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js: start.o: in function `_start':\n//start.s:8:(.text+0xc): undefined reference to `double_missing'"}
+ASSEMBLE {"name":"start.s","sourceSha256":"d0408b03eeda35abad422646344b3055dad500bd1dc605cb23303d119af94833","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"37d823000862ff038d0e763b11ed8cd65db7eda36d816e358c8f00f554b40f94"}
+ASSEMBLE {"name":"data.s","sourceSha256":"d2e6bfc3e4c85e11cee815d052477bd509d8d9f6a813d3c5c76eba7b31163a69","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","data.s","-o","data.o"],"objectSha256":"f766b3b74f26fcaa9642233a0ead79f9e51d70e63dfbc721c0de91b7750d3e77"}
+ARTIFACT {"name":"relocations-start.o","sha256":"37d823000862ff038d0e763b11ed8cd65db7eda36d816e358c8f00f554b40f94","bytes":3064}
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              REL (Relocatable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          0 (bytes into file)
+  Start of section headers:          1976 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           0 (bytes)
+  Number of program headers:         0
+  Size of section headers:           64 (bytes)
+  Number of section headers:         17
+  Section header string table index: 16
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        0000000000000000 000040 000018 00  AX  0   0  2
+  [ 2] .rela.text        RELA            0000000000000000 0004b0 000030 18   I 14   1  8
+  [ 3] .data             PROGBITS        0000000000000000 000058 000000 00  WA  0   0  1
+  [ 4] .bss              NOBITS          0000000000000000 000058 000000 00  WA  0   0  1
+  [ 5] .debug_line       PROGBITS        0000000000000000 000058 000055 00      0   0  1
+  [ 6] .rela.debug_line  RELA            0000000000000000 0004e0 000138 18   I 14   5  8
+  [ 7] .debug_info       PROGBITS        0000000000000000 0000ad 00002e 00      0   0  1
+  [ 8] .rela.debug_info  RELA            0000000000000000 000618 0000a8 18   I 14   7  8
+  [ 9] .debug_abbrev     PROGBITS        0000000000000000 0000db 000014 00      0   0  1
+  [10] .debug_aranges    PROGBITS        0000000000000000 0000f0 000030 00      0   0 16
+  [11] .rela.debug_aranges RELA            0000000000000000 0006c0 000060 18   I 14  10  8
+  [12] .debug_str        PROGBITS        0000000000000000 000120 000018 01  MS  0   0  1
+  [13] .riscv.attributes RISCV_ATTRIBUTES 0000000000000000 000138 000072 00      0   0  1
+  [14] .symtab           SYMTAB          0000000000000000 0001b0 000288 18     15  25  8
+  [15] .strtab           STRTAB          0000000000000000 000438 000078 00      0   0  1
+  [16] .shstrtab         STRTAB          0000000000000000 000720 000092 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), p (processor specific)
+
+Relocation section '.rela.text' at offset 0x4b0 contains 2 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000000  0000001a00000017 R_RISCV_PCREL_HI20     0000000000000000 item + 0
+0000000000000004  0000000400000018 R_RISCV_PCREL_LO12_I   0000000000000000 anchor + 0
+
+Relocation section '.rela.debug_line' at offset 0x4e0 contains 13 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000028  0000000600000002 R_RISCV_64             0000000000000000 .L0  + 0
+0000000000000034  0000000700000022 R_RISCV_ADD16          0000000000000004 .L0  + 0
+0000000000000034  0000000600000026 R_RISCV_SUB16          0000000000000000 .L0  + 0
+000000000000003a  0000000800000022 R_RISCV_ADD16          0000000000000008 .L0  + 0
+000000000000003a  0000000700000026 R_RISCV_SUB16          0000000000000004 .L0  + 0
+0000000000000040  0000000a00000022 R_RISCV_ADD16          000000000000000c .L0  + 0
+0000000000000040  0000000800000026 R_RISCV_SUB16          0000000000000008 .L0  + 0
+0000000000000046  0000000b00000022 R_RISCV_ADD16          0000000000000010 .L0  + 0
+0000000000000046  0000000a00000026 R_RISCV_SUB16          000000000000000c .L0  + 0
+000000000000004c  0000000c00000022 R_RISCV_ADD16          0000000000000014 .L0  + 0
+000000000000004c  0000000b00000026 R_RISCV_SUB16          0000000000000010 .L0  + 0
+0000000000000050  0000000d00000022 R_RISCV_ADD16          0000000000000018 .L0  + 0
+0000000000000050  0000000c00000026 R_RISCV_SUB16          0000000000000014 .L0  + 0
+
+Relocation section '.rela.debug_info' at offset 0x618 contains 7 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000006  0000001400000001 R_RISCV_32             0000000000000000 .debug_abbrev + 0
+000000000000000c  0000001500000001 R_RISCV_32             0000000000000000 .debug_line + 0
+0000000000000010  0000000f00000002 R_RISCV_64             0000000000000000 .L0  + 0
+0000000000000018  0000001000000002 R_RISCV_64             0000000000000018 .L0  + 0
+0000000000000020  0000001100000001 R_RISCV_32             0000000000000000 .L0  + 0
+0000000000000024  0000001200000001 R_RISCV_32             0000000000000008 .L0  + 0
+0000000000000028  0000001300000001 R_RISCV_32             000000000000000a .L0  + 0
+
+Relocation section '.rela.debug_aranges' at offset 0x6c0 contains 4 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000006  0000000e00000001 R_RISCV_32             0000000000000000 .debug_info + 0
+0000000000000010  0000000f00000002 R_RISCV_64             0000000000000000 .L0  + 0
+0000000000000018  0000001000000024 R_RISCV_ADD64          0000000000000018 .L0  + 0
+0000000000000018  0000000f00000028 R_RISCV_SUB64          0000000000000000 .L0  + 0
+
+Symbol table '.symtab' contains 27 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND
+     1: 0000000000000000     0 SECTION LOCAL  DEFAULT    1 .text
+     2: 0000000000000000     0 SECTION LOCAL  DEFAULT    3 .data
+     3: 0000000000000000     0 SECTION LOCAL  DEFAULT    4 .bss
+     4: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    1 anchor
+     5: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    1 $xrv64i2p1_m2p0_a2p1_f2p2_d2p2_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0
+     6: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+     7: 0000000000000004     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+     8: 0000000000000008     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+     9: 000000000000000c     0 NOTYPE  LOCAL  DEFAULT    1 inspect_result
+    10: 000000000000000c     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    11: 0000000000000010     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    12: 0000000000000014     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    13: 0000000000000018     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    14: 0000000000000000     0 SECTION LOCAL  DEFAULT    7 .debug_info
+    15: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    16: 0000000000000018     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    17: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT   12 .L0
+    18: 0000000000000008     0 NOTYPE  LOCAL  DEFAULT   12 .L0
+    19: 000000000000000a     0 NOTYPE  LOCAL  DEFAULT   12 .L0
+    20: 0000000000000000     0 SECTION LOCAL  DEFAULT    9 .debug_abbrev
+    21: 0000000000000000     0 SECTION LOCAL  DEFAULT    5 .debug_line
+    22: 0000000000000000     0 SECTION LOCAL  DEFAULT   10 .debug_aranges
+    23: 0000000000000000     0 SECTION LOCAL  DEFAULT   12 .debug_str
+    24: 0000000000000000     0 SECTION LOCAL  DEFAULT   13 .riscv.attributes
+    25: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT    1 _start
+    26: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND item
+
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","data.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"37d823000862ff038d0e763b11ed8cd65db7eda36d816e358c8f00f554b40f94","data.o":"f766b3b74f26fcaa9642233a0ead79f9e51d70e63dfbc721c0de91b7750d3e77"},"status":0,"diagnostics":""}
+RELOCATION_OBSERVED {"P":"0x10000","A":"0x11000","D":4096,"H":1,"L":0,"instructions":["0x1297","0x28293"],"elfSha256":"7b79d505e18224d6453d5e9e3465664f21a4a06886be9f09a64d3e37fbc0d320"}
+ASSEMBLE {"name":"start.s","sourceSha256":"568e06ecd7c28b135671dee886711028cb918ec799a623cdd45ef5c2f36cb507","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"c99189af90dd9eff6e2d36d28f797de727e84ffc00081f1abaf0f73e32233623"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","data.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"c99189af90dd9eff6e2d36d28f797de727e84ffc00081f1abaf0f73e32233623","data.o":"f766b3b74f26fcaa9642233a0ead79f9e51d70e63dfbc721c0de91b7750d3e77"},"status":1,"diagnostics":"start.o: in function `anchor':\n//start.s:9:(.text+0x4): dangerous relocation: %pcrel_lo missing matching %pcrel_hi"}
+ASSEMBLE {"name":"start.s","sourceSha256":"097a1be2ebcd3ac68670e10a6ab1f8cb76043c7cea5d10c298058803f9318b84","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"704486e185ff08535998320d64912108ecb01cd577f2412961a62cb512917f7c"}
+ASSEMBLE {"name":"data.s","sourceSha256":"8ea6d647a310b70e257a98d89c9242148d142c8cbb55552722374335bfedccfa","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","data.s","-o","data.o"],"objectSha256":"e632bd898679b748c4f01c96d6b9ed591831c0b5fe3474974e3e36a301447678"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","layout.ld","start.o","data.o","-o","program.elf"],"scriptSha256":"1ef6985b5518b74428a63ca332fbd8ce8426c3175f4025e8db962d9439fb5d22","objects":{"start.o":"704486e185ff08535998320d64912108ecb01cd577f2412961a62cb512917f7c","data.o":"e632bd898679b748c4f01c96d6b9ed591831c0b5fe3474974e3e36a301447678"},"status":0,"diagnostics":"/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js: warning: program.elf has a LOAD segment with RWX permissions"}
+ARTIFACT {"name":"boundary-link-only.elf","sha256":"30b710f1e9d8c41754316c418c10a5c566167222eb6c2a2986ff54e5624f3f53","bytes":7808}
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x10000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          7040 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         2
+  Size of section headers:           64 (bytes)
+  Number of section headers:         12
+  Section header string table index: 11
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  RISCV_ATTRIBUT 0x001800 0x0000000000000000 0x0000000000000000 0x000072 0x000000 R   0x1
+  LOAD           0x001000 0x0000000000010000 0x0000000000010000 0x000800 0x000800 RWE 0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .riscv.attributes
+   01     .text .data
+
+Symbol table '.symtab' contains 14 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND
+     1: 0000000000010000     0 SECTION LOCAL  DEFAULT    1 .text
+     2: 00000000000107ff     0 SECTION LOCAL  DEFAULT    2 .data
+     3: 0000000000000000     0 SECTION LOCAL  DEFAULT    3 .riscv.attributes
+     4: 0000000000000000     0 SECTION LOCAL  DEFAULT    4 .debug_line
+     5: 0000000000000000     0 SECTION LOCAL  DEFAULT    5 .debug_info
+     6: 0000000000000000     0 SECTION LOCAL  DEFAULT    6 .debug_abbrev
+     7: 0000000000000000     0 SECTION LOCAL  DEFAULT    7 .debug_aranges
+     8: 0000000000000000     0 SECTION LOCAL  DEFAULT    8 .debug_str
+     9: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS start.o
+    10: 0000000000010000     0 NOTYPE  LOCAL  DEFAULT    1 anchor
+    11: 0000000000010000     0 NOTYPE  LOCAL  DEFAULT    1 $xrv64i2p1_m2p0_a2p1_f2p2_d2p2_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0
+    12: 00000000000107ff     0 NOTYPE  GLOBAL DEFAULT    2 item
+    13: 0000000000010000     0 NOTYPE  GLOBAL DEFAULT    1 _start
+
+LINK_ONLY_BOUNDARY {"delta":2047,"high":0,"low":2047,"P":"0x10000","A":"0x107ff","elfSha256":"30b710f1e9d8c41754316c418c10a5c566167222eb6c2a2986ff54e5624f3f53","executed":false}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","layout.ld","start.o","data.o","-o","program.elf"],"scriptSha256":"f6ff4591916cd74b4f1f4d8465176ab5f36013269723fc28ba6bf3ed124570fa","objects":{"start.o":"704486e185ff08535998320d64912108ecb01cd577f2412961a62cb512917f7c","data.o":"e632bd898679b748c4f01c96d6b9ed591831c0b5fe3474974e3e36a301447678"},"status":0,"diagnostics":"/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js: warning: program.elf has a LOAD segment with RWX permissions"}
+ARTIFACT {"name":"boundary-link-only.elf","sha256":"86903c83025f72830f353eedbf1c9c23cc64b4d141a029a3cd6856febccb5108","bytes":7808}
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x10000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          7040 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         2
+  Size of section headers:           64 (bytes)
+  Number of section headers:         12
+  Section header string table index: 11
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  RISCV_ATTRIBUT 0x001801 0x0000000000000000 0x0000000000000000 0x000072 0x000000 R   0x1
+  LOAD           0x001000 0x0000000000010000 0x0000000000010000 0x000801 0x000801 RWE 0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .riscv.attributes
+   01     .text .data
+
+Symbol table '.symtab' contains 14 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND
+     1: 0000000000010000     0 SECTION LOCAL  DEFAULT    1 .text
+     2: 0000000000010800     0 SECTION LOCAL  DEFAULT    2 .data
+     3: 0000000000000000     0 SECTION LOCAL  DEFAULT    3 .riscv.attributes
+     4: 0000000000000000     0 SECTION LOCAL  DEFAULT    4 .debug_line
+     5: 0000000000000000     0 SECTION LOCAL  DEFAULT    5 .debug_info
+     6: 0000000000000000     0 SECTION LOCAL  DEFAULT    6 .debug_abbrev
+     7: 0000000000000000     0 SECTION LOCAL  DEFAULT    7 .debug_aranges
+     8: 0000000000000000     0 SECTION LOCAL  DEFAULT    8 .debug_str
+     9: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS start.o
+    10: 0000000000010000     0 NOTYPE  LOCAL  DEFAULT    1 anchor
+    11: 0000000000010000     0 NOTYPE  LOCAL  DEFAULT    1 $xrv64i2p1_m2p0_a2p1_f2p2_d2p2_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0
+    12: 0000000000010800     0 NOTYPE  GLOBAL DEFAULT    2 item
+    13: 0000000000010000     0 NOTYPE  GLOBAL DEFAULT    1 _start
+
+LINK_ONLY_BOUNDARY {"delta":2048,"high":1,"low":-2048,"P":"0x10000","A":"0x10800","elfSha256":"86903c83025f72830f353eedbf1c9c23cc64b4d141a029a3cd6856febccb5108","executed":false}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","layout.ld","start.o","data.o","-o","program.elf"],"scriptSha256":"d898372b1aceba5b9882829c2258c0aa5c58f52e63d76f5bdade36749d3229eb","objects":{"start.o":"704486e185ff08535998320d64912108ecb01cd577f2412961a62cb512917f7c","data.o":"e632bd898679b748c4f01c96d6b9ed591831c0b5fe3474974e3e36a301447678"},"status":0,"diagnostics":"/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js: warning: program.elf has a LOAD segment with RWX permissions"}
+ARTIFACT {"name":"boundary-link-only.elf","sha256":"e3bc40cc036ca889e63ffed6d0a114ecb0716b62d7974cf487379ac29b1362d6","bytes":5760}
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x10000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          4992 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         2
+  Size of section headers:           64 (bytes)
+  Number of section headers:         12
+  Section header string table index: 11
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  RISCV_ATTRIBUT 0x001008 0x0000000000000000 0x0000000000000000 0x000072 0x000000 R   0x1
+  LOAD           0x000000 0x000000000000f000 0x000000000000f000 0x001008 0x001008 RWE 0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .riscv.attributes
+   01     .text .data
+
+Symbol table '.symtab' contains 14 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND
+     1: 0000000000010000     0 SECTION LOCAL  DEFAULT    1 .text
+     2: 000000000000f800     0 SECTION LOCAL  DEFAULT    2 .data
+     3: 0000000000000000     0 SECTION LOCAL  DEFAULT    3 .riscv.attributes
+     4: 0000000000000000     0 SECTION LOCAL  DEFAULT    4 .debug_line
+     5: 0000000000000000     0 SECTION LOCAL  DEFAULT    5 .debug_info
+     6: 0000000000000000     0 SECTION LOCAL  DEFAULT    6 .debug_abbrev
+     7: 0000000000000000     0 SECTION LOCAL  DEFAULT    7 .debug_aranges
+     8: 0000000000000000     0 SECTION LOCAL  DEFAULT    8 .debug_str
+     9: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS start.o
+    10: 0000000000010000     0 NOTYPE  LOCAL  DEFAULT    1 anchor
+    11: 0000000000010000     0 NOTYPE  LOCAL  DEFAULT    1 $xrv64i2p1_m2p0_a2p1_f2p2_d2p2_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0
+    12: 000000000000f800     0 NOTYPE  GLOBAL DEFAULT    2 item
+    13: 0000000000010000     0 NOTYPE  GLOBAL DEFAULT    1 _start
+
+LINK_ONLY_BOUNDARY {"delta":-2048,"high":0,"low":-2048,"P":"0x10000","A":"0xf800","elfSha256":"e3bc40cc036ca889e63ffed6d0a114ecb0716b62d7974cf487379ac29b1362d6","executed":false}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","layout.ld","start.o","data.o","-o","program.elf"],"scriptSha256":"8666601299c5d8748f13b1d56e6afb21c965e577a6b42c4c4fe736bb7654f859","objects":{"start.o":"704486e185ff08535998320d64912108ecb01cd577f2412961a62cb512917f7c","data.o":"e632bd898679b748c4f01c96d6b9ed591831c0b5fe3474974e3e36a301447678"},"status":0,"diagnostics":"/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js: warning: program.elf has a LOAD segment with RWX permissions"}
+ARTIFACT {"name":"boundary-link-only.elf","sha256":"881f2f1ff4cff1ad64bbf772108cc21493d4f2fe71565b17c332bfd318a6b64e","bytes":5760}
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x10000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          4992 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         2
+  Size of section headers:           64 (bytes)
+  Number of section headers:         12
+  Section header string table index: 11
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  RISCV_ATTRIBUT 0x001008 0x0000000000000000 0x0000000000000000 0x000072 0x000000 R   0x1
+  LOAD           0x000000 0x000000000000f000 0x000000000000f000 0x001008 0x001008 RWE 0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .riscv.attributes
+   01     .text .data
+
+Symbol table '.symtab' contains 14 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND
+     1: 0000000000010000     0 SECTION LOCAL  DEFAULT    1 .text
+     2: 000000000000f7ff     0 SECTION LOCAL  DEFAULT    2 .data
+     3: 0000000000000000     0 SECTION LOCAL  DEFAULT    3 .riscv.attributes
+     4: 0000000000000000     0 SECTION LOCAL  DEFAULT    4 .debug_line
+     5: 0000000000000000     0 SECTION LOCAL  DEFAULT    5 .debug_info
+     6: 0000000000000000     0 SECTION LOCAL  DEFAULT    6 .debug_abbrev
+     7: 0000000000000000     0 SECTION LOCAL  DEFAULT    7 .debug_aranges
+     8: 0000000000000000     0 SECTION LOCAL  DEFAULT    8 .debug_str
+     9: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS start.o
+    10: 0000000000010000     0 NOTYPE  LOCAL  DEFAULT    1 anchor
+    11: 0000000000010000     0 NOTYPE  LOCAL  DEFAULT    1 $xrv64i2p1_m2p0_a2p1_f2p2_d2p2_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0
+    12: 000000000000f7ff     0 NOTYPE  GLOBAL DEFAULT    2 item
+    13: 0000000000010000     0 NOTYPE  GLOBAL DEFAULT    1 _start
+
+LINK_ONLY_BOUNDARY {"delta":-2049,"high":-1,"low":2047,"P":"0x10000","A":"0xf7ff","elfSha256":"881f2f1ff4cff1ad64bbf772108cc21493d4f2fe71565b17c332bfd318a6b64e","executed":false}
+ASSEMBLE {"name":"start.s","sourceSha256":"c29d639822b80654313a0b08885f115ac8a2e776a3e33a7f89a1ea8117fa05bc","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mrelax","-g","start.s","-o","start.o"],"objectSha256":"cd2689720a56e152a8b2bd4dd92c02c68c61ac96cbb0567fa0c1ac3200cb1224"}
+ASSEMBLE {"name":"increment.s","sourceSha256":"8320f85f0df229e40eb7b281fa3aa40ac4a7ea6880caf9bf0b721e417bed7fcb","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mrelax","-g","increment.s","-o","increment.o"],"objectSha256":"12df68e35747989f5cf9be7733358f16510f8d3c520e12df9ddcd0ee6701b07a"}
+ARTIFACT {"name":"relaxation-start.o","sha256":"cd2689720a56e152a8b2bd4dd92c02c68c61ac96cbb0567fa0c1ac3200cb1224","bytes":3120}
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              REL (Relocatable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          0 (bytes into file)
+  Start of section headers:          2032 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           0 (bytes)
+  Number of program headers:         0
+  Size of section headers:           64 (bytes)
+  Number of section headers:         17
+  Section header string table index: 16
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        0000000000000000 000040 00001c 00  AX  0   0  2
+  [ 2] .rela.text        RELA            0000000000000000 0004e8 000030 18   I 14   1  8
+  [ 3] .data             PROGBITS        0000000000000000 00005c 000000 00  WA  0   0  1
+  [ 4] .bss              NOBITS          0000000000000000 00005c 000000 00  WA  0   0  1
+  [ 5] .debug_line       PROGBITS        0000000000000000 00005c 000055 00      0   0  1
+  [ 6] .rela.debug_line  RELA            0000000000000000 000518 000138 18   I 14   5  8
+  [ 7] .debug_info       PROGBITS        0000000000000000 0000b1 00002e 00      0   0  1
+  [ 8] .rela.debug_info  RELA            0000000000000000 000650 0000a8 18   I 14   7  8
+  [ 9] .debug_abbrev     PROGBITS        0000000000000000 0000df 000014 00      0   0  1
+  [10] .debug_aranges    PROGBITS        0000000000000000 0000f8 000030 00      0   0 16
+  [11] .rela.debug_aranges RELA            0000000000000000 0006f8 000060 18   I 14  10  8
+  [12] .debug_str        PROGBITS        0000000000000000 000128 000018 01  MS  0   0  1
+  [13] .riscv.attributes RISCV_ATTRIBUTES 0000000000000000 000140 000072 00      0   0  1
+  [14] .symtab           SYMTAB          0000000000000000 0001b8 0002a0 18     15  26  8
+  [15] .strtab           STRTAB          0000000000000000 000458 00008c 00      0   0  1
+  [16] .shstrtab         STRTAB          0000000000000000 000758 000092 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), p (processor specific)
+
+Relocation section '.rela.text' at offset 0x4e8 contains 2 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000004  0000001b00000013 R_RISCV_CALL_PLT       0000000000000000 increment + 0
+0000000000000004  0000000000000033 R_RISCV_RELAX                             0
+
+Relocation section '.rela.debug_line' at offset 0x518 contains 13 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000028  0000000500000002 R_RISCV_64             0000000000000000 .L0  + 0
+0000000000000034  0000000700000022 R_RISCV_ADD16          0000000000000004 .L0  + 0
+0000000000000034  0000000500000026 R_RISCV_SUB16          0000000000000000 .L0  + 0
+000000000000003a  0000000900000022 R_RISCV_ADD16          000000000000000c .L0  + 0
+000000000000003a  0000000700000026 R_RISCV_SUB16          0000000000000004 .L0  + 0
+0000000000000040  0000000b00000022 R_RISCV_ADD16          0000000000000010 .L0  + 0
+0000000000000040  0000000900000026 R_RISCV_SUB16          000000000000000c .L0  + 0
+0000000000000046  0000000c00000022 R_RISCV_ADD16          0000000000000014 .L0  + 0
+0000000000000046  0000000b00000026 R_RISCV_SUB16          0000000000000010 .L0  + 0
+000000000000004c  0000000d00000022 R_RISCV_ADD16          0000000000000018 .L0  + 0
+000000000000004c  0000000c00000026 R_RISCV_SUB16          0000000000000014 .L0  + 0
+0000000000000050  0000000e00000022 R_RISCV_ADD16          000000000000001c .L0  + 0
+0000000000000050  0000000d00000026 R_RISCV_SUB16          0000000000000018 .L0  + 0
+
+Relocation section '.rela.debug_info' at offset 0x650 contains 7 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000006  0000001500000001 R_RISCV_32             0000000000000000 .debug_abbrev + 0
+000000000000000c  0000001600000001 R_RISCV_32             0000000000000000 .debug_line + 0
+0000000000000010  0000001000000002 R_RISCV_64             0000000000000000 .L0  + 0
+0000000000000018  0000001100000002 R_RISCV_64             000000000000001c .L0  + 0
+0000000000000020  0000001200000001 R_RISCV_32             0000000000000000 .L0  + 0
+0000000000000024  0000001300000001 R_RISCV_32             0000000000000008 .L0  + 0
+0000000000000028  0000001400000001 R_RISCV_32             000000000000000a .L0  + 0
+
+Relocation section '.rela.debug_aranges' at offset 0x6f8 contains 4 entries:
+    Offset             Info             Type               Symbol's Value  Symbol's Name + Addend
+0000000000000006  0000000f00000001 R_RISCV_32             0000000000000000 .debug_info + 0
+0000000000000010  0000001000000002 R_RISCV_64             0000000000000000 .L0  + 0
+0000000000000018  0000001100000024 R_RISCV_ADD64          000000000000001c .L0  + 0
+0000000000000018  0000001000000028 R_RISCV_SUB64          0000000000000000 .L0  + 0
+
+Symbol table '.symtab' contains 28 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND
+     1: 0000000000000000     0 SECTION LOCAL  DEFAULT    1 .text
+     2: 0000000000000000     0 SECTION LOCAL  DEFAULT    3 .data
+     3: 0000000000000000     0 SECTION LOCAL  DEFAULT    4 .bss
+     4: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    1 $xrv64i2p1_m2p0_a2p1_f2p2_d2p2_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0
+     5: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+     6: 0000000000000004     0 NOTYPE  LOCAL  DEFAULT    1 call_site
+     7: 0000000000000004     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+     8: 000000000000000c     0 NOTYPE  LOCAL  DEFAULT    1 return_here
+     9: 000000000000000c     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    10: 0000000000000010     0 NOTYPE  LOCAL  DEFAULT    1 inspect_result
+    11: 0000000000000010     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    12: 0000000000000014     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    13: 0000000000000018     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    14: 000000000000001c     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    15: 0000000000000000     0 SECTION LOCAL  DEFAULT    7 .debug_info
+    16: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    17: 000000000000001c     0 NOTYPE  LOCAL  DEFAULT    1 .L0
+    18: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT   12 .L0
+    19: 0000000000000008     0 NOTYPE  LOCAL  DEFAULT   12 .L0
+    20: 000000000000000a     0 NOTYPE  LOCAL  DEFAULT   12 .L0
+    21: 0000000000000000     0 SECTION LOCAL  DEFAULT    9 .debug_abbrev
+    22: 0000000000000000     0 SECTION LOCAL  DEFAULT    5 .debug_line
+    23: 0000000000000000     0 SECTION LOCAL  DEFAULT   10 .debug_aranges
+    24: 0000000000000000     0 SECTION LOCAL  DEFAULT   12 .debug_str
+    25: 0000000000000000     0 SECTION LOCAL  DEFAULT   13 .riscv.attributes
+    26: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT    1 _start
+    27: 0000000000000000     0 NOTYPE  GLOBAL DEFAULT  UND increment
+
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","increment.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"cd2689720a56e152a8b2bd4dd92c02c68c61ac96cbb0567fa0c1ac3200cb1224","increment.o":"12df68e35747989f5cf9be7733358f16510f8d3c520e12df9ddcd0ee6701b07a"},"status":0,"diagnostics":""}
+RELAXATION_OBSERVED {"relax":false,"call":"0x10004","target":"0x1001c","returnHere":"0x1000c","returnAddress":"0x1000c","width":8,"words":["0x97","0x18080e7"],"elfSha256":"3e280983094d635e29d4187d51fbe7f7899151e09f61dce24277cb2e5b652add"}
+ASSEMBLE {"name":"start.s","sourceSha256":"a6240717dc0aebb6113b73aea7b3c62dfc1affff89a21ffb8cd687ae2ab8c264","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"bc7823657cf7795bbd194b2aa4070a294db99f1c45a1e375bd7195606d279657"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","increment.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"bc7823657cf7795bbd194b2aa4070a294db99f1c45a1e375bd7195606d279657","increment.o":"12df68e35747989f5cf9be7733358f16510f8d3c520e12df9ddcd0ee6701b07a"},"status":0,"diagnostics":""}
+QEMU_PASS {"elfSha256":"2cf1eb5eab55d5ee662acd27f8c56a9e65b25048144321536c71821924cc3856","assertions":[["s1",8]]}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--relax","--require-defined=_start","-T","user.ld","start.o","increment.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"cd2689720a56e152a8b2bd4dd92c02c68c61ac96cbb0567fa0c1ac3200cb1224","increment.o":"12df68e35747989f5cf9be7733358f16510f8d3c520e12df9ddcd0ee6701b07a"},"status":0,"diagnostics":""}
+RELAXATION_OBSERVED {"relax":true,"call":"0x10004","target":"0x10018","returnHere":"0x10008","returnAddress":"0x10008","width":4,"words":["0x14000ef"],"elfSha256":"1d15ffcf6ef70f7f5f6cb9fec4e0e80a65089cc98644f20b7aa32a80517d0912"}
+ASSEMBLE {"name":"start.s","sourceSha256":"a6240717dc0aebb6113b73aea7b3c62dfc1affff89a21ffb8cd687ae2ab8c264","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mrelax","-g","start.s","-o","start.o"],"objectSha256":"bc7823657cf7795bbd194b2aa4070a294db99f1c45a1e375bd7195606d279657"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--relax","--require-defined=_start","-T","user.ld","start.o","increment.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"bc7823657cf7795bbd194b2aa4070a294db99f1c45a1e375bd7195606d279657","increment.o":"12df68e35747989f5cf9be7733358f16510f8d3c520e12df9ddcd0ee6701b07a"},"status":0,"diagnostics":""}
+QEMU_PASS {"elfSha256":"2d3220ea143ee8bc69e0fea355eb76647a06eb1c5031ec63a1de13288035c5a0","assertions":[["s1",8]]}
+ASSEMBLE {"name":"start.s","sourceSha256":"bb1cf7af8c0410944b1f067fb5c375fbcb8c344185b10b2dd358f28bce222724","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mrelax","-g","start.s","-o","start.o"],"objectSha256":"4726649d052ebc330fd9d31d4af0693b3085e3773f58e5b4335f5bcc2420824f"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--relax","--require-defined=_start","-T","user.ld","start.o","increment.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"4726649d052ebc330fd9d31d4af0693b3085e3773f58e5b4335f5bcc2420824f","increment.o":"12df68e35747989f5cf9be7733358f16510f8d3c520e12df9ddcd0ee6701b07a"},"status":0,"diagnostics":""}
+ASSEMBLE {"name":"start.s","sourceSha256":"fe4c3cbc2c778aa5c4ca7aa16cd1adc594786e6a1162ed871c5af23bc59ca74f","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"ab44a1ddc8bd906e3d4397d2b47042c4574db3cdbf53131ada7cce547fefcfa0"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","layout.ld","start.o","-o","program.elf"],"scriptSha256":"4da3610cc12b58da9072bcc4953763155ea95d4aea5808a0d74c576e20e24d78","objects":{"start.o":"ab44a1ddc8bd906e3d4397d2b47042c4574db3cdbf53131ada7cce547fefcfa0"},"status":0,"diagnostics":""}
+ARTIFACT {"name":"custom-layout.elf","sha256":"2a79302590daaed7895496fb6c2454c2ea3c0d7b99e646389ae86d8d131f93bd","bytes":10056}
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x10000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          9224 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         3
+  Size of section headers:           64 (bytes)
+  Number of section headers:         13
+  Section header string table index: 12
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        0000000000010000 001000 000024 00  AX  0   0  2
+  [ 2] .data             PROGBITS        0000000000012000 002000 000008 00  WA  0   0  8
+  [ 3] .bss              NOBITS          0000000000012008 002008 000010 00  WA  0   0  8
+  [ 4] .riscv.attributes RISCV_ATTRIBUTES 0000000000000000 002008 000072 00      0   0  1
+  [ 5] .debug_line       PROGBITS        0000000000000000 00207a 00005b 00      0   0  1
+  [ 6] .debug_info       PROGBITS        0000000000000000 0020d5 00002e 00      0   0  1
+  [ 7] .debug_abbrev     PROGBITS        0000000000000000 002103 000014 00      0   0  1
+  [ 8] .debug_aranges    PROGBITS        0000000000000000 002120 000030 00      0   0 16
+  [ 9] .debug_str        PROGBITS        0000000000000000 002150 000018 01  MS  0   0  1
+  [10] .symtab           SYMTAB          0000000000000000 002168 000198 18     11  16  8
+  [11] .strtab           STRTAB          0000000000000000 002300 000089 00      0   0  1
+  [12] .shstrtab         STRTAB          0000000000000000 002389 00007e 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  RISCV_ATTRIBUT 0x002008 0x0000000000000000 0x0000000000000000 0x000072 0x000000 R   0x1
+  LOAD           0x001000 0x0000000000010000 0x0000000000010000 0x000024 0x000024 R E 0x1000
+  LOAD           0x002000 0x0000000000012000 0x0000000000012000 0x000008 0x000018 RW  0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .riscv.attributes
+   01     .text
+   02     .data .bss
+
+Symbol table '.symtab' contains 17 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND
+     1: 0000000000010000     0 SECTION LOCAL  DEFAULT    1 .text
+     2: 0000000000012000     0 SECTION LOCAL  DEFAULT    2 .data
+     3: 0000000000012008     0 SECTION LOCAL  DEFAULT    3 .bss
+     4: 0000000000000000     0 SECTION LOCAL  DEFAULT    4 .riscv.attributes
+     5: 0000000000000000     0 SECTION LOCAL  DEFAULT    5 .debug_line
+     6: 0000000000000000     0 SECTION LOCAL  DEFAULT    6 .debug_info
+     7: 0000000000000000     0 SECTION LOCAL  DEFAULT    7 .debug_abbrev
+     8: 0000000000000000     0 SECTION LOCAL  DEFAULT    8 .debug_aranges
+     9: 0000000000000000     0 SECTION LOCAL  DEFAULT    9 .debug_str
+    10: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS start.o
+    11: 0000000000010000     0 NOTYPE  LOCAL  DEFAULT    1 $xrv64i2p1_m2p0_a2p1_f2p2_d2p2_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0
+    12: 0000000000012000     0 NOTYPE  LOCAL  DEFAULT    2 value
+    13: 0000000000012008     0 NOTYPE  LOCAL  DEFAULT    3 buffer
+    14: 0000000000010014     0 NOTYPE  LOCAL  DEFAULT    1 before_store
+    15: 0000000000010018     0 NOTYPE  LOCAL  DEFAULT    1 inspect_result
+    16: 0000000000010000     0 NOTYPE  GLOBAL DEFAULT    1 _start
+
+ASSEMBLE {"name":"start.s","sourceSha256":"d496b77e05b4c3e5e5411e4a55c968371f29d9008727760fdfcdfa86cc2ec5e6","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"7ef69289d01b0cc7ec2e711ce39d9f60bfdb4e642818fe80e05c2809a988f623"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","layout.ld","start.o","-o","program.elf"],"scriptSha256":"4da3610cc12b58da9072bcc4953763155ea95d4aea5808a0d74c576e20e24d78","objects":{"start.o":"7ef69289d01b0cc7ec2e711ce39d9f60bfdb4e642818fe80e05c2809a988f623"},"status":0,"diagnostics":""}
+QEMU_PASS {"elfSha256":"40a1ccb8955f25f103c8a20ff97b3b2dd2111e32e5ff21b791f2dc30c7cad166","assertions":[["s1",19]]}
+ASSEMBLE {"name":"start.s","sourceSha256":"dfb11c1e285983522950a287eb6c4127a1466752676dac54e28ef44ba624a8c6","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"0ca4ffdd493c2f7ee347a6629845b65aeba1a3bc4c8ffc3ed3fda1e5827c6727"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","layout.ld","start.o","-o","program.elf"],"scriptSha256":"51775326254b0993d9a8e7fb1df24928944ebcad1daeb3598f77d15253e0ec50","objects":{"start.o":"0ca4ffdd493c2f7ee347a6629845b65aeba1a3bc4c8ffc3ed3fda1e5827c6727"},"status":0,"diagnostics":""}
+ARTIFACT {"name":"custom-layout.elf","sha256":"7bb7d578d4938bfaae57c8c46d4d753c157d5f5090041c11c261e5c77b8b409e","bytes":10056}
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x10000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          9224 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         3
+  Size of section headers:           64 (bytes)
+  Number of section headers:         13
+  Section header string table index: 12
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        0000000000010000 001000 000024 00  AX  0   0  2
+  [ 2] .data             PROGBITS        0000000000014000 002000 000008 00  WA  0   0  8
+  [ 3] .bss              NOBITS          0000000000014008 002008 000010 00  WA  0   0  8
+  [ 4] .riscv.attributes RISCV_ATTRIBUTES 0000000000000000 002008 000072 00      0   0  1
+  [ 5] .debug_line       PROGBITS        0000000000000000 00207a 00005b 00      0   0  1
+  [ 6] .debug_info       PROGBITS        0000000000000000 0020d5 00002e 00      0   0  1
+  [ 7] .debug_abbrev     PROGBITS        0000000000000000 002103 000014 00      0   0  1
+  [ 8] .debug_aranges    PROGBITS        0000000000000000 002120 000030 00      0   0 16
+  [ 9] .debug_str        PROGBITS        0000000000000000 002150 000018 01  MS  0   0  1
+  [10] .symtab           SYMTAB          0000000000000000 002168 000198 18     11  16  8
+  [11] .strtab           STRTAB          0000000000000000 002300 000089 00      0   0  1
+  [12] .shstrtab         STRTAB          0000000000000000 002389 00007e 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  RISCV_ATTRIBUT 0x002008 0x0000000000000000 0x0000000000000000 0x000072 0x000000 R   0x1
+  LOAD           0x001000 0x0000000000010000 0x0000000000010000 0x000024 0x000024 R E 0x1000
+  LOAD           0x002000 0x0000000000014000 0x0000000000014000 0x000008 0x000018 RW  0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .riscv.attributes
+   01     .text
+   02     .data .bss
+
+Symbol table '.symtab' contains 17 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND
+     1: 0000000000010000     0 SECTION LOCAL  DEFAULT    1 .text
+     2: 0000000000014000     0 SECTION LOCAL  DEFAULT    2 .data
+     3: 0000000000014008     0 SECTION LOCAL  DEFAULT    3 .bss
+     4: 0000000000000000     0 SECTION LOCAL  DEFAULT    4 .riscv.attributes
+     5: 0000000000000000     0 SECTION LOCAL  DEFAULT    5 .debug_line
+     6: 0000000000000000     0 SECTION LOCAL  DEFAULT    6 .debug_info
+     7: 0000000000000000     0 SECTION LOCAL  DEFAULT    7 .debug_abbrev
+     8: 0000000000000000     0 SECTION LOCAL  DEFAULT    8 .debug_aranges
+     9: 0000000000000000     0 SECTION LOCAL  DEFAULT    9 .debug_str
+    10: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS start.o
+    11: 0000000000010000     0 NOTYPE  LOCAL  DEFAULT    1 $xrv64i2p1_m2p0_a2p1_f2p2_d2p2_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0
+    12: 0000000000014000     0 NOTYPE  LOCAL  DEFAULT    2 value
+    13: 0000000000014008     0 NOTYPE  LOCAL  DEFAULT    3 buffer
+    14: 0000000000010014     0 NOTYPE  LOCAL  DEFAULT    1 before_store
+    15: 0000000000010018     0 NOTYPE  LOCAL  DEFAULT    1 inspect_result
+    16: 0000000000010000     0 NOTYPE  GLOBAL DEFAULT    1 _start
+
+ASSEMBLE {"name":"start.s","sourceSha256":"5a8c2495de8be2d7596c4b98e0828b165c7f9b03fe9224404c5f12f321109c84","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"fe853a708030b36c069c1bc37d0a252e5423c2a1a8e924a215c7cb3a80828d91"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","layout.ld","start.o","-o","program.elf"],"scriptSha256":"51775326254b0993d9a8e7fb1df24928944ebcad1daeb3598f77d15253e0ec50","objects":{"start.o":"fe853a708030b36c069c1bc37d0a252e5423c2a1a8e924a215c7cb3a80828d91"},"status":0,"diagnostics":""}
+QEMU_PASS {"elfSha256":"b5f7dd1c24e16782de411a4507af86db6e172825bf0b6a3f1b55417671fca6c3","assertions":[["s1",0]]}
+ASSEMBLE {"name":"start.s","sourceSha256":"8710680fd67df153a8b7480688e097bbaf29907c65fc61384cbd7477f35f95f2","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"f5e345aca0238c27f666d2b30d341df30914d99497bc2f8743317693eed1d5c3"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","layout.ld","start.o","-o","program.elf"],"scriptSha256":"ad19e17612a691d0b8e792d002470998a9dc0f5282414dabf33238c9526bcfda","objects":{"start.o":"f5e345aca0238c27f666d2b30d341df30914d99497bc2f8743317693eed1d5c3"},"status":0,"diagnostics":""}
+ARTIFACT {"name":"custom-layout.elf","sha256":"a779b807726f7d20b208b7427c2c74c2a1ced44fb564d58503e52ec83d772857","bytes":10056}
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x10000
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          9224 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         3
+  Size of section headers:           64 (bytes)
+  Number of section headers:         13
+  Section header string table index: 12
+
+Section Headers:
+  [Nr] Name              Type            Address          Off    Size   ES Flg Lk Inf Al
+  [ 0]                   NULL            0000000000000000 000000 000000 00      0   0  0
+  [ 1] .text             PROGBITS        0000000000010000 001000 000024 00  AX  0   0  2
+  [ 2] .data             PROGBITS        0000000000016000 002000 000008 00  WA  0   0  8
+  [ 3] .bss              NOBITS          0000000000016008 002008 000010 00  WA  0   0  8
+  [ 4] .riscv.attributes RISCV_ATTRIBUTES 0000000000000000 002008 000072 00      0   0  1
+  [ 5] .debug_line       PROGBITS        0000000000000000 00207a 00005b 00      0   0  1
+  [ 6] .debug_info       PROGBITS        0000000000000000 0020d5 00002e 00      0   0  1
+  [ 7] .debug_abbrev     PROGBITS        0000000000000000 002103 000014 00      0   0  1
+  [ 8] .debug_aranges    PROGBITS        0000000000000000 002120 000030 00      0   0 16
+  [ 9] .debug_str        PROGBITS        0000000000000000 002150 000018 01  MS  0   0  1
+  [10] .symtab           SYMTAB          0000000000000000 002168 000198 18     11  16  8
+  [11] .strtab           STRTAB          0000000000000000 002300 000089 00      0   0  1
+  [12] .shstrtab         STRTAB          0000000000000000 002389 00007e 00      0   0  1
+Key to Flags:
+  W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
+  L (link order), O (extra OS processing required), G (group), T (TLS),
+  C (compressed), x (unknown), o (OS specific), E (exclude),
+  D (mbind), p (processor specific)
+
+Program Headers:
+  Type           Offset   VirtAddr           PhysAddr           FileSiz  MemSiz   Flg Align
+  RISCV_ATTRIBUT 0x002008 0x0000000000000000 0x0000000000000000 0x000072 0x000000 R   0x1
+  LOAD           0x001000 0x0000000000010000 0x0000000000010000 0x000024 0x000024 R E 0x1000
+  LOAD           0x002000 0x0000000000016000 0x0000000000016000 0x000008 0x000018 RW  0x1000
+
+ Section to Segment mapping:
+  Segment Sections...
+   00     .riscv.attributes
+   01     .text
+   02     .data .bss
+
+Symbol table '.symtab' contains 17 entries:
+   Num:    Value          Size Type    Bind   Vis      Ndx Name
+     0: 0000000000000000     0 NOTYPE  LOCAL  DEFAULT  UND
+     1: 0000000000010000     0 SECTION LOCAL  DEFAULT    1 .text
+     2: 0000000000016000     0 SECTION LOCAL  DEFAULT    2 .data
+     3: 0000000000016008     0 SECTION LOCAL  DEFAULT    3 .bss
+     4: 0000000000000000     0 SECTION LOCAL  DEFAULT    4 .riscv.attributes
+     5: 0000000000000000     0 SECTION LOCAL  DEFAULT    5 .debug_line
+     6: 0000000000000000     0 SECTION LOCAL  DEFAULT    6 .debug_info
+     7: 0000000000000000     0 SECTION LOCAL  DEFAULT    7 .debug_abbrev
+     8: 0000000000000000     0 SECTION LOCAL  DEFAULT    8 .debug_aranges
+     9: 0000000000000000     0 SECTION LOCAL  DEFAULT    9 .debug_str
+    10: 0000000000000000     0 FILE    LOCAL  DEFAULT  ABS start.o
+    11: 0000000000010000     0 NOTYPE  LOCAL  DEFAULT    1 $xrv64i2p1_m2p0_a2p1_f2p2_d2p2_zicsr2p0_zifencei2p0_zmmul1p0_zaamo1p0_zalrsc1p0
+    12: 0000000000016000     0 NOTYPE  LOCAL  DEFAULT    2 value
+    13: 0000000000016008     0 NOTYPE  LOCAL  DEFAULT    3 buffer
+    14: 0000000000010014     0 NOTYPE  LOCAL  DEFAULT    1 before_store
+    15: 0000000000010018     0 NOTYPE  LOCAL  DEFAULT    1 inspect_result
+    16: 0000000000010000     0 NOTYPE  GLOBAL DEFAULT    1 _start
+
+ASSEMBLE {"name":"start.s","sourceSha256":"15172f3411759ae02d410efbc43040c4e0a8b3933e8cb95e6dd7f362ac52acf8","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"fedcc36618e3a1c458fbbdc3f3e74d60d4e1be6acf383fea1da53d3746d61120"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","layout.ld","start.o","-o","program.elf"],"scriptSha256":"ad19e17612a691d0b8e792d002470998a9dc0f5282414dabf33238c9526bcfda","objects":{"start.o":"fedcc36618e3a1c458fbbdc3f3e74d60d4e1be6acf383fea1da53d3746d61120"},"status":0,"diagnostics":""}
+QEMU_PASS {"elfSha256":"23bad4cc773798381aa47bac121dc1086d043e04437f57ab2abeb2be47cd5737","assertions":[["s1",99]]}
+ASSEMBLE {"name":"start.s","sourceSha256":"fe4c3cbc2c778aa5c4ca7aa16cd1adc594786e6a1162ed871c5af23bc59ca74f","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"ab44a1ddc8bd906e3d4397d2b47042c4574db3cdbf53131ada7cce547fefcfa0"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","layout.ld","start.o","-o","program.elf"],"scriptSha256":"767c87892d1d8719b623884df9b35c68278ddd77b94c51898d72c61cc0cc1fb5","objects":{"start.o":"ab44a1ddc8bd906e3d4397d2b47042c4574db3cdbf53131ada7cce547fefcfa0"},"status":1,"diagnostics":"/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js: section .data LMA [0000000000010008,000000000001000f] overlaps section .text LMA [0000000000010000,0000000000010023]"}
+ASSEMBLE {"name":"add.s","sourceSha256":"74bd283b9b37eaf684fc06397cc3c523f7b53a29295c6c820cc4cae17d2c9c93","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","add.s","-o","add.o"],"objectSha256":"fcf37396dc9ed6bd11845ebdc43395125657b2af9cad6e3cf3a08d8a3557e481"}
+ASSEMBLE {"name":"start.s","sourceSha256":"061241aa06ddb5bb448a49396f49785323bcc9cd25649ef16eae597f3187d89a","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"65bfbab5fb13d43a8fc07b63874ad5e3cacc319e71c24de7d6177f13a37dbf46"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","calculate.o","add.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"65bfbab5fb13d43a8fc07b63874ad5e3cacc319e71c24de7d6177f13a37dbf46","calculate.o":"d27919cb77953b671adea945386f990e6b517b29db0c18ee81c27c22263a2cdf","add.o":"fcf37396dc9ed6bd11845ebdc43395125657b2af9cad6e3cf3a08d8a3557e481"},"status":0,"diagnostics":""}
+ASSEMBLE {"name":"start.s","sourceSha256":"ebbb505f7c694beefe1e57b9ade8edd82e28c2e89bfc826dcd4466bbc7dc0b7a","args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","-march=rv64gc","-mabi=lp64d","-mno-relax","-g","start.s","-o","start.o"],"objectSha256":"a2c3a99979675911c697138cc6fdba1429dbe4b3c5f7ab1f4608125f4d74d5ff"}
+LINK {"args":["/workspace/riscv-toolchain-qualification/tools/check-pinned-toolchain.js","--no-relax","--require-defined=_start","-T","user.ld","start.o","calculate.o","add.o","-o","program.elf"],"scriptSha256":"c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079","objects":{"start.o":"a2c3a99979675911c697138cc6fdba1429dbe4b3c5f7ab1f4608125f4d74d5ff","calculate.o":"d27919cb77953b671adea945386f990e6b517b29db0c18ee81c27c22263a2cdf","add.o":"fcf37396dc9ed6bd11845ebdc43395125657b2af9cad6e3cf3a08d8a3557e481"},"status":0,"diagnostics":""}
+QEMU_PASS {"elfSha256":"29737c9a33d59f39b7ca13726cfad13b2c988a4b6baaaa6c4074016729f017c1","assertions":[["s1",15]]}
+SUMMARY {"guestCount":15,"qemuCount":13,"exactAggregate":"BLOCKED: compiler-generated memset","diagnosticOnlyAssignedFields":6,"qualified":"bounded pinned object/ELF/relocation/relaxation/layout/mixed technical paths; not product multi-file UI"}

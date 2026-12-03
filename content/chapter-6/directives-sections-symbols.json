@@ -1,0 +1,96 @@
+{
+  "id": "directives-sections-symbols",
+  "module": "chapter-6",
+  "title": "Directives, sections and symbols in two files",
+  "summary": "Assemble two complete source files, link them and inspect actual symbols and bytes.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "a0",
+    "s1",
+    "t0",
+    "t1",
+    "ra"
+  ],
+  "result": "s1",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "a0",
+    "s1",
+    "t0",
+    "t1",
+    "ra"
+  ],
+  "foldSource": true,
+  "before": [
+    "An assembler directive controls the object file; it is not an instruction executed by the CPU. .text holds instructions, .data initialized bytes, .bss zero-initialized storage. .globl makes a symbol visible to the linker. A label names a location; it does not allocate bytes by itself. The linker combines two real objects."
+  ],
+  "firstRun": "Build the two visible source files. Inspect each actual object’s sections and symbols, then the linked executable. Step the call and stop before store; read the actual scratch bytes. Run to result.",
+  "firstObservation": "Expected starter s1=42 and scratch contains 42. start.o references double_value; double.o defines it. The actual linked symbol addresses and stored bytes depend on this exact build.",
+  "explanation": [
+    ".bss is NOBITS in the object: no corresponding initialized bytes in the object file. Show zero-valued storage only when actually observed in the loaded target.",
+    "input and scratch are local labels; double_value is visible to the linker. Some sections may be empty."
+  ],
+  "experiment": {
+    "task": "Repair the separate double.s exercise (add a0,a0,x0). Edit the visible .dword input for each fresh row and inspect actual linked result.",
+    "hint": "The low 64-bit sum wraps modulo 2^64."
+  },
+  "projects": {
+    "a": {
+      "folder": "directives-sections-symbols",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "double.s"
+      ],
+      "drafts": {
+        "exercise": {
+          "double.s": "double-exercise.s"
+        }
+      },
+      "options": {
+        "march": "rv64gc",
+        "mabi": "lp64d",
+        "assemblerRelax": false,
+        "linkerRelax": false,
+        "linkerScript": "user.ld (current explicit build support file, expose exact text and export)"
+      }
+    }
+  },
+  "projectCases": {
+    "columns": [
+      "Input",
+      "Expected s1 and scratch"
+    ],
+    "rows": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "-7",
+        "-14"
+      ],
+      [
+        "99",
+        "198"
+      ],
+      [
+        "9223372036854775807",
+        "-2"
+      ],
+      [
+        "-9223372036854775808",
+        "0"
+      ]
+    ]
+  },
+  "integrationGate": "Technical fixtures only; explicit real project/artifact inspector and browser multi-file worker/edit/import/export/cancel qualification required; no route activation before local reference acceptance."
+}
