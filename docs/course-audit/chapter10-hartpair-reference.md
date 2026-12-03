@@ -14,7 +14,7 @@ candidate heads untouched.
 Use the same typed visible project editor, Session, builder and worker:
 no duplicate production technical worker or hidden source/reporter.
 Only explicit two-hart project requests for the existing specified
-10.1/10.2 local activity, with its authored MODE and bounded COUNT,
+10.1/10.3 local activity, with its authored MODE and bounded COUNT,
 may use the selected actual HartPair engine. Other typed two-hart
 activities remain build-only. One-hart qualified UART path and
 xv6 RV64GC/LP64D remain unchanged. Existing actual project operation
@@ -47,7 +47,7 @@ Actual opt-in package 101 lessons / 19 modules, 419 verified files /
 product: 27 genuine ordinary result runs (16 four width/both-theme
 matrix cases, seven fresh authored numerical edits, recovery/ZIP
 replay, two actual saved immutable offline routes). 10.1 baseline
-counter 1, fresh initial 7/-1 results 8/0; 10.2 baseline counter 2,
+counter 1, fresh initial 7/-1 results 8/0; 10.3 baseline counter 2,
 fresh COUNT/initial cases 0/0→0, 5/0→10, 17/0→34, 3/7→13,
 1/−1→1. Actual event order has both pre-increment reads before the
 stores in 10.1; actual AMO old returned sequences 0/1 and 7..12
@@ -94,9 +94,18 @@ Reproduce local reference:
 and `BASE_URL=http://127.0.0.1:4671 node tools/check-hartpair-lifecycle-browser.mjs`
 against the actual opt-in built package.
 
+## Canonical reference numbering
+
+The opt-in pair is 10.1 Two harts, one shared word and **10.3 Atomic add**.
+Canonical 10.2 remains Reservation and retry, with its separate actual
+LR/SC qualification and learner acceptance; it is not replaced by MODE1.
+The original reference checkpoint called MODE1 “10.2”; the corrected
+generated title, catalogue and handoff use the binding #103 numbering.
+The historical screenshots above retain their original reviewed product.
+
 ## Remaining
 
-Independent review of this **bounded 10.1/10.2** actual composition
+Independent review of this **bounded 10.1/10.3** actual composition
 and selected identity/lifecycle; other #103 activities including
 separately qualified reservations/ordering and assessment remain gated.
 No FENCE.I/self-modifying or fault reproduction in this lane. Coordinate

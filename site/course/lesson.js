@@ -115,11 +115,11 @@ const controller = createWorkbench(lesson, {
   },
 });
 
-if(lesson.hartPairReference)layout.setToolsOpen(false);
 layout.bindPin(controller.togglePin);
 layout.bindWorkspaceClose(controller.closeWorkspace);
 if(!lesson.projectReference)manager = mountProjects(projectConfig, { layout, controller, lesson });
 else host.hidden=true;
 
 if (lesson.module === "debugging") layout.select("debugger");
-else if (requiredMemory) layout.select("memory");
+else if (requiredMemory && !lesson.hartPairReference) layout.select("memory");
+if(lesson.hartPairReference)layout.setToolsOpen(false);

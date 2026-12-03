@@ -155,16 +155,19 @@ export function mountProjectReference(root,lesson){
    const step=last?.kind==="amoadd"?"Actual H"+last.hart+" AMO returned "+v(last.returned)+"; RAM "+v(last.newMemory):
       last?"Actual H"+last.hart+" "+last.kind+"; RAM "+v(last.newMemory):"No observed counter access yet.";
    const counter="Shared counter "+v(p.counter?.value);
-   set("project-observation-status",atResult?"Both harts paused at actual hart 0 inspect_result; Continue to park.":"Both harts paused; Step advances only the selected hart.");
+   set("project-observation-status",atResult?"Both harts paused at actual hart 0 inspect_result; Continue to park.":"Both harts paused; Step advances the selected hart and holds the peer paused, not physical concurrent timing.");
    set("pair-registers",p.harts.map(x=>"Hart "+x.hart+" · ID "+v(x.hartId)+" · PC "+x.pc+" · t2 "+x.registers.t2).join(" / "));
-   set("pair-memory",counter+" · "+(p.counter?p.counter.address+" · bytes "+p.counter.bytes.map(x=>x.toString(16).padStart(2,"0")).join(" "):"unavailable")+" · done "+(p.done?.value??"unavailable"));
+   const doneBytes=p.done?.bytes;
+   const doneWords=doneBytes?.length===8?new DataView(Uint8Array.from(doneBytes).buffer):null;
+   const done=doneWords?"H0 "+doneWords.getUint32(0,true)+" · H1 "+doneWords.getUint32(4,true):"H0 unavailable · H1 unavailable";
+   set("pair-memory",counter+" · "+(p.counter?p.counter.address+" · bytes "+p.counter.bytes.map(x=>x.toString(16).padStart(2,"0")).join(" "):"unavailable")+" · done words (32 bits each): "+done);
    $("pair-events").replaceChildren(...p.events.map(e=>node("li","H"+e.hart+" "+e.kind+" at "+e.pc+" · returned "+v(e.returned)+" · actual RAM before "+v(e.oldMemory)+" / after "+v(e.newMemory))));
    set("pair-events-note",p.eventsTruncated?"First 256 recorded counter events; more may have occurred.":"Actual selected ISA steps; not physical concurrent timing.");
    // Show the last AMO rather than the unrelated final result load when appropriate.
    const amo=p.events.filter(e=>e.kind==="amoadd").at(-1),order=p.events.slice(0,4).map(e=>"H"+e.hart+" "+e.kind).join(" → ");
    const lastRelevant=lesson.id==="atomic-add"&&amo?"Last H"+amo.hart+" AMO: old "+v(amo.returned)+" · RAM "+v(amo.newMemory):lesson.id==="two-harts-shared-word"&&order?order:step;
    renderLiveStepSummary({current:"Selected H"+h.hart+" PC "+short(h.pc),inputs:"Peer H"+peer.hart+" "+short(peer.pc)+" · paused",
-     last:lastRelevant,destination:counter,interpretation:atResult?"Continue to park.": "Step: selected hart only."});
+     last:lastRelevant,destination:counter,interpretation:atResult?"Continue to park.": "Step selected; peer held."});
    return;
   }
   const current=valid&&view.paused&&!view.busy&&view.state&&view.pc!=null;

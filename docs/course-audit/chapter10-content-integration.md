@@ -10,7 +10,7 @@ B under #103/#79. Eight approved units authored, six complete explicit bare-meta
 - 10.7 exact single-hart FENCE.I fixture, original ELF word independently decoded, actual writable/executable target, patch bytes/local sync and returned results require qualification; no use of unqualified xv6 user text.
 - 10.8 deterministic wrong complete draft, full scaffold, deliberate atomic and LR/SC references. Exact future actual result/trace, bounded completion and exports; no source-pattern grading.
 
-Conceptual fixtures verify specified arithmetic/order only. Local 10.1/10.2 independent novel dual-hart/reservation UX before reuse; actual all-stop vs selected stopped hart, current/historical identity, artifact/source/trace, cancellation and actual timeouts mandatory. Explicit linker and target flags exported. A owns shared editor and catalogue; no browser Run or external target substitution pending architect. No legacy removal or merged-predecessor gate. Full integrated actual browser/viewport/keyboard/undo/export/offline and CI/review before release.
+Conceptual fixtures verify specified arithmetic/order only. Local 10.1/10.3 independent novel dual-hart UX before reuse; canonical 10.2 Reservation and retry remains separately gated; actual all-stop vs selected stopped hart, current/historical identity, artifact/source/trace, cancellation and actual timeouts mandatory. Explicit linker and target flags exported. A owns shared editor and catalogue; no browser Run or external target substitution pending architect. No legacy removal or merged-predecessor gate. Full integrated actual browser/viewport/keyboard/undo/export/offline and CI/review before release.
 
 **Local scoped shared target preparation**: #103 SPEC_READY 7374332354
 authorizes one common typed bare-metal project extension. See
@@ -20,7 +20,7 @@ one-hart UART worker are locally checked. Two-hart runtime acceptance,
 actual per-hart/peer behavior, independent reference UI and final
 integration/CI remain gated. No route activation, publication or new PR.
 
-**Local 10.1/10.2 shared reference**: accepted exact cumulative HartPair
+**Local 10.1/10.3 shared reference**: accepted exact cumulative HartPair
 assets and typed project profile now exercise ordinary actual two-hart
 Run/Step/current-state and archive/offline in an opt-in package only.
 See [bounded actual evidence](chapter10-hartpair-reference.md); independent

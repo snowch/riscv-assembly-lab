@@ -390,19 +390,22 @@ function objectiveOverview(lesson, markup) {
 }
 // Local-only ordinary two-hart reference, never part of the default catalogue.
 const localChapterTen=[];
-for(const [id,unit] of [["two-harts-shared-word","10.1"],["atomic-add","10.2"]]){
+for(const [id,unit] of [["two-harts-shared-word","10.1"],["atomic-add","10.3"]]){
  const dir=new URL("lessons/"+id+"/",root),marker=new URL(".local-hartpair-review",dir);
  if(process.argv.includes("--review-hartpair")){
   const src=new URL("../content/chapter-10/",import.meta.url),lesson=JSON.parse(await readFile(new URL(id+".json",src),"utf8"));
   const spec=lesson.projects.a,files=await Promise.all(spec.files.map(async name=>({name,source:await readFile(new URL(spec.folder+"/"+name,src),"utf8")})));
   lesson.starter=files.find(f=>f.name===spec.entry).source;
-  lesson.unit=unit;lesson.target="bare-metal";lesson.memory="data";lesson.foldSource=false;lesson.referenceShell="result";
+  lesson.unit=unit;lesson.title=unit+" — "+lesson.title;lesson.target="bare-metal";lesson.memory="data";lesson.foldSource=false;lesson.referenceShell="result";
   lesson.projectReference=true;lesson.hartPairReference=true;lesson.numberReadings="arithmetic";lesson.chapterResultLabel="inspect_result";
   lesson.projectDrafts={explore:{entry:spec.entry,files,boundaries:[],debugLabels:["_start"],results:["t2"],dataLabels:["counter","done"],artifactFocus:"elf",buildOptions:{target:"bare-metal",hartCount:2,march:"rv64ima_zicsr_zifencei",mabi:"lp64",assemblerRelax:false,linkerRelax:false,linkerScript:"lab.ld"}}};
   lesson.chapterDrafts={};lesson.references=["rv64","qemu-virt"];
-  lesson.explanation=[...lesson.before,lesson.firstObservation,"The selected browser engine executes one real hart instruction at a time. Both stop at each pause; Step advances only the selected hart. The shared counter is observed from actual linked memory. This is not physical concurrent timing."];
+  lesson.explanation=[...lesson.before,lesson.firstObservation,"The selected browser engine executes one real hart instruction at a time. Both stop at each pause; Step advances the selected hart and holds the other hart paused. The shared counter is observed from actual linked memory. This is not physical concurrent timing."];
   if(lesson.model)lesson.explanation.push(lesson.model.title+": "+lesson.model.orders.map((o,i)=>o+" → "+lesson.model.results[i]).join("; ")+". The conceptual initial counter is zero.");
-  lesson.before=[];lesson.firstRun="Run to actual shared result, or Start debugging to select a hart and Step. Compare the observed shared counter.";
+  lesson.before=[];
+  lesson.firstRun=id==="two-harts-shared-word"
+    ?"Each hart has its own registers and PC. Both read shared 0 before writing. Each adds 1: how many survive?"
+    :"AMOADD adds atomically, returning the old value, not the sum. Each hart adds 1 to shared 0: predict last old value and final RAM.";
   lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
   localChapterTen.push(lesson);await mkdir(dir,{recursive:true});await writeFile(marker,"#106 local ordinary two-hart reference\n");
  }else{

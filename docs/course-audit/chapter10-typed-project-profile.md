@@ -96,7 +96,7 @@ verified files / 58.9 MB. No new Chapter X route.
   does not substitute JS execution or synthesize peer state.
 * After explicit runtime acceptance and coordinated current-main
   restack (including VIII/IX lane), wire actual selected hart and peer
-  pause policy to the shared observer, then local independent 10.1/10.2
+  pause policy to the shared observer, then local independent 10.1/10.3
   composition and actual viewport/action/current/offline/cancel proof.
   Complete integrated actual #103 acceptance and exact-head full CI
   before formal handoff. No new chapter/PR, no self-merge.
