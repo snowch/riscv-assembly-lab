@@ -27,7 +27,7 @@ function recorded(lesson,rows) {
  "9.6":["VLEN profile","scalar_out (signed)","vector_out (signed)","Remaining","Both guards"]
  };
  return `<section class="external-record" aria-labelledby="external-record-heading"><h2 id="external-record-heading">Recorded external observations</h2>
- <p><strong>Previously executed, not live.</strong> These actual original-source observations came from QEMU Linux user mode and RV64 GDB. Editing this page does not update them; run your current downloaded source externally.</p>
+ <p><strong>Previously executed, not live.</strong> Actual original-source QEMU Linux / RV64 GDB readings. Rebuild externally for your current source.</p>
  ${starter?`<p>Actual starter input t0 (hex): <code>${e(starter.values[4].slice(2).match(/.{4}/g).join(" "))}</code> · rotate input t1 = ${e(String(starter.values[5]))}</p><div class="external-bit-groups" role="img" aria-label="Recorded input bits with one-bits highlighted">${observedBits.match(/.{16}/g).map(group=>`<span>${[...group].map(bit=>bit==="1"?"<mark>1</mark>":"0").join("")}</span>`).join("")}</div>`:""}
  ${lesson.unit==="9.4"?'<p>Actual input arrays remained unchanged; signed and raw output were read from their named memory regions.</p>':""}
  ${lesson.unit==="9.5"?'<p>Actual vl, byte offset from values and remaining are recorded immediately after each ordinary store and before advancing. Mask illustrates the input sign test; vector/tail register state is not established by memory evidence.</p>':""}
@@ -36,12 +36,12 @@ function recorded(lesson,rows) {
 }
 export function vectorLengthModelMarkup(){
  return `<section id="external-vector-model" aria-labelledby="external-vector-model-heading"><h2 id="external-vector-model-heading">Conceptual element slots</h2>
- <p>Choose VLEN, LMUL and AVL. This computes a specification range, not physical lanes or a machine observation.</p>
+ <p>Conceptual range, not physical lanes or machine state.</p>
  <div class="external-model-controls"><label>VLEN (bits)<select id="model-vlen"><option>128</option><option>256</option></select></label>
  <label>LMUL<select id="model-lmul"><option>1</option><option>2</option></select></label>
  <label>Requested AVL<select id="model-avl">${[0,1,3,11,16].map(n=>`<option${n===11?' selected':''}>${n}</option>`).join("")}</select></label></div>
  <p id="model-range" role="status"></p><div id="model-slots" role="img" aria-label="Conceptual slots"></div>
- <p>Slot groups are abstract 32-bit elements. Solid = guaranteed active count; outlined = additional slots permitted by the specification; empty = outside the permitted active count. Agnostic inactive values are not predicted.</p></section>`;
+ <p>32-bit abstract slots: solid = guaranteed active, dashed = permitted additional, empty = inactive. Agnostic values are not predicted.</p></section>`;
 }
 function expectedCases(lesson){
  if(lesson.unit==="9.2")return table(lesson.caseColumns,lesson.cases);
@@ -70,6 +70,6 @@ export function externalLessonMarkup(lesson, observations){
  ${["9.5","9.6"].includes(lesson.unit)?'<p>For an explicitly extended valid array, adjust the named GDB word count to the actual allocated array length; never read past that named buffer.</p>':""}
  ${lesson.unit==="9.5"?'<p>The pointer-scale repair variant remains held pending a safe approved external exercise. Use the valid canonical source and explicitly allocated buffer for normal edit cases only.</p>':""}
  </section>
- ${recorded(lesson,rows)}${lesson.unit==="9.3"?`<p>Separate ordinary configuration proof: configured ELEN64 supports a legal e64,m1 setting in the recorded external profiles (actual vtype 0xd8). This does not establish broad e64 operation support.</p>${vectorLengthModelMarkup()}`:""}
+ ${recorded(lesson,rows)}${lesson.unit==="9.3"?`${vectorLengthModelMarkup()}<details class="explanation"><summary>Scoped ELEN64 configuration proof</summary><p>Configured ELEN64 supports a legal e64,m1 setting in the recorded external profiles (actual vtype 0xd8). This does not establish broad e64 operation support.</p></details>`:""}
  <section class="next-step" aria-labelledby="external-practice-heading"><div><h2 id="external-practice-heading">Edit and compare</h2><p>${e(lesson.experiment.task)}</p><p><strong>Expected readings, not current results:</strong> ${e(lesson.firstObservation)}</p><p>${e(lesson.experiment.hint)}</p>${lesson.unit==="9.6"?'<p>Conceptual only: two 4-byte reads and one 4-byte write per element give 12 × n logical bytes for either algorithm. If B bytes/s is sustained memory throughput with no overhead, 12 × n / B seconds is a lower bound in that ideal model, not measured cache traffic, instruction counts or hardware time.</p>':""}<div class="external-table-region" role="region" aria-label="Expected fresh readings" tabindex="0">${expectedCases(lesson)}</div></div></section>`;
 }

@@ -35,6 +35,11 @@ for(const theme of ["light","dark"])test("9.3 vector length external reference "
  await expect(page.locator("#model-slots .active")).toHaveCount(0);
  await id(page,"model-avl").selectOption("11");await id(page,"model-lmul").selectOption("1");
  await page.locator(".external-record").evaluate(el=>el.scrollIntoView({block:"start"}));
+ await page.screenshot({path:`.artifacts/ix-external-${info.project.name}-${theme}-recorded.png`});
+ await id(page,"external-vector-model").evaluate(el=>el.scrollIntoView({block:"start"}));
+ const modelGeometry=await page.evaluate(()=>{const b=s=>document.querySelector(s).getBoundingClientRect();return {height:innerHeight,controls:b(".external-model-controls").bottom,range:b("#model-range").bottom,slots:b("#model-slots").bottom};});
+ expect(modelGeometry.controls).toBeLessThanOrEqual(modelGeometry.height);expect(modelGeometry.range).toBeLessThanOrEqual(modelGeometry.height);expect(modelGeometry.slots).toBeLessThanOrEqual(modelGeometry.height);
+ console.log("MODEL_GEOMETRY",JSON.stringify(modelGeometry));
  await page.screenshot({path:`.artifacts/ix-external-${info.project.name}-${theme}-model.png`});
  expect(page.workers()).toHaveLength(0);
 });
