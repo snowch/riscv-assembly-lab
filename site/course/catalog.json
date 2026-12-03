@@ -584,6 +584,54 @@
     "unit": "8.6"
   },
   {
+    "id": "compressed-mixed-width",
+    "title": "Mixed-width compressed instructions",
+    "summary": "Follow actual mixed-length PC and instruction boundaries.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.1"
+  },
+  {
+    "id": "zbb-bit-operations",
+    "title": "Selected Zbb bit operations",
+    "summary": "Compare actual population/zero counts and rotate.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.2"
+  },
+  {
+    "id": "vector-length",
+    "title": "Vector length, SEW and LMUL",
+    "summary": "Observe actual returned active length and raw vector CSR.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.3"
+  },
+  {
+    "id": "vector-load-add-store",
+    "title": "Vector loads, arithmetic and stores",
+    "summary": "Observe actual active-element memory result and guards.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.4"
+  },
+  {
+    "id": "vector-mask-strip-mining",
+    "title": "Masks, tails and strip-mining",
+    "summary": "Advance by actual returned vl, masked negative-element updates and real guard.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.5"
+  },
+  {
+    "id": "scalar-vector-add",
+    "title": "Scalar and vector array addition independent project",
+    "summary": "Repair the vector loop, compare actual equal outputs and guard under scoped targets.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.6"
+  },
+  {
     "id": "addition-wraps",
     "title": "Keep the bits that fit",
     "summary": "Observe a sum that exceeds a 64-bit register’s unsigned range.",

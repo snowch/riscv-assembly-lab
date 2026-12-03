@@ -193,3 +193,21 @@ objectives map to 8.1/8.3/2.7/4.3, with original source/cases retained; no
 alias or compatibility route. The selected runtime qualification remains
 scoped. Full exact-head hosted CI, independent integrated acceptance,
 guarded merge and published replacement checks remain mandatory.
+
+### Chapter IX integrated candidate
+
+The architect unblocked #101 after Chapter VIII merged at
+`0bffcc06798fa79e296488bd9f747b8b03ac0241` (comment 7377255494).
+All six specified IX units join the canonical navigation in this review
+candidate. 9.1 uses the selected production browser/xv6 compressed C
+execution path. 9.2–9.6 are explicitly external-only Linux RV64 activities
+with complete editable source, actual qualified GNU/QEMU/GDB observations
+and local download/restore/import/offline; V is bounded to the documented
+profiles, not browser or OS-vector-context support. The exact 9.5 safe
+zero-stride and store-preservation disposition is #99 comment 7374315668.
+Prior #82/#105 technical archives are retained with their original provenance;
+they are not current runtime gates. No additional legacy route is retired
+in this batch: no approved IX mapping calls for removing an active route,
+and all 60 original technical source/challenge fixtures remain retained.
+Independent exact-head integrated acceptance, full CI, protected merge and
+published smoke are required before describing IX as delivered.

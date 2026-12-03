@@ -171,3 +171,19 @@ diagnostic. Use one shared complete editable project controller. For
 this integrated candidate retain the selected all-register technical
 coverage, actual same-source native/guest/worker proof, and exact full
 CI, independent integrated review and publication smoke; no self-merge.
+
+Chapter IX (#99/#101) is an integrated canonical review candidate on the
+accepted Chapter VIII baseline. Keep 9.1 on the selected qualified C2.0
+browser/xv6 production worker: actual linked widths and source boundaries,
+NEXT/LAST observations from consecutive genuine pauses, and current integer
+state. A listing-only boundary check cannot set or execute an address.
+9.2–9.6 use explicitly separate complete Linux RV64 source and qualified
+external GNU/QEMU/GDB workflows, never a browser Run, synthetic observation
+or hidden execution path. Conceptual vector slots and recorded external
+observations are not current guest state. 9.5 uses only the approved safe
+in-bounds zero-stride activity and allocated store preservation reference,
+bounded to VLEN128/256 ELEN64. Never execute the archived halfword variant;
+direct arbitrary vector-register reads and browser V/OS context remain
+unsupported. Preserve actual current-source and offline/export coverage in
+the canonical browser CI inventory, prior C and external native evidence,
+exact full CI and independent integrated review/publication; no self-merge.

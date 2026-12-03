@@ -1,5 +1,7 @@
 import { fpReferenceMarkup, fpContextHistoryMarkup } from "../site/course/fp-reference.js";
 import { floatingReferenceMarkup } from "../site/course/floating-reference.js";
+import { externalLessonMarkup } from "./chapter9-external-markup.js";
+import { mixedWidthMarkup, mixedWidthIntroMarkup } from "../site/course/mixed-width-observation.js";
 import { pipelineMarkup, purePerformanceMarkup, tracePerformanceMarkup, traceCaptureMarkup } from "./performance-reference-markup.js";
 import { trapReferenceMarkup } from "../site/course/trap-reference.js";
 import { baremetalReferenceMarkup } from "../site/course/baremetal-reference.js";
@@ -496,7 +498,59 @@ for(const [index,[id,mode]] of fpModes.entries()){
   chapterEight.push(lesson);
   await mkdir(dir,{recursive:true});
 }
-const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve, chapterEight);
+const chapterNine=[];
+const mixedDir=new URL("lessons/compressed-mixed-width/",root);
+{
+ const directory=new URL("../content/chapter-9/",import.meta.url);
+ const lesson=JSON.parse(await readFile(new URL("compressed-mixed-width.json",directory),"utf8"));
+ lesson.starter=await readFile(new URL("compressed-mixed-width.s",directory),"utf8");
+ for(const draft of Object.values(lesson.chapterDrafts)){
+  draft.starter=await readFile(new URL(draft.sourceFile,directory),"utf8");
+  draft.startAtBranch=true;
+ }
+ lesson.referenceShell="step";lesson.referenceStart="debug";lesson.referenceComposition=true;
+ lesson.foldSource=false;lesson.numberReadings="unsigned";lesson.mixedWidthReference=true;
+ lesson.chapterResultLabel="inspect_result";
+ lesson.chapterStartBreakpoint={symbol:"_start",label:"At entry"};
+ lesson.ui={stack:false,signed:true,hex:true};
+ chapterNine.push(lesson);
+ await mkdir(mixedDir,{recursive:true});
+}
+const externalIXIds=["zbb-bit-operations","vector-length","vector-load-add-store","vector-mask-strip-mining","scalar-vector-add"];
+const externalIXSource=new URL("../content/chapter-9/",import.meta.url);
+const externalIXObservations=JSON.parse(await readFile(new URL("external-observations.json",externalIXSource),"utf8"));
+for(const [index,id] of externalIXIds.entries()){
+ const dir=new URL("lessons/"+id+"/",root);
+ const lesson=JSON.parse(await readFile(new URL(id+".json",externalIXSource),"utf8"));
+ lesson.unit="9."+(index+2);lesson.externalOnly=true;
+ lesson.externalMarch=index===0?"rv64gc_zbb":"rv64gcv";
+ lesson.externalCpu=index===0?"rv64,zbb=true":"rv64,v=true,vlen=128,elen=64,vext_spec=v1.0";
+ lesson.externalInspect=[
+  ["info registers t0 t1 s0 s1 s2 s3"],["info registers t0 t1 t2 t3 t4"],
+  ["info registers t1","x/4dw &a","x/4dw &b","x/4dw &out","x/4xw &out","x/1xw &guard"],
+  ["info registers a0 a1 t0","p/d $a0-(long)&values","x/11dw &values","x/1xw &guard"],
+  ["info registers a3","x/11dw &scalar_out","x/11dw &vector_out","x/1xw &guard_scalar","x/1xw &guard_vector"]
+ ][index];
+ lesson.externalDrafts={explore:{title:index===4?"Your arithmetic repair":"Example",source:await readFile(new URL(lesson.externalSource,externalIXSource),"utf8"),task:id==="vector-length"?"Predict vl for AVL 11 with 128-bit VLEN. Edit t0 or LMUL, download, then build and inspect t1 and t3 externally.":lesson.firstRun}};
+ for(const [key,draft] of Object.entries(lesson.chapterDrafts)){
+  // Keep the archived halfword source, but never expose it as an executable
+  // activity. The architect-approved safe zero-stride replacement follows.
+  if(id==="vector-mask-strip-mining"&&key==="exercise")continue;
+  if(!draft.externalSource&&key!=="blank")continue;
+  lesson.externalDrafts[key]={title:draft.title,source:await readFile(new URL(draft.externalSource??draft.sourceFile,externalIXSource),"utf8"),task:draft.task};
+ }
+ if(id==="vector-mask-strip-mining"){
+  lesson.externalDrafts.explore={title:"Corrected strip-mining reference",source:await readFile(new URL("vector-mask-strip-mining-advance-linux.s",externalIXSource),"utf8"),task:"Compare actual vl, byte offset and remaining at advance. Keep the explicit array and count in bounds."};
+  lesson.externalDrafts.exercise={title:"Repair the safe zero stride",source:await readFile(new URL("vector-mask-strip-mining-zero-stride-linux.s",externalIXSource),"utf8"),task:"The loop finishes, but some negative values survive. Each word is four bytes. At advance, inspect vl, byte offset and remaining. Replace li t1,0 with slli t1,t0,2. Rebuild, then check the offset, all words and guard."};
+  lesson.externalDrafts.preservation={title:"Preserve masked and tail elements",source:await readFile(new URL("vector-mask-tail-preservation-linux.s",externalIXSource),"utf8"),task:"Initialize every element to 7. Set vl=3; the mask enables indices 0 and 1. Index 2 is active but masked off; indices 3 onward are tails. Predict which values survive. Restore full vl and store the group to inspect its actual contents."};
+  lesson.experiment.task="Compare fresh n=0,1,5,11,17 with an explicit allocated buffer; for n=17 extend the array to 17 words. The safe zero-stride repair uses the same beginning of the allocated array; the archived halfword-stride variant is never executed. A scale of one advances 2*vl bytes rather than 4*vl.";
+  lesson.experiment.hint="Use the named advance breakpoint. The separate preservation activity demonstrates actual architectural group contents through a real store after restoring full vl; no direct vector register API is claimed.";
+ }
+ if(id==="scalar-vector-add")lesson.externalReferenceAttempt="reference";
+ chapterNine.push(lesson);
+ await mkdir(dir,{recursive:true});
+}
+const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve, chapterEight, chapterNine);
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -886,6 +940,39 @@ for(const lesson of chapterEight.filter(l=>!l.fpReference)){
  <details class="explanation resource-row"><summary>References</summary><ul>${lesson.referenceVersions.map(r=>"<li><a href=\""+escape(r.url)+"\">"+escape(r.title)+"</a></li>").join("")}</ul></details>
  <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${courseNavigation.adjacent(lesson.id)}</main></div>`;
  await writeFile(new URL("lessons/"+lesson.id+"/index.html",root),document(lesson.title,body,{composition:true,script:"../../course/floating-reference-page.js",styles:["../../course/floating-reference.css"],data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`}));
+}
+for(const lesson of chapterNine.filter(lesson=>!lesson.externalOnly)){
+ const actual=workbenchMarkup(lesson,{identity:toolCopy.identity,feedback:toolCopy.lessonFeedback,
+  liveSummary:liveStepSummaryMarkup("mixed-width"),overview:mixedWidthMarkup()});
+ const body=`<div class="course-layout"><main id="main" class="machine-lesson">${courseNavigation.navigation(lesson.id)}
+ <div class="intro"><h1>${escape(lesson.title)}</h1></div>
+ ${mixedWidthIntroMarkup()}
+ ${actual}${chapterSourceControls(lesson)}
+ <section class="next-step"><div><h2>Edit and compare</h2>${paragraphs(lesson.before.slice(1))}<p>${inline(lesson.firstObservation)}</p>
+ <p>Change the three immediate inputs in the complete program and repeat the actual steps. Compare these expected readings.</p>
+ ${caseTable(lesson.caseColumns,lesson.cases,"Fresh inputs and expected t0")}
+ ${numberPracticeMarkup(lesson)}<p><a href="#workbench">Return to the workbench</a></p></div></section>
+ <details class="explanation"><summary>Instruction boundaries</summary>${paragraphs(lesson.before.slice(0,1))}<p>${inline(lesson.experiment.hint)}</p></details>
+ ${programResourcesMarkup(lesson)}<details id="lesson-references" class="explanation resource-row"><summary>References</summary><ul>${lesson.referenceVersions.map(r=>`<li><a href="${escape(r.url)}">${escape(r.title)}</a></li>`).join("")}</ul></details></section>
+ <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${courseNavigation.adjacent(lesson.id)}</main></div>`;
+ await writeFile(new URL("index.html",mixedDir),document(lesson.title,body,{composition:true,script:"../../course/lesson.js",
+ styles:["../../course/machine-state.css","../../course/number-readings.css","../../course/reference-workbench.css","../../course/mixed-width-observation.css"],
+ data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`}));
+ await writeFile(new URL("lesson.s",mixedDir),lesson.starter);
+}
+for(const lesson of chapterNine.filter(lesson=>lesson.externalOnly)){
+ const dir=new URL("lessons/"+lesson.id+"/",root);
+ const body=`<div class="course-layout"><main id="main" class="machine-lesson external-isa-lesson">${courseNavigation.navigation(lesson.id)}
+ <div class="intro"><h1>${escape(lesson.title)}</h1></div>
+ ${externalLessonMarkup(lesson,externalIXObservations)}
+ <section class="next-step" aria-label="Explanation"><div><h2>How it works</h2>${paragraphs(lesson.before)}</div></section>
+ <details id="lesson-references" class="explanation resource-row"><summary>References</summary><ul>${lesson.referenceVersions.map(r=>`<li><a href="${escape(r.url)}">${escape(r.title)}</a></li>`).join("")}</ul></details>
+ <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${courseNavigation.adjacent(lesson.id)}</main></div>`;
+ await writeFile(new URL("index.html",dir),document(lesson.title,body,{composition:true,script:"../../course/external-isa-reference.js",
+ styles:["../../course/external-isa-reference.css"],
+ data:`<script type="application/json" id="external-lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`}));
+ // Expose the same canonical complete Linux starter as the default source.
+ await writeFile(new URL("lesson.s",dir),lesson.externalDrafts.explore.source);
 }
 const courseContents = courseNavigation.contents();
 const home = `<main id="main" class="course-home"><section class="intro home-hero"><div class="home-hero-copy"><h1>Learn <span class="architecture-name">RISC-V</span> assembly by running it.</h1><p>Run a complete RISC-V assembly program in xv6.</p><h2>Before you start</h2><p>You should know basic C, including variables, if statements, loops, functions and arrays. You can read small binary numbers using place values. No assembly, hexadecimal, two’s complement or pointers are assumed. <a href="https://snowch.github.io/bit-lab/">Bit Lab</a> offers an optional binary refresher.</p><a class="primary home-start" href="./lessons/${courseNavigation.catalogue[0].id}/">Start the course →</a></div><div class="home-hero-art"><img src="./assets/riscv-hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></div></section>${courseContents}<section class="course-introduction"><p><a href="./playground/">${escape(playgroundCopy.links.homeLabel)}</a> · ${escape(playgroundCopy.links.homeDescription)}</p><p>Optional guide: <a href="./using-the-workbench/">Using the workbench</a>.</p><h2>Registers hold bits. Instructions decide what they mean.</h2><p>Start with a complete program in Chapter 1. Predict a result, run or step the code, and inspect actual observations. Earlier course modules remain available and include fragment exercises with supplied entry and reporting code.</p><p>The target is 64-bit RISC-V with the RV64GC instruction set and the standard integer calling convention. Programs run as real xv6 user processes. RISC-V has no Arm condition flags; the arithmetic and branch lessons teach its own mechanisms.</p><p>An assembler turns assembly text into machine-code bytes. A linker joins those pieces and resolves their addresses to make an executable file. The GNU assembler and linker do that locally here. The C lessons add the pinned TinyCC compiler. Source drafts and completion marks stay in this browser; guest files are disposable. <a href="./NOTICE.md">Sources and runtime details</a>.</p></section></main>`;

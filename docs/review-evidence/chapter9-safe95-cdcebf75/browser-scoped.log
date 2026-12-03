@@ -1,0 +1,54 @@
+
+Running 16 tests using 2 workers
+
+(node:1571609) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1571610) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1571609) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1571610) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+EXTERNAL_GEOMETRY {"width":1024,"height":900,"scrollY":0,"overflow":0,"editor":{"t":307.453125,"b":640.453125,"h":333},"action":{"t":649.09375,"b":697.828125,"h":48.734375},"first":{"t":444.453125,"b":468.453125,"h":24},"second":{"t":468.453125,"b":492.453125,"h":24},"pitch":24,"font":16,"ordered":true}
+EXTERNAL_GEOMETRY {"width":1440,"height":1000,"scrollY":0,"overflow":0,"editor":{"t":313.78125,"b":673.78125,"h":360},"action":{"t":682.421875,"b":731.15625,"h":48.734375},"first":{"t":450.78125,"b":474.78125,"h":24},"second":{"t":474.78125,"b":498.78125,"h":24},"pitch":24,"font":16,"ordered":true}
+MODEL_GEOMETRY {"height":900,"controls":131.59375,"range":167.46875,"slots":212.421875}
+  ✓   1 [desktop-medium] › tests/review/chapter9-external-reference.spec.js:18:40 › 9.3 vector length external reference light (2.9s)
+MODEL_GEOMETRY {"height":1000,"controls":131.921875,"range":167.796875,"slots":212.75}
+  ✓   2 [desktop] › tests/review/chapter9-external-reference.spec.js:18:40 › 9.3 vector length external reference light (3.1s)
+EXTERNAL_GEOMETRY {"width":1024,"height":900,"scrollY":0,"overflow":0,"editor":{"t":307.453125,"b":640.453125,"h":333},"action":{"t":649.09375,"b":697.828125,"h":48.734375},"first":{"t":444.453125,"b":468.453125,"h":24},"second":{"t":468.453125,"b":492.453125,"h":24},"pitch":24,"font":16,"ordered":true}
+EXTERNAL_GEOMETRY {"width":1440,"height":1000,"scrollY":0,"overflow":0,"editor":{"t":313.78125,"b":673.78125,"h":360},"action":{"t":682.421875,"b":731.15625,"h":48.734375},"first":{"t":450.78125,"b":474.78125,"h":24},"second":{"t":474.78125,"b":498.78125,"h":24},"pitch":24,"font":16,"ordered":true}
+MODEL_GEOMETRY {"height":900,"controls":131.59375,"range":167.46875,"slots":212.421875}
+  ✓   3 [desktop-medium] › tests/review/chapter9-external-reference.spec.js:18:40 › 9.3 vector length external reference dark (1.9s)
+MODEL_GEOMETRY {"height":1000,"controls":131.921875,"range":167.796875,"slots":212.75}
+  ✓   4 [desktop] › tests/review/chapter9-external-reference.spec.js:18:40 › 9.3 vector length external reference dark (2.0s)
+  -   5 [desktop-medium] › tests/review/chapter9-external-reference.spec.js:138:1 › coherent external routes retain explicit commands and complete independent draft source
+  -   7 [desktop-medium] › tests/review/chapter9-external-reference.spec.js:239:1 › saved external reference remains editable offline without running
+(node:1572661) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1572661) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+EXTERNAL_GEOMETRY {"width":768,"height":1024,"scrollY":0,"overflow":0,"editor":{"t":328.828125,"b":688.828125,"h":360},"action":{"t":697.46875,"b":746.203125,"h":48.734375},"first":{"t":465.828125,"b":489.828125,"h":24},"second":{"t":489.828125,"b":513.828125,"h":24},"pitch":24,"font":16,"ordered":true}
+MODEL_GEOMETRY {"height":1024,"controls":131.96875,"range":167.84375,"slots":212.796875}
+  ✓   8 [tablet] › tests/review/chapter9-external-reference.spec.js:18:40 › 9.3 vector length external reference light (2.0s)
+  ✓   6 [desktop] › tests/review/chapter9-external-reference.spec.js:138:1 › coherent external routes retain explicit commands and complete independent draft source (3.8s)
+EXTERNAL_GEOMETRY {"width":768,"height":1024,"scrollY":0,"overflow":0,"editor":{"t":328.828125,"b":688.828125,"h":360},"action":{"t":697.46875,"b":746.203125,"h":48.734375},"first":{"t":465.828125,"b":489.828125,"h":24},"second":{"t":489.828125,"b":513.828125,"h":24},"pitch":24,"font":16,"ordered":true}
+MODEL_GEOMETRY {"height":1024,"controls":131.96875,"range":167.84375,"slots":212.796875}
+  ✓   9 [tablet] › tests/review/chapter9-external-reference.spec.js:18:40 › 9.3 vector length external reference dark (1.7s)
+  -  11 [tablet] › tests/review/chapter9-external-reference.spec.js:138:1 › coherent external routes retain explicit commands and complete independent draft source
+  -  12 [tablet] › tests/review/chapter9-external-reference.spec.js:239:1 › saved external reference remains editable offline without running
+(node:1573406) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1573406) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+EXTERNAL_GEOMETRY {"width":360,"height":800,"scrollY":0,"overflow":0,"editor":{"t":486.71875,"b":726.71875,"h":240},"action":{"t":735.359375,"b":784.09375,"h":48.734375},"first":{"t":623.71875,"b":647.71875,"h":24},"second":{"t":647.71875,"b":671.71875,"h":24},"pitch":24,"font":16,"ordered":true}
+MODEL_GEOMETRY {"height":800,"controls":203.421875,"range":260.21875,"slots":305.171875}
+  ✓  13 [phone] › tests/review/chapter9-external-reference.spec.js:18:40 › 9.3 vector length external reference light (1.7s)
+EXTERNAL_GEOMETRY {"width":360,"height":800,"scrollY":0,"overflow":0,"editor":{"t":486.71875,"b":726.71875,"h":240},"action":{"t":735.359375,"b":784.09375,"h":48.734375},"first":{"t":623.71875,"b":647.71875,"h":24},"second":{"t":647.71875,"b":671.71875,"h":24},"pitch":24,"font":16,"ordered":true}
+MODEL_GEOMETRY {"height":800,"controls":203.421875,"range":260.21875,"slots":305.171875}
+  ✓  14 [phone] › tests/review/chapter9-external-reference.spec.js:18:40 › 9.3 vector length external reference dark (1.5s)
+  -  15 [phone] › tests/review/chapter9-external-reference.spec.js:138:1 › coherent external routes retain explicit commands and complete independent draft source
+  -  16 [phone] › tests/review/chapter9-external-reference.spec.js:239:1 › saved external reference remains editable offline without running
+  ✓  10 [desktop] › tests/review/chapter9-external-reference.spec.js:239:1 › saved external reference remains editable offline without running (9.3s)
+
+  6 skipped
+  10 passed (19.7s)

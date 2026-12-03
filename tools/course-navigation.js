@@ -2,7 +2,7 @@
 import { escape, icon } from "../site/course/html.js";
 
 export const chapterOneId = "chapter-1";
-export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], chapterThree = [], chapterFour = [], chapterFive = [], chapterSix = [], chapterSeven = [], localChapterTwelve = [], chapterEight = []) {
+export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], chapterThree = [], chapterFour = [], chapterFive = [], chapterSix = [], chapterSeven = [], localChapterTwelve = [], chapterEight = [], chapterNine = []) {
   const groups = [
     {
       id: chapterOneId,
@@ -17,6 +17,7 @@ export function createCourseNavigation(opening, lessons, legacyModules, chapterT
     ...(chapterSix.length ? [{id:"chapter-6",title:"Chapter 6 — Assembly, linking and executable files",summary:"Build explicit projects and inspect actual objects and executables.",lessons:chapterSix.map((lesson,index)=>({...lesson,unit:"6."+(index+1)}))}] : []),
     ...(chapterSeven.length ? [{id:"chapter-7",title:"Chapter 7 — Processor performance",summary:"Compare genuine instruction traces with explicit conceptual timing, scheduling and cache models.",lessons:chapterSeven.map((lesson,index)=>({...lesson,unit:"7."+(index+1)}))}] : []),
     ...(chapterEight.length ? [{id:"chapter-8",title:"Chapter 8 — Floating-point arithmetic",summary:"Interpret floating bits, observe real FP arithmetic, ABI calls and per-process state, and compare numerical calibration.",lessons:chapterEight.map(lesson=>({...lesson,module:"chapter-8"}))}] : []),
+    ...(chapterNine.length ? [{id:"chapter-9",title:"Chapter 9 — ISA extensions",summary:"Step mixed-width instructions and investigate selected Zbb and vector instructions on explicitly qualified external Linux targets.",lessons:chapterNine.map(lesson=>({...lesson,unit:lesson.unit??"9.1"}))}] : []),
     ...(localChapterTwelve.length ? [{id:"chapter-12",title:"Chapter 12 — Bare-metal boot and I/O (local reference)",summary:"Local approved-reference review only.",lessons:localChapterTwelve.map(lesson=>({...lesson,module:"chapter-12",unit:lesson.unit??"12.1"}))}] : []),
     ...legacyModules.filter(module => lessons.some(lesson => lesson.module === module.id)).map(module => ({
       ...module,
