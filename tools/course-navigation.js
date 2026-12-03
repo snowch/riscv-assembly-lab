@@ -2,7 +2,7 @@
 import { escape, icon } from "../site/course/html.js";
 
 export const chapterOneId = "chapter-1";
-export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], chapterThree = [], chapterFour = [], chapterFive = []) {
+export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], chapterThree = [], chapterFour = [], chapterFive = [], chapterSix = []) {
   const groups = [
     {
       id: chapterOneId,
@@ -14,6 +14,7 @@ export function createCourseNavigation(opening, lessons, legacyModules, chapterT
     ...(chapterThree.length ? [{ id: "chapter-3", title: "Chapter 3 — Instruction encoding and processor", summary: "Read linked instruction encodings and connect them to processor state.", lessons: chapterThree.map((lesson,index)=>({...lesson,module:"chapter-3",unit:`3.${index+1}`})) }] : []),
     ...(chapterFour.length ? [{id:"chapter-4", title:"Chapter 4 — Memory", summary:"Follow addresses, data widths, arrays, strings and records in complete programs.", lessons:chapterFour.map(lesson=>({...lesson,unit:lesson.unit??"4.2"}))}] : []),
     ...(chapterFive.length ? [{id:"chapter-5",title:"Chapter 5 — Calls, stack and ABI",summary:"Call functions and link complete assembly and C projects.",lessons:chapterFive.map((lesson,index)=>({...lesson,unit:"5."+(index+1)}))}] : []),
+    ...(chapterSix.length ? [{id:"chapter-6",title:"Chapter 6 — Assembly, linking and executable files",summary:"Build explicit projects and inspect actual objects and executables.",lessons:chapterSix.map((lesson,index)=>({...lesson,unit:"6."+(index+1)}))}] : []),
     ...legacyModules.filter(module => lessons.some(lesson => lesson.module === module.id)).map(module => ({
       ...module,
       legacy: true,

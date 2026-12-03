@@ -1,0 +1,11 @@
+# Chapter VI explicit project offline qualification
+
+Actual opt-in preview package of pushed product 169068c5dd2c6a4e12aefc44e5458a339dd07393, not the production or default release. No propagated routes or product changes. Release a2b54bb38798624c3dc0ade36c73d055927014bd8c96dd1879cba11d86b61db7, 381 files, 57,138,704 bytes. All 762 root/immutable payload SHA-256 and length checks passed; root and immutable manifests identical. Default 89-route generator restored with no tracked generated differences.
+
+Actual Chromium 1/1 (19.2 sec): edited complete start.s, double.s and user.ld, explicit linker relaxation option, exact source/options ZIP; downloaded immutable release in normal browser UI, disabled network, revisited lesson and verified exact release metadata/service worker control. All edited files and options restored. Actual offline Assemble produces real ET_REL undefined/defined named pair, Link produces actual ET_EXEC, no CPU state in build-only modes. Link flag change clears stale linked details; same captured object hashes before/after relink; actual downloaded ELF SHA matches current metadata. The two ELF hashes happen to be identical for this fixed no-assembler-relax project: not a claim that changing linker flags always changes output. Actual Run s1=14 twice, Stop clears live observation, offline ZIP reflects edited settings and reimport restores earlier file bytes/options. Final normal Continue reaches Finished. See raw log and actual result screenshot.
+
+Reproduction (only on opt-in preview):
+- Generate COURSE_CHAPTER6_PREVIEW=1 node tools/build-course.js and build with COURSE_COMMIT=169068c5dd2c6a4e12aefc44e5458a339dd07393 node tools/build-site.mjs. A fresh .build symlink to a dedicated tmpfs directory was used locally to avoid repository disk shortage. Restore default node tools/build-course.js afterward.
+- Copy local-config.js to repository root as .playwright-vi-offline.config.js.
+- CHROMIUM_PATH=/usr/bin/chromium node node_modules/playwright/cli.js test --config=.playwright-vi-offline.config.js --project=desktop --workers=1 --reporter=line
+- Retarget expected exact product SHA and include this regression in the integrated Chapter VI suite once approved. No independent UX or publication acceptance implied.
