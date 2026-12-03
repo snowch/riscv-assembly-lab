@@ -105,7 +105,7 @@ skips. Non-FP existing shared project regression passed 2/2. Exact targeted
 Node navigation, context runtime, authored/production models and observer
 checks pass 16/16. Local browser inventory 848 prior → 856 current;
 all prior test IDs retained, eight appended. No deletion or exclusion of
-existing tests. Final hosted full CI aggregate exact head remains required.
+existing tests. Final product 4abeeae6 canonical browser navigation and actual two-process checkpoint checks passed 9/9 with one intended desktop-only skipped duplicate; the actual downloaded offline journey visits all six VIII routes and the next active legacy route. See canonical-nav.log. Initial local retry was required because the shared disk exhausted browser temporary space; retry with TMPDIR on tmpfs passed. Final hosted full CI aggregate exact head remains required.
 
 ## Reproduction
 
