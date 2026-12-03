@@ -117,11 +117,14 @@ if(process.argv.includes("--review-ecall-write")){
  const src=new URL("../content/chapter-11/",import.meta.url),lesson=JSON.parse(await readFile(new URL("ecall-write.json",src),"utf8"));
  lesson.starter=await readFile(new URL(lesson.sourceFile,src),"utf8");
  lesson.unit="11.3";lesson.title="11.3 — "+lesson.title;lesson.ecallWriteReference=true;lesson.foldSource=false;
+ lesson.summary="Observe actual user write arguments, returned count and stdout; intermediate kernel trace unavailable.";
  lesson.referenceShell="result";lesson.referenceStart="run";lesson.chapterResultLabel="inspect_result";lesson.numberReadings="unsigned";
  lesson.explanation=[...lesson.before,"User call and return PCs are actual observed pauses; intermediate kernel activity is conceptual unless separately captured."];
  lesson.before=[];lesson.firstRun="Predict the returned count and stdout. Run to result, or Start debugging at call_write and Step to observe actual user return.";
  lesson.experiment={task:"Edit the ordinary message to A newline and set length 2; compare returned count and stdout. Try length 0 and length 1 with the original message. Keep the ordinary stdout descriptor 1.",hint:"User instruction stepping can skip intermediate kernel events. Only actual user observations are shown here."};
- lesson.workedCases={columns:["Input","Requested length","Expected result"],rows:lesson.cases.filter(row=>row[0]!=="fd=-1")};
+ lesson.firstObservation="Expected Hi newline and returned count 3; observe actual user PC and registers. Intermediate kernel state is unavailable.";
+ lesson.cases=lesson.cases.filter(row=>row[0]!=="fd=-1");
+ lesson.workedCases={columns:["Input","Requested length","Expected result"],rows:lesson.cases};
  lesson.references=["rv64","xv6"];
  localAscii.push(lesson);localAscii.sort((a,b)=>a.unit.localeCompare(b.unit));await mkdir(writeDir,{recursive:true});await writeFile(writeMarker,"#107 local ordinary user write reference\n");
 }else{
