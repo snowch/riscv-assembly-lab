@@ -2,7 +2,7 @@
 import { escape, icon } from "../site/course/html.js";
 
 export const chapterOneId = "chapter-1";
-export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], chapterThree = [], chapterFour = [], chapterFive = [], chapterSix = [], chapterSeven = [], localChapterTwelve = [], localChapterTen = []) {
+export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], chapterThree = [], chapterFour = [], chapterFive = [], chapterSix = [], chapterSeven = [], localChapterTwelve = [], chapterEight = [], chapterNine = [], localChapterTen = []) {
   const groups = [
     {
       id: chapterOneId,
@@ -16,6 +16,8 @@ export function createCourseNavigation(opening, lessons, legacyModules, chapterT
     ...(chapterFive.length ? [{id:"chapter-5",title:"Chapter 5 — Calls, stack and ABI",summary:"Call functions and link complete assembly and C projects.",lessons:chapterFive.map((lesson,index)=>({...lesson,unit:"5."+(index+1)}))}] : []),
     ...(chapterSix.length ? [{id:"chapter-6",title:"Chapter 6 — Assembly, linking and executable files",summary:"Build explicit projects and inspect actual objects and executables.",lessons:chapterSix.map((lesson,index)=>({...lesson,unit:"6."+(index+1)}))}] : []),
     ...(chapterSeven.length ? [{id:"chapter-7",title:"Chapter 7 — Processor performance",summary:"Compare genuine instruction traces with explicit conceptual timing, scheduling and cache models.",lessons:chapterSeven.map((lesson,index)=>({...lesson,unit:"7."+(index+1)}))}] : []),
+    ...(chapterEight.length ? [{id:"chapter-8",title:"Chapter 8 — Floating-point arithmetic",summary:"Interpret floating bits, observe real FP arithmetic, ABI calls and per-process state, and compare numerical calibration.",lessons:chapterEight.map(lesson=>({...lesson,module:"chapter-8"}))}] : []),
+    ...(chapterNine.length ? [{id:"chapter-9",title:"Chapter 9 — ISA extensions",summary:"Step mixed-width instructions and investigate selected Zbb and vector instructions on explicitly qualified external Linux targets.",lessons:chapterNine.map(lesson=>({...lesson,unit:lesson.unit??"9.1"}))}] : []),
     ...(localChapterTen.length ? [{id:"chapter-10",title:"Chapter 10 — Harts and atomics (local reference)",summary:localChapterTen.some(l=>l.id==="lock-acquire-release")?"Opt-in bounded 10.1/10.3 and separately gated local 10.2/10.4/10.8; conceptual activities separately selected. No Chapter X activation.":localChapterTen.some(l=>l.id==="rvwmo-message-passing")?"Opt-in bounded references only, including conceptual 10.5/10.6. No Chapter X activation.":localChapterTen.some(l=>l.id==="reservation-retry")?"Local bounded 10.1, separate 10.2 Reservation and retry, and 10.3; no Chapter X activation.":"Local bounded references 10.1 and 10.3 only; 10.2 Reservation and retry remains separate and gated.",lessons:[...localChapterTen].sort((a,b)=>Number(a.unit.split(".")[1])-Number(b.unit.split(".")[1])).map(l=>({...l,module:"chapter-10"}))}] : []),
     ...(localChapterTwelve.length ? [{id:"chapter-12",title:"Chapter 12 — Bare-metal boot and I/O (local reference)",summary:"Local approved-reference review only.",lessons:localChapterTwelve.map(lesson=>({...lesson,module:"chapter-12",unit:lesson.unit??"12.1"}))}] : []),
     ...legacyModules.filter(module => lessons.some(lesson => lesson.module === module.id)).map(module => ({

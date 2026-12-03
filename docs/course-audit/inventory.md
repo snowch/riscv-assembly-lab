@@ -140,7 +140,7 @@ Baseline main commit `4babf918345b53b868f7be7e392bf739ecd5d4de`. The generator o
 | --- | ---: | --- | --- | --- |
 | [Derive fixed-width negation](../../site/lessons/twos-complement/index.html) | 4 | move | 2.2 | Promote prerequisite to required integer representation with approved -5. |
 | [Moving from RISC-V to Arm](../../site/lessons/riscv-and-arm/index.html) | 3 | keep | — | Retain optional comparison resource outside required progression. |
-| [Inspect a floating-point encoding as bits](../../site/lessons/floating-point-bits/index.html) | 4 | rewrite | 8.1 | Retain integer interpretation as representation teaching; require native FP separately. |
+| Inspect a floating-point encoding as bits (superseded route) | 4 | retire in #100 canonical candidate | 8.1 / 8.3 / 2.7 / 4.3 | Representation and field extraction via 8.1; actual bit-preserving FP storage via 8.3; integer shifts/masks and width via 2.7 and 4.3. Original source/cases retained in technical corpus; publication acceptance pending. |
 
 Optional or supporting surfaces outside the count include Hello World, the workbench and Pico 2 guides, the independent Playground, the instruction reference and calculator. The home page and guide sources are also generated. Each legacy lesson’s original code, objectives, provenance, and fixtures are in [the canonical content](../../content/).
 

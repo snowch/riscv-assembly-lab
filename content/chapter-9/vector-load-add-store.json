@@ -1,0 +1,98 @@
+{
+  "id": "vector-load-add-store",
+  "module": "chapter-9",
+  "title": "Vector loads, arithmetic and stores",
+  "summary": "Observe actual active-element memory result and guards.",
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "before": [
+    "The vector instructions operate on the active elements selected by vl. Here the two input arrays contain four 32-bit integers; vle32 loads the elements, vadd.vv adds corresponding elements, vse32 stores them."
+  ],
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V unprivileged ISA 20240411, C v2.0, Zbb v1.0, V v1.0",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    },
+    {
+      "title": "RISC-V ELF psABI",
+      "url": "https://riscv-non-isa.github.io/riscv-elf-psabi-doc/"
+    }
+  ],
+  "observe": [
+    "t1",
+    "a0",
+    "a1",
+    "a2"
+  ],
+  "result": "t1",
+  "firstRun": "At qualified target require VLEN≥128, actual vl=4; inspect real input/output bytes.",
+  "firstObservation": "Expected signed out [11,18,-27,-2147483648], raw last 80000000 and inputs/guard unchanged.",
+  "experiment": {
+    "task": "Repair vsub.vv to vadd.vv in faulty visible draft. Edit fresh input pairs; compare actual modulo32 outputs.",
+    "hint": "Memory output is actual; a calculated lane diagram is not direct vector register state."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Repair subtraction",
+      "sourceFile": "vector-load-add-store-exercise.s",
+      "externalSource": "vector-load-add-store-exercise-linux.s",
+      "task": "Repair arithmetic and compare all actual bytes."
+    }
+  },
+  "track": "advanced-external-candidate",
+  "externalSource": "vector-load-add-store-linux.s",
+  "targetFlags": {
+    "assembler": "-march=rv64gc -mabi=lp64d with visible .option arch,+v",
+    "qemu": "-cpu rv64,v=true,vlen=128,elen=64,vext_spec=v1.0 (also tested VLEN256)"
+  },
+  "integrationGate": "No browser Run unless C qualifies exact scoped extension/OS and actual debugger state. Distinct visible Linux source and qualified external tool workflow only after review; never silently substitute exit or fake Run.",
+  "cases": [
+    [
+      [
+        0,
+        1,
+        -1,
+        -2147483648
+      ],
+      [
+        0,
+        -1,
+        1,
+        -1
+      ],
+      [
+        0,
+        0,
+        0,
+        2147483647
+      ]
+    ],
+    [
+      [
+        5,
+        6,
+        7,
+        8
+      ],
+      [
+        1,
+        2,
+        3,
+        4
+      ],
+      [
+        6,
+        8,
+        10,
+        12
+      ]
+    ]
+  ]
+}

@@ -1,3 +1,6 @@
+import { mountFloatingReference } from "./floating-reference.js";
+import { mountFpReference } from "./fp-reference.js";
+import { mountMixedWidth } from "./mixed-width-observation.js";
 import { mountPerformanceTrace } from "./performance-trace.js";
 import { mountTraceModel } from "./performance-reference.js";
 import { mountTrapReference } from "./trap-reference.js";
@@ -33,6 +36,7 @@ setupTheme();
 renderCompletion();
 setupCourseNavigation();
 const lesson = JSON.parse(document.getElementById("lesson-data").textContent);
+if(lesson.fpConceptual)mountFloatingReference(document);
 mountCounterWrap(document.getElementById("counter-wrap"), lesson.id);
 mountNumberScratch(document.getElementById("number-scratch"), lesson.numberReadings, document.getElementById("number-scratch-practice"));
 lesson.kind ??= lesson.language === "c" ? "c" : "asm";
@@ -73,8 +77,10 @@ const chapterFourObserver = lesson.chapterFourMemory ? mountChapterFour(document
 const loadStoreObserver = lesson.memoryReference ? mountLoadStore(document.getElementById("number-observation"), lesson) : null;
 const encodingObserver = lesson.encodingMode ? mountEncoding(document.getElementById("number-observation"),lesson) : null;
 const loopDecodeObserver=lesson.loopTrace?mountLoopDecode(document.getElementById("number-observation"),lesson):null;
+const mixedWidthObserver=lesson.mixedWidthReference?mountMixedWidth(document.getElementById("number-observation"),lesson):null;
 const fetchObserver=lesson.fetchModel?mountFetchModel(document.getElementById("number-observation"),lesson):null;
 const pseudoObserver=lesson.inspectObject?mountPseudoLink(document.getElementById("number-observation"),lesson):null;
+const fpObserver=lesson.fpReference?mountFpReference(document.getElementById("number-observation"),lesson):null;
 const baremetalObserver=lesson.trapReference?mountTrapReference(document.getElementById("number-observation"),lesson):lesson.baremetalReference?mountBaremetalReference(document.getElementById("number-observation"),lesson):null;
 const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference && !lesson.callStackReference && !lesson.projectReference && !lesson.memoryReference && !lesson.encodingMode && !lesson.inspectObject && !lesson.fetchModel && !lesson.loopTrace ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
 const openingStep = lesson.referenceComposition && (machineLesson || instructionLesson || programStructure) ? createOpeningStepObserver(lesson.id) : null;
@@ -92,10 +98,12 @@ const controller = createWorkbench(lesson, {
     if (programStructure) renderProgramStructure(view);
     openingStep?.(view);
     renderAdd?.(view);
-    if(projectObserver){projectObserver(view);return;}
+    if(projectObserver){projectObserver(view);if(fpObserver)fpObserver(view);return;}
     if (objectiveObserver(view)) return;
-    if (baremetalObserver) baremetalObserver(view);
+    if (fpObserver) fpObserver(view);
+    else if (baremetalObserver) baremetalObserver(view);
     else if (loopDecodeObserver) loopDecodeObserver(view);
+    else if (mixedWidthObserver) mixedWidthObserver(view);
     else if (fetchObserver) fetchObserver(view);
     else if (pseudoObserver) pseudoObserver(view);
     else if (encodingObserver) encodingObserver(view);

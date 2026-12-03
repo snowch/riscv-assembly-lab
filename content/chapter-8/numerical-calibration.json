@@ -1,0 +1,123 @@
+{
+  "id": "numerical-calibration",
+  "module": "chapter-8",
+  "title": "Independent numerical calibration",
+  "summary": "Repair genuine fused y=m×x+b and compare raw special values and flags.",
+  "before": [
+    "Compute y=m×x+b. A fused instruction rounds once. Compare raw bits and flags; special values may produce an infinity or NaN, not a useful calibrated number."
+  ],
+  "referenceVersions": [
+    {
+      "title": "IEEE 754-2019",
+      "url": "https://standards.ieee.org/standard/754-2019.html"
+    },
+    {
+      "title": "RISC-V unprivileged ISA 20240411, F/D v2.2",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/f-st-ext.html"
+    },
+    {
+      "title": "RISC-V D v2.2",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/d-st-ext.html"
+    },
+    {
+      "title": "RISC-V ELF psABI (LP64D)",
+      "url": "https://riscv-non-isa.github.io/riscv-elf-psabi-doc/"
+    }
+  ],
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "observe": [
+    "t1",
+    "t2"
+  ],
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "firstRun": "Attempt the explicit TODO (incorrect zero result), then repair FMADD.D; capture actual FPR/flags/memory.",
+  "firstObservation": "Expected repaired default t2=401c000000000000, flags0; actual observation only after true run.",
+  "experiment": {
+    "task": "Repair from the visible source, then use raw fresh values and compare fused versus separate rounding. Deliberate reference only after attempt.",
+    "hint": "FMA rounds the product plus addend once."
+  },
+  "chapterDrafts": {
+    "reference": {
+      "title": "Reference after attempt",
+      "sourceFile": "numerical-calibration-reference.s",
+      "task": "Deliberately reveal correct FMADD.D body."
+    },
+    "separate": {
+      "title": "Separate rounding contrast",
+      "sourceFile": "numerical-calibration-separate.s",
+      "task": "On exact contrast raw m=3ff0000000000001,x=3feffffffffffffe,b=bff0000000000000 compare separate +0/NX and fused b970000000000000/flags0."
+    },
+    "blank": {
+      "title": "Blank independent attempt",
+      "sourceFile": "numerical-calibration-blank.s",
+      "task": "Optional blank draft after complete-source exercise."
+    }
+  },
+  "integrationGate": "BLOCKED for learner activation until #84 scoped operations, genuine browser direct FPR/CSR/memory state, ABI/context as applicable, #98 integrated runtime and independent 8.3/8.4 novel FPR/rounding reference. Qualify actual FMADD.D and all listed FP edge cases.",
+  "caseColumns": [
+    "m raw",
+    "x raw",
+    "b raw",
+    "Result raw",
+    "Result value / class",
+    "fflags"
+  ],
+  "cases": [
+    [
+      "3fe0000000000000",
+      "4020000000000000",
+      "bff0000000000000",
+      "4008000000000000",
+      "3",
+      "0"
+    ],
+    [
+      "c000000000000000",
+      "4008000000000000",
+      "3ff0000000000000",
+      "c014000000000000",
+      "−5",
+      "0"
+    ],
+    [
+      "0000000000000000",
+      "4010000000000000",
+      "bff0000000000000",
+      "bff0000000000000",
+      "−1",
+      "0"
+    ],
+    [
+      "7ff0000000000000",
+      "0000000000000000",
+      "3ff0000000000000",
+      "7ff8000000000000",
+      "canonical quiet NaN",
+      "16"
+    ],
+    [
+      "7ff8000000000000",
+      "4000000000000000",
+      "3ff0000000000000",
+      "7ff8000000000000",
+      "canonical quiet NaN",
+      "0"
+    ],
+    [
+      "3ff0000000000001",
+      "3feffffffffffffe",
+      "bff0000000000000",
+      "b970000000000000",
+      "−2^-104",
+      "0"
+    ]
+  ]
+}

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { test } from "node:test";
-import { loadLessons, loadPublishedLegacyLessons, earlyRetiredLessons, retiredLessonIds } from "../tools/course-data.js";
+import { loadLessons, loadPublishedLegacyLessons, earlyRetiredLessons, chapterEightRetiredLessons, retiredLessonIds } from "../tools/course-data.js";
 const site=new URL("../site/",import.meta.url);
 const read=path => readFile(new URL(path,site),"utf8");
 const chapterTwo=["read-bits","one-pattern-two-readings","add-subtract","carry-overflow","word-results","change-selected-bits","shift-and-sign","compare-same-bits","branch-next-pc","jump-next-pc","loop-sum","multiply-halves","divide-and-remainder","decimal-digit-counter"];
@@ -11,14 +11,16 @@ const chapterFour=["addresses-and-values","load-store-eight-bytes","memory-width
 const chapterFive=["leaf-call","argument-return-convention","stack-frame","nested-call-repair","stack-arguments-recursion","c-assembly-interoperability","aggregate-layout-abi","stats-library"];
 const chapterSix=["directives-sections-symbols","object-unresolved-symbols","pc-relative-relocations","linker-relaxation","elf-headers-segments","linker-scripts-placement","mixed-project-repair","rebuild-exported-source"];
 const chapterSeven=["clock-latency-throughput","five-stage-pipeline","data-hazards-forwarding","control-hazards-flush","branch-prediction-model","memory-hierarchy-locality","cache-mapping-lru","cache-write-policies","sequential-strided-arrays","superscalar-renaming-ooo","integrated-performance-comparison"];
+const chapterEight=["read-binary32","precision-binary64-rounding","fp-load-store","fp-arithmetic-rounding","hard-float-call","numerical-calibration"];
+const chapterNine=["compressed-mixed-width","zbb-bit-operations","vector-length","vector-load-add-store","vector-mask-strip-mining","scalar-vector-add"];
 const opening=[
   "hello-world","meet-the-machine","source-to-machine","program-structure",
   "add-inside-processor","focus-on-instructions","write-your-own-program","take-program-outside",
 ];
-test("the canonical course catalogue contains ordered Chapters I, II, III, IV, V, VI and every still-active legacy lesson",async()=>{
+test("the canonical course catalogue contains ordered Chapters I–IX and every still-active legacy lesson",async()=>{
   const catalogue=JSON.parse(await read("course/catalog.json"));
   const legacy=await loadPublishedLegacyLessons();
-  assert.deepEqual(catalogue.map(x=>x.id),[...opening,...chapterTwo,...chapterThree,...chapterFour,...chapterFive,...chapterSix,...chapterSeven,...legacy.map(x=>x.id)]);
+  assert.deepEqual(catalogue.map(x=>x.id),[...opening,...chapterTwo,...chapterThree,...chapterFour,...chapterFive,...chapterSix,...chapterSeven,...chapterEight,...chapterNine,...legacy.map(x=>x.id)]);
   assert.equal(new Set(catalogue.map(x=>x.id)).size,catalogue.length);
   assert.deepEqual(catalogue.slice(0,8).map(x=>x.unit),opening.map((_,i)=>`1.${i+1}`));
   assert.ok(catalogue.slice(0,8).every(x=>x.module==="chapter-1" && x.moduleTitle==="Chapter 1 — Meet the machine"));
@@ -40,7 +42,15 @@ test("the canonical course catalogue contains ordered Chapters I, II, III, IV, V
   const seven=catalogue.slice(startSeven,startSeven+chapterSeven.length);
   assert.deepEqual(seven.map(x=>x.unit),chapterSeven.map((_,i)=>`7.${i+1}`));
   assert.ok(seven.every(x=>x.module==="chapter-7"&&!x.legacy));
-  assert.ok(catalogue.slice(startSeven+chapterSeven.length).every(x=>x.legacy));
+  const startEight=startSeven+chapterSeven.length;
+  const eight=catalogue.slice(startEight,startEight+chapterEight.length);
+  assert.deepEqual(eight.map(x=>x.unit),chapterEight.map((_,i)=>`8.${i+1}`));
+  assert.ok(eight.every(x=>x.module==="chapter-8"&&!x.legacy));
+  const startNine=startEight+chapterEight.length;
+  const nine=catalogue.slice(startNine,startNine+chapterNine.length);
+  assert.deepEqual(nine.map(x=>x.unit),chapterNine.map((_,i)=>`9.${i+1}`));
+  assert.ok(nine.every(x=>x.module==="chapter-9"&&!x.legacy));
+  assert.ok(catalogue.slice(startNine+chapterNine.length).every(x=>x.legacy));
   assert.ok(catalogue.every(x=>!retiredLessonIds.has(x.id)));
   const routeDirs=(await readdir(new URL("lessons/",site),{withFileTypes:true})).filter(x=>x.isDirectory()).map(x=>x.name);
   assert.deepEqual(routeDirs.sort(),catalogue.map(x=>x.id).sort());
@@ -66,7 +76,7 @@ test("the canonical course catalogue contains ordered Chapters I, II, III, IV, V
 test("retired mapped routes are not active pages, aliases or links; technical corpus retained",async()=>{
  const retired=[...retiredLessonIds];
  assert.equal(Object.keys(earlyRetiredLessons).length,9);
- assert.equal((await loadPublishedLegacyLessons()).length,32);
+ assert.equal((await loadPublishedLegacyLessons()).length,31);
  const fixture=await loadLessons();
  assert.equal(fixture.length,60);
  for(const id of retired)assert.ok(fixture.some(l=>l.id===id),id);
@@ -76,10 +86,10 @@ test("retired mapped routes are not active pages, aliases or links; technical co
   assert.ok(old.starter && old.challenge.reference,id);
  }
  const catalogue=JSON.parse(await read("course/catalog.json"));
- for(const replacements of Object.values(earlyRetiredLessons)) for(const unit of replacements) assert.ok(catalogue.some(l=>l.unit===unit),unit);
- assert.equal(catalogue.filter(l=>!l.legacy).length,67);
- assert.equal(catalogue.length,99);
- assert.ok(!catalogue.some(l=>["addition","constants-and-inputs"].includes(l.id)));
+ for(const replacements of [...Object.values(earlyRetiredLessons),...Object.values(chapterEightRetiredLessons)]) for(const unit of replacements) assert.ok(catalogue.some(l=>l.unit===unit),unit);
+ assert.equal(catalogue.filter(l=>!l.legacy).length,79);
+ assert.equal(catalogue.length,110);
+ assert.ok(!catalogue.some(l=>["addition","constants-and-inputs","floating-point-bits"].includes(l.id)));
  assert.ok(catalogue.some(l=>l.id==="add-subtract") && catalogue.some(l=>l.id==="addition-wraps"));
  const files=await readdir(site,{recursive:true,withFileTypes:true});
  const retiredHref=new RegExp('href="[^"]*\\/(?:'+retired.join('|')+')\\/');

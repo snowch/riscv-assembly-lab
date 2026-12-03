@@ -1,0 +1,64 @@
+{
+  "id": "vector-mask-strip-mining",
+  "module": "chapter-9",
+  "title": "Masks, tails and strip-mining",
+  "summary": "Advance by actual returned vl, masked negative-element updates and real guard.",
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "before": [
+    "Process only the number of elements returned in vl. Advance the pointers by vl×4 bytes, subtract vl from remaining, and repeat. The mask chooses which active elements are updated. With mu, masked-off destination elements retain their values; tu preserves tails. Never read or grade agnostic inactive values."
+  ],
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V unprivileged ISA 20240411, C v2.0, Zbb v1.0, V v1.0",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    },
+    {
+      "title": "RISC-V ELF psABI",
+      "url": "https://riscv-non-isa.github.io/riscv-elf-psabi-doc/"
+    }
+  ],
+  "observe": [
+    "a0",
+    "a1",
+    "t0",
+    "t1"
+  ],
+  "result": "a1",
+  "firstRun": "Observe actual per-iteration vl, pointer and remaining with genuine capture at qualified target; check actual buffer bytes.",
+  "firstObservation": "Expected values [7,0,2,9,5,2,7,0,8,9,0], a1=0, a0=values+44, guard unchanged. VLEN128 chunks4/4/3; VLEN256 first6..8 then remainder.",
+  "experiment": {
+    "task": "Repair pointer advance slli t1,t0,1 to2 before executing faulty draft; run only within qualified allocated buffer. Fresh n=0,1,5,11,17 (explicitly extend array to17 negative -1..-17).",
+    "hint": "Mask derived from observed input bytes is conceptual unless actual v0 API qualified; direct tail-state task held."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Repair pointer scale before run",
+      "sourceFile": "vector-mask-strip-mining-exercise.s",
+      "externalSource": "vector-mask-strip-mining-exercise-linux.s",
+      "task": "Repair before executing, inspect actual exact bytes and guard."
+    }
+  },
+  "track": "advanced-external-candidate",
+  "externalSource": "vector-mask-strip-mining-linux.s",
+  "targetFlags": {
+    "assembler": "-march=rv64gc -mabi=lp64d with visible .option arch,+v",
+    "qemu": "-cpu rv64,v=true,vlen=128,elen=64,vext_spec=v1.0 (also tested VLEN256)"
+  },
+  "integrationGate": "No browser Run unless C qualifies exact scoped extension/OS and actual debugger state. Distinct visible Linux source and qualified external tool workflow only after review; never silently substitute exit or fake Run.",
+  "tailStateGate": "Direct actual vector state sentinel/tu and masked preservation qualification pending; memory bounds alone do not prove tails.",
+  "cases": [
+    0,
+    1,
+    5,
+    11,
+    17
+  ]
+}

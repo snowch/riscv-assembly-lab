@@ -536,6 +536,102 @@
     "unit": "7.11"
   },
   {
+    "id": "read-binary32",
+    "title": "Read binary32",
+    "summary": "Decode exact binary32 fields and signed special values.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.1"
+  },
+  {
+    "id": "precision-binary64-rounding",
+    "title": "Precision, binary64 and rounding",
+    "summary": "Compare representable neighbors and exact midpoint rounding.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.2"
+  },
+  {
+    "id": "fp-load-store",
+    "title": "Real loads/stores and floating registers",
+    "summary": "FLW/FLD load bits; FSW/FSD store them.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.3"
+  },
+  {
+    "id": "fp-arithmetic-rounding",
+    "title": "Execute arithmetic, compare, convert, round",
+    "summary": "Compare real FP results and flags.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.4"
+  },
+  {
+    "id": "hard-float-call",
+    "title": "Hard-float calls and context",
+    "summary": "Observe fa0 return and fs0 preservation.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.5"
+  },
+  {
+    "id": "numerical-calibration",
+    "title": "Independent numerical calibration",
+    "summary": "Compute y=m×x+b and compare raw results.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.6"
+  },
+  {
+    "id": "compressed-mixed-width",
+    "title": "Mixed-width compressed instructions",
+    "summary": "Follow actual mixed-length PC and instruction boundaries.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.1"
+  },
+  {
+    "id": "zbb-bit-operations",
+    "title": "Selected Zbb bit operations",
+    "summary": "Compare actual population/zero counts and rotate.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.2"
+  },
+  {
+    "id": "vector-length",
+    "title": "Vector length, SEW and LMUL",
+    "summary": "Observe actual returned active length and raw vector CSR.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.3"
+  },
+  {
+    "id": "vector-load-add-store",
+    "title": "Vector loads, arithmetic and stores",
+    "summary": "Observe actual active-element memory result and guards.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.4"
+  },
+  {
+    "id": "vector-mask-strip-mining",
+    "title": "Masks, tails and strip-mining",
+    "summary": "Advance by actual returned vl, masked negative-element updates and real guard.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.5"
+  },
+  {
+    "id": "scalar-vector-add",
+    "title": "Scalar and vector array addition independent project",
+    "summary": "Repair the vector loop, compare actual equal outputs and guard under scoped targets.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.6"
+  },
+  {
     "id": "addition-wraps",
     "title": "Keep the bits that fit",
     "summary": "Observe a sum that exceeds a 64-bit register’s unsigned range.",
@@ -779,14 +875,6 @@
     "id": "riscv-and-arm",
     "title": "Moving from RISC-V to Arm",
     "summary": "Translate a function’s register roles and width, then run its Arm version in the other lab.",
-    "module": "appendices",
-    "moduleTitle": "Further readings",
-    "legacy": true
-  },
-  {
-    "id": "floating-point-bits",
-    "title": "Inspect a floating-point encoding as bits",
-    "summary": "Extract fields from stored binary32 bytes using integer loads and shifts.",
     "module": "appendices",
     "moduleTitle": "Further readings",
     "legacy": true

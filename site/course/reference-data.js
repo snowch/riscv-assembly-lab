@@ -2310,13 +2310,6 @@ export default {
       "bge",
       "bgeu"
     ],
-    "floating-point-bits": [
-      "la",
-      "lwu",
-      "srli",
-      "andi",
-      "slti"
-    ],
     "add-subtract": [
       "li",
       "add",

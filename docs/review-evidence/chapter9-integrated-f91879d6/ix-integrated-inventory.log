@@ -1,0 +1,876 @@
+Listing tests:
+  [desktop] › add-reference.spec.js:138:1 › complete ADD, real state and separately controlled conceptual model
+  [desktop] › add-reference.spec.js:187:1 › unsupported instructions, stale edits, undo, draft and cancellation
+  [desktop] › add-reference.spec.js:229:1 › explicit prior destination is observed and overwritten, including long signed value
+  [desktop] › addition.spec.js:13:1 › focused lesson executes three editable lines and exposes the complete program
+  [desktop] › addition.spec.js:66:1 › lesson errors point to the editable line and missing reports stay empty
+  [desktop] › arithmetic-chapter.spec.js:93:1 › 2.3 actual arithmetic steps, wrapped input, diagnostic recovery, separate exercise and folding
+  [desktop] › arithmetic-chapter.spec.js:180:1 › 2.4 genuine carry and signed checks with intermediate labels, exercise and elapsed draft
+  [desktop] › arithmetic-compact-feedback.spec.js:63:3 › arithmetic result-first action and task output 360 light
+  [desktop] › arithmetic-compact-feedback.spec.js:63:3 › arithmetic result-first action and task output 360 dark
+  [desktop] › arithmetic-compact-feedback.spec.js:63:3 › arithmetic result-first action and task output 768 light
+  [desktop] › arithmetic-compact-feedback.spec.js:63:3 › arithmetic result-first action and task output 768 dark
+  [desktop] › baremetal-project-worker.spec.js:14:1 › 12.1 exact visible files, LP64 link, real checkpoint and full normal UART park completion
+  [desktop] › branch-reference.spec.js:107:1 › 2.9 actual BLT candidate paths, observed fall-through/taken/equal, result and fold/undo
+  [desktop] › branch-reference.spec.js:167:1 › 2.9 companion signed/unsigned branches and independent BGE repair are separate complete drafts
+  [desktop] › branch-reference.spec.js:218:1 › renamed done label never promises an unavailable checkpoint after an actual branch step
+  [desktop] › branch-reference.spec.js:240:1 › coincident target and fall-through remain ambiguous after genuine single step
+  [desktop] › calculator-bits.spec.js:9:1 › compact bits expose optional carries and retain the viewed columns
+  [desktop] › calculator-bits.spec.js:76:3 › carry out is separate from the retained 32-bit result in both themes
+  [desktop] › calculator-bits.spec.js:76:3 › carry out is separate from the retained 64-bit result in both themes
+  [desktop] › calculator-shortcuts.spec.js:4:3 › calculator shortcuts stay inside the dialog on addition
+  [desktop] › calculator-shortcuts.spec.js:4:3 › calculator shortcuts stay inside the dialog on hello-world
+  [desktop] › calculator.spec.js:4:1 › calculator handles exact prefixes, width boundaries, aligned carries and recovery
+  [desktop] › calculator.spec.js:53:1 › opening calculator preserves a paused lesson, draft, prediction and viewport
+  [desktop] › calculator.spec.js:96:1 › calculator is available on Hello World and survives blocked browser storage
+  [desktop] › chapter-journey.spec.js:61:1 › first-time Chapter I journey runs complete programs, repairs source and transfers its own actual file
+  [desktop] › chapter-navigation.spec.js:49:1 › Start follows all eight opening lessons, with the same compact menu and completion state
+  [desktop] › chapter-navigation.spec.js:101:1 › progress counts only catalogue IDs and refreshes across tabs
+  [desktop] › chapter-navigation.spec.js:118:1 › tab-only completion marks remain visible in the same menu when persistence fails
+  [desktop] › chapter-navigation.spec.js:136:1 › the saved release keeps the canonical chapter, navigation, and catalogue available offline
+  [desktop] › chapter1-recovery.spec.js:13:31 › Chapter I keyboard folding, actual error and recovery
+  [desktop] › chapter1-recovery.spec.js:113:1 › composed learner and project context preserve the complete source and current description
+  [desktop] › chapter1-reference.spec.js:17:3 › Chapter I reference: meet-the-machine
+  [desktop] › chapter1-reference.spec.js:17:3 › Chapter I reference: source-to-machine
+  [desktop] › chapter1-reference.spec.js:17:3 › Chapter I reference: program-structure
+  [desktop] › chapter1-reference.spec.js:17:3 › Chapter I reference: focus-on-instructions
+  [desktop] › chapter1-reference.spec.js:17:3 › Chapter I reference: write-your-own-program
+  [desktop] › chapter2-reference.spec.js:24:81 › Chapter II reference: add-subtract
+  [desktop] › chapter2-reference.spec.js:24:81 › Chapter II reference: carry-overflow
+  [desktop] › chapter2-reference.spec.js:24:81 › Chapter II reference: word-results
+  [desktop] › chapter2-reference.spec.js:24:81 › Chapter II reference: change-selected-bits
+  [desktop] › chapter2-reference.spec.js:24:81 › Chapter II reference: shift-and-sign
+  [desktop] › chapter2-reference.spec.js:24:81 › Chapter II reference: compare-same-bits
+  [desktop] › chapter2-reference.spec.js:24:81 › Chapter II reference: branch-next-pc
+  [desktop] › chapter2-reference.spec.js:24:81 › Chapter II reference: jump-next-pc
+  [desktop] › chapter2-reference.spec.js:24:81 › Chapter II reference: loop-sum
+  [desktop] › chapter2-reference.spec.js:24:81 › Chapter II reference: multiply-halves
+  [desktop] › chapter2-reference.spec.js:24:81 › Chapter II reference: divide-and-remainder
+  [desktop] › chapter2-reference.spec.js:24:81 › Chapter II reference: decimal-digit-counter
+  [desktop] › chapter2-reference.spec.js:95:1 › Chapter II actual result exercise, stale edit, diagnostic and recovery
+  [desktop] › chapter3-final-units.spec.js:24:1 › 3.8 and 3.9 actual saved release offline model and trace
+  [desktop] › chapter3-final-units.spec.js:66:3 › final units cancellation, folding and undo › cancel actual preparation and restart /lessons/multi-cycle-execution/
+  [desktop] › chapter3-final-units.spec.js:66:3 › final units cancellation, folding and undo › cancel actual preparation and restart /lessons/independent-loop-decode/
+  [desktop] › chapter3-final-units.spec.js:93:1 › 3.9 complete edited source download and actual imported Playground result
+  [desktop] › chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-add-bits
+  [desktop] › chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-immediate-offsets
+  [desktop] › chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-pc-relative-offsets
+  [desktop] › chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-upper-immediates
+  [desktop] › chapter3-reference.spec.js:137:1 › Editing current source clears both actual executed and next words
+  [desktop] › chapter4-integrated.spec.js:116:1 › 4.1 actual addresses vs values, equal values, alias repair
+  [desktop] › chapter4-integrated.spec.js:168:1 › 4.3 actual load width/sign and store bytes through consecutive steps
+  [desktop] › chapter4-integrated.spec.js:194:1 › 4.5 bounded primary array and independent complete-source exclusive counter
+  [desktop] › chapter4-integrated.spec.js:254:1 › 4.6 actual reversed array and unchanged guards
+  [desktop] › chapter4-integrated.spec.js:268:1 › 4.6 shortened linked array observes exactly four values and separate unchanged guards
+  [desktop] › chapter4-integrated.spec.js:298:1 › 4.7 actual bounded string and capacity failure leaves all bytes untouched
+  [desktop] › chapter4-integrated.spec.js:342:1 › 4.8 linked selected record actual tag/reading/total and unchanged surrounding bytes
+  [desktop] › chapter4-integrated.spec.js:369:1 › 4.9 supplied TODOs do not fabricate success; complete deliberate solution runs actual caller
+  [desktop] › chapter4-integrated.spec.js:403:1 › 4.5 exclusive and inclusive bound actual branch path
+  [desktop] › chapter4-integrated.spec.js:457:1 › Chapter IV representative immediate actual action viewport matrix
+  [desktop] › chapter4-integrated.spec.js:534:1 › Chapter IV one saved release navigates and executes current complete source offline
+  [desktop] › chapter4-integrated.spec.js:575:1 › 4.4 actual in-object baseline and selected-target positive steps
+  [desktop] › chapter4-integrated.spec.js:625:1 › 4.4 independent repaired bounds and mask observed guard-to-result path
+  [desktop] › chapter4-integrated.spec.js:675:1 › 4.4 direct positive target action viewport matrix
+  [desktop] › chapter4-integrated.spec.js:740:1 › 4.5 widened unsigned complete drafts, actual loads and separate repair
+  [desktop] › chapter4-integrated.spec.js:816:1 › 2.11 early-zero complete drafts, huge corrected count and finite wrong path
+  [desktop] › chapter4-integrated.spec.js:875:1 › 4.4 current target stale/error/reset, exact export and saved offline replay
+  [desktop] › chapter4-integrated.spec.js:970:1 › approved objective follow-ups direct corrected results at all viewport themes
+  [desktop] › chapter4-integrated.spec.js:1031:1 › 4.4 canonical bridge distinguishes alignment, bounds, accessibility without activating XI fault
+  [desktop] › chapter5-callstack-reference.spec.js:73:2 › callstack leaf-call 360 light
+  [desktop] › chapter5-callstack-reference.spec.js:73:2 › callstack stack-frame 360 light
+  [desktop] › chapter5-callstack-reference.spec.js:73:2 › callstack leaf-call 360 dark
+  [desktop] › chapter5-callstack-reference.spec.js:73:2 › callstack stack-frame 360 dark
+  [desktop] › chapter5-callstack-reference.spec.js:89:1 › callstack sentinel actual leaf and independent draft
+  [desktop] › chapter5-callstack-reference.spec.js:102:1 › callstack edited save clears stale, real error/recovery and saved offline
+  [desktop] › chapter5-callstack-reference.spec.js:142:3 › direct normal result leaf all viewport themes
+  [desktop] › chapter5-callstack-reference.spec.js:142:3 › direct normal result stack all viewport themes
+  [desktop] › chapter5-callstack-reference.spec.js:142:3 › direct normal result same-repair all viewport themes
+  [desktop] › chapter5-callstack-reference.spec.js:169:1 › normal call result missing or duplicate label clears current observations and recovers
+  [desktop] › chapter5-callstack-reference.spec.js:185:1 › 5.5 actual bounded ninth argument and factorial results preserve entry stack
+  [desktop] › chapter5-helper-output.spec.js:49:1 › V5.1 helper genuine normal stdout, empty completion, named draft and export
+  [desktop] › chapter5-helper-output.spec.js:68:1 › V5.1 helper actual linked JAL and RET plus write return
+  [desktop] › chapter5-helper-output.spec.js:94:1 › V5.1 helper current draft saved immutable release offline
+  [desktop] › chapter5-helper-output.spec.js:108:1 › V5.1 helper remaining actual compact viewport and theme profiles
+  [desktop] › chapter5-project-reference.spec.js:33:1 › local visible project smoke: editable named files, real linked result
+  [desktop] › chapter5-project-reference.spec.js:41:1 › both actual linked call directions: observed entries and actual returns
+  [desktop] › chapter5-project-reference.spec.js:57:1 › real project repair/link-error/stale/stop recovery, per-file draft undo and exact ZIP import/export
+  [desktop] › chapter5-project-reference.spec.js:86:1 › saved immutable release offline project file drafts and real execution
+  [desktop] › chapter5-project-reference.spec.js:98:1 › 360px visible C repair target, direct keyboard and real result
+  [desktop] › chapter5-project-reference.spec.js:221:1 › 5.7 exact three-file project positive actual aggregate results, objects, call returns and record bytes
+  [desktop] › chapter5-project-reference.spec.js:293:1 › 5.7 separate repaired project actual fresh results and exact archive
+  [desktop] › chapter5-project-reference.spec.js:306:1 › 5.8 actual attempt gates separate reference; real outputs and unchanged guards via current linked watches
+  [desktop] › chapter5-project-reference.spec.js:328:1 › 5.8 fresh actual zero and bounded positive count; retained separate draft and exact ZIP
+  [desktop] › chapter5-project-reference.spec.js:338:1 › 5.7 360px aggregate C repair expressions fit and real keyboard edits recover
+  [desktop] › chapter5-project-reference.spec.js:367:1 › 5.7 approved secondary weighted and narrowing exact complete files, actual unsigned values
+  [desktop] › chapter5-project-reference.spec.js:418:38 › 5.6 secondary clamp actual full boundary cases repair and exact archive
+  [desktop] › chapter5-project-reference.spec.js:418:38 › 5.6 secondary affine actual full boundary cases repair and exact archive
+  [desktop] › chapter5-project-reference.spec.js:457:1 › 5.6 secondary 360px repair targets visible; real keyboard arithmetic correction and unsigned hex
+  [desktop] › chapter5-project-reference.spec.js:475:1 › 5.8 direct 360px actual normal result and existing bounded watch disclosure
+  [desktop] › chapter5-project-reference.spec.js:493:1 › 5.7 all approved fresh aggregate, weighted and narrow actual current-source results
+  [desktop] › chapter5-project-reference.spec.js:517:1 › 5.8 all approved bounded fresh stats actual two result values
+  [desktop] › chapter6-artifact-reference.spec.js:120:1 › 6.1 real prelink and linked identities, options, exact ZIP, actual result and stale clearing
+  [desktop] › chapter6-artifact-reference.spec.js:209:1 › 6.2 actual object inspection and linked result across reference viewport/theme matrix
+  [desktop] › chapter6-artifact-reference.spec.js:277:1 › 6.2 actual undefined-symbol link diagnostic and current source repair
+  [desktop] › chapter6-artifact-reference.spec.js:337:1 › 6.1 linked scratch label and actual before/after data watch
+  [desktop] › chapter6-integrated.spec.js:276:1 › 6.3 actual named PC-relative relocation pair, edited linked target and stepped result
+  [desktop] › chapter6-integrated.spec.js:332:1 › 6.4 same actual objects linked twice, widths and genuine return address
+  [desktop] › chapter6-integrated.spec.js:379:1 › 6.5 actual ELF details and linked scratch size from current edited project
+  [desktop] › chapter6-integrated.spec.js:439:1 › 6.6 visible exact layout script controls linked symbols, PT_LOAD and current result
+  [desktop] › chapter6-integrated.spec.js:475:1 › 6.7 actual mixed-object diagnostic repair, counted C and saturated unsigned results
+  [desktop] › chapter6-integrated.spec.js:520:1 › 6.8 exact visible edit/export/reimport rebuild and actual binary identity
+  [desktop] › chapter6-integrated.spec.js:580:1 › 6.2 selected repair drafts teach doubling, separate triple teaches tripling
+  [desktop] › chapter6-integrated.spec.js:614:1 › 6.4 source norelax activity teaches increment and actual eight-byte call
+  [desktop] › chapter6-offline-reference.spec.js:70:1 › VI explicit project persists files/options, builds and runs from saved immutable release offline
+  [desktop] › chapter6-shared-worker.spec.js:22:1 › actual explicit browser worker assembly, link-only and same-session normal relinks
+  [desktop] › chapter7-actual-models.spec.js:225:1 › 7.1 current actual count and assumed clock model, stale clearance and fresh inputs
+  [desktop] › chapter7-actual-models.spec.js:281:1 › 7.2 approved ideal pipeline is separate from actual four-step program
+  [desktop] › chapter7-actual-models.spec.js:321:1 › 7.3 actual linked load dependency and bytes, forwarding model and changed graph invalidation
+  [desktop] › chapter7-actual-models.spec.js:365:1 › 7.4 real branch target and fallthrough supply static prediction penalties
+  [desktop] › chapter7-actual-models.spec.js:403:1 › 7.9 actual sequential and strided load addresses before separate cache comparisons
+  [desktop] › chapter7-actual-models.spec.js:429:1 › 7.10 actual functional arithmetic and independent issue delay and rename
+  [desktop] › chapter7-actual-models.spec.js:463:1 › 7.11 complete faulty and repaired source, genuine trace and additive model
+  [desktop] › chapter7-actual-models.spec.js:521:1 › VII saved immutable release offline edited actual trace and independent estimate
+  [desktop] › chapter7-pure-models.spec.js:108:1 › 7.5 canonical predictor shows prediction before outcome, cold state and editable fresh strings
+  [desktop] › chapter7-pure-models.spec.js:172:1 › 7.6 canonical locality shows current line byte range and fresh cold hit/miss choices
+  [desktop] › chapter7-pure-models.spec.js:222:1 › 7.7 canonical cache displays selected set LRU, exact eviction and fresh mappings
+  [desktop] › chapter7-pure-models.spec.js:295:1 › 7.8 canonical write policy distinguishes dirty eviction, bypass, allocation and no final flush
+  [desktop] › chapter8-context.spec.js:41:1 › Chapter VIII actual two-process named context checkpoints and historical rows
+  [desktop] › chapter8-context.spec.js:44:1 › Chapter VIII actual fresh role edits, cancellation and ordinary diagnostic clear the context history
+  [desktop] › chapter8-context.spec.js:60:1 › Chapter VIII canonical conceptual routes and genuine scalar/ABI/calibration result routes
+  [desktop] › chapter8-context.spec.js:73:1 › Chapter VIII exact immutable offline context and source archive
+  [desktop] › chapter8-pure-components.spec.js:54:1 › 8.1 production conceptual decoder fields, worked/fresh classes and prior valid recovery
+  [desktop] › chapter8-pure-components.spec.js:136:1 › 8.2 production exact rounding neighbors, independent predictions, ties and binary64 fields
+  [desktop] › chapter9-external-reference.spec.js:19:40 › 9.3 vector length external reference light
+  [desktop] › chapter9-external-reference.spec.js:19:40 › 9.3 vector length external reference dark
+  [desktop] › chapter9-external-reference.spec.js:143:1 › coherent external routes retain explicit commands and complete independent draft source
+  [desktop] › chapter9-external-reference.spec.js:244:1 › saved external reference remains editable offline without running
+  [desktop] › clarity-feedback.spec.js:4:1 › a valid edited experiment compares the entered prediction with this run
+  [desktop] › clarity-feedback.spec.js:44:1 › build errors, stopped execution and faults do not leave predictions checking
+  [desktop] › counter-wrap.spec.js:20:3 › forward wrap and optional subtraction have independent state in light
+  [desktop] › counter-wrap.spec.js:20:3 › forward wrap and optional subtraction have independent state in dark
+  [desktop] › counter-wrap.spec.js:101:1 › native execution and project copies keep their own context while miniature state survives
+  [desktop] › counter-wrap.spec.js:129:1 › legacy restoration is read-only and keeps its original displayed reading
+  [desktop] › counter-wrap.spec.js:151:40 › both experiments work at 320px without storage in light
+  [desktop] › counter-wrap.spec.js:151:40 › both experiments work at 320px without storage in dark
+  [desktop] › course.spec.js:21:1 › every still-active legacy lesson has readable, connected course views in both themes
+  [desktop] › course.spec.js:69:1 › step, continue, challenge feedback and case inspection use actual observations
+  [desktop] › course.spec.js:116:1 › canonical memory view preserves actual source and addressed byte observations
+  [desktop] › course.spec.js:137:1 › C really compiles, exports complete source and reports source-line errors
+  [desktop] › course.spec.js:187:1 › completion and independent drafts survive navigation without forcing progress gates
+  [desktop] › course.spec.js:254:1 › prediction accepts the minus sign used in the lesson prose
+  [desktop] › course.spec.js:268:1 › fixture controls stay locked while paused and restoring code starts a fresh CPU
+  [desktop] › course.spec.js:296:1 › recorded system-call cases restore their own output and state
+  [desktop] › course.spec.js:318:1 › compiler warnings and download failures remain visible, tab drafts survive blocked storage
+  [desktop] › course.spec.js:350:1 › the bare-metal lesson boots edited assembly and exports the current ELF
+  [desktop] › course.spec.js:386:1 › the trip-computer lesson links QEMU instructions, the Pico guide and its UF2
+  [desktop] › course.spec.js:423:1 › the Pico 2 guide builds a UF2 from edited assembly in the browser
+  [desktop] › course.spec.js:458:1 › home artwork fills the tablet introduction column and moves below contents on phones
+  [desktop] › datapath-reference.spec.js:114:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step standard
+  [desktop] › datapath-reference.spec.js:293:1 › 3.7 actual edited LD offsets, separate BNE repair, stale source and exact export
+  [desktop] › datapath-reference.spec.js:349:3 › 3.7 fresh preparation cancellation and undo with reduced motion › cancel actual preparation, step an edit, restore and undo without stale readings
+  [desktop] › datapath-reference.spec.js:420:1 › 3.7 actual saved release steps offline with a non-file-backed data label
+  [desktop] › debugging.spec.js:16:1 › source breakpoints stop before execution and Continue reaches successive loop iterations
+  [desktop] › debugging.spec.js:63:1 › adding a paused memory watch observes real bytes without advancing and stack return slots match
+  [desktop] › debugging.spec.js:100:1 › C breakpoints use actual instruction addresses and source edits stop a paused machine
+  [desktop] › digit-counter.spec.js:66:1 › independent editable scaffold, alternative loop, reference visits, separate blank draft and exact source export
+  [desktop] › digit-counter.spec.js:161:1 › actual zero boundary, unsigned high-bit failure, repair, and cancellation clear stale results
+  [desktop] › division.spec.js:76:1 › 2.13 actual quotient/remainder pairs, exceptional vectors and current observations
+  [desktop] › division.spec.js:142:1 › 2.13 independent exercise compares actual signed and unsigned word register values
+  [desktop] › editor-workbench.spec.js:8:1 › the visible editor supports highlighting, indentation, undo, find and focus escape
+  [desktop] › editor-workbench.spec.js:40:1 › inspector tabs use keyboard navigation and preserve canonical actual memory
+  [desktop] › editor-workbench.spec.js:79:1 › resizing and fullscreen preserve a paused machine and return focus
+  [desktop] › editor-workbench.spec.js:129:1 › C source gets bracket matching and real diagnostics without source breakpoints
+  [desktop] › editor-workbench.spec.js:151:1 › challenge checks lock the visible editor and release it afterwards
+  [desktop] › elapsed-flow.spec.js:4:1 › elapsed time keeps the native subtraction and its readings together
+  [desktop] › encoding-add.spec.js:38:1 › actual linked R-format fields, keyboard selection, genuine step and unsupported SUB
+  [desktop] › encoding-add.spec.js:72:1 › changed destination, fresh independent draft, exact export/import and persistence
+  [desktop] › encoding-add.spec.js:92:1 › saved packaged release decodes actual linked word offline
+  [desktop] › encoding-bj.spec.js:35:1 › actual B and J scattered words, next PCs, links and error recovery
+  [desktop] › encoding-bj.spec.js:49:1 › independent draft exact export/import and same-source folding
+  [desktop] › encoding-bj.spec.js:62:1 › saved packaged release genuinely executes branch and jump offline
+  [desktop] › encoding-is.spec.js:33:1 › actual I and S linked bytes, signed fragments, observed readbacks and source recovery
+  [desktop] › encoding-is.spec.js:59:1 › independent draft isolates edits and exports exact complete source for actual Playground run
+  [desktop] › encoding-is.spec.js:72:1 › saved packaged release observes actual split offset and readbacks offline
+  [desktop] › encoding-u.spec.js:35:1 › actual U fields, sign bit, each destination, shifted PC and diagnostic recovery
+  [desktop] › encoding-u.spec.js:48:1 › fresh repair source, exact export/import and same-source folding
+  [desktop] › encoding-u.spec.js:61:1 › saved packaged release observes U-format steps offline
+  [desktop] › fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence
+  [desktop] › fetch-reference.spec.js:46:1 › 3.6 actual edited fall-through and independent BNE repair
+  [desktop] › fetch-reference.spec.js:57:1 › 3.6 packaged offline actual stage prediction and Step
+  [desktop] › fetch-reference.spec.js:68:1 › 3.6 same-source folding and actual invalid/ambiguous selection never present stale model
+  [desktop] › fetch-reference.spec.js:97:1 › 3.6 model navigation leaves actual worker ELF, run revision, PC, registers and breakpoints unchanged
+  [desktop] › fetch-reference.spec.js:116:1 › 3.6 all fresh independent BNE and unchanged BEQ variants execute actual register and PC paths
+  [desktop] › fetch-reference.spec.js:148:2 › 3.6 fresh preparation cancellation › Stop retires actual preparation, preserves newest complete source and fresh restart
+  [desktop] › fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 360 light
+  [desktop] › fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 360 dark
+  [desktop] › fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 768 light
+  [desktop] › fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 768 dark
+  [desktop] › fullscreen-editor-size.spec.js:7:5 › /lessons/addition/ editor collapses inside native fullscreen without changing the paused machine
+  [desktop] › fullscreen-editor-size.spec.js:7:5 › /playground/ editor collapses inside native fullscreen without changing the paused machine
+  [desktop] › fullscreen-editor-size.spec.js:7:5 › /lessons/addition/ editor collapses inside modal fullscreen without changing the paused machine
+  [desktop] › fullscreen-editor-size.spec.js:7:5 › /playground/ editor collapses inside modal fullscreen without changing the paused machine
+  [desktop] › hello-common-reference.spec.js:6:3 › actual Hello common shell 360x800 light
+  [desktop] › hello-common-reference.spec.js:6:3 › actual Hello common shell 360x800 dark
+  [desktop] › hello-common-reference.spec.js:6:3 › actual Hello common shell 768x1024 light
+  [desktop] › hello-common-reference.spec.js:6:3 › actual Hello common shell 768x1024 dark
+  [desktop] › hello-common-reference.spec.js:6:3 › actual Hello common shell 1024x900 light
+  [desktop] › hello-common-reference.spec.js:6:3 › actual Hello common shell 1024x900 dark
+  [desktop] › hello-common-reference.spec.js:6:3 › actual Hello common shell 1440x1000 light
+  [desktop] › hello-common-reference.spec.js:6:3 › actual Hello common shell 1440x1000 dark
+  [desktop] › hello-drafts.spec.js:27:1 › current Hello uses one source and undo record, including actual complete execution
+  [desktop] › hello-drafts.spec.js:63:1 › an intentionally empty current draft is preserved and is a valid undo value
+  [desktop] › hello-output-controller.spec.js:40:1 › common output-only configuration runs the exact complete source, automatically completes only on fresh finished stdout
+  [desktop] › hello-output-controller.spec.js:70:1 › common output preparation edit retains newer draft and stale genuine result without completion
+  [desktop] › hello-output-controller.spec.js:103:1 › common output preparation stop retires the cancelled session and prevents late completion
+  [desktop] › hello-output-controller.spec.js:127:1 › current Hello reading snapshot restores genuine earlier output, latest draft and undo without a new completion
+  [desktop] › hello-output-controller.spec.js:155:1 › current reading restore does not claim unstarted or failed Hello source finished
+  [desktop] › hello-output-controller.spec.js:176:1 › common output runtime acquisition failure preserves edit made during preparation
+  [desktop] › hello-output-controller.spec.js:203:1 › printing target text without normal termination does not complete the practical check
+  [desktop] › hello-output-controller.spec.js:225:40 › Hello learner feedback and historical completion light
+  [desktop] › hello-output-controller.spec.js:225:40 › Hello learner feedback and historical completion dark
+  [desktop] › independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces standard
+  [desktop] › independent-loop-reference.spec.js:273:1 › 3.9 actual Continue gaps, fresh results, diagnostics and independent drafts
+  [desktop] › independent-program.spec.js:62:1 › blank independent draft and broken sum use separate source, undo and genuine execution
+  [desktop] › independent-program.spec.js:158:1 › build diagnostics stay genuine and Stop preserves source during preparation
+  [desktop] › independent-program.spec.js:194:1 › saved release opens a blank editor and builds learner source entirely offline
+  [desktop] › instruction-reference.spec.js:22:1 › reference explains syntax, actual recordings, memory, pseudo expansion and program headers
+  [desktop] › instruction-reference.spec.js:77:1 › reference preserves paused execution, edited source, prediction, calculator work and page position
+  [desktop] › instruction-reference.spec.js:121:1 › reference works across routes and actual themes with readable keyboard controls
+  [desktop] › instruction-reference.spec.js:187:1 › failed example download leaves syntax available and can recover
+  [desktop] › integer-prerequisites.spec.js:120:1 › 2.5 live W operation, actual high/low word, full-width comparison and independent draft
+  [desktop] › integer-prerequisites.spec.js:166:1 › 2.6 actual mask source/operand/result bits, high bits and independent repair
+  [desktop] › integer-prerequisites.spec.js:201:1 › 2.7 actual shift windows, effective count, real diagnostic and independent draft
+  [desktop] › integer-prerequisites.spec.js:255:1 › 2.8 actual comparison reads, sign-extended immediate, equality and independent repair
+  [desktop] › integer-prerequisites.spec.js:292:1 › in-flight chapter step retains focus and rejects a duplicate command
+  [desktop] › jump-observation.spec.js:89:1 › actual JAL/JALR PC and link, odd base, edited constants, clearing and responsive evidence
+  [desktop] › jump-observation.spec.js:166:1 › actual broken and repaired link in separate complete exercise drafts
+  [desktop] › ldst-reference.spec.js:99:3 › LDST viewport 360 light
+  [desktop] › ldst-reference.spec.js:99:3 › LDST viewport 360 dark
+  [desktop] › ldst-reference.spec.js:99:3 › LDST viewport 768 light
+  [desktop] › ldst-reference.spec.js:99:3 › LDST viewport 768 dark
+  [desktop] › ldst-reference.spec.js:99:3 › LDST viewport 1024 light
+  [desktop] › ldst-reference.spec.js:99:3 › LDST viewport 1024 dark
+  [desktop] › ldst-reference.spec.js:99:3 › LDST viewport 1440 light
+  [desktop] › ldst-reference.spec.js:99:3 › LDST viewport 1440 dark
+  [desktop] › ldst-reference.spec.js:130:1 › LDST edits and real generic fallback
+  [desktop] › ldst-reference.spec.js:155:1 › LDST shortened current named object preserves truthful generic readings
+  [desktop] › ldst-reference.spec.js:174:1 › LDST exercise independent draft, recovery, undo and exact export
+  [desktop] › ldst-reference.spec.js:216:1 › LDST local packaged release executes the edited complete program offline
+  [desktop] › lesson-navigation.spec.js:5:1 › opening the lesson resource guide keeps the paused execution and draft
+  [desktop] › lesson-navigation.spec.js:34:1 › breadcrumbs provide a compact accessible course menu and reveal the linked module
+  [desktop] › loop-reference.spec.js:67:1 › 2.11 actual repeated branch steps, counter, accumulator and read-only history
+  [desktop] › loop-reference.spec.js:118:1 › same-PC visits remain distinct, and editing, undo and fresh execution clear history
+  [desktop] › loop-reference.spec.js:149:1 › wrong zero-input loop can be stopped and the repaired draft exits across fresh inputs
+  [desktop] › machine-state.spec.js:5:1 › the machine lesson follows real instruction pauses and clears stale state
+  [desktop] › machine-state.spec.js:104:1 › an edit during real runner preparation cancels the old stepping session
+  [desktop] › mixed-width-reference.spec.js:61:40 › actual starter mixed width light
+  [desktop] › mixed-width-reference.spec.js:61:40 › actual starter mixed width dark
+  [desktop] › mixed-width-reference.spec.js:145:1 › fresh source edits, normal full-width repair, stale and cancellation
+  [desktop] › mixed-width-reference.spec.js:182:1 › fresh disconnected replay in saved local release
+  [desktop] › mixed-width-reference.spec.js:211:1 › visible 9.1 drafts and repaired source export/import
+  [desktop] › multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods standard
+  [desktop] › multicycle-reference.spec.js:214:1 › 3.8 unknown edited memory, actual BNE drafts and source recovery
+  [desktop] › multiply-halves.spec.js:88:1 › 2.12 shows actual high and low halves incrementally, including a high-bit operand
+  [desktop] › multiply-halves.spec.js:144:1 › 2.12 Continue to the result does not fill unstepped halves, and Stop clears captures
+  [desktop] › multiply-halves.spec.js:167:1 › 2.12 planted high and word instructions fail distinct real inputs and can be repaired
+  [desktop] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: hello-world
+  [desktop] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: meet-the-machine
+  [desktop] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: source-to-machine
+  [desktop] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: program-structure
+  [desktop] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: add-inside-processor
+  [desktop] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: focus-on-instructions
+  [desktop] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: write-your-own-program
+  [desktop] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: take-program-outside
+  [desktop] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: addition
+  [desktop] › navigation-contrast.spec.js:214:1 › Chapter II source and debugger controls keep contrast during actual theme changes
+  [desktop] › navigation-contrast.spec.js:280:1 › packaged release theme controls keep special-template navigation contrast
+  [desktop] › number-readings.spec.js:49:1 › 2.1 scratch notation toggles do not change the genuine program; separate exercise draft
+  [desktop] › number-readings.spec.js:94:1 › 2.2 model stages, actual 64-bit signed readings, comparison and independent exercise
+  [desktop] › objective-followup.spec.js:13:44 › approved complete follow-up direct-negation
+  [desktop] › objective-followup.spec.js:13:44 › approved complete follow-up packed-field
+  [desktop] › objective-followup.spec.js:13:44 › approved complete follow-up priority-conditions
+  [desktop] › objective-followup.spec.js:13:44 › approved complete follow-up unsigned-maximum
+  [desktop] › objective-followup.spec.js:13:44 › approved complete follow-up product-accumulation
+  [desktop] › objective-followup.spec.js:13:44 › approved complete follow-up guarded-scaling
+  [desktop] › objective-followup.spec.js:13:44 › approved complete follow-up countdown-halving
+  [desktop] › objective-followup.spec.js:82:1 › the saved release runs and transfers the edited guarded scaling source offline
+  [desktop] › objective-followup.spec.js:150:60 › optional actual linked branch inspection priority-conditions
+  [desktop] › objective-followup.spec.js:150:60 › optional actual linked branch inspection unsigned-maximum
+  [desktop] › opening-first-use.spec.js:34:94 › First-use definitions and actual opening steps meet-the-machine
+  [desktop] › opening-first-use.spec.js:34:94 › First-use definitions and actual opening steps source-to-machine
+  [desktop] › opening-first-use.spec.js:137:1 › Actual initialized previous register contents are not ADD inputs or the compact result
+  [desktop] › opening-first-use.spec.js:166:1 › Same-value linked ADD is an actual destination write, not a changed-register guess
+  [desktop] › opening-first-use.spec.js:215:1 › Linked x0, branch and store steps do not invent a destination
+  [desktop] › opening-lesson.spec.js:12:1 › the course starts with a complete xv6 program and checks actual finished output
+  [desktop] › opening-lesson.spec.js:83:1 › opening diagram keeps arrows between labelled stages at review widths
+  [desktop] › opening-lesson.spec.js:147:1 › edits during preparation keep the submitted output stale and the draft intact
+  [desktop] › opening-lesson.spec.js:181:1 › stopping while a tool downloads prevents late output and permits a fresh run
+  [desktop] › optional-exercise.spec.js:11:1 › loading the reference keeps the example and the prior exercise draft across reload
+  [desktop] › optional-exercise.spec.js:37:1 › an exercise build error is separate from an output mismatch
+  [desktop] › optional-exercise.spec.js:52:1 › the optional exercise leaves a paused example untouched until explicitly loaded
+  [desktop] › optional-exercise.spec.js:87:1 › returning from a saved exercise keeps the toolbar and working height steady
+  [desktop] › optional-exercise.spec.js:125:3 › native fullscreen returns to the same editor position after loading the example
+  [desktop] › optional-exercise.spec.js:125:3 › modal fallback returns to the same editor position after loading the example
+  [desktop] › pico2-diagrams.spec.js:35:1 › illustrated Pico guide is responsive, readable and accessible in both themes
+  [desktop] › pico2-diagrams.spec.js:60:1 › all 13 local SVGs keep labels in bounds, nonoverlapping and readable against their surfaces
+  [desktop] › pico2-diagrams.spec.js:86:1 › saved release includes every illustration and keeps UF2 download and edited build available offline
+  [desktop] › playground.spec.js:35:1 › standalone workspace runs assembly, C and complete programs with real observations
+  [desktop] › playground.spec.js:76:1 › project drafts, copying, removal and imports preserve source and setup exactly
+  [desktop] › playground.spec.js:123:1 › invalid setup and imports leave a paused program unchanged; source import is explicit
+  [desktop] › playground.spec.js:161:1 › lesson exercise copy uses selected case inputs and restores the lesson draft
+  [desktop] › playground.spec.js:207:1 › multiple tabs keep newer saved projects when an untouched editor switches projects
+  [desktop] › playground.spec.js:238:1 › tab-only projects remain usable when browser storage is blocked
+  [desktop] › playground.spec.js:261:1 › project menus are exclusive; editor and compact observations survive fullscreen
+  [desktop] › playground.spec.js:295:1 › stepping a complete program through its exit waits for xv6 completion
+  [desktop] › playground.spec.js:324:1 › lesson footers omit the redundant playground link and projects remain accessible
+  [desktop] › program-layout.spec.js:15:1 › program context is exact, folded and separate from the editable source
+  [desktop] › program-layout.spec.js:34:1 › tool switches preserve editor geometry, independent scroll and the paused CPU
+  [desktop] › program-layout.spec.js:70:1 › actual machine instructions expose expansion and track the next PC and stale edits
+  [desktop] › program-layout.spec.js:112:1 › pinned and changed register filters retain their comparison when readings change
+  [desktop] › program-layout.spec.js:150:1 › stepping to a distant source line scrolls only the editor
+  [desktop] › program-layout.spec.js:167:1 › modal fullscreen keeps the program's inner scroll position
+  [desktop] › program-layout.spec.js:188:1 › C and complete programs show the correct source without invented mappings
+  [desktop] › program-layout.spec.js:222:1 › Tools keyboard tabs and fullscreen retain selection in both themes
+  [desktop] › program-structure.spec.js:94:1 › full program uses real xv6 calls, length and return values
+  [desktop] › program-structure.spec.js:143:1 › keyboard breakpoint controls and preparation cancellation keep observations current
+  [desktop] › program-structure.spec.js:173:1 › restoring and undoing the full source retains the lesson draft and call breakpoints
+  [desktop] › program-structure.spec.js:195:1 › edited descriptor error and non-write syscall use observed generic roles
+  [desktop] › program-structure.spec.js:227:1 › full-source lesson hides duplicate conversion resources but preserves project workflow
+  [desktop] › program-transfer.spec.js:82:1 › transfer the actual lesson file, observe the project and persist a separate edited copy
+  [desktop] › program-transfer.spec.js:158:1 › import dismissal restores focus without interrupting a new source edit
+  [desktop] › program-transfer.spec.js:202:1 › a complete project can still be imported and exported with storage blocked
+  [desktop] › program-transfer.spec.js:223:1 › transfer and independent source execution work from the saved offline release
+  [desktop] › program-transfer.spec.js:266:1 › optional Pico 2 scope is truthful, accessible and fits every review width
+  [desktop] › program-transfer.spec.js:281:1 › transfer uses compact course navigation and downloads the actual complete source at each viewport
+  [desktop] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 360 light
+  [desktop] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 360 dark
+  [desktop] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 768 light
+  [desktop] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 768 dark
+  [desktop] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 1024 light
+  [desktop] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 1024 dark
+  [desktop] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 1440 light
+  [desktop] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 1440 dark
+  [desktop] › program-transfer.spec.js:408:1 › Playground reference labels stale state and exposes current build errors without opening Tools
+  [desktop] › program-transfer.spec.js:458:3 › Playground preparation cancellation › Playground reference cancels preparation and previews only current complete-program stdout
+  [desktop] › program-transfer.spec.js:516:1 › complete Playground stepping preserves outer scroll and scope across project switches
+  [desktop] › pseudo-link-reference.spec.js:19:29 › 3.5 actual linked LI LA CALL and object selection
+  [desktop] › pseudo-link-reference.spec.js:69:1 › 3.5 repeated linked LA PC records a new actual pause identity
+  [desktop] › pseudo-link-reference.spec.js:86:1 › 3.5 edited actual build, independent result, linker error and stale clearing
+  [desktop] › pseudo-link-reference.spec.js:105:1 › 3.5 unsupported source selection retains honest actual linked state
+  [desktop] › pseudo-link-reference.spec.js:109:1 › 3.5 saved release inspects actual object and linked words offline
+  [desktop] › reference-composition.spec.js:7:3 › initial reference composition 360x800 light
+  [desktop] › reference-composition.spec.js:7:3 › initial reference composition 360x800 dark
+  [desktop] › reference-composition.spec.js:7:3 › initial reference composition 768x1024 light
+  [desktop] › reference-composition.spec.js:7:3 › initial reference composition 768x1024 dark
+  [desktop] › reference-composition.spec.js:7:3 › initial reference composition 1024x900 light
+  [desktop] › reference-composition.spec.js:7:3 › initial reference composition 1024x900 dark
+  [desktop] › reference-composition.spec.js:7:3 › initial reference composition 1440x1000 light
+  [desktop] › reference-composition.spec.js:7:3 › initial reference composition 1440x1000 dark
+  [desktop] › reference-composition.spec.js:70:1 › notation practice is after the first executable task and retains actual scratch answers
+  [desktop] › reference-composition.spec.js:99:3 › actual reference diagnostics 360x800 light
+  [desktop] › reference-composition.spec.js:99:3 › actual reference diagnostics 360x800 dark
+  [desktop] › reference-composition.spec.js:99:3 › actual reference diagnostics 768x1024 light
+  [desktop] › reference-composition.spec.js:99:3 › actual reference diagnostics 768x1024 dark
+  [desktop] › reference-composition.spec.js:99:3 › actual reference diagnostics 1024x900 light
+  [desktop] › reference-composition.spec.js:99:3 › actual reference diagnostics 1024x900 dark
+  [desktop] › reference-composition.spec.js:99:3 › actual reference diagnostics 1440x1000 light
+  [desktop] › reference-composition.spec.js:99:3 › actual reference diagnostics 1440x1000 dark
+  [desktop] › reference-ux.spec.js:76:25 › reference geometry and one primary action: read-bits
+  [desktop] › reference-ux.spec.js:76:25 › reference geometry and one primary action: hello-world
+  [desktop] › reference-ux.spec.js:76:25 › reference geometry and one primary action: add-inside-processor
+  [desktop] › reference-ux.spec.js:76:25 › reference geometry and one primary action: one-pattern-two-readings
+  [desktop] › reference-ux.spec.js:99:1 › 2.1 visible Run to result builds current source, clears stale readings, and rejects missing checkpoint
+  [desktop] › reference-ux.spec.js:163:1 › phone Hello World actual output and ADD/signed instruction loop use the adjacent action
+  [desktop] › reference-ux.spec.js:298:3 › direct edited reference actions 360x800 light
+  [desktop] › reference-ux.spec.js:298:3 › direct edited reference actions 360x800 dark
+  [desktop] › reference-ux.spec.js:298:3 › direct edited reference actions 768x1024 light
+  [desktop] › reference-ux.spec.js:298:3 › direct edited reference actions 768x1024 dark
+  [desktop] › reference-ux.spec.js:298:3 › direct edited reference actions 1024x900 light
+  [desktop] › reference-ux.spec.js:298:3 › direct edited reference actions 1024x900 dark
+  [desktop] › reference-ux.spec.js:298:3 › direct edited reference actions 1440x1000 light
+  [desktop] › reference-ux.spec.js:298:3 › direct edited reference actions 1440x1000 dark
+  [desktop] › reference-ux.spec.js:375:1 › 2.1 exercise uses the same real action for wrong, repaired and fresh cases
+  [desktop] › reference-ux.spec.js:426:1 › signed immediate result tracks actual edited steps and clears on stale or unchanged state
+  [desktop] › shared-course.spec.js:37:1 › built header preserves System preference and follows the rendered device theme
+  [desktop] › shared-course.spec.js:62:1 › runner settings close preserves focus already moved to the editor
+  [desktop] › shared-course.spec.js:88:1 › header tools, explicit runner preparation, saved work and complete fresh-tab offline execution
+  [desktop] › shared-course.spec.js:206:1 › common Hello World reuses prepared tools, runs edited source and restores its observed output
+  [desktop] › shared-course.spec.js:233:1 › first save before any run supports a cold unvisited lesson with the host unreachable
+  [desktop] › source-folding.spec.js:85:1 › fresh learner steps real instructions with advanced tools closed
+  [desktop] › source-folding.spec.js:119:1 › folding keeps the complete source, ELF, breakpoints and actual paused checkpoint
+  [desktop] › source-folding.spec.js:239:1 › view changes during runner preparation and execution preserve the genuine run
+  [desktop] › source-folding.spec.js:276:1 › offline release opens the unvisited lesson and steps the complete folded source
+  [desktop] › source-instructions.spec.js:37:1 › source-to-machine follows real mapped instructions, exports and rebuilds
+  [desktop] › source-instructions.spec.js:139:1 › edits during runner preparation cannot leave an old instruction listing
+  [desktop] › tool-context.spec.js:11:1 › execution context names the interval and opens real supplied sections
+  [desktop] › tool-context.spec.js:30:1 › helper execution offers a named PC recovery without changing scope automatically
+  [desktop] › tool-context.spec.js:61:1 › compact observations stay visible while tools change and source edits are explicit
+  [desktop] › tool-context.spec.js:91:1 › calculator keeps the same retained bits across readings and exposes actual width consequences
+  [desktop] › tool-context.spec.js:122:1 › All instructions retain project and supplied source identities
+  [desktop] › tool-context.spec.js:142:1 › complete-program guide opens independent worked and fresh projects with real breakpoint observations
+  [desktop] › tool-context.spec.js:178:39 › native fullscreen opens the guide outside the workspace and preserves the paused machine
+  [desktop] › tool-context.spec.js:178:39 › modal fullscreen opens the guide outside the workspace and preserves the paused machine
+  [desktop] › tool-context.spec.js:201:1 › the observation strip labels high-bit readings without advancing the CPU
+  [desktop] › tool-context.spec.js:222:1 › raw programs without a pause request debugging and never imply exit registers
+  [desktop] › transfer-guide.spec.js:17:3 › directional guide keeps lesson work while its real caller runs in a new project in light
+  [desktop] › transfer-guide.spec.js:17:3 › directional guide keeps lesson work while its real caller runs in a new project in dark
+  [desktop] › unified-workspace.spec.js:5:1 › custom lesson setup explains its project copy and preserves unapplied fields and saved projects
+  [desktop] › unified-workspace.spec.js:50:1 › one editor retains lesson drafts and exercise case when projects use real C and assembly builds
+  [desktop] › unified-workspace.spec.js:105:1 › all advanced views share the editor; original and edited memory results come from execution
+  [desktop] › update-course.spec.js:73:1 › two-window update preserves real results and independent drafts, vetoes failed saving, and runs offline after restart
+  [desktop] › update-course.spec.js:147:1 › missing runtime has persistent recovery, retains source and restores keyboard focus
+  [desktop] › workbench-guide.spec.js:9:1 › the optional guide is readable and uses the actual addition source without changing progress
+  [desktop] › workbench-guide.spec.js:91:1 › guide entry links work and help opens a new tab without disturbing a paused example
+  [desktop] › workbench.spec.js:7:1 › Hello World can undo restoring the starter after reload
+  [desktop] › workbench.spec.js:26:1 › real build, edited output, diagnostics, draft and recovery
+  [desktop] › workbench.spec.js:72:1 › loop can be stopped, edits remain tied to their build, and layout fits
+  [desktop] › workbench.spec.js:103:1 › CPU traps are reported and unavailable storage keeps editing usable
+  [desktop] › workbench.spec.js:130:1 › asset failure preserves the earlier genuine result and edited source, then retries
+  [desktop] › workspace-fallback.spec.js:4:1 › the modal workspace fallback returns to the lesson and complete program
+  [desktop] › workspace-identity.spec.js:5:3 › lesson and project identity survives native fullscreen
+  [desktop] › workspace-identity.spec.js:5:3 › lesson and project identity survives modal fullscreen
+  [desktop] › workspace-identity.spec.js:43:1 › sticky project identity follows names and origins without changing source
+  [desktop] › workspace-layout.spec.js:9:1 › the editor fits drafts, restores and activity changes without losing code
+  [desktop] › workspace-layout.spec.js:77:1 › resizing keeps breakpoint rows aligned and help opens the complete program
+  [desktop] › workspace-layout.spec.js:146:1 › expanding a paused editor preserves the machine, breakpoint and source
+  [desktop] › xv6-checkpoint.spec.js:8:1 › restores the real xv6 checkpoint for successive edited programs
+  [desktop] › xv6-checkpoint.spec.js:23:1 › missing snapshot falls back to real cold boot, not a fabricated result
+  [desktop] › xv6-checkpoint.spec.js:35:1 › course debugger restores the checkpoint and steps actual instructions
+  [phone] › add-reference.spec.js:138:1 › complete ADD, real state and separately controlled conceptual model
+  [phone] › add-reference.spec.js:187:1 › unsupported instructions, stale edits, undo, draft and cancellation
+  [phone] › add-reference.spec.js:229:1 › explicit prior destination is observed and overwritten, including long signed value
+  [phone] › addition.spec.js:13:1 › focused lesson executes three editable lines and exposes the complete program
+  [phone] › addition.spec.js:66:1 › lesson errors point to the editable line and missing reports stay empty
+  [phone] › arithmetic-chapter.spec.js:93:1 › 2.3 actual arithmetic steps, wrapped input, diagnostic recovery, separate exercise and folding
+  [phone] › arithmetic-chapter.spec.js:180:1 › 2.4 genuine carry and signed checks with intermediate labels, exercise and elapsed draft
+  [phone] › arithmetic-compact-feedback.spec.js:63:3 › arithmetic result-first action and task output 360 light
+  [phone] › arithmetic-compact-feedback.spec.js:63:3 › arithmetic result-first action and task output 360 dark
+  [phone] › arithmetic-compact-feedback.spec.js:63:3 › arithmetic result-first action and task output 768 light
+  [phone] › arithmetic-compact-feedback.spec.js:63:3 › arithmetic result-first action and task output 768 dark
+  [phone] › baremetal-project-worker.spec.js:14:1 › 12.1 exact visible files, LP64 link, real checkpoint and full normal UART park completion
+  [phone] › branch-reference.spec.js:107:1 › 2.9 actual BLT candidate paths, observed fall-through/taken/equal, result and fold/undo
+  [phone] › branch-reference.spec.js:167:1 › 2.9 companion signed/unsigned branches and independent BGE repair are separate complete drafts
+  [phone] › branch-reference.spec.js:218:1 › renamed done label never promises an unavailable checkpoint after an actual branch step
+  [phone] › branch-reference.spec.js:240:1 › coincident target and fall-through remain ambiguous after genuine single step
+  [phone] › calculator-bits.spec.js:9:1 › compact bits expose optional carries and retain the viewed columns
+  [phone] › calculator-bits.spec.js:76:3 › carry out is separate from the retained 32-bit result in both themes
+  [phone] › calculator-bits.spec.js:76:3 › carry out is separate from the retained 64-bit result in both themes
+  [phone] › calculator-shortcuts.spec.js:4:3 › calculator shortcuts stay inside the dialog on addition
+  [phone] › calculator-shortcuts.spec.js:4:3 › calculator shortcuts stay inside the dialog on hello-world
+  [phone] › calculator.spec.js:4:1 › calculator handles exact prefixes, width boundaries, aligned carries and recovery
+  [phone] › calculator.spec.js:53:1 › opening calculator preserves a paused lesson, draft, prediction and viewport
+  [phone] › calculator.spec.js:96:1 › calculator is available on Hello World and survives blocked browser storage
+  [phone] › chapter-journey.spec.js:61:1 › first-time Chapter I journey runs complete programs, repairs source and transfers its own actual file
+  [phone] › chapter-navigation.spec.js:49:1 › Start follows all eight opening lessons, with the same compact menu and completion state
+  [phone] › chapter-navigation.spec.js:101:1 › progress counts only catalogue IDs and refreshes across tabs
+  [phone] › chapter-navigation.spec.js:118:1 › tab-only completion marks remain visible in the same menu when persistence fails
+  [phone] › chapter-navigation.spec.js:136:1 › the saved release keeps the canonical chapter, navigation, and catalogue available offline
+  [phone] › chapter1-recovery.spec.js:13:31 › Chapter I keyboard folding, actual error and recovery
+  [phone] › chapter1-recovery.spec.js:113:1 › composed learner and project context preserve the complete source and current description
+  [phone] › chapter1-reference.spec.js:17:3 › Chapter I reference: meet-the-machine
+  [phone] › chapter1-reference.spec.js:17:3 › Chapter I reference: source-to-machine
+  [phone] › chapter1-reference.spec.js:17:3 › Chapter I reference: program-structure
+  [phone] › chapter1-reference.spec.js:17:3 › Chapter I reference: focus-on-instructions
+  [phone] › chapter1-reference.spec.js:17:3 › Chapter I reference: write-your-own-program
+  [phone] › chapter2-reference.spec.js:24:81 › Chapter II reference: add-subtract
+  [phone] › chapter2-reference.spec.js:24:81 › Chapter II reference: carry-overflow
+  [phone] › chapter2-reference.spec.js:24:81 › Chapter II reference: word-results
+  [phone] › chapter2-reference.spec.js:24:81 › Chapter II reference: change-selected-bits
+  [phone] › chapter2-reference.spec.js:24:81 › Chapter II reference: shift-and-sign
+  [phone] › chapter2-reference.spec.js:24:81 › Chapter II reference: compare-same-bits
+  [phone] › chapter2-reference.spec.js:24:81 › Chapter II reference: branch-next-pc
+  [phone] › chapter2-reference.spec.js:24:81 › Chapter II reference: jump-next-pc
+  [phone] › chapter2-reference.spec.js:24:81 › Chapter II reference: loop-sum
+  [phone] › chapter2-reference.spec.js:24:81 › Chapter II reference: multiply-halves
+  [phone] › chapter2-reference.spec.js:24:81 › Chapter II reference: divide-and-remainder
+  [phone] › chapter2-reference.spec.js:24:81 › Chapter II reference: decimal-digit-counter
+  [phone] › chapter2-reference.spec.js:95:1 › Chapter II actual result exercise, stale edit, diagnostic and recovery
+  [phone] › chapter3-final-units.spec.js:24:1 › 3.8 and 3.9 actual saved release offline model and trace
+  [phone] › chapter3-final-units.spec.js:66:3 › final units cancellation, folding and undo › cancel actual preparation and restart /lessons/multi-cycle-execution/
+  [phone] › chapter3-final-units.spec.js:66:3 › final units cancellation, folding and undo › cancel actual preparation and restart /lessons/independent-loop-decode/
+  [phone] › chapter3-final-units.spec.js:93:1 › 3.9 complete edited source download and actual imported Playground result
+  [phone] › chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-add-bits
+  [phone] › chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-immediate-offsets
+  [phone] › chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-pc-relative-offsets
+  [phone] › chapter3-reference.spec.js:14:95 › Chapter III shared field reference: read-upper-immediates
+  [phone] › chapter3-reference.spec.js:137:1 › Editing current source clears both actual executed and next words
+  [phone] › chapter4-integrated.spec.js:116:1 › 4.1 actual addresses vs values, equal values, alias repair
+  [phone] › chapter4-integrated.spec.js:168:1 › 4.3 actual load width/sign and store bytes through consecutive steps
+  [phone] › chapter4-integrated.spec.js:194:1 › 4.5 bounded primary array and independent complete-source exclusive counter
+  [phone] › chapter4-integrated.spec.js:254:1 › 4.6 actual reversed array and unchanged guards
+  [phone] › chapter4-integrated.spec.js:268:1 › 4.6 shortened linked array observes exactly four values and separate unchanged guards
+  [phone] › chapter4-integrated.spec.js:298:1 › 4.7 actual bounded string and capacity failure leaves all bytes untouched
+  [phone] › chapter4-integrated.spec.js:342:1 › 4.8 linked selected record actual tag/reading/total and unchanged surrounding bytes
+  [phone] › chapter4-integrated.spec.js:369:1 › 4.9 supplied TODOs do not fabricate success; complete deliberate solution runs actual caller
+  [phone] › chapter4-integrated.spec.js:403:1 › 4.5 exclusive and inclusive bound actual branch path
+  [phone] › chapter4-integrated.spec.js:457:1 › Chapter IV representative immediate actual action viewport matrix
+  [phone] › chapter4-integrated.spec.js:534:1 › Chapter IV one saved release navigates and executes current complete source offline
+  [phone] › chapter4-integrated.spec.js:575:1 › 4.4 actual in-object baseline and selected-target positive steps
+  [phone] › chapter4-integrated.spec.js:625:1 › 4.4 independent repaired bounds and mask observed guard-to-result path
+  [phone] › chapter4-integrated.spec.js:675:1 › 4.4 direct positive target action viewport matrix
+  [phone] › chapter4-integrated.spec.js:740:1 › 4.5 widened unsigned complete drafts, actual loads and separate repair
+  [phone] › chapter4-integrated.spec.js:816:1 › 2.11 early-zero complete drafts, huge corrected count and finite wrong path
+  [phone] › chapter4-integrated.spec.js:875:1 › 4.4 current target stale/error/reset, exact export and saved offline replay
+  [phone] › chapter4-integrated.spec.js:970:1 › approved objective follow-ups direct corrected results at all viewport themes
+  [phone] › chapter4-integrated.spec.js:1031:1 › 4.4 canonical bridge distinguishes alignment, bounds, accessibility without activating XI fault
+  [phone] › chapter5-callstack-reference.spec.js:73:2 › callstack leaf-call 360 light
+  [phone] › chapter5-callstack-reference.spec.js:73:2 › callstack stack-frame 360 light
+  [phone] › chapter5-callstack-reference.spec.js:73:2 › callstack leaf-call 360 dark
+  [phone] › chapter5-callstack-reference.spec.js:73:2 › callstack stack-frame 360 dark
+  [phone] › chapter5-callstack-reference.spec.js:89:1 › callstack sentinel actual leaf and independent draft
+  [phone] › chapter5-callstack-reference.spec.js:102:1 › callstack edited save clears stale, real error/recovery and saved offline
+  [phone] › chapter5-callstack-reference.spec.js:142:3 › direct normal result leaf all viewport themes
+  [phone] › chapter5-callstack-reference.spec.js:142:3 › direct normal result stack all viewport themes
+  [phone] › chapter5-callstack-reference.spec.js:142:3 › direct normal result same-repair all viewport themes
+  [phone] › chapter5-callstack-reference.spec.js:169:1 › normal call result missing or duplicate label clears current observations and recovers
+  [phone] › chapter5-callstack-reference.spec.js:185:1 › 5.5 actual bounded ninth argument and factorial results preserve entry stack
+  [phone] › chapter5-helper-output.spec.js:49:1 › V5.1 helper genuine normal stdout, empty completion, named draft and export
+  [phone] › chapter5-helper-output.spec.js:68:1 › V5.1 helper actual linked JAL and RET plus write return
+  [phone] › chapter5-helper-output.spec.js:94:1 › V5.1 helper current draft saved immutable release offline
+  [phone] › chapter5-helper-output.spec.js:108:1 › V5.1 helper remaining actual compact viewport and theme profiles
+  [phone] › chapter5-project-reference.spec.js:33:1 › local visible project smoke: editable named files, real linked result
+  [phone] › chapter5-project-reference.spec.js:41:1 › both actual linked call directions: observed entries and actual returns
+  [phone] › chapter5-project-reference.spec.js:57:1 › real project repair/link-error/stale/stop recovery, per-file draft undo and exact ZIP import/export
+  [phone] › chapter5-project-reference.spec.js:86:1 › saved immutable release offline project file drafts and real execution
+  [phone] › chapter5-project-reference.spec.js:98:1 › 360px visible C repair target, direct keyboard and real result
+  [phone] › chapter5-project-reference.spec.js:221:1 › 5.7 exact three-file project positive actual aggregate results, objects, call returns and record bytes
+  [phone] › chapter5-project-reference.spec.js:293:1 › 5.7 separate repaired project actual fresh results and exact archive
+  [phone] › chapter5-project-reference.spec.js:306:1 › 5.8 actual attempt gates separate reference; real outputs and unchanged guards via current linked watches
+  [phone] › chapter5-project-reference.spec.js:328:1 › 5.8 fresh actual zero and bounded positive count; retained separate draft and exact ZIP
+  [phone] › chapter5-project-reference.spec.js:338:1 › 5.7 360px aggregate C repair expressions fit and real keyboard edits recover
+  [phone] › chapter5-project-reference.spec.js:367:1 › 5.7 approved secondary weighted and narrowing exact complete files, actual unsigned values
+  [phone] › chapter5-project-reference.spec.js:418:38 › 5.6 secondary clamp actual full boundary cases repair and exact archive
+  [phone] › chapter5-project-reference.spec.js:418:38 › 5.6 secondary affine actual full boundary cases repair and exact archive
+  [phone] › chapter5-project-reference.spec.js:457:1 › 5.6 secondary 360px repair targets visible; real keyboard arithmetic correction and unsigned hex
+  [phone] › chapter5-project-reference.spec.js:475:1 › 5.8 direct 360px actual normal result and existing bounded watch disclosure
+  [phone] › chapter5-project-reference.spec.js:493:1 › 5.7 all approved fresh aggregate, weighted and narrow actual current-source results
+  [phone] › chapter5-project-reference.spec.js:517:1 › 5.8 all approved bounded fresh stats actual two result values
+  [phone] › chapter6-artifact-reference.spec.js:120:1 › 6.1 real prelink and linked identities, options, exact ZIP, actual result and stale clearing
+  [phone] › chapter6-artifact-reference.spec.js:209:1 › 6.2 actual object inspection and linked result across reference viewport/theme matrix
+  [phone] › chapter6-artifact-reference.spec.js:277:1 › 6.2 actual undefined-symbol link diagnostic and current source repair
+  [phone] › chapter6-artifact-reference.spec.js:337:1 › 6.1 linked scratch label and actual before/after data watch
+  [phone] › chapter6-integrated.spec.js:276:1 › 6.3 actual named PC-relative relocation pair, edited linked target and stepped result
+  [phone] › chapter6-integrated.spec.js:332:1 › 6.4 same actual objects linked twice, widths and genuine return address
+  [phone] › chapter6-integrated.spec.js:379:1 › 6.5 actual ELF details and linked scratch size from current edited project
+  [phone] › chapter6-integrated.spec.js:439:1 › 6.6 visible exact layout script controls linked symbols, PT_LOAD and current result
+  [phone] › chapter6-integrated.spec.js:475:1 › 6.7 actual mixed-object diagnostic repair, counted C and saturated unsigned results
+  [phone] › chapter6-integrated.spec.js:520:1 › 6.8 exact visible edit/export/reimport rebuild and actual binary identity
+  [phone] › chapter6-integrated.spec.js:580:1 › 6.2 selected repair drafts teach doubling, separate triple teaches tripling
+  [phone] › chapter6-integrated.spec.js:614:1 › 6.4 source norelax activity teaches increment and actual eight-byte call
+  [phone] › chapter6-offline-reference.spec.js:70:1 › VI explicit project persists files/options, builds and runs from saved immutable release offline
+  [phone] › chapter6-shared-worker.spec.js:22:1 › actual explicit browser worker assembly, link-only and same-session normal relinks
+  [phone] › chapter7-actual-models.spec.js:225:1 › 7.1 current actual count and assumed clock model, stale clearance and fresh inputs
+  [phone] › chapter7-actual-models.spec.js:281:1 › 7.2 approved ideal pipeline is separate from actual four-step program
+  [phone] › chapter7-actual-models.spec.js:321:1 › 7.3 actual linked load dependency and bytes, forwarding model and changed graph invalidation
+  [phone] › chapter7-actual-models.spec.js:365:1 › 7.4 real branch target and fallthrough supply static prediction penalties
+  [phone] › chapter7-actual-models.spec.js:403:1 › 7.9 actual sequential and strided load addresses before separate cache comparisons
+  [phone] › chapter7-actual-models.spec.js:429:1 › 7.10 actual functional arithmetic and independent issue delay and rename
+  [phone] › chapter7-actual-models.spec.js:463:1 › 7.11 complete faulty and repaired source, genuine trace and additive model
+  [phone] › chapter7-actual-models.spec.js:521:1 › VII saved immutable release offline edited actual trace and independent estimate
+  [phone] › chapter7-pure-models.spec.js:108:1 › 7.5 canonical predictor shows prediction before outcome, cold state and editable fresh strings
+  [phone] › chapter7-pure-models.spec.js:172:1 › 7.6 canonical locality shows current line byte range and fresh cold hit/miss choices
+  [phone] › chapter7-pure-models.spec.js:222:1 › 7.7 canonical cache displays selected set LRU, exact eviction and fresh mappings
+  [phone] › chapter7-pure-models.spec.js:295:1 › 7.8 canonical write policy distinguishes dirty eviction, bypass, allocation and no final flush
+  [phone] › chapter8-context.spec.js:41:1 › Chapter VIII actual two-process named context checkpoints and historical rows
+  [phone] › chapter8-context.spec.js:44:1 › Chapter VIII actual fresh role edits, cancellation and ordinary diagnostic clear the context history
+  [phone] › chapter8-context.spec.js:60:1 › Chapter VIII canonical conceptual routes and genuine scalar/ABI/calibration result routes
+  [phone] › chapter8-context.spec.js:73:1 › Chapter VIII exact immutable offline context and source archive
+  [phone] › chapter8-pure-components.spec.js:54:1 › 8.1 production conceptual decoder fields, worked/fresh classes and prior valid recovery
+  [phone] › chapter8-pure-components.spec.js:136:1 › 8.2 production exact rounding neighbors, independent predictions, ties and binary64 fields
+  [phone] › chapter9-external-reference.spec.js:19:40 › 9.3 vector length external reference light
+  [phone] › chapter9-external-reference.spec.js:19:40 › 9.3 vector length external reference dark
+  [phone] › chapter9-external-reference.spec.js:143:1 › coherent external routes retain explicit commands and complete independent draft source
+  [phone] › chapter9-external-reference.spec.js:244:1 › saved external reference remains editable offline without running
+  [phone] › clarity-feedback.spec.js:4:1 › a valid edited experiment compares the entered prediction with this run
+  [phone] › clarity-feedback.spec.js:44:1 › build errors, stopped execution and faults do not leave predictions checking
+  [phone] › counter-wrap.spec.js:20:3 › forward wrap and optional subtraction have independent state in light
+  [phone] › counter-wrap.spec.js:20:3 › forward wrap and optional subtraction have independent state in dark
+  [phone] › counter-wrap.spec.js:101:1 › native execution and project copies keep their own context while miniature state survives
+  [phone] › counter-wrap.spec.js:129:1 › legacy restoration is read-only and keeps its original displayed reading
+  [phone] › counter-wrap.spec.js:151:40 › both experiments work at 320px without storage in light
+  [phone] › counter-wrap.spec.js:151:40 › both experiments work at 320px without storage in dark
+  [phone] › course.spec.js:21:1 › every still-active legacy lesson has readable, connected course views in both themes
+  [phone] › course.spec.js:69:1 › step, continue, challenge feedback and case inspection use actual observations
+  [phone] › course.spec.js:116:1 › canonical memory view preserves actual source and addressed byte observations
+  [phone] › course.spec.js:137:1 › C really compiles, exports complete source and reports source-line errors
+  [phone] › course.spec.js:187:1 › completion and independent drafts survive navigation without forcing progress gates
+  [phone] › course.spec.js:254:1 › prediction accepts the minus sign used in the lesson prose
+  [phone] › course.spec.js:268:1 › fixture controls stay locked while paused and restoring code starts a fresh CPU
+  [phone] › course.spec.js:296:1 › recorded system-call cases restore their own output and state
+  [phone] › course.spec.js:318:1 › compiler warnings and download failures remain visible, tab drafts survive blocked storage
+  [phone] › course.spec.js:350:1 › the bare-metal lesson boots edited assembly and exports the current ELF
+  [phone] › course.spec.js:386:1 › the trip-computer lesson links QEMU instructions, the Pico guide and its UF2
+  [phone] › course.spec.js:423:1 › the Pico 2 guide builds a UF2 from edited assembly in the browser
+  [phone] › course.spec.js:458:1 › home artwork fills the tablet introduction column and moves below contents on phones
+  [phone] › datapath-reference.spec.js:114:3 › 3.7 actual ADD, LD, both BEQ paths and model-to-Step standard
+  [phone] › datapath-reference.spec.js:293:1 › 3.7 actual edited LD offsets, separate BNE repair, stale source and exact export
+  [phone] › datapath-reference.spec.js:349:3 › 3.7 fresh preparation cancellation and undo with reduced motion › cancel actual preparation, step an edit, restore and undo without stale readings
+  [phone] › datapath-reference.spec.js:420:1 › 3.7 actual saved release steps offline with a non-file-backed data label
+  [phone] › debugging.spec.js:16:1 › source breakpoints stop before execution and Continue reaches successive loop iterations
+  [phone] › debugging.spec.js:63:1 › adding a paused memory watch observes real bytes without advancing and stack return slots match
+  [phone] › debugging.spec.js:100:1 › C breakpoints use actual instruction addresses and source edits stop a paused machine
+  [phone] › digit-counter.spec.js:66:1 › independent editable scaffold, alternative loop, reference visits, separate blank draft and exact source export
+  [phone] › digit-counter.spec.js:161:1 › actual zero boundary, unsigned high-bit failure, repair, and cancellation clear stale results
+  [phone] › division.spec.js:76:1 › 2.13 actual quotient/remainder pairs, exceptional vectors and current observations
+  [phone] › division.spec.js:142:1 › 2.13 independent exercise compares actual signed and unsigned word register values
+  [phone] › editor-workbench.spec.js:8:1 › the visible editor supports highlighting, indentation, undo, find and focus escape
+  [phone] › editor-workbench.spec.js:40:1 › inspector tabs use keyboard navigation and preserve canonical actual memory
+  [phone] › editor-workbench.spec.js:79:1 › resizing and fullscreen preserve a paused machine and return focus
+  [phone] › editor-workbench.spec.js:129:1 › C source gets bracket matching and real diagnostics without source breakpoints
+  [phone] › editor-workbench.spec.js:151:1 › challenge checks lock the visible editor and release it afterwards
+  [phone] › elapsed-flow.spec.js:4:1 › elapsed time keeps the native subtraction and its readings together
+  [phone] › encoding-add.spec.js:38:1 › actual linked R-format fields, keyboard selection, genuine step and unsupported SUB
+  [phone] › encoding-add.spec.js:72:1 › changed destination, fresh independent draft, exact export/import and persistence
+  [phone] › encoding-add.spec.js:92:1 › saved packaged release decodes actual linked word offline
+  [phone] › encoding-bj.spec.js:35:1 › actual B and J scattered words, next PCs, links and error recovery
+  [phone] › encoding-bj.spec.js:49:1 › independent draft exact export/import and same-source folding
+  [phone] › encoding-bj.spec.js:62:1 › saved packaged release genuinely executes branch and jump offline
+  [phone] › encoding-is.spec.js:33:1 › actual I and S linked bytes, signed fragments, observed readbacks and source recovery
+  [phone] › encoding-is.spec.js:59:1 › independent draft isolates edits and exports exact complete source for actual Playground run
+  [phone] › encoding-is.spec.js:72:1 › saved packaged release observes actual split offset and readbacks offline
+  [phone] › encoding-u.spec.js:35:1 › actual U fields, sign bit, each destination, shifted PC and diagnostic recovery
+  [phone] › encoding-u.spec.js:48:1 › fresh repair source, exact export/import and same-source folding
+  [phone] › encoding-u.spec.js:61:1 › saved packaged release observes U-format steps offline
+  [phone] › fetch-reference.spec.js:17:29 › 3.6 actual ADD and taken BEQ, conceptual stage sequence
+  [phone] › fetch-reference.spec.js:46:1 › 3.6 actual edited fall-through and independent BNE repair
+  [phone] › fetch-reference.spec.js:57:1 › 3.6 packaged offline actual stage prediction and Step
+  [phone] › fetch-reference.spec.js:68:1 › 3.6 same-source folding and actual invalid/ambiguous selection never present stale model
+  [phone] › fetch-reference.spec.js:97:1 › 3.6 model navigation leaves actual worker ELF, run revision, PC, registers and breakpoints unchanged
+  [phone] › fetch-reference.spec.js:116:1 › 3.6 all fresh independent BNE and unchanged BEQ variants execute actual register and PC paths
+  [phone] › fetch-reference.spec.js:148:2 › 3.6 fresh preparation cancellation › Stop retires actual preparation, preserves newest complete source and fresh restart
+  [phone] › fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 360 light
+  [phone] › fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 360 dark
+  [phone] › fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 768 light
+  [phone] › fetch-reference.spec.js:169:2 › 3.6 direct model-to-Step round trip 768 dark
+  [phone] › fullscreen-editor-size.spec.js:7:5 › /lessons/addition/ editor collapses inside native fullscreen without changing the paused machine
+  [phone] › fullscreen-editor-size.spec.js:7:5 › /playground/ editor collapses inside native fullscreen without changing the paused machine
+  [phone] › fullscreen-editor-size.spec.js:7:5 › /lessons/addition/ editor collapses inside modal fullscreen without changing the paused machine
+  [phone] › fullscreen-editor-size.spec.js:7:5 › /playground/ editor collapses inside modal fullscreen without changing the paused machine
+  [phone] › hello-common-reference.spec.js:6:3 › actual Hello common shell 360x800 light
+  [phone] › hello-common-reference.spec.js:6:3 › actual Hello common shell 360x800 dark
+  [phone] › hello-common-reference.spec.js:6:3 › actual Hello common shell 768x1024 light
+  [phone] › hello-common-reference.spec.js:6:3 › actual Hello common shell 768x1024 dark
+  [phone] › hello-common-reference.spec.js:6:3 › actual Hello common shell 1024x900 light
+  [phone] › hello-common-reference.spec.js:6:3 › actual Hello common shell 1024x900 dark
+  [phone] › hello-common-reference.spec.js:6:3 › actual Hello common shell 1440x1000 light
+  [phone] › hello-common-reference.spec.js:6:3 › actual Hello common shell 1440x1000 dark
+  [phone] › hello-drafts.spec.js:27:1 › current Hello uses one source and undo record, including actual complete execution
+  [phone] › hello-drafts.spec.js:63:1 › an intentionally empty current draft is preserved and is a valid undo value
+  [phone] › hello-output-controller.spec.js:40:1 › common output-only configuration runs the exact complete source, automatically completes only on fresh finished stdout
+  [phone] › hello-output-controller.spec.js:70:1 › common output preparation edit retains newer draft and stale genuine result without completion
+  [phone] › hello-output-controller.spec.js:103:1 › common output preparation stop retires the cancelled session and prevents late completion
+  [phone] › hello-output-controller.spec.js:127:1 › current Hello reading snapshot restores genuine earlier output, latest draft and undo without a new completion
+  [phone] › hello-output-controller.spec.js:155:1 › current reading restore does not claim unstarted or failed Hello source finished
+  [phone] › hello-output-controller.spec.js:176:1 › common output runtime acquisition failure preserves edit made during preparation
+  [phone] › hello-output-controller.spec.js:203:1 › printing target text without normal termination does not complete the practical check
+  [phone] › hello-output-controller.spec.js:225:40 › Hello learner feedback and historical completion light
+  [phone] › hello-output-controller.spec.js:225:40 › Hello learner feedback and historical completion dark
+  [phone] › independent-loop-reference.spec.js:90:3 › 3.9 actual faulty and repaired 13-step traces standard
+  [phone] › independent-loop-reference.spec.js:273:1 › 3.9 actual Continue gaps, fresh results, diagnostics and independent drafts
+  [phone] › independent-program.spec.js:62:1 › blank independent draft and broken sum use separate source, undo and genuine execution
+  [phone] › independent-program.spec.js:158:1 › build diagnostics stay genuine and Stop preserves source during preparation
+  [phone] › independent-program.spec.js:194:1 › saved release opens a blank editor and builds learner source entirely offline
+  [phone] › instruction-reference.spec.js:22:1 › reference explains syntax, actual recordings, memory, pseudo expansion and program headers
+  [phone] › instruction-reference.spec.js:77:1 › reference preserves paused execution, edited source, prediction, calculator work and page position
+  [phone] › instruction-reference.spec.js:121:1 › reference works across routes and actual themes with readable keyboard controls
+  [phone] › instruction-reference.spec.js:187:1 › failed example download leaves syntax available and can recover
+  [phone] › integer-prerequisites.spec.js:120:1 › 2.5 live W operation, actual high/low word, full-width comparison and independent draft
+  [phone] › integer-prerequisites.spec.js:166:1 › 2.6 actual mask source/operand/result bits, high bits and independent repair
+  [phone] › integer-prerequisites.spec.js:201:1 › 2.7 actual shift windows, effective count, real diagnostic and independent draft
+  [phone] › integer-prerequisites.spec.js:255:1 › 2.8 actual comparison reads, sign-extended immediate, equality and independent repair
+  [phone] › integer-prerequisites.spec.js:292:1 › in-flight chapter step retains focus and rejects a duplicate command
+  [phone] › jump-observation.spec.js:89:1 › actual JAL/JALR PC and link, odd base, edited constants, clearing and responsive evidence
+  [phone] › jump-observation.spec.js:166:1 › actual broken and repaired link in separate complete exercise drafts
+  [phone] › ldst-reference.spec.js:99:3 › LDST viewport 360 light
+  [phone] › ldst-reference.spec.js:99:3 › LDST viewport 360 dark
+  [phone] › ldst-reference.spec.js:99:3 › LDST viewport 768 light
+  [phone] › ldst-reference.spec.js:99:3 › LDST viewport 768 dark
+  [phone] › ldst-reference.spec.js:99:3 › LDST viewport 1024 light
+  [phone] › ldst-reference.spec.js:99:3 › LDST viewport 1024 dark
+  [phone] › ldst-reference.spec.js:99:3 › LDST viewport 1440 light
+  [phone] › ldst-reference.spec.js:99:3 › LDST viewport 1440 dark
+  [phone] › ldst-reference.spec.js:130:1 › LDST edits and real generic fallback
+  [phone] › ldst-reference.spec.js:155:1 › LDST shortened current named object preserves truthful generic readings
+  [phone] › ldst-reference.spec.js:174:1 › LDST exercise independent draft, recovery, undo and exact export
+  [phone] › ldst-reference.spec.js:216:1 › LDST local packaged release executes the edited complete program offline
+  [phone] › lesson-navigation.spec.js:5:1 › opening the lesson resource guide keeps the paused execution and draft
+  [phone] › lesson-navigation.spec.js:34:1 › breadcrumbs provide a compact accessible course menu and reveal the linked module
+  [phone] › loop-reference.spec.js:67:1 › 2.11 actual repeated branch steps, counter, accumulator and read-only history
+  [phone] › loop-reference.spec.js:118:1 › same-PC visits remain distinct, and editing, undo and fresh execution clear history
+  [phone] › loop-reference.spec.js:149:1 › wrong zero-input loop can be stopped and the repaired draft exits across fresh inputs
+  [phone] › machine-state.spec.js:5:1 › the machine lesson follows real instruction pauses and clears stale state
+  [phone] › machine-state.spec.js:104:1 › an edit during real runner preparation cancels the old stepping session
+  [phone] › mixed-width-reference.spec.js:61:40 › actual starter mixed width light
+  [phone] › mixed-width-reference.spec.js:61:40 › actual starter mixed width dark
+  [phone] › mixed-width-reference.spec.js:145:1 › fresh source edits, normal full-width repair, stale and cancellation
+  [phone] › mixed-width-reference.spec.js:182:1 › fresh disconnected replay in saved local release
+  [phone] › mixed-width-reference.spec.js:211:1 › visible 9.1 drafts and repaired source export/import
+  [phone] › multicycle-reference.spec.js:85:3 › 3.8 actual ADD, LD and branch with conceptual periods standard
+  [phone] › multicycle-reference.spec.js:214:1 › 3.8 unknown edited memory, actual BNE drafts and source recovery
+  [phone] › multiply-halves.spec.js:88:1 › 2.12 shows actual high and low halves incrementally, including a high-bit operand
+  [phone] › multiply-halves.spec.js:144:1 › 2.12 Continue to the result does not fill unstepped halves, and Stop clears captures
+  [phone] › multiply-halves.spec.js:167:1 › 2.12 planted high and word instructions fail distinct real inputs and can be repaired
+  [phone] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: hello-world
+  [phone] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: meet-the-machine
+  [phone] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: source-to-machine
+  [phone] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: program-structure
+  [phone] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: add-inside-processor
+  [phone] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: focus-on-instructions
+  [phone] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: write-your-own-program
+  [phone] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: take-program-outside
+  [phone] › navigation-contrast.spec.js:159:3 › adjacent lesson title and caption contrast stay readable through theme changes: addition
+  [phone] › navigation-contrast.spec.js:214:1 › Chapter II source and debugger controls keep contrast during actual theme changes
+  [phone] › navigation-contrast.spec.js:280:1 › packaged release theme controls keep special-template navigation contrast
+  [phone] › number-readings.spec.js:49:1 › 2.1 scratch notation toggles do not change the genuine program; separate exercise draft
+  [phone] › number-readings.spec.js:94:1 › 2.2 model stages, actual 64-bit signed readings, comparison and independent exercise
+  [phone] › objective-followup.spec.js:13:44 › approved complete follow-up direct-negation
+  [phone] › objective-followup.spec.js:13:44 › approved complete follow-up packed-field
+  [phone] › objective-followup.spec.js:13:44 › approved complete follow-up priority-conditions
+  [phone] › objective-followup.spec.js:13:44 › approved complete follow-up unsigned-maximum
+  [phone] › objective-followup.spec.js:13:44 › approved complete follow-up product-accumulation
+  [phone] › objective-followup.spec.js:13:44 › approved complete follow-up guarded-scaling
+  [phone] › objective-followup.spec.js:13:44 › approved complete follow-up countdown-halving
+  [phone] › objective-followup.spec.js:82:1 › the saved release runs and transfers the edited guarded scaling source offline
+  [phone] › objective-followup.spec.js:150:60 › optional actual linked branch inspection priority-conditions
+  [phone] › objective-followup.spec.js:150:60 › optional actual linked branch inspection unsigned-maximum
+  [phone] › opening-first-use.spec.js:34:94 › First-use definitions and actual opening steps meet-the-machine
+  [phone] › opening-first-use.spec.js:34:94 › First-use definitions and actual opening steps source-to-machine
+  [phone] › opening-first-use.spec.js:137:1 › Actual initialized previous register contents are not ADD inputs or the compact result
+  [phone] › opening-first-use.spec.js:166:1 › Same-value linked ADD is an actual destination write, not a changed-register guess
+  [phone] › opening-first-use.spec.js:215:1 › Linked x0, branch and store steps do not invent a destination
+  [phone] › opening-lesson.spec.js:12:1 › the course starts with a complete xv6 program and checks actual finished output
+  [phone] › opening-lesson.spec.js:83:1 › opening diagram keeps arrows between labelled stages at review widths
+  [phone] › opening-lesson.spec.js:147:1 › edits during preparation keep the submitted output stale and the draft intact
+  [phone] › opening-lesson.spec.js:181:1 › stopping while a tool downloads prevents late output and permits a fresh run
+  [phone] › optional-exercise.spec.js:11:1 › loading the reference keeps the example and the prior exercise draft across reload
+  [phone] › optional-exercise.spec.js:37:1 › an exercise build error is separate from an output mismatch
+  [phone] › optional-exercise.spec.js:52:1 › the optional exercise leaves a paused example untouched until explicitly loaded
+  [phone] › optional-exercise.spec.js:87:1 › returning from a saved exercise keeps the toolbar and working height steady
+  [phone] › optional-exercise.spec.js:125:3 › native fullscreen returns to the same editor position after loading the example
+  [phone] › optional-exercise.spec.js:125:3 › modal fallback returns to the same editor position after loading the example
+  [phone] › pico2-diagrams.spec.js:35:1 › illustrated Pico guide is responsive, readable and accessible in both themes
+  [phone] › pico2-diagrams.spec.js:60:1 › all 13 local SVGs keep labels in bounds, nonoverlapping and readable against their surfaces
+  [phone] › pico2-diagrams.spec.js:86:1 › saved release includes every illustration and keeps UF2 download and edited build available offline
+  [phone] › playground.spec.js:35:1 › standalone workspace runs assembly, C and complete programs with real observations
+  [phone] › playground.spec.js:76:1 › project drafts, copying, removal and imports preserve source and setup exactly
+  [phone] › playground.spec.js:123:1 › invalid setup and imports leave a paused program unchanged; source import is explicit
+  [phone] › playground.spec.js:161:1 › lesson exercise copy uses selected case inputs and restores the lesson draft
+  [phone] › playground.spec.js:207:1 › multiple tabs keep newer saved projects when an untouched editor switches projects
+  [phone] › playground.spec.js:238:1 › tab-only projects remain usable when browser storage is blocked
+  [phone] › playground.spec.js:261:1 › project menus are exclusive; editor and compact observations survive fullscreen
+  [phone] › playground.spec.js:295:1 › stepping a complete program through its exit waits for xv6 completion
+  [phone] › playground.spec.js:324:1 › lesson footers omit the redundant playground link and projects remain accessible
+  [phone] › program-layout.spec.js:15:1 › program context is exact, folded and separate from the editable source
+  [phone] › program-layout.spec.js:34:1 › tool switches preserve editor geometry, independent scroll and the paused CPU
+  [phone] › program-layout.spec.js:70:1 › actual machine instructions expose expansion and track the next PC and stale edits
+  [phone] › program-layout.spec.js:112:1 › pinned and changed register filters retain their comparison when readings change
+  [phone] › program-layout.spec.js:150:1 › stepping to a distant source line scrolls only the editor
+  [phone] › program-layout.spec.js:167:1 › modal fullscreen keeps the program's inner scroll position
+  [phone] › program-layout.spec.js:188:1 › C and complete programs show the correct source without invented mappings
+  [phone] › program-layout.spec.js:222:1 › Tools keyboard tabs and fullscreen retain selection in both themes
+  [phone] › program-structure.spec.js:94:1 › full program uses real xv6 calls, length and return values
+  [phone] › program-structure.spec.js:143:1 › keyboard breakpoint controls and preparation cancellation keep observations current
+  [phone] › program-structure.spec.js:173:1 › restoring and undoing the full source retains the lesson draft and call breakpoints
+  [phone] › program-structure.spec.js:195:1 › edited descriptor error and non-write syscall use observed generic roles
+  [phone] › program-structure.spec.js:227:1 › full-source lesson hides duplicate conversion resources but preserves project workflow
+  [phone] › program-transfer.spec.js:82:1 › transfer the actual lesson file, observe the project and persist a separate edited copy
+  [phone] › program-transfer.spec.js:158:1 › import dismissal restores focus without interrupting a new source edit
+  [phone] › program-transfer.spec.js:202:1 › a complete project can still be imported and exported with storage blocked
+  [phone] › program-transfer.spec.js:223:1 › transfer and independent source execution work from the saved offline release
+  [phone] › program-transfer.spec.js:266:1 › optional Pico 2 scope is truthful, accessible and fits every review width
+  [phone] › program-transfer.spec.js:281:1 › transfer uses compact course navigation and downloads the actual complete source at each viewport
+  [phone] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 360 light
+  [phone] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 360 dark
+  [phone] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 768 light
+  [phone] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 768 dark
+  [phone] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 1024 light
+  [phone] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 1024 dark
+  [phone] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 1440 light
+  [phone] › program-transfer.spec.js:354:5 › Playground reference runs the imported sum at 1440 dark
+  [phone] › program-transfer.spec.js:408:1 › Playground reference labels stale state and exposes current build errors without opening Tools
+  [phone] › program-transfer.spec.js:458:3 › Playground preparation cancellation › Playground reference cancels preparation and previews only current complete-program stdout
+  [phone] › program-transfer.spec.js:516:1 › complete Playground stepping preserves outer scroll and scope across project switches
+  [phone] › pseudo-link-reference.spec.js:19:29 › 3.5 actual linked LI LA CALL and object selection
+  [phone] › pseudo-link-reference.spec.js:69:1 › 3.5 repeated linked LA PC records a new actual pause identity
+  [phone] › pseudo-link-reference.spec.js:86:1 › 3.5 edited actual build, independent result, linker error and stale clearing
+  [phone] › pseudo-link-reference.spec.js:105:1 › 3.5 unsupported source selection retains honest actual linked state
+  [phone] › pseudo-link-reference.spec.js:109:1 › 3.5 saved release inspects actual object and linked words offline
+  [phone] › reference-composition.spec.js:7:3 › initial reference composition 360x800 light
+  [phone] › reference-composition.spec.js:7:3 › initial reference composition 360x800 dark
+  [phone] › reference-composition.spec.js:7:3 › initial reference composition 768x1024 light
+  [phone] › reference-composition.spec.js:7:3 › initial reference composition 768x1024 dark
+  [phone] › reference-composition.spec.js:7:3 › initial reference composition 1024x900 light
+  [phone] › reference-composition.spec.js:7:3 › initial reference composition 1024x900 dark
+  [phone] › reference-composition.spec.js:7:3 › initial reference composition 1440x1000 light
+  [phone] › reference-composition.spec.js:7:3 › initial reference composition 1440x1000 dark
+  [phone] › reference-composition.spec.js:70:1 › notation practice is after the first executable task and retains actual scratch answers
+  [phone] › reference-composition.spec.js:99:3 › actual reference diagnostics 360x800 light
+  [phone] › reference-composition.spec.js:99:3 › actual reference diagnostics 360x800 dark
+  [phone] › reference-composition.spec.js:99:3 › actual reference diagnostics 768x1024 light
+  [phone] › reference-composition.spec.js:99:3 › actual reference diagnostics 768x1024 dark
+  [phone] › reference-composition.spec.js:99:3 › actual reference diagnostics 1024x900 light
+  [phone] › reference-composition.spec.js:99:3 › actual reference diagnostics 1024x900 dark
+  [phone] › reference-composition.spec.js:99:3 › actual reference diagnostics 1440x1000 light
+  [phone] › reference-composition.spec.js:99:3 › actual reference diagnostics 1440x1000 dark
+  [phone] › reference-ux.spec.js:76:25 › reference geometry and one primary action: read-bits
+  [phone] › reference-ux.spec.js:76:25 › reference geometry and one primary action: hello-world
+  [phone] › reference-ux.spec.js:76:25 › reference geometry and one primary action: add-inside-processor
+  [phone] › reference-ux.spec.js:76:25 › reference geometry and one primary action: one-pattern-two-readings
+  [phone] › reference-ux.spec.js:99:1 › 2.1 visible Run to result builds current source, clears stale readings, and rejects missing checkpoint
+  [phone] › reference-ux.spec.js:163:1 › phone Hello World actual output and ADD/signed instruction loop use the adjacent action
+  [phone] › reference-ux.spec.js:298:3 › direct edited reference actions 360x800 light
+  [phone] › reference-ux.spec.js:298:3 › direct edited reference actions 360x800 dark
+  [phone] › reference-ux.spec.js:298:3 › direct edited reference actions 768x1024 light
+  [phone] › reference-ux.spec.js:298:3 › direct edited reference actions 768x1024 dark
+  [phone] › reference-ux.spec.js:298:3 › direct edited reference actions 1024x900 light
+  [phone] › reference-ux.spec.js:298:3 › direct edited reference actions 1024x900 dark
+  [phone] › reference-ux.spec.js:298:3 › direct edited reference actions 1440x1000 light
+  [phone] › reference-ux.spec.js:298:3 › direct edited reference actions 1440x1000 dark
+  [phone] › reference-ux.spec.js:375:1 › 2.1 exercise uses the same real action for wrong, repaired and fresh cases
+  [phone] › reference-ux.spec.js:426:1 › signed immediate result tracks actual edited steps and clears on stale or unchanged state
+  [phone] › shared-course.spec.js:37:1 › built header preserves System preference and follows the rendered device theme
+  [phone] › shared-course.spec.js:62:1 › runner settings close preserves focus already moved to the editor
+  [phone] › shared-course.spec.js:88:1 › header tools, explicit runner preparation, saved work and complete fresh-tab offline execution
+  [phone] › shared-course.spec.js:206:1 › common Hello World reuses prepared tools, runs edited source and restores its observed output
+  [phone] › shared-course.spec.js:233:1 › first save before any run supports a cold unvisited lesson with the host unreachable
+  [phone] › source-folding.spec.js:85:1 › fresh learner steps real instructions with advanced tools closed
+  [phone] › source-folding.spec.js:119:1 › folding keeps the complete source, ELF, breakpoints and actual paused checkpoint
+  [phone] › source-folding.spec.js:239:1 › view changes during runner preparation and execution preserve the genuine run
+  [phone] › source-folding.spec.js:276:1 › offline release opens the unvisited lesson and steps the complete folded source
+  [phone] › source-instructions.spec.js:37:1 › source-to-machine follows real mapped instructions, exports and rebuilds
+  [phone] › source-instructions.spec.js:139:1 › edits during runner preparation cannot leave an old instruction listing
+  [phone] › tool-context.spec.js:11:1 › execution context names the interval and opens real supplied sections
+  [phone] › tool-context.spec.js:30:1 › helper execution offers a named PC recovery without changing scope automatically
+  [phone] › tool-context.spec.js:61:1 › compact observations stay visible while tools change and source edits are explicit
+  [phone] › tool-context.spec.js:91:1 › calculator keeps the same retained bits across readings and exposes actual width consequences
+  [phone] › tool-context.spec.js:122:1 › All instructions retain project and supplied source identities
+  [phone] › tool-context.spec.js:142:1 › complete-program guide opens independent worked and fresh projects with real breakpoint observations
+  [phone] › tool-context.spec.js:178:39 › native fullscreen opens the guide outside the workspace and preserves the paused machine
+  [phone] › tool-context.spec.js:178:39 › modal fullscreen opens the guide outside the workspace and preserves the paused machine
+  [phone] › tool-context.spec.js:201:1 › the observation strip labels high-bit readings without advancing the CPU
+  [phone] › tool-context.spec.js:222:1 › raw programs without a pause request debugging and never imply exit registers
+  [phone] › transfer-guide.spec.js:17:3 › directional guide keeps lesson work while its real caller runs in a new project in light
+  [phone] › transfer-guide.spec.js:17:3 › directional guide keeps lesson work while its real caller runs in a new project in dark
+  [phone] › unified-workspace.spec.js:5:1 › custom lesson setup explains its project copy and preserves unapplied fields and saved projects
+  [phone] › unified-workspace.spec.js:50:1 › one editor retains lesson drafts and exercise case when projects use real C and assembly builds
+  [phone] › unified-workspace.spec.js:105:1 › all advanced views share the editor; original and edited memory results come from execution
+  [phone] › update-course.spec.js:73:1 › two-window update preserves real results and independent drafts, vetoes failed saving, and runs offline after restart
+  [phone] › update-course.spec.js:147:1 › missing runtime has persistent recovery, retains source and restores keyboard focus
+  [phone] › workbench-guide.spec.js:9:1 › the optional guide is readable and uses the actual addition source without changing progress
+  [phone] › workbench-guide.spec.js:91:1 › guide entry links work and help opens a new tab without disturbing a paused example
+  [phone] › workbench.spec.js:7:1 › Hello World can undo restoring the starter after reload
+  [phone] › workbench.spec.js:26:1 › real build, edited output, diagnostics, draft and recovery
+  [phone] › workbench.spec.js:72:1 › loop can be stopped, edits remain tied to their build, and layout fits
+  [phone] › workbench.spec.js:103:1 › CPU traps are reported and unavailable storage keeps editing usable
+  [phone] › workbench.spec.js:130:1 › asset failure preserves the earlier genuine result and edited source, then retries
+  [phone] › workspace-fallback.spec.js:4:1 › the modal workspace fallback returns to the lesson and complete program
+  [phone] › workspace-identity.spec.js:5:3 › lesson and project identity survives native fullscreen
+  [phone] › workspace-identity.spec.js:5:3 › lesson and project identity survives modal fullscreen
+  [phone] › workspace-identity.spec.js:43:1 › sticky project identity follows names and origins without changing source
+  [phone] › workspace-layout.spec.js:9:1 › the editor fits drafts, restores and activity changes without losing code
+  [phone] › workspace-layout.spec.js:77:1 › resizing keeps breakpoint rows aligned and help opens the complete program
+  [phone] › workspace-layout.spec.js:146:1 › expanding a paused editor preserves the machine, breakpoint and source
+  [phone] › xv6-checkpoint.spec.js:8:1 › restores the real xv6 checkpoint for successive edited programs
+  [phone] › xv6-checkpoint.spec.js:23:1 › missing snapshot falls back to real cold boot, not a fabricated result
+  [phone] › xv6-checkpoint.spec.js:35:1 › course debugger restores the checkpoint and steps actual instructions
+Total: 874 tests in 86 files
