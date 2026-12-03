@@ -74,12 +74,12 @@ source and optional existing Tools still accessible. Initial Tools
 state observed true; local independent composition review remains
 required, no wider pattern propagation.
 
-All actual screenshots, 16 initial + 16 Run and two offline, are
-retained in the isolated tmpfs directory
-`/dev/shm/chapter10-pair-captures/`; raw geometry and result logs
-are retained here in git. The workspace overlay is full: preserve
-that screenshot directory when moving evidence to the final candidate,
-do not duplicate expensive unchanged tests.
+All 34 actual screenshots (16 initial + 16 Run and two offline)
+are durably retained in [screenshots](../review-evidence/chapter10-hartpair-local/screenshots/),
+with exact [SHA-256 checksums](../review-evidence/chapter10-hartpair-local/screenshots/SHA256SUMS)
+and verified viewport dimensions. Raw geometry and result logs are
+retained beside them. Delivery-only evidence commit; no new execution,
+product change or duplicate expensive tests.
 
 Targeted Node 7/7 and exact packaged browser worker 3/3 (actual
 selected HartPair values/peer identity; existing typed build-only
@@ -87,7 +87,7 @@ and selected one-hart UART; existing VI actual explicit shared worker).
 Native browser inventory 846→848 identities, all prior retained.
 After opt-in evidence regenerate default: `node tools/build-course.js`
 99 lessons / 18 modules, no Chapter X routes; generated site byte-identical
-to default candidate. No hosted CI for this local head.
+to default candidate. No hosted CI was run during local reference preparation; the retained evidence is scoped to the exact product above.
 
 Reproduce local reference:
 `BASE_URL=http://127.0.0.1:4671 ARTIFACTS=/tmp/hartpair node tools/check-hartpair-reference-browser.mjs`
