@@ -1,0 +1,62 @@
+{
+  "id": "branch-prediction-model",
+  "module": "chapter-7",
+  "title": "Branch prediction model",
+  "summary": "Step one-bit and two-bit predictors through a bounded outcome string.",
+  "kind": "conceptual-model",
+  "before": [
+    "A predictor guesses a branch outcome before the actual outcome is known. A one-bit predictor remembers the last outcome; a two-bit saturating counter needs repeated evidence to reverse its prediction. These are teaching models, not the browser CPU's predictor."
+  ],
+  "model": {
+    "title": "Conceptual model — not measured CPU timing",
+    "type": "branch-prediction",
+    "assumptions": [
+      "T/N string length 0..24. One-bit initial N. Two-bit initial strongly N=0; states 0/1 predict N, 2/3 predict T; saturating increment on T/decrement on N.",
+      "Show prediction before outcome, actual, hit/miss, next state, cumulative misses. Empty accuracy undefined."
+    ],
+    "worked": {
+      "outcomes": "TTTNTTTNTTTN",
+      "misses": [
+        6,
+        5
+      ]
+    },
+    "caseColumns": [
+      "Outcome string",
+      "One bit misses",
+      "Two bit misses"
+    ],
+    "cases": [
+      [
+        "TNTNTNTN",
+        8,
+        4
+      ],
+      [
+        "NNNN",
+        0,
+        0
+      ],
+      [
+        "TTTT",
+        1,
+        2
+      ],
+      [
+        "TTN",
+        2,
+        3
+      ],
+      [
+        "",
+        0,
+        0
+      ]
+    ]
+  },
+  "experiment": {
+    "task": "Enter a repeating pattern; predict which initial cold-state predictor improves or worsens, reset and step.",
+    "hint": "A miss updates state only after the outcome."
+  },
+  "integrationGate": "Pure conceptual model, no fake editor or CPU run; local 7.2/7.7 novel reference gates."
+}

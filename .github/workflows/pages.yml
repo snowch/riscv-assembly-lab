@@ -119,6 +119,8 @@ jobs:
         run: node tests/fixtures/chapter5-qemu.mjs
       - name: Verify independent IV and V objective follow-up fixtures
         run: python3 tests/fixtures/iv-v-objective-followups-qemu.py
+      - name: Verify independent Chapter VII functional trace fixtures
+        run: node tests/fixtures/chapter7-qemu.mjs
   corpus:
     name: Complete lesson and challenge corpus
     runs-on: ubuntu-24.04
