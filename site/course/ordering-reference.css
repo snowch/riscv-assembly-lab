@@ -1,0 +1,47 @@
+/* Copyright © 2026 Christopher Snow. Chapter X pure conceptual controls. */
+.ordering-model { max-width:42rem; }
+.ordering-inputs,.ordering-checks,.ordering-reads,.ordering-actions {display:flex;gap:.35rem;flex-wrap:wrap;margin:.35rem 0;align-items:center;}
+.ordering-inputs label,.ordering-observer {display:flex;gap:.35rem;align-items:center;}
+.ordering-inputs select,.ordering-observer select,.ordering-actions button,.ordering-reads button {min-height:44px;}
+.ordering-checks label {display:flex;align-items:center;gap:.3rem;min-height:44px;}
+.ordering-checks input {width:1.15rem;height:1.15rem;}
+.ordering-reads button,.ordering-actions button {padding:.25rem .45rem;}
+.ordering-reads .ordering-actions {margin:0;}
+.ordering-table {width:100%;table-layout:fixed;border-collapse:collapse;margin:.35rem 0;}
+.ordering-table caption {text-align:left;font-weight:600;padding:0 0 .15rem;}
+.ordering-table th,.ordering-table td {padding:.25rem .35rem;border-bottom:1px solid var(--border);text-align:left;overflow-wrap:anywhere;}
+.ordering-table .ordering-forbidden {font-weight:700;}
+.ordering-writes th:first-child {width:2rem;}
+.ordering-relations dt {font-weight:600;}
+.ordering-relations dd {margin:0 0 .3rem;}
+.ordering-model #ordering-status {border-inline-start:3px solid var(--accent);padding-inline-start:.5rem;min-height:2.2rem;margin:.35rem 0;font-weight:600;}
+.ordering-model #coherence-timeline {max-height:12rem;overflow:auto;}
+.ordering-lesson .ordering-limit {max-width:68ch;margin:.2rem 0;}
+@media(max-width:480px){
+ .ordering-model {margin:.4rem 0;}
+ .ordering-inputs {display:grid;grid-template-columns:1fr 1fr;}
+ .ordering-inputs label {display:grid;gap:.1rem;min-width:0;}
+ .ordering-inputs select {min-width:0;width:100%;}
+ .ordering-checks label {flex:1 1 45%;line-height:1.2;}
+ .ordering-reads {gap:.25rem;}
+ .ordering-reads button {flex:1 1 auto;}
+}
+
+.ordering-model,.ordering-lesson .ordering-limit {line-height:1.4;}
+.ordering-model .ordering-table {line-height:1.25;margin:.15rem 0;}
+.ordering-observer select {max-width:none;}
+.ordering-model .ordering-observer {max-width:fit-content;margin-block:.3rem;}
+.ordering-model .ordering-reads {display:flex;}
+.ordering-model #ordering-status {min-height:0;}
+.ordering-table tbody td,.ordering-table tbody th {padding:.2rem .3rem;}
+.ordering-model .ordering-inputs {margin:.25rem 0;}
+
+.ordering-inputs select{max-width:none;font-size:1rem;}
+.ordering-observer-row {display:flex;gap:.35rem;flex-wrap:wrap;align-items:center;}
+.ordering-observer-row .ordering-actions,.ordering-model .ordering-observer {margin:0;}
+.ordering-model input:focus-visible {outline:3px solid var(--accent);outline-offset:3px;}
+@media(max-width:480px){
+ .ordering-model{padding:6px;}
+ .ordering-model #ordering-status{margin:2px 0;}
+ .ordering-model .ordering-table caption{padding-bottom:0;}
+}

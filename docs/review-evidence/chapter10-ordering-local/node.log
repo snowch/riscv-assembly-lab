@@ -1,0 +1,24 @@
+✔ the canonical course catalogue contains ordered Chapters I, II, III, IV, V, VI and every still-active legacy lesson (80.041383ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (71.3355ms)
+✔ two-harts-shared-word explicit authored scope and complete projects (88.412138ms)
+✔ reservation-retry explicit authored scope and complete projects (82.778081ms)
+✔ atomic-add explicit authored scope and complete projects (32.413787ms)
+✔ lock-acquire-release explicit authored scope and complete projects (19.67494ms)
+✔ rvwmo-message-passing explicit authored scope and complete projects (6.450368ms)
+✔ coherence-consistency explicit authored scope and complete projects (0.594498ms)
+✔ fence-i-local explicit authored scope and complete projects (22.641282ms)
+✔ shared-counter-repair explicit authored scope and complete projects (71.019318ms)
+✔ 10.1 conceptual serial and lost-update sequences, signed/wrap and reset/back (1.538443ms)
+✔ 10.2–10.4 expected modular accounting, not actual atomic behavior (0.276579ms)
+✔ 10.5 explicitly simplified message-passing allowed sets, fresh values (0.197452ms)
+✔ 10.6 simplified per-location coherence, no imposed cross-address ordering (0.199805ms)
+✔ 10.5 production model agrees with authored outcomes for both fence choices, all fresh data and reversed stores (4.521298ms)
+✔ 10.6 production model tracks per-address writes independently for both observers (0.788895ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 513.125904
