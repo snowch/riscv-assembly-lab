@@ -3,6 +3,7 @@ import { buildProgram } from "../build.js";
 import { compileObject } from "./compiler.js";
 import { makeProgram } from "./model.js";
 import { readElf } from "./elf.js";
+import { linkedProcess } from "./process-observation.js";
 import { linkedEcallWrite } from "./ecall-write-observation.js";
 import { linkedElfStack } from "./elf-stack-observation.js";
 import { linkedAsciiOutput } from "./ascii-output.js";
@@ -49,10 +50,12 @@ export async function buildLesson(
   const asciiOutputBinding=linkedAsciiOutput(lesson,elf,segments);
   const elfStackBinding=linkedElfStack(lesson,elf,segments);
   const ecallWriteBinding=linkedEcallWrite(lesson,elf);
+  const processBinding=linkedProcess(lesson,elf);
   return {
     ...(asciiOutputBinding?{asciiOutputBinding}:{}),
     ...(elfStackBinding?{elfStackBinding}:{}),
     ...(ecallWriteBinding?{ecallWriteBinding}:{}),
+    ...(processBinding?{processBinding}:{}),
     park,
     ...built,
     diagnostics: [...compilerDiagnostics, built.diagnostics]

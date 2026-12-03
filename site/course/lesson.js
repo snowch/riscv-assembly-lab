@@ -1,3 +1,4 @@
+import { mountProcess } from "./process-observation.js";
 import { mountEcallWrite } from "./ecall-write-observation.js";
 import { mountElfStack } from "./elf-stack-observation.js";
 import { mountAsciiOutput } from "./ascii-output.js";
@@ -56,6 +57,7 @@ const programStructure = lesson.id === "program-structure";
 const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
 const branchObserver = lesson.branchReference ? mountBranchReference(document.getElementById("number-observation"), lesson) : null;
 const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
+const processObserver=lesson.processReference?mountProcess():null;
 const ecallWriteObserver=lesson.ecallWriteReference?mountEcallWrite():null;
 const elfStackObserver=lesson.elfStackReference?mountElfStack():null;
 const asciiObserver=lesson.asciiReference?mountAsciiOutput():null;
@@ -71,7 +73,8 @@ const controller = createWorkbench(lesson, {
     if (instructionLesson) renderSourceInstructions(view, lesson.id);
     if (programStructure) renderProgramStructure(view);
     renderAdd?.(view);
-    if(ecallWriteObserver)ecallWriteObserver(view);
+    if(processObserver)processObserver(view);
+    else if(ecallWriteObserver)ecallWriteObserver(view);
     else if(elfStackObserver)elfStackObserver(view);
     else if(asciiObserver)asciiObserver(view);
     else if (branchObserver) branchObserver(view);
@@ -91,5 +94,5 @@ layout.bindWorkspaceClose(controller.closeWorkspace);
 manager = mountProjects(projectConfig, { layout, controller, lesson });
 
 if (lesson.module === "debugging") layout.select("debugger");
-else if (requiredMemory&&!lesson.asciiReference&&!lesson.elfStackReference&&!lesson.ecallWriteReference) layout.select("memory");
-if(lesson.asciiReference||lesson.elfStackReference||lesson.ecallWriteReference)layout.setToolsOpen(false);
+else if (requiredMemory&&!lesson.asciiReference&&!lesson.elfStackReference&&!lesson.ecallWriteReference&&!lesson.processReference) layout.select("memory");
+if(lesson.asciiReference||lesson.elfStackReference||lesson.ecallWriteReference||lesson.processReference)layout.setToolsOpen(false);
