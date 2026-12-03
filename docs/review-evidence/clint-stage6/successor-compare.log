@@ -1,0 +1,11 @@
+Actual source patch: 27/27 identical files after applying; 24/27 untouched; only REBUILD.md, src/cpu.rs, src/device/clint.rs
+fa9e3096d2c61982ba2af323acc3a6cd61a6773ffe637f0b082e58a7d46fb3b8 riscv-rust-fp-direct-observation-source.tar.gz
+2b94116b7654d189f18a00fd0067f73691cb5a3929a05607220a039a67724572 riscv-rust-clint-pending-source.tar.gz
+3a72e1e935b899ad7b81ffb2043ec11376a7aee2edfc8a48a6aebdc31a29c762 riscv-rust-clint-pending.patch
+Lifecycle 36/36 PCs and 1188 raw values identical; actual schedules differ (switches/yields/timer-delta): 26 26 4
+Independent recorded system QEMU 36 PCs / 1188 raw values match stage6 directly.
+Direct Node 5/5 complete positive snapshots, 165 raw register/FCSR values, exactly identical.
+Direct browser 21/21 positive snapshots, 693 raw register/FCSR values; solely fresh runId differs.
+LP64D 8/8 positive cases: raw rows, actual guest return, saved fs0 all match; separately linked ELF SHA differs in 4 cases.
+Prior FP proof paths identical to #102; stage6 artifacts/worker unchanged from #116 predecessor.
+Independently retained #112/#123 exact proof files: 18/18 byte-identical.

@@ -1,0 +1,14 @@
+Tue Dec  1 02:15:57 UTC 2026
+Runtime head (prior exact #102):
+9af692b184299e55da44a101d37aabe0915d1fa8
+v24.22.3
+qemu-riscv64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+b05d156b7fb0764c9777fc17761ebe6a5717217ac486cb15400a1c87ad40031e  site/vendor/runtime/riscv_emu_rust_wasm_bg.wasm
+cb5c63016a15667dab4307b9bff991bf6af43e1758db67789f08af411d6622f0  site/images/boot-checkpoint.bin
+cf98e7aa45bf8f13eb1c039673266f7eb01ced1812e92fe1db9ad585f6924132  site/images/boot-checkpoint.json
+6e2a7ee80b51ffbeecb08d0d5f75ab5d19270c134c2a6e9201d30d5a0bef7dcd  tests/fixtures/runtime-fp-lesson-ops/arithmetic.s
+10699bb4c466678e2651078a51b4f2d08fee20f4187e9c7a9f75bfc4286505ee  tests/fixtures/runtime-fp-lesson-ops/calibration.s
+9bb10de5291febcbca1d50b5b4dc1d788a3477322b583a02e7ab2859973b17d2  tests/fixtures/runtime-fp-lesson-ops/call.s
+93022c45747087d5882d60a59f0ea78554417c1395282bfe89c33fcf308ec02e  tests/fixtures/runtime-fp-lesson-ops/context-probe.s
+86574875c43d64e9ecf5fccaaff948f62999152980978bbacc3c738677de2600  tests/fixtures/runtime-fp-lesson-ops/scalar.s
+ca71aa9b2a4a730c5320761c29fb194956ad53248926e4cb4d4489e1d036a0bb  tests/fixtures/runtime-fp-lesson-ops/transfers.s

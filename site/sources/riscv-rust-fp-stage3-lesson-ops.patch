@@ -1,0 +1,369 @@
+--- a/src/cpu.rs
++++ b/src/cpu.rs
+@@ -67,6 +67,83 @@
+ 	result
+ }
+ 
++// Exact comparison of scaled positive integer significands. In the S/D
++// multiplication paths the largest significand product occupies 106 bits.
++fn compare_scaled(a: u128, ae: i32, b: u128, be: i32) -> std::cmp::Ordering {
++	let ab = 128 - a.leading_zeros() as i32;
++	let bb = 128 - b.leading_zeros() as i32;
++	match (ab + ae).cmp(&(bb + be)) {
++		std::cmp::Ordering::Equal => {
++			if ab < bb { (a << (bb-ab)).cmp(&b) }
++			else { a.cmp(&(b << (ab-bb))) }
++		},
++		other => other,
++	}
++}
++
++// Like the scoped division adapter, account for APFloat's directed-overflow
++// saturation and full-precision tininess at the final min-normal encoding.
++fn riscv_mul<T: Float>(a: T, b: T, round: Round) -> StatusAnd<T> {
++	let mut result = a.mul_r(b, round);
++	if result.status == Status::INEXACT && a.is_finite_non_zero() && b.is_finite_non_zero() {
++		let a = a.abs(); let b = b.abs();
++		let ae = a.ilogb(); let be = b.ilogb();
++		let width = T::PRECISION as i32 - 1;
++		let a_sig = a.scalbn(width-ae).to_u128(T::PRECISION+1).value;
++		let b_sig = b.scalbn(width-be).to_u128(T::PRECISION+1).value;
++		let product = a_sig * b_sig;
++		let exponent = ae + be - 2*width;
++		if result.value.abs().bitwise_eq(T::largest())
++			&& compare_scaled(product, exponent, 1, T::MAX_EXP+1) != std::cmp::Ordering::Less {
++			result.status |= Status::OVERFLOW;
++		}
++		if result.value.abs().bitwise_eq(T::smallest_normalized()) {
++			let magnitude_round = if result.value.is_negative() { -round } else { round };
++			let boundary = match magnitude_round {
++				Round::TowardPositive => Some((T::PRECISION,true)),
++				Round::NearestTiesToEven | Round::NearestTiesToAway => Some((T::PRECISION+1,false)),
++				_ => None,
++			};
++			if let Some((bits,inclusive)) = boundary {
++				let cmp = compare_scaled(product,exponent,(1u128<<bits)-1,T::MIN_EXP-bits as i32);
++				if cmp == std::cmp::Ordering::Less || (inclusive && cmp == std::cmp::Ordering::Equal) {
++					result.status |= Status::UNDERFLOW;
++				}
++			}
++		}
++	}
++	result
++}
++
++// RISC-V FCVT.W saturates all NaNs to signed max, unlike APFloat's
++// default NaN integer result. Other invalid results saturate by sign.
++fn riscv_fcvt_w<T: Float>(value: T, round: Round) -> StatusAnd<i64> {
++	if value.is_nan() { return Status::INVALID_OP.and(i32::MAX as i64); }
++	let mut exact = false;
++	let result = value.to_i128_r(32, round, &mut exact);
++	if result.status.contains(Status::INVALID_OP) {
++		Status::INVALID_OP.and(if value.is_negative() { i32::MIN as i64 } else { i32::MAX as i64 })
++	} else { result.map(|v| v as i32 as i64) }
++}
++
++// kind: 0=LE, 1=LT, 2=EQ. Only equality is a quiet comparison.
++fn riscv_compare<T: Float>(a: T, b: T, kind: u32) -> StatusAnd<i64> {
++	if a.is_nan() || b.is_nan() {
++		let invalid = kind != 2 || a.is_signaling() || b.is_signaling();
++		return (if invalid { Status::INVALID_OP } else { Status::OK }).and(0);
++	}
++	Status::OK.and(match kind { 0 => (a <= b) as i64, 1 => (a < b) as i64, 2 => (a == b) as i64, _ => unreachable!() })
++}
++
++fn riscv_class<T: Float>(a: T) -> i64 {
++	let bit = if a.is_nan() { if a.is_signaling() {8} else {9} }
++	else if a.is_infinite() { if a.is_negative() {0} else {7} }
++	else if a.is_zero() { if a.is_negative() {3} else {4} }
++	else if a.is_denormal() { if a.is_negative() {2} else {5} }
++	else { if a.is_negative() {1} else {6} };
++	1 << bit
++}
++
+ 
+ const CSR_CAPACITY: usize = 4096;
+ 
+@@ -1771,7 +1848,7 @@
+ 	}
+ }
+ 
+-const INSTRUCTION_NUM: usize = 118;
++const INSTRUCTION_NUM: usize = 126;
+ 
+ // @TODO: Reorder in often used order as 
+ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+@@ -2442,8 +2519,24 @@
+ 		name: "FCVT.W.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			// Is this implementation correct?
+-			cpu.x[f.rd] = f64::from_bits(cpu.f[f.rs1]) as u32 as i32 as i64;
++			let round = cpu.fp_round(word)?;
++			let result = riscv_fcvt_w(Double::from_bits(cpu.f[f.rs1] as u128), round);
++			cpu.x[f.rd] = result.value;
++			cpu.accrue_fp_flags(result.status);
++			Ok(())
++		},
++		disassemble: dump_format_r
++	},
++	Instruction {
++		mask: 0xfff0007f,
++		data: 0xc0000053,
++		name: "FCVT.W.S",
++		operation: |cpu, word, _address| {
++			let f = parse_format_r(word);
++			let round = cpu.fp_round(word)?;
++			let result = riscv_fcvt_w(Single::from_bits(narrow32(cpu.f[f.rs1]) as u128), round);
++			cpu.x[f.rd] = result.value;
++			cpu.accrue_fp_flags(result.status);
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2502,13 +2595,25 @@
+ 		name: "FEQ.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			cpu.x[f.rd] = match f64::from_bits(cpu.f[f.rs1]) == f64::from_bits(cpu.f[f.rs2]) {
+-				true => 1,
+-				false => 0
+-			};
++			let result = riscv_compare(Double::from_bits(cpu.f[f.rs1] as u128), Double::from_bits(cpu.f[f.rs2] as u128), 2);
++			cpu.x[f.rd] = result.value;
++			cpu.accrue_fp_flags(result.status);
+ 			Ok(())
+ 		},
+-		disassemble: dump_empty
++		disassemble: dump_format_r
++	},
++	Instruction {
++		mask: 0xfe00707f,
++		data: 0xa0002053,
++		name: "FEQ.S",
++		operation: |cpu, word, _address| {
++			let f = parse_format_r(word);
++			let result = riscv_compare(Single::from_bits(narrow32(cpu.f[f.rs1]) as u128), Single::from_bits(narrow32(cpu.f[f.rs2]) as u128), 2);
++			cpu.x[f.rd] = result.value;
++			cpu.accrue_fp_flags(result.status);
++			Ok(())
++		},
++		disassemble: dump_format_r
+ 	},
+ 	Instruction {
+ 		mask: 0x0000707f,
+@@ -2530,10 +2635,22 @@
+ 		name: "FLE.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			cpu.x[f.rd] = match f64::from_bits(cpu.f[f.rs1]) <= f64::from_bits(cpu.f[f.rs2]) {
+-				true => 1,
+-				false => 0
+-			};
++			let result = riscv_compare(Double::from_bits(cpu.f[f.rs1] as u128), Double::from_bits(cpu.f[f.rs2] as u128), 0);
++			cpu.x[f.rd] = result.value;
++			cpu.accrue_fp_flags(result.status);
++			Ok(())
++		},
++		disassemble: dump_format_r
++	},
++	Instruction {
++		mask: 0xfe00707f,
++		data: 0xa0000053,
++		name: "FLE.S",
++		operation: |cpu, word, _address| {
++			let f = parse_format_r(word);
++			let result = riscv_compare(Single::from_bits(narrow32(cpu.f[f.rs1]) as u128), Single::from_bits(narrow32(cpu.f[f.rs2]) as u128), 0);
++			cpu.x[f.rd] = result.value;
++			cpu.accrue_fp_flags(result.status);
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2544,10 +2661,22 @@
+ 		name: "FLT.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
+-			cpu.x[f.rd] = match f64::from_bits(cpu.f[f.rs1]) < f64::from_bits(cpu.f[f.rs2]) {
+-				true => 1,
+-				false => 0
+-			};
++			let result = riscv_compare(Double::from_bits(cpu.f[f.rs1] as u128), Double::from_bits(cpu.f[f.rs2] as u128), 1);
++			cpu.x[f.rd] = result.value;
++			cpu.accrue_fp_flags(result.status);
++			Ok(())
++		},
++		disassemble: dump_format_r
++	},
++	Instruction {
++		mask: 0xfe00707f,
++		data: 0xa0001053,
++		name: "FLT.S",
++		operation: |cpu, word, _address| {
++			let f = parse_format_r(word);
++			let result = riscv_compare(Single::from_bits(narrow32(cpu.f[f.rs1]) as u128), Single::from_bits(narrow32(cpu.f[f.rs2]) as u128), 1);
++			cpu.x[f.rd] = result.value;
++			cpu.accrue_fp_flags(result.status);
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -2571,9 +2700,25 @@
+ 		data: 0x02000043,
+ 		name: "FMADD.D",
+ 		operation: |cpu, word, _address| {
+-			// @TODO: Update fcsr if needed?
+ 			let f = parse_format_r2(word);
+-			cpu.f[f.rd] = (f64::from_bits(cpu.f[f.rs1]) * f64::from_bits(cpu.f[f.rs2]) + f64::from_bits(cpu.f[f.rs3])).to_bits();
++			let round = cpu.fp_round(word)?;
++			let result = Double::from_bits(cpu.f[f.rs1] as u128).mul_add_r(Double::from_bits(cpu.f[f.rs2] as u128), Double::from_bits(cpu.f[f.rs3] as u128), round);
++			cpu.f[f.rd] = canonical64(result.value);
++			cpu.accrue_fp_flags(result.status);
++			Ok(())
++		},
++		disassemble: dump_format_r2
++	},
++	Instruction {
++		mask: 0x0600007f,
++		data: 0x00000043,
++		name: "FMADD.S",
++		operation: |cpu, word, _address| {
++			let f = parse_format_r2(word);
++			let round = cpu.fp_round(word)?;
++			let result = Single::from_bits(narrow32(cpu.f[f.rs1]) as u128).mul_add_r(Single::from_bits(narrow32(cpu.f[f.rs2]) as u128), Single::from_bits(narrow32(cpu.f[f.rs3]) as u128), round);
++			cpu.f[f.rd] = boxed32(canonical32(result.value));
++			cpu.accrue_fp_flags(result.status);
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r2
+@@ -2583,9 +2728,47 @@
+ 		data: 0x12000053,
+ 		name: "FMUL.D",
+ 		operation: |cpu, word, _address| {
+-			// @TODO: Update fcsr if needed?
+ 			let f = parse_format_r(word);
+-			cpu.f[f.rd] = (f64::from_bits(cpu.f[f.rs1]) * f64::from_bits(cpu.f[f.rs2])).to_bits();
++			let round = cpu.fp_round(word)?;
++			let result = riscv_mul(Double::from_bits(cpu.f[f.rs1] as u128), Double::from_bits(cpu.f[f.rs2] as u128), round);
++			cpu.f[f.rd] = canonical64(result.value);
++			cpu.accrue_fp_flags(result.status);
++			Ok(())
++		},
++		disassemble: dump_format_r
++	},
++	Instruction {
++		mask: 0xfe00007f,
++		data: 0x10000053,
++		name: "FMUL.S",
++		operation: |cpu, word, _address| {
++			let f = parse_format_r(word);
++			let round = cpu.fp_round(word)?;
++			let result = riscv_mul(Single::from_bits(narrow32(cpu.f[f.rs1]) as u128), Single::from_bits(narrow32(cpu.f[f.rs2]) as u128), round);
++			cpu.f[f.rd] = boxed32(canonical32(result.value));
++			cpu.accrue_fp_flags(result.status);
++			Ok(())
++		},
++		disassemble: dump_format_r
++	},
++	Instruction {
++		mask: 0xfff0707f,
++		data: 0xe2001053,
++		name: "FCLASS.D",
++		operation: |cpu, word, _address| {
++			let f = parse_format_r(word);
++			cpu.x[f.rd] = riscv_class(Double::from_bits(cpu.f[f.rs1] as u128));
++			Ok(())
++		},
++		disassemble: dump_format_r
++	},
++	Instruction {
++		mask: 0xfff0707f,
++		data: 0xe0001053,
++		name: "FCLASS.S",
++		operation: |cpu, word, _address| {
++			let f = parse_format_r(word);
++			cpu.x[f.rd] = riscv_class(Single::from_bits(narrow32(cpu.f[f.rs1]) as u128));
+ 			Ok(())
+ 		},
+ 		disassemble: dump_format_r
+@@ -3939,6 +4122,64 @@
+ 		}
+ 	}
+ 
++
++	#[test]
++	fn fp_lesson_mul_fused_and_flags() {
++		for &(single,a,b,c,one,fused,max,two,inf) in &[
++			(false,0x3ff0000000000001u64,0x3feffffffffffffeu64,0xbff0000000000000u64,0x3ff0000000000000u64,0xb970000000000000u64,0x7fefffffffffffffu64,0x4000000000000000u64,0x7ff0000000000000u64),
++			(true,0x3f800001,0x3f7ffffe,0xbf800000,0x3f800000,0xa8800000,0x7f7fffff,0x40000000,0x7f800000),
++		] {
++			let enc=|x| if single {boxed32(x as u32)} else {x};
++			let mut cpu=create_cpu();cpu.get_mut_mmu().init_memory(4);
++			let fmt=if single {0} else {0x02000000};
++			cpu.f[0]=enc(a);cpu.f[1]=enc(b);cpu.f[2]=enc(c);
++			execute_test_word(&mut cpu,0x101001d3|fmt); // fmul f3,f0,f1
++			assert_eq!(enc(one),cpu.f[3]);assert_eq!(1,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++			execute_test_word(&mut cpu,0x002181d3|fmt); // fadd f3,f3,f2
++			assert_eq!(enc(0),cpu.f[3]);assert_eq!(1,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++			cpu.write_csr_raw(CSR_FFLAGS_ADDRESS,0);
++			execute_test_word(&mut cpu,0x101001c3|fmt); // fmadd f3,f0,f1,f2
++			assert_eq!(enc(fused),cpu.f[3]);assert_eq!(0,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++			cpu.f[0]=enc(max);cpu.f[1]=enc(two);
++			execute_test_word(&mut cpu,0x101011d3|fmt); // directed overflow to max
++			assert_eq!(enc(max),cpu.f[3]);assert_eq!(5,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++			cpu.write_csr_raw(CSR_FFLAGS_ADDRESS,0);
++			execute_test_word(&mut cpu,0x101001d3|fmt);
++			assert_eq!(enc(inf),cpu.f[3]);assert_eq!(5,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++		}
++	}
++
++	#[test]
++	fn fp_lesson_compare_convert_class() {
++		for &(single,zero_neg,one,twohalf,qnan,snan) in &[
++			(false,0x8000000000000000u64,0x3ff0000000000000u64,0x4004000000000000u64,0x7ff8000000000000u64,0x7ff0000000000001u64),
++			(true,0x80000000,0x3f800000,0x40200000,0x7fc00000,0x7f800001),
++		] {
++			let enc=|x| if single {boxed32(x as u32)} else {x};
++			let fmt=if single {0} else {0x02000000};
++			let mut cpu=create_cpu();cpu.get_mut_mmu().init_memory(4);
++			cpu.f[0]=enc(0);cpu.f[1]=enc(zero_neg);
++			execute_test_word(&mut cpu,0xa0102353|fmt); // feq x6,f0,f1
++			assert_eq!(1,cpu.x[6]);assert_eq!(0,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++			cpu.f[0]=enc(qnan);cpu.f[1]=enc(one);
++			execute_test_word(&mut cpu,0xa0102353|fmt);
++			assert_eq!(0,cpu.x[6]);assert_eq!(0,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++			execute_test_word(&mut cpu,0xa0101353|fmt);
++			assert_eq!(0,cpu.x[6]);assert_eq!(16,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++			cpu.write_csr_raw(CSR_FFLAGS_ADDRESS,0);cpu.f[0]=enc(snan);
++			execute_test_word(&mut cpu,0xe0001353|fmt); // fclass x6,f0
++			assert_eq!(256,cpu.x[6]);assert_eq!(0,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++			cpu.f[0]=enc(qnan);execute_test_word(&mut cpu,0xc0000353|fmt);
++			assert_eq!(i32::MAX as i64,cpu.x[6]);assert_eq!(16,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++			cpu.write_csr_raw(CSR_FFLAGS_ADDRESS,0);cpu.f[0]=enc(zero_neg|twohalf);
++			execute_test_word(&mut cpu,0xc0000353|fmt);
++			assert_eq!(-2,cpu.x[6]);assert_eq!(1,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++			cpu.write_csr_raw(CSR_FFLAGS_ADDRESS,0);
++			execute_test_word(&mut cpu,0xc0004353|fmt);
++			assert_eq!(-3,cpu.x[6]);assert_eq!(1,cpu.read_csr_raw(CSR_FFLAGS_ADDRESS));
++		}
++	}
++
+ 	#[test]
+ 	fn jalr_clears_bit_zero_and_preserves_link() {
+ 		// Actual 32-bit JALR instructions, with odd/even base, signed
+--- a/REBUILD.md
++++ b/REBUILD.md
+@@ -116,3 +116,16 @@
+ and wasm-bindgen 0.2.100 as above, then regenerate the genuine runtime-bound
+ boot checkpoint with `node tools/generate-boot-checkpoint.mjs` in the lab.
+ Do not choose either earlier WASM artifact or checkpoint instead.
++
++## Lesson FP operation stage 3 (#84/#97)
++
++Incremental patch relative to the combined #98 source archive. FMUL.S/D,
++FMADD.S/D, FCVT.W.S/D, FEQ/FLT/FLE.S/D, FCLASS.S/D use the existing
++raw representation and software rounding/status mechanisms. Scoped
++multiply boundary statuses use exact scaled significand products; signed
++word conversion saturates according to RISC-V and sign-extends. FMA
++uses APFloat's fused arithmetic. This does not qualify every instruction,
++FMA edge status, reserved trap, guest FP context, ABI or debugger API.
++The exact reviewed memory.rs remains unchanged. Lock/licenses and
++Rust 1.85.1/wasm-bindgen 0.2.100 are unchanged; regenerate the actual
++runtime-bound checkpoint as before.

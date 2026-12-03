@@ -2,7 +2,7 @@
 import { escape, icon } from "../site/course/html.js";
 
 export const chapterOneId = "chapter-1";
-export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], chapterThree = [], chapterFour = [], chapterFive = [], chapterSix = []) {
+export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], chapterThree = [], chapterFour = [], chapterFive = [], chapterSix = [], localChapterTwelve = []) {
   const groups = [
     {
       id: chapterOneId,
@@ -15,6 +15,7 @@ export function createCourseNavigation(opening, lessons, legacyModules, chapterT
     ...(chapterFour.length ? [{id:"chapter-4", title:"Chapter 4 — Memory", summary:"Follow addresses, data widths, arrays, strings and records in complete programs.", lessons:chapterFour.map(lesson=>({...lesson,unit:lesson.unit??"4.2"}))}] : []),
     ...(chapterFive.length ? [{id:"chapter-5",title:"Chapter 5 — Calls, stack and ABI",summary:"Call functions and link complete assembly and C projects.",lessons:chapterFive.map((lesson,index)=>({...lesson,unit:"5."+(index+1)}))}] : []),
     ...(chapterSix.length ? [{id:"chapter-6",title:"Chapter 6 — Assembly, linking and executable files",summary:"Build explicit projects and inspect actual objects and executables.",lessons:chapterSix.map((lesson,index)=>({...lesson,unit:"6."+(index+1)}))}] : []),
+    ...(localChapterTwelve.length ? [{id:"chapter-12",title:"Chapter 12 — Bare-metal boot and I/O (local reference)",summary:"Local approved-reference review only.",lessons:localChapterTwelve.map(lesson=>({...lesson,module:"chapter-12",unit:lesson.unit??"12.1"}))}] : []),
     ...legacyModules.filter(module => lessons.some(lesson => lesson.module === module.id)).map(module => ({
       ...module,
       legacy: true,

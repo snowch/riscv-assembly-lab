@@ -1,0 +1,11 @@
+✔ program structure uses approved unmodified full source and contiguous source regions (6.513911ms)
+✔ real ELF, compressed source mapping, memory bytes, write return and exit for all five prescribed cases (13594.81163ms)
+✔ actual xv6 write with invalid descriptor returns an error; getpid is not a write (4438.931651ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18341.405966

@@ -1,0 +1,12 @@
+✔ actual cold and restored xv6 preserve all 32 FPRs and fcsr through fork and wait (5571.882714ms)
+✔ program structure uses approved unmodified full source and contiguous source regions (4.02171ms)
+✔ real ELF, compressed source mapping, memory bytes, write return and exit for all five prescribed cases (12402.38813ms)
+✔ actual xv6 write with invalid descriptor returns an error; getpid is not a write (4728.164869ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22922.452107

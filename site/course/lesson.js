@@ -1,3 +1,5 @@
+import { mountTrapReference } from "./trap-reference.js";
+import { mountBaremetalReference } from "./baremetal-reference.js";
 import { mountProjectReference } from "./project-reference.js";
 import { mountCallStack } from "./call-stack-observation.js";
 import { mountChapterFour } from "./chapter4-observation.js";
@@ -63,7 +65,7 @@ const programStructure = lesson.id === "program-structure";
 const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
 const objectiveObserver=mountObjectiveFollowup(document.getElementById("number-observation"),lesson);
 const branchObserver = lesson.branchReference ? mountBranchReference(document.getElementById("number-observation"), lesson) : null;
-const projectObserver=lesson.projectReference?mountProjectReference(document.getElementById("number-observation"),lesson):null;
+const projectObserver=lesson.projectReference&&!lesson.baremetalReference?mountProjectReference(document.getElementById("number-observation"),lesson):null;
 const callStackObserver = lesson.callStackReference ? mountCallStack(document.getElementById("number-observation"),lesson) : null;
 const chapterFourObserver = lesson.chapterFourMemory ? mountChapterFour(document.getElementById("number-observation"),lesson) : null;
 const loadStoreObserver = lesson.memoryReference ? mountLoadStore(document.getElementById("number-observation"), lesson) : null;
@@ -71,6 +73,7 @@ const encodingObserver = lesson.encodingMode ? mountEncoding(document.getElement
 const loopDecodeObserver=lesson.loopTrace?mountLoopDecode(document.getElementById("number-observation"),lesson):null;
 const fetchObserver=lesson.fetchModel?mountFetchModel(document.getElementById("number-observation"),lesson):null;
 const pseudoObserver=lesson.inspectObject?mountPseudoLink(document.getElementById("number-observation"),lesson):null;
+const baremetalObserver=lesson.trapReference?mountTrapReference(document.getElementById("number-observation"),lesson):lesson.baremetalReference?mountBaremetalReference(document.getElementById("number-observation"),lesson):null;
 const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference && !lesson.callStackReference && !lesson.projectReference && !lesson.memoryReference && !lesson.encodingMode && !lesson.inspectObject && !lesson.fetchModel && !lesson.loopTrace ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
 const openingStep = lesson.referenceComposition && (machineLesson || instructionLesson || programStructure) ? createOpeningStepObserver(lesson.id) : null;
 const controller = createWorkbench(lesson, {
@@ -88,7 +91,8 @@ const controller = createWorkbench(lesson, {
     renderAdd?.(view);
     if(projectObserver){projectObserver(view);return;}
     if (objectiveObserver(view)) return;
-    if (loopDecodeObserver) loopDecodeObserver(view);
+    if (baremetalObserver) baremetalObserver(view);
+    else if (loopDecodeObserver) loopDecodeObserver(view);
     else if (fetchObserver) fetchObserver(view);
     else if (pseudoObserver) pseudoObserver(view);
     else if (encodingObserver) encodingObserver(view);
