@@ -73,12 +73,12 @@ export function createWorkbench(
   let session = null;
   const tabDrafts = new Map();
   const independentEditorStates = new Map();
-  const attemptKey = `riscv-assembly-lab:${independentProgramId}:attempted:v1`;
-  let independentAttempted = false;
-  if (initialContext.id === independentProgramId) {
+  const attemptKey = `riscv-assembly-lab:${initialContext.id}:attempted:v1`;
+  let independentAttempted = false,asciiRunRevision=0;
+  if(initialContext.id===independentProgramId||initialContext.asciiReference){
     try { independentAttempted = localStorage.getItem(attemptKey) === "1"; } catch {}
-    $("broken-sum-task").textContent = initialContext.debugTask;
   }
+  if(initialContext.id===independentProgramId)$("broken-sum-task").textContent=initialContext.debugTask;
   const isIndependent = () => curriculum && lesson.id === independentProgramId;
   const isChapterDraft = () => curriculum && Boolean(lesson.chapterDrafts);
   const supportsFolding = () => lesson.id === focusLessonId || (curriculum && lesson.foldSource);
@@ -166,7 +166,8 @@ export function createWorkbench(
       cases.textContent = draft?.cases ? "Fresh cases (input t0 → expected t2): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case." : "";
     }
     for (const button of document.querySelectorAll("[data-chapter-draft]"))
-      button.disabled = button.dataset.chapterDraft === activity;
+      button.disabled = button.dataset.chapterDraft === activity || (lesson.asciiReference&&button.dataset.chapterDraft==="reference"&&!independentAttempted);
+    if($("ascii-reference-availability"))$("ascii-reference-availability").hidden=independentAttempted;
   }
   function recordIndependentAttempt() {
     if (!isIndependent() || activity !== "explore" || independentAttempted || !builtSource?.trim()) return;
@@ -328,6 +329,7 @@ export function createWorkbench(
       state,
       lastStep,
       pauseId,
+      ...(lesson.asciiReference?{runRevision:asciiRunRevision}:{}),
       breakpoints: debuggerPanel.getBreakpoints(),
       effectiveBreakpoints: lesson.branchReference ? selectedBreakpoints() : undefined,
       observationWhen,
@@ -855,6 +857,10 @@ export function createWorkbench(
       const target=resultRun?linkedInstruction(builtInfo,lesson.chapterResultLabel??resultLabel):null;
       const atResult=Boolean(target&&BigInt(event.pc)===BigInt(target.address));
       if(atResult)resultReached=true;
+      if(lesson.asciiReference&&activity==="explore"&&!independentAttempted&&builtFingerprint===fingerprint()&&
+         event.state.asciiOutput?.runRevision===asciiRunRevision&&event.state.asciiOutput.pauseId===event.pauseId){
+        independentAttempted=true;try{localStorage.setItem(attemptKey,"1");}catch{}updateChapterDraft();
+      }
       if (event.complete) debugFinalState = event.state;
       showState(event.state, event.when);
       $("step-observations").hidden = false;
@@ -1011,6 +1017,7 @@ export function createWorkbench(
     test = fixture(),
   } = {}) {
     resultRun=requireResult;resultReached=false;resultRevealed=false;
+    if(lesson.asciiReference)asciiRunRevision++;
     previousRun = readingSnapshot();
     builtSource = code;
     builtFingerprint = fingerprint();
@@ -1053,6 +1060,7 @@ export function createWorkbench(
       requiredResult:requireResult,
       breakpoints: requireResult?{symbols:[lesson.chapterResultLabel??resultLabel]}:selectedBreakpoints(),
       watches: debuggerPanel.getWatches(),
+      ...(lesson.asciiReference?{asciiRunRevision}:{}),
     });
     return captureRecord();
   }
@@ -1389,7 +1397,7 @@ export function createWorkbench(
   function switchIndependentDraft(next) {
     const allowed = isIndependent() && independentAttempted || isChapterDraft() &&
       (next === "explore" || Object.hasOwn(lesson.chapterDrafts,next));
-    if (!allowed || next === activity) return;
+    if (!allowed || next === activity || (lesson.asciiReference&&next==="reference"&&!independentAttempted)) return;
     workbench.preservePosition(() => {
       cancelExecution();
       saveDraft();

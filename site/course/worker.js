@@ -27,6 +27,7 @@ let vm,
   watches = [],
   pendingStep = null,
   startAtBreakpoint = false;
+let asciiRunRevision=null,asciiOutputSampler=null;
 const decoder = new TextDecoder();
 const text = (value) =>
   "0x" + BigInt.asUintN(64, BigInt(value)).toString(16).padStart(16, "0");
@@ -102,6 +103,7 @@ function snapshot(when, trace = null) {
   );
   if (initialSp === null) initialSp = registers.sp;
   const detail = inspection.inspectionState(vm, built, watches);
+  const asciiOutput=asciiOutputSampler?.({lesson,binding:built.asciiOutputBinding,registers,pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,observe:(address,count)=>inspection.observedBytes(vm,address,count)});
   const address =
     lesson.memory === "stack" ? vm.read_register(2) : BigInt(built.data);
   const bytes =
@@ -122,6 +124,7 @@ function snapshot(when, trace = null) {
       initial: { sp: initialSp, pc: initialPc },
       ...(lesson.id === "program-structure" && Number.isSafeInteger(built.messageAddress) && Number.isSafeInteger(built.messageLength) && built.messageLength >= 0 ? { message: { address: text(built.messageAddress), length: built.messageLength, bytes: inspection.observedBytes(vm, BigInt(built.messageAddress), Math.min(built.messageLength, 64)) } } : {}),
       ...detail,
+      ...(asciiOutput?{asciiOutput}:{}),
     },
     pc: text(vm.read_pc()),
     pauseId,
@@ -344,6 +347,10 @@ onmessage = async ({ data }) => {
   }
   try {
     lesson = { ...data.lesson, debug: !!data.debug };
+    if(lesson.id==="ascii-uppercase"&&lesson.asciiReference){
+      asciiRunRevision=data.asciiRunRevision;
+      asciiOutputSampler=(await import("./ascii-output.js")).sampleAsciiOutput;
+    }
     breakpointSelection = data.breakpoints ?? {};
     watches = Array.isArray(data.watches) ? data.watches.slice(0, 8) : [];
     startAtBreakpoint = !!data.startAtBreakpoint;
@@ -453,6 +460,7 @@ onmessage = async ({ data }) => {
       end: built.end,
       data: built.data,
       hasDataSymbol: built.hasDataSymbol,
+      ...(built.asciiOutputBinding?{asciiOutputBinding:built.asciiOutputBinding}:{}),
     });
     await runtime.default({
       module_or_path: assets.modules.runtime,

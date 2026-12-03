@@ -1,0 +1,11 @@
+/* Bounded local 11.9 on the older stack: use the approved common compact shell.
+   Source remains entire and editable; these are viewport/layout only. */
+.ascii-reference .intro > p[hidden]{display:none}
+.ascii-reference #chapter-draft-controls:has([data-chapter-draft="explore"]:disabled):not(:has(#chapter-active-task:not([hidden]))){padding:0;border:0}
+.ascii-reference .reference-workbench[data-reference-shell="result"]:not([data-reference-paused="true"]) #debug{display:inline-flex!important}
+.ascii-reference #ascii-output-bytes,.ascii-reference #chapter-live-step [data-live-step="last"]{overflow-wrap:anywhere}
+@media(max-width:520px){
+ .ascii-reference .reference-workbench .workspace .editor:not(.expanded){height:var(--editor-fixed-height,190px);min-height:190px}
+}
+.ascii-reference .reference-workbench[data-reference-active="true"][data-reference-shell="result"]:not([data-tools-open="true"]):not([data-reference-paused="true"]) #debug{display:inline-flex!important}
+.ascii-reference #chapter-live-step [data-live-step="destination"]{font-weight:650}

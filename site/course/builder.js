@@ -3,6 +3,7 @@ import { buildProgram } from "../build.js";
 import { compileObject } from "./compiler.js";
 import { makeProgram } from "./model.js";
 import { readElf } from "./elf.js";
+import { linkedAsciiOutput } from "./ascii-output.js";
 import { independentProgramId } from "./independent-program.js";
 export async function buildLesson(
   fragment,
@@ -42,7 +43,10 @@ export async function buildLesson(
       !text.some(({ start, end }) => park >= start && park < end))
   )
     throw new Error("Define park on an instruction after startup, where the hart can wait.");
+  const segments=readSegments(built.elf);
+  const asciiOutputBinding=linkedAsciiOutput(lesson,elf,segments);
   return {
+    ...(asciiOutputBinding?{asciiOutputBinding}:{}),
     park,
     ...built,
     diagnostics: [...compilerDiagnostics, built.diagnostics]
@@ -76,7 +80,7 @@ export async function buildLesson(
       )
       .map((s) => ({ name: s.name, address: s.value, size: s.size })),
     text,
-    segments: readSegments(built.elf),
+    segments,
     ...(await disassemble(
       built.elf,
       program.source,
