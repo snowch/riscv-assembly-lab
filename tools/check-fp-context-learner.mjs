@@ -68,7 +68,7 @@ for(const fixture of contextCases(source)){
    }
    assert.equal(spaces[0],spaces[4]);assert.equal(spaces[1],spaces[2]);assert.equal(spaces[2],spaces[3]);assert.notEqual(spaces[0],spaces[1]);
    assert.ok(rows[0].s0>0&&rows[2].s0>0);assert.equal(rows[1].s0,rows[0].s0);assert.notEqual(rows[2].s0,rows[0].s0);assert.equal(rows[3].s0,rows[2].s0);
-   assert.ok(countsSince[1].wait&&countsSince[3].sleep&&countsSince[3].swtch&&countsSince[3].fp_save&&countsSince[3].fp_restore);
+   assert.ok(counts.wait&&countsSince[3].sleep&&countsSince[3].swtch&&countsSince[3].fp_save&&countsSince[3].fp_restore);
    assert.ok(countsSince[4].swtch&&countsSince[4].fp_save&&countsSince[4].fp_restore);
    assert.deepEqual(exits,[0]);
    let parentExit=false;for(let i=0;i<1200;i++){if(vm.run_until_breakpoints(new BigUint64Array([BigInt(ksym.exit)]),100000)){assert.equal(vm.read_register(10),0n);parentExit=true;break;}}
