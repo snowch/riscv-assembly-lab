@@ -189,7 +189,7 @@ export function createWorkbench(
     if($("project-hart-count")){
       $("project-hart-count").value=String(options.hartCount);
       $("project-hart-availability").textContent=options.hartCount===2
-        ?"Two-hart execution is not qualified on this runtime. Assemble or link only."
+        ?(lesson.hartPairReference?"Selected two-hart reference: serialized actual ISA steps.":"Two-hart execution is not qualified for this activity. Assemble or link only.")
         :lesson.id==="boot-print"&&lesson.baremetalReference?"Selected one-hart UART profile.":"Execution acceptance pending. Assemble or link only.";
     }
     $("project-assembler-relax").disabled=projectTarget(options)==="bare-metal";
@@ -437,6 +437,13 @@ export function createWorkbench(
   $("project-hart-count")?.addEventListener("change",()=>{
     if(explicitOptions())updateProjectOptions({...readOptions(),hartCount:Number($("project-hart-count").value)},readOptions(true));
   });
+  $("pair-hart-select")?.addEventListener("change",()=>{
+    if(paused&&!busy&&state?.pairObservation){
+      const picker=$("pair-hart-select"),next=Number(picker.value);
+      picker.value=String(state.pairObservation.selectedHart);picker.disabled=true;
+      session.selectHart(next);
+    }
+  });
   $("project-options-restore")?.addEventListener("click",()=>{
     if(explicitOptions())updateProjectOptions(readOptions(true)??projectDraft().buildOptions,readOptions());
   });
@@ -605,7 +612,7 @@ export function createWorkbench(
       for(const id of ["run","debug","step"])$(id).classList.toggle("primary",id==="run");
     }
     const typedBare=explicitOptions()&&projectTarget(readOptions())==="bare-metal";
-    const executionUnavailable=typedBare&&(readOptions().hartCount!==1||lesson.id!=="boot-print"||!lesson.baremetalReference);
+    const executionUnavailable=typedBare&&(readOptions().hartCount===2?!lesson.hartPairReference:lesson.id!=="boot-print"||!lesson.baremetalReference);
     $("run").disabled = busy || batch || executionUnavailable;
     $("debug").disabled = isHelloOutput() || busy || batch || executionUnavailable;
     debuggerPanel.setBusy({ busy, paused, batch });
@@ -613,7 +620,8 @@ export function createWorkbench(
     // Preserve keyboard focus for initial reference stepping as well as a
     // single step. The click guard rejects another command until a real pause.
     const retainedStep = (isChapterDraft() || referenceStep) && stepInFlight && busy && !paused && !batch;
-    $("step").disabled = executionUnavailable || isHelloOutput() || (!retainedStep && ((busy && !paused) || batch));
+    const parked=state?.pairObservation&&builtInfo?.symbols?.some(s=>s.name==="park"&&BigInt(s.address)===BigInt(state.pairObservation.harts[state.pairObservation.selectedHart].pc));
+    $("step").disabled = Boolean(parked)||executionUnavailable || isHelloOutput() || (!retainedStep && ((busy && !paused) || batch));
     if(retainedStep)$("step").setAttribute("aria-disabled","true");
     else $("step").removeAttribute("aria-disabled");
     $("step").textContent = paused || stepInFlight === "step" ? "Step instruction" : "Start stepping";
@@ -750,7 +758,9 @@ export function createWorkbench(
     );
   }
   function showState(next, when) {
-    const previous = state;
+    const switched=next.pairObservation&&state?.pairObservation&&next.pairObservation.selectedHart!==state.pairObservation.selectedHart;
+    const previous = switched?null:state;
+    if(switched)debuggerPanel.clear();
     state = next;
     observationWhen = when;
     debuggerPanel.update(next, { pc: currentPc, when });
@@ -959,7 +969,7 @@ export function createWorkbench(
       $("diagnostic-lines").append(el);
     }
     $("diagnostics").open = error || !!message;
-    if (error || message) workbench.inspect("diagnostics");
+    if (error || (message&&!lesson.hartPairReference)) workbench.inspect("diagnostics");
     $("diagnostics-summary").textContent = error
       ? "Check messages"
       : message
@@ -1056,7 +1066,7 @@ export function createWorkbench(
         resultRevealed = resultReached;
         requestAnimationFrame(() => {
           if (!paused || builtFingerprint !== fingerprint()) return;
-          const target = lesson.id === "add-inside-processor"
+          const target = lesson.hartPairReference ? $("pair-select-label") : lesson.id === "add-inside-processor"
             ? $("add-immediate")?.hidden ? $("add-observation") : $("add-immediate")
             : document.querySelector("#number-step-summary:not([hidden])")
               ?? document.querySelector("#chapter-live-step[data-opening-summary]:not([hidden]) [data-live-step=current]:not([hidden])")
@@ -1113,7 +1123,7 @@ export function createWorkbench(
       pauseId = event.pauseId;
       lastStep = event.trace ?? null;
       const target=resultRun?linkedInstruction(builtInfo,resultCheckpoint()):null;
-      const atResult=Boolean(target&&BigInt(event.pc)===BigInt(target.address));
+      const atResult=Boolean(target&&BigInt(event.pc)===BigInt(target.address)&&(!event.state.pairObservation||event.state.pairObservation.selectedHart===0));
       if(atResult)resultReached=true;
       if(isProjectReference()||lesson.performanceTrace)recordProjectAttempt(event);
       if (event.complete) debugFinalState = event.state;
@@ -1162,6 +1172,7 @@ export function createWorkbench(
       );
       stale();
       if(atResult){status("Paused at inspect_result · actual current source result","Paused");}
+      if(event.state.pairObservation&&paused)controls();
       publishView();
     } else if (event.type === "done") {
       stepInFlight=false;

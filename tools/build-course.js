@@ -388,6 +388,28 @@ function objectiveOverview(lesson, markup) {
   const extra='<section id="objective-followup-readings" hidden aria-labelledby="objective-followup-heading"><h2 id="objective-followup-heading">Actual RV64 register readings</h2><p id="objective-followup-status" role="status">Choose Run to result to observe the current program.</p><table class="arith-register-table"><thead><tr><th scope="col">Register</th><th scope="col">Full 64-bit pattern and readings</th></tr></thead><tbody id="objective-followup-rows"></tbody></table><p id="objective-branch-trace" hidden></p></section>';
   return markup.replace(/(<section id="number-observation"[^>]*>)/,'$1'+extra);
 }
+// Local-only ordinary two-hart reference, never part of the default catalogue.
+const localChapterTen=[];
+for(const [id,unit] of [["two-harts-shared-word","10.1"],["atomic-add","10.2"]]){
+ const dir=new URL("lessons/"+id+"/",root),marker=new URL(".local-hartpair-review",dir);
+ if(process.argv.includes("--review-hartpair")){
+  const src=new URL("../content/chapter-10/",import.meta.url),lesson=JSON.parse(await readFile(new URL(id+".json",src),"utf8"));
+  const spec=lesson.projects.a,files=await Promise.all(spec.files.map(async name=>({name,source:await readFile(new URL(spec.folder+"/"+name,src),"utf8")})));
+  lesson.starter=files.find(f=>f.name===spec.entry).source;
+  lesson.unit=unit;lesson.target="bare-metal";lesson.memory="data";lesson.foldSource=false;lesson.referenceShell="result";
+  lesson.projectReference=true;lesson.hartPairReference=true;lesson.numberReadings="arithmetic";lesson.chapterResultLabel="inspect_result";
+  lesson.projectDrafts={explore:{entry:spec.entry,files,boundaries:[],debugLabels:["_start"],results:["t2"],dataLabels:["counter","done"],artifactFocus:"elf",buildOptions:{target:"bare-metal",hartCount:2,march:"rv64ima_zicsr_zifencei",mabi:"lp64",assemblerRelax:false,linkerRelax:false,linkerScript:"lab.ld"}}};
+  lesson.chapterDrafts={};lesson.references=["rv64","qemu-virt"];
+  lesson.explanation=[...lesson.before,lesson.firstObservation,"The selected browser engine executes one real hart instruction at a time. Both stop at each pause; Step advances only the selected hart. The shared counter is observed from actual linked memory. This is not physical concurrent timing."];
+  if(lesson.model)lesson.explanation.push(lesson.model.title+": "+lesson.model.orders.map((o,i)=>o+" → "+lesson.model.results[i]).join("; ")+". The conceptual initial counter is zero.");
+  lesson.before=[];lesson.firstRun="Run to actual shared result, or Start debugging to select a hart and Step. Compare the observed shared counter.";
+  lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
+  localChapterTen.push(lesson);await mkdir(dir,{recursive:true});await writeFile(marker,"#106 local ordinary two-hart reference\n");
+ }else{
+  const old=await readFile(marker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
+  if(old==="#106 local ordinary two-hart reference\n")await rm(dir,{recursive:true,force:true});
+ }
+}
 // Local-only bounded Chapter XII reference; default catalogue remains intact.
 const localChapterTwelve=[];
 const baremetalDir=new URL("lessons/boot-print/",root), baremetalMarker=new URL(".local-baremetal-review",baremetalDir);
@@ -425,7 +447,7 @@ if(process.argv.includes("--review-trap")){
   const old=await readFile(trapMarker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
   if(old==="#108 local positive 12.6 reference review\n")await rm(trapDir,{recursive:true,force:true});
 }
-const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve);
+const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve, localChapterTen);
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -549,7 +571,7 @@ function validate() {
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive, ...chapterSix, ...localChapterTwelve]) {
+for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive, ...chapterSix, ...localChapterTen, ...localChapterTwelve]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;
@@ -598,7 +620,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
   <p>${inline(lesson.firstRun)}</p>${independent || lesson.algorithmHints || (numberReadings && !lesson.arithmeticMode) ? `<p>${inline(lesson.firstObservation)}</p>` : ""}${lesson.algorithmHints ? `<ol class="algorithm-hints" role="list">${lesson.algorithmHints.map((hint,i)=>`<li><details><summary>Hint ${i+1}</summary><p>${escape(hint)}</p></details></li>`).join("")}</ol>` : ""}
  </section>\n` : ""} ${workbenchMarkup(lesson, {
    identity: toolCopy.identity,
-   liveSummary: lesson.baremetalReference ? liveStepSummaryMarkup("encoding") : lesson.loopTrace ? loopTraceLiveMarkup() : lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : openingReference ? liveStepSummaryMarkup(openingReference) : "",
+   liveSummary: lesson.hartPairReference ? liveStepSummaryMarkup("encoding").replace('<a href="#number-observation">','<label id="pair-select-label" hidden>Inspect hart <select id="pair-hart-select" disabled><option value="0">Hart 0</option><option value="1">Hart 1</option></select></label><a href="#number-observation">') : lesson.baremetalReference ? liveStepSummaryMarkup("encoding") : lesson.loopTrace ? loopTraceLiveMarkup() : lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : openingReference ? liveStepSummaryMarkup(openingReference) : "",
    feedback: toolCopy.lessonFeedback,
    sourceControls: (focus || numberReadings&&!lesson.projectReference ? `<section id="source-folding" aria-label="Source folding">
     <button type="button" id="focus-source" aria-pressed="false" aria-controls="source-editor">Focus on instructions</button>

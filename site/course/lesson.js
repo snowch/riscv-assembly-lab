@@ -115,6 +115,7 @@ const controller = createWorkbench(lesson, {
   },
 });
 
+if(lesson.hartPairReference)layout.setToolsOpen(false);
 layout.bindPin(controller.togglePin);
 layout.bindWorkspaceClose(controller.closeWorkspace);
 if(!lesson.projectReference)manager = mountProjects(projectConfig, { layout, controller, lesson });

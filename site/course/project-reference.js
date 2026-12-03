@@ -33,8 +33,9 @@ export function createProjectCallTracker(boundaries) {
 export function projectReferenceMarkup(lesson){
  const explicit=Boolean(lesson?.projectDrafts?.explore?.buildOptions);
  const typedBare=lesson?.projectDrafts?.explore?.buildOptions?.target==="bare-metal";
+ const hartDetail=lesson.hartPairReference?'<details id="pair-details" hidden><summary>Actual two-hart observations</summary><p id="pair-registers"></p><p id="pair-memory"></p><ol id="pair-events"></ol><p id="pair-events-note"></p></details>':"";
  const controls=explicit?'<section id="project-artifact-observation" aria-label="Actual build artifacts"><p id="project-build-summary" role="status">No current artifacts. Assemble objects only or link without running the CPU.</p><div id="project-elf-summary" hidden></div><div id="project-object-summary" hidden></div><details id="project-assembly-artifacts" hidden><summary>Details — object hashes, commands and all records</summary><pre id="project-assembly-records" tabindex="0"></pre></details><details id="project-linked-artifacts" hidden><summary>Details — ELF hash and all records</summary><pre id="project-linked-records" tabindex="0"></pre>'+(lesson.id==="rebuild-exported-source"?'<button id="project-download-evidence" type="button" disabled>Download build evidence ZIP</button><p id="project-evidence-status">Source/options, actual objects and ELF, hashes and invocations. Source-only ZIP is the importable project.</p>':'')+'</details><details id="project-build-details"><summary>Build options</summary><p>'+(typedBare?'RV64IMA/Zicsr/Zifencei · LP64 (bare-metal).':'RV64GC · LP64D.')+' The editable linker script is <code id="project-script-name"></code> in the file list.</p>'+(typedBare?'<label>Hart count <select id="project-hart-count"><option value="1">One hart</option><option value="2">Two harts</option></select></label><p id="project-hart-availability">Selected runtime acceptance required for execution.</p>':'')+'<label><input id="project-assembler-relax" type="checkbox"> Assembler relaxation</label> <label><input id="project-linker-relax" type="checkbox"> Linker relaxation</label> <button id="project-options-restore" class="text-button" type="button">Restore build options</button></details></section>':'';
- return '<section id="number-observation" class="number-observation project-reference-observation" aria-labelledby="number-observation-heading"><h2 id="number-observation-heading">'+(explicit?"Actual project observations":"Actual linked project observations")+'</h2>'+controls+'<p id="project-observation-status" role="status">'+(explicit?"Run to result to observe CPU state.":"Run to result or Start debugging to observe the current project.")+'</p>'+(explicit?'<details id="project-result-detail" hidden><summary>Detailed current register observation</summary><p id="project-artifact-result" hidden></p></details>':'<p id="project-result" hidden></p>')+'<details id="project-boundaries" hidden><summary>Actual call entries and returns</summary><ol id="project-boundary-rows"></ol><p>Each row is an observed worker pause, not an inferred C source line.</p></details><details id="project-artifacts" hidden><summary>'+(explicit?"Actual linked instructions, script and data labels":"Actual build commands, objects and linked instructions")+'</summary><p>Every object comes from a visible project file. TinyCC does not provide reliable C line mappings in this build.</p>'+(explicit?'<div hidden><h3>Invocations</h3><pre id="project-commands" tabindex="0"></pre></div>':'<h3>Invocations</h3><pre id="project-commands" tabindex="0"></pre>')+'<h3>'+(explicit?"Linked data labels":"Objects and symbols")+'</h3><pre id="project-objects" tabindex="0"></pre><h3>Actual '+(explicit?"editable":"pinned")+' linker script (tool input)</h3><pre id="project-linker-script" tabindex="0"></pre><h3>Linked machine instructions</h3><pre id="project-disassembly" tabindex="0"></pre></details></section>';
+ return '<section id="number-observation" class="number-observation project-reference-observation" aria-labelledby="number-observation-heading"><h2 id="number-observation-heading">'+(explicit?"Actual project observations":"Actual linked project observations")+'</h2>'+controls+'<p id="project-observation-status" role="status">'+(explicit?"Run to result to observe CPU state.":"Run to result or Start debugging to observe the current project.")+ '</p>'+hartDetail+(explicit?'<details id="project-result-detail" hidden><summary>Detailed current register observation</summary><p id="project-artifact-result" hidden></p></details>':'<p id="project-result" hidden></p>')+'<details id="project-boundaries" hidden><summary>Actual call entries and returns</summary><ol id="project-boundary-rows"></ol><p>Each row is an observed worker pause, not an inferred C source line.</p></details><details id="project-artifacts" hidden><summary>'+(explicit?"Actual linked instructions, script and data labels":"Actual build commands, objects and linked instructions")+'</summary><p>Every object comes from a visible project file. TinyCC does not provide reliable C line mappings in this build.</p>'+(explicit?'<div hidden><h3>Invocations</h3><pre id="project-commands" tabindex="0"></pre></div>':'<h3>Invocations</h3><pre id="project-commands" tabindex="0"></pre>')+'<h3>'+(explicit?"Linked data labels":"Objects and symbols")+'</h3><pre id="project-objects" tabindex="0"></pre><h3>Actual '+(explicit?"editable":"pinned")+' linker script (tool input)</h3><pre id="project-linker-script" tabindex="0"></pre><h3>Linked machine instructions</h3><pre id="project-disassembly" tabindex="0"></pre></details></section>';
 
 }
 // Present actual artifact records first; full audit records remain in Details.
@@ -133,6 +134,39 @@ export function mountProjectReference(root,lesson){
    set("project-linker-script",p.linkerScript);
    set("project-disassembly",view.build.disassembly.map(i=>hex(i.address)+"  "+(i.bytes?i.bytes+"  ":"")+i.text).join("\n"));
   }else if(!valid){rendered=null;for(const id of ["project-commands","project-objects","project-linker-script","project-disassembly"])set(id,"");}
+  if(lesson.hartPairReference){
+   const p=view.state?.pairObservation,b=view.build?.pairIdentity;
+   const actual=valid&&view.paused&&!view.busy&&p&&b&&p.runId===b.runId&&p.elfSHA256===b.elfSHA256&&
+     p.projectSHA256===b.projectSHA256&&p.projectOperation===b.projectOperation&&p.pauseId===view.pauseId&&
+     p.peerPolicy==="both-paused"&&p.harts?.[p.selectedHart]?.pc===view.pc&&p.harts.length===2;
+   const picker=document.getElementById("pair-hart-select"),label=document.getElementById("pair-select-label");
+   label.hidden=!actual;picker.disabled=!actual;$( "pair-details").hidden=!actual;
+   $(resultId).hidden=true;if($("project-result-detail"))$("project-result-detail").hidden=true;
+   $("project-boundaries").hidden=true;
+   if(!actual){
+    for(const key of ["pair-registers","pair-memory","pair-events-note"])set(key,"");
+    $("pair-events").replaceChildren();
+    set("project-observation-status",view.badge==="Finished"?"Both harts reached linked park; live readings cleared.":view.badge==="Linked"?"Linked actual ELF; no CPU observation.":view.stale?"Source or options changed. Run again.":"Run to result or Start debugging to observe actual harts.");
+    renderLiveStepSummary();return;
+   }
+   const h=p.harts[p.selectedHart],peer=p.harts[1-p.selectedHart],short=v=>v==null?"unavailable":"0x"+BigInt(v).toString(16);
+   picker.value=String(h.hart);const last=p.events.at(-1),atResult=view.build.symbols.some(s=>s.name==="inspect_result"&&same(s.address,p.harts[0].pc));
+   const v=n=>n==null?"unavailable":BigInt.asIntN(64,BigInt(n)).toString();
+   const step=last?.kind==="amoadd"?"Actual H"+last.hart+" AMO returned "+v(last.returned)+"; RAM "+v(last.newMemory):
+      last?"Actual H"+last.hart+" "+last.kind+"; RAM "+v(last.newMemory):"No observed counter access yet.";
+   const counter="Shared counter "+v(p.counter?.value);
+   set("project-observation-status",atResult?"Both harts paused at actual hart 0 inspect_result; Continue to park.":"Both harts paused; Step advances only the selected hart.");
+   set("pair-registers",p.harts.map(x=>"Hart "+x.hart+" · ID "+v(x.hartId)+" · PC "+x.pc+" · t2 "+x.registers.t2).join(" / "));
+   set("pair-memory",counter+" · "+(p.counter?p.counter.address+" · bytes "+p.counter.bytes.map(x=>x.toString(16).padStart(2,"0")).join(" "):"unavailable")+" · done "+(p.done?.value??"unavailable"));
+   $("pair-events").replaceChildren(...p.events.map(e=>node("li","H"+e.hart+" "+e.kind+" at "+e.pc+" · returned "+v(e.returned)+" · actual RAM before "+v(e.oldMemory)+" / after "+v(e.newMemory))));
+   set("pair-events-note",p.eventsTruncated?"First 256 recorded counter events; more may have occurred.":"Actual selected ISA steps; not physical concurrent timing.");
+   // Show the last AMO rather than the unrelated final result load when appropriate.
+   const amo=p.events.filter(e=>e.kind==="amoadd").at(-1),order=p.events.slice(0,4).map(e=>"H"+e.hart+" "+e.kind).join(" → ");
+   const lastRelevant=lesson.id==="atomic-add"&&amo?"Last H"+amo.hart+" AMO: old "+v(amo.returned)+" · RAM "+v(amo.newMemory):lesson.id==="two-harts-shared-word"&&order?order:step;
+   renderLiveStepSummary({current:"Selected H"+h.hart+" PC "+short(h.pc),inputs:"Peer H"+peer.hart+" "+short(peer.pc)+" · paused",
+     last:lastRelevant,destination:counter,interpretation:atResult?"Continue to park.": "Step: selected hart only."});
+   return;
+  }
   const current=valid&&view.paused&&!view.busy&&view.state&&view.pc!=null;
   const rows=current?view.projectTrace??[]:[];
   $("project-boundaries").hidden=!rows.length;

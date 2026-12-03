@@ -38,3 +38,11 @@
  }
  .reference-workbench:has(#project-assemble) .run-actions button{font-size:.78rem;padding:5px 7px}
 }
+
+/* Bounded two-hart reference: one adjacent execution row, existing Tools
+   discloses build-only and debugger controls. Do not change other routes. */
+.reference-workbench:has(#pair-hart-select):not([data-tools-open="true"]) :is(#project-assemble,#project-link){display:none!important}
+.reference-workbench:has(#pair-hart-select)[data-reference-paused="true"]:not([data-tools-open="true"]) #debug{display:none!important}
+#chapter-live-step #pair-select-label:not([hidden]){display:flex;align-items:center;gap:8px;margin:4px 0;min-width:0}
+#chapter-live-step #pair-select-label[hidden]{display:none}
+.reference-workbench:has(#pair-hart-select)[data-reference-paused="true"] :is(#project-assemble,#project-link,#debug){display:none!important}

@@ -8,6 +8,8 @@ importScripts("../vendor/binutils/riscv64-linux-gnu-objdump.js");
 const createObjdump = Module;
 let projectOperation = null, projectCapture = null, projectModule = null, projectIdentity = null,
   runtimeContext = null;
+let pair = null, pairIdentity = null, selectedHart = 0, pairTurn = 0,
+  pairSteps = 0, pairEvents = [], pairEventsTruncated = false, pairPastResult = false, pairSkipBreak = null;
 const send = (type, data = {}) => postMessage({ type, ...data,
   ...(projectOperation !== null ? {projectOperation} : {}) });
 let vm,
@@ -57,6 +59,9 @@ function freeMachine() {
   const current = vm;
   vm = null;
   current?.free();
+  const previousPair=pair;
+  pair=null;
+  previousPair?.free();
 }
 function finish(error) {
   if (stopped) return;
@@ -182,7 +187,77 @@ function currentUserFp(pc) {
 async function sha256(bytes) {
   return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)), b => b.toString(16).padStart(2, "0")).join("");
 }
+// The selected cumulative runtime owns both real harts and shared RAM.
+// This scheduler serializes real ISA steps; it never simulates an AMO value
+// or claims hardware timing. Only actual linked named data is sampled.
+function pairWord(name) {
+  const symbol=built.project?.dataSymbols?.find(s=>s.name===name);
+  if(!symbol||symbol.address%8!==0||!built.segments.some(s=>(s.flags&2)&&symbol.address>=s.address&&symbol.address+8<=s.address+s.memorySize))return null;
+  const address=BigInt(symbol.address),value=pair.read_ram(address);
+  return value===undefined?null:{address:text(address),value:text(value),
+    bytes:Array.from({length:8},(_,i)=>Number((value>>BigInt(i*8))&255n))};
+}
+function pairRegisters(raw) {
+  if(raw.length!==38)throw Error("Selected hart architectural snapshot unavailable.");
+  return Object.fromEntries(lesson.registerNames.map((name,i)=>[name,text(raw[6+i])]));
+}
+function pairInstruction(pc){return built.allInstructions.find(i=>BigInt(i.address)===pc)?.text??null;}
+function pairSnapshot(when,trace=null) {
+  const raw=[pair.snapshot(0),pair.snapshot(1)];
+  const harts=raw.map((r,hart)=>{
+    if(r[1]!==BigInt(hart))throw Error("Selected hart identity unavailable.");
+    return {hart,pc:text(r[0]),hartId:text(r[1]),registers:pairRegisters(r)};
+  });
+  const actual=harts[selectedHart],counter=pairWord("counter"),done=pairWord("done");
+  const memory={address:counter?.address??text(built.data),bytes:counter?[...counter.bytes,...Array(56).fill(null)]:Array(64).fill(null)};
+  send("snapshot",{state:{registers:actual.registers,memory,initial:{sp:null,pc:text(built.entry)},
+    stack:{address:actual.registers.sp,bytes:Array(64).fill(null)},watches:[],
+    pairObservation:{...pairIdentity,pauseId,selectedHart,peerPolicy:"both-paused",harts,counter,done,
+      events:pairEvents.slice(),eventsTruncated:pairEventsTruncated}},
+    pc:actual.pc,pauseId,when,trace,nextInstruction:pairInstruction(raw[selectedHart][0]),complete:false});
+}
+function pairAdvance(hart) {
+  const before=pair.snapshot(hart),peer=pair.snapshot(1-hart),pc=before[0],instruction=pairInstruction(pc);
+  if(!instruction)throw Error("No linked instruction at selected hart PC.");
+  const op=instruction.trim(),counter=pairWord("counter");
+  const kind=counter&&before[6+9]===BigInt(counter.address)
+    ?(/^amoadd\.d\.aqrl\s+t2,t6,\(s1\)$/.test(op)?"amoadd":/^ld\s+t2,0\(s1\)$/.test(op)?"read":/^sd\s+t2,0\(s1\)$/.test(op)?"store":null):null;
+  if(!pair.step(hart))throw Error("Selected hart cannot advance.");
+  pairSteps++;
+  const after=pair.snapshot(hart),peerAfter=pair.snapshot(1-hart);
+  if(peer.length!==peerAfter.length||peer.some((v,i)=>v!==peerAfter[i]))
+    throw Error("Peer architectural state did not remain stopped during the selected ISA step.");
+  if(kind&&pairEvents.length<256){
+    const observed=pairWord("counter");
+    pairEvents.push({hart,kind,pc:text(pc),afterPC:text(after[0]),oldMemory:counter.value,
+      newMemory:observed?.value??null,returned:kind==="store"?null:text(after[6+7])});
+  }
+  else if(kind)pairEventsTruncated=true;
+  if(pairSteps>100000)throw Error("Stopped at the bounded two-hart step limit.");
+  return {from:text(pc),to:text(after[0]),instruction,hart};
+}
+function pairResultPC(){return BigInt(built.symbols.find(s=>s.name==="inspect_result")?.address??-1);}
+function pairAtPark(hart){return built.park!==undefined&&pair.snapshot(hart)[0]===BigInt(built.park);}
+function pairTick(){
+  for(let i=0;i<32;i++){
+    const pc0=pair.snapshot(0)[0];
+    if(!pairPastResult&&pc0===pairResultPC()){
+      selectedHart=0;paused("Both harts paused at actual hart 0 inspect_result");return;
+    }
+    if(pairAtPark(0)&&pairAtPark(1)){finish();return;}
+    const hart=pairTurn;pairTurn=1-hart;
+    if(pairAtPark(hart))continue;
+    const pc=pair.snapshot(hart)[0];
+    if(!pairPastResult&&hart===selectedHart&&selectedBreakpoints.includes(pc)&&pc!==pairSkipBreak){
+      paused("Both harts paused before the selected linked instruction");return;
+    }
+    pairAdvance(hart);
+    if(hart===selectedHart)pairSkipBreak=null;
+  }
+  schedule();
+}
 function snapshot(when, trace = null) {
+  if(pair){pairSnapshot(when,trace);return;}
   const registers = Object.fromEntries(
     lesson.registerNames.map((name, i) => [name, text(vm.read_register(i))]),
   );
@@ -231,6 +306,12 @@ function insideText(pc) {
 function step() {
   if (mode !== "paused" || stopped) return;
   try {
+    if(pair){
+      if(pairAtPark(selectedHart))throw Error("Selected hart is parked; select the other hart or Continue.");
+      if(selectedHart===0&&pair.snapshot(0)[0]===pairResultPC())pairPastResult=true;
+      const trace=pairAdvance(selectedHart);
+      paused("Selected hart stepped; peer remained stopped",trace);return;
+    }
     if (++stepCount > 10000)
       throw new Error("Step limit reached. Stop and start a fresh run.");
     const before = vm.read_pc();
@@ -296,6 +377,7 @@ function tick() {
       throw new Error(
         "Stopped after 30 seconds of active execution. Check the loop or use Stop.",
       );
+    if(pair){pairTick();return;}
     if (mode === "step-system-call") {
       const found = vm.run_until_breakpoints(
         new BigUint64Array(built.breakpoints),
@@ -417,7 +499,12 @@ async function publishBuild(data) {
   fpIdentity = data.observeUserFp === true && data.debug === true && data.projectMode !== "link" && lesson.kind === "program" && !runtimeContext.bareMetal
     ? { runId: crypto.randomUUID(), elfSHA256: await sha256(built.elf), programSHA256: await sha256(new TextEncoder().encode(built.program)) }
     : null;
+  pairIdentity=data.project?.buildOptions?.hartCount===2&&projectMode(data)==="run"
+    ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),
+      projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),
+      projectOperation}:null;
   send("built", {
+    ...(pairIdentity?{pairIdentity}:{}),
     ...(fpIdentity ? { fpIdentity } : {}),
     ...(runtimeContext.explicitBareMetal ? { project: {
       target: "bare-metal",
@@ -453,7 +540,14 @@ async function beginBuiltRun(data, context) {
     module_or_path: assets.modules.runtime,
   });
   activeStarted = performance.now();
-  if (bareMetal) {
+  if(pairIdentity){
+    if(typeof runtime.ChapterXHartPair?.load!=="function")throw Error("Selected two-hart runtime unavailable.");
+    pair=runtime.ChapterXHartPair.load(built.elf);
+    selectedHart=pairTurn=pairSteps=0;pairEvents=[];pairEventsTruncated=false;pairPastResult=false;pairSkipBreak=null;
+    if(lesson.debug&&!startAtBreakpoint){paused("Both harts paused before startup");return;}
+    mode="continue";
+    send("phase",{phase:"running",message:"Running serialized actual hart steps…"});
+  } else if (bareMetal) {
     vm = runtime.WasmRiscv.new();
     vm.setup_program(built.elf);
     if (
@@ -521,7 +615,7 @@ function resetForRelink(data) {
   pending = token = "";
   outputBytes = stepCount = 0;
   decoder = new TextDecoder();
-  fpIdentity = null;
+  fpIdentity = pairIdentity = null;
   uartTextSupported = true;
   initialSp = initialPc = pendingStep = null;
   stopped = false;
@@ -563,6 +657,12 @@ onmessage = async ({ data }) => {
     watches = Array.isArray(data.watches) ? data.watches.slice(0, 8) : [];
     return;
   }
+  if (data.action === "select-hart") {
+    if(pair&&mode==="paused"&&!stopped&&[0,1].includes(data.hart)){
+      selectedHart=data.hart;pairSnapshot("Selected hart changed; both harts remain paused");
+    }
+    return;
+  }
   if (data.action === "inspect") {
     if (mode === "paused" && !stopped) {
       try {
@@ -579,6 +679,10 @@ onmessage = async ({ data }) => {
   }
   if (data.action === "continue") {
     if (mode === "paused") {
+      if(pair){
+        if(pair.snapshot(0)[0]===pairResultPC())pairPastResult=true;
+        pairSkipBreak=pair.snapshot(selectedHart)[0];
+      }
       mode = "continue";
       activeStarted = performance.now();
       send("phase", {
