@@ -78,10 +78,11 @@ test("6.3 explicit link-only exact low sign boundary and negative displacement",
  const s=await folderSource("pc-relative-relocations","start.s");
  // Link-only tests use a byte definition; the LD in start.s is NEVER executed.
  const data=".data\n.globl item\nitem: .byte 1\n";
- for(const [address,D,L] of [["0x107ff",2047n,2047n],["0x10800",2048n,-2048n],["0xf800",-2048n,-2048n]]){
+ for(const [address,D,H,L] of [["0x107ff",2047n,0n,2047n],["0x10800",2048n,1n,-2048n],["0xf800",-2048n,0n,-2048n],["0xf7ff",-2049n,-1n,2047n]]){
   const sections=D<0n?`. = ${address}; .data : { *(.data) } . = 0x10000; .text : { *(.text) }`:`. = 0x10000; .text : { *(.text) } . = ${address}; .data : { *(.data) }`;
   const layout=`OUTPUT_ARCH(riscv)\nENTRY(_start)\nSECTIONS { ${sections} }\n`;
-  const b=await buildProject({"start.s":s,"data.s":data,"layout.ld":layout});const got=checkPair(b,symbol(b,"anchor"),symbol(b,"item"));assert.equal(got.D,D);assert.equal(got.L,L);
+  const b=await buildProject({"start.s":s,"data.s":data,"layout.ld":layout});const got=checkPair(b,symbol(b,"anchor"),symbol(b,"item"));assert.equal(symbol(b,"item"),BigInt(address));assert.equal(got.D,D);assert.equal(got.H,H);assert.equal(got.L,L);
+  console.log("LINK_ONLY_RELOCATION",JSON.stringify({item:address,D:String(got.D),H:String(got.H),L:String(got.L)}));
  }
 });
 test("6.4 same object bytes, explicit link relaxation, real differing returns plus source norelax",async()=>{
