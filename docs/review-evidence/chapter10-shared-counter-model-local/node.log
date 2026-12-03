@@ -1,0 +1,16 @@
+✔ the canonical course catalogue contains ordered Chapters I, II, III, IV, V, VI and every still-active legacy lesson (114.279615ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (69.978759ms)
+✔ 10.1 conceptual serial and lost-update sequences, signed/wrap and reset/back (2.098302ms)
+✔ 10.2–10.4 expected modular accounting, not actual atomic behavior (0.226755ms)
+✔ 10.5 explicitly simplified message-passing allowed sets, fresh values (0.272643ms)
+✔ 10.6 simplified per-location coherence, no imposed cross-address ordering (0.270039ms)
+✔ 10.1 production direct-event model agrees with authored serial and interleaved expectations including fresh wrap (3.482292ms)
+✔ 10.1 all six legal orders, single read/write per hart, history replay and Back/Reset (5.149232ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 257.591555
