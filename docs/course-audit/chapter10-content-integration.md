@@ -19,3 +19,9 @@ two-file identity, source/options archive/replay and selected positive
 one-hart UART worker are locally checked. Two-hart runtime acceptance,
 actual per-hart/peer behavior, independent reference UI and final
 integration/CI remain gated. No route activation, publication or new PR.
+
+**Local 10.1/10.2 shared reference**: accepted exact cumulative HartPair
+assets and typed project profile now exercise ordinary actual two-hart
+Run/Step/current-state and archive/offline in an opt-in package only.
+See [bounded actual evidence](chapter10-hartpair-reference.md); independent
+local reference review and all final gates remain. Default routes unchanged.

@@ -13,7 +13,7 @@ async function open(w=1440,h=1000,theme="light",route){
  const c=await browser.newContext({viewport:{width:w,height:h},isMobile:w===360,hasTouch:w===360,acceptDownloads:true,storageState:{cookies:[],origins:[{origin:base,localStorage:[{name:"riscv-assembly-lab:runner-intro:1",value:"1"},{name:"riscv-assembly-lab:theme",value:theme}]}]}}),p=await c.newPage();
  p.on("pageerror",e=>errors.push(e.message));if(route)await p.goto(base+"/lessons/"+route+"/");return [p,c];
 }
-const wait=(p,word)=>p.waitForFunction(s=>document.querySelector("#state-badge").textContent===s,s,{timeout:60000});
+const wait=(p,word)=>p.waitForFunction(s=>document.querySelector("#state-badge").textContent===s,word,{timeout:60000});
 async function run(p,n,tag,w,h){
  await id(p,"run").click();await wait(p,"Paused");
  await p.waitForFunction(s=>document.querySelector('[data-live-step="destination"]').textContent==="Shared counter "+s,String(n),{timeout:60000});
@@ -38,6 +38,13 @@ try{
  for(const route of routes)for(const [w,h] of [[360,800],[768,900],[1024,900],[1440,1000]])for(const theme of ["light","dark"]){
   const [p,c]=await open(w,h,theme,route);
   assert.equal(await id(p,"source").inputValue(),sources[route]);
+  await p.waitForFunction(()=>!document.querySelector("#run").disabled);
+  const initial=await p.evaluate(()=>{const b=r=>({top:r.top,bottom:r.bottom,left:r.left,right:r.right});
+    return {scrollY,w:innerWidth,h:innerHeight,scroll:document.documentElement.scrollWidth,
+      run:b(document.querySelector("#run").getBoundingClientRect()),editor:b(document.querySelector("#source-editor").getBoundingClientRect()),tools:document.querySelector("#workbench").dataset.toolsOpen};});
+  assert.equal(initial.scrollY,0);assert.equal(initial.w,initial.scroll);assert.ok(initial.run.top>=0&&initial.run.bottom<=h);
+  console.log("INITIAL",route,w,theme,JSON.stringify(initial));
+  if(out)await p.screenshot({path:out+"/initial-"+route+"-"+w+"-"+theme+".png"});
   await run(p,route==="atomic-add"?2:1,route+"-"+w+"-"+theme,w,h);
   await finish(p);await c.close();
  }
