@@ -29,7 +29,7 @@ export function typedStorageScope(project){
  if(files.linker===linkNormal(linker)){
   const image=imageValues.find(v=>files.source===normal(startup.replace("0x1122334455667788",v)));
   if(image!==undefined)return {kind:"startup",image};
-  if(files.source===normal(uart))return {kind:"uart"};
+  if([65,66,48,90,32].some(byte=>files.source===normal(uart.replace("li a0,65","li a0,"+byte))))return {kind:"uart"};
  }
  const marker=markerValues.find(v=>files.source===normal(placement.replace("0x123456789abcdef0",v)));
  if(marker!==undefined)for(const [dataAlignment,bssAlignment] of alignmentPairs)

@@ -29,7 +29,7 @@ test("ordinary scoped startup/placement/UART actual linked allocations and bound
   else assert.equal(s.park,elf.symbols.get("park").value);
  }
  // Benign currently unsupported changes remain build/export only, no CPU.
- const unqualified=profile(uart.replace("li a0,65","li a0,66"),linker);
+ const unqualified=profile(uart.replace("li a0,65","li a0,67"),linker);
  assert.equal(typedStorageScope(unqualified),null);
  assert.throws(()=>validateProjectRequest(unqualified,lesson(c),"run"),/approved ordinary inputs/);
  assert.deepEqual(validateProjectRequest(unqualified,lesson(c),"link"),unqualified);

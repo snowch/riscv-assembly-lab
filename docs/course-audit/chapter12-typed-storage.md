@@ -81,3 +81,24 @@ supported-run boundaries (including unavailable additional edits),
 actual restore/cancellation/offline, revised safe independent tasks
 and coverage decisions, full exact-head CI, independent approval and
 publication checks. No negative, unsafe or unqualified experiment run.
+
+## Follow-up: approved 12.4 fresh ordinary text
+
+Retained local parent `7f2e75a70512f36a1808bbd1843a815300b5c593`.
+The 12.4 scope above is now extended solely to the same complete authored
+polling program with first immediate 66/48/90/32, keeping LF and the exact
+visible linker. The starter 65 remains valid. Other edits, including the
+benign immediate 67, remain build/export-only; no alternative instructions
+or arbitrary access are enabled. No worker or runtime changes.
+
+[Actual raw fresh proof](../review-evidence/chapter12-uart-fresh-typed-local/).
+Targeted Node 1 test linked the four new exact input variants and checked
+the unchanged fixed instruction bindings. Targeted Chromium 1 test ran
+four fresh current-source archival replays, distinct current identity:
+actual LSR samples, mask/branch transitions and actual linked store
+instruction transitions for bytes 66/10, 48/10, 90/10, 32/10. Final real
+UART stream exactly B/LF, 0/LF, Z/LF, space/LF, two observed bytes each,
+after the qualified park drain; no THR reads or fabricated output.
+No rerun of 12.2/12.3, starter 12.4 or 12.5–12.7. The prior 45-case record
+is preserved as tested at the prior scope; its B+LF build-only example
+was replaced in the test by unsupported 67 for the current contract.
