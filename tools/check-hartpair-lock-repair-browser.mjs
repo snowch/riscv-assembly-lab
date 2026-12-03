@@ -2,6 +2,7 @@
 // Opt-in ordinary valid shared-word arithmetic and normal lock/release only.
 import assert from "node:assert/strict";
 import {readFile,mkdir} from "node:fs/promises";
+import {createHash} from "node:crypto";
 import {chromium} from "@playwright/test";
 import {readProjectArchive} from "../site/course/project-workspace.js";
 const base=process.env.BASE_URL??"http://127.0.0.1:4688",out=process.env.ARTIFACTS;
@@ -10,7 +11,7 @@ const source=async(route,file="lesson.s")=>readFile(path(route,file),"utf8");
 const load=async route=>JSON.parse(await readFile(new URL("../content/chapter-10/"+route+".json",import.meta.url),"utf8"));
 const lock="lock-acquire-release",repair="shared-counter-repair";
 if(out)await mkdir(out,{recursive:true});
-const browser=await chromium.launch({args:["--no-sandbox"]}),errors=[];
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:["--no-sandbox"]}),errors=[];
 const id=(p,n)=>p.locator("#"+n),live=(p,k)=>p.locator('[data-live-step="'+k+'"]'),draft=(p,k)=>p.locator('[data-chapter-draft="'+k+'"]').filter({visible:true}).first();
 async function open(w=1440,h=1000,theme="light",route){
  const c=await browser.newContext({viewport:{width:w,height:h},isMobile:w===360,hasTouch:w===360,acceptDownloads:true,storageState:{cookies:[],origins:[{origin:base,localStorage:[{name:"riscv-assembly-lab:runner-intro:1",value:"1"},{name:"riscv-assembly-lab:theme",value:theme}]}]}}),p=await c.newPage();
@@ -60,7 +61,43 @@ function lockTrace(rows,n){
 }
 async function refsDisabled(p,expected){for(const k of ["atomic-reference","lr-reference"])assert.equal(await draft(p,k).isDisabled(),expected);}
 async function choose(p,k){await draft(p,k).click();assert.equal(await id(p,"chapter-live-step").isHidden(),true);}
+async function exportDraft(p,key,src){
+ const selected=await p.evaluate(k=>JSON.parse(document.querySelector("#lesson-data").textContent).projectDrafts[k],key);
+ const pending=p.waitForEvent("download");await id(p,"download").click();const file=await(await pending).path();
+ const parsed=await readProjectArchive(new Blob([await readFile(file)]),selected);
+ assert.equal(parsed.files[selected.entry],src);assert.equal(parsed.files["lab.ld"],selected.files.find(f=>f.name==="lab.ld").source);
+ assert.deepEqual(parsed.buildOptions,selected.buildOptions);
+}
+async function currentArtifact(p,src){
+ const records=JSON.parse((await id(p,"project-assembly-records").textContent()).split("Full records")[1].trim());
+ assert.equal(records.files[0].sha256,createHash("sha256").update(src).digest("hex"));
+ const linked=JSON.parse((await id(p,"project-linked-records").textContent()).split("Full records")[1].trim());
+ const pending=p.waitForEvent("download");await id(p,"download-elf").click();
+ assert.equal(createHash("sha256").update(await readFile(await(await pending).path())).digest("hex"),linked.sha256);
+ console.log("CURRENT_ARTIFACT",records.files[0],linked.sha256);
+}
+async function counterDisclosure(){
+ const [r,rc]=await open(1440,1000,"light",repair);
+ const broken=await source(repair),scaffold=await source(repair,"lesson-scaffold.s");
+ const answer=/\b(?:amoadd|amoswap|lr\.d|sc\.d)\b/i;
+ await initial(r,repair,"light");assert.doesNotMatch(await id(r,"source").inputValue(),answer);await refsDisabled(r,true);
+ await exportDraft(r,"explore",broken);
+ await run(r,1,"disclosure-broken");await currentArtifact(r,broken);await finish(r);await refsDisabled(r,true);
+ await choose(r,"repair");assert.equal(await id(r,"source").inputValue(),scaffold);
+ assert.doesNotMatch(await id(r,"source").inputValue(),answer);assert.match(scaffold,/# TODO: perform an indivisible increment/);
+ await refsDisabled(r,true);await exportDraft(r,"repair",scaffold);
+ const fixed=scaffold.replace("        nop","        amoadd.d.aqrl t2,t6,(s1)");
+ await edit(r,fixed);await run(r,2,"disclosure-repaired");await currentArtifact(r,fixed);await refsDisabled(r,false);await finish(r);
+ const triple=variant(fixed,5,0).replace("        amoadd.d.aqrl t2,t6,(s1)","        li t5,3\n        amoadd.d.aqrl t2,t5,(s1)");
+ await edit(r,triple);await run(r,30,"disclosure-fresh");await currentArtifact(r,triple);await exportDraft(r,"repair",triple);await finish(r);
+ for(const [key,file,op] of [["atomic-reference","lesson-atomic-reference.s",/amoadd\.d/],["lr-reference","lesson-lr-reference.s",/lr\.d[\s\S]*sc\.d/]]){
+  await choose(r,key);const src=await source(repair,file);assert.equal(await id(r,"source").inputValue(),src);assert.match(src,op);await exportDraft(r,key,src);
+ }
+ await rc.close();assert.deepEqual(errors,[]);console.log("COUNTER_DISCLOSURE_PASS");
+}
 try{
+ if(process.argv.includes("--only-counter-disclosure"))await counterDisclosure();
+ else {
  for(const theme of ["light","dark"]){
   const [l,lc]=await open(360,800,theme,lock);await initial(l,lock,theme);lockTrace(await run(l,2,"lock-"+theme,true,true),1);
   await id(l,"pair-details").locator("summary").click();assert.equal(await id(l,"pair-memory").isVisible(),true);await id(l,"pair-details").locator("summary").click();await finish(l);await lc.close();
@@ -123,4 +160,6 @@ try{
  await o.goto(base+"/lessons/"+repair+"/");await run(o,1,"offline-lost",false,true);await finish(o);await choose(o,"repair");
  await edit(o,(await source(repair,"lesson-scaffold.s")).replace("        nop","        amoadd.d.aqrl t2,t6,(s1)"));await run(o,2,"offline-repair",false,true);await finish(o);await oc.close();
  assert.deepEqual(errors,[]);console.log("LOCK_REPAIR_POSITIVE_PASS");
+ await counterDisclosure();
+ }
 }finally{await browser.close();}

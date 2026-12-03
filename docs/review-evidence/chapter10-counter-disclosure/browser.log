@@ -1,0 +1,17 @@
+INITIAL light shared-counter-repair {"w":1440,"h":1000,"overflow":0,"scrollY":0,"run":{"x":113,"y":666.84375,"width":100.765625,"height":40,"top":666.84375,"right":213.765625,"bottom":706.84375,"left":113},"debug":{"x":217.765625,"y":666.84375,"width":120.5625,"height":40,"top":666.84375,"right":338.328125,"bottom":706.84375,"left":217.765625},"source":{"x":105,"y":297.84375,"width":799.5,"height":360,"top":297.84375,"right":904.5,"bottom":657.84375,"left":105},"title":"10.8 — Independent shared counter repair","task":"Both harts read shared 0 before writing. Each adds 1: predict the wrong result, then repair in a separate complete draft."}
+ACTUAL disclosure-broken Shared counter 1 · 0x00000000800000a8 · bytes 01 00 00 00 00 00 00 00 · done words (32 bits each): H0 1 · H1 1 H0 read → H1 read → H0 store → H1 store ["H0 read at 0x0000000080000054 · returned 0 · actual RAM before 0 / after 0","H1 read at 0x0000000080000054 · returned 0 · actual RAM before 0 / after 0","H0 store at 0x0000000080000070 · returned unavailable · actual RAM before 0 / after 1","H1 store at 0x0000000080000070 · returned unavailable · actual RAM before 1 / after 1","H0 read at 0x0000000080000094 · returned 1 · actual RAM before 1 / after 1"]
+CURRENT_ARTIFACT {
+  name: 'lesson.s',
+  sha256: '32ca1b14be3d229712c970597c1643652c40366cd87c005d36efa9ed41880ce9'
+} c4ccdb940906ffd8a36bce0283c39cff9dcc7f205bc7c901e6c8059f67fb59e0
+ACTUAL disclosure-repaired Shared counter 2 · 0x0000000080000098 · bytes 02 00 00 00 00 00 00 00 · done words (32 bits each): H0 1 · H1 1 Last H1 AMO: old 1 · RAM 2 ["H0 amoadd at 0x0000000080000058 · returned 0 · actual RAM before 0 / after 1","H1 amoadd at 0x0000000080000058 · returned 1 · actual RAM before 1 / after 2","H0 read at 0x0000000080000084 · returned 2 · actual RAM before 2 / after 2"]
+CURRENT_ARTIFACT {
+  name: 'lesson-scaffold.s',
+  sha256: '3ae5dfe893a4192e5b0ed9b5247cff8772cdc7dbb313e42be6c55147277eec1b'
+} 528031356dd28ae00cc7bd5c1e1d5f2bd1bb91f2bd85e856cb6c7b432b337334
+ACTUAL disclosure-fresh Shared counter 30 · 0x0000000080000098 · bytes 1e 00 00 00 00 00 00 00 · done words (32 bits each): H0 1 · H1 1 Last H1 AMO: old 27 · RAM 30 ["H0 amoadd at 0x000000008000005c · returned 0 · actual RAM before 0 / after 3","H1 amoadd at 0x000000008000005c · returned 3 · actual RAM before 3 / after 6","H0 amoadd at 0x000000008000005c · returned 6 · actual RAM before 6 / after 9","H1 amoadd at 0x000000008000005c · returned 9 · actual RAM before 9 / after 12","H0 amoadd at 0x000000008000005c · returned 12 · actual RAM before 12 / after 15","H1 amoadd at 0x000000008000005c · returned 15 · actual RAM before 15 / after 18","H0 amoadd at 0x000000008000005c · returned 18 · actual RAM before 18 / after 21","H1 amoadd at 0x000000008000005c · returned 21 · actual RAM before 21 / after 24","H0 amoadd at 0x000000008000005c · returned 24 · actual RAM before 24 / after 27","H1 amoadd at 0x000000008000005c · returned 27 · actual RAM before 27 / after 30","H0 read at 0x0000000080000088 · returned 30 · actual RAM before 30 / after 30"]
+CURRENT_ARTIFACT {
+  name: 'lesson-scaffold.s',
+  sha256: '092e0bb410204958c667cba3c357178de3573d617b2238b54c52aa212fd482e7'
+} 9d274fca2f9c31f1318101455e326dc0c99b4afa9a010b90de8fa14017f8d539
+COUNTER_DISCLOSURE_PASS
