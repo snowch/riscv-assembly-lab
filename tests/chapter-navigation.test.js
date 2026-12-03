@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { test } from "node:test";
-import { loadLessons, loadPublishedLegacyLessons, earlyRetiredLessons, retiredLessonIds } from "../tools/course-data.js";
+import { loadLessons, loadPublishedLegacyLessons, earlyRetiredLessons, chapterEightRetiredLessons, retiredLessonIds } from "../tools/course-data.js";
 const site=new URL("../site/",import.meta.url);
 const read=path => readFile(new URL(path,site),"utf8");
 const chapterTwo=["read-bits","one-pattern-two-readings","add-subtract","carry-overflow","word-results","change-selected-bits","shift-and-sign","compare-same-bits","branch-next-pc","jump-next-pc","loop-sum","multiply-halves","divide-and-remainder","decimal-digit-counter"];
@@ -71,7 +71,7 @@ test("the canonical course catalogue contains ordered Chapters I–VIII and ever
 test("retired mapped routes are not active pages, aliases or links; technical corpus retained",async()=>{
  const retired=[...retiredLessonIds];
  assert.equal(Object.keys(earlyRetiredLessons).length,9);
- assert.equal((await loadPublishedLegacyLessons()).length,32);
+ assert.equal((await loadPublishedLegacyLessons()).length,31);
  const fixture=await loadLessons();
  assert.equal(fixture.length,60);
  for(const id of retired)assert.ok(fixture.some(l=>l.id===id),id);
@@ -81,10 +81,10 @@ test("retired mapped routes are not active pages, aliases or links; technical co
   assert.ok(old.starter && old.challenge.reference,id);
  }
  const catalogue=JSON.parse(await read("course/catalog.json"));
- for(const replacements of Object.values(earlyRetiredLessons)) for(const unit of replacements) assert.ok(catalogue.some(l=>l.unit===unit),unit);
+ for(const replacements of [...Object.values(earlyRetiredLessons),...Object.values(chapterEightRetiredLessons)]) for(const unit of replacements) assert.ok(catalogue.some(l=>l.unit===unit),unit);
  assert.equal(catalogue.filter(l=>!l.legacy).length,73);
- assert.equal(catalogue.length,105);
- assert.ok(!catalogue.some(l=>["addition","constants-and-inputs"].includes(l.id)));
+ assert.equal(catalogue.length,104);
+ assert.ok(!catalogue.some(l=>["addition","constants-and-inputs","floating-point-bits"].includes(l.id)));
  assert.ok(catalogue.some(l=>l.id==="add-subtract") && catalogue.some(l=>l.id==="addition-wraps"));
  const files=await readdir(site,{recursive:true,withFileTypes:true});
  const retiredHref=new RegExp('href="[^"]*\\/(?:'+retired.join('|')+')\\/');

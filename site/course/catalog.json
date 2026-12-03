@@ -830,13 +830,5 @@
     "module": "appendices",
     "moduleTitle": "Further readings",
     "legacy": true
-  },
-  {
-    "id": "floating-point-bits",
-    "title": "Inspect a floating-point encoding as bits",
-    "summary": "Extract fields from stored binary32 bytes using integer loads and shifts.",
-    "module": "appendices",
-    "moduleTitle": "Further readings",
-    "legacy": true
   }
 ]
