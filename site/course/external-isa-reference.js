@@ -67,18 +67,40 @@ function renderCommands(){
   'work=$(mktemp -d)\nprintf "%s\\n" "$work/guest.sock"\n'+
   "qemu-riscv64 -cpu "+cpu+' -g "$work/guest.sock" lesson.elf'+
   (lesson.unit!=="9.2"?"\n# Repeat with vlen=256 instead of vlen=128.":"");
- const commands=scalar?["info registers t0 s0 s2"]:lesson.externalInspect;
- const iterationLine=editor.value.split("\n").findIndex(s=>s.trim()==="slli t1,t0,2")+1;
+ let commands=scalar?["info registers t0 s0 s2"]:lesson.externalInspect, before="";
+ if(lesson.unit==="9.5"){
+  const lines=editor.value.split("\n");
+  const lineNumber=text=>lines.findIndex(s=>s.trim()===text)+1;
+  const countWords=name=>{
+   const line=lines.find(s=>s.startsWith(name+": .word "));
+   const words=line?.slice((name+": .word ").length).split(",")??[];
+   return words.every(s=>/^-?\d+$/.test(s.trim()))?words.length:0;
+  };
+  const halt=message=>{$("external-debug-command").textContent=message;};
+  if(activity==="preservation"){
+   const steps=["vmv.v.i v8,7","vmsltu.vx v0,v9,t1","la a0,out"].map(lineNumber);
+   if(countWords("out")!==8||steps.some(n=>n===0)||!lineNumber("inspect_result:")){
+    halt("Restore the specified eight-word output and named observation steps before using this guidance.");return;
+   }
+   before=steps.map(n=>"(gdb) break lesson.s:"+n+"\n(gdb) continue\n(gdb) info registers vl vtype").join("\n")+"\n";
+   commands=["info registers t0 t3 t4 vl vtype","x/8dw &out","x/1xw &guard"];
+  }else{
+   const count=countWords("values");
+   const n=Number(lines.find(s=>/^\s*li a1,\d+$/.test(s))?.split(",")[1]);
+   if(count<1||count>17||!Number.isInteger(n)||n<0||n>count||!lineNumber("advance:")||!lineNumber("inspect_result:")||
+      !(lineNumber("li t1,0")||lineNumber("slli t1,t0,2"))){
+    halt("Restore an intended zero-stride or ordinary full-word version with an explicit allocated array before using this guidance.");return;
+   }
+   before="(gdb) break advance\n(gdb) commands\n> silent\n"+
+   '> printf "vl=%ld offset=%ld remaining=%ld\\n", $t0, $a0-(long)&values, $a1\n> continue\n> end\n';
+   commands=["info registers a0 a1 t0","x/"+count+"dw &values","x/1xw &guard"];
+  }
+ }
  $("external-debug-command").textContent=
   "gdb-multiarch lesson.elf\n"+
   "(gdb) set architecture riscv:rv64\n"+
   "(gdb) target remote /path/from/terminal-one/guest.sock\n"+
-  (lesson.unit==="9.5"&&iterationLine>0?
-   "(gdb) list loop\n# Verify the current ordinary slli t1,t0,2 source line.\n"+
-   "(gdb) break lesson.s:"+iterationLine+"\n(gdb) commands\n> silent\n"+
-   '> printf "vl=%ld offset=%ld remaining=%ld\\n", $t0, $a0-(long)&values, $a1\n> continue\n> end\n':
-   lesson.unit==="9.5"?"# Current source no longer has the verified iteration line; restore the intended ordinary code before using iteration guidance.\n":"")+
-  "(gdb) break inspect_result\n(gdb) continue\n"+commands.map(c=>"(gdb) "+c).join("\n")+"\n(gdb) continue";
+  before+"(gdb) break inspect_result\n(gdb) continue\n"+commands.map(c=>"(gdb) "+c).join("\n")+"\n(gdb) continue";
 }
 function showDraft(){
  restoring=true;
@@ -86,6 +108,7 @@ function showDraft(){
  if(prior?.doc.toString()===value)editor.restoreDraftState(prior);else editor.value=value;
  restoring=false;
  $("external-task").textContent=draft().task;
+ for(const record of document.querySelectorAll("[data-external-recording]"))record.hidden=record.dataset.externalRecording!==activity;
  $("external-restore").textContent=undoValue()!==null?"Undo restore":"Restore starter";
  $("external-save").textContent="Current complete Linux source. Download for external execution.";
  renderCommands();announceReference();

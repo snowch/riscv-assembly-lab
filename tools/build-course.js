@@ -469,16 +469,20 @@ for(const [index,id] of externalIXIds.entries()){
   ["info registers a0 a1 t0","p/d $a0-(long)&values","x/11dw &values","x/1xw &guard"],
   ["info registers a3","x/11dw &scalar_out","x/11dw &vector_out","x/1xw &guard_scalar","x/1xw &guard_vector"]
  ][index];
- lesson.externalDrafts={explore:{title:index===4?"Your arithmetic repair":"Example",source:await readFile(new URL(lesson.externalSource,externalIXSource),"utf8"),task:index===4?"Repair the ordinary vector arithmetic in your current source before running externally.":lesson.firstRun}};
+ lesson.externalDrafts={explore:{title:index===4?"Your arithmetic repair":"Example",source:await readFile(new URL(lesson.externalSource,externalIXSource),"utf8"),task:index===4?"Repair the ordinary vector arithmetic in your current source before running externally.":id==="vector-length"?"Predict vl for AVL 11 with 128-bit VLEN. Edit t0 or LMUL, download, then build and inspect t1 and t3 externally.":lesson.firstRun}};
  for(const [key,draft] of Object.entries(lesson.chapterDrafts)){
-  // The existing pointer-scale repair variant is held, not exposed as an
-  // executable/downloadable external draft until an approved safe activity.
+  // Keep the archived halfword source, but never expose it as an executable
+  // activity. The architect-approved safe zero-stride replacement follows.
   if(id==="vector-mask-strip-mining"&&key==="exercise")continue;
   if(!draft.externalSource&&key!=="blank")continue;
   lesson.externalDrafts[key]={title:draft.title,source:await readFile(new URL(draft.externalSource??draft.sourceFile,externalIXSource),"utf8"),task:draft.task};
  }
  if(id==="vector-mask-strip-mining"){
-  lesson.experiment.task="Use the valid allocated array and exact element count; compare fresh n=0,1,5,11,17. For n=17 extend the buffer to 17 words explicitly. The pointer-repair and direct tail-state activities remain independently gated.";
+  lesson.externalDrafts.explore={title:"Corrected strip-mining reference",source:await readFile(new URL("vector-mask-strip-mining-advance-linux.s",externalIXSource),"utf8"),task:"Compare actual vl, byte offset and remaining at advance. Keep the explicit array and count in bounds."};
+  lesson.externalDrafts.exercise={title:"Repair the safe zero stride",source:await readFile(new URL("vector-mask-strip-mining-zero-stride-linux.s",externalIXSource),"utf8"),task:"The loop finishes, but some negative values survive. Each word is four bytes. At advance, inspect vl, byte offset and remaining. Replace li t1,0 with slli t1,t0,2. Rebuild, then check the offset, all words and guard."};
+  lesson.externalDrafts.preservation={title:"Preserve masked and tail elements",source:await readFile(new URL("vector-mask-tail-preservation-linux.s",externalIXSource),"utf8"),task:"Initialize every element to 7. Set vl=3; the mask enables indices 0 and 1. Index 2 is active but masked off; indices 3 onward are tails. Predict which values survive. Restore full vl and store the group to inspect its actual contents."};
+  lesson.experiment.task="Compare fresh n=0,1,5,11,17 with an explicit allocated buffer; for n=17 extend the array to 17 words. The safe zero-stride repair uses the same beginning of the allocated array; the archived halfword-stride variant is never executed. A scale of one advances 2*vl bytes rather than 4*vl.";
+  lesson.experiment.hint="Use the named advance breakpoint. The separate preservation activity demonstrates actual architectural group contents through a real store after restoring full vl; no direct vector register API is claimed.";
  }
  if(id==="scalar-vector-add")lesson.externalReferenceAttempt="reference";
  localChapterNine.push(lesson);

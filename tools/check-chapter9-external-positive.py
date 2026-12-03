@@ -30,7 +30,7 @@ def command(args, env=None):
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def positive(label, name, cpu, inspect, expected, *, iteration=False, source_text=None):
+def positive(label, name, cpu, inspect, expected, *, iteration=False, source_text=None, csr_expected=None):
     with tempfile.TemporaryDirectory(prefix="ix-positive-") as folder:
         folder = Path(folder)  # private 0700 directory; no public TCP debugger listener
         source = SOURCE / name
@@ -53,10 +53,22 @@ def positive(label, name, cpu, inspect, expected, *, iteration=False, source_tex
         program = ["set pagination off", "set architecture riscv:rv64", f"target remote {sock}"]
         if iteration:
             source_lines = source.read_text().splitlines()
-            line = next(i+1 for i,s in enumerate(source_lines) if s.strip()=="slli t1,t0,2")
-            program += [f"break {source}:{line}", "commands", "silent",
+            if isinstance(iteration,dict):
+                target="advance"
+                assert "advance:" in source_lines
+            else:
+                line = next(i+1 for i,s in enumerate(source_lines) if s.strip()=="slli t1,t0,2")
+                target=f"{source}:{line}"
+            program += [f"break {target}", "commands", "silent",
                         'printf "ITER %ld %ld %ld\\n", $t0, $a0-(long)&values, $a1',
                         "continue", "end"]
+        if csr_expected is not None:
+            lines=source.read_text().splitlines()
+            starts=("vmv.v.i v8,7","vmsltu.vx v0,v9,t1","la a0,out")
+            for prefix in starts:
+                line=next(i+1 for i,s in enumerate(lines) if s.strip()==prefix)
+                program += [f"break {source}:{line}","continue","info registers vl vtype",
+                            'printf "CSR %ld 0x%lx\\n", $vl, $vtype']
         program += ["break inspect_result", "continue", *inspect, "continue"]
         gdb.write_text("\n".join(program)+"\n")
         with (folder/"qemu.log").open("w") as log:
@@ -82,16 +94,23 @@ def positive(label, name, cpu, inspect, expected, *, iteration=False, source_tex
         assert (expected(values) if callable(expected) else values==expected), (label, values, expected)
         iterations=[tuple(map(int,m.groups())) for m in re.finditer(r"^ITER (\d+) (\d+) (\d+)$", output, re.M)]
         if iteration:
+            n=iteration["n"] if isinstance(iteration,dict) else 11
+            stride=iteration["stride"] if isinstance(iteration,dict) else 4
+            vlmax=4 if "vlen=128" in cpu else 8
             total=0
             for vl,offset,remaining in iterations:
-                assert offset==total*4 and remaining==11-total and 0<vl<=remaining
+                assert offset==total*stride and remaining==n-total and 0<vl<=remaining
+                low=remaining if remaining<=vlmax else vlmax if remaining>=2*vlmax else (remaining+1)//2
+                assert low<=vl<=min(remaining,vlmax)
                 total+=vl
-            assert total==11
-            if "vlen=128" in cpu: assert [v for v,_,_ in iterations]==[4,4,3]
-            else: assert 6<=iterations[0][0]<=8
-        print("OBSERVED",json.dumps({"label":label,"values":values,"iterations":iterations},sort_keys=True))
-        return {"label":label,"values":values,"iterations":iterations,"cpu":cpu,
+            assert total==n
+        csr=[(int(m[0]),int(m[1],16)) for m in re.findall(r"^CSR (\d+) (0x[0-9a-f]+)$",output,re.M)]
+        if csr_expected is not None:assert csr==csr_expected,(label,csr,csr_expected)
+        record={"label":label,"values":values,"iterations":iterations,"cpu":cpu,
                 "sourceSHA256":digest(source),"elfSHA256":digest(elf)}
+        if csr_expected is not None:record["csr"]=csr
+        print("OBSERVED",json.dumps(record,sort_keys=True))
+        return record
 
 if __name__=="__main__":
     print(command([PREFIX+"as","--version"], NATIVE_ENV).splitlines()[0])

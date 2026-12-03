@@ -30,7 +30,7 @@ function recorded(lesson,rows) {
  <p><strong>Previously executed, not live.</strong> Actual original-source QEMU Linux / RV64 GDB readings. Rebuild externally for your current source.</p>
  ${starter?`<p>Actual starter input t0 (hex): <code>${e(starter.values[4].slice(2).match(/.{4}/g).join(" "))}</code> · rotate input t1 = ${e(String(starter.values[5]))}</p><div class="external-bit-groups" role="img" aria-label="Recorded input bits with one-bits highlighted">${observedBits.match(/.{16}/g).map(group=>`<span>${[...group].map(bit=>bit==="1"?"<mark>1</mark>":"0").join("")}</span>`).join("")}</div>`:""}
  ${lesson.unit==="9.4"?'<p>Actual input arrays remained unchanged; signed and raw output were read from their named memory regions.</p>':""}
- ${lesson.unit==="9.5"?'<p>Actual vl, byte offset from values and remaining are recorded immediately after each ordinary store and before advancing. Mask illustrates the input sign test; vector/tail register state is not established by memory evidence.</p>':""}
+ ${lesson.unit==="9.5"?'<p>Actual vl, byte offset from values and remaining are recorded immediately after each ordinary store and before advancing. Strip-mining memory bounds alone do not establish vector/tail register contents.</p>':""}
  ${lesson.unit==="9.6"?'<p>Recorded results use the repaired reference, not the unmodified subtraction attempt. No measured hardware speed is implied.</p>':""}
  ${lesson.unit==="9.3"?`<ul class="external-csr-record">${rendered.map(r=>`<li><strong>VLEN ${e(r[0])}</strong> · AVL ${e(String(r[1]))}<div>vlenb ${e(String(r[2]))} · returned vl ${e(String(r[3]))} · CSR vl ${e(String(r[4]))} · vtype ${e(r[5])}</div></li>`).join("")}</ul>`:`<div class="external-table-region" role="region" aria-label="Recorded external results" tabindex="0">${table(headings[lesson.unit],rendered)}</div>`}</section>`;
 }
@@ -41,7 +41,20 @@ export function vectorLengthModelMarkup(){
  <label>LMUL<select id="model-lmul"><option>1</option><option>2</option></select></label>
  <label>Requested AVL<select id="model-avl">${[0,1,3,11,16].map(n=>`<option${n===11?' selected':''}>${n}</option>`).join("")}</select></label></div>
  <p id="model-range" role="status"></p><div id="model-slots" role="img" aria-label="Conceptual slots"></div>
- <p>32-bit abstract slots: solid = guaranteed active, dashed = permitted additional, empty = inactive. Agnostic values are not predicted.</p></section>`;
+ <p>32-bit abstract slots: solid = guaranteed active, dashed = permitted additional (not an observed active lane), empty = inactive. Agnostic values are not predicted.</p></section>`;
+}
+function safe95Records(observations) {
+ const rows=observations.safe95.records;
+ const profile=r=>r.cpu.match(/vlen=(\d+)/)[1];
+ const stripRows=limit=>rows.filter(limit).map(r=>[profile(r),r.label.match(/n(\d+)/)?.[1]??"11",r.iterations.map(it=>it.join(" / ")).join("; ")||"No iteration",r.values.slice(2,-1).join(", "),r.values[0],r.values[1],hex(r.values.at(-1))]);
+ const stripTable=limit=>table(["VLEN","n","vl / offset / remaining","Actual values","Remaining","Final offset","Guard"],stripRows(limit));
+ const tailRows=rows.filter(r=>r.label.includes("preservation")).map(r=>[r.label.match(/preservation (.+) VLEN/)[1],profile(r),r.csr.map(([vl,vtype])=>vl+" / 0x"+vtype.toString(16)).join(" → "),r.values.slice(5,-1).join(", "),hex(r.values.at(-1))]);
+ return `<section id="external-safe95-record" class="external-record" aria-labelledby="safe95-heading"><h2 id="safe95-heading">Recorded activity observations</h2><p><strong>Previously executed, not live.</strong> These are actual external recordings for the named example source, not your current edits.</p>
+ <div data-external-recording="explore"><p>The corrected named <code>advance</code> path advances by exactly 4 × vl bytes. Fresh cases use the explicit allocated buffers.</p>
+ <div class="external-table-region" tabindex="0" role="region" aria-label="Recorded corrected strip-mining outcomes">${stripTable(r=>r.label.includes("corrected n11"))}</div>
+ <details><summary>Actual fresh cases n=0,1,5,17</summary><div class="external-table-region" tabindex="0" role="region" aria-label="Recorded fresh strip-mining cases">${stripTable(r=>r.label.includes("corrected")&&!r.label.includes("n11"))}</div></details></div>
+ <div data-external-recording="exercise" hidden><p>The zero stride safely repeats the beginning of the original allocated array while remaining decreases. Compare surviving negatives; repair to the ordinary full-word stride before your next comparison.</p><div class="external-table-region" tabindex="0" role="region" aria-label="Recorded zero-stride outcomes">${stripTable(r=>r.label.includes("zero-stride"))}</div></div>
+ <div data-external-recording="preservation" hidden><p>Actual full initialized group contents are observed through a real store after restoring vl. This source allocates eight words for VLEN128/256 only; never select a larger profile. The four unwritten words at VLEN128 retain −99. No direct vector debugger API or agnostic-state grade.</p><div class="external-table-region" tabindex="0" role="region" aria-label="Recorded mask and tail preservation">${table(["Case","VLEN","Actual vl / vtype full → reduced → full","Actual out","Guard"],tailRows)}</div><p>Fresh A: set t1=1 and add −2. Fresh B: set t2=2 and add 5. Predict retained initialized elements before comparing the actual store.</p></div></section>`;
 }
 function expectedCases(lesson){
  if(lesson.unit==="9.2")return table(lesson.caseColumns,lesson.cases);
@@ -53,6 +66,9 @@ function expectedCases(lesson){
 export function externalLessonMarkup(lesson, observations){
  const rows=recordsFor(lesson,observations.records);
  const source=lesson.externalDrafts.explore.source;
+ const evidence=lesson.unit==="9.5"?safe95Records(observations):recorded(lesson,rows);
+ const model=lesson.unit==="9.3"?`${vectorLengthModelMarkup()}<details class="explanation"><summary>Scoped ELEN64 configuration proof</summary><p>Configured ELEN64 supports a legal e64,m1 setting in the recorded external profiles (actual vtype 0xd8). This does not establish broad e64 operation support.</p></details>`:"";
+ const adjacent=["9.3","9.5"].includes(lesson.unit);
  const drafts=Object.entries(lesson.externalDrafts).map(([key,d])=>`<option value="${e(key)}"${key===lesson.externalReferenceAttempt?' disabled':''}>${e(d.title)}</option>`).join("");
  return `<section class="reference-first-action external-target"><strong>External Linux RV64 only.</strong> Edit and download; use local QEMU. There is no browser Run for this extension.</section>
  <section class="external-workbench" aria-labelledby="external-source-title">
@@ -62,14 +78,15 @@ export function externalLessonMarkup(lesson, observations){
  <div class="external-actions"><button type="button" id="external-download" class="primary">Download current source</button><button type="button" id="external-restore">Restore starter</button><button type="button" id="external-import">Import source</button><input id="external-file" type="file" accept=".s,.asm,text/plain" hidden></div>
  <p id="external-save" role="status">Source is editable; use Download for the current file.</p>
  </section>
+ ${adjacent?evidence+model:""}
  <section class="external-command-region" aria-labelledby="external-command-heading"><h2 id="external-command-heading">Build and observe externally</h2>
  <p>Tested: ${e(observations.gnu)}, ${e(observations.qemu)}, ${e(observations.gdb)}. Use an RV64-capable GNU GDB (the tested executable accepts <code>riscv:rv64</code>; use the name installed on your machine). These commands require local tools, not this browser.</p>
  <h3>Terminal one — build and start the local process</h3><p>Save the downloaded file as <code>lesson.s</code>. The complete source uses Linux exit 93; it is not an xv6 source or hidden wrapper.</p>
  <pre id="external-build-command" tabindex="0"></pre><p>Use a private temporary Unix socket for your own local QEMU process. Keep this terminal open; copy its printed socket path to the next terminal. Rebuild and use a fresh socket after each edit.</p>
- <h3>Terminal two — read the actual named result</h3><pre id="external-debug-command" tabindex="0"></pre>${lesson.unit==="9.5"?'<p>For each iteration, use the actual source line containing <code>slli t1,t0,2</code> and the listed ordinary source breakpoint. After an edit recalculate that line. Use normal Continue, not manually set PC. Direct tail-state exercise remains gated.</p>':""}
+ <h3>Terminal two — read the actual named result</h3><pre id="external-debug-command" tabindex="0"></pre>${lesson.unit==="9.5"?'<p>For strip-mining and safe repair use the linked <code>advance</code> breakpoint. For preservation read actual vl/vtype at the configured source steps, then named out and guard at inspect_result. Use only the specified allocated buffers and profiles.</p>':""}
  ${["9.5","9.6"].includes(lesson.unit)?'<p>For an explicitly extended valid array, adjust the named GDB word count to the actual allocated array length; never read past that named buffer.</p>':""}
- ${lesson.unit==="9.5"?'<p>The pointer-scale repair variant remains held pending a safe approved external exercise. Use the valid canonical source and explicitly allocated buffer for normal edit cases only.</p>':""}
+ ${lesson.unit==="9.5"?'<p>The archived halfword-stride variant is not an executable activity. Use the safe zero-stride draft and ordinary corrected reference only.</p>':""}
  </section>
- ${recorded(lesson,rows)}${lesson.unit==="9.3"?`${vectorLengthModelMarkup()}<details class="explanation"><summary>Scoped ELEN64 configuration proof</summary><p>Configured ELEN64 supports a legal e64,m1 setting in the recorded external profiles (actual vtype 0xd8). This does not establish broad e64 operation support.</p></details>`:""}
+ ${adjacent?"":evidence+model}
  <section class="next-step" aria-labelledby="external-practice-heading"><div><h2 id="external-practice-heading">Edit and compare</h2><p>${e(lesson.experiment.task)}</p><p><strong>Expected readings, not current results:</strong> ${e(lesson.firstObservation)}</p><p>${e(lesson.experiment.hint)}</p>${lesson.unit==="9.6"?'<p>Conceptual only: two 4-byte reads and one 4-byte write per element give 12 × n logical bytes for either algorithm. If B bytes/s is sustained memory throughput with no overhead, 12 × n / B seconds is a lower bound in that ideal model, not measured cache traffic, instruction counts or hardware time.</p>':""}<div class="external-table-region" role="region" aria-label="Expected fresh readings" tabindex="0">${expectedCases(lesson)}</div></div></section>`;
 }
