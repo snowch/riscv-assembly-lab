@@ -1,0 +1,367 @@
+GNU assembler (GNU Binutils for Debian) 2.44
+GNU ld (GNU Binutils for Debian) 2.44
+qemu-riscv64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+GNU gdb (GDB) 17.2
+BUILD {"cpu": "rv64,zbb=true", "elfSHA256": "1b9f569e2a70f807d5e6845296c44bf878dae4ac832a24fcf726bded6fa14d5d", "label": "9.2 publication exact download", "march": "rv64gc_zbb", "sourceSHA256": "ec1d592ac97100ca4a9f2b8fc2f5f7ceffff4126ded5426f94a04117e33a2a2c"}
+ELF
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x100b0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          1416 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         2
+  Size of section headers:           64 (bytes)
+  Number of section headers:         11
+  Section header string table index: 10
+Attribute Section: riscv
+File Attributes
+  Tag_RISCV_arch: "rv64i2p0_m2p0_a2p0_f2p0_d2p0_c2p0_zmmul1p0_zaamo1p0_zalrsc1p0_zbb1p0"
+LINKED
+/dev/shm/ix-positive-dnp3e2zv/program.elf:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+00000000000100b0 <_start>:
+   100b0:	fff0029b          	addiw	t0,zero,-1
+   100b4:	03f29293          	slli	t0,t0,0x3f
+   100b8:	00128293          	addi	t0,t0,1
+   100bc:	00100313          	li	t1,1
+   100c0:	60229413          	cpop	s0,t0
+   100c4:	60029493          	clz	s1,t0
+   100c8:	60129913          	ctz	s2,t0
+   100cc:	6062d9b3          	ror	s3,t0,t1
+
+00000000000100d0 <inspect_result>:
+   100d0:	00000513          	li	a0,0
+   100d4:	05d00893          	li	a7,93
+   100d8:	00000073          	ecall
+ACTUAL
+9.2 publication exact download
+The target architecture is set to "riscv:rv64".
+_start () at /dev/shm/ix-positive-dnp3e2zv/online-9.2.s:6
+6	    li t0,0x8000000000000001
+Breakpoint 1 at 0x100d0: file /dev/shm/ix-positive-dnp3e2zv/online-9.2.s, line 13.
+
+Breakpoint 1, inspect_result () at /dev/shm/ix-positive-dnp3e2zv/online-9.2.s:13
+13	    li a0,0
+t0             0x8000000000000001	-9223372036854775807
+t1             0x1	1
+s0             0x2                 0x2
+s1             0x0	0
+s2             0x0	0
+s3             0xc000000000000000	-4611686018427387904
+OBS 2 0 0 0xc000000000000000 0x8000000000000001 1
+[Inferior 1 (process 1657708) exited normally]
+OBSERVED {"cpu": "rv64,zbb=true", "elfSHA256": "1b9f569e2a70f807d5e6845296c44bf878dae4ac832a24fcf726bded6fa14d5d", "iterations": [], "label": "9.2 publication exact download", "sourceSHA256": "ec1d592ac97100ca4a9f2b8fc2f5f7ceffff4126ded5426f94a04117e33a2a2c", "values": [2, 0, 0, 13835058055282163712, 9223372036854775809, 1]}
+BUILD {"cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0", "elfSHA256": "9ce4159f753d7c7fe764af29f4b3e0a144788d7c6a9b0661ac332c3a6481e50f", "label": "9.3 publication exact download", "march": "rv64gcv", "sourceSHA256": "cbc0b241c0f982c8c1f78c872b3ea65ea84c13733eeec5bdf9403e0dce564993"}
+ELF
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x100b0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          1552 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         2
+  Size of section headers:           64 (bytes)
+  Number of section headers:         11
+  Section header string table index: 10
+Attribute Section: riscv
+File Attributes
+  Tag_RISCV_arch: "rv64i2p0_m2p0_a2p0_f2p0_d2p0_c2p0_v1p0_zmmul1p0_zaamo1p0_zalrsc1p0_zve32f1p0_zve32x1p0_zve64d1p0_zve64f1p0_zve64x1p0_zvl128b1p0_zvl32b1p0_zvl64b1p0"
+  Tag_RISCV_priv_spec: 1
+  Tag_RISCV_priv_spec_minor: 11
+LINKED
+/dev/shm/ix-positive-yq76j6gm/program.elf:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+00000000000100b0 <_start>:
+   100b0:	00300293          	li	t0,3
+   100b4:	0d02f357          	vsetvli	t1,t0,e32,m1,ta,ma
+   100b8:	c22023f3          	csrr	t2,vlenb
+   100bc:	c2002e73          	csrr	t3,vl
+   100c0:	c2102ef3          	csrr	t4,vtype
+
+00000000000100c4 <inspect_result>:
+   100c4:	00000513          	li	a0,0
+   100c8:	05d00893          	li	a7,93
+   100cc:	00000073          	ecall
+ACTUAL
+9.3 publication exact download
+The target architecture is set to "riscv:rv64".
+_start () at /dev/shm/ix-positive-yq76j6gm/online-9.3.s:6
+6	    li t0,3
+Breakpoint 1 at 0x100c4: file /dev/shm/ix-positive-yq76j6gm/online-9.3.s, line 12.
+
+Breakpoint 1, inspect_result () at /dev/shm/ix-positive-yq76j6gm/online-9.3.s:12
+12	    li a0,0
+t0             0x3	3
+t1             0x3	3
+t2             0x10	16
+t3             0x3	3
+t4             0xd0	208
+OBS 3 3 16 3 0xd0
+[Inferior 1 (process 1657721) exited normally]
+OBSERVED {"cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0", "elfSHA256": "9ce4159f753d7c7fe764af29f4b3e0a144788d7c6a9b0661ac332c3a6481e50f", "iterations": [], "label": "9.3 publication exact download", "sourceSHA256": "cbc0b241c0f982c8c1f78c872b3ea65ea84c13733eeec5bdf9403e0dce564993", "values": [3, 3, 16, 3, 208]}
+BUILD {"cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0", "elfSHA256": "5940791274a7037d38e5c6320be5f134bdf132d70af5d68b914512cf0084cad9", "label": "9.4 publication exact download", "march": "rv64gcv", "sourceSHA256": "53a27e36300e3b310d1fc14ba3d762b3b6c975ac48ab79b93a08b074054bbbc7"}
+ELF
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x100e8
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          1840 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         3
+  Size of section headers:           64 (bytes)
+  Number of section headers:         12
+  Section header string table index: 11
+Attribute Section: riscv
+File Attributes
+  Tag_RISCV_arch: "rv64i2p0_m2p0_a2p0_f2p0_d2p0_c2p0_v1p0_zmmul1p0_zaamo1p0_zalrsc1p0_zve32f1p0_zve32x1p0_zve64d1p0_zve64f1p0_zve64x1p0_zvl128b1p0_zvl32b1p0_zvl64b1p0"
+LINKED
+/dev/shm/ix-positive-vfg8pocy/program.elf:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+00000000000100e8 <_start>:
+   100e8:	00001517          	auipc	a0,0x1
+   100ec:	03c50513          	addi	a0,a0,60 # 11124 <__DATA_BEGIN__>
+   100f0:	00001597          	auipc	a1,0x1
+   100f4:	04458593          	addi	a1,a1,68 # 11134 <b>
+   100f8:	00001617          	auipc	a2,0x1
+   100fc:	04c60613          	addi	a2,a2,76 # 11144 <out>
+   10100:	00400293          	li	t0,4
+   10104:	0d02f357          	vsetvli	t1,t0,e32,m1,ta,ma
+   10108:	02056407          	vle32.v	v8,(a0)
+   1010c:	0205e487          	vle32.v	v9,(a1)
+   10110:	02848557          	vadd.vv	v10,v8,v9
+   10114:	02066527          	vse32.v	v10,(a2)
+
+0000000000010118 <inspect_result>:
+   10118:	00000513          	li	a0,0
+   1011c:	05d00893          	li	a7,93
+   10120:	00000073          	ecall
+ACTUAL
+9.4 publication exact download
+The target architecture is set to "riscv:rv64".
+_start () at /dev/shm/ix-positive-vfg8pocy/online-9.4.s:13
+13	    la a0,a
+Breakpoint 1 at 0x10118: file /dev/shm/ix-positive-vfg8pocy/online-9.4.s, line 23.
+
+Breakpoint 1, inspect_result () at /dev/shm/ix-positive-vfg8pocy/online-9.4.s:23
+23	    li a0,0
+t1             0x4	4
+0x11124:	1	-2	3	2147483647
+0x11134:	10	20	-30	1
+0x11144:	11	18	-27	-2147483648
+0x11144:	0x0000000b	0x00000012	0xffffffe5	0x80000000
+0x11154:	0x13579bdf
+OBS 4 1 -2 3 2147483647 10 20 -30 1 11 18 -27 -2147483648 0x13579bdf
+[Inferior 1 (process 1657734) exited normally]
+OBSERVED {"cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0", "elfSHA256": "5940791274a7037d38e5c6320be5f134bdf132d70af5d68b914512cf0084cad9", "iterations": [], "label": "9.4 publication exact download", "sourceSHA256": "53a27e36300e3b310d1fc14ba3d762b3b6c975ac48ab79b93a08b074054bbbc7", "values": [4, 1, -2, 3, 2147483647, 10, 20, -30, 1, 11, 18, -27, -2147483648, 324508639]}
+BUILD {"cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0", "elfSHA256": "9027c005efe143a5584ee71d3fac802f20ff491b0f626f5fcb0a5fa088e852a0", "label": "9.5 publication exact download", "march": "rv64gcv", "sourceSHA256": "64ff404795eb03f22a0ec9e03d5403311b2bcbd440de423b16532121a772ab94"}
+ELF
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x100e8
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          1792 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         3
+  Size of section headers:           64 (bytes)
+  Number of section headers:         12
+  Section header string table index: 11
+Attribute Section: riscv
+File Attributes
+  Tag_RISCV_arch: "rv64i2p0_m2p0_a2p0_f2p0_d2p0_c2p0_v1p0_zmmul1p0_zaamo1p0_zalrsc1p0_zve32f1p0_zve32x1p0_zve64d1p0_zve64f1p0_zve64x1p0_zvl128b1p0_zvl32b1p0_zvl64b1p0"
+LINKED
+/dev/shm/ix-positive-9oa67g21/program.elf:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+00000000000100e8 <_start>:
+   100e8:	010072d7          	vsetvli	t0,zero,e32,m1,tu,mu
+   100ec:	5e03b457          	vmv.v.i	v8,7
+   100f0:	5208a4d7          	vid.v	v9
+   100f4:	00200313          	li	t1,2
+   100f8:	00300393          	li	t2,3
+   100fc:	0103fe57          	vsetvli	t3,t2,e32,m1,tu,mu
+   10100:	6a934057          	vmsltu.vx	v0,v9,t1
+   10104:	0081b457          	vadd.vi	v8,v8,3,v0.t
+   10108:	01007ed7          	vsetvli	t4,zero,e32,m1,tu,mu
+   1010c:	00001517          	auipc	a0,0x1
+   10110:	01850513          	addi	a0,a0,24 # 11124 <__DATA_BEGIN__>
+   10114:	02056427          	vse32.v	v8,(a0)
+
+0000000000010118 <inspect_result>:
+   10118:	00000513          	li	a0,0
+   1011c:	05d00893          	li	a7,93
+   10120:	00000073          	ecall
+ACTUAL
+9.5 publication exact download
+The target architecture is set to "riscv:rv64".
+_start () at /dev/shm/ix-positive-9oa67g21/online-9.5.s:10
+10	    vsetvli t0,zero,e32,m1,tu,mu
+Breakpoint 1 at 0x10118: file /dev/shm/ix-positive-9oa67g21/online-9.5.s, line 22.
+
+Breakpoint 1, inspect_result () at /dev/shm/ix-positive-9oa67g21/online-9.5.s:22
+22	    li a0,0
+t0             0x4	4
+t3             0x3	3
+t4             0x4	4
+vl             0x4	4
+vtype          0x10	16
+0x11124:	10	10	7	7
+0x11134:	-99	-99	-99	-99
+0x11144:	0x13579bdf
+OBS 4 3 4 4 0x10 10 10 7 7 -99 -99 -99 -99 0x13579bdf
+[Inferior 1 (process 1657747) exited normally]
+OBSERVED {"cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0", "elfSHA256": "9027c005efe143a5584ee71d3fac802f20ff491b0f626f5fcb0a5fa088e852a0", "iterations": [], "label": "9.5 publication exact download", "sourceSHA256": "64ff404795eb03f22a0ec9e03d5403311b2bcbd440de423b16532121a772ab94", "values": [4, 3, 4, 4, 16, 10, 10, 7, 7, -99, -99, -99, -99, 324508639]}
+BUILD {"cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0", "elfSHA256": "4d3d460c6a5daa538efd4694dea54524a05eb5cc0be412f58c4a1d20e1aebf64", "label": "9.6 publication exact download", "march": "rv64gcv", "sourceSHA256": "9d10e31a24e9889e8685733fb506bed69e803194456225509c52dc8309480bdf"}
+ELF
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              EXEC (Executable file)
+  Machine:                           RISC-V
+  Version:                           0x1
+  Entry point address:               0x100e8
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          2400 (bytes into file)
+  Flags:                             0x5, RVC, double-float ABI
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         3
+  Size of section headers:           64 (bytes)
+  Number of section headers:         12
+  Section header string table index: 11
+Attribute Section: riscv
+File Attributes
+  Tag_RISCV_arch: "rv64i2p0_m2p0_a2p0_f2p0_d2p0_c2p0_v1p0_zmmul1p0_zaamo1p0_zalrsc1p0_zve32f1p0_zve32x1p0_zve64d1p0_zve64f1p0_zve64x1p0_zvl128b1p0_zvl32b1p0_zvl64b1p0"
+LINKED
+/dev/shm/ix-positive-42x6mvx9/program.elf:     file format elf64-littleriscv
+
+
+Disassembly of section .text:
+
+00000000000100e8 <_start>:
+   100e8:	00001517          	auipc	a0,0x1
+   100ec:	09c50513          	addi	a0,a0,156 # 11184 <__DATA_BEGIN__>
+   100f0:	00001597          	auipc	a1,0x1
+   100f4:	0c058593          	addi	a1,a1,192 # 111b0 <b>
+   100f8:	00001617          	auipc	a2,0x1
+   100fc:	0e460613          	addi	a2,a2,228 # 111dc <scalar_out>
+   10100:	00200693          	li	a3,2
+   10104:	02068463          	beqz	a3,1012c <vector_begin>
+
+0000000000010108 <scalar_loop>:
+   10108:	00052283          	lw	t0,0(a0)
+   1010c:	0005a303          	lw	t1,0(a1)
+   10110:	006283bb          	addw	t2,t0,t1
+   10114:	00762023          	sw	t2,0(a2)
+   10118:	00450513          	addi	a0,a0,4
+   1011c:	00458593          	addi	a1,a1,4
+   10120:	00460613          	addi	a2,a2,4
+   10124:	fff68693          	addi	a3,a3,-1
+   10128:	fe0690e3          	bnez	a3,10108 <scalar_loop>
+
+000000000001012c <vector_begin>:
+   1012c:	00001517          	auipc	a0,0x1
+   10130:	05850513          	addi	a0,a0,88 # 11184 <__DATA_BEGIN__>
+   10134:	00001597          	auipc	a1,0x1
+   10138:	07c58593          	addi	a1,a1,124 # 111b0 <b>
+   1013c:	00001617          	auipc	a2,0x1
+   10140:	0d060613          	addi	a2,a2,208 # 1120c <vector_out>
+   10144:	00200693          	li	a3,2
+   10148:	02068863          	beqz	a3,10178 <inspect_result>
+
+000000000001014c <vector_loop>:
+   1014c:	0d06f2d7          	vsetvli	t0,a3,e32,m1,ta,ma
+   10150:	02056407          	vle32.v	v8,(a0)
+   10154:	0205e487          	vle32.v	v9,(a1)
+   10158:	02848557          	vadd.vv	v10,v8,v9
+   1015c:	02066527          	vse32.v	v10,(a2)
+   10160:	00229313          	slli	t1,t0,0x2
+   10164:	00650533          	add	a0,a0,t1
+   10168:	006585b3          	add	a1,a1,t1
+   1016c:	00660633          	add	a2,a2,t1
+   10170:	405686b3          	sub	a3,a3,t0
+   10174:	fc069ce3          	bnez	a3,1014c <vector_loop>
+
+0000000000010178 <inspect_result>:
+   10178:	00000513          	li	a0,0
+   1017c:	05d00893          	li	a7,93
+   10180:	00000073          	ecall
+ACTUAL
+9.6 publication exact download
+The target architecture is set to "riscv:rv64".
+_start () at /dev/shm/ix-positive-42x6mvx9/online-9.6.s:14
+14	    la a0,a
+Breakpoint 1 at 0x10178: file /dev/shm/ix-positive-42x6mvx9/online-9.6.s, line 48.
+
+Breakpoint 1, inspect_result () at /dev/shm/ix-positive-42x6mvx9/online-9.6.s:48
+48	    li a0,0
+a3             0x0	0
+0x111dc:	-2147483648	0	0	0
+0x111ec:	0	0	0	0
+0x111fc:	0	0	0
+0x1120c:	-2147483648	0	0	0
+0x1121c:	0	0	0	0
+0x1122c:	0	0	0
+0x111dc:	0x80000000	0x00000000
+0x1120c:	0x80000000	0x00000000
+0x11208:	0x13579bdf
+0x11238:	0x2468ace0
+OBS 0 -2147483648 0 0 0 0 0 0 0 0 0 0 -2147483648 0 0 0 0 0 0 0 0 0 0 0x13579bdf 0x2468ace0
+[Inferior 1 (process 1657760) exited normally]
+OBSERVED {"cpu": "rv64,v=true,vlen=128,elen=64,vext_spec=v1.0", "elfSHA256": "4d3d460c6a5daa538efd4694dea54524a05eb5cc0be412f58c4a1d20e1aebf64", "iterations": [], "label": "9.6 publication exact download", "sourceSHA256": "9d10e31a24e9889e8685733fb506bed69e803194456225509c52dc8309480bdf", "values": [0, -2147483648, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2147483648, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 324508639, 610839776]}
+PUBLISHED_NATIVE_PASS 5/5 positive ordinary exact current downloads; external only

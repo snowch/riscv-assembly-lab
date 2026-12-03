@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/dev/shm/ix-published-fef3d917/verify-publication.py", line 44, in <module>
+    assert not failed
+           ^^^^^^^^^^
+AssertionError

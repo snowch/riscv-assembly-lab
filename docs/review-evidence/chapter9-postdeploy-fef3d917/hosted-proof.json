@@ -1,0 +1,1090 @@
+{
+  "workflow": 47143510983,
+  "commit": "fef3d9172e1a57e43826a1d440077c0b72b1dddc",
+  "jobs": [
+    {
+      "id": 144385137495,
+      "name": "Independent QEMU and reference checks",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47143510983,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install independent RISC-V execution checker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify external xv6 reference build and shell return",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify independent instruction-reference recordings",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Check both counter directions against xv6 and QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Check JAL/JALR with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Check multiplication with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Check division with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Check digit counter with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Check ADD encoding with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Check I/S encoding with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Check B/J encoding with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        },
+        {
+          "name": "Check U-format with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16
+        },
+        {
+          "name": "Check pseudo-instruction objects and linked execution with independent tools",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Check fetch and next-PC fixtures with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Check datapath instruction fixtures with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Check independent loop fixtures with QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Verify independent Chapter V complete bodies and ABI",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Verify independent IV and V objective follow-up fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Verify independent Chapter VII functional trace fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 45
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 46
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 47
+        }
+      ]
+    },
+    {
+      "id": 144385137833,
+      "name": "Node and native background protocol",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47143510983,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run npm test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    },
+    {
+      "id": 144385137908,
+      "name": "Deterministic build and full browser inventory",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47143510983,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Verify bundled editor",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run npm run check:assets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Verify generated course pages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Build exact immutable release",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Verify generated source remains identical",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Verify current and immutable release identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "List complete native Playwright inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    },
+    {
+      "id": 144385138573,
+      "name": "Complete lesson and challenge corpus",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47143510983,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install independent RISC-V execution checker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Check every lesson and challenge corpus",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 144385476641,
+      "name": "Browser shard 3/4",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47143510983,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify exact tested package identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "List native shard inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run complete native browser shard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Record successful completion of this shard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    },
+    {
+      "id": 144385476733,
+      "name": "Browser shard 2/4",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47143510983,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify exact tested package identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "List native shard inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run complete native browser shard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Record successful completion of this shard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    },
+    {
+      "id": 144385476763,
+      "name": "Browser shard 1/4",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47143510983,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify exact tested package identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "List native shard inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run complete native browser shard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Record successful completion of this shard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    },
+    {
+      "id": 144385476798,
+      "name": "Browser shard 4/4",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47143510983,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify exact tested package identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "List native shard inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run complete native browser shard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Record successful completion of this shard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    },
+    {
+      "id": 144411902504,
+      "name": "check",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47143510983,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Fail closed and aggregate all exact native inventories",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 144412105554,
+      "name": "Package exact tested main release",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47143510983,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Guard exact current main and verification success",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Verify release identity before retention",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Retain immutable releases and verify current published assets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Recheck exact current main before upload",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run actions/configure-pages@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/upload-pages-artifact@v3",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      ]
+    },
+    {
+      "id": 144412538018,
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47143510983,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Refuse stale or unchecked publication",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/deploy-pages@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        }
+      ]
+    }
+  ],
+  "rawRelevantLines": [
+    {
+      "job": 144385137908,
+      "lines": [
+        "2026-12-03T15:51:08.5814403Z Worker ID: {64dc1254-03b0-4c62-9a2c-223c2391b05f}",
+        "2026-12-03T15:51:18.1920874Z \u001b[36;1mnpm run build:editor && git diff --exit-code -- site/vendor/editor/ asset-manifest.json\u001b[0m",
+        "2026-12-03T15:51:22.4746416Z Built 441 verified files, 60.7 MB.",
+        "2026-12-03T15:51:22.8305497Z Exact checked-out SHA fef3d9172e1a57e43826a1d440077c0b72b1dddc release aafec7dd30506ac608f3a8392e858c285ab5f1ec3c2740ccc51c191c81618b4d package files 885",
+        "2026-12-03T15:51:29.4068978Z Artifact exact-package-fef3d9172e1a57e43826a1d440077c0b72b1dddc.zip successfully finalized. Artifact ID 15744124054",
+        "2026-12-03T15:51:29.4070674Z Artifact exact-package-fef3d9172e1a57e43826a1d440077c0b72b1dddc has been successfully uploaded! Final size is 77946129 bytes. Artifact ID is 15744124054",
+        "2026-12-03T15:51:29.4312596Z env:",
+        "2026-12-03T15:51:30.4762293Z Artifact browser-unsharded-fef3d9172e1a57e43826a1d440077c0b72b1dddc.zip successfully finalized. Artifact ID 15742944056",
+        "2026-12-03T15:51:30.4763969Z Artifact browser-unsharded-fef3d9172e1a57e43826a1d440077c0b72b1dddc has been successfully uploaded! Final size is 23641 bytes. Artifact ID is 15742944056"
+      ]
+    },
+    {
+      "job": 144411902504,
+      "lines": [
+        "2026-12-03T16:28:22.2749415Z hint: call:",
+        "2026-12-03T16:28:28.3231259Z changes and commit them, and you can discard any commits you make in this",
+        "2026-12-03T16:28:29.1296874Z npm: 11.19.1",
+        "2026-12-03T16:28:29.8718749Z   path: .ci/shards/",
+        "2026-12-03T16:28:30.8675431Z {\"sha\":\"fef3d9172e1a57e43826a1d440077c0b72b1dddc\",\"listed\":874,\"projects\":{\"desktop\":437,\"phone\":437},\"outcomes\":{\"expected\":749,\"skipped\":125,\"unexpected\":0,\"flaky\":0},\"shards\":[{\"shard\":1,\"status\":\"passed\",\"complete\":true,\"listed\":220,\"desktop\":220,\"phone\":0,\"expected\":220,\"skipped\":0,\"unexpected\":0,\"flaky\":0},{\"shard\":2,\"status\":\"passed\",\"complete\":true,\"listed\":220,\"desktop\":217,\"phone\":3,\"expected\":220,\"skipped\":0,\"unexpected\":0,\"flaky\":0},{\"shard\":3,\"status\":\"passed\",\"complete\":true,\"listed\":217,\"desktop\":0,\"phone\":217,\"expected\":156,\"skipped\":61,\"unexpected\":0,\"flaky\":0},{\"shard\":4,\"status\":\"passed\",\"complete\":true,\"listed\":217,\"desktop\":0,\"phone\":217,\"expected\":153,\"skipped\":64,\"unexpected\":0,\"flaky\":0}]}",
+        "2026-12-03T16:28:30.8874499Z Post job cleanup."
+      ]
+    },
+    {
+      "job": 144412105554,
+      "lines": [
+        "2026-12-03T16:28:40.9938742Z   token: ***",
+        "2026-12-03T16:28:50.6512541Z state without impacting any branches by switching back to a branch.",
+        "2026-12-03T16:28:56.5125244Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}",
+        "2026-12-03T16:28:56.5125655Z env:",
+        "2026-12-03T16:28:56.5125939Z   CI_EXACT_SHA: fef3d9172e1a57e43826a1d440077c0b72b1dddc",
+        "2026-12-03T16:28:56.7125924Z ##[group]Run actions/download-artifact@v4",
+        "2026-12-03T16:28:56.7127493Z   run-id: 47143510983",
+        "2026-12-03T16:28:58.5320565Z Exact checked-out SHA fef3d9172e1a57e43826a1d440077c0b72b1dddc release aafec7dd30506ac608f3a8392e858c285ab5f1ec3c2740ccc51c191c81618b4d package files 885",
+        "2026-12-03T16:29:01.4749079Z ./course/performance-reference.js",
+        "2026-12-03T16:29:01.4749421Z ./course/zip.js",
+        "2026-12-03T16:29:01.4749726Z ./course/source-folding.js",
+        "2026-12-03T16:29:01.4887416Z ./releases/aafec7dd30506ac608f3a8392e858c285ab5f1ec3c2740ccc51c191c81618b4d/sources/riscv-rust-fp-stage3-lesson-ops-source.tar.gz",
+        "2026-12-03T16:29:01.5125621Z ./releases/aafec7dd30506ac608f3a8392e858c285ab5f1ec3c2740ccc51c191c81618b4d/lessons/arithmetic-shifts/index.html",
+        "2026-12-03T16:29:01.5443749Z ./releases/6ef7a0233bceb0c60a626563afbff2de6ddaccc44dedf05c9ba49b5922bfc732/pico2/diagrams/flash-connect.svg",
+        "2026-12-03T16:29:01.5457498Z ./releases/6ef7a0233bceb0c60a626563afbff2de6ddaccc44dedf05c9ba49b5922bfc732/course-style.css",
+        "2026-12-03T16:29:01.5487460Z ./releases/6ef7a0233bceb0c60a626563afbff2de6ddaccc44dedf05c9ba49b5922bfc732/lessons/read-pc-relative-offsets/",
+        "2026-12-03T16:29:01.5501250Z ./releases/6ef7a0233bceb0c60a626563afbff2de6ddaccc44dedf05c9ba49b5922bfc732/lessons/sequential-strided-arrays/",
+        "2026-12-03T16:29:01.5548741Z ./releases/6ef7a0233bceb0c60a626563afbff2de6ddaccc44dedf05c9ba49b5922bfc732/lessons/take-program-outside/xv6-reference.zip",
+        "2026-12-03T16:29:01.5579125Z ./releases/6ef7a0233bceb0c60a626563afbff2de6ddaccc44dedf05c9ba49b5922bfc732/lessons/branch-paths/index.html",
+        "2026-12-03T16:29:01.5618874Z ./releases/6ef7a0233bceb0c60a626563afbff2de6ddaccc44dedf05c9ba49b5922bfc732/lessons/word-results/",
+        "2026-12-03T16:29:01.5677749Z ./releases/9eed328def1175cad2b62210f77db32af1edf5a8245b04e0e564bea6bee24830/pico2/diagrams/flash-connect.svg",
+        "2026-12-03T16:29:01.5728125Z ./releases/9eed328def1175cad2b62210f77db32af1edf5a8245b04e0e564bea6bee24830/lessons/alignment-and-target-behavior/index.html",
+        "2026-12-03T16:29:01.5749017Z ./releases/9eed328def1175cad2b62210f77db32af1edf5a8245b04e0e564bea6bee24830/lessons/memory-widths-and-endian/lesson.s",
+        "2026-12-03T16:29:01.5749314Z ./releases/9eed328def1175cad2b62210f77db32af1edf5a8245b04e0e564bea6bee24830/lessons/rebuild-exported-source/",
+        "2026-12-03T16:29:01.5749634Z ./releases/9eed328def1175cad2b62210f77db32af1edf5a8245b04e0e564bea6bee24830/lessons/rebuild-exported-source/index.html",
+        "2026-12-03T16:29:01.5749955Z ./releases/9eed328def1175cad2b62210f77db32af1edf5a8245b04e0e564bea6bee24830/lessons/rebuild-exported-source/lesson.s",
+        "2026-12-03T16:29:01.5812538Z ./vendor/editor/LICENSES.txt",
+        "2026-12-03T16:29:01.5858749Z ./lessons/branch-next-pc/",
+        "2026-12-03T16:29:01.5867490Z ./lessons/carry-without-flags/",
+        "2026-12-03T16:29:01.5874298Z ./lessons/addition-wraps/lesson.s",
+        "2026-12-03T16:29:01.5874401Z ./lessons/hard-float-call/",
+        "2026-12-03T16:29:01.5874535Z ./lessons/hard-float-call/index.html",
+        "2026-12-03T16:29:01.5874993Z ./lessons/hard-float-call/lesson.s",
+        "2026-12-03T16:29:01.5889091Z ##[end-action id=__actions_upload-pages-artifact.__run;outcome=success;conclusion=success;duration_ms=125]",
+        "2026-12-03T16:29:06.4092148Z Uploaded bytes 125829120",
+        "2026-12-03T16:29:07.5484496Z Artifact github-pages.zip successfully finalized. Artifact ID 15748839222",
+        "2026-12-03T16:29:07.5485238Z Artifact github-pages has been successfully uploaded! Final size is 154711881 bytes. Artifact ID is 15748839222"
+      ]
+    },
+    {
+      "job": 144412538018,
+      "lines": [
+        "2026-12-03T16:29:25.4874239Z ##[group]Initializing the repository",
+        "2026-12-03T16:29:37.1887457Z (node:2184) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.",
+        "2026-12-03T16:29:38.0144338Z Creating Pages deployment with payload:",
+        "2026-12-03T16:29:39.4782475Z Created deployment for fef3d9172e1a57e43826a1d440077c0b72b1dddc, ID: fef3d9172e1a57e43826a1d440077c0b72b1dddc",
+        "2026-12-03T16:29:44.4798977Z Getting Pages deployment status...",
+        "2026-12-03T16:29:49.6996334Z Getting Pages deployment status..."
+      ]
+    }
+  ]
+}
