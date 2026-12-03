@@ -1,4 +1,5 @@
 import { tlbMarkup } from "../site/course/tlb-reference.js";
+import { ecallWriteMarkup } from "../site/course/ecall-write-observation.js";
 import { elfStackMarkup } from "../site/course/elf-stack-observation.js";
 import { asciiOutputMarkup } from "../site/course/ascii-output.js";
 import { liveStepSummaryMarkup } from "../site/course/live-step-summary.js";
@@ -110,6 +111,22 @@ if(process.argv.includes("--review-elf-stack")){
 }else{
  const marker=await readFile(elfMarker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
  if(marker==="#107 local ordinary ELF/stack reference\n")await rm(elfDir,{recursive:true,force:true});
+}
+const writeDir=new URL("lessons/ecall-write/",root),writeMarker=new URL(".local-ecall-write-review",writeDir);
+if(process.argv.includes("--review-ecall-write")){
+ const src=new URL("../content/chapter-11/",import.meta.url),lesson=JSON.parse(await readFile(new URL("ecall-write.json",src),"utf8"));
+ lesson.starter=await readFile(new URL(lesson.sourceFile,src),"utf8");
+ lesson.unit="11.3";lesson.title="11.3 — "+lesson.title;lesson.ecallWriteReference=true;lesson.foldSource=false;
+ lesson.referenceShell="result";lesson.referenceStart="run";lesson.chapterResultLabel="inspect_result";lesson.numberReadings="unsigned";
+ lesson.explanation=[...lesson.before,"User call and return PCs are actual observed pauses; intermediate kernel activity is conceptual unless separately captured."];
+ lesson.before=[];lesson.firstRun="Predict the returned count and stdout. Run to result, or Start debugging at call_write and Step to observe actual user return.";
+ lesson.experiment={task:"Edit the ordinary message to A newline and set length 2; compare returned count and stdout. Try length 0 and length 1 with the original message. Keep the ordinary stdout descriptor 1.",hint:"User instruction stepping can skip intermediate kernel events. Only actual user observations are shown here."};
+ lesson.workedCases={columns:["Input","Requested length","Expected result"],rows:lesson.cases.filter(row=>row[0]!=="fd=-1")};
+ lesson.references=["rv64","xv6"];
+ localAscii.push(lesson);localAscii.sort((a,b)=>a.unit.localeCompare(b.unit));await mkdir(writeDir,{recursive:true});await writeFile(writeMarker,"#107 local ordinary user write reference\n");
+}else{
+ const marker=await readFile(writeMarker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
+ if(marker==="#107 local ordinary user write reference\n")await rm(writeDir,{recursive:true,force:true});
 }
 // Local-only pure 11.8. Copy the independently accepted module bytes unchanged.
 const localTlb=[];
@@ -288,20 +305,20 @@ for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo
     signed: numberReadings || index >= lessons.findIndex((l) => l.id === "signed-readings"),
     hex: numberReadings || index >= lessons.findIndex((l) => l.id === "hexadecimal"),
   };
-  const body = `<div class="course-layout"><main id="main"${opening ? ' class="machine-lesson"' : ""}>${courseNavigation.navigation(lesson.id)}<div class="intro"><h1>${escape(lesson.title)}</h1><p${(lesson.asciiReference||lesson.elfStackReference)?" hidden":""}>${inline(lesson.summary)}</p>${lesson.id === "addition" ? '<p class="optional-guide">Optional guide: <a href="../../using-the-workbench/">Using the workbench</a></p>' : ""}</div>
+  const body = `<div class="course-layout"><main id="main"${opening ? ' class="machine-lesson"' : ""}>${courseNavigation.navigation(lesson.id)}<div class="intro"><h1>${escape(lesson.title)}</h1><p${(lesson.asciiReference||lesson.elfStackReference||lesson.ecallWriteReference)?" hidden":""}>${inline(lesson.summary)}</p>${lesson.id === "addition" ? '<p class="optional-guide">Optional guide: <a href="../../using-the-workbench/">Using the workbench</a></p>' : ""}</div>
  ${lesson.id === "riscv-and-arm" ? transferGuideMarkup(transferGuide) : ""}
- ${(lesson.asciiReference||lesson.elfStackReference)?"":`<section class="lesson-guide" aria-label="Before you run">${programStructure ? paragraphs(lesson.before.slice(0, 1)) : paragraphs(lesson.before.slice(0, 2)) + operandDiagram(lesson) + paragraphs(lesson.before.slice(2))}</section>`}
- ${numberReadings && !lesson.arithmeticMode && !lesson.asciiReference && !lesson.elfStackReference ? scratchMarkup(lesson) : ""}
+ ${(lesson.asciiReference||lesson.elfStackReference||lesson.ecallWriteReference)?"":`<section class="lesson-guide" aria-label="Before you run">${programStructure ? paragraphs(lesson.before.slice(0, 1)) : paragraphs(lesson.before.slice(0, 2)) + operandDiagram(lesson) + paragraphs(lesson.before.slice(2))}</section>`}
+ ${numberReadings && !lesson.arithmeticMode && !lesson.asciiReference && !lesson.elfStackReference && !lesson.ecallWriteReference ? scratchMarkup(lesson) : ""}
  ${lesson.prediction ? `<section id="prediction-block" class="prediction-block" aria-labelledby="prediction-heading"><h2 id="prediction-heading">Predict the result</h2><p>For your first comparison, run the starting code unchanged. If the editor holds a draft, choose Restore starter. Undo restore brings back your draft.</p><p>${inline(lesson.prediction.prompt)}</p><div class="prediction-entry"><label for="prediction">Your prediction <span>(optional, ${escape(lesson.ui.signed || lesson.prediction.reading === "hex" ? (lesson.prediction.reading ?? "signed") : "decimal")} reading)</span></label><input id="prediction" inputmode="text" autocomplete="off"><button id="prediction-hint-button" type="button" aria-expanded="false" aria-controls="prediction-hint">Hint</button></div><p id="prediction-hint" hidden>${inline(lesson.prediction.hint)}</p><p id="prediction-feedback" role="status">Choose Build &amp; Run to see the CPU’s result and check your prediction.</p></section>` : ""}
  <noscript><p>Building and stepping require JavaScript and WebAssembly.${independent ? "" : ` <a href="./${lesson.language === "c" ? "lesson.c" : "lesson.s"}">Read the starting code</a>.`}</p></noscript>
-${(lesson.asciiReference||lesson.elfStackReference)?`<p class="reference-first-action">${inline(lesson.firstRun)}</p>`:opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-heading">
+${(lesson.asciiReference||lesson.elfStackReference||lesson.ecallWriteReference)?`<p class="reference-first-action">${inline(lesson.firstRun)}</p>`:opening ? ` <section class="machine-actions" aria-labelledby="machine-actions-heading">
   <h2 id="machine-actions-heading">Try it</h2>
   <p>${inline(lesson.firstRun)}</p>${independent || lesson.algorithmHints || (numberReadings && !lesson.arithmeticMode) ? `<p>${inline(lesson.firstObservation)}</p>` : ""}${lesson.algorithmHints ? `<ol class="algorithm-hints" role="list">${lesson.algorithmHints.map((hint,i)=>`<li><details><summary>Hint ${i+1}</summary><p>${escape(hint)}</p></details></li>`).join("")}</ol>` : ""}
  </section>\n` : ""} ${workbenchMarkup(lesson, {
    identity: toolCopy.identity,
-   liveSummary: lesson.elfStackReference?liveStepSummaryMarkup("stack").replace("Live machine step","Actual entry / stack"):lesson.asciiReference?liveStepSummaryMarkup("output").replace("Live machine step","Actual output result"):lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : "",
+   liveSummary: lesson.ecallWriteReference?liveStepSummaryMarkup("write").replace("Live machine step","Actual user write"):lesson.elfStackReference?liveStepSummaryMarkup("stack").replace("Live machine step","Actual entry / stack"):lesson.asciiReference?liveStepSummaryMarkup("output").replace("Live machine step","Actual output result"):lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : "",
    feedback: toolCopy.lessonFeedback,
-   sourceControls: (focus || numberReadings&&!lesson.asciiReference&&!lesson.elfStackReference ? `<section id="source-folding" aria-label="Source folding">
+   sourceControls: (focus || numberReadings&&!lesson.asciiReference&&!lesson.elfStackReference&&!lesson.ecallWriteReference ? `<section id="source-folding" aria-label="Source folding">
     <button type="button" id="focus-source" aria-pressed="false" aria-controls="source-editor">Focus on instructions</button>
     <div class="source-fold-regions" role="group" aria-label="Source regions">
       <button type="button" id="fold-entry" aria-expanded="true" aria-controls="source-editor">Fold entry and setup</button>
@@ -312,7 +329,7 @@ ${(lesson.asciiReference||lesson.elfStackReference)?`<p class="reference-first-a
     <p id="source-fold-status" role="status"></p>
    </section>` : independent ? independentSourceControls : "") + (numberReadings ? chapterSourceControls(lesson) : ""),
    sourceNotes: addReference ? addEncodingMarkup() : independent ? independentProgramHelp(lesson) : programStructure ? '<section id="program-source-regions" aria-label="Source regions"><p>Region captions describe the starting program. They match the source highlights, not extra instructions; edits can change what the calls do.</p><ul id="program-regions"></ul></section>' : "",
-   overview: lesson.elfStackReference?elfStackMarkup():lesson.asciiReference?asciiOutputMarkup():lesson.branchReference ? branchReferenceMarkup(lesson) : numberReadings ? numberObservationMarkup(lesson) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
+   overview: lesson.ecallWriteReference?ecallWriteMarkup():lesson.elfStackReference?elfStackMarkup():lesson.asciiReference?asciiOutputMarkup():lesson.branchReference ? branchReferenceMarkup(lesson) : numberReadings ? numberObservationMarkup(lesson) : machine ? `<section id="machine-state" aria-labelledby="machine-state-heading">
     <h2 id="machine-state-heading">Processor and memory</h2>
     <p>This is a simplified machine model. The PC and register values come from the paused processor. Memory shows instruction addresses from the executable.</p>
     <div class="machine-state-grid">
@@ -375,7 +392,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
  </figure>\n` : ""} ${independent ? independentProgramPractice(lesson) : `<section class="lesson-explanation" aria-labelledby="explanation-heading"><h2 id="explanation-heading">What the instructions do</h2>${paragraphs(lesson.explanation)}${lesson.id === "addition-wraps" ? counterWrapMarkup(counterWrapCopy) : ""}</section>
  ${numberReadings && lesson.chapterDrafts.comparison ? numberPracticeMarkup(lesson,"comparison") : ""}
  ${`<section id="experiment" class="next-step"><div><h2>Change it and run again</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}
- ${lesson.workedCases ? `<section class="next-step" id="arithmetic-worked-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.workedCases.columns,lesson.workedCases.rows,lesson.asciiReference?"Expected output bytes and count":lesson.loopLabel?"Expected sums":lesson.branchReference?"Expected branch paths and readings":lesson.arithmeticMode==="jump"?"Expected jump results":"Expected arithmetic readings",lesson.arithmeticMode)}</div></section>` : ""}
+ ${lesson.workedCases ? `<section class="next-step" id="arithmetic-worked-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.workedCases.columns,lesson.workedCases.rows,lesson.ecallWriteReference?"Expected user write result":lesson.asciiReference?"Expected output bytes and count":lesson.loopLabel?"Expected sums":lesson.branchReference?"Expected branch paths and readings":lesson.arithmeticMode==="jump"?"Expected jump results":"Expected arithmetic readings",lesson.arithmeticMode)}</div></section>` : ""}
  ${lesson.followups?.map((item,index)=>`<section class="next-step" id="arithmetic-followup-${index+1}"><div><h2>${inline(item.title)}</h2><p>${inline(item.task)}</p><details><summary>A hint</summary><p>${inline(item.hint)}</p></details><p><a href="#workbench">Return to the code workbench</a></p></div></section>`).join("")??""}
  ${numberReadings ? (lesson.asciiReference||lesson.algorithmHints ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
  ${lesson.bootTransfer ? `<section id="boot-transfer" class="lesson-explanation">
@@ -398,9 +415,9 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
   await writeFile(
     new URL("index.html", dir),
     document(lesson.title, body, {
-      asciiComposition:lesson.asciiReference===true||lesson.elfStackReference===true,
+      asciiComposition:lesson.asciiReference===true||lesson.elfStackReference===true||lesson.ecallWriteReference===true,
       styles:
-        numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...((lesson.asciiReference||lesson.elfStackReference)?["../../course/reference-composition.css","../../course/ascii-output.css"]:[]), ...(lesson.elfStackReference?["../../course/elf-stack-observation.css"]:[]), ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css"] : machine ? ["../../course/machine-state.css"] : lesson.id === "addition-wraps"
+        numberReadings ? ["../../course/machine-state.css", "../../course/source-folding.css", "../../course/number-readings.css", ...((lesson.asciiReference||lesson.elfStackReference||lesson.ecallWriteReference)?["../../course/reference-composition.css","../../course/ascii-output.css"]:[]), ...(lesson.elfStackReference?["../../course/elf-stack-observation.css"]:[]), ...(lesson.referenceShell?["../../course/reference-workbench.css"]:[]), ...(lesson.branchReference?["../../course/branch-reference.css"]:[])] : independent ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/independent-program.css"] : focus ? ["../../course/machine-state.css", "../../course/source-instructions.css", "../../course/source-folding.css"] : addReference ? ["../../course/machine-state.css", "../../course/add-reference.css", "../../course/reference-workbench.css"] : programStructure ? ["../../course/machine-state.css", "../../course/program-structure.css"] : instructionLesson ? ["../../course/machine-state.css", "../../course/source-instructions.css"] : machine ? ["../../course/machine-state.css"] : lesson.id === "addition-wraps"
           ? ["../../course/counter-wrap.css"]
           : lesson.id === "riscv-and-arm"
             ? ["../../course/transfer-guide.css"]

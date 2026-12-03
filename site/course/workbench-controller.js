@@ -133,6 +133,7 @@ export function createWorkbench(
     activity === "challenge" ? lesson.challenge.cases[caseIndex] : {};
   const fingerprint = () => JSON.stringify([source.value, activity, caseIndex]);
   function selectedBreakpoints(selection = debuggerPanel.getBreakpoints()) {
+    if(lesson.ecallWriteReference && $("chapter-breakpoint")?.checked)return {...selection,symbols:["call_write","after_write","inspect_result"]};
     if ((isIndependent() && $("independent-breakpoint").checked) || (isChapterDraft() && $("chapter-breakpoint").checked))
       return { ...selection, symbols: [lesson.chapterResultLabel??resultLabel] };
     if(isChapterDraft() && lesson.chapterStartBreakpoint && $("chapter-start-breakpoint")?.checked){
@@ -329,7 +330,7 @@ export function createWorkbench(
       state,
       lastStep,
       pauseId,
-      ...((lesson.asciiReference||lesson.elfStackReference)?{runRevision:asciiRunRevision}:{}),
+      ...((lesson.asciiReference||lesson.elfStackReference||lesson.ecallWriteReference)?{runRevision:asciiRunRevision}:{}),
       breakpoints: debuggerPanel.getBreakpoints(),
       effectiveBreakpoints: lesson.branchReference ? selectedBreakpoints() : undefined,
       observationWhen,
@@ -342,7 +343,7 @@ export function createWorkbench(
   function completeSource() {
     const program = makeProgram(source.value, lesson, fixture());
     const bareMetal = lesson.target === "bare-metal";
-    $("download-elf").hidden = !bareMetal && !lesson.elfStackReference && !["source-to-machine", focusLessonId].includes(lesson.id);
+    $("download-elf").hidden = !bareMetal && !lesson.elfStackReference && !lesson.ecallWriteReference && !["source-to-machine", focusLessonId].includes(lesson.id);
     const outputLabel = bareMetal ? "UART output" : "Program output";
     $("program-output-label").textContent = outputLabel;
     $("console").setAttribute("aria-label", outputLabel);
@@ -811,14 +812,14 @@ export function createWorkbench(
       publishView();
       // The worker sends its snapshot before the paused phase. Only reveal
       // after the latter has rendered real live values, not placeholder rows.
-      if (paused && curriculum && (lesson.elfStackReference || lesson.referenceShell === "step" ||
+      if (paused && curriculum && (lesson.elfStackReference || lesson.ecallWriteReference || lesson.referenceShell === "step" ||
           (resultRun && resultReached && !resultRevealed))) {
         resultRevealed = resultReached;
         requestAnimationFrame(() => {
           if (!paused || builtFingerprint !== fingerprint()) return;
           const target = lesson.id === "add-inside-processor"
             ? $("add-immediate")?.hidden ? $("add-observation") : $("add-immediate")
-            : (lesson.elfStackReference?document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=interpretation]:not([hidden])"):null)
+            : ((lesson.elfStackReference||lesson.ecallWriteReference)?document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=interpretation]:not([hidden])"):null)
               ?? document.querySelector("#number-step-summary:not([hidden])")
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=destination]:not([hidden])")
               ?? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=current]")
@@ -1018,7 +1019,7 @@ export function createWorkbench(
     test = fixture(),
   } = {}) {
     resultRun=requireResult;resultReached=false;resultRevealed=false;
-    if(lesson.asciiReference||lesson.elfStackReference)asciiRunRevision++;
+    if(lesson.asciiReference||lesson.elfStackReference||lesson.ecallWriteReference)asciiRunRevision++;
     previousRun = readingSnapshot();
     builtSource = code;
     builtFingerprint = fingerprint();
@@ -1061,7 +1062,7 @@ export function createWorkbench(
       requiredResult:requireResult,
       breakpoints: requireResult?{symbols:[lesson.chapterResultLabel??resultLabel]}:selectedBreakpoints(),
       watches: debuggerPanel.getWatches(),
-      ...((lesson.asciiReference||lesson.elfStackReference)?{asciiRunRevision}:{}),
+      ...((lesson.asciiReference||lesson.elfStackReference||lesson.ecallWriteReference)?{asciiRunRevision}:{}),
     });
     return captureRecord();
   }
