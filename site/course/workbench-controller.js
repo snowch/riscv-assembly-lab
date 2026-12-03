@@ -100,7 +100,8 @@ export function createWorkbench(
   const isChapterDraft = () => curriculum && Boolean(lesson.chapterDrafts);
   const activeObjective = () => isChapterDraft() && lesson.chapterDrafts[activity]?.objectiveFollowup;
   const completeOutputDraft = () => isChapterDraft() && Boolean(lesson.chapterDrafts[activity]?.completeOutput);
-  const resultCheckpoint = () => activeObjective() ? resultLabel : lesson.chapterResultLabel??resultLabel;
+  const fpContextCheckpoints = () => isProjectReference() && lesson.fpReference==="abi" ? projectDraft()?.contextCheckpoints : null;
+  const resultCheckpoint = () => activeObjective() ? resultLabel : fpContextCheckpoints()?.[0] ?? lesson.chapterResultLabel??resultLabel;
   const supportsFolding = () => lesson.id === focusLessonId || (curriculum && lesson.foldSource);
   const draftLabel = () => activity === "challenge" ? "Exercise" :
     isIndependent() ? (activity === "broken-sum" ? "Debug a broken sum" : "Your program") : isChapterDraft() ? (lesson.chapterDrafts[activity]?.title ?? lesson.chapterExploreLabel ?? "Example") : "Example";
@@ -289,7 +290,7 @@ export function createWorkbench(
     if (cases) {
       cases.hidden = !draft?.cases || Boolean(activeObjective()) || Boolean(lesson.chapterFourMemory);
       if(completeOutputDraft())cases.hidden=true;
-      cases.textContent = draft?.cases && !activeObjective() ? (draft.caseColumns?.length>2 ? "Use the fresh cases in the activity table below. Run to result and compare the actual readings." : "Fresh cases (" + (isProjectReference()&&draft.caseColumns?.length===2?draft.caseColumns.join(" → "):"input t0 → expected t2") + "): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case.") : "";
+      cases.textContent = draft?.cases && !activeObjective() ? (fpContextCheckpoints()?"Edit a fresh case; Run to first checkpoint, then Continue and compare actual named pauses.":draft.caseColumns?.length>2 ? "Use the fresh cases in the activity table below. Run to result and compare the actual readings." : "Fresh cases (" + (isProjectReference()&&draft.caseColumns?.length===2?draft.caseColumns.join(" → "):"input t0 → expected t2") + "): " + draft.cases.map(([a,b])=>`${a} → ${b}`).join("; ") + ". Run to result; Continue after each case.") : "";
     }
     if($("project-reference-availability"))$("project-reference-availability").hidden=independentAttempted;
     for (const button of document.querySelectorAll("[data-chapter-draft]"))
@@ -581,9 +582,10 @@ export function createWorkbench(
       $("workbench").dataset.referenceStart = shell === "step" ? (isIndependent() ? "step" : "debug") : "run";
     }
     const referenceStep = curriculum && $("workbench").dataset.referenceShell === "step";
+    if(lesson.fpReference==="abi")$("workbench").dataset.fpContext=String(Boolean(fpContextCheckpoints()));
     $("workbench").dataset.referencePaused=String(Boolean(paused || stepInFlight));
     $("workbench").dataset.referenceActive=String(curriculum);
-    if($("workbench").dataset.referenceShell==="result")$("run").textContent=curriculum&&!completeOutputDraft()?"Run to result":"Build & Run";
+    if($("workbench").dataset.referenceShell==="result")$("run").textContent=fpContextCheckpoints()?"Run to first checkpoint":curriculum&&!completeOutputDraft()?"Run to result":"Build & Run";
     else if(curriculum&&lesson.performanceTrace)$("run").textContent="Run to result";
     else if(curriculum&&lesson.referenceComposition&&lesson.arithmeticMode)$("run").textContent="Build & Run";
     if(referenceStep){
@@ -1038,7 +1040,7 @@ export function createWorkbench(
       const objectiveBranchStep = !resultRun && ["priority-conditions","unsigned-maximum","exclusive-count","early-zero-halving"].includes(activeObjective()?.id);
       const memoryActivityStep = !resultRun && lesson.chapterDrafts?.[activity]?.memoryObservation?.widenedArray;
       if (paused && curriculum && ($("workbench").dataset.referenceShell === "step" || objectiveBranchStep || memoryActivityStep ||
-          (resultRun && resultReached && !resultRevealed))) {
+          (resultRun && resultReached && !resultRevealed) || fpContextCheckpoints())) {
         resultRevealed = resultReached;
         requestAnimationFrame(() => {
           if (!paused || builtFingerprint !== fingerprint()) return;
@@ -1422,7 +1424,7 @@ export function createWorkbench(
   }
   // The independent broken-sum draft has a Step shell, but its optional
   // Tools Run to result must still resolve the actual inspect_result label.
-  $("run").addEventListener("click", () => curriculum&&!completeOutputDraft()&&(isIndependent()||lesson.performanceTrace||referenceActivityShell()==="result")?startRun(true,true,true):startRun());
+  $("run").addEventListener("click", () => fpContextCheckpoints()?startRun(true,true,false):curriculum&&!completeOutputDraft()&&(isIndependent()||lesson.performanceTrace||referenceActivityShell()==="result")?startRun(true,true,true):startRun());
   $("debug").addEventListener("click", () => {
     if (!isChapterDraft() && !["program-structure", "add-inside-processor", focusLessonId, independentProgramId].includes(lesson.id)) workbench.inspect("debugger");
     startRun(true, true);
@@ -1555,6 +1557,7 @@ export function createWorkbench(
     if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
       event.preventDefault();
       const referenceStep = curriculum && $("workbench").dataset.referenceShell === "step";
+    if(lesson.fpReference==="abi")$("workbench").dataset.fpContext=String(Boolean(fpContextCheckpoints()));
       const action = referenceStep
         ? paused || $("workbench").dataset.referenceStart === "step" ? "step" : "debug"
         : ["meet-the-machine", "source-to-machine", focusLessonId].includes(lesson.id) ? "step" : "run";
@@ -1745,7 +1748,7 @@ export function createWorkbench(
       updateChapterDraft();
       clearState();
       completeSource();
-      status(isChapterDraft() ? draftLabel()+ (completeOutputDraft() ? " draft opened. Build & Run to completion, or Start debugging." : referenceActivityShell() === "result" ? " draft opened. Choose Run to result." : " draft opened. Start debugging at the selected breakpoint.") : next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
+      status(isChapterDraft() ? draftLabel()+ (fpContextCheckpoints()?" draft opened. Run to first checkpoint, then Continue.":completeOutputDraft() ? " draft opened. Build & Run to completion, or Start debugging." : referenceActivityShell() === "result" ? " draft opened. Choose Run to result." : " draft opened. Start debugging at the selected breakpoint.") : next === "broken-sum" ? "Broken sum draft opened. Choose Start stepping." : "Your program draft restored.");
       controls();
     });
     source.focus();

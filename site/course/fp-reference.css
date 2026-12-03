@@ -49,3 +49,13 @@
 .machine-lesson:has(.fp-observation) .reference-introduction-copy {min-width:0}
 .machine-lesson:has(.fp-observation) .next-step p {overflow-wrap:anywhere}
 .fp-case-region table {table-layout:auto;min-width:32rem}
+/* Historical per-process rows are adjacent but progressively disclosed. */
+#fp-context-history {margin-top:.25rem}
+#fp-context-history summary {min-height:44px;padding:.4rem 0;font-size:.85rem}
+.fp-context-history-region {overflow-x:auto;max-width:100%}
+.fp-context-history-region table {width:max-content;min-width:100%;border-collapse:collapse;font-size:.82rem}
+.fp-context-history-region :is(th,td) {padding:.3rem;border:1px solid var(--border);text-align:start;white-space:normal;max-width:16rem;overflow-wrap:anywhere}
+
+/* Normal context path needs only Run, Continue and Stop. The shared Tools
+   disclosure retains explicit assembly/link and manual Step controls. */
+.reference-workbench[data-fp-context="true"]:not([data-tools-open="true"]) :is(#project-assemble,#project-link,#step) {display:none!important}

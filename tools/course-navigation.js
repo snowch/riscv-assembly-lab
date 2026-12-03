@@ -2,7 +2,7 @@
 import { escape, icon } from "../site/course/html.js";
 
 export const chapterOneId = "chapter-1";
-export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], chapterThree = [], chapterFour = [], chapterFive = [], chapterSix = [], chapterSeven = [], localChapterTwelve = [], localChapterEight = []) {
+export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], chapterThree = [], chapterFour = [], chapterFive = [], chapterSix = [], chapterSeven = [], localChapterTwelve = [], chapterEight = []) {
   const groups = [
     {
       id: chapterOneId,
@@ -16,7 +16,7 @@ export function createCourseNavigation(opening, lessons, legacyModules, chapterT
     ...(chapterFive.length ? [{id:"chapter-5",title:"Chapter 5 — Calls, stack and ABI",summary:"Call functions and link complete assembly and C projects.",lessons:chapterFive.map((lesson,index)=>({...lesson,unit:"5."+(index+1)}))}] : []),
     ...(chapterSix.length ? [{id:"chapter-6",title:"Chapter 6 — Assembly, linking and executable files",summary:"Build explicit projects and inspect actual objects and executables.",lessons:chapterSix.map((lesson,index)=>({...lesson,unit:"6."+(index+1)}))}] : []),
     ...(chapterSeven.length ? [{id:"chapter-7",title:"Chapter 7 — Processor performance",summary:"Compare genuine instruction traces with explicit conceptual timing, scheduling and cache models.",lessons:chapterSeven.map((lesson,index)=>({...lesson,unit:"7."+(index+1)}))}] : []),
-    ...(localChapterEight.length ? [{id:"chapter-8",title:"Chapter 8 — Floating-point arithmetic (local reference)",summary:"Local bounded reference review only.",lessons:localChapterEight.map(lesson=>({...lesson,module:"chapter-8"}))}] : []),
+    ...(chapterEight.length ? [{id:"chapter-8",title:"Chapter 8 — Floating-point arithmetic",summary:"Interpret floating bits, observe real FP arithmetic, ABI calls and per-process state, and compare numerical calibration.",lessons:chapterEight.map(lesson=>({...lesson,module:"chapter-8"}))}] : []),
     ...(localChapterTwelve.length ? [{id:"chapter-12",title:"Chapter 12 — Bare-metal boot and I/O (local reference)",summary:"Local approved-reference review only.",lessons:localChapterTwelve.map(lesson=>({...lesson,module:"chapter-12",unit:lesson.unit??"12.1"}))}] : []),
     ...legacyModules.filter(module => lessons.some(lesson => lesson.module === module.id)).map(module => ({
       ...module,

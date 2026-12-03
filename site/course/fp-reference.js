@@ -86,7 +86,7 @@ const FT64=FT32.map(([n,i])=>[n,i,64]);
 const ABI=[["fa0",10,64],["fa1",11,64],["fs0",8,64],["fs1",9,64]];
 function activityRegisters(mode,activity){
   if(mode==="transfer")return [FT32[0],FT64[1]];
-  if(mode==="abi")return ABI;
+  if(mode==="abi")return activity==="context"?[["f0",0,64],["f2",2,32]]:ABI;
   if(mode==="calibration")return FT64.slice(0,4);
   if(activity==="conversion")return FT64.slice(0,1);
   if(activity==="divisionD")return FT64.slice(0,3);
@@ -96,6 +96,7 @@ function activityRegisters(mode,activity){
   return (activity==="double"?FT64:FT32).slice(0,4);
 }
 function activityGprs(lesson,activity){
+  if(lesson.fpReference==="abi"&&activity==="context")return ["s0","s1","a0"];
   if(lesson.fpReference!=="rounding")return lesson.observe;
   return ({"divisionS":["s0","s1"],"divisionD":["s0","s1"],"fused":["s0","s1","s2","s3"],
     "conversion":["s0","s1","s2","s3"],"compare":["s0","s1","s2","s3","s4","s5","s6","s7","s8"],"sticky":["s0","s1","s2"]})[activity]??["s0","s1","s2","s3","s4","s5","s6"];
@@ -114,16 +115,20 @@ function stackWindow(view){
 }
 // Current captured bytes at the unique linked label, within the file-backed
 // data segment; this observed window is not a declared ELF object extent.
-function projectParams(view){
-  const labels=view.build?.project?.dataSymbols?.filter(s=>s.name==="params"), memory=view.state?.memory;
+function capturedProjectBytes(view,name,width){
+  const labels=view.build?.project?.dataSymbols?.filter(s=>s.name===name), memory=view.state?.memory;
   if(labels?.length!==1||!Number.isSafeInteger(labels[0].address)||!hex64.test(memory?.address)||!Array.isArray(memory.bytes))return null;
-  const address=labels[0].address,width=24;
+  const address=labels[0].address;
   if(!view.build.segments?.some(s=>(s.flags&2)&&Number.isSafeInteger(s.address)&&Number.isSafeInteger(s.fileSize)&&address>=s.address&&address+width<=s.address+s.fileSize))return null;
   const offset=Number(BigInt(address)-BigInt(memory.address));
   if(!Number.isSafeInteger(offset)||offset<0||offset+width>memory.bytes.length)return null;
   const bytes=memory.bytes.slice(offset,offset+width);
-  if(!bytes.every(b=>Number.isInteger(b)&&b>=0&&b<=255))return null;
-  return ["m","x","b"].map((name,i)=>[name+" @ 0x"+(address+8*i).toString(16),byteText(bytes.slice(i*8,i*8+8))]);
+  return bytes.every(b=>Number.isInteger(b)&&b>=0&&b<=255)?{address,bytes}:null;
+}
+function projectParams(view){
+  const window=capturedProjectBytes(view,"params",24);
+  if(!window)return null;
+  return ["m","x","b"].map((name,i)=>[name+" @ 0x"+(window.address+8*i).toString(16),byteText(window.bytes.slice(i*8,i*8+8))]);
 }
 // Read only the actual current build's RISC-V ELF64 little-endian
 // header. e_flags encodes the floating ABI; it does not prove every ABI rule.
@@ -168,6 +173,39 @@ export function activityFpSummary(view,fp,mode,atResult,next,accrued){
   if(mode==="calibration")return {current,last:fpText(fp,"ft3",3,64),destination:"Saved flags "+regText(view,"t1")};
   return {current,destination:"Current detailed readings"};
 }
+// Actual context observations only, matched to current linked named PC and
+// direct run/build/pause identity. Space letters are assigned to actual
+// distinct readings, not inferred from a label or inherited integer register.
+export function contextObservation(view,fp,checkpoints,spaces){
+  if(!fp||!hex64.test(fp.addressSpace))return null;
+  const matches=view.build.symbols?.filter(sym=>checkpoints.includes(sym.name)&&BigInt(sym.address)===BigInt(fp.pc))??[];
+  if(matches.length!==1)return null;
+  const label=matches[0].name;
+  if(!spaces.has(fp.addressSpace))spaces.set(fp.addressSpace,String.fromCharCode(65+spaces.size));
+  const pid=label==="child_inherited"?null:gpr(view,"s0");
+  const child=label==="parent_resumed"?gpr(view,"s1"):null;
+  const slot=label==="parent_resumed"?capturedProjectBytes(view,"child_status",4):null;
+  const status=slot?Number(slot.bytes.reduce((x,b,i)=>x|(BigInt(b)<<(BigInt(i)*8n)),0n)):null;
+  return {label,pauseId:fp.pauseId,pc:fp.pc,addressSpace:fp.addressSpace,space:spaces.get(fp.addressSpace),
+    f0:fp.registers[0],f2:fp.registers[2],frm:fp.frm,fflags:fp.fflags,fcsr:fp.fcsr,
+    pid:pid===null?null:BigInt(pid).toString(),childPid:child===null?null:BigInt(child).toString(),status};
+}
+export function fpContextHistoryMarkup(){
+  return `<details id="fp-context-history" hidden><summary id="fp-context-history-title">Observed checkpoints — historical</summary>
+   <p>Actual named pauses from this run, in observed order. A/B mark distinct actual address-space readings. At child_inherited, s0 still contains the inherited parent PID; the child has not called getpid yet. PID entries are the current named register slots, not inferred from the pause name.</p>
+   <div class="fp-context-history-region" role="region" aria-label="Historical actual context checkpoints" tabindex="0"><table><thead><tr><th scope="col">Named pause / actual PC</th><th scope="col">Space / PID slots</th><th scope="col">Raw f0 / f2</th><th scope="col">frm / fflags / fcsr</th></tr></thead><tbody id="fp-context-rows"></tbody></table></div>
+   <p>Historical rows are not live state. The independent technical trace verifies actual kernel swtch/save/restore, wait and exit on these same normal source cases; these are not live UI kernel hits. <a href="https://github.com/snowch/riscv-assembly-lab/tree/main/docs/review-evidence/chapter8-process-context">Independent recorded kernel trace (same normal source)</a>.</p></details>`;
+}
+function contextSpaceText(o){
+  return "Space "+o.space+(o.label==="child_inherited"?" · PID not yet read":" · PID slot "+(o.pid??"unavailable"))+
+    (o.label==="parent_resumed"?" · child "+(o.childPid??"unavailable")+" · status "+(o.status??"unavailable"):"");
+}
+function contextSummary(obs,fp,accrued){
+  return {current:"Before "+(obs?.label??"current instruction"),
+    inputs:fpText(fp,"f0",0,64)+"\n"+fpText(fp,"f2",2,32),
+    last:"frm "+fp.frm+" · fflags "+fp.fflags+" ("+accrued+")",
+    destination:obs?contextSpaceText(obs):"No named checkpoint at actual PC"};
+}
 export function fpReferenceMarkup(lesson){
   return `<section id="number-observation" class="number-observation fp-observation" aria-labelledby="fp-heading"><h2 id="fp-heading">Actual floating-point observations</h2><p id="fp-status" role="status">Run to result or Start debugging to observe the current program.</p>
   <p id="fp-result" hidden></p>
@@ -181,17 +219,38 @@ export function fpReferenceMarkup(lesson){
 }
 export function mountFpReference(root,lesson){
   const $=id=>root.querySelector("#"+id);
-  const put=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value;};
+  const put=(id,value)=>{if($(id)&&$(id).textContent!==value)$(id).textContent=value;};
+  const historyRoot=()=>document.getElementById("fp-context-history");
+  let contextRun=null,contextRows=[],spaces=new Map();
+  function renderHistory(show,reset=false){
+    const detail=historyRoot();if(!detail)return;
+    if(reset)detail.open=false;
+    detail.hidden=!show||!contextRows.length;
+    detail.querySelector("#fp-context-history-title").textContent="Observed checkpoints ("+contextRows.length+") — historical";
+    detail.querySelector("#fp-context-rows").replaceChildren(...contextRows.map(o=>row([
+      o.label+" · "+o.pc,contextSpaceText(o)+" · "+o.addressSpace,o.f0+" / "+o.f2,
+      "frm "+o.frm+" · flags "+o.fflags+" · "+o.fcsr
+    ])));
+  }
   return view=>{
+    const mode=lesson.fpReference,activity=view.activity??"explore",context=mode==="abi"&&activity==="context";
+    const checkpoints=lesson.projectDrafts?.[activity]?.contextCheckpoints??[],id=view.build?.fpIdentity;
+    const reset=!context||!id||view.stale||["Stopped","Error"].includes(view.badge)||contextRun!==id.runId;
+    if(reset){contextRows=[];spaces=new Map();contextRun=context&&id&&!view.stale&&!["Stopped","Error"].includes(view.badge)?id.runId:null;renderHistory(false,true);}
     const fp=currentFp(view);
     $("fp-details").hidden=!fp;$("fp-result").hidden=!fp;
     if(!fp){
       put("fp-status",view.stale?"Source changed; rebuild for current observations.":view.badge==="Stopped"?"Stopped; live readings cleared.":view.paused?"Direct floating-point state is unavailable at this pause.":"Run to result or Start debugging to observe the current program.");
       put("fp-result","");put("fp-flags","");if($("fp-abi-state")){put("fp-abi-state","");put("fp-abi-build","");}
       for(const id of ["fp-registers","fp-memory","fp-integers"])$(id)?.replaceChildren();
-      renderLiveStepSummary();return;
+      if(context&&contextRows.length&&view.badge==="Finished"){
+        put("fp-status","Run ended. Live readings cleared; recorded named observations are historical.");
+        renderLiveStepSummary({current:"Run ended · no live reading",destination:"Compare the "+contextRows.length+" historical named observations"});
+        renderHistory(true);historyRoot().open=true;
+      }else{renderLiveStepSummary();renderHistory(context);}
+      return;
     }
-    const mode=lesson.fpReference, transfer=mode==="transfer",activity=view.activity??"explore";
+    const transfer=mode==="transfer";
     const names=activityRegisters(mode,activity);
     $("fp-registers").replaceChildren(...names.map(([name,i,width])=>row([name,fp.registers[i]+" · "+fpReading(fp.registers[i],width)])));
     const accrued=flags.filter((_,i)=>fp.fflags&(1<<i)).join(" | ")||"none";
@@ -201,6 +260,18 @@ export function mountFpReference(root,lesson){
       const value=fpBytes(view,name,width);
       return row([name+" ("+width+" B)",value?value.join(" · "):"Unavailable in current linked window"]);
     }));
+    if(context){
+      const obs=contextObservation(view,fp,checkpoints,spaces);
+      if(obs&&!contextRows.some(r=>r.pauseId===obs.pauseId))contextRows.push(obs);
+      renderHistory(true);
+      const status=capturedProjectBytes(view,"child_status",4);
+      $("fp-memory").replaceChildren(row(["child_status (4 B)",status?"0x"+status.address.toString(16)+" · "+byteText(status.bytes):"Unavailable in current linked observed window"]));
+      put("fp-abi-build","");
+      put("fp-abi-state","Current address space "+(hex64.test(fp.addressSpace)?fp.addressSpace:"Unavailable")+" · current PC "+fp.pc+" · named historical rows above.");
+      put("fp-status",obs?"At actual "+obs.label+", before the named instruction. Continue to the next checkpoint.":"Current architectural pause, not a named checkpoint.");
+      put("fp-result","f0 "+fp.registers[0]+" · f2 "+fp.registers[2]+" · fcsr "+fp.fcsr);
+      renderLiveStepSummary(contextSummary(obs,fp,accrued));return;
+    }
     if(mode==="abi"){
       const slot=stackWindow(view);
       $("fp-memory").replaceChildren(row(["Current sp+8 (8 B)",slot?slot.join(" · "):"Unavailable in current frame"]));

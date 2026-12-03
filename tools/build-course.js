@@ -1,4 +1,4 @@
-import { fpReferenceMarkup } from "../site/course/fp-reference.js";
+import { fpReferenceMarkup, fpContextHistoryMarkup } from "../site/course/fp-reference.js";
 import { floatingReferenceMarkup } from "../site/course/floating-reference.js";
 import { pipelineMarkup, purePerformanceMarkup, tracePerformanceMarkup, traceCaptureMarkup } from "./performance-reference-markup.js";
 import { trapReferenceMarkup } from "../site/course/trap-reference.js";
@@ -427,16 +427,14 @@ if(process.argv.includes("--review-trap")){
   const old=await readFile(trapMarker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
   if(old==="#108 local positive 12.6 reference review\n")await rm(trapDir,{recursive:true,force:true});
 }
-// Full positive Chapter VIII integration remains opt-in until the required
-// context source and independent whole-chapter gates are resolved.
-const localChapterEight=[];
+// Chapter VIII: exact complete conceptual, scalar, ABI and real process context activities.
+const chapterEight=[];
 const fpSources=new URL("../content/chapter-8/",import.meta.url);
 const fpModes=[["read-binary32",null],["precision-binary64-rounding",null],["fp-load-store","transfer"],["fp-arithmetic-rounding","rounding"],["hard-float-call","abi"],["numerical-calibration","calibration"]];
 const fpBreak=(instruction,label)=>({instruction,label,includeResult:true,startInExample:false});
 const fpRead=name=>readFile(new URL(name,fpSources),"utf8");
 for(const [index,[id,mode]] of fpModes.entries()){
- const dir=new URL("lessons/"+id+"/",root),marker=new URL(".local-fp-review",dir);
- if(process.argv.includes("--review-fp")){
+ const dir=new URL("lessons/"+id+"/",root);
   const lesson=JSON.parse(await fpRead(id+".json"));
   lesson.unit="8."+(index+1);
   if(mode){
@@ -473,11 +471,14 @@ for(const [index,[id,mode]] of fpModes.entries()){
     }
     if(mode==="abi"){
       lesson.summary="Observe fa0 return and fs0 preservation.";
-      lesson.firstRun="Run to result. Compare fa0, fs0 and stack.";
+      lesson.firstRun="Run the selected call or process activity.";
       lesson.chapterDrafts.exercise.caseInstructions="Restore the missing FLD before running. Edit the two explicit raw arguments and Run to result; check fa0, fs0 and the stack.";
       lesson.projectDrafts.bridge={entry:"caller.s",files:[{name:"caller.s",source:await fpRead("hard-float-bridge-caller.s")},{name:"bridge.c",source:await fpRead("hard-float-bridge.c")},{name:"user.ld",source:script}],buildOptions:{march:"rv64gc",mabi:"lp64d",assemblerRelax:false,linkerRelax:false,linkerScript:"user.ld"},boundaries:["c_bridge","asm_mul_add"],debugLabels:["asm_saved","asm_return","after_c"],checkSaved:true,results:["t1","t2"]};
       lesson.chapterDrafts.bridge={title:"Separate C and assembly — LP64D",starter:lesson.projectDrafts.bridge.files[0].source,task:"Open both complete sources; assemble and link, inspect actual object and ELF flags and linked calls. Run to result. The C bridge returns (a×b+b)+b; compare actual fa0 and unchanged fs0."};
-      lesson.before.push("A separately compiled C bridge and assembly caller are available below. This call lab is not a process-switch experiment. The exact learner context subactivity remains pending independent source approval.");
+      const context=lesson.contextActivity,contextSource=await fpRead(context.sourceFile);
+      lesson.projectDrafts.context={entry:"context.s",files:[{name:"context.s",source:contextSource},{name:"user.ld",source:script}],buildOptions:{march:"rv64gc",mabi:"lp64d",assemblerRelax:false,linkerRelax:false,linkerScript:"user.ld"},boundaries:[],contextCheckpoints:context.checkpoints,debugLabels:context.checkpoints,dataLabels:["child_status"],results:["s0","s1"]};
+      lesson.chapterDrafts.context={title:context.title,starter:contextSource,task:context.task,caseColumns:context.caseColumns,cases:context.cases,caseInstructions:context.caseInstructions,hint:"Compare distinct actual address spaces and current raw bits, not wall-clock timing."};
+      lesson.before.push("The call lab is not a process-switch experiment. The two-role context activity is a separate complete visible program below.",...context.explanation);
     } else {
       lesson.summary="Compute y=m×x+b and compare raw results.";
       lesson.firstRun="Attempt first; compare actual ft3 and flags.";
@@ -489,14 +490,10 @@ for(const [index,[id,mode]] of fpModes.entries()){
     }
    }
   }
-  localChapterEight.push(lesson);
-  await mkdir(dir,{recursive:true});await writeFile(marker,"#100 local Chapter VIII review\n");
- }else{
-  const old=await readFile(marker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
-  if(["#100 local 8.3/8.4 positive reference review\n","#100 local Chapter VIII review\n"].includes(old))await rm(dir,{recursive:true,force:true});
- }
+  chapterEight.push(lesson);
+  await mkdir(dir,{recursive:true});
 }
-const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve, localChapterEight);
+const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve, chapterEight);
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -630,7 +627,7 @@ function validate() {
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive, ...chapterSix, ...localChapterEight.filter(lesson=>lesson.fpReference), ...localChapterTwelve]) {
+for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive, ...chapterSix, ...chapterEight.filter(lesson=>lesson.fpReference), ...localChapterTwelve]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;
@@ -679,7 +676,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
   <p>${inline(lesson.firstRun)}</p>${independent || lesson.algorithmHints || (numberReadings && !lesson.arithmeticMode) ? `<p>${inline(lesson.firstObservation)}</p>` : ""}${lesson.algorithmHints ? `<ol class="algorithm-hints" role="list">${lesson.algorithmHints.map((hint,i)=>`<li><details><summary>Hint ${i+1}</summary><p>${escape(hint)}</p></details></li>`).join("")}</ol>` : ""}
  </section>\n` : ""} ${workbenchMarkup(lesson, {
    identity: toolCopy.identity,
-   liveSummary: lesson.fpReference?liveStepSummaryMarkup("encoding"):lesson.baremetalReference ? liveStepSummaryMarkup("encoding") : lesson.loopTrace ? loopTraceLiveMarkup() : lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : openingReference ? liveStepSummaryMarkup(openingReference) : "",
+   liveSummary: lesson.fpReference?(lesson.fpReference==="abi"?liveStepSummaryMarkup("encoding").replace("</section>",fpContextHistoryMarkup()+"</section>"):liveStepSummaryMarkup("encoding")):lesson.baremetalReference ? liveStepSummaryMarkup("encoding") : lesson.loopTrace ? loopTraceLiveMarkup() : lesson.arithmeticMode ? liveStepSummaryMarkup(lesson.arithmeticMode) : openingReference ? liveStepSummaryMarkup(openingReference) : "",
    feedback: toolCopy.lessonFeedback,
    sourceControls: (focus || numberReadings&&!lesson.projectReference ? `<section id="source-folding" aria-label="Source folding">
     <button type="button" id="focus-source" aria-pressed="false" aria-controls="source-editor">Focus on instructions</button>
@@ -876,7 +873,7 @@ for(const lesson of chapterSeven){
  }));
  if(program)await writeFile(new URL("lesson.s",dir),lesson.starter);
 }
-for(const lesson of localChapterEight.filter(l=>!l.fpReference)){
+for(const lesson of chapterEight.filter(l=>!l.fpReference)){
  const body=`<div class="course-layout"><main id="main" class="machine-lesson">${courseNavigation.navigation(lesson.id)}
  <div class="intro"><h1>${escape(lesson.title)}</h1></div>
  <section class="reference-introduction" aria-label="Conceptual model"><div class="reference-introduction-copy"><p>${escape(lesson.summary)} — no CPU execution.</p></div></section>

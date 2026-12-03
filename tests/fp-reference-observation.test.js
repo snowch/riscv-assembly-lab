@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { currentFp, fpReading, fpBytes, compactFpSummary, touchedDestination, activityFpSummary } from "../site/course/fp-reference.js";
+import { currentFp, fpReading, fpBytes, compactFpSummary, touchedDestination, activityFpSummary, contextObservation } from "../site/course/fp-reference.js";
 
 const hex="0xffffffff3fc00000";
 const identity={runId:"a",elfSHA256:"b",programSHA256:"c"};
@@ -80,4 +80,15 @@ test("ABI result shows current direct fa0 and fs0 with actual entry/current stac
   const result=activityFpSummary(v,fp,"abi",true,null,"none");
   assert.equal(result.inputs,"fa0 0x4014000000000000");assert.equal(result.last,"fs0 0x401c000000000000");
   assert.equal(result.destination,"sp matches entry · aligned");
+});
+
+test("context named current observations use actual distinct address-space readings and do not relabel inherited PID",()=>{
+ const v=cp(),fp=v.state.fpObservation,spaces=new Map(),labels=["parent_before_fork","child_inherited","child_before_sleep","child_resumed","parent_resumed"];
+ v.build.symbols=[{name:"child_inherited",address:Number(BigInt(v.pc))}];
+ fp.addressSpace="0x8000000000080f7e";v.state.registers={s0:"0x0000000000000004"};
+ const inherited=contextObservation(v,fp,labels,spaces);
+ assert.equal(inherited.label,"child_inherited");assert.equal(inherited.pid,null);assert.equal(inherited.addressSpace,fp.addressSpace);
+ v.build.symbols=[{name:"child_before_sleep",address:Number(BigInt(v.pc))}];v.state.registers.s0="0x0000000000000005";
+ const child=contextObservation(v,fp,labels,spaces);
+ assert.equal(child.pid,"5");assert.equal(child.space,inherited.space);
 });

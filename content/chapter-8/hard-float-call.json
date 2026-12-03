@@ -2,7 +2,7 @@
   "id": "hard-float-call",
   "module": "chapter-8",
   "title": "Hard-float calls and context",
-  "summary": "Trace actual hard-float assembly call, preservation and a separate C bridge; context source awaits approval.",
+  "summary": "Compare function ABI preservation and real per-process floating state.",
   "before": [
     "In the LP64D calling convention, eligible floating arguments and returns use fa0–fa7; fa0 carries the result here. fs0–fs11 are preserved by the callee for values within ABI_FLEN. This is an ABI agreement, not a property of ADD or JAL. An OS also has to preserve floating state across process switches."
   ],
@@ -43,7 +43,7 @@
   "firstRun": "Trace actual ra/PC/sp and direct FPR state through stack save, call, restore and return.",
   "firstObservation": "Expected fa0=5 (4014000000000000), fs0=7 (401c000000000000), original stack restored; observe actual bytes and registers.",
   "experiment": {
-    "task": "Restore the omitted FLD fs0,8(sp) before running. Compare the accepted fresh ABI cases and independently compiled C bridge. The exact process-context subactivity awaits source approval.",
+    "task": "Restore the omitted FLD fs0,8(sp) before running. Compare the accepted fresh ABI cases and independently compiled C bridge. Then open the real two-role process context activity.",
     "hint": "The ABI requires preserving the incoming fs0 value."
   },
   "chapterDrafts": {
@@ -79,10 +79,47 @@
       ]
     }
   },
-  "integrationGate": "BLOCKED for learner activation until #84 scoped operations, genuine browser direct FPR/CSR/memory state, ABI/context as applicable, #98 integrated runtime and independent 8.3/8.4 novel FPR/rounding reference. No C hard-float claim. Exact process context-switch source is SPEC_REQUIRED pending C #84 supported syscall/schedule/raw FPR+frm/fflags preservation and architect approval.",
+  "integrationGate": "Requires integrated exact-head actual ABI/context, complete chapter review and publication gates; no claim of general F/D.",
   "contextActivity": {
-    "state": "SPEC_REQUIRED",
-    "dependency": "#84 selected technical lifecycle qualification retained through merged #116; exact learner-visible two-role context source still awaits architect disposition (request #97 comment 7371509561).",
-    "sourceFile": null
+    "state": "SPEC_READY",
+    "spec": "#97 comment 7372723081",
+    "sourceFile": "fp-process-context.s",
+    "checkpoints": [
+      "parent_before_fork",
+      "child_inherited",
+      "child_before_sleep",
+      "child_resumed",
+      "parent_resumed"
+    ],
+    "title": "Real process context — fork, sleep, wait",
+    "task": "Predict whether the parent's f0 and flags change. Run to first checkpoint; Continue through four named pauses. Compare actual f0, f2, frm and fflags in each address space.",
+    "explanation": [
+      "A function call follows an ABI inside one process. The OS has a different responsibility: preserve each process's floating-point state when another process runs. fork creates a child with a copy of the parent's state. The parent waits for the child; the child changes its own floating registers and rounding/exception fields, sleeps for one guest tick, resumes, and exits. The parent resumes with its original values. We set the flags explicitly so that the test has known starting values; these flags are not results of arithmetic. This is the lab's xv6 syscall ABI, not Linux. The order of named observations is controlled by the program's dependencies, not a promise of a fixed scheduler or timing.",
+      "fork returns zero in the child, a positive child PID in the parent, or a negative value on failure. wait receives a status pointer and returns the child's PID; sleep receives guest ticks; exit ends the process. getpid returns the running process's PID. At child_inherited, s0 still holds the inherited parent PID; the actual distinct address-space identity identifies the child before its own getpid. Chapter XI explains the deeper OS mechanism."
+    ],
+    "caseColumns": [
+      "Role",
+      "f0 raw",
+      "f2 low32",
+      "frm",
+      "fflags"
+    ],
+    "cases": [
+      [
+        "Parent (fresh A)",
+        "8000000000000000",
+        "00000001",
+        "2",
+        "16"
+      ],
+      [
+        "Child (fresh B)",
+        "7ff8123456789abc",
+        "80000000",
+        "0",
+        "4"
+      ]
+    ],
+    "caseInstructions": "Change only the selected role's four visible literals, keep the other role unchanged. Predict the parent/inherited/restored and child-before/after rows, then Run to first checkpoint and Continue. The qNaN payload is a raw move, not arithmetic conversion."
   }
 }
