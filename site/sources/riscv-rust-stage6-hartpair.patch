@@ -1,0 +1,628 @@
+diff --git a/REBUILD.md b/REBUILD.md
+index af339fe..f4e222a 100644
+--- a/REBUILD.md
++++ b/REBUILD.md
+@@ -150,3 +150,16 @@ CLINT device tick drives MTIP from unsigned mtime >= mtimecmp (including zero)
+ and clears only MTIP when comparator is future/disarmed. CPU timer delivery no
+ longer clears the level-owned bit. Existing per-instruction device tick then
+ interrupt-sampling order, other interrupt bits and mret semantics unchanged.
++
++## Isolated cumulative stage6 Chapter X candidate
++
++Base: selected stage6 source archive SHA-256
++`2b94116b7654d189f18a00fd0067f73691cb5a3929a05607220a039a67724572`
++on accepted main dc9ec80ba99a2899e52d07faa987cc7ee5fc3651.
++The Chapter X runtime-only module and guarded CPU/MMU/ELF/memory/WASM
++interface changes are a three-way integration of the accepted older
++prototype patch from 031176dfaf9e0d58ad5d9f1e52e7077811d203ab.
++Existing stage6 CLINT, dependency lock, guest and single-hart API remain
++the baseline. The added historical invalid-access test is not part of
++this scoped cumulative candidate. No canonical runtime selection is implied.
++Build with the same locked Rust 1.85.1 and wasm-bindgen 0.2.100 offline.
+diff --git a/src/chapter_x.rs b/src/chapter_x.rs
+new file mode 100644
+index 0000000..c948c41
+--- /dev/null
++++ b/src/chapter_x.rs
+@@ -0,0 +1,69 @@
++// Technical RAM-only feasibility build. Chapter X is not a guest/checkpoint target.
++use cpu::Cpu;
++use default_terminal::DefaultTerminal;
++use elf_analyzer::ElfAnalyzer;
++use mmu::DRAM_BASE;
++
++pub const RAM_BYTES: u64 = 4 * 1024 * 1024;
++
++pub(crate) fn contains_ram(address: u64, width: u64) -> bool {
++    address >= DRAM_BASE
++        && address.checked_add(width).map_or(false, |end| end <= DRAM_BASE + RAM_BYTES)
++}
++
++pub struct HartPair {
++    harts: [Cpu; 2],
++}
++
++impl HartPair {
++    pub fn load(elf: Vec<u8>) -> Result<Self, &'static str> {
++        let analyzer = ElfAnalyzer::new(elf);
++        let (entry, segments) = analyzer.chapter_x_segments()?;
++        let mut hart0 = Cpu::new(Box::new(DefaultTerminal::new()));
++        let mut hart1 = Cpu::new(Box::new(DefaultTerminal::new()));
++        let mmu = hart0.get_mut_mmu();
++        mmu.chapter_x_allocate_ram();
++        for (address, bytes) in segments {
++            for (offset, byte) in bytes.iter().enumerate() {
++                mmu.store_raw(address + offset as u64, *byte);
++            }
++        }
++        hart0.update_pc(entry);
++        hart1.update_pc(entry);
++        hart0.chapter_x_enable(0);
++        hart1.chapter_x_enable(1);
++        Ok(Self { harts: [hart0, hart1] })
++    }
++
++    pub fn step(&mut self, hart: usize) -> bool {
++        let [primary, peer] = &mut self.harts;
++        let writes = match hart {
++            0 => primary.chapter_x_tick(),
++            1 => {
++                // Transfer the allocation, not its bytes. Its only owner between
++                // steps is hart 0; the executing hart has exclusive access.
++                primary.get_mut_mmu().chapter_x_swap_ram(peer.get_mut_mmu());
++                let writes = peer.chapter_x_tick();
++                primary.get_mut_mmu().chapter_x_swap_ram(peer.get_mut_mmu());
++                writes
++            }
++            _ => return false,
++        };
++        for (address, width) in writes {
++            // The selected instruction has already committed every recorded span.
++            // No hart executes between those writes and reservation invalidation.
++            for context in &mut self.harts {
++                context.chapter_x_invalidate(address, width);
++            }
++        }
++        true
++    }
++
++    pub fn snapshot(&self, hart: usize) -> Vec<u64> {
++        self.harts.get(hart).map(Cpu::chapter_x_snapshot).unwrap_or_default()
++    }
++
++    pub fn read_ram(&mut self, address: u64) -> Option<u64> {
++        self.harts[0].get_mut_mmu().chapter_x_read_ram(address)
++    }
++}
+diff --git a/src/cpu.rs b/src/cpu.rs
+index 2118fcc..466801a 100644
+--- a/src/cpu.rs
++++ b/src/cpu.rs
+@@ -214,6 +214,10 @@ pub struct Cpu {
+ 	mmu: Mmu,
+ 	reservation: u64, // @TODO: Should support multiple address reservations
+ 	is_reservation_set: bool,
++    #[serde(skip)]
++    chapter_x_enabled: bool,
++    #[serde(skip)]
++    chapter_x_reservation_width: u64,
+ 	_dump_flag: bool,
+ 	decode_cache: DecodeCache,
+ 	unsigned_data_mask: u64
+@@ -357,6 +361,72 @@ fn get_trap_cause(trap: &Trap, xlen: &Xlen) -> u64 {
+ }
+ 
+ impl Cpu {
++    pub(crate) fn chapter_x_enable(&mut self, id: u64) {
++        self.chapter_x_enabled = true;
++        self.mmu.chapter_x_bound_ram();
++        self.write_csr_raw(_CSR_MHARTID_ADDRESS, id);
++    }
++
++    pub(crate) fn chapter_x_tick(&mut self) -> Vec<(u64, u64)> {
++        self.mmu.chapter_x_begin_step();
++        self.tick();
++        self.mmu.chapter_x_end_step()
++    }
++
++    pub(crate) fn chapter_x_invalidate(&mut self, address: u64, width: u64) {
++        // The prototype accepts native RAM exercises using flat M-mode addresses.
++        // Invalidate for any overlapping write, even if all bytes are identical.
++        if self.is_reservation_set
++            && self.reservation < address + width
++            && address < self.reservation + self.chapter_x_reservation_width
++        {
++            self.is_reservation_set = false;
++        }
++    }
++
++    fn chapter_x_lr_alignment(&self, address: u64, width: u64) -> Result<(), Trap> {
++        if self.chapter_x_enabled && address % width != 0 {
++            return Err(Trap { trap_type: TrapType::LoadAddressMisaligned, value: address });
++        }
++        Ok(())
++    }
++
++    fn chapter_x_atomic_address(&self, address: u64, width: u64) -> Result<(), Trap> {
++        if self.chapter_x_enabled {
++            if address % width != 0 {
++                return Err(Trap { trap_type: TrapType::StoreAddressMisaligned, value: address });
++            }
++            self.mmu.chapter_x_check_ram(address, width, TrapType::StoreAccessFault)?;
++        }
++        Ok(())
++    }
++
++    fn chapter_x_sc(&mut self, address: u64, value: u64, width: u64) -> Result<i64, Trap> {
++        let valid = self.is_reservation_set && self.reservation == address
++            && self.chapter_x_reservation_width == width;
++        self.is_reservation_set = false;
++        self.chapter_x_atomic_address(address, width)?;
++        if !valid {
++            return Ok(1);
++        }
++        match width {
++            4 => self.mmu.store_word(address, value as u32)?,
++            8 => self.mmu.store_doubleword(address, value)?,
++            _ => unreachable!(),
++        }
++        Ok(0)
++    }
++
++    pub(crate) fn chapter_x_snapshot(&self) -> Vec<u64> {
++        let mut result = vec![
++            self.pc, self.read_csr_raw(_CSR_MHARTID_ADDRESS),
++            self.read_csr_raw(_CSR_MSCRATCH_ADDRESS), self.clock,
++            u64::from(self.is_reservation_set), self.reservation,
++        ];
++        result.extend((0..32).map(|r| self.read_register(r) as u64));
++        result
++    }
++
+ 	/// Creates a new `Cpu`.
+ 	///
+ 	/// # Arguments
+@@ -374,6 +444,8 @@ impl Cpu {
+ 			mmu: Mmu::new(Xlen::Bit64, terminal),
+ 			reservation: 0,
+ 			is_reservation_set: false,
++            chapter_x_enabled: false,
++            chapter_x_reservation_width: 0,
+ 			_dump_flag: false,
+ 			decode_cache: DecodeCache::new(),
+ 			unsigned_data_mask: 0xffffffffffffffff
+@@ -1943,6 +2015,7 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+ 		name: "AMOADD.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 8)?;
+ 			let tmp = match cpu.mmu.load_doubleword(cpu.x[f.rs1] as u64) {
+ 				Ok(data) => data as i64,
+ 				Err(e) => return Err(e)
+@@ -1962,6 +2035,7 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+ 		name: "AMOADD.W",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 4)?;
+ 			let tmp = match cpu.mmu.load_word(cpu.x[f.rs1] as u64) {
+ 				Ok(data) => data as i32 as i64,
+ 				Err(e) => return Err(e)
+@@ -1981,6 +2055,7 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+ 		name: "AMOAND.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 8)?;
+ 			let tmp = match cpu.mmu.load_doubleword(cpu.x[f.rs1] as u64) {
+ 				Ok(data) => data as i64,
+ 				Err(e) => return Err(e)
+@@ -2000,6 +2075,7 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+ 		name: "AMOAND.W",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 4)?;
+ 			let tmp = match cpu.mmu.load_word(cpu.x[f.rs1] as u64) {
+ 				Ok(data) => data as i32 as i64,
+ 				Err(e) => return Err(e)
+@@ -2019,6 +2095,7 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+ 		name: "AMOMAXU.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 8)?;
+ 			let tmp = match cpu.mmu.load_doubleword(cpu.x[f.rs1] as u64) {
+ 				Ok(data) => data,
+ 				Err(e) => return Err(e)
+@@ -2042,6 +2119,7 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+ 		name: "AMOMAXU.W",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 4)?;
+ 			let tmp = match cpu.mmu.load_word(cpu.x[f.rs1] as u64) {
+ 				Ok(data) => data,
+ 				Err(e) => return Err(e)
+@@ -2065,6 +2143,7 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+ 		name: "AMOOR.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 8)?;
+ 			let tmp = match cpu.mmu.load_doubleword(cpu.x[f.rs1] as u64) {
+ 				Ok(data) => data as i64,
+ 				Err(e) => return Err(e)
+@@ -2084,6 +2163,7 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+ 		name: "AMOOR.W",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 4)?;
+ 			let tmp = match cpu.mmu.load_word(cpu.x[f.rs1] as u64) {
+ 				Ok(data) => data as i32 as i64,
+ 				Err(e) => return Err(e)
+@@ -2103,6 +2183,7 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+ 		name: "AMOSWAP.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 8)?;
+ 			let tmp = match cpu.mmu.load_doubleword(cpu.x[f.rs1] as u64) {
+ 				Ok(data) => data as i64,
+ 				Err(e) => return Err(e)
+@@ -2122,6 +2203,7 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+ 		name: "AMOSWAP.W",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
++            cpu.chapter_x_atomic_address(cpu.x[f.rs1] as u64, 4)?;
+ 			let tmp = match cpu.mmu.load_word(cpu.x[f.rs1] as u64) {
+ 				Ok(data) => data as i32 as i64,
+ 				Err(e) => return Err(e)
+@@ -3044,10 +3126,12 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+ 		name: "LR.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
++            cpu.chapter_x_lr_alignment(cpu.x[f.rs1] as u64, 8)?;
+ 			// @TODO: Implement properly
+ 			cpu.x[f.rd] = match cpu.mmu.load_doubleword(cpu.x[f.rs1] as u64) {
+ 				Ok(data) => {
+ 					cpu.is_reservation_set = true;
++                    if cpu.chapter_x_enabled { cpu.chapter_x_reservation_width = 8; }
+ 					cpu.reservation = cpu.x[f.rs1] as u64; // Is virtual address ok?
+ 					data as i64
+ 				},
+@@ -3063,10 +3147,12 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+ 		name: "LR.W",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
++            cpu.chapter_x_lr_alignment(cpu.x[f.rs1] as u64, 4)?;
+ 			// @TODO: Implement properly
+ 			cpu.x[f.rd] = match cpu.mmu.load_word(cpu.x[f.rs1] as u64) {
+ 				Ok(data) => {
+ 					cpu.is_reservation_set = true;
++                    if cpu.chapter_x_enabled { cpu.chapter_x_reservation_width = 4; }
+ 					cpu.reservation = cpu.x[f.rs1] as u64; // Is virtual address ok?
+ 					data as i32 as i64
+ 				},
+@@ -3330,6 +3416,10 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+ 		name: "SC.D",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
++            if cpu.chapter_x_enabled {
++                cpu.x[f.rd] = cpu.chapter_x_sc(cpu.x[f.rs1] as u64, cpu.x[f.rs2] as u64, 8)?;
++                return Ok(());
++            }
+ 			// @TODO: Implement properly
+ 			cpu.x[f.rd] = match cpu.is_reservation_set && cpu.reservation == (cpu.x[f.rs1] as u64) {
+ 				true => match cpu.mmu.store_doubleword(cpu.x[f.rs1] as u64, cpu.x[f.rs2] as u64) {
+@@ -3351,6 +3441,10 @@ const INSTRUCTIONS: [Instruction; INSTRUCTION_NUM] = [
+ 		name: "SC.W",
+ 		operation: |cpu, word, _address| {
+ 			let f = parse_format_r(word);
++            if cpu.chapter_x_enabled {
++                cpu.x[f.rd] = cpu.chapter_x_sc(cpu.x[f.rs1] as u64, cpu.x[f.rs2] as u64, 4)?;
++                return Ok(());
++            }
+ 			// @TODO: Implement properly
+ 			cpu.x[f.rd] = match cpu.is_reservation_set && cpu.reservation == (cpu.x[f.rs1] as u64) {
+ 				true => match cpu.mmu.store_word(cpu.x[f.rs1] as u64, cpu.x[f.rs2] as u32) {
+diff --git a/src/elf_analyzer.rs b/src/elf_analyzer.rs
+index 43dabcf..020b50a 100644
+--- a/src/elf_analyzer.rs
++++ b/src/elf_analyzer.rs
+@@ -1,6 +1,8 @@
+ extern crate fnv;
+ 
+ use self::fnv::FnvHashMap;
++use std::convert::TryFrom;
++use chapter_x::contains_ram;
+ 
+ /// ELF header
+ pub struct Header {
+@@ -219,6 +221,59 @@ impl ElfAnalyzer {
+ 		}
+ 	}
+ 
++    /// Preflight the flat RV64 bare-metal image before allocating shared RAM.
++    pub(crate) fn chapter_x_segments(&self) -> Result<(u64, Vec<(u64, &[u8])>), &'static str> {
++        if self.data.len() < 64 || !self.validate() || self.data[4..7] != [2, 1, 1] {
++            return Err("Expected a complete little-endian ELF64 header");
++        }
++        let header = self.read_header();
++        if header._e_type != 2 || header._e_machine != 243 || header._e_version != 1
++            || header._e_ehsize != 64 || header._e_phentsize != 56
++            || header._e_phnum == 0 || header._e_phoff < 64
++        {
++            return Err("Expected a RISC-V ELF executable with program headers");
++        }
++        let table_end = header._e_phoff.checked_add(u64::from(header._e_phnum) * 56)
++            .ok_or("ELF program headers overflow")?;
++        if table_end > self.data.len() as u64 {
++            return Err("ELF program headers exceed file bounds");
++        }
++
++        let mut ranges = Vec::new();
++        let mut segments = Vec::new();
++        let mut has_entry = false;
++        for segment in self._read_program_headers(&header) {
++            if segment._p_type != 1 {
++                continue;
++            }
++            let address = segment._p_paddr;
++            let size = segment._p_memsz;
++            if size == 0 || segment._p_vaddr != address || !contains_ram(address, size) {
++                return Err("ELF segment exceeds the flat Chapter X RAM window");
++            }
++            if segment._p_filesz > size {
++                return Err("ELF segment file data exceeds its memory size");
++            }
++            let begin = usize::try_from(segment._p_offset).map_err(|_| "ELF segment offset exceeds file bounds")?;
++            let byte_count = usize::try_from(segment._p_filesz).map_err(|_| "ELF segment data exceeds file bounds")?;
++            let end = begin.checked_add(byte_count).ok_or("ELF segment file range overflow")?;
++            let bytes = self.data.get(begin..end).ok_or("ELF segment data exceeds file bounds")?;
++            let memory_end = address + size;
++            if ranges.iter().any(|&(start, end)| address < end && start < memory_end) {
++                return Err("ELF load segments overlap in Chapter X RAM");
++            }
++            ranges.push((address, memory_end));
++            let entry_end = header.e_entry.checked_add(4).ok_or("ELF entry address overflow")?;
++            has_entry |= segment._p_flags & 1 != 0
++                && address <= header.e_entry && entry_end <= address + segment._p_filesz;
++            segments.push((address, bytes));
++        }
++        if !has_entry || header.e_entry % 4 != 0 {
++            return Err("ELF entry must name an aligned instruction in a file-backed executable segment");
++        }
++        Ok((header.e_entry, segments))
++    }
++
+ 	/// Reads ELF program headers
+ 	///
+ 	/// # Arguments
+diff --git a/src/lib.rs b/src/lib.rs
+index 48875a6..377c7b3 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -19,6 +19,7 @@ pub mod memory;
+ pub mod mmu;
+ pub mod elf_analyzer;
+ pub mod device;
++pub mod chapter_x;
+ 
+ use cpu::{Cpu, Xlen};
+ use elf_analyzer::{ElfAnalyzer};
+diff --git a/src/memory.rs b/src/memory.rs
+index 691b629..3d833bb 100644
+--- a/src/memory.rs
++++ b/src/memory.rs
+@@ -25,6 +25,10 @@ impl Memory {
+ 		}
+ 	}
+ 	
++    pub(crate) fn chapter_x_allocate(&mut self, bytes: usize) {
++        self.data = vec![0; bytes / 8];
++    }
++
+ 	/// Reads a byte from memory.
+ 	///
+ 	/// # Arguments
+diff --git a/src/mmu.rs b/src/mmu.rs
+index 0ed030b..4311c6e 100644
+--- a/src/mmu.rs
++++ b/src/mmu.rs
+@@ -9,6 +9,7 @@ extern crate fnv;
+ use self::fnv::FnvHashMap;
+ 
+ use memory::Memory;
++use chapter_x::{contains_ram, RAM_BYTES};
+ use cpu::{PrivilegeMode, Trap, TrapType, Xlen, get_privilege_mode};
+ use device::virtio_block_disk::VirtioBlockDisk;
+ use device::plic::Plic;
+@@ -28,6 +29,12 @@ pub struct Mmu {
+ 	addressing_mode: AddressingMode,
+ 	privilege_mode: PrivilegeMode,
+ 	memory: MemoryWrapper,
++    #[serde(skip)]
++    chapter_x_tracking: bool,
++    #[serde(skip)]
++    chapter_x_bounded: bool,
++    #[serde(skip)]
++    chapter_x_writes: Vec<(u64, u64)>,
+ 	dtb: Vec<u8>,
+ 	disk: VirtioBlockDisk,
+ 	plic: Plic,
+@@ -80,6 +87,50 @@ fn _get_addressing_mode_name(mode: &AddressingMode) -> &'static str {
+ }
+ 
+ impl Mmu {
++    pub(crate) fn chapter_x_begin_step(&mut self) {
++        self.chapter_x_tracking = true;
++    }
++
++    pub(crate) fn chapter_x_end_step(&mut self) -> Vec<(u64, u64)> {
++        self.chapter_x_tracking = false;
++        std::mem::take(&mut self.chapter_x_writes)
++    }
++
++    fn chapter_x_record_write(&mut self, address: u64, width: u64) {
++        if self.chapter_x_tracking {
++            self.chapter_x_writes.push((address, width));
++        }
++    }
++
++    pub(crate) fn chapter_x_swap_ram(&mut self, peer: &mut Self) {
++        std::mem::swap(&mut self.memory, &mut peer.memory);
++    }
++
++    pub(crate) fn chapter_x_allocate_ram(&mut self) {
++        self.memory.memory.chapter_x_allocate(RAM_BYTES as usize);
++    }
++
++    pub(crate) fn chapter_x_bound_ram(&mut self) {
++        self.chapter_x_bounded = true;
++    }
++
++    pub(crate) fn chapter_x_read_ram(&mut self, address: u64) -> Option<u64> {
++        if contains_ram(address, 8) {
++            return Some(self.memory.read_doubleword(address));
++        }
++        None
++    }
++
++    pub(crate) fn chapter_x_check_ram(&self, address: u64, width: u64, trap_type: TrapType) -> Result<(), Trap> {
++        if self.chapter_x_bounded {
++            let flat = matches!(self.privilege_mode, PrivilegeMode::Machine) && (self.mstatus & (1 << 17)) == 0;
++            if !flat || !contains_ram(address, width) {
++                return Err(Trap { trap_type, value: address });
++            }
++        }
++        Ok(())
++    }
++
+     pub(crate) fn checkpoint_disk_idle(&self) -> bool { self.disk.checkpoint_idle() }
+     pub(crate) fn checkpoint_terminal_empty(&self) -> bool { self.uart.checkpoint_terminal_empty() }
+ 
+@@ -104,6 +155,9 @@ impl Mmu {
+ 			addressing_mode: AddressingMode::None,
+ 			privilege_mode: PrivilegeMode::Machine,
+ 			memory: MemoryWrapper::new(),
++            chapter_x_tracking: false,
++            chapter_x_bounded: false,
++            chapter_x_writes: Vec::new(),
+ 			dtb: dtb,
+ 			disk: VirtioBlockDisk::new(),
+ 			plic: Plic::new(),
+@@ -249,6 +303,7 @@ impl Mmu {
+ 	/// # Arguments
+ 	/// * `v_address` Virtual address
+ 	pub fn fetch_word(&mut self, v_address: u64) -> Result<u32, Trap> {
++        self.chapter_x_check_ram(v_address, 4, TrapType::InstructionAccessFault)?;
+ 		let width = 4;
+ 		match (v_address & 0xfff) <= (0x1000 - width) {
+ 			true => {
+@@ -284,6 +339,7 @@ impl Mmu {
+ 	/// # Arguments
+ 	/// * `v_address` Virtual address
+ 	pub fn load(&mut self, v_address: u64) -> Result<u8, Trap> {
++        self.chapter_x_check_ram(v_address, 1, TrapType::LoadAccessFault)?;
+ 		let effective_address = self.get_effective_address(v_address);
+ 		match self.translate_address(effective_address, &MemoryAccessType::Read) {
+ 			Ok(p_address) => Ok(self.load_raw(p_address)),
+@@ -301,6 +357,7 @@ impl Mmu {
+ 	/// * `v_address` Virtual address
+ 	/// * `width` Must be 1, 2, 4, or 8
+ 	fn load_bytes(&mut self, v_address: u64, width: u64) -> Result<u64, Trap> {
++        self.chapter_x_check_ram(v_address, width, TrapType::LoadAccessFault)?;
+ 		debug_assert!(width == 1 || width == 2 || width == 4 || width == 8,
+ 			"Width must be 1, 2, 4, or 8. {:X}", width);
+ 		match (v_address & 0xfff) <= (0x1000 - width) {
+@@ -379,6 +436,7 @@ impl Mmu {
+ 	/// * `v_address` Virtual address
+ 	/// * `value`
+ 	pub fn store(&mut self, v_address: u64, value: u8) -> Result<(), Trap> {
++        self.chapter_x_check_ram(v_address, 1, TrapType::StoreAccessFault)?;
+ 		match self.translate_address(v_address, &MemoryAccessType::Write) {
+ 			Ok(p_address) => {
+ 				self.store_raw(p_address, value);
+@@ -399,6 +457,7 @@ impl Mmu {
+ 	/// * `value` data written
+ 	/// * `width` Must be 1, 2, 4, or 8
+ 	fn store_bytes(&mut self, v_address: u64, value: u64, width: u64) -> Result<(), Trap> {
++        self.chapter_x_check_ram(v_address, width, TrapType::StoreAccessFault)?;
+ 		debug_assert!(width == 1 || width == 2 || width == 4 || width == 8,
+ 			"Width must be 1, 2, 4, or 8. {:X}", width);
+ 		match (v_address & 0xfff) <= (0x1000 - width) {
+@@ -556,7 +615,10 @@ impl Mmu {
+ 		let effective_address = self.get_effective_address(p_address);
+ 		// @TODO: Mapping should be configurable with dtb
+ 		match effective_address >= DRAM_BASE {
+-			true => self.memory.write_byte(effective_address, value),
++			true => {
++                self.memory.write_byte(effective_address, value);
++                self.chapter_x_record_write(effective_address, 1);
++            },
+ 			false => match effective_address {
+ 				0x02000000..=0x0200ffff => self.clint.store(effective_address, value),
+ 				0x0c000000..=0x0fffffff => self.plic.store(effective_address, value),
+@@ -577,7 +639,10 @@ impl Mmu {
+ 		let effective_address = self.get_effective_address(p_address);
+ 		match effective_address >= DRAM_BASE && effective_address.wrapping_add(1) > effective_address {
+ 			// Fast path. Directly store to main memory at a time.
+-			true => self.memory.write_halfword(effective_address, value),
++			true => {
++                self.memory.write_halfword(effective_address, value);
++                self.chapter_x_record_write(effective_address, 2);
++            },
+ 			false => {
+ 				for i in 0..2 {
+ 					self.store_raw(effective_address.wrapping_add(i), ((value >> (i * 8)) & 0xff) as u8);
+@@ -596,7 +661,10 @@ impl Mmu {
+ 		let effective_address = self.get_effective_address(p_address);
+ 		match effective_address >= DRAM_BASE && effective_address.wrapping_add(3) > effective_address {
+ 			// Fast path. Directly store to main memory at a time.
+-			true => self.memory.write_word(effective_address, value),
++			true => {
++                self.memory.write_word(effective_address, value);
++                self.chapter_x_record_write(effective_address, 4);
++            },
+ 			false => {
+ 				for i in 0..4 {
+ 					self.store_raw(effective_address.wrapping_add(i), ((value >> (i * 8)) & 0xff) as u8);
+@@ -615,7 +683,10 @@ impl Mmu {
+ 		let effective_address = self.get_effective_address(p_address);
+ 		match effective_address >= DRAM_BASE && effective_address.wrapping_add(7) > effective_address {
+ 			// Fast path. Directly store to main memory at a time.
+-			true => self.memory.write_doubleword(effective_address, value),
++			true => {
++                self.memory.write_doubleword(effective_address, value);
++                self.chapter_x_record_write(effective_address, 8);
++            },
+ 			false => {
+ 				for i in 0..8 {
+ 					self.store_raw(effective_address.wrapping_add(i), ((value >> (i * 8)) & 0xff) as u8);
+diff --git a/wasm/src/lib.rs b/wasm/src/lib.rs
+index 3753f9b..20eda82 100644
+--- a/wasm/src/lib.rs
++++ b/wasm/src/lib.rs
+@@ -302,4 +302,26 @@ impl WasmRiscv {
+ 			}
+ 		}
+ 	}
+-}
+\ No newline at end of file
++}
++// Separate technical handle. Existing WasmRiscv API is untouched.
++#[wasm_bindgen]
++pub struct ChapterXHartPair(riscv_emu_rust::chapter_x::HartPair);
++
++#[wasm_bindgen]
++impl ChapterXHartPair {
++    pub fn load(elf: Vec<u8>) -> Result<ChapterXHartPair, JsValue> {
++        riscv_emu_rust::chapter_x::HartPair::load(elf).map(Self).map_err(JsValue::from_str)
++    }
++
++    pub fn step(&mut self, hart: usize) -> bool {
++        self.0.step(hart)
++    }
++
++    pub fn snapshot(&self, hart: usize) -> Vec<u64> {
++        self.0.snapshot(hart)
++    }
++
++    pub fn read_ram(&mut self, address: u64) -> Option<u64> {
++        self.0.read_ram(address)
++    }
++}
