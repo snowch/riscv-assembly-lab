@@ -60,3 +60,44 @@ targets remaining at least 44×44 CSS px; see `zoom-geometry.log`.
 `transition-09-offline-saved.png` captures a real saved, verified offline
 release with normal service workers enabled, independently of the
 dedicated-worker failure harness above.
+
+## Hosted mobile regression correction
+
+Hosted run 47390796991 on candidate 66703cf exposed ten initial-viewport
+geometry regressions across Chapter VI/VII and mixed-width IX in browser
+shards 3/4 and 4/4. The canonical unversioned source fixture retains the
+native Theme label/select, unlike the packaged site (which has the existing
+Theme icon). Adding the runner icon could push that narrow row over its
+wrap threshold. We reclaimed unused gap and horizontal select padding,
+preserving the original control, native options, legible fonts, at least
+44px hit dimensions and original lesson actions. No workbench/test
+acceptance assertions were relaxed.
+
+The original exact failing phone cases now pass 10/10 locally; the new
+native 360px header regression also passes in both browser projects.
+`native-before-*` and `native-after-*` show the actual source fixture,
+both themes, on the same 360×800 viewport. Baseline source header
+115.984px to corrected 113px, the mixed-width action bottom 750.359px to
+747.375px, pipeline action bottom 795.438px to 792.453px, with zero
+overflow (see `native-header-geometry.log`). Separate from deployed-shape
+header screenshots above, these show the native CI fixture and its real
+local primary action remaining within the initial viewport.
+
+A route-by-route source fixture geometry comparison against exact baseline
+main covered all 118 lesson routes at 360×800, touch-emulated, light mode:
+zero increased headers and zero previously in-viewport primary actions
+displaced beyond the viewport. See `native-route-audit.jsonl` and summary.
+This geometry audit is not a substitute for the protected full hosted
+browser/runtime gate or independent review.
+
+Shard 2 later reported the same underlying 360px issue on the two
+initial-reference-composition theme tests. The corrected native fixture
+passes both with project-pinned Playwright Chromium 141.0.7390.37,
+including all four routes in each theme. The ten earlier failures plus
+new native header test also passed with this exact browser (11/11).
+
+Shard 1 finally reported the same cause for arithmetic 2.3/2.4's 360px
+toolbar position (869.5px instead of <850px). All four old hosted browser
+shards failed only these narrow layout checks (14 cases in total); all
+four non-browser components passed. A fresh full hosted run is mandatory
+for this corrected candidate; the failed predecessor is not approval.

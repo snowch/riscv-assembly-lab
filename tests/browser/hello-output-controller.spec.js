@@ -45,6 +45,28 @@ async function holdPreparation(page) {
   return {requested:requested.promise,release:release.resolve};
 }
 
+test("native source header accommodates the legacy theme select with the status icon at 360px", async ({page}) => {
+  // CI's native source server has the original select in the header rather
+  // than the packaged icon. Preserve its geometry, and the editable lesson.
+  await page.setViewportSize({width:360,height:800});
+  await page.goto(fixtureRoute);
+  await expect(page.locator("#run")).toBeEnabled();
+  await expect(page.locator("#theme")).toBeVisible();
+  await page.evaluate(()=>document.fonts.ready);
+  const layout = await page.locator("body > header").evaluate(header => {
+    const nav=header.querySelector("nav"), rect=el=>el.getBoundingClientRect();
+    return { height:rect(header).height, nav:rect(nav).height,
+      overflow:document.documentElement.scrollWidth-innerWidth,
+      targets:[...nav.querySelectorAll("button,select")].map(el=>({width:rect(el).width,height:rect(el).height})) };
+  });
+  expect(layout.height).toBeLessThanOrEqual(113);
+  expect(layout.nav).toBeLessThanOrEqual(48);
+  expect(layout.overflow).toBe(0);
+  expect(layout.targets.every(target=>target.width>=44&&target.height>=44)).toBe(true);
+  await page.locator("#theme").selectOption("dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+});
+
 test("common output-only configuration runs the exact complete source, automatically completes only on fresh finished stdout",async({page})=>{
   test.setTimeout(120000);
   await page.goto(fixtureRoute);

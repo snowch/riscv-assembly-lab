@@ -59,6 +59,10 @@ body.reference-composition .unified-workbench { margin-top: 0; }
   body.reference-composition > header button:is(.lab-header-runner, [data-header-action="offline"]) {
     padding-inline: 3px !important;
   }
+  /* The unversioned source fixture retains its native theme select instead
+     of the packaged icon. Allow the status icon without a spurious wrap. */
+  body.reference-composition > header > nav .theme-label { gap: 2px; }
+  body.reference-composition > header > nav .theme-label #theme { padding-inline: 4px; }
 }
 .reference-introduction .scratch-actions:not(:has(button)) { display: none; }
 @media(max-width:520px) {
