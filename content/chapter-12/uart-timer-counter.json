@@ -1,0 +1,108 @@
+{
+  "id": "uart-timer-counter",
+  "module": "chapter-12",
+  "title": "Independent UART timer event counter",
+  "summary": "The handler counts actual timer interrupts; main catches up printing each count. The handler modifies shared s0, restores scratch registers, does not touch ra or a0, and acknowledges by reprogramming compare or disarming.",
+  "before": [
+    "The handler counts actual timer interrupts; main catches up printing each count. The handler modifies shared s0, restores scratch registers, does not touch ra or a0, and acknowledges by reprogramming compare or disarming.",
+    "Compare is scheduled from current mtime, not phase-locked. No hard real-time guarantee. No UART inside the interrupt."
+  ],
+  "experiment": {
+    "task": "Choose COUNT 0, 1, 3, 5 or 9 and supported positive DELTA 1000, 10000 or 100000. Predict output and the expected handler count, compare actual observations only on the qualified target, and explain rearm/disarm and which work the handler does versus main.",
+    "hint": "Conceptual explanation only: if a counter increment were omitted, main would not observe that increment. Do not run a non-progress variant. No physical time, fabricated counter or extra IRQ claim."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": false,
+  "observe": [
+    "s0",
+    "s1",
+    "s2",
+    "sp"
+  ],
+  "result": "s1",
+  "firstRun": "Choose COUNT 0/1/3/5/9 and DELTA 1000/10000/100000. Predict output and handler entries. Run, then Continue for final UART; other edits are build-only.",
+  "firstObservation": "Expected COUNT3: 1 newline 2 newline 3 newline; s0=s1=3 and three handler entries. Verify actual current observations on the qualified target, not expected values.",
+  "projects": {
+    "starter": {
+      "folder": "uart-timer-counter",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 1,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "--no-relax -T lab.ld",
+        "command": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic",
+        "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
+        "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
+      },
+      "gate": "Integrated ordinary browser bare-metal target candidate; scoped 12.1 and 12.6 composition approvals 7396229705 / 7398153969 retained. Current full exact-head CI, independent integrated chapter and applicable technical review, guarded merge and publication remain required. Separate external QEMU recorded reference; direct browser ELF entry and normal park are not reset-ROM, OS exit or physical timing."
+    }
+  },
+  "integrationGate": "Integrated ordinary browser bare-metal target candidate; scoped 12.1 and 12.6 composition approvals 7396229705 / 7398153969 retained. Current full exact-head CI, independent integrated chapter and applicable technical review, guarded merge and publication remain required.",
+  "cases": [
+    [
+      0,
+      0,
+      ""
+    ],
+    [
+      1,
+      1,
+      "1\n"
+    ],
+    [
+      3,
+      3,
+      "1\n2\n3\n"
+    ],
+    [
+      5,
+      5,
+      "1\n2\n3\n4\n5\n"
+    ],
+    [
+      9,
+      9,
+      "1\n2\n3\n4\n5\n6\n7\n8\n9\n"
+    ]
+  ],
+  "caseColumns": [
+    "COUNT",
+    "Expected IRQ entries",
+    "Expected serial"
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V privileged architecture",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "QEMU RISC-V virt platform",
+      "url": "https://www.qemu.org/docs/master/system/riscv/virt.html"
+    }
+  ],
+  "bounds": "COUNT 0, 1, 3, 5 or 9; supported positive DELTA 1000, 10000 or 100000, no wrap. No non-progress variant.",
+  "rubric": [
+    "actual serial output and count/handler trace",
+    "scratch save/restore and timer acknowledge",
+    "exact exported ELF and independent QEMU reproduction"
+  ],
+  "unit": "12.7",
+  "counterConcept": {
+    "title": "Conceptual roles (not the current trace)",
+    "handler": "Handler: count an actual interrupt, rearm from the current mtime until the count is reached, then disarm. Save and restore scratch registers.",
+    "main": "Main: compare the produced count (s0) with its printed count (s1), catch up one line at a time, and park after reaching COUNT (s2). No UART printing inside the handler.",
+    "omission": "Conceptually, if an increment were omitted, main would not see that count advance. This activity runs only ordinary positive parameter cases; no missing-increment or non-progress variant runs. The actual observed values and serial appear separately."
+  }
+}

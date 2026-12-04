@@ -1,0 +1,21 @@
+GEOMETRY initial-360-light-count3 {"w":360,"h":800,"overflow":0,"scroll":0,"run":{"top":641.71875,"bottom":681.71875,"left":23,"right":117.734375},"debug":{"top":641.71875,"bottom":681.71875,"left":121.734375,"right":235.75},"editor":{"top":442.71875,"bottom":632.71875,"left":15,"right":345},"rows":[]}
+ACTUAL_CHECKPOINT 360-light-count3 Actual IRQ entries 3 · s0 3 · s1 3 · s2 3 · Actual UART so far: 5 bytes · "1\n2\n3" "1\n2\n3" ["Selected COUNT 3 · DELTA 10000","Actual checkpoint s0 3 · s1 3 · s2 3 · SP 0x80001100","Actual handler entries 3","Actual handler entry PC 0x80000080 · s0 before increment 0","Actual handler entry PC 0x80000080 · s0 before increment 1","Actual handler entry PC 0x80000080 · s0 before increment 2","Actual result compare readback 0xffffffffffffffff","Actual UART at checkpoint: 5 bytes · \"1\\n2\\n3\""] Current ELF SHA-256 e349846960772ab55d8706b38e4c32712b7933cb0af4fc70747c609450f1c96a · project SHA-256 2ff99e2583519e5db4b651a0d0d9c89c7ae33ecc24a75c457ff00f10ea50041e
+GEOMETRY 360-light-count3 {"w":360,"h":800,"overflow":0,"scroll":231,"run":{"top":410.71875,"bottom":450.71875,"left":23,"right":117.734375},"debug":{"top":0,"bottom":0,"left":0,"right":0},"editor":{"top":211.71875,"bottom":401.71875,"left":15,"right":345},"rows":[{"top":603.609375,"bottom":625.609375,"left":15,"right":186.953125},{"top":631.65625,"bottom":653.65625,"left":15,"right":197.03125},{"top":676.703125,"bottom":698.703125,"left":15,"right":307.390625},{"top":721.75,"bottom":743.75,"left":15,"right":312.546875},{"top":766.796875,"bottom":788.796875,"left":15,"right":290.84375}]}
+ACTUAL_PARK 360-light-count3 Actual IRQ entries 3 · at result s0 3 · s1 3 · s2 3 · Final actual UART: 6 bytes · "1\n2\n3\n" ["Selected COUNT 3 · DELTA 10000","Actual checkpoint s0 3 · s1 3 · s2 3 · SP 0x80001100","Actual handler entries 3","Actual handler entry PC 0x80000080 · s0 before increment 0","Actual handler entry PC 0x80000080 · s0 before increment 1","Actual handler entry PC 0x80000080 · s0 before increment 2","Actual park compare readback 0xffffffffffffffff","Final actual UART: 6 bytes · \"1\\n2\\n3\\n\"","Actual park 0x00000000800000f4 · after 0x00000000800000f8","No additional handler entry observed during bounded 1000-cycle park interval; not physical timing."]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: park-360-light-count3 {"w":360,"h":800,"overflow":0,"scroll":0,"run":{"top":641.71875,"bottom":681.71875,"left":23,"right":117.734375},"debug":{"top":641.71875,"bottom":681.71875,"left":121.734375,"right":235.75},"editor":{"top":442.71875,"bottom":632.71875,"left":15,"right":345},"rows":[{"top":810.5,"bottom":832.5,"left":15,"right":292.828125},{"top":855.546875,"bottom":877.546875,"left":15,"right":337.6875},{"top":883.59375,"bottom":905.59375,"left":15,"right":47.703125},{"top":928.640625,"bottom":950.640625,"left":15,"right":320.421875},{"top":973.6875,"bottom":995.6875,"left":15,"right":300.1875},{"top":1001.734375,"bottom":1023.734375,"left":15,"right":67.796875}]}
+    at geometry (file:///dev/shm/ch12-boot-reference/tools/check-chapter12-counter-integrated-browser.mjs:22:86)
+    at async finish (file:///dev/shm/ch12-boot-reference/tools/check-chapter12-counter-integrated-browser.mjs:63:2)
+    at async file:///dev/shm/ch12-boot-reference/tools/check-chapter12-counter-integrated-browser.mjs:109:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

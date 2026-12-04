@@ -1,0 +1,245 @@
+{
+  "scope": "byte equality against immutable recorded sources; no fresh host build/CPU/board execution claimed",
+  "projects": [
+    {
+      "project": "board-led",
+      "recordedSourceCommit": "58e542c1536762b7364177d96db87b1e36853279",
+      "filesSHA256": {
+        "main.c": "7b11eccbdfe943e5e1fbcd69be8bc3963bafc6aeab5376c74e49458512a24a5f",
+        "CMakeLists.txt": "91ed96c7d0ede2a97081fabb110fb2ffbd18b69dff7e41d839edc6b175969333",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "f3c9328aec0820bc8e8643454b8c97ec7d724422b92fc03c262f03eacb4c1eab",
+        "uf2": "dea02de3dd6c57d5b050aae4c104131240017db0e35a434205618c6f98bbe564"
+      }
+    },
+    {
+      "project": "rv32-sum",
+      "recordedSourceCommit": "58e542c1536762b7364177d96db87b1e36853279",
+      "filesSHA256": {
+        "main.c": "da978535be55acacff313196bf481e7ed1a257769e94c2a6087b74cbd44fcd6b",
+        "lab.S": "bca4d49413abc5d36b51a15c8188f8eddcf907705cfe5310bfa3d28c8b7356bf",
+        "CMakeLists.txt": "e2d5280af1ae6d379ae2b1abbd0318aa9b2d82a09539a7ee3982f1448a1ac8ab",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "b62370a6660ca1be5ea58ac5827a49aab443948e99300cd3fed733eb5cb1cec6",
+        "uf2": "ad853a722c5ec653fcab182492a9c16087a8d4cc59229250def3157763f9399e"
+      }
+    },
+    {
+      "project": "rv32-sum-decimal",
+      "recordedSourceCommit": "77bb51d2996e2665a9f586e26a860f30e85c4380",
+      "filesSHA256": {
+        "main.c": "ee4300810d579e777c120a09a562f28b46ba3ba68f5b05fedb487d9926489311",
+        "lab.S": "d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f",
+        "CMakeLists.txt": "e2d5280af1ae6d379ae2b1abbd0318aa9b2d82a09539a7ee3982f1448a1ac8ab",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "48ecb62a72b9a5698719e8d3ed1e7b4191f8b71674a53c2fb3470b9f65cf52d7",
+        "uf2": "2a240f3511d179f76739f323ea160aed81f95b102858835fa284640f32e30c0e"
+      }
+    },
+    {
+      "project": "rv32-sum-decimal-zero",
+      "recordedSourceCommit": "77bb51d2996e2665a9f586e26a860f30e85c4380",
+      "filesSHA256": {
+        "main.c": "93c36ff75a9861d3c9dc9d22a4c6785afdc6508d247177422e52862f5348029d",
+        "lab.S": "d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f",
+        "CMakeLists.txt": "e2d5280af1ae6d379ae2b1abbd0318aa9b2d82a09539a7ee3982f1448a1ac8ab",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "ce7418ab4cc4c710ea24f49554229d1b0bf21bd072380ddb0a441b3bc5ff1b93",
+        "uf2": "434d32f8d17c65accbc1f498c510aa8a5dee3c554e971d68b22540a09549b86d"
+      }
+    },
+    {
+      "project": "rv32-sum-decimal-nine",
+      "recordedSourceCommit": "77bb51d2996e2665a9f586e26a860f30e85c4380",
+      "filesSHA256": {
+        "main.c": "02f87960a9eabbf326287998ae1c8e9ceb61e573e776ab9eb2f7f66d95f6f09b",
+        "lab.S": "d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f",
+        "CMakeLists.txt": "e2d5280af1ae6d379ae2b1abbd0318aa9b2d82a09539a7ee3982f1448a1ac8ab",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "849b663fd8c8a541d35e73809e1ca8fef878fc1b889d2fea430b0dad2b14b9e9",
+        "uf2": "cbf98e760a6d06a09b3e298aa5ed7569acaebb598d56b4751f4e8cb97b5c9fa8"
+      }
+    },
+    {
+      "project": "rv32-sum-decimal-ten",
+      "recordedSourceCommit": "77bb51d2996e2665a9f586e26a860f30e85c4380",
+      "filesSHA256": {
+        "main.c": "6968f03680bc14af292f54cbe795078d8afcc0029504285b2b6a2e4bb2b53a3a",
+        "lab.S": "d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f",
+        "CMakeLists.txt": "e2d5280af1ae6d379ae2b1abbd0318aa9b2d82a09539a7ee3982f1448a1ac8ab",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "7e31255a6fb820555a7f997fd501250f004052726ec12d834bd15dd360f08d21",
+        "uf2": "5b41cb5a2e36d3f38f6ec5f6d5c36d7725ba51942df3793db6726025de70091b"
+      }
+    },
+    {
+      "project": "rv32-sum-decimal-hundred",
+      "recordedSourceCommit": "77bb51d2996e2665a9f586e26a860f30e85c4380",
+      "filesSHA256": {
+        "main.c": "708627e5582d3cd24afdaeb4f0ea3f85d9ee5ec0c06ec5e111417e3a446a5a1a",
+        "lab.S": "d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f",
+        "CMakeLists.txt": "e2d5280af1ae6d379ae2b1abbd0318aa9b2d82a09539a7ee3982f1448a1ac8ab",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "b052009340b8358ba27c1344b12bbdd0c5d7600d7b89f89cef95b7430a41027e",
+        "uf2": "14a24859846059edc52d090b61a79ed260f6812ddf3e31ed226794491d0566c6"
+      }
+    },
+    {
+      "project": "rv32-sum-decimal-high-bit",
+      "recordedSourceCommit": "77bb51d2996e2665a9f586e26a860f30e85c4380",
+      "filesSHA256": {
+        "main.c": "23e2291431f36acc7aff9331bc788c4ade756b42e9218098a4b25b15e35c3e8b",
+        "lab.S": "d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f",
+        "CMakeLists.txt": "e2d5280af1ae6d379ae2b1abbd0318aa9b2d82a09539a7ee3982f1448a1ac8ab",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "2f92b1395fbd192b22d43aa06a2bc9f9231521c242c5dd8e3f8090b3b5daa86a",
+        "uf2": "acfe40d8445da33174aa0353a6b1714ccd4277ed110029a397b608857dc3d031"
+      }
+    },
+    {
+      "project": "rv32-sum-decimal-max-u32",
+      "recordedSourceCommit": "77bb51d2996e2665a9f586e26a860f30e85c4380",
+      "filesSHA256": {
+        "main.c": "076e29ae767501001bc04ef43ef5453e4c578a03e37e08c32488c51055d6af77",
+        "lab.S": "d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f",
+        "CMakeLists.txt": "e2d5280af1ae6d379ae2b1abbd0318aa9b2d82a09539a7ee3982f1448a1ac8ab",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "4f88186540ca5b1eb2e8e15b1e913e03aa3303cfed5b61e821a070772e3a7edc",
+        "uf2": "2a5afa8ef03484eac892108e7e115942b04e220cf0983cb8e65bc78a78fbf313"
+      }
+    },
+    {
+      "project": "gpio-blink",
+      "recordedSourceCommit": "58e542c1536762b7364177d96db87b1e36853279",
+      "filesSHA256": {
+        "main.c": "7aa3acff85bff10057d56f4215307eda937303b02cfc2c278831bf2382df791b",
+        "lab.S": "742a4f234bb61e5d6bfa78f9071e8da6c381d58f1abdd05ba479c827b46de093",
+        "CMakeLists.txt": "e2d5280af1ae6d379ae2b1abbd0318aa9b2d82a09539a7ee3982f1448a1ac8ab",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "9d8c27baa6415e87514c52421ec3933a39f065f5bbb787ef76fa8ab577c00f91",
+        "uf2": "aafc8b23d19dd7e99756858baa15427eb9d5e9c93ea2f00e2d88355b33a193c5"
+      }
+    },
+    {
+      "project": "button-polling",
+      "recordedSourceCommit": "58e542c1536762b7364177d96db87b1e36853279",
+      "filesSHA256": {
+        "main.c": "ccdb43e7bef60ba1d1add9c72a62c531948beddd935b256602817e94612b4c86",
+        "lab.S": "2512029961946dc236fe2066b9cb9617e2ada81d9af0a6b785703833cbdbfe84",
+        "CMakeLists.txt": "e2d5280af1ae6d379ae2b1abbd0318aa9b2d82a09539a7ee3982f1448a1ac8ab",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "a2bad50047d9b6f1e82484318d253c9dab2745c30920efc6fdc57fe4b8daf857",
+        "uf2": "275b780bec9930cde7816d3c43f694e87817699bedee9f83fb83dc3eec0f6a7e"
+      }
+    },
+    {
+      "project": "peripheral-call",
+      "recordedSourceCommit": "58e542c1536762b7364177d96db87b1e36853279",
+      "filesSHA256": {
+        "main.c": "8ddf02b39e9a3d7812952bc7158474866e4ee456567fa080520d484e44f9e444",
+        "lab.S": "742a4f234bb61e5d6bfa78f9071e8da6c381d58f1abdd05ba479c827b46de093",
+        "CMakeLists.txt": "e2d5280af1ae6d379ae2b1abbd0318aa9b2d82a09539a7ee3982f1448a1ac8ab",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "4e82d9ff6b905bd7866856fc8ce3d5f1ef441dc79314a3550f22b9bb1e5b8a91",
+        "uf2": "a86f5527f18163bfe616bb26b01b8b6ba8fab1e34dcda2619a6af71ccff64345"
+      }
+    },
+    {
+      "project": "timer-blink",
+      "recordedSourceCommit": "58e542c1536762b7364177d96db87b1e36853279",
+      "filesSHA256": {
+        "main.c": "91b777c15f49d182d4fa6fd98985e4450e973fbbecab60feaffce064a3d39a32",
+        "lab.S": "afc46ec0da6b5b2c980d52d30ea57ea82c5de7495a1e607496d5555d0ff96fd0",
+        "CMakeLists.txt": "e2d5280af1ae6d379ae2b1abbd0318aa9b2d82a09539a7ee3982f1448a1ac8ab",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "87c0bbcbc6a73cc23f85f1a033089bdf3302baf2344b31050992795cdca4de8a",
+        "uf2": "77716aa70b5e9405b2854b158a63eb32af937170f0e92fa3de31dd18adb519ee"
+      }
+    },
+    {
+      "project": "button-irq",
+      "recordedSourceCommit": "58e542c1536762b7364177d96db87b1e36853279",
+      "filesSHA256": {
+        "main.c": "92d77512b7d1849e0d8cc8479fcc3a16e4d2bba126297cecac5722c2467f7774",
+        "lab.S": "ad4c077bbe1b9a62b12166e27ee42545845c26386dc5df34424a419decb0a1da",
+        "CMakeLists.txt": "7a04bee04fbad8744507a215d8275878f3f1edf0b30a2cbffa22ddcd7a915369",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "07755cb2ed2d731587d4c77acd79ccb5d0a75de505c4327a66c0a292d29d2d1f",
+        "uf2": "afdcafd14d414713487352be5287170703fe9f51453a6606ab35e8cd64f5c17f"
+      }
+    },
+    {
+      "project": "combined-events",
+      "recordedSourceCommit": "58e542c1536762b7364177d96db87b1e36853279",
+      "filesSHA256": {
+        "main.c": "5f8449c478102fae78be00b7f16024afd68f914613bcc6d438151b7be488ff13",
+        "lab.S": "6a8fc51f5f8055c662c35852ba614ae16f0d5e82e76d229ed90fde3cfa614904",
+        "CMakeLists.txt": "7a04bee04fbad8744507a215d8275878f3f1edf0b30a2cbffa22ddcd7a915369",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "6e9ea090faa84a8c85551657b8fd05b8e42204f0595fe31b605dd69c237ab1b7",
+        "uf2": "5888ceb850446dd1b94a3291bbb31fda66d8467570d8f668479e1f66f152cd8d"
+      }
+    },
+    {
+      "project": "multicore-counter",
+      "recordedSourceCommit": "58e542c1536762b7364177d96db87b1e36853279",
+      "filesSHA256": {
+        "main.c": "0ceb04ad71112ce4898f034197d57fd64988568d1d03bae6f12b15614b54317e",
+        "lab.S": "ad4c077bbe1b9a62b12166e27ee42545845c26386dc5df34424a419decb0a1da",
+        "CMakeLists.txt": "1b0097eb0bf933e6235bcde20b5addd9aa1b6e6dc3cd59ddf48909f6b83f6adf",
+        "build.sh": "36c6b2e4004bc21510ebb26e74a22a6cd535d751f2156814f7b0d41fb65306eb",
+        "acquire.sh": "ac47bc3921dfdb7d90cf68a5fe07d728becde241820926e3233f0427634f6d55"
+      },
+      "recordedArtifacts": {
+        "elf": "377d5eeecbff765042db03e3a20d41eab6a256aa76258a3c2e21ef3c9e8c0cf8",
+        "uf2": "57c381a06d3fb57c28d85451c3cf879cebfd278bad33003ae62e8de434eaa097"
+      }
+    }
+  ],
+  "ordinaryCheckerSourcesUnchangedSince": "2f6fe5f0a36e58229b4787d017eebcab8f55654d"
+}

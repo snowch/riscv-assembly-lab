@@ -1,0 +1,503 @@
+{
+  "id": "rv32-sum",
+  "module": "chapter-13",
+  "title": "RV32 sum",
+  "summary": "RV32 XLEN is 32 bits; the 4-byte elements are loaded and added with wrap at 2^32. Compare RV64 integer operations in Chapter II.",
+  "before": [
+    "RV32 XLEN is 32 bits; the 4-byte elements are loaded and added with wrap at 2^32. Compare RV64 integer operations in Chapter II."
+  ],
+  "experiment": {
+    "task": "Change values and count including null,0; use independent actual RV32 caller tests for algorithm/ABI.",
+    "hint": "USB serial expected only after enumeration/open terminal, not physically observed."
+  },
+  "kind": "program",
+  "language": "c",
+  "foldSource": true,
+  "projects": {
+    "starter": {
+      "folder": "rv32-sum",
+      "entry": "main.c",
+      "files": [
+        "main.c",
+        "lab.S",
+        "CMakeLists.txt",
+        "build.sh",
+        "acquire.sh"
+      ],
+      "exportFiles": [
+        "main.c",
+        "lab.S",
+        "CMakeLists.txt",
+        "build.sh",
+        "acquire.sh"
+      ],
+      "target": "optional non-W Pico 2 RP2350 RISC-V, SDK2.3.1 commit 079c6f39023649b154152db30f1d781e884879bc, GCC16.1.0 and picotool2.3.1",
+      "build": "./build.sh <pinned-sdk> <pinned-toolchain> <pinned-picotool> <new-build-dir>",
+      "artifacts": [
+        "lab.elf",
+        "lab.uf2"
+      ],
+      "gate": "Optional only. B authored; C independently verifies SDK/toolchain/ELF/UF2 and RV32 ABI; A optional catalogue/build/export/UX gate. No physical board observation, browser RP2350 emulation or timing claim. Host build when browser unqualified.",
+      "dependencies": "acquire.sh pins SDK and submodules, distribution archives/checksums; Linux x86_64 acquisition only. Existing firmware/pico2-led/licenses preserved; integrate licenses with downloads."
+    }
+  },
+  "integrationGate": "Optional only. B authored; C independently verifies SDK/toolchain/ELF/UF2 and RV32 ABI; A optional catalogue/build/export/UX gate. No physical board observation, browser RP2350 emulation or timing claim. Host build when browser unqualified.",
+  "optional": true,
+  "physicalEvidence": "NOT TESTED",
+  "referenceVersions": [
+    {
+      "title": "Pico SDK 2.3.1",
+      "url": "https://github.com/raspberrypi/pico-sdk/tree/2.3.1"
+    },
+    {
+      "title": "Pico 2 board documentation",
+      "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"
+    }
+  ],
+  "caseColumns": [
+    "Values",
+    "Count",
+    "Expected hex"
+  ],
+  "cases": [
+    [
+      "[-3,7,2]",
+      3,
+      "00000006"
+    ],
+    [
+      "null",
+      0,
+      "00000000"
+    ],
+    [
+      "[-1]",
+      1,
+      "ffffffff"
+    ],
+    [
+      "[INT32_MAX,1]",
+      2,
+      "80000000"
+    ],
+    [
+      "[INT32_MIN,-1]",
+      2,
+      "7fffffff"
+    ],
+    [
+      "[5,-2,9]",
+      3,
+      "0000000c"
+    ]
+  ],
+  "setup": {
+    "diagramGuide": "docs/pico2-illustrations.md",
+    "connectionDiagrams": [
+      "site/pico2/diagrams/board.svg",
+      "site/pico2/diagrams/flash-connect.svg",
+      "site/pico2/diagrams/flash-copy-led.svg",
+      "site/pico2/diagrams/flash-reboot.svg",
+      "site/pico2/diagrams/serial-computer.svg",
+      "site/pico2/diagrams/serial-android.svg"
+    ],
+    "safety": "Physical optional. Non-W Pico 2 only; no original RP2040 or Pico 2 W. USB data cable, hold BOOTSEL during connection, copy UF2 to RP2350 volume overwrites firmware. For button disconnect USB before GP15-to-GND wiring, confirm labelled GPIO/physical pin; internal pull-up, no separate power. USB CDC enumeration/open terminal may lag; not a physical observation."
+  },
+  "followUp": {
+    "id": "unsigned-decimal",
+    "title": "Optional follow-up: convert an RV32 unsigned sum to decimal",
+    "withinUnit": "13.2; no new route or controller",
+    "before": [
+      "The sum routine still returns a wrapping unsigned 32-bit value. Decimal conversion is separate assembly, not C numeric formatting.",
+      "The caller owns an 11-byte writable stack buffer: ten possible decimal digits and a terminating zero. The assembly writes digits backward using unsigned remainder and quotient, returns a pointer to the first digit, and always executes the loop once so zero is one digit. It emits no leading zeros; this is not signed conversion.",
+      "The SDK C adapter uses printf with %s only to transport the converted bytes. A buffer pointer remains valid while the caller main stays in scope."
+    ],
+    "experiment": {
+      "task": "Open main.c. Change the values array to {100}, then build the complete project. Predict the string and where its first digit lies in digits[11]. In lab.S, inspect u32_decimal: each REMU finds the next digit, DIVU removes it from the remaining number, and SB writes the ASCII digit one byte farther left. The returned pointer is digits + (10 − number of digits). For the high-bit case use {INT32_MAX,1}; for the maximum unsigned case use {-1}. The sum wraps modulo 2^32; neither case is a signed decimal conversion.",
+      "hint": "Build/export the exact five visible firmware files and compare the expected serial text, not a physical observation. No flash required. Run the separate CPU-only checker on your current lab.S using the exposed host workflow; the faulty diagnostic never enters a board build or flash action."
+    },
+    "caseColumns": [
+      "Values array in main.c",
+      "RV32 sum",
+      "Expected decimal string",
+      "Returned pointer offset",
+      "Expected USB serial (not physically observed)"
+    ],
+    "cases": [
+      [
+        "{-3,7,2}",
+        "6",
+        "6",
+        9,
+        "sum=6\n"
+      ],
+      [
+        "{0}",
+        "0",
+        "0",
+        9,
+        "sum=0\n"
+      ],
+      [
+        "{9}",
+        "9",
+        "9",
+        9,
+        "sum=9\n"
+      ],
+      [
+        "{10}",
+        "10",
+        "10",
+        8,
+        "sum=10\n"
+      ],
+      [
+        "{100}",
+        "100",
+        "100",
+        7,
+        "sum=100\n"
+      ],
+      [
+        "{INT32_MAX,1}",
+        "2147483648",
+        "2147483648",
+        0,
+        "sum=2147483648\n"
+      ],
+      [
+        "{-1}",
+        "4294967295",
+        "4294967295",
+        0,
+        "sum=4294967295\n"
+      ]
+    ],
+    "projects": {
+      "starter": {
+        "folder": "rv32-sum-decimal",
+        "entry": "main.c",
+        "files": [
+          "main.c",
+          "lab.S",
+          "CMakeLists.txt",
+          "build.sh",
+          "acquire.sh"
+        ],
+        "exportFiles": [
+          "main.c",
+          "lab.S",
+          "CMakeLists.txt",
+          "build.sh",
+          "acquire.sh"
+        ],
+        "target": "optional non-W Pico 2 RP2350 RISC-V, SDK2.3.1 commit 079c6f39023649b154152db30f1d781e884879bc, GCC16.1.0 and picotool2.3.1",
+        "build": "./build.sh <pinned-sdk> <pinned-toolchain> <pinned-picotool> <new-build-dir>",
+        "artifacts": [
+          "lab.elf",
+          "lab.uf2"
+        ],
+        "gate": "Optional only. B authored; C independently verifies SDK/toolchain/ELF/UF2 and RV32 ABI; A optional catalogue/build/export/UX gate. No physical board observation, browser RP2350 emulation or timing claim. Host build when browser unqualified.",
+        "dependencies": "acquire.sh pins SDK and submodules, distribution archives/checksums; Linux x86_64 acquisition only. Existing firmware/pico2-led/licenses preserved; integrate licenses with downloads.",
+        "expectedSerial": "sum=6\n",
+        "physicalEvidence": "NOT TESTED"
+      },
+      "zero": {
+        "folder": "rv32-sum-decimal-zero",
+        "entry": "main.c",
+        "files": [
+          "main.c",
+          "lab.S",
+          "CMakeLists.txt",
+          "build.sh",
+          "acquire.sh"
+        ],
+        "exportFiles": [
+          "main.c",
+          "lab.S",
+          "CMakeLists.txt",
+          "build.sh",
+          "acquire.sh"
+        ],
+        "target": "optional non-W Pico 2 RP2350 RISC-V, SDK2.3.1 commit 079c6f39023649b154152db30f1d781e884879bc, GCC16.1.0 and picotool2.3.1",
+        "build": "./build.sh <pinned-sdk> <pinned-toolchain> <pinned-picotool> <new-build-dir>",
+        "artifacts": [
+          "lab.elf",
+          "lab.uf2"
+        ],
+        "gate": "Optional only. B authored; C independently verifies SDK/toolchain/ELF/UF2 and RV32 ABI; A optional catalogue/build/export/UX gate. No physical board observation, browser RP2350 emulation or timing claim. Host build when browser unqualified.",
+        "dependencies": "acquire.sh pins SDK and submodules, distribution archives/checksums; Linux x86_64 acquisition only. Existing firmware/pico2-led/licenses preserved; integrate licenses with downloads.",
+        "expectedSerial": "sum=0\n",
+        "physicalEvidence": "NOT TESTED"
+      },
+      "nine": {
+        "folder": "rv32-sum-decimal-nine",
+        "entry": "main.c",
+        "files": [
+          "main.c",
+          "lab.S",
+          "CMakeLists.txt",
+          "build.sh",
+          "acquire.sh"
+        ],
+        "exportFiles": [
+          "main.c",
+          "lab.S",
+          "CMakeLists.txt",
+          "build.sh",
+          "acquire.sh"
+        ],
+        "target": "optional non-W Pico 2 RP2350 RISC-V, SDK2.3.1 commit 079c6f39023649b154152db30f1d781e884879bc, GCC16.1.0 and picotool2.3.1",
+        "build": "./build.sh <pinned-sdk> <pinned-toolchain> <pinned-picotool> <new-build-dir>",
+        "artifacts": [
+          "lab.elf",
+          "lab.uf2"
+        ],
+        "gate": "Optional only. B authored; C independently verifies SDK/toolchain/ELF/UF2 and RV32 ABI; A optional catalogue/build/export/UX gate. No physical board observation, browser RP2350 emulation or timing claim. Host build when browser unqualified.",
+        "dependencies": "acquire.sh pins SDK and submodules, distribution archives/checksums; Linux x86_64 acquisition only. Existing firmware/pico2-led/licenses preserved; integrate licenses with downloads.",
+        "expectedSerial": "sum=9\n",
+        "physicalEvidence": "NOT TESTED"
+      },
+      "ten": {
+        "folder": "rv32-sum-decimal-ten",
+        "entry": "main.c",
+        "files": [
+          "main.c",
+          "lab.S",
+          "CMakeLists.txt",
+          "build.sh",
+          "acquire.sh"
+        ],
+        "exportFiles": [
+          "main.c",
+          "lab.S",
+          "CMakeLists.txt",
+          "build.sh",
+          "acquire.sh"
+        ],
+        "target": "optional non-W Pico 2 RP2350 RISC-V, SDK2.3.1 commit 079c6f39023649b154152db30f1d781e884879bc, GCC16.1.0 and picotool2.3.1",
+        "build": "./build.sh <pinned-sdk> <pinned-toolchain> <pinned-picotool> <new-build-dir>",
+        "artifacts": [
+          "lab.elf",
+          "lab.uf2"
+        ],
+        "gate": "Optional only. B authored; C independently verifies SDK/toolchain/ELF/UF2 and RV32 ABI; A optional catalogue/build/export/UX gate. No physical board observation, browser RP2350 emulation or timing claim. Host build when browser unqualified.",
+        "dependencies": "acquire.sh pins SDK and submodules, distribution archives/checksums; Linux x86_64 acquisition only. Existing firmware/pico2-led/licenses preserved; integrate licenses with downloads.",
+        "expectedSerial": "sum=10\n",
+        "physicalEvidence": "NOT TESTED"
+      },
+      "hundred": {
+        "folder": "rv32-sum-decimal-hundred",
+        "entry": "main.c",
+        "files": [
+          "main.c",
+          "lab.S",
+          "CMakeLists.txt",
+          "build.sh",
+          "acquire.sh"
+        ],
+        "exportFiles": [
+          "main.c",
+          "lab.S",
+          "CMakeLists.txt",
+          "build.sh",
+          "acquire.sh"
+        ],
+        "target": "optional non-W Pico 2 RP2350 RISC-V, SDK2.3.1 commit 079c6f39023649b154152db30f1d781e884879bc, GCC16.1.0 and picotool2.3.1",
+        "build": "./build.sh <pinned-sdk> <pinned-toolchain> <pinned-picotool> <new-build-dir>",
+        "artifacts": [
+          "lab.elf",
+          "lab.uf2"
+        ],
+        "gate": "Optional only. B authored; C independently verifies SDK/toolchain/ELF/UF2 and RV32 ABI; A optional catalogue/build/export/UX gate. No physical board observation, browser RP2350 emulation or timing claim. Host build when browser unqualified.",
+        "dependencies": "acquire.sh pins SDK and submodules, distribution archives/checksums; Linux x86_64 acquisition only. Existing firmware/pico2-led/licenses preserved; integrate licenses with downloads.",
+        "expectedSerial": "sum=100\n",
+        "physicalEvidence": "NOT TESTED"
+      },
+      "high-bit": {
+        "folder": "rv32-sum-decimal-high-bit",
+        "entry": "main.c",
+        "files": [
+          "main.c",
+          "lab.S",
+          "CMakeLists.txt",
+          "build.sh",
+          "acquire.sh"
+        ],
+        "exportFiles": [
+          "main.c",
+          "lab.S",
+          "CMakeLists.txt",
+          "build.sh",
+          "acquire.sh"
+        ],
+        "target": "optional non-W Pico 2 RP2350 RISC-V, SDK2.3.1 commit 079c6f39023649b154152db30f1d781e884879bc, GCC16.1.0 and picotool2.3.1",
+        "build": "./build.sh <pinned-sdk> <pinned-toolchain> <pinned-picotool> <new-build-dir>",
+        "artifacts": [
+          "lab.elf",
+          "lab.uf2"
+        ],
+        "gate": "Optional only. B authored; C independently verifies SDK/toolchain/ELF/UF2 and RV32 ABI; A optional catalogue/build/export/UX gate. No physical board observation, browser RP2350 emulation or timing claim. Host build when browser unqualified.",
+        "dependencies": "acquire.sh pins SDK and submodules, distribution archives/checksums; Linux x86_64 acquisition only. Existing firmware/pico2-led/licenses preserved; integrate licenses with downloads.",
+        "expectedSerial": "sum=2147483648\n",
+        "physicalEvidence": "NOT TESTED"
+      },
+      "max-u32": {
+        "folder": "rv32-sum-decimal-max-u32",
+        "entry": "main.c",
+        "files": [
+          "main.c",
+          "lab.S",
+          "CMakeLists.txt",
+          "build.sh",
+          "acquire.sh"
+        ],
+        "exportFiles": [
+          "main.c",
+          "lab.S",
+          "CMakeLists.txt",
+          "build.sh",
+          "acquire.sh"
+        ],
+        "target": "optional non-W Pico 2 RP2350 RISC-V, SDK2.3.1 commit 079c6f39023649b154152db30f1d781e884879bc, GCC16.1.0 and picotool2.3.1",
+        "build": "./build.sh <pinned-sdk> <pinned-toolchain> <pinned-picotool> <new-build-dir>",
+        "artifacts": [
+          "lab.elf",
+          "lab.uf2"
+        ],
+        "gate": "Optional only. B authored; C independently verifies SDK/toolchain/ELF/UF2 and RV32 ABI; A optional catalogue/build/export/UX gate. No physical board observation, browser RP2350 emulation or timing claim. Host build when browser unqualified.",
+        "dependencies": "acquire.sh pins SDK and submodules, distribution archives/checksums; Linux x86_64 acquisition only. Existing firmware/pico2-led/licenses preserved; integrate licenses with downloads.",
+        "expectedSerial": "sum=4294967295\n",
+        "physicalEvidence": "NOT TESTED"
+      }
+    },
+    "cpuDiagnostic": {
+      "file": "tests/fixtures/chapter13/rv32-decimal-zero-fault.S",
+      "purpose": "CPU-only exact missing first loop for zero; never linked into or flashed as board firmware",
+      "caller": "tests/fixtures/chapter13/rv32-decimal-cases.c"
+    },
+    "gate": "Optional within existing 13.2, no learner activation or new controller. Actual build/CPU checks, C independent qualification and A current-source build/export/UX, no physical claims.",
+    "conceptualModel": {
+      "title": "Conceptual decimal buffer for 100",
+      "label": "Conceptual calculation only — not actual device, CPU trace or measured timing",
+      "inputUnsigned": 100,
+      "initialTerminator": {
+        "index": 10,
+        "byte": "0x00"
+      },
+      "columns": [
+        "Quotient",
+        "Remainder",
+        "Index",
+        "Written ASCII byte"
+      ],
+      "steps": [
+        [
+          10,
+          0,
+          9,
+          "0x30"
+        ],
+        [
+          1,
+          0,
+          8,
+          "0x30"
+        ],
+        [
+          0,
+          1,
+          7,
+          "0x31"
+        ]
+      ],
+      "buffer": [
+        "not part of returned string",
+        "not part of returned string",
+        "not part of returned string",
+        "not part of returned string",
+        "not part of returned string",
+        "not part of returned string",
+        "not part of returned string",
+        "0x31",
+        "0x30",
+        "0x30",
+        "0x00"
+      ],
+      "returnedIndex": 7,
+      "zero": {
+        "writtenIndex": 9,
+        "byte": "0x30",
+        "returnedIndex": 9,
+        "string": "0"
+      },
+      "fault": {
+        "returnedIndex": 10,
+        "string": "",
+        "scope": "Separate CPU-only diagnostic; incorrect empty string, never a board build or flash action."
+      },
+      "prefix": "Uninitialized prefix is not part of returned string. Do not treat it as zeroed."
+    },
+    "cpuChecker": {
+      "title": "Check your actual RV32 assembly on the host (CPU only)",
+      "guide": "content/chapter-13/rv32-decimal-cpu-checker.md",
+      "files": [
+        "tests/fixtures/chapter13/run-rv32-decimal.sh",
+        "tests/fixtures/chapter13/rv32-decimal-cases.c",
+        "tests/fixtures/chapter13/rv32-test.S",
+        "tests/fixtures/chapter13/rv32-test.ld",
+        "tests/fixtures/chapter13/rv32-decimal-zero-fault.S"
+      ],
+      "prerequisites": [
+        "Linux host with Bash, GNU coreutils (timeout, realpath, sha256sum) and writable output folder",
+        "Pinned Pico RISC-V GCC16.1.0 toolchain with bin/riscv32-pico-elf-gcc",
+        "QEMU system RV32 executable, verified version 10.0.13; virt machine, not RP2350"
+      ],
+      "command": "bash run-rv32-decimal.sh \"$TOOLCHAIN\" \"$QEMU_SYSTEM_RISCV32\" \"$NEW_OUTPUT_DIR\" \"$PROJECT_DIR/lab.S\"",
+      "expectedSuccess": "Actual current assembly PASS; separate wrong zero-loop FAIL status 1 (expected), actual fault observation PASS; actual complete repair PASS",
+      "failure": "Unexpected failure/timeout is reported with nonzero host exit status; do not interpret it as a successful check.",
+      "scope": "Separate CPU-only sources/download; do not add to the five firmware files or link/flash checker binaries. No SDK USB/board transport or physical observations."
+    }
+  },
+  "externalHostReference": {
+    "scope": "Optional 13.2 ordinary sum host workflow only; physical NOT PERFORMED. No browser RP2350 Run or build. The decimal follow-up remains a separate instructor-reviewed activity within this unit.",
+    "firmwareFiles": [
+      "main.c",
+      "lab.S",
+      "CMakeLists.txt",
+      "build.sh",
+      "acquire.sh"
+    ],
+    "checkerFiles": [
+      "run-rv32-sum.sh",
+      "rv32-sum-cases.c",
+      "rv32-test.S",
+      "rv32-test.ld"
+    ],
+    "prerequisites": "Linux x86_64 host, Bash, CMake 3.31.10, GNU Make, Git, curl, tar, unzip and coreutils. Acquire pinned SDK/toolchain/picotool once into an empty tools directory. The CPU-only check additionally needs QEMU system RV32 10.0.13.",
+    "setupCommands": [
+      "unzip rv32-sum-source.zip -d rv32-sum-current",
+      "cd rv32-sum-current",
+      "TOOLS=\"$PWD/../rv32-tools\"",
+      "bash acquire.sh \"$TOOLS\""
+    ],
+    "buildCommand": "bash build.sh \"$TOOLS/pico-sdk\" \"$TOOLS/toolchain\" \"$TOOLS/picotool\" \"$PWD/build-fresh\"",
+    "currentExportCommands": [
+      "sha256sum main.c lab.S CMakeLists.txt build.sh acquire.sh > current-source.sha256",
+      "tar -czf ../rv32-sum-current.tar.gz main.c lab.S CMakeLists.txt build.sh acquire.sh"
+    ],
+    "checkerCommand": "bash run-rv32-sum.sh \"$TOOLS/toolchain\" \"$QEMU_SYSTEM_RISCV32\" \"$NEW_CHECK_DIR\" \"$PROJECT_DIR/lab.S\"",
+    "recordedFirmware": {
+      "elf": "b62370a6660ca1be5ea58ac5827a49aab443948e99300cd3fed733eb5cb1cec6",
+      "uf2": "ad853a722c5ec653fcab182492a9c16087a8d4cc59229250def3157763f9399e",
+      "evidence": "https://github.com/snowch/riscv-assembly-lab/blob/58e542c1536762b7364177d96db87b1e36853279/docs/course-audit/chapter13-content-integration.md#actual-starter-and-diagnostic-artifact-hashes"
+    },
+    "recordedCPU": {
+      "labSHA256": "bca4d49413abc5d36b51a15c8188f8eddcf907705cfe5310bfa3d28c8b7356bf",
+      "elf": "9d566539cac2634da1db7e695eca2996d92bad83b6120667b1616a62e98f5d07",
+      "result": "Actual current lab.S: QEMU RV32 CPU-only six numerical/ABI cases PASS"
+    },
+    "physical": "NOT PERFORMED"
+  }
+}

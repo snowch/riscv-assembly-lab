@@ -58,3 +58,15 @@ test("14.1 all eleven own-draft ordinary numeric cases and signed wrapping expec
  assert.match(lesson.rubric[2],/all n distinct in-range elements visited/);
  assert.doesNotMatch(lesson.rubric.join(" "),/exact.*load|n\+1/);
 });
+
+test("blank assessment ZIP has empty learner assembly plus explicit visible linker and current build options",async()=>{
+ const {projectArchive,readProjectArchive}=await import("../site/course/project-workspace.js");
+ const {readFile}=await import("node:fs/promises");
+ const spec=JSON.parse(await readFile(new URL("../content/chapter-14/array-statistics.json",import.meta.url),"utf8"));
+ const cfg=spec.assessmentProject,source=await readFile(new URL("../"+cfg.linkerSource,import.meta.url),"utf8");
+ const selected={entry:cfg.entry,files:[{name:cfg.entry,source:""},{name:cfg.linkerFile,source}],buildOptions:cfg.buildOptions};
+ const actual=await readProjectArchive(projectArchive(selected),selected);
+ assert.equal(actual.files["lesson.s"],"");
+ assert.equal(actual.files["user.ld"],source);
+ assert.deepEqual(actual.buildOptions,cfg.buildOptions);
+});

@@ -1,0 +1,39 @@
+✔ the canonical course catalogue contains ordered Chapters I–XIII and every still-active legacy lesson (216.316686ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (175.328668ms)
+✔ board-led complete optional projects and honest admission gate (14.034126ms)
+✔ rv32-sum complete optional projects and honest admission gate (5.786516ms)
+✔ gpio-blink complete optional projects and honest admission gate (5.942736ms)
+✔ button-polling complete optional projects and honest admission gate (6.858459ms)
+✔ peripheral-call complete optional projects and honest admission gate (13.726662ms)
+✔ timer-blink complete optional projects and honest admission gate (2.010369ms)
+✔ button-irq complete optional projects and honest admission gate (2.720348ms)
+✔ combined-events complete optional projects and honest admission gate (4.771536ms)
+✔ multicore-counter complete optional projects and honest admission gate (5.699667ms)
+✔ 13.1 preserves exact accepted source, build files and prior ELF/UF2 identity (8.01706ms)
+✔ 13.3/5 actual assembly mask source reused, complete explicit faulty draft differs only by RA restore (1.651509ms)
+✔ 13.8 explicitly conceptual accepted-event time policy, not IRQ/device observation (0.431146ms)
+✔ 13.2 optional decimal follow-up uses complete visible exact sum routine and separate CPU-only diagnostic (21.898025ms)
+✔ 13.2 precise conceptual buffer and exposed current-source CPU checker stay separate from board build (2.97257ms)
+✔ nine ordered authored host projects, every complete source and exact artifact name (42.57775ms)
+✔ one same-unit decimal follow-up, seven complete projects and conceptual math only (12.465789ms)
+✔ shared source ZIP writer retains actual supplied edit (1.337855ms)
+✔ approved task-first copy, selected-example serial label and optional guide/ELF links (25.983293ms)
+✔ host profile roundtrip exact 16 authored manifests and supplied edits (26.541738ms)
+✔ reject unrelated source archives and invalid ordinary manifests without changing selected source (8.97846ms)
+✔ ordinary host reference manifests keep visible exact firmware and separate fixed numerical checker (3.156562ms)
+✔ six ordinary numerical vectors recompute modulo RV32 without physical claim (0.43974ms)
+✔ Pico drawings are original local accessible SVGs sharing one verified non-wireless board model (24.916864ms)
+✔ historical guide archive preserves real source/build/downloads and illustrated technical evidence (2.700478ms)
+✔ canonical optional board setup preserves safe diagrams and current host artifacts without archive task (1.231503ms)
+✔ explicit source/linker/options archive round trip preserves every byte and typed setting (6.675218ms)
+✔ fixed V archives retain exact original source-only contract (0.945346ms)
+✔ archive options must match visible project identity and exact supported profile (1.229035ms)
+✔ only real named tool file/line diagnostics provide editor focus (0.511455ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 480.89657

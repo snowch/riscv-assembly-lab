@@ -1,0 +1,330 @@
+{
+  "title": "Optional Pico 2 board setup",
+  "intro": "Chapter XIII projects build on your computer with the pinned Pico SDK. You can complete the host activities without a physical board. This optional setup guide explains connections, BOOTSEL, USB serial and disconnected button wiring; no physical testing by the course is claimed.",
+  "sections": [
+    {
+      "id": "setup",
+      "title": "What you need and how to connect",
+      "paragraphs": [
+        "Physical board testing is optional; Chapter XIII host builds and arithmetic checking do not require a board. If you choose physical testing, use the non-wireless Raspberry Pi Pico 2 (RP2350) and a USB data cable. No breadboard, GPIO wiring or separate power supply is needed for the basic USB connection. The original RP2040 and Pico 2 W are not qualified for these projects."
+      ],
+      "illustrations": [
+        {
+          "type": "split",
+          "heading": "Identify the board",
+          "paragraphs": [
+            "The Micro-USB B connector carries power and data. Hold the BOOTSEL button to enter programming mode. The RP2350 is the microcontroller that runs the firmware.",
+            "The original Pico (RP2040) is Arm-only and cannot run this RISC-V firmware. This guide does not qualify Pico 2 W compatibility.",
+            "The drawings are original instructional illustrations, not physical test photographs. The board outline and component locations follow these official references."
+          ],
+          "figure": {
+            "file": "board.svg",
+            "alt": "Pico 2 top view: Micro-USB B connector at top, on-board GP25 LED to the left, BOOTSEL beneath the connector toward the left, and RP2350 chip near the middle.",
+            "caption": "Original simplified top view of the non-wireless Pico 2.",
+            "width": 400,
+            "height": 255
+          },
+          "imageFirst": true,
+          "links": [
+            {
+              "href": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html#layout_non-wireless",
+              "label": "Official non-wireless board layout"
+            },
+            {
+              "href": "https://pip.raspberrypi.com/documents/RP-008299-DS",
+              "label": "Pico 2 datasheet"
+            }
+          ],
+          "compat": false
+        },
+        {
+          "type": "text",
+          "heading": "Connect to a computer",
+          "paragraphs": [
+            "Choose the cable that matches your computer's USB port (Windows, macOS or Linux). The computer is the USB host; the Pico 2 is the USB device. Use a data-capable cable, not a charge-only cable."
+          ],
+          "links": []
+        },
+        {
+          "type": "pair",
+          "figures": [
+            {
+              "file": "computer-a.svg",
+              "alt": "Computer USB-A port connected by USB-A male to Micro-B male data cable to Pico 2 Micro-B port.",
+              "caption": "USB-A port: USB-A-to-Micro-B data cable.",
+              "width": 420,
+              "height": 170
+            },
+            {
+              "file": "computer-c.svg",
+              "alt": "Computer USB-C port connected by USB-C male to Micro-B male data cable to Pico 2 Micro-B port.",
+              "caption": "USB-C port: USB-C-to-Micro-B data cable.",
+              "width": 420,
+              "height": 170
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "heading": null,
+          "paragraphs": [
+            "The file manager and serial terminal are different software stages on the same USB connection."
+          ],
+          "links": [
+            {
+              "href": "#phone",
+              "label": "Mobile connection choices"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Build your current project on a computer",
+      "paragraphs": [
+        "Start with the complete editable files in your selected Chapter XIII activity. Download current source ZIP and follow that activity’s pinned host build instructions. The browser does not build or run these firmware projects. Use the actual resulting artifact, not an earlier recorded hash or prebuilt file.",
+        "13.1 produces pico2_led.elf and pico2_led.uf2. The other Chapter XIII projects produce lab.elf and lab.uf2. The ELF is for host inspection; the UF2 is the board firmware file. Building either file is not physical verification."
+      ],
+      "links": [
+        {
+          "href": "../lessons/board-led/#host-build-instructions",
+          "label": "13.1 current LED project and host build instructions"
+        },
+        {
+          "href": "../lessons/rv32-sum/#host-build-instructions",
+          "label": "13.2 current RV32 sum project and host build instructions"
+        },
+        {
+          "href": "../#chapter-13",
+          "label": "All optional Chapter XIII projects"
+        }
+      ]
+    },
+    {
+      "id": "flash",
+      "title": "Optional physical load using BOOTSEL",
+      "paragraphs": [
+        "Physical board not tested in this course. If you elect to test your own board, use the UF2 from your successful current host build. BOOTSEL starts USB mass-storage programming mode. The drawings illustrate the expected sequence, not a captured hardware test."
+      ],
+      "illustrations": [
+        {
+          "type": "steps",
+          "steps": [
+            {
+              "heading": "Hold BOOTSEL and connect",
+              "paragraphs": [
+                "Disconnect USB first. Hold BOOTSEL while connecting the data cable to the Pico 2. Release the button when the host's file manager shows the `RP2350` volume."
+              ],
+              "figure": {
+                "file": "flash-connect.svg",
+                "alt": "Hold the labelled BOOTSEL button while connecting the previously disconnected Micro-B USB data cable; release when RP2350 appears.",
+                "caption": "BOOTSEL is beneath the USB port, toward the left.",
+                "width": 400,
+                "height": 210
+              }
+            },
+            {
+              "heading": "Copy the UF2",
+              "paragraphs": [
+                "Copy the UF2 from your current successful host build to the RP2350 volume: pico2_led.uf2 for 13.1 (shown), or lab.uf2 for another Chapter XIII project."
+              ],
+              "warning": "This overwrites the existing firmware.",
+              "figure": {
+                "file": "flash-copy-led.svg",
+                "alt": "Illustrative file manager copying pico2_led.uf2 into the RP2350 volume; existing firmware is overwritten.",
+                "caption": "13.1 LED file example; use the current selected project’s UF2.",
+                "width": 400,
+                "height": 150
+              }
+            },
+            {
+              "heading": "Keep the cable connected",
+              "paragraphs": [
+                "The volume normally disappears as the Pico 2 restarts into the installed firmware. Keep the same USB data cable connected if your selected project uses USB CDC serial. This describes expected behavior, not observed physical output."
+              ],
+              "figure": {
+                "file": "flash-reboot.svg",
+                "alt": "The RP2350 volume disappears from file manager; same cable stays connected as board restarts into firmware.",
+                "caption": "Programming mode ends; firmware starts.",
+                "width": 400,
+                "height": 145
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serial",
+      "title": "Expected LED and USB serial observations",
+      "paragraphs": [
+        "The current LED, GPIO, IRQ, timer, serial or multicore behavior is not physically tested. If you choose to observe it, distinguish your own observed result from expected values and historical host build or CPU-only tests."
+      ],
+      "illustrations": [
+        {
+          "type": "split",
+          "heading": "13.1 LED expectation",
+          "paragraphs": [
+            "Predict the steady LED state from the final gpio_put value: 1 on, 0 off. There is no USB serial output from this project. The picture depicts the expected lit state only."
+          ],
+          "figure": {
+            "file": "led-result.svg",
+            "alt": "Illustration of expected steady on-board LED illumination for the 13.1 on example, no USB serial output.",
+            "caption": "Expected state, not a captured test.",
+            "width": 400,
+            "height": 180
+          },
+          "imageFirst": true,
+          "links": []
+        },
+        {
+          "type": "split",
+          "heading": "Read serial only for a serial-enabled project",
+          "paragraphs": [
+            "Open the new USB CDC serial port in a terminal. Its name may look like `/dev/ttyACM0` on Linux, `/dev/cu.usbmodem…` on macOS, or `COM` followed by a number on Windows. These are examples, not guaranteed port names.",
+            "13.1 expects a steady LED state and no USB serial output. For serial-enabled projects, wait for USB CDC enumeration, open the terminal and calculate the expected line for your current source. That prediction is not a recorded physical observation."
+          ],
+          "figure": {
+            "file": "serial-host-computer.svg",
+            "alt": "Conceptual USB CDC serial connection from a running Pico 2 to a computer terminal using the same data cable.",
+            "caption": "Terminal connection illustration; not captured output.",
+            "width": 400,
+            "height": 177
+          },
+          "imageFirst": false,
+          "links": [],
+          "compat": false
+        }
+      ]
+    },
+    {
+      "id": "button",
+      "title": "Optional button wiring: disconnect USB first",
+      "paragraphs": [
+        "Before adding or changing any wiring, disconnect the USB cable from the Pico 2 so the board is unpowered. Use only the verified non-wireless Pico 2 pinout. GP15 is GPIO 15, physical pin 20; GND physical pin 18 is a ground connection. Confirm these labels against the official pinout before connecting a simple momentary switch between GP15 and GND. The selected activity uses the internal pull-up; do not add a separate power source or connect a different GPIO. Reconnect USB only after checking the wiring.",
+        "For the polling, IRQ and combined-events projects, treat actual physical LED or edge/serial behavior as unknown unless you personally observe it. Host build and recorded CPU-only tests do not measure it."
+      ],
+      "links": [
+        {
+          "href": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html#layout_non-wireless",
+          "label": "Official non-wireless Pico 2 layout and pinout"
+        },
+        {
+          "href": "../lessons/button-polling/",
+          "label": "13.4 Button polling and debounce"
+        },
+        {
+          "href": "../lessons/button-irq/",
+          "label": "13.7 Button IRQ"
+        },
+        {
+          "href": "../lessons/combined-events/",
+          "label": "13.8 Independent combined project"
+        }
+      ]
+    },
+    {
+      "id": "phone",
+      "title": "Optional USB connection from a phone",
+      "paragraphs": [
+        "An Android phone or tablet with USB host (OTG) support may supply power and transfer data to the Pico 2. A USB-C-to-C cable cannot connect directly to the board's Micro-B socket.",
+        "Build firmware on a qualified computer first; a phone connection is optional and is not a browser build or a physical compatibility claim."
+      ],
+      "illustrations": [
+        {
+          "type": "pair",
+          "figures": [
+            {
+              "file": "android-direct.svg",
+              "alt": "USB-C Android phone or tablet acting as host, with USB-C male to Micro-B male data cable connected to Pico 2.",
+              "caption": "Direct cable: USB-C-to-Micro-B data cable.",
+              "width": 420,
+              "height": 170
+            },
+            {
+              "file": "android-otg.svg",
+              "alt": "Android USB-C host accepts the USB-C male plug of an OTG adapter; USB-A female socket accepts USB-A male of a Micro-B data cable; Micro-B male connects to Pico 2.",
+              "caption": "OTG adapter: USB-C male to USB-A female adapter, then USB-A male to Micro-B male data cable.",
+              "width": 420,
+              "height": 204
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "heading": null,
+          "paragraphs": [
+            "If the file manager mounts the `RP2350` volume, copy the UF2 using the three steps above. Not every phone or tablet supports this storage mode. After the board restarts, open Serial USB Terminal, grant USB access, select the Pico 2 and connect. Enable DTR in the terminal's control lines if required."
+          ],
+          "links": []
+        },
+        {
+          "type": "split",
+          "heading": "If the board is not detected",
+          "paragraphs": [
+            "Check that the cable carries data, the device supports USB host/OTG, and USB permission is granted. If power is insufficient, try a compatible powered USB hub where necessary, or use a computer. Both storage support and a compatible USB CDC serial app are required for the complete workflow."
+          ],
+          "figure": {
+            "file": "serial-host-android.svg",
+            "alt": "Conceptual USB CDC terminal connection from Pico 2 to Android using the same data cable, grant USB access and DTR if needed.",
+            "caption": "Terminal connection illustration, not an Android compatibility test.",
+            "width": 400,
+            "height": 177
+          },
+          "imageFirst": true,
+          "links": [
+            {
+              "href": "https://play.google.com/store/apps/details?id=de.kai_morich.serial_usb_terminal",
+              "label": "Serial USB Terminal for Android"
+            }
+          ],
+          "compat": false
+        },
+        {
+          "type": "split",
+          "heading": "USB-C iPhone or iPad (optional)",
+          "paragraphs": [
+            "Use a compatible data cable or host adapter to the Pico 2 Micro-B port. Files may expose the RP2350 volume if the device supports it. USB serial app compatibility is separate and not guaranteed; use a computer for the serial check if unavailable. Lightning support is not assumed."
+          ],
+          "figure": {
+            "file": "ios-direct.svg",
+            "alt": "Conditional USB-C iPhone or iPad host connection by compatible USB-C to Micro-B data cable to Pico 2.",
+            "caption": "Connection example only; storage and serial support depend on host.",
+            "width": 420,
+            "height": 170
+          },
+          "imageFirst": false,
+          "links": [
+            {
+              "href": "https://support.apple.com/en-gb/guide/iphone/iph95baac91f/ios",
+              "label": "External drives in iPhone Files"
+            }
+          ],
+          "compat": true
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "title": "Historical reference and licences",
+      "paragraphs": [
+        "The earlier trip-computer firmware and guide are retained as technical archive material, not a task or prerequisite of Chapter XIII. Use your current selected project for the optional workflow above."
+      ],
+      "links": [
+        {
+          "href": "./trip-archive.html",
+          "label": "Historical trip-computer technical archive (optional)"
+        },
+        {
+          "href": "./THIRD-PARTY-NOTICES.txt",
+          "label": "Original firmware sources and licences"
+        },
+        {
+          "href": "https://github.com/raspberrypi/pico-sdk/tree/2.3.1",
+          "label": "Pinned Pico SDK 2.3.1"
+        }
+      ]
+    }
+  ]
+}

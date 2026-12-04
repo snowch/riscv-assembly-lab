@@ -92,12 +92,13 @@ files["flash-reboot.svg"]=svg(400,145,"Board restarts and RP2350 volume disappea
   panel(9,18,141,83)+t(79,42,"File manager","label","middle")+t(79,68,"RP2350 absent","small","middle")+
   line("M150 79 H270")+use("micro-plug","translate(270 79)")+boardSide(289,100,.50)+
   t(203,60,"Same cable","small","middle")+t(341,120,"Firmware runs","small","middle")+t(79,124,"Volume gone","muted","middle"));
-function serial(mobile){return svg(400,177,mobile?"Expected USB CDC serial output on Android":"Expected USB CDC serial output on a computer","Illustration, not captured hardware output. The same USB cable connects the running Pico 2 to a USB CDC terminal on the host. Expected trip total is 42 km.",
+function serial(mobile,hostOnly=false){return svg(400,177,mobile?"Expected USB CDC serial output on Android":"Expected USB CDC serial output on a computer",hostOnly?"Illustration, not captured hardware output. The same USB cable connects the running Pico 2 to a USB CDC terminal on the host. Calculate expected text for your current selected source.":"Illustration, not captured hardware output. The same USB cable connects the running Pico 2 to a USB CDC terminal on the host. Expected trip total is 42 km.",
   panel(8,11,242,124)+t(20,35,mobile?"Android terminal":"Computer terminal")+t(20,57,mobile?"USB access · DTR if needed":"COMx / ttyACM0 / usbmodem","tiny")+
-  '<rect x="19" y="68" width="219" height="54" rx="4" class="screen"/>'+t(29,87,"Expected output","tiny")+t(29,108,"Trip total: 42 km","label")+
+  '<rect x="19" y="68" width="219" height="54" rx="4" class="screen"/>'+t(29,87,"Expected output","tiny")+t(29,108,hostOnly?"Your expected line":"Trip total: 42 km","label")+
   line("M250 90 H275")+use("micro-plug","translate(275 90)")+boardSide(294,110.6,.49)+
   t(200,159,"USB CDC serial · same cable","small","middle"));}
 files["serial-computer.svg"]=serial(false);files["serial-android.svg"]=serial(true);
+files["serial-host-computer.svg"]=serial(false,true);files["serial-host-android.svg"]=serial(true,true);
 files["led-result.svg"]=svg(400,180,"Expected steady on-board LED","Illustration only. After copying pico2_led.uf2 to a non-wireless Pico 2, expect the on-board LED to remain lit. No USB serial output is expected.",
   board(249,16,.74)+'<circle class="lit" cx="259.7" cy="32.7" r="6"/>'+
   t(15,46,"Expected LED lit")+line("M168 40 H222 L253 33","callout")+t(15,77,"Steady illumination","small")+t(15,101,"No USB serial output","small")+t(15,126,"Not a captured test","muted"));

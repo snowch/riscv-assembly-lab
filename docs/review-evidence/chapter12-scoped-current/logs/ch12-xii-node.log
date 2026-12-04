@@ -1,0 +1,18 @@
+✔ ordinary 11.3 linked actual four-byte ECALL and exact distinct checkpoints (2.672632ms)
+✔ ordinary user write observations distinguish actual pre-call arguments, step return and saved result (0.675371ms)
+✔ ordinary typed 12.1 source and actual linked one-hart artifacts (407.445046ms)
+✔ startup-storage only displays current exact project operation, actual result or matched park (2.224124ms)
+✔ timer-compare only displays current exact project operation, actual result or matched park (0.268193ms)
+✔ trap-save-restore only displays current exact project operation, actual result or matched park (0.210258ms)
+✔ ordinary scoped startup/placement/UART actual linked allocations and boundaries (2823.735915ms)
+✔ ordinary approved timer handler and counter profiles bind actual linked stack/handler/return (2197.419671ms)
+✔ 12.5 only authored bounded timer profile runs, actual linked result and disarm identity (500.711931ms)
+✔ 12.4 approved fresh ordinary UART inputs and exact linked polling instructions (479.485027ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3119.105981

@@ -32,3 +32,14 @@ test("a normal renamed data label exposes missing-symbol status, not inferred ou
  assert.deepEqual(binding.missing,["out"]);assert.equal(binding.windows.out,undefined);
  assert.equal(linkedStatsOutput({...lesson,id:"hello-world"},elf,segments),null);
 });
+test("explicit project current observation binds actual assembly, linker, ELF and operation; selecting linker does not stale unchanged project",()=>{
+ const {elf,segments}=program(),binding=linkedStatsOutput(lesson,elf,segments);
+ const id={source:"entry",elf:"elf",linker:"ld",projectSHA256:"project",projectOperation:3};
+ const sample=sampleStatsOutput({lesson,binding,identity:id,pc:0x2000,runRevision:1,pauseId:1,observe:(_addr,n)=>Array(n).fill(0)});
+ const project={entry:"lesson.s",artifact:{files:[{name:"lesson.s",sha256:"entry"},{name:"user.ld",sha256:"ld"}],buildOptions:{linkerScript:"user.ld"},elf:{sha256:"elf"}}};
+ const v={source:"linker selected",buildSource:"entry",build:{statsOutputBinding:binding,statsIdentity:id,project},state:{statsOutput:sample,registers:{s0:"0",s1:"0",s2:"0"}},paused:true,pc:"8192",runRevision:1,pauseId:1};
+ assert.ok(currentStatsOutput(v));
+ assert.equal(currentStatsOutput({...v,stale:true}),null);
+ assert.equal(currentStatsOutput({...v,build:{...v.build,statsIdentity:{...id,projectOperation:4}}}),null);
+ assert.equal(currentStatsOutput({...v,build:{...v.build,project:{...project,artifact:{...project.artifact,files:[{name:"lesson.s",sha256:"entry"},{name:"user.ld",sha256:"changed"}]}}}}),null);
+});

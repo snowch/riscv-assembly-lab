@@ -49,10 +49,18 @@ export function sampleStatsOutput({lesson,binding,identity,pc,runRevision,pauseI
  }
  return {pc:String(pc),runRevision,pauseId,identity,windows};
 }
+function currentArtifact(view){
+ const id=view.build?.statsIdentity;
+ if(view.stale||!id?.source||!id?.elf)return false;
+ if(!view.build?.project)return view.source===view.buildSource;
+ const p=view.build.project,artifact=p.artifact,files=artifact?.files;
+ return Boolean(id.linker&&id.projectSHA256&&Number.isSafeInteger(id.projectOperation)&&files?.find(f=>f.name===p.entry)?.sha256===id.source&&
+   files?.find(f=>f.name===artifact.buildOptions.linkerScript)?.sha256===id.linker&&artifact.elf?.sha256===id.elf);
+}
 export function currentStatsOutput(view){
  const actual=view.state?.statsOutput,binding=view.build?.statsOutputBinding;
- if(!actual||!binding||!view.state?.registers||view.stale||!view.paused||view.busy||view.source!==view.buildSource||
-   actual.identity?.source!==view.build.statsIdentity?.source||actual.identity?.elf!==view.build.statsIdentity?.elf||!view.build.statsIdentity?.source||!view.build.statsIdentity?.elf||actual.runRevision!==view.runRevision||actual.pauseId!==view.pauseId||!eq(actual.pc,view.pc)||!eq(view.pc,binding.pc))return null;
+ if(!actual||!binding||!view.state?.registers||!currentArtifact(view)||!view.paused||view.busy||
+   actual.identity?.source!==view.build.statsIdentity?.source||actual.identity?.elf!==view.build.statsIdentity?.elf||actual.identity?.linker!==view.build.statsIdentity?.linker||actual.identity?.projectSHA256!==view.build.statsIdentity?.projectSHA256||actual.identity?.projectOperation!==view.build.statsIdentity?.projectOperation||actual.runRevision!==view.runRevision||actual.pauseId!==view.pauseId||!eq(actual.pc,view.pc)||!eq(view.pc,binding.pc))return null;
  const windows=Object.fromEntries(Object.entries(widths).flatMap(([name,n])=>{
    const sample=actual.windows?.[name],range=binding.windows?.[name];
    return sample&&range&&range.length===n&&eq(sample.address,range.address)&&isBytes(sample.bytes,n)?[[name,sample]]:[];
@@ -61,13 +69,13 @@ export function currentStatsOutput(view){
 }
 export function statsContractMarkup(lesson){
  const spec=lesson.blankTaskContract.dataSpecification;
- return '<section class="reference-introduction" aria-label="Assessment contract"><div class="reference-introduction-copy"><p>'+escape(lesson.before[0])+'</p><p>'+escape(lesson.before[4])+'</p><p>'+escape(lesson.before[1])+'</p><details><summary>'+escape(spec.title)+'</summary><p>'+escape(spec.description)+'</p><p>'+escape(lesson.before[2])+' '+escape(lesson.before[3])+'</p><pre tabindex="0" aria-label="Copyable data declarations"><code>'+escape(spec.source)+'</code></pre></details></div></section>';
+ return '<section class="reference-introduction" aria-label="Assessment contract"><div class="reference-introduction-copy"><p>'+escape(lesson.before[0])+'</p><p>'+escape(lesson.before[4])+'</p><p>'+escape(lesson.before[1])+'</p><p>The assembly entry lesson.s is genuinely blank. The separate visible user.ld is the common linker script, not an answer. Both current files and build options are included in the project ZIP.</p><details><summary>'+escape(spec.title)+'</summary><p>'+escape(spec.description)+'</p><p>'+escape(lesson.before[2])+' '+escape(lesson.before[3])+'</p><pre tabindex="0" aria-label="Copyable data declarations"><code>'+escape(spec.source)+'</code></pre></details></div></section>';
 }
 export function statsPracticeMarkup(lesson){
  return '<section class="next-step" id="stats-cases"><div><h2>Fresh cases: expected results only</h2><p>'+escape(lesson.experiment.task)+'</p><ul>'+lesson.caseTable.map(c=>'<li><details><summary>'+escape(c.id??c.label??c.name??"Case")+': expected '+escape(c.expected.join(", "))+'</summary><p>Input: '+escape(c.values?.join(", ")??c.input?.join(", ")??"Empty")+'</p><p>'+escape(c.ownDraftTask)+'</p></details></li>').join("")+'</ul></div></section><section class="next-step" id="chapter-reference"><div><h2>Separate complete reference</h2><p id="project-reference-availability">Reach inspect_result with your own complete program before opening the reference.</p><button type="button" data-chapter-draft="reference" disabled>Open separate complete reference</button> <a href="#workbench">Return to the code workbench</a><div id="stats-reference-explanation" hidden>'+lesson.referenceExplanation.paragraphs.map(p=>'<p>'+escape(p)+'</p>').join("")+'</div></div></section>';
 }
 export function statsMarkup(){
- return '<section id="number-observation" class="number-observation" aria-labelledby="number-observation-heading"><h2 id="number-observation-heading">Actual current array statistics</h2><p id="stats-status" role="status">Run to result to observe current linked output and registers.</p><div id="stats-detail" hidden><p id="stats-registers"></p><p id="stats-artifact"></p><p id="stats-output"></p><p id="stats-bytes"></p><p id="stats-guards"></p></div><p>In the reference caller, s0/s1/s2 copy the three output words. Edits can change the literal registers; compare them with memory independently. Guard values alone do not prove which addresses were read.</p></section>';
+ return '<section id="stats-current-observation" aria-labelledby="stats-current-heading"><h3 id="stats-current-heading">Actual current array statistics</h3><p id="stats-status" role="status">Run to result to observe current linked output and registers.</p><div id="stats-detail" hidden><p id="stats-registers"></p><p id="stats-artifact"></p><p id="stats-output"></p><p id="stats-bytes"></p><p id="stats-guards"></p></div><p>In the reference caller, s0/s1/s2 copy the three output words. Edits can change the literal registers; compare them with memory independently. Guard values alone do not prove which addresses were read.</p></section>';
 }
 export function mountStatsOutput(){
  const $=id=>document.getElementById(id);
@@ -75,7 +83,8 @@ export function mountStatsOutput(){
   $("stats-reference-explanation").hidden=view.activity!=="reference";
   const sample=currentStatsOutput(view),detail=$("stats-detail");
   detail.hidden=!sample;
-  const binding=!view.stale&&view.source===view.buildSource?view.build?.statsOutputBinding:null;
+  if($("project-result-detail"))$("project-result-detail").hidden=true;
+  const binding=currentArtifact(view)?view.build?.statsOutputBinding:null;
   if(!sample){
    for(const id of ["stats-registers","stats-artifact","stats-output","stats-bytes","stats-guards"])$(id).textContent="";
    $("stats-status").textContent=view.stale?"Source changed. Run again for current observations.":binding?.missing?.length?"Current linked symbols missing: "+binding.missing.join(", ")+". Use manual debugging; no result was inferred.":view.badge==="Finished"?"Run ended; live observations cleared.":"Run to result to observe current linked output and registers.";
@@ -85,7 +94,7 @@ export function mountStatsOutput(){
   const regs=["s0","s1","s2"].map(r=>r+" "+signed(registers[r]));
   const values=out?[0,8,16].map(i=>signed(word(out.bytes,i))):null;
   $("stats-status").textContent=binding?.missing?.length?"Actual current inspect_result; missing symbols: "+binding.missing.join(", ")+". No inference from unavailable fields.":"At the actual current inspect_result checkpoint.";
-  $("stats-artifact").textContent="Current source SHA-256 "+view.build.statsIdentity.source+" · current ELF SHA-256 "+view.build.statsIdentity.elf;
+  $("stats-artifact").textContent="Current source SHA-256 "+view.build.statsIdentity.source+" · current ELF SHA-256 "+view.build.statsIdentity.elf+(view.build.statsIdentity.linker?" · current linker SHA-256 "+view.build.statsIdentity.linker+" · project SHA-256 "+view.build.statsIdentity.projectSHA256:"");
   $("stats-registers").textContent="Actual "+["s0","s1","s2"].map(r=>r+": "+signed(registers[r])+" ("+hx(registers[r])+")").join(" · ");
   $("stats-output").textContent=out?"Actual linked out @ 0x"+out.address.toString(16)+": "+[0,8,16].map(i=>"+"+i+" "+signed(word(out.bytes,i))+" ("+hx(word(out.bytes,i))+")").join(" · "):"Actual out: unavailable; the named linked 24-byte extent was not verified.";
   $("stats-bytes").textContent=out?"Actual out bytes (hex): "+byteHex(out.bytes):"";

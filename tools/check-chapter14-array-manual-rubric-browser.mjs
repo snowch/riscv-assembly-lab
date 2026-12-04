@@ -17,26 +17,39 @@ const state=async(p,names)=>Object.fromEntries(await Promise.all(names.map(async
 const instruction=p=>id(p,"current-instruction").textContent();
 const line=(src,txt)=>src.split("\n").findIndex(x=>x.trim()===txt)+1;
 const both=async(p,name)=>{if(await id(p,"workspace-tools-dock").isHidden())await id(p,"workspace-tools-toggle").click();await id(p,"tab-"+name).click();};
-const pausedAt=(p,n)=>p.waitForFunction(n=>document.querySelector("#state-badge").textContent==="Paused"&&document.querySelector("#step-location").textContent.includes("source line "+n+"."),n,{timeout:60000});
+const pausedAt=(p,address)=>p.waitForFunction(address=>document.querySelector("#state-badge").textContent==="Paused"&&BigInt(document.querySelector("#step-location").textContent.match(/PC (0x[0-9a-f]+)/i)[1])===BigInt(address),address,{timeout:60000});
 const snapshot=async(p,tag)=>{if(out)await p.screenshot({path:out+"/"+tag+".png"});};
 const pc=async p=>BigInt((await id(p,"step-location").textContent()).match(/PC (0x[0-9a-f]+)/i)[1]);
 async function open(){
  const cx=await browser.newContext({viewport:{width:1440,height:1000},acceptDownloads:true,storageState:{cookies:[],origins:[{origin:base,localStorage:[{name:"riscv-assembly-lab:runner-intro:1",value:"1"},{name:"riscv-assembly-lab:theme",value:"light"}]}]}}),p=await cx.newPage();
  p.on("pageerror",e=>errors.push(e.message));await p.goto(base+"/lessons/array-statistics/");await p.waitForFunction(()=>!document.querySelector("#run").disabled);
- assert.equal(await id(p,"source").inputValue(),"");assert.match(await id(p,"stats-cases").textContent(),/actual linked source-line breakpoints.*distinct in-range element addresses.*no input load executes/s);
+ assert.equal(await id(p,"source").inputValue(),"");assert.match(await id(p,"stats-cases").textContent(),/actual linked instruction-address breakpoints.*distinct in-range element addresses.*no input load executes/s);
  return [p,cx];
 }
 async function check(row,seeded,tag){
  const [p,cx]=await open();
  const own=ownStatsSource(row.input,c.blankTaskContract.dataSpecification.source),src=seeded?withSavedRegisterSentinels(own):own;
  await p.locator(".cm-content").fill(src);assert.equal(await id(p,"source").inputValue(),src);
- const entry=line(src,"li t2,0"),firstLoad=line(src,"ld t2,0(a0)"),loopLoad=line(src,"ld t0,0(a0)"),ret=line(src,"la t0,out");
- // The result label is distinct from the null argument setup in the empty case.
- const inspectLine=src.split("\n").findIndex(x=>x.trim()==="inspect_result:")+2;
- await both(p,"debugger");
- for(const n of [entry,firstLoad,loopLoad,ret]){
-  await id(p,"debug-line").fill(String(n));await id(p,"debug-add-line").click();
- }
+ // Current explicit project uses actual linked addresses. Select real instructions,
+ // compare actual entry and return spans instead of guessing source-line mappings.
+ if(await id(p,"project-link").isHidden())await id(p,"workspace-tools-toggle").click();
+ await id(p,"project-link").click();
+ await p.waitForFunction(()=>document.querySelector("#state-badge").textContent==="Linked",null,{timeout:60000});
+ await both(p,"debugger");await id(p,"debug-disassembly").locator("summary").click();
+ const instructions=await p.locator("#debug-instructions button[data-address]").evaluateAll(rows=>rows.map(r=>({address:r.dataset.address,text:r.querySelector("code").textContent})));
+ console.log("LINKED_INSTRUCTIONS",tag,JSON.stringify(instructions));
+ // The positive authored fixture contains distinct entry and LD instructions.
+ const pick=regex=>{const rows=instructions.filter(r=>regex.test(r.text));assert.equal(rows.length,1,JSON.stringify(rows));return rows[0].address};
+ const entry=pick(/\b(?:LI|ADDI)\s+t2(?:[:0-9a-f]+)?,\s*(?:zero,\s*)?0\b/i);
+ const firstLoad=pick(/\bLD\s+t2(?:[:0-9a-f]+)?,\s*0\(a0(?:[:0-9a-f]+)?\)/i);
+ const loopLoad=pick(/\bLD\s+t0(?:[:0-9a-f]+)?,\s*0\(a0(?:[:0-9a-f]+)?\)/i);
+ const call=instructions.findIndex(r=>/\bJALR?\b.*(?:stats|ra)/i.test(r.text));
+ const ret=instructions[call+1]?.address;
+ assert.ok(ret&&call>=0,"actual call and successor must be present");
+ const inspectLine=pick(/\b(?:LI|ADDI)\s+a7(?:[:0-9a-f]+)?,\s*(?:zero,\s*)?2\b/i);
+ // inspect_result actual symbol is the instruction immediately before a7 setup.
+ const inspect=instructions[instructions.findIndex(r=>r.address===inspectLine)-1].address;
+ for(const address of [entry,firstLoad,loopLoad,ret])await p.locator('#debug-instructions button[data-address="'+address+'"]').click();
  await id(p,"debug").click();await pausedAt(p,entry);
  await both(p,"registers");
  const names=["a0","a1","a2","t0","sp","ra",...savedNames],entryRegs=await state(p,names),entryPc=await pc(p);
@@ -64,7 +77,7 @@ async function check(row,seeded,tag){
  assert.equal(returnPC,BigInt(entryRegs.ra));for(const n of ["sp","ra",...savedNames])assert.equal(returnRegs[n],entryRegs[n]);
  assert.equal(await id(p,"stats-detail").isHidden(),true);
  console.log("MANUAL_RETURN",tag,returnPC.toString(16),JSON.stringify(returnRegs),JSON.stringify(loads));await snapshot(p,tag+"-return");
- await id(p,"continue").click();await pausedAt(p,inspectLine);
+ await id(p,"continue").click();await pausedAt(p,inspect);
  await id(p,"stats-detail").waitFor({state:"visible"});
  const actual=await id(p,"stats-registers").textContent(),artifact=await id(p,"stats-artifact").textContent();assert.ok(artifact.includes(sha(src)));
  assert.ok(row.expected.every((x,i)=>actual.includes("s"+i+": "+x+" ")));

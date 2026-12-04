@@ -9,18 +9,18 @@
   ],
   "experiment": {
     "task": "Edit the visible message and compare the supported UART text observation, current PC, and aligned stack.",
-    "hint": "An empty message still reaches the checkpoint; park is not process exit."
+    "hint": "An empty message still reaches the checkpoint; park is not process exit. The browser begins directly at its actual ELF entry. External QEMU boot ROM evidence is separate. Only the supported message edits are qualified to Run; other source or linker edits are build-only."
   },
   "kind": "program",
   "language": "asm",
-  "foldSource": true,
+  "foldSource": false,
   "observe": [
     "s0",
     "s1",
     "sp"
   ],
   "result": "s0",
-  "firstRun": "Change the message on the msg line, choose Run to result, then Continue to see the final UART output.",
+  "firstRun": "Edit msg, choose Run to result, then Continue. Run supports message edits here; other edits can be built/exported.",
   "firstObservation": "Expected real Hello, UART! newline (13 bytes), s0=msg_end and 16-byte aligned stack.",
   "projects": {
     "starter": {
@@ -45,10 +45,10 @@
         "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
         "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
       },
-      "gate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit."
+      "gate": "Integrated ordinary browser bare-metal target candidate; scoped 12.1 and 12.6 composition approvals 7396229705 / 7398153969 retained. Current full exact-head CI, independent integrated chapter and applicable technical review, guarded merge and publication remain required. Separate external QEMU recorded reference; direct browser ELF entry and normal park are not reset-ROM, OS exit or physical timing."
     }
   },
-  "integrationGate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit.",
+  "integrationGate": "Integrated ordinary browser bare-metal target candidate; scoped 12.1 and 12.6 composition approvals 7396229705 / 7398153969 retained. Current full exact-head CI, independent integrated chapter and applicable technical review, guarded merge and publication remain required.",
   "cases": [
     [
       "Hello, UART!\n",
@@ -84,5 +84,6 @@
       "title": "QEMU RISC-V virt platform",
       "url": "https://www.qemu.org/docs/master/system/riscv/virt.html"
     }
-  ]
+  ],
+  "unit": "12.1"
 }

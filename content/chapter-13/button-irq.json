@@ -1,0 +1,88 @@
+{
+  "id": "button-irq",
+  "module": "chapter-13",
+  "title": "Button IRQ",
+  "summary": "A raw falling-edge count may include mechanical bounce. SDK dispatches the callback; single core foreground snapshots with interrupts disabled then restores prior state.",
+  "before": [
+    "A raw falling-edge count may include mechanical bounce. SDK dispatches the callback; single core foreground snapshots with interrupts disabled then restores prior state.",
+    "volatile is not a multicore synchronization solution. No printf in IRQ."
+  ],
+  "experiment": {
+    "task": "Observe wrapped arithmetic in actual RV32 caller, inspect SDK dispatch/ack and safe snapshot.",
+    "hint": "Expected serial edge count only if physically witnessed; verify actual SDK, no prediction of number per press."
+  },
+  "kind": "program",
+  "language": "c",
+  "foldSource": true,
+  "projects": {
+    "starter": {
+      "folder": "button-irq",
+      "entry": "main.c",
+      "files": [
+        "main.c",
+        "lab.S",
+        "CMakeLists.txt",
+        "build.sh",
+        "acquire.sh"
+      ],
+      "exportFiles": [
+        "main.c",
+        "lab.S",
+        "CMakeLists.txt",
+        "build.sh",
+        "acquire.sh"
+      ],
+      "target": "optional non-W Pico 2 RP2350 RISC-V, SDK2.3.1 commit 079c6f39023649b154152db30f1d781e884879bc, GCC16.1.0 and picotool2.3.1",
+      "build": "./build.sh <pinned-sdk> <pinned-toolchain> <pinned-picotool> <new-build-dir>",
+      "artifacts": [
+        "lab.elf",
+        "lab.uf2"
+      ],
+      "gate": "Optional only. B authored; C independently verifies SDK/toolchain/ELF/UF2 and RV32 ABI; A optional catalogue/build/export/UX gate. No physical board observation, browser RP2350 emulation or timing claim. Host build when browser unqualified.",
+      "dependencies": "acquire.sh pins SDK and submodules, distribution archives/checksums; Linux x86_64 acquisition only. Existing firmware/pico2-led/licenses preserved; integrate licenses with downloads."
+    }
+  },
+  "integrationGate": "Optional only. B authored; C independently verifies SDK/toolchain/ELF/UF2 and RV32 ABI; A optional catalogue/build/export/UX gate. No physical board observation, browser RP2350 emulation or timing claim. Host build when browser unqualified.",
+  "optional": true,
+  "physicalEvidence": "NOT TESTED",
+  "referenceVersions": [
+    {
+      "title": "Pico SDK 2.3.1",
+      "url": "https://github.com/raspberrypi/pico-sdk/tree/2.3.1"
+    },
+    {
+      "title": "Pico 2 board documentation",
+      "url": "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"
+    }
+  ],
+  "caseColumns": [
+    "Input",
+    "Expected increment"
+  ],
+  "cases": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      "0xffffffff",
+      0
+    ]
+  ],
+  "setup": {
+    "diagramGuide": "docs/pico2-illustrations.md",
+    "connectionDiagrams": [
+      "site/pico2/diagrams/board.svg",
+      "site/pico2/diagrams/flash-connect.svg",
+      "site/pico2/diagrams/flash-copy-led.svg",
+      "site/pico2/diagrams/flash-reboot.svg",
+      "site/pico2/diagrams/serial-computer.svg",
+      "site/pico2/diagrams/serial-android.svg"
+    ],
+    "safety": "Physical optional. Non-W Pico 2 only; no original RP2040 or Pico 2 W. USB data cable, hold BOOTSEL during connection, copy UF2 to RP2350 volume overwrites firmware. For button disconnect USB before GP15-to-GND wiring, confirm labelled GPIO/physical pin; internal pull-up, no separate power. USB CDC enumeration/open terminal may lag; not a physical observation."
+  }
+}

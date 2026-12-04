@@ -65,3 +65,24 @@ historical evidence, not current product claims. See
 [Chapter X integration](chapter10-final-integration.md).
 No further legacy routes are retired in this batch. Independent exact
 chapter/runtime/UX acceptance and publication remain required.
+
+### Chapter XII ordinary typed bare-metal candidate
+
+All seven #108/#111 canonical slots are present in the integrated candidate.
+The existing selected one-hart typed profile supports only the explicitly
+documented ordinary parameter sets from current visible source/linker and
+actual linked ELF; other edits remain build/export-only. No new runtime,
+arbitrary device/CSR/memory access or physical-time/ROM claim. The approved
+12.6 and 12.7 replacement scope is #108 SPEC_READY 7394742145, with actual
+positive preserving trap/return and ordinary count/serial respectively,
+and omitted restore/increment explained only conceptually. The 12.2 old
+diagnostic remains historical, while ordinary entry/result/zeroing and
+conceptual omission retain the teaching objective; final architect ledger
+must explicitly resolve that historical negative demonstration, not replay
+it. Original 12.3 Link-only diagnostic retained and actually built without
+CPU execution. Original source and technical evidence are retained in the
+historical archive, not current learner tasks. No additional legacy route
+retirement: the separate complete boot-trip-computer calculation still has
+unmapped distinct objectives. See [Chapter XII integrated ledger](chapter12-final-integration.md).
+Final exact independent technical/UX, full CI, protected merge and
+publication gates remain.

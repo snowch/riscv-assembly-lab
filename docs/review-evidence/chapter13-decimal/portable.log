@@ -1,0 +1,21 @@
+✔ board-led complete optional projects and honest admission gate (21.216772ms)
+✔ rv32-sum complete optional projects and honest admission gate (3.684361ms)
+✔ gpio-blink complete optional projects and honest admission gate (3.564023ms)
+✔ button-polling complete optional projects and honest admission gate (2.901124ms)
+✔ peripheral-call complete optional projects and honest admission gate (6.191574ms)
+✔ timer-blink complete optional projects and honest admission gate (2.703472ms)
+✔ button-irq complete optional projects and honest admission gate (2.229993ms)
+✔ combined-events complete optional projects and honest admission gate (2.552349ms)
+✔ multicore-counter complete optional projects and honest admission gate (2.869828ms)
+✔ 13.1 preserves exact accepted source, build files and prior ELF/UF2 identity (15.272003ms)
+✔ 13.3/5 actual assembly mask source reused, complete explicit faulty draft differs only by RA restore (1.257587ms)
+✔ 13.8 explicitly conceptual accepted-event time policy, not IRQ/device observation (0.247165ms)
+✔ 13.2 optional decimal follow-up uses complete visible exact sum routine and separate CPU-only diagnostic (20.838673ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 152.157657
