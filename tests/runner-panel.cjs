@@ -38,6 +38,25 @@ const root = path.resolve(".build/site");
           r.right <= innerWidth - 7 && r.bottom <= innerHeight - 7 && el.scrollWidth <= el.clientWidth + 1;
       }));
       await expect(panel.locator("[data-close]")).toBeFocused();
+      assert.ok(await panel.evaluate(el => {
+        const style = getComputedStyle(el), select = el.querySelector("#runner-idle");
+        const available = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        return select.getBoundingClientRect().width >= available - 2;
+      }), "Idle selector fills the runner panel at every viewport");
+      if (width === 1280 || width === 360) {
+        await page.mouse.move(2, height - 12);
+        await page.mouse.wheel(0, 900);
+        await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+        await expect.poll(() => panel.evaluate(el => el.getBoundingClientRect().top)).toBeGreaterThanOrEqual(7);
+        await page.keyboard.press("Escape");
+        await expect(panel).toBeHidden();
+        await expect(button).toBeFocused();
+        await expect.poll(() => button.evaluate(el => {
+          const r = el.getBoundingClientRect();
+          return r.top >= 0 && r.bottom <= innerHeight;
+        })).toBe(true);
+        await button.click();
+      }
       if (process.env.RUNNER_SCREENSHOT_DIR) {
         await fs.mkdir(process.env.RUNNER_SCREENSHOT_DIR, { recursive: true });
         await page.screenshot({ path: path.join(process.env.RUNNER_SCREENSHOT_DIR, `runner-${width}.png`) });

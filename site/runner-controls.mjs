@@ -77,6 +77,7 @@ export const runtimeRecovery = mountRuntimeRecovery({
   runLabel: "Build & Run",
 });
 function render(state = { phase, ready, busy }) {
+  const focusedAction = document.activeElement;
   const wasActive = ready || busy || phase === "Starting";
   ({ phase, ready, busy } = state);
   if (summary.textContent !== phase) summary.textContent = phase;
@@ -103,6 +104,9 @@ function render(state = { phase, ready, busy }) {
   dialog.querySelector("[data-stop]").textContent = busy
     ? "Stop code and free memory"
     : "Free memory";
+  if (runnerPanel.opened() && dialog.contains(focusedAction) &&
+      (focusedAction.closest("[hidden]") || focusedAction.disabled))
+    dialog.querySelector("[data-close]").focus({ preventScroll: true });
   window.dispatchEvent(new CustomEvent("code-runner-state", { detail: state }));
   if (!ready && phase.startsWith("Stopped") && wasActive && !retiring)
     window.dispatchEvent(new Event("runner-free"));

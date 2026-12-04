@@ -117,6 +117,11 @@ test("compact global tool badges preserve the common header layout, names and ke
     await page.setViewportSize({width:390,height:844});
     await runner.tap();
     await expect(page.locator("#code-runner-dialog [data-state]")).toHaveText("Stopped");
+    expect(await page.locator("#code-runner-dialog").evaluate(el => {
+      const style = getComputedStyle(el), select = el.querySelector("#runner-idle");
+      const available = el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      return select.getBoundingClientRect().width >= available - 2;
+    })).toBe(true);
     await page.locator("#code-runner-dialog [data-close]").tap();
     await offline.tap();
     await expect(page.locator("#app-status-dialog")).toBeVisible();
@@ -191,6 +196,7 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await expect(page.locator("#runner-summary")).toHaveText("Ready", {
     timeout: 120000,
   });
+  await expect(page.locator("#code-runner-dialog [data-close]")).toBeFocused();
   await expect(page.locator("#code-runner-open")).toHaveAccessibleName("Code runner: ready");
   await expect(page.locator("#code-runner-open .lab-header-badge")).toHaveAttribute("data-badge","ready");
   await page.locator("#runner-idle").selectOption("60");

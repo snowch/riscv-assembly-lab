@@ -181,7 +181,7 @@ header button.lab-header-runner > .lab-runner-label {
 .code-runner-panel .runner-setting-note { color: var(--muted); font-size: .83rem; line-height: 1.45; }
 .code-runner-panel .runner-timeout { display: block; font-weight: 600; margin-top: 14px; }
 .code-runner-panel select {
-  display: block; width: 100%; min-height: 44px; font: inherit; font-weight: 600;
+  display: block; width: 100%; max-width: 100%; min-height: 44px; font: inherit; font-weight: 600;
   color: var(--ink); background: var(--page, var(--bg, var(--paper))); border: 1px solid var(--line);
   border-radius: 6px; padding: 8px; margin: 6px 0 0;
 }
