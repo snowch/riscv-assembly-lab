@@ -21,7 +21,7 @@
     "sp"
   ],
   "result": "s1",
-  "firstRun": "Held until the distinct 12.6 UX reference is independently approved. The authored independent task uses a fresh permitted COUNT and predicts the output.",
+  "firstRun": "Choose COUNT 0/1/3/5/9 and DELTA 1000/10000/100000. Predict output and handler entries. Run, then Continue for final UART; other edits are build-only.",
   "firstObservation": "Expected COUNT3: 1 newline 2 newline 3 newline; s0=s1=3 and three handler entries. Verify actual current observations on the qualified target, not expected values.",
   "projects": {
     "starter": {
@@ -46,10 +46,10 @@
         "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
         "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
       },
-      "gate": "BLOCKED learner activation: browser bare-metal target authored ordinary 12.7 scope held until independent 12.6 novel reference disposition and applicable exact technical/integrated chapter acceptance. The separate external QEMU record is historical; park is not OS exit or physical timing."
+      "gate": "Integrated ordinary browser bare-metal target candidate; scoped 12.1 and 12.6 composition approvals 7396229705 / 7398153969 retained. Current full exact-head CI, independent integrated chapter and applicable technical review, guarded merge and publication remain required. Separate external QEMU recorded reference; direct browser ELF entry and normal park are not reset-ROM, OS exit or physical timing."
     }
   },
-  "integrationGate": "BLOCKED learner activation: browser bare-metal target authored ordinary 12.7 scope held until independent 12.6 novel reference disposition and applicable exact technical/integrated chapter acceptance.",
+  "integrationGate": "Integrated ordinary browser bare-metal target candidate; scoped 12.1 and 12.6 composition approvals 7396229705 / 7398153969 retained. Current full exact-head CI, independent integrated chapter and applicable technical review, guarded merge and publication remain required.",
   "cases": [
     [
       0,
@@ -97,5 +97,12 @@
     "actual serial output and count/handler trace",
     "scratch save/restore and timer acknowledge",
     "exact exported ELF and independent QEMU reproduction"
-  ]
+  ],
+  "unit": "12.7",
+  "counterConcept": {
+    "title": "Conceptual roles (not the current trace)",
+    "handler": "Handler: count an actual interrupt, rearm from the current mtime until the count is reached, then disarm. Save and restore scratch registers.",
+    "main": "Main: compare the produced count (s0) with its printed count (s1), catch up one line at a time, and park after reaching COUNT (s2). No UART printing inside the handler.",
+    "omission": "Conceptually, if an increment were omitted, main would not see that count advance. This activity runs only ordinary positive parameter cases; no missing-increment or non-progress variant runs. The actual observed values and serial appear separately."
+  }
 }

@@ -49,10 +49,10 @@
         "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
         "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
       },
-      "gate": "Scoped browser bare-metal target ordinary 12.6 reference only; independent novel UX/technical disposition required before 12.7 propagation, then exact integrated chapter acceptance and publication. The separate external QEMU record is historical; park is not OS exit or physical timing."
+      "gate": "Integrated ordinary browser bare-metal target candidate; scoped 12.1 and 12.6 composition approvals 7396229705 / 7398153969 retained. Current full exact-head CI, independent integrated chapter and applicable technical review, guarded merge and publication remain required. Separate external QEMU recorded reference; direct browser ELF entry and normal park are not reset-ROM, OS exit or physical timing."
     }
   },
-  "integrationGate": "Scoped browser bare-metal target ordinary 12.6 reference only; independent novel UX/technical disposition required before 12.7 propagation, then exact integrated chapter acceptance and publication.",
+  "integrationGate": "Integrated ordinary browser bare-metal target candidate; scoped 12.1 and 12.6 composition approvals 7396229705 / 7398153969 retained. Current full exact-head CI, independent integrated chapter and applicable technical review, guarded merge and publication remain required.",
   "cases": [
     [
       "0x1234",
@@ -138,5 +138,6 @@
     ],
     "return": "32 bytes, then sp is restored. If a restore were omitted, the interrupted value could change. This illustration is conceptual only; no missing-restore variant runs."
   },
-  "bounds": "Exactly the nine ordinary positive pairs/DELTA combinations listed; other edits are build-only."
+  "bounds": "Exactly the nine ordinary positive pairs/DELTA combinations listed; other edits are build-only.",
+  "unit": "12.6"
 }

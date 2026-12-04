@@ -493,59 +493,31 @@ for(const [id,unit] of [["rvwmo-message-passing","10.5"],["coherence-consistency
  lesson.before=[];lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
  localChapterTen.push(lesson);await mkdir(new URL("lessons/"+id+"/",root),{recursive:true});
 }
-// Local-only bounded Chapter XII reference; default catalogue remains intact.
-const localChapterTwelve=[];
-const baremetalDir=new URL("lessons/boot-print/",root), baremetalMarker=new URL(".local-baremetal-review",baremetalDir);
-if(process.argv.includes("--review-baremetal")||process.argv.includes("--review-chapter-xii")){
-  const sourceDir=new URL("../content/chapter-12/",import.meta.url);
-  const lesson=JSON.parse(await readFile(new URL("boot-print.json",sourceDir),"utf8"));
-  const project=lesson.projects.starter;
-  const files=await Promise.all(project.files.map(async name=>({name,source:await readFile(new URL("boot-print/"+name,sourceDir),"utf8")})));
-  lesson.starter=files.find(f=>f.name===project.entry).source;
-  lesson.target="bare-metal";lesson.memory="stack";lesson.foldSource=false;lesson.referenceShell="result";
-  lesson.unit="12.1";lesson.title="12.1 — "+lesson.title;
-  lesson.projectReference=true;lesson.baremetalReference=true;lesson.typedBootReference=true;lesson.chapterResultLabel="inspect_result";
-  lesson.numberReadings="arithmetic";lesson.chapterDrafts={};
-  lesson.projectDrafts={explore:{entry:project.entry,files,boundaries:[],debugLabels:["_start"],results:["s0","s1","sp"],dataLabels:[],artifactFocus:"elf",buildOptions:{target:"bare-metal",hartCount:1,march:"rv64ima_zicsr_zifencei",mabi:"lp64",assemblerRelax:false,linkerRelax:false,linkerScript:"lab.ld"}}};
-  lesson.references=["rv64","qemu-virt"];lesson.independentTask=[lesson.experiment.task];
-  lesson.explanation=[...lesson.before,lesson.firstObservation,"The browser begins directly at its actual ELF entry. External QEMU boot ROM evidence is separate. Only the supported message edits are qualified to Run; other source or linker edits are build-only."];
-  lesson.before=[];lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
-  lesson.firstRun="Edit msg, choose Run to result, then Continue. Run supports message edits here; other edits can be built/exported.";
-  localChapterTwelve.push(lesson);
-  await mkdir(baremetalDir,{recursive:true});await writeFile(baremetalMarker,"#108 local 12.1 reference review\n");
-}else{
-  const old=await readFile(baremetalMarker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
-  if(old==="#108 local 12.1 reference review\n")await rm(baremetalDir,{recursive:true,force:true});
-}
-// Scoped 12.2–12.6 reference review only. The later counter route is not activated.
-const typedXii=[
- ["startup-storage","12.2"],["linker-placement","12.3"],["mmio-poll","12.4"],
- ["timer-compare","12.5"],["trap-save-restore","12.6"]
-];
-for(const [id,unit] of typedXii){
-  const dir=new URL("lessons/"+id+"/",root),marker=new URL(id==="trap-save-restore"?".local-trap-review":".local-typed-xii-review",dir);
-  const enabled=process.argv.includes("--review-chapter-xii")||id==="trap-save-restore"&&process.argv.includes("--review-trap");
-  if(enabled){
-   const sourceDir=new URL("../content/chapter-12/",import.meta.url);
-   const lesson=JSON.parse(await readFile(new URL(id+".json",sourceDir),"utf8")),project=lesson.projects.starter;
-   const files=await Promise.all(project.files.map(async name=>({name,source:await readFile(new URL(id+"/"+name,sourceDir),"utf8")})));
-   lesson.starter=files.find(f=>f.name===project.entry).source;
-   lesson.target="bare-metal";lesson.memory="stack";lesson.referenceShell="result";
-   if(lesson.foldSource!==false||Object.keys(lesson.projects).join(",")!=="starter")throw new Error("Canonical XII reference must define expanded positive-only source: "+id);
-   lesson.unit=unit;lesson.title=unit+" — "+lesson.title;
-   lesson.projectReference=true;lesson.baremetalReference=true;lesson.chapterResultLabel="inspect_result";
-   if(id==="timer-compare")lesson.typedTimerReference=true;else if(id==="trap-save-restore")lesson.typedTimerInterruptReference=true;else lesson.typedStorageReference=true;
-   lesson.numberReadings="arithmetic";lesson.chapterDrafts={};
-   lesson.projectDrafts={explore:{entry:project.entry,files,boundaries:[],debugLabels:["_start"],results:lesson.observe,dataLabels:[],artifactFocus:"elf",buildOptions:{target:"bare-metal",hartCount:1,march:"rv64ima_zicsr_zifencei",mabi:"lp64",assemblerRelax:false,linkerRelax:false,linkerScript:"lab.ld"}}};
-   lesson.references=["rv64","qemu-virt"];
-   lesson.explanation=[...lesson.before,lesson.experiment.hint,"Historical external QEMU evidence is a separate target; this browser begins directly at actual ELF entry."];
-   lesson.before=[];
-   lesson.independentTask=[lesson.experiment.task];lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
-   localChapterTwelve.push(lesson);await mkdir(dir,{recursive:true});await writeFile(marker,id==="trap-save-restore"?"#108 local positive 12.6 reference review\n":"#108 local typed XII review\n");
-  }else{
-   const old=await readFile(marker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
-   if(old==="#108 local positive 12.6 reference review\n"||old==="#108 local typed XII review\n")await rm(dir,{recursive:true,force:true});
-  }
+// Canonical Chapter XII. The one-hart typed sources and renderer reuse the
+// independently approved scoped shell. Candidate routes become public only
+// after exact integrated independent review and guarded merge/deploy.
+const chapterTwelve=[];
+const xiiSource=new URL("../content/chapter-12/",import.meta.url);
+const xiiIds=["boot-print","startup-storage","linker-placement","mmio-poll","timer-compare","trap-save-restore","uart-timer-counter"];
+for(const [index,id] of xiiIds.entries()){
+ const dir=new URL("lessons/"+id+"/",root);
+ const lesson=JSON.parse(await readFile(new URL(id+".json",xiiSource),"utf8")),project=lesson.projects.starter;
+ const files=await Promise.all(project.files.map(async name=>({name,source:await readFile(new URL(id+"/"+name,xiiSource),"utf8")})));
+ if(lesson.foldSource!==false||lesson.unit!=="12."+(index+1)||Object.keys(lesson.projects).join(",")!=="starter")throw new Error("Canonical XII must declare expanded ordinary source and ordered unit: "+id);
+ lesson.starter=files.find(f=>f.name===project.entry).source;
+ lesson.target="bare-metal";lesson.memory="stack";lesson.referenceShell="result";lesson.title=lesson.unit+" — "+lesson.title;
+ lesson.projectReference=true;lesson.baremetalReference=true;lesson.chapterResultLabel="inspect_result";
+ if(id==="boot-print")lesson.typedBootReference=true;
+ else if(id==="timer-compare")lesson.typedTimerReference=true;
+ else if(["trap-save-restore","uart-timer-counter"].includes(id))lesson.typedTimerInterruptReference=true;
+ else lesson.typedStorageReference=true;
+ lesson.numberReadings="arithmetic";lesson.chapterDrafts={};
+ lesson.projectDrafts={explore:{entry:project.entry,files,boundaries:[],debugLabels:["_start"],results:id==="boot-print"?["s0","s1","sp"]:lesson.observe,dataLabels:[],artifactFocus:"elf",buildOptions:{target:"bare-metal",hartCount:1,march:"rv64ima_zicsr_zifencei",mabi:"lp64",assemblerRelax:false,linkerRelax:false,linkerScript:"lab.ld"}}};
+ lesson.references=["rv64","qemu-virt"];
+ lesson.explanation=id==="boot-print"?[...lesson.before,lesson.firstObservation,"The browser begins directly at its actual ELF entry. External QEMU boot ROM evidence is separate. Only the supported message edits are qualified to Run; other source or linker edits are build-only."]:[...lesson.before,lesson.experiment.hint,"Historical external QEMU evidence is a separate target; this browser begins directly at actual ELF entry."];
+ lesson.before=[];lesson.independentTask=[lesson.experiment.task];lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
+ chapterTwelve.push(lesson);await mkdir(dir,{recursive:true});
+ for(const marker of [".local-baremetal-review",".local-trap-review",".local-typed-xii-review"])await rm(new URL(marker,dir),{force:true});
 }
 // Chapter VIII: exact complete conceptual, scalar, ABI and real process context activities.
 const chapterEight=[];
@@ -701,7 +673,7 @@ done.checked=completion().includes(lesson.id);
 done.addEventListener("change",()=>{setComplete(lesson.id,done.checked);renderCompletion();});
 mountTlbReference(document.getElementById("tlb-model"),createTlbTimeline,lesson.model);
 `);
-const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve, chapterEight, chapterNine, [...localChapterTen,...localOrdering], [...localAscii,...localSv39,...localTlb]);
+const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, chapterTwelve, chapterEight, chapterNine, [...localChapterTen,...localOrdering], [...localAscii,...localSv39,...localTlb]);
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -835,7 +807,7 @@ function validate() {
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive, ...chapterSix, ...chapterEight.filter(lesson=>lesson.fpReference), ...localChapterTen, ...localChapterTwelve, ...localAscii]) {
+for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive, ...chapterSix, ...chapterEight.filter(lesson=>lesson.fpReference), ...localChapterTen, ...chapterTwelve, ...localAscii]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;

@@ -21,11 +21,12 @@ export function currentTypedBaremetal(view,lesson){
  const paused=valid(a)&&a.phase==="pause"&&view.paused&&!view.busy&&a.pauseId===view.pauseId&&same(a.pc,view.pc)&&a.atResult===true&&same(a.pc,named(view,"inspect_result"));
  if(paused)return {a,phase:"pause"};
  const finished=valid(p)&&valid(a)&&a.atResult===true&&p.phase==="park"&&view.badge==="Finished"&&park.projectOperation===b.projectOperation&&p.checkpointPauseId===a.pauseId&&same(p.checkpointPC,a.pc)&&same(p.pc,park.arrivalPC);
- return finished?{a:p,phase:"park",park}:null;
+ return finished?{a:p,phase:"park",park,...(lesson.id==="uart-timer-counter"?{checkpoint:a}:{})}:null;
 }
 export function typedBaremetalMarkup(lesson){
  const frame=lesson.typedTimerInterruptReference&&lesson.conceptualFrame;
- const conceptual=frame?'<section id="typed-trap-concept" aria-labelledby="typed-trap-concept-heading"><h3 id="typed-trap-concept-heading">'+escape(frame.title)+'</h3><dl class="typed-trap-frame">'+frame.slots.map(([offset,reg])=>'<div><dt><code>'+escape(offset)+'</code></dt><dd><code>'+escape(reg)+'</code></dd></div>').join("")+'</dl><p>'+escape(frame.return)+'</p><p>'+escape(frame.explanation)+'</p></section>':"";
+ const counter=lesson.id==="uart-timer-counter"&&lesson.counterConcept;
+ const conceptual=frame?'<section id="typed-trap-concept" aria-labelledby="typed-trap-concept-heading"><h3 id="typed-trap-concept-heading">'+escape(frame.title)+'</h3><dl class="typed-trap-frame">'+frame.slots.map(([offset,reg])=>'<div><dt><code>'+escape(offset)+'</code></dt><dd><code>'+escape(reg)+'</code></dd></div>').join("")+'</dl><p>'+escape(frame.return)+'</p><p>'+escape(frame.explanation)+'</p></section>':counter?'<section id="typed-counter-concept" aria-labelledby="typed-counter-concept-heading"><h3 id="typed-counter-concept-heading">'+escape(counter.title)+'</h3><p>'+escape(counter.handler)+'</p><p>'+escape(counter.main)+'</p><p>'+escape(counter.omission)+'</p></section>':"";
  return projectReferenceMarkup(lesson,'<section id="typed-current-observation" aria-label="Actual current ordinary observation"><p id="typed-current-result" hidden></p><pre id="typed-current-uart" aria-label="Actual UART text" hidden></pre><details id="typed-current-details" hidden><summary>Detailed actual current observations</summary><ul id="typed-current-rows"></ul><p id="typed-current-identity"></p></details><p>Only the visible supported ordinary parameters qualify for Run. Other source/linker edits may be assembled, linked and exported, but are not executed under this reference. Browser entry is direct ELF entry; no physical time or reset-ROM claim. See the <a href="https://github.com/snowch/riscv-assembly-lab/pull/113">separate historical external QEMU record</a>.</p></section>'+conceptual);
 }
 export function mountTypedBaremetal(root,lesson){
@@ -39,12 +40,32 @@ export function mountTypedBaremetal(root,lesson){
   for(const id of ["typed-current-result","typed-current-uart","typed-current-details"])$(id).hidden=true;
   rows.replaceChildren();set("typed-current-result");set("typed-current-uart");set("typed-current-identity");
   if(!v){set("project-observation-status",view.stale?"Files changed; rebuild the complete project.":view.badge==="Stopped"?"Stopped; live readings cleared.":view.badge==="Linked"?"Current ELF linked; no execution observed.":"Run to result to observe the current supported project.");renderLiveStepSummary();return;}
-  const {a,phase,park}=v,lines=[],output=view.output??"";
+  const {a,phase,park,checkpoint}=v,lines=[],output=view.output??"";
   let last="",destination="",interpretation="Continue to actual park.";
   const resultPC=hex(a.pc);
-  const uart=lesson.id==="mmio-poll";
+  const uart=lesson.id==="mmio-poll",counter=lesson.id==="uart-timer-counter";
   const uartText=()=>a.supported===true&&a.observedBytes===output.length?count(a.observedBytes)+" · "+JSON.stringify(output):"text/count unavailable";
-  if(phase==="park"){
+  if(counter){
+   const result=phase==="pause"?a:checkpoint;
+   const actualUart=a.supported===true&&a.observedBytes===output.length;
+   const readings="s0 "+decimal(result?.s0)+" · s1 "+decimal(result?.s1)+" · s2 "+decimal(result?.s2);
+   last="Actual IRQ entries "+decimal(a.handlerEntries)+" · "+(phase==="park"?"at result ":"")+readings;
+   destination=(phase==="pause"?"Actual UART so far: ":"Final actual UART: ")+uartText();
+   if(actualUart){set("typed-current-uart",output);$("typed-current-uart").hidden=false;}
+   lines.push("Selected COUNT "+decimal(result?.count)+" · DELTA "+decimal(result?.delta));
+   lines.push("Actual checkpoint "+readings+" · SP "+short(result?.sp));
+   lines.push("Actual handler entries "+decimal(a.handlerEntries));
+   for(const e of result?.entries??[])lines.push("Actual handler entry PC "+short(e.pc)+" · s0 before increment "+decimal(e.s0));
+   if(result?.count===0)lines.push("COUNT0: compare readback/disarm not observed; no compare claim.");
+   else lines.push("Actual "+(phase==="park"?"park":"result")+" compare readback "+cmp(a.compareReadback));
+   lines.push((phase==="park"?"Final actual UART: ":"Actual UART at checkpoint: ")+uartText());
+   if(phase==="park"){
+    lines.push("Actual park "+park.arrivalPC+" · after "+park.afterPC);
+    if(a.boundedParkHandlerObserved===false&&a.observationCycles!=null)lines.push("No additional handler entry observed during bounded "+a.observationCycles+"-cycle park interval; not physical timing.");
+    else lines.push("Additional park handler observation unavailable.");
+    interpretation="Bounded park, not OS exit or physical timing.";
+   }else interpretation="Continue for actual final UART drain.";
+  }else if(phase==="park"){
    if(uart){destination="Actual final UART: "+uartText();set("typed-current-uart",output);$("typed-current-uart").hidden=false;}
    else if(lesson.typedTimerReference||lesson.typedTimerInterruptReference)destination="Actual compare readback "+cmp(a.compareReadback);
    else destination="Reached actual park.";

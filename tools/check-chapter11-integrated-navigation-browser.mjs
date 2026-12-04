@@ -44,7 +44,7 @@ try{
   }else assert.equal(await p.locator("#run,#debug,#step").count(),0);
   console.log("OFFLINE_CANONICAL",entry.unit,route,config.kind);
  }
- const catalogue=await p.evaluate(async()=>(await (await fetch("../../course/catalog.json")).json()).map(x=>x.id));assert.equal(catalogue.length,124);
+ const catalogue=await p.evaluate(async()=>(await (await fetch("../../course/catalog.json")).json()).map(x=>x.id));assert.equal(catalogue.length,131);
  for(const retired of ["system-calls","elf-entry","memory-protection"])assert.ok(!catalogue.includes(retired));
  assert.deepEqual(errors,[]);console.log("XI_INTEGRATED_OFFLINE_PASS");
 }finally{await browser.close();}

@@ -56,12 +56,11 @@ const edit=(s,old,next)=>{assert.ok(s.includes(old),old);return s.replace(old,ne
 test("12.1–12.7 complete source/export manifest, real artifact entry, PT_LOAD and stack",async()=>{
  for(const id of ids){
   const c=JSON.parse(await load(id+".json"));assert.equal(c.id,id);assert.equal(c.module,"chapter-12");assert.equal(c.kind,"program");
-  // 12.1's already accepted preview retains its original authored contract;
-  // 12.2–12.7 now declare the approved expanded ordinary-only project.
-  assert.equal(c.foldSource,id==="boot-print");
+  // All seven canonical references declare expanded ordinary-only full source.
+  assert.equal(c.foldSource,false);
   assert.match(c.integrationGate,/browser bare-metal target/);
   assert.deepEqual(Object.keys(c.projects),["starter"]);
-  if(id==="uart-timer-counter")assert.match(c.integrationGate,/BLOCKED.*12.6/);
+  assert.match(c.integrationGate,/Current full exact-head CI, independent integrated chapter/);
   const historical={"startup-storage":"lesson-diagnostic.s","trap-save-restore":"lesson-omit-restore.s","uart-timer-counter":"lesson-repair-exercise.s"}[id];
   // Preserve the old artifact-only qualification inventory separately from
   // the active learner manifest. This test assembles/links; never executes.

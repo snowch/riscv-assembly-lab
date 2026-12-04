@@ -1257,11 +1257,12 @@ export function createWorkbench(
       stale();
       publishView();
       finishHelloOutput();
-      if(completeOutputDraft() && !resultRun && builtFingerprint===fingerprint()){
+      const counterPark=lesson.id==="uart-timer-counter"&&lesson.typedTimerInterruptReference&&resultReached&&Boolean(parkObservation?.timerInterruptObservation);
+      if((completeOutputDraft() && !resultRun || counterPark) && builtFingerprint===fingerprint()){
         const finishedFingerprint=builtFingerprint;
         requestAnimationFrame(()=>{
-          if(completeOutputDraft() && builtFingerprint===finishedFingerprint && fingerprint()===finishedFingerprint && $("state-badge").textContent==="Finished")
-            revealReferenceFeedback($("run"),document.querySelector('[data-live-step="destination"]'),$("source-editor"));
+          if((completeOutputDraft() || counterPark)&&builtFingerprint===finishedFingerprint&&fingerprint()===finishedFingerprint&&$("state-badge").textContent==="Finished")
+            revealReferenceFeedback($("run"),document.querySelector(counterPark?'#chapter-live-step:not([hidden]) [data-live-step="interpretation"]:not([hidden])':'[data-live-step="destination"]'),$("source-editor"));
         });
       }
     } else if (event.type === "error") {

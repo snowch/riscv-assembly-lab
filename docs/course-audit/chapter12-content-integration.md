@@ -1,5 +1,7 @@
 # Chapter XII: authored bare-metal checkpoint
 
+**Historical staging record only.** Later architect #108 SPEC_READY 7394742145 and #111 UX_REFERENCE_APPROVED 7398153969 supersede the historical negative learner variants below. The current ordinary integrated candidate and coverage ledger are in [chapter12-final-integration.md](chapter12-final-integration.md). Retain these exact prior artifact and technical provenance records, not as active learner tasks or instructions to replay.
+
 #108 / #79 B content staging, **not activated or runtime qualified**. All seven exact approved complete programs with visible linker source and three complete diagnostic/repair alternatives are staged independently of A (UI/catalogue) and C (actual target qualification). The linker is intentionally identical across projects; retain it in each editable/exportable project. One RV64 QEMU virt candidate, smp=1, 128M RAM, BIOS none; no claim this is yet the real browser bare-metal engine.
 
 | Unit | Authored source and real artifact checks | Remaining actual observation |

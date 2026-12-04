@@ -6,8 +6,8 @@ import {typedBaremetalMarkup} from "../site/course/typed-baremetal-observation.j
 const base=new URL("../content/chapter-12/",import.meta.url);
 const read=n=>readFile(new URL(n,base),"utf8");
 const cfg=async id=>JSON.parse(await read(id+".json"));
-test("12.2–12.7 canonical expanded ordinary-only manifest (historical fixtures not learner projects)",async()=>{
- for(const id of ["startup-storage","linker-placement","mmio-poll","timer-compare","trap-save-restore","uart-timer-counter"]){
+test("12.1–12.7 canonical expanded ordinary-only manifest (historical fixtures not learner projects)",async()=>{
+ for(const id of ["boot-print","startup-storage","linker-placement","mmio-poll","timer-compare","trap-save-restore","uart-timer-counter"]){
   const c=await cfg(id);
   assert.equal(c.foldSource,false);
   assert.deepEqual(Object.keys(c.projects),["starter"]);
@@ -38,9 +38,30 @@ test("12.6 exact nine positive pairs and DELTA; conceptual frame never represent
  assert.match(markup,/id="typed-current-details" hidden/);
  assert.match(markup,/id="typed-trap-concept".*sp\+16.*t2/);
 });
-test("12.7 author-only held normal counter scope",async()=>{
+test("12.7 ordinary counter scope after scoped reference approval",async()=>{
  const c=await cfg("uart-timer-counter");
- assert.match(c.integrationGate,/BLOCKED.*12.6/);
+ assert.match(c.integrationGate,/7398153969.*Current full exact-head CI, independent integrated chapter/);
  assert.match(c.experiment.task,/COUNT 0, 1, 3, 5 or 9.*1000, 10000 or 100000.*Predict output/);
  assert.deepEqual(c.cases.map(r=>r[0]),[0,1,3,5,9]);
+ assert.match(c.counterConcept.title,/Conceptual.*not the current trace/);
+ assert.match(c.counterConcept.omission,/if an increment were omitted.*no missing-increment or non-progress variant runs/);
+ const starter=await read(c.id+"/lesson.s"),linker=await read(c.id+"/lab.ld");
+ const buildOptions={target:"bare-metal",hartCount:1,march:"rv64ima_zicsr_zifencei",mabi:"lp64",assemblerRelax:false,linkerRelax:false,linkerScript:"lab.ld"};
+ for(const [count] of c.cases)for(const delta of [1000,10000,100000]){
+  const source=starter.replace("COUNT,3","COUNT,"+count).replace("DELTA,10000","DELTA,"+delta);
+  assert.deepEqual(typedTimerInterruptScope({entry:"lesson.s",files:[{name:"lesson.s",source},{name:"lab.ld",source:linker}],buildOptions}),{kind:"counter",delta,count});
+ }
+});
+test("all seven generated current candidate definitions equal the canonical learner manifest",async()=>{
+ const ids=["boot-print","startup-storage","linker-placement","mmio-poll","timer-compare","trap-save-restore","uart-timer-counter"];
+ const catalogue=JSON.parse(await readFile(new URL("../site/course/catalog.json",import.meta.url),"utf8"));
+ assert.deepEqual(catalogue.filter(l=>l.module==="chapter-12").map(l=>l.id),ids);
+ for(const [i,id] of ids.entries()){
+  const c=await cfg(id),html=await readFile(new URL("../site/lessons/"+id+"/index.html",import.meta.url),"utf8");
+  const gen=JSON.parse(html.match(/<script type="application\/json" id="lesson-data">([\s\S]*?)<\/script>/)[1]);
+  for(const key of ["firstRun","firstObservation","experiment","cases","foldSource","projects","integrationGate","unit"])assert.deepEqual(gen[key],c[key],id+" "+key);
+  assert.equal(gen.unit,"12."+(i+1));
+  assert.equal(gen.projectDrafts.explore.files.length,2);
+  for(const f of gen.projectDrafts.explore.files)assert.equal(f.source,await read(id+"/"+f.name));
+ }
 });
