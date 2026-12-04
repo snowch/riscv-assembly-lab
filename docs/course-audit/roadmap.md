@@ -226,3 +226,18 @@ and historical provenance distinguish retained scope and changed learner
 demonstration. No additional legacy route retirement. Exact full CI and
 independent acceptance, protected merge, published smoke and closure
 remain mandatory; see [integration](chapter10-final-integration.md).
+
+### Chapter XII integrated candidate
+
+[#108](https://github.com/snowch/riscv-assembly-lab/issues/108) / existing
+[#111](https://github.com/snowch/riscv-assembly-lab/pull/111) on accepted XI
+combines all seven canonical bare-metal activities after scoped 12.1 and
+12.6 UX reference dispositions. The common selected typed one-hart
+visible project, actual current linked observations and ordinary bounded
+supported input profiles remain the sole browser route. No unrestricted
+bare-metal or physical-time claim, and external QEMU records stay distinct
+from direct browser ELF entry. The current 12.7 count task is ordinary
+fresh prediction with separate conceptual omitted increment explanation,
+not a deliberate non-progress run. See [final integrated ledger](chapter12-final-integration.md).
+No additional legacy retirement, public activation, or merge before full
+exact current CI/independent integrated acceptance/publication checks.

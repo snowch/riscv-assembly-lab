@@ -8,7 +8,10 @@ importScripts("../vendor/binutils/riscv64-linux-gnu-objdump.js");
 const createObjdump = Module;
 let projectOperation = null, projectCapture = null, projectModule = null, projectIdentity = null,
   runtimeContext = null;
-let singleReservationIdentity=null,staticFenceIdentity=null;
+let singleReservationIdentity=null,staticFenceIdentity=null,typedBootIdentity=null,typedBootEntry=null;
+let typedTimerIdentity=null,typedTimerCheckpoint=null;
+let timerInterruptIdentity=null,timerInterruptCheckpoint=null,timerInterruptTrace=null;
+let storageIdentity=null,storageCheckpoint=null,storageTrace=null;
 let pair = null, pairIdentity = null, selectedHart = 0, pairTurn = 0,
   pairSteps = 0, pairEvents = [], pairEventsTruncated = false, pairPastResult = false, pairSkipBreak = null;
 const send = (type, data = {}) => postMessage({ type, ...data,
@@ -80,12 +83,137 @@ function finish(error) {
   if (error) send("error", { message: error.message || String(error) });
   else send("done");
 }
-// #108 12.1 explicit project: the pinned UART can still have one byte in
-// its holding register when the real code first reaches park. Tick only
-// after that actual park boundary, bounded, and forward only emitted bytes.
-// This is not a hardware timing guarantee or a guest OS exit.
+// 12.5 fixed documented compare readback, only for the validated current
+// ordinary timer fixture at its actual result and disarm boundaries.
+function timerCompareReadback(){
+  const error=new Uint8Array(1);
+  const value=vm.load_doubleword(0x02004000n,error);
+  return {error:error[0],value:error[0]===0?text(value):null};
+}
+
+// The ordinary exact timer handler is observed only at its linked entry,
+// saved-frame and return boundaries. All readings are current architectural
+// registers or the four fixed words of the validated linked stack frame.
+function irqRegisters(){
+  return {t0:text(vm.read_register(5)),t1:text(vm.read_register(6)),t2:text(vm.read_register(7)),
+    t3:text(vm.read_register(28)),sp:text(vm.read_register(2))};
+}
+function irqAfterExecution(){
+  if(!timerInterruptIdentity)return;
+  const scope=built.timerInterruptScope,trace=timerInterruptTrace,pc=vm.read_pc();
+  if(trace.pendingReturn){
+    trace.pendingReturn=false;
+    trace.trap.resumed={pc:text(pc),registers:irqRegisters()};
+  }
+  if(pc===BigInt(scope.handler)){
+    if(++trace.handlerEntries>(scope.kind==="trap"?1:scope.count))
+      throw Error("Unexpected extra ordinary handler entry; no completed normal result.");
+    trace.entries.push({pc:text(pc),s0:text(vm.read_register(8))});
+    if(scope.kind==="trap")trace.trap={handlerPC:text(pc),incoming:irqRegisters()};
+  }
+  if(scope.kind!=="trap"||!trace.trap)return;
+  if(pc===BigInt(scope.saved)){
+    const sp=vm.read_register(2),top=BigInt(scope.stackTop);
+    const fixedFrame=sp===top-32n&&BigInt(trace.trap.incoming.sp)===top&&sp>=BigInt(scope.stackBottom);
+    trace.trap.saved={pc:text(pc),sp:text(sp),words:fixedFrame?Array.from({length:4},(_,i)=>{
+      const error=new Uint8Array(1),value=vm.load_doubleword(sp+BigInt(i*8),error);
+      return {error:error[0],value:error[0]===0?text(value):null};
+    }):null};
+  }
+  if(pc===BigInt(scope.mret)){
+    trace.trap.beforeReturn={pc:text(pc),registers:irqRegisters(),
+      cause:text(vm.read_register(9)),mepc:text(vm.read_register(18))};
+    trace.pendingReturn=true;
+  }
+}
+function irqInternalBreakpoints(){
+  if(!timerInterruptIdentity)return [];
+  const scope=built.timerInterruptScope;
+  return (scope.kind==="trap"?[scope.handler,scope.saved,scope.mret]:[scope.handler]).map(BigInt);
+}
+function irqParkObservation(pc,extra={}){
+  if(!timerInterruptCheckpoint)return null;
+  const scope=built.timerInterruptScope;
+  return {...timerInterruptIdentity,phase:"park",pc,checkpointPauseId:timerInterruptCheckpoint.pauseId,
+    checkpointPC:timerInterruptCheckpoint.pc,handlerEntries:timerInterruptTrace.handlerEntries,
+    compareReadback:scope.kind==="counter"&&scope.count===0?null:timerCompareReadback(),...extra};
+}
+
+// Ordinary 12.2/12.3 named allocated words only. No generic memory or
+// device observation is exposed by this opt-in.
+function storageWords(){
+  return built.storageScope.words.map(binding=>{
+    const bytes=inspection.observedBytes(vm,BigInt(binding.address),binding.extent);
+    return {...binding,address:text(binding.address),bytes,
+      value:bytes.length===8&&bytes.every(b=>Number.isInteger(b)&&b>=0&&b<=255)?
+        text(bytes.reduce((n,b,i)=>n|(BigInt(b)<<BigInt(i*8)),0n)):null};
+  });
+}
+function storageHeld(){
+  return storageIdentity&&built.storageScope.held&&vm.read_pc()===BigInt(built.storageScope.result);
+}
+function storageUart(){
+  return storageIdentity&&built.storageScope.kind==="uart";
+}
+// Observe each fixed authored UART instruction by executing one real step.
+// The LSR sample is the actual result of the authored LBU; the write operand
+// is captured before the actual SB executes. Never read the holding register.
+function storageUartPoints(){
+  if(!storageUart())return [];
+  const s=built.storageScope;return [s.lsr,s.mask,s.branch,s.write].map(BigInt);
+}
+function storageUartArrival(){
+  if(!storageUart())return;
+  const scope=built.storageScope,pc=vm.read_pc();
+  const kind=["lsr","mask","branch","write"].find(k=>BigInt(scope[k])===pc);
+  storageTrace.pending=kind?{kind,pc:text(pc),t0:text(vm.read_register(5)),t1:text(vm.read_register(6)),a0:text(vm.read_register(10))}:null;
+}
+function storageUartAfterStep(){
+  if(!storageUart())return;
+  const before=storageTrace.pending,after=vm.read_pc(),scope=built.storageScope;
+  if(before){
+    const event={kind:before.kind,from:before.pc,to:text(after)};
+    if(before.kind==="lsr"&&BigInt(before.t0)===0x10000000n&&after===BigInt(scope.mask))
+      Object.assign(event,{address:text(BigInt(before.t0)+5n),sample:text(vm.read_register(6)),width:1});
+    else if(before.kind==="mask"&&after===BigInt(scope.branch))
+      Object.assign(event,{sample:before.t1,mask:0x20,result:text(vm.read_register(6))});
+    else if(before.kind==="branch"&&(after===BigInt(scope.lsr)||after===BigInt(scope.write)))
+      Object.assign(event,{value:before.t1,taken:after===BigInt(scope.lsr)});
+    else if(before.kind==="write"&&BigInt(before.t0)===0x10000000n&&after===BigInt(scope.write)+4n)
+      Object.assign(event,{address:before.t0,byte:Number(BigInt(before.a0)&255n),width:1,executed:true});
+    else throw Error("Unexpected transition in the fixed ordinary UART instruction sequence.");
+    if(storageTrace.events.length<256)storageTrace.events.push(event);
+    else storageTrace.truncated=true;
+  }
+  storageUartArrival();
+}
+function storageParkObservation(pc){
+  if(!storageCheckpoint)return null;
+  return {...storageIdentity,phase:"park",pc,checkpointPauseId:storageCheckpoint.pauseId,checkpointPC:storageCheckpoint.pc,
+    ...(storageUart()?{observedBytes:outputBytes,supported:uartTextSupported}: {})};
+}
 function finishPark() {
-  if (built.buildOptions && lesson.id === "boot-print") {
+  if(typedTimerIdentity&&built.timerScope&&vm.read_pc()===BigInt(built.timerScope.park)){
+    const pc=text(vm.read_pc());
+    // An actual result snapshot is required before a post-disarm observation.
+    // No extra CPU instructions or generic device/memory probes are needed.
+    send("park",{arrivalPC:pc,afterPC:pc,timerObservation:typedTimerCheckpoint?{
+      ...typedTimerIdentity,phase:"park",pc,checkpointPauseId:typedTimerCheckpoint.pauseId,
+      checkpointPC:typedTimerCheckpoint.pc,compareReadback:timerCompareReadback()
+    }:null});
+  }
+  const irqCounter=timerInterruptIdentity&&built.timerInterruptScope.kind==="counter";
+  if(storageIdentity&&!storageUart()&&!built.storageScope.held){
+    const pc=text(vm.read_pc());
+    send("park",{arrivalPC:pc,afterPC:pc,storageObservation:storageParkObservation(pc)});
+  }
+  if(timerInterruptIdentity&&!irqCounter){
+    const pc=text(vm.read_pc());
+    send("park",{arrivalPC:pc,afterPC:pc,timerInterruptObservation:irqParkObservation(pc)});
+  }
+  // #108 12.1 explicit project: the final emitted UART byte can be pending
+  // at park. Tick only at that actual boundary, bounded; no OS exit claim.
+  if (built.buildOptions && (lesson.id === "boot-print"||irqCounter||storageUart())) {
     const arrivalPC = vm.read_pc();
     // The authored 12.1 park is exactly the visible WFI/self-loop. Do not
     // continue running arbitrary edited code beyond a declared park label.
@@ -94,13 +222,19 @@ function finishPark() {
     if (at(arrivalPC) !== "wfi" || !jump || BigInt("0x" + jump[1]) !== arrivalPC)
       throw new Error("The visible park must wait and loop back to park to finish UART output.");
     const drainCycles = 1000;
-    vm.run_cycles(drainCycles);
+    const extraHandler=irqCounter?vm.run_until_breakpoints(new BigUint64Array([BigInt(built.timerInterruptScope.handler)]),drainCycles):null;
+    if(!irqCounter)vm.run_cycles(drainCycles);
     consume();
+    if(extraHandler===true)throw Error("Unexpected handler entry during the bounded normal park observation.");
     if (stopped) return;
     const afterPC = vm.read_pc();
     if (afterPC !== arrivalPC && afterPC !== arrivalPC + 4n)
       throw new Error("Execution did not remain in the visible park loop.");
-    send("park", { arrivalPC: text(arrivalPC), afterPC: text(afterPC), drainCycles });
+    send("park", { arrivalPC: text(arrivalPC), afterPC: text(afterPC), drainCycles, ...(typedBootIdentity?{bootObservation:{...typedBootIdentity,entryPC:typedBootEntry,observedBytes:outputBytes,supported:uartTextSupported}}:{}),
+      ...(storageUart()?{storageObservation:storageParkObservation(text(arrivalPC))}:{}),
+      ...(irqCounter?{timerInterruptObservation:irqParkObservation(text(arrivalPC),{observedBytes:outputBytes,supported:uartTextSupported,
+        boundedParkHandlerObserved:extraHandler,observationCycles:drainCycles,
+        ...(built.timerInterruptScope.count>0?{postDisarmHandlerObserved:extraHandler}:{})})}:{}) });
   }
   finish();
 }
@@ -108,7 +242,7 @@ function consume() {
   // The approved 12.1 text path counts the actual nonzero bytes returned
   // by the runtime, not a re-encoding of display text. NUL is the API's
   // empty sentinel; this is deliberately not a general raw-byte recorder.
-  if (built.buildOptions && lesson.id === "boot-print") {
+  if (built.buildOptions && (lesson.id === "boot-print"||timerInterruptIdentity&&built.timerInterruptScope.kind==="counter"||storageUart())) {
     const bytes = drainBytes();
     if (!bytes.length) return;
     outputBytes += bytes.length;
@@ -307,14 +441,14 @@ function snapshot(when, trace = null) {
     lesson.registerNames.map((name, i) => [name, text(vm.read_register(i))]),
   );
   if (initialSp === null) initialSp = registers.sp;
-  const detail = staticFenceIdentity?{stack:{address:text(vm.read_register(2)),bytes:[]},watches:[]}:inspection.inspectionState(vm, built, watches);
+  const detail = (staticFenceIdentity||typedBootIdentity||typedTimerIdentity||timerInterruptIdentity||storageIdentity)?{stack:{address:text(vm.read_register(2)),bytes:[]},watches:[]}:inspection.inspectionState(vm, built, watches);
   const processObservation=processSampler?.({lesson,binding:built.processBinding,registers,pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,identity:processIdentity});
   const ecallWrite=ecallWriteSampler?.({lesson,binding:built.ecallWriteBinding,registers,pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,identity:ecallWriteIdentity,trace});
   const elfStack=elfStackSampler?.({lesson,binding:built.elfStackBinding,registers,entry:{pc:initialPc,sp:initialSp},pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,identity:elfStackIdentity,observe:(address,count)=>inspection.observedBytes(vm,address,count)});
   const asciiOutput=asciiOutputSampler?.({lesson,binding:built.asciiOutputBinding,registers,pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,observe:(address,count)=>inspection.observedBytes(vm,address,count)});
   const address =
     lesson.memory === "stack" ? vm.read_register(2) : BigInt(built.data);
-  const bytes = staticFenceIdentity?[]:
+  const bytes = (staticFenceIdentity||typedBootIdentity||typedTimerIdentity||timerInterruptIdentity||storageIdentity)?[]:
     lesson.memory === "stack"
       ? detail.stack.bytes
       : inspection.observedBytes(vm, address);
@@ -337,6 +471,40 @@ function snapshot(when, trace = null) {
     }
     singleReservation={...singleReservationIdentity,pauseId,pc,atResult,counter};
   }
+  let timerObservation=null;
+  if(typedTimerIdentity&&built.timerScope){
+    const atResult=BigInt(pc)===BigInt(built.timerScope.result);
+    timerObservation={...typedTimerIdentity,phase:"pause",pauseId,pc,atResult};
+    if(atResult){
+      Object.assign(timerObservation,{delta:built.timerScope.delta,s0:registers.s0,s1:registers.s1,s2:registers.s2,compareReadback:timerCompareReadback()});
+      typedTimerCheckpoint={pauseId,pc};
+    }
+  }
+  let timerInterruptObservation=null;
+  if(timerInterruptIdentity){
+    const scope=built.timerInterruptScope,atResult=BigInt(pc)===BigInt(scope.result);
+    timerInterruptObservation={...timerInterruptIdentity,phase:"pause",pauseId,pc,atResult};
+    if(atResult){
+      Object.assign(timerInterruptObservation,{kind:scope.kind,delta:scope.delta,s0:registers.s0,s1:registers.s1,s2:registers.s2,sp:registers.sp,
+        handlerEntries:timerInterruptTrace.handlerEntries,entries:timerInterruptTrace.entries,
+        compareReadback:scope.kind==="counter"&&scope.count===0?null:timerCompareReadback(),
+        ...(scope.kind==="trap"?{trap:timerInterruptTrace.trap}:{count:scope.count,observedBytes:outputBytes,supported:uartTextSupported})});
+      timerInterruptCheckpoint={pauseId,pc};
+    }
+  }
+  let storageObservation=null;
+  if(storageIdentity){
+    const scope=built.storageScope,atResult=BigInt(pc)===BigInt(scope.result);
+    storageObservation={...storageIdentity,phase:"pause",pauseId,pc,atResult};
+    if(atResult){
+      Object.assign(storageObservation,{kind:scope.kind,sp:registers.sp,
+        ...(scope.kind==="startup"?{s0:registers.s0,s1:registers.s1,s2:registers.s2,entry:storageTrace.entry,words:storageWords()}:
+          scope.kind==="placement"?{t0:registers.t0,t1:registers.t1,t2:registers.t2,t3:registers.t3,entry:storageTrace.entry,words:storageWords(),held:true}:
+          {events:storageTrace.events,truncated:storageTrace.truncated,observedBytes:outputBytes,supported:uartTextSupported})});
+      storageCheckpoint={pauseId,pc};
+    }
+  }
+  const bootObservation=typedBootIdentity?{...typedBootIdentity,entryPC:typedBootEntry,pauseId,pc,observedBytes:outputBytes,supported:uartTextSupported}:null;
   const staticFence=staticFenceIdentity&&built.staticFence?{
     ...staticFenceIdentity,pauseId,pc,atResult:BigInt(pc)===BigInt(built.staticFence.result),
     ...(trace&&BigInt(trace.from)===BigInt(built.staticFence.fence)&&/fence\.i/i.test(trace.instruction)&&BigInt(trace.to)===BigInt(built.staticFence.fence)+4n?{executedFence:{from:trace.from,to:trace.to}}:{})
@@ -355,6 +523,10 @@ function snapshot(when, trace = null) {
       ...(fpIdentity ? { fpObservation: currentUserFp(pc) } : {}),
       ...(singleReservation?{singleReservation}:{}),
       ...(staticFence?{staticFence}:{}),
+      ...(bootObservation?{bootObservation}:{}),
+      ...(timerObservation?{timerObservation}:{}),
+      ...(timerInterruptObservation?{timerInterruptObservation}:{}),
+      ...(storageObservation?{storageObservation}:{}),
     },
     pc,
     pauseId,
@@ -375,7 +547,7 @@ function insideText(pc) {
 }
 function step() {
   if (mode !== "paused" || stopped) return;
-  if(staticFenceIdentity&&built.staticFence&&vm.read_pc()===BigInt(built.staticFence.result))return;
+  if(staticFenceIdentity&&built.staticFence&&vm.read_pc()===BigInt(built.staticFence.result)||storageHeld())return;
   try {
     if(pair){
       if(pairAtPark(selectedHart))throw Error("Selected hart is parked; select the other hart or Continue.");
@@ -391,7 +563,10 @@ function step() {
     // Capture the service number before executing a real ecall. The return
     // observation must not infer the requested service from post-call registers.
     const syscall = /\becall\b/i.test(instruction) ? text(vm.read_register(17)) : null;
+    storageUartArrival();
     vm.run_cycles(1);
+    storageUartAfterStep();
+    irqAfterExecution();
     // A user ecall enters xv6. Returning to user text or completing exit can
     // take several chunks; neither is an execution fault or a new user step.
     if (
@@ -410,7 +585,7 @@ function step() {
       vm.run_until_breakpoints(new BigUint64Array(built.breakpoints), 1000000);
     consume();
     if (stopped) return;
-    if (built.park !== undefined && vm.read_pc() === BigInt(built.park)&&!staticFenceIdentity) finishPark();
+    if (built.park !== undefined && vm.read_pc() === BigInt(built.park)&&!staticFenceIdentity&&!storageHeld()) finishPark();
     else observeStep(before, instruction, syscall);
   } catch (error) {
     finish(error);
@@ -497,20 +672,30 @@ function tick() {
     } else if (built.park !== undefined) {
       const park = BigInt(built.park);
       const breakpoints = mode === "continue" ? selectedBreakpoints : [];
-      const found = vm.run_until_breakpoints(
-        new BigUint64Array([park, ...breakpoints]),
-        100000,
-      );
+      let found;
+      if(storageUart()&&storageTrace.pending){
+        vm.run_cycles(1);storageUartAfterStep();
+        found=breakpoints.includes(vm.read_pc())||vm.read_pc()===park;
+      }else if(timerInterruptIdentity&&timerInterruptTrace.pendingReturn){
+        // The linked ordinary mret is the next actual instruction. One real
+        // step preserves its resumed PC instead of skipping it in a chunk.
+        vm.run_cycles(1);
+        found=breakpoints.includes(vm.read_pc())||vm.read_pc()===park;
+      }else{
+        found=vm.run_until_breakpoints(new BigUint64Array([park,...breakpoints,...irqInternalBreakpoints(),...storageUartPoints()]),100000);
+        storageUartArrival();
+      }
+      irqAfterExecution();
       consume();
       if (!insideText(vm.read_pc()))
         throw new Error(
           "Execution left the program’s code. Check the startup, addresses and jumps.",
         );
       if (vm.read_pc() === park) {
-        if(staticFenceIdentity)paused("At linked inspect_result; Stop to end the held checkpoint.");else finishPark();
+        if(staticFenceIdentity||storageHeld())paused("At linked inspect_result; Stop to end the held checkpoint.");else finishPark();
         return;
       }
-      if (found) {
+      if (found&&(!timerInterruptIdentity&&!storageUart()||breakpoints.includes(vm.read_pc()))) {
         paused("Breakpoint reached, before this instruction");
         return;
       }
@@ -579,11 +764,27 @@ async function publishBuild(data) {
     ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
   staticFenceIdentity=lesson.staticFenceReference&&lesson.id==="fence-i-local"&&built.staticFence&&projectMode(data)==="run"
     ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
+  typedBootIdentity=lesson.id==="boot-print"&&lesson.typedBootReference&&data.project?.buildOptions?.hartCount===1&&projectMode(data)==="run"
+    ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
+  typedBootEntry=null;
+  typedTimerIdentity=lesson.id==="timer-compare"&&lesson.typedTimerReference===true&&built.timerScope&&projectMode(data)==="run"
+    ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
+  typedTimerCheckpoint=null;
+  timerInterruptIdentity=lesson.typedTimerInterruptReference===true&&["trap-save-restore","uart-timer-counter"].includes(lesson.id)&&built.timerInterruptScope&&projectMode(data)==="run"
+    ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
+  timerInterruptCheckpoint=null;timerInterruptTrace=timerInterruptIdentity?{handlerEntries:0,entries:[],trap:null,pendingReturn:false}:null;
+  storageIdentity=lesson.typedStorageReference===true&&["startup-storage","linker-placement","mmio-poll"].includes(lesson.id)&&built.storageScope&&projectMode(data)==="run"
+    ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
+  storageCheckpoint=null;storageTrace=storageIdentity?{entry:null,pending:null,events:[],truncated:false}:null;
   if(elfStackSampler||ecallWriteSampler||processSampler){
     const identity={source:await sha256(new TextEncoder().encode(data.source)),elf:await sha256(built.elf)};
     if(elfStackSampler)elfStackIdentity=identity;else if(ecallWriteSampler)ecallWriteIdentity=identity;else processIdentity=identity;
   }
   send("built", {
+    ...(timerInterruptIdentity?{timerInterruptIdentity}:{}),
+    ...(storageIdentity?{storageIdentity}:{}),
+    ...(typedTimerIdentity?{typedTimerIdentity}:{}),
+    ...(typedBootIdentity?{typedBootIdentity}:{}),
     ...(staticFenceIdentity?{staticFenceIdentity}:{}),
     ...(singleReservationIdentity?{singleReservationIdentity}:{}),
     ...(pairIdentity?{pairIdentity}:{}),
@@ -636,6 +837,11 @@ async function beginBuiltRun(data, context) {
   } else if (bareMetal) {
     vm = runtime.WasmRiscv.new();
     vm.setup_program(built.elf);
+    if(typedBootIdentity)typedBootEntry=text(vm.read_pc());
+    if(storageIdentity&&built.storageScope.words){
+      if(vm.read_pc()!==BigInt(built.storageScope.entry))throw Error("Actual startup entry does not match the current linked ELF.");
+      storageTrace.entry={pc:text(vm.read_pc()),words:storageWords()};
+    }
     if (
       lesson.debug &&
       (!startAtBreakpoint ||
@@ -681,6 +887,12 @@ async function completeProjectMode(data) {
     return;
   }
   built = await projectModule.linkProject(projectCapture,{linkerRelax:data.project.buildOptions.linkerRelax});
+  if(requested==="run"&&lesson.id==="timer-compare"&&lesson.typedTimerReference===true&&!built.timerScope)
+    throw new Error("Current timer source has no verified linked result and disarm boundary.");
+  if(requested==="run"&&lesson.typedTimerInterruptReference===true&&["trap-save-restore","uart-timer-counter"].includes(lesson.id)&&!built.timerInterruptScope)
+    throw new Error("Current ordinary timer source has no verified linked handler, stack and result boundaries.");
+  if(requested==="run"&&lesson.typedStorageReference===true&&["startup-storage","linker-placement","mmio-poll"].includes(lesson.id)&&!built.storageScope)
+    throw new Error("Current ordinary source has no verified linked allocation/result boundaries.");
   if (requested === "run" && lesson.staticFenceReference && !built.staticFence) throw new Error("Current static fixture has no verified linked FENCE.I and held result checkpoint.");
   if (requested === "run" && runtimeContext.bareMetal && (!built.park || built.park === built.entry ||
       !built.text.some(({start,end})=>built.park>=start&&built.park<end)))
@@ -702,7 +914,10 @@ function resetForRelink(data) {
   pending = token = "";
   outputBytes = stepCount = 0;
   decoder = new TextDecoder();
-  fpIdentity = pairIdentity = singleReservationIdentity = staticFenceIdentity = null;
+  fpIdentity = pairIdentity = singleReservationIdentity = staticFenceIdentity = typedBootIdentity = null;typedBootEntry=null;
+  typedTimerIdentity=typedTimerCheckpoint=null;
+  timerInterruptIdentity=timerInterruptCheckpoint=timerInterruptTrace=null;
+  storageIdentity=storageCheckpoint=storageTrace=null;
   uartTextSupported = true;
   initialSp = initialPc = pendingStep = null;
   stopped = false;
@@ -766,7 +981,7 @@ onmessage = async ({ data }) => {
   }
   if (data.action === "continue") {
     if (mode === "paused") {
-      if(staticFenceIdentity&&built.staticFence&&vm.read_pc()===BigInt(built.staticFence.result))return;
+      if(staticFenceIdentity&&built.staticFence&&vm.read_pc()===BigInt(built.staticFence.result)||storageHeld())return;
       if(pair){
         if(pair.snapshot(0)[0]===pairResultPC())pairPastResult=true;
         pairSkipBreak=pair.snapshot(selectedHart)[0];
@@ -799,6 +1014,10 @@ onmessage = async ({ data }) => {
     // A separate visible-linker field is the opt-in for the approved complete
     // Chapter XII project. Existing legacy target requests remain unchanged.
     const explicitBareMetal = Object.hasOwn(data, "linkerSource");
+    if((lesson.id==="timer-compare"&&lesson.typedTimerReference===true||
+      lesson.typedTimerInterruptReference===true&&["trap-save-restore","uart-timer-counter"].includes(lesson.id)||
+      lesson.typedStorageReference===true&&["startup-storage","linker-placement","mmio-poll"].includes(lesson.id))&&!data.project?.buildOptions)
+      throw new Error("Use the currently submitted complete typed timer source and visible linker.");
     if (data.project) {
       if (explicitBareMetal) throw new Error("Use only the visible project linker script for this submitted project.");
       projectModule = await import("./project-builder.js");

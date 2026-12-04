@@ -1,0 +1,16 @@
+[2m[WebServer] [22m127.0.0.1 - - [04/Dec/2026 01:57:09] "GET / HTTP/1.1" 200 -
+
+Running 2 tests using 1 worker
+
+(node:1780449) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1780449) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [desktop] › tests/browser/chapter12-counter-reference.spec.js:28:1 › 12.7 current ordinary counter and final UART; stale and Stop clear actual data (9.2s)
+(node:1780659) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1780659) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [phone] › tests/browser/chapter12-counter-reference.spec.js:28:1 › 12.7 current ordinary counter and final UART; stale and Stop clear actual data (7.0s)
+
+  2 passed (18.4s)

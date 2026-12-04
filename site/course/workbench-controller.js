@@ -1,3 +1,4 @@
+import {typedBaremetalObservation} from "./typed-baremetal-observation.js";
 import { trapPlan } from "./trap-reference.js";
 import { callStackStartLine, callStackMissingSave } from "./call-stack-observation.js";
 import { loadStoreStartLine } from "./ldst-observation.js";
@@ -194,7 +195,7 @@ export function createWorkbench(
       $("project-hart-count").value=String(options.hartCount);
       $("project-hart-availability").textContent=options.hartCount===2
         ?(lesson.hartPairReference?"Selected two-hart reference: serialized actual ISA steps.":"Two-hart execution is not qualified for this activity. Assemble or link only.")
-        :lesson.id==="boot-print"&&lesson.baremetalReference?"Selected one-hart UART profile.":lesson.singleReservationReference&&activity==="single"?"Selected one-hart reservation profile.":lesson.staticFenceReference?"Selected one-hart static instruction-fetch profile.":"Execution acceptance pending. Assemble or link only.";
+        :lesson.id==="boot-print"&&lesson.baremetalReference?"Selected one-hart UART profile.":lesson.singleReservationReference&&activity==="single"?"Selected one-hart reservation profile.":lesson.staticFenceReference?"Selected one-hart static instruction-fetch profile.":typedBaremetalObservation(lesson)?"Selected ordinary one-hart profile; only the specified edits qualify to Run.":"Execution acceptance pending. Assemble or link only.";
     }
     $("project-assembler-relax").disabled=projectTarget(options)==="bare-metal";
     $("project-linker-relax").disabled=projectTarget(options)==="bare-metal";
@@ -626,7 +627,7 @@ export function createWorkbench(
     }
     const typedBare=explicitOptions()&&projectTarget(readOptions())==="bare-metal";
     const singleReservation=lesson.singleReservationReference&&activity==="single";
-    const executionUnavailable=typedBare&&(readOptions().hartCount===2?(!lesson.hartPairReference||singleReservation):!singleReservation&&!lesson.staticFenceReference&&(lesson.id!=="boot-print"||!lesson.baremetalReference));
+    const executionUnavailable=typedBare&&(readOptions().hartCount===2?(!lesson.hartPairReference||singleReservation):!singleReservation&&!lesson.staticFenceReference&&!typedBaremetalObservation(lesson)&&(lesson.id!=="boot-print"||!lesson.baremetalReference));
     $("run").disabled = busy || batch || executionUnavailable;
     $("debug").disabled = isHelloOutput() || busy || batch || executionUnavailable;
     debuggerPanel.setBusy({ busy, paused, batch });
@@ -634,7 +635,7 @@ export function createWorkbench(
     // Preserve keyboard focus for initial reference stepping as well as a
     // single step. The click guard rejects another command until a real pause.
     const retainedStep = (isChapterDraft() || referenceStep) && stepInFlight && busy && !paused && !batch;
-    const heldStatic=Boolean(lesson.staticFenceReference&&paused&&state?.staticFence?.atResult);
+    const heldStatic=Boolean(paused&&(lesson.staticFenceReference&&state?.staticFence?.atResult||lesson.typedStorageReference&&state?.storageObservation?.held));
     const parked=state?.pairObservation&&builtInfo?.symbols?.some(s=>s.name==="park"&&BigInt(s.address)===BigInt(state.pairObservation.harts[state.pairObservation.selectedHart].pc));
     $("step").disabled = heldStatic||Boolean(parked)||executionUnavailable || isHelloOutput() || (!retainedStep && ((busy && !paused) || batch));
     if(retainedStep)$("step").setAttribute("aria-disabled","true");
@@ -794,6 +795,7 @@ export function createWorkbench(
   }
   function renderMemory() {
     if (!lesson.memory) return;
+    if(lesson.typedBootReference||typedBaremetalObservation(lesson)){$("memory-grid").replaceChildren();$("memory-note").textContent="This scoped reference shows its actual named observations and linked ELF; no additional generic runtime memory inspection.";return;}
     if(lesson.staticFenceReference){$("memory-grid").replaceChildren();$("memory-note").textContent="This static fixture uses linked ELF instructions; no runtime memory inspection.";return;}
     const after =
       lesson.kind === "program" ||
@@ -985,7 +987,7 @@ export function createWorkbench(
       $("diagnostic-lines").append(el);
     }
     $("diagnostics").open = error || !!message;
-    if (error || (message&&!lesson.hartPairReference)) workbench.inspect("diagnostics");
+    if (error || (message&&!lesson.hartPairReference&&!lesson.typedBootReference&&!typedBaremetalObservation(lesson))) workbench.inspect("diagnostics");
     $("diagnostics-summary").textContent = error
       ? "Check messages"
       : message
@@ -1078,11 +1080,11 @@ export function createWorkbench(
       const objectiveBranchStep = !resultRun && ["priority-conditions","unsigned-maximum","exclusive-count","early-zero-halving"].includes(activeObjective()?.id);
       const memoryActivityStep = !resultRun && lesson.chapterDrafts?.[activity]?.memoryObservation?.widenedArray;
       if (paused && curriculum && ($("workbench").dataset.referenceShell === "step" || objectiveBranchStep || memoryActivityStep ||
-          (resultRun && resultReached && !resultRevealed) || fpContextCheckpoints() || lesson.staticFenceReference || xiReveal())) {
+          (resultRun && resultReached && !resultRevealed) || fpContextCheckpoints() || lesson.staticFenceReference || lesson.typedBootReference || typedBaremetalObservation(lesson) || xiReveal())) {
         resultRevealed = resultReached;
         requestAnimationFrame(() => {
           if (!paused || builtFingerprint !== fingerprint()) return;
-          const target = xiReveal() ? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=interpretation]:not([hidden])") : (lesson.staticFenceReference||lesson.singleReservationReference&&activity==="single") ? document.querySelector('#chapter-live-step [data-live-step="interpretation"]') : lesson.hartPairReference ? $("pair-select-label") : lesson.id === "add-inside-processor"
+          const target = xiReveal() ? document.querySelector("#chapter-live-step:not([hidden]) [data-live-step=interpretation]:not([hidden])") : (lesson.typedBootReference||typedBaremetalObservation(lesson)||lesson.staticFenceReference||lesson.singleReservationReference&&activity==="single") ? document.querySelector('#chapter-live-step [data-live-step="interpretation"]') : lesson.hartPairReference ? $("pair-select-label") : lesson.id === "add-inside-processor"
             ? $("add-immediate")?.hidden ? $("add-observation") : $("add-immediate")
             : document.querySelector("#number-step-summary:not([hidden])")
               ?? document.querySelector("#chapter-live-step[data-opening-summary]:not([hidden]) [data-live-step=current]:not([hidden])")
@@ -1235,7 +1237,7 @@ export function createWorkbench(
           );
         status(
           isHelloOutput() ? "Run finished. Edit the message and build again." : completeOutputDraft() ? "Program finished. Actual console output is shown below; no live register readings." : lesson.target === "bare-metal"
-            ? "Reached park. Inspect the bytes your program sent to the UART."
+            ? (typedBaremetalObservation(lesson)?"Reached actual park. Inspect the bounded current observation.":"Reached park. Inspect the bytes your program sent to the UART.")
             : resultRun?(resultReached?(output.trim()?"Finished · console output available in Tools. Live register readings cleared.":"Finished · no console output. Live register readings cleared."):"Finished · result checkpoint not reached. No result observed."):(messages.programFinished ??
               "Program finished. Inspect Output, or start stepping to capture register observations."),
           "Finished",
@@ -1255,11 +1257,12 @@ export function createWorkbench(
       stale();
       publishView();
       finishHelloOutput();
-      if(completeOutputDraft() && !resultRun && builtFingerprint===fingerprint()){
+      const counterPark=lesson.id==="uart-timer-counter"&&lesson.typedTimerInterruptReference&&resultReached&&Boolean(parkObservation?.timerInterruptObservation);
+      if((completeOutputDraft() && !resultRun || counterPark) && builtFingerprint===fingerprint()){
         const finishedFingerprint=builtFingerprint;
         requestAnimationFrame(()=>{
-          if(completeOutputDraft() && builtFingerprint===finishedFingerprint && fingerprint()===finishedFingerprint && $("state-badge").textContent==="Finished")
-            revealReferenceFeedback($("run"),document.querySelector('[data-live-step="destination"]'),$("source-editor"));
+          if((completeOutputDraft() || counterPark)&&builtFingerprint===finishedFingerprint&&fingerprint()===finishedFingerprint&&$("state-badge").textContent==="Finished")
+            revealReferenceFeedback($("run"),document.querySelector(counterPark?'#chapter-live-step:not([hidden]) [data-live-step="interpretation"]:not([hidden])':'[data-live-step="destination"]'),$("source-editor"));
         });
       }
     } else if (event.type === "error") {

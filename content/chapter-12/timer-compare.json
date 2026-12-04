@@ -1,0 +1,81 @@
+{
+  "id": "timer-compare",
+  "module": "chapter-12",
+  "title": "Timer compare (polling, no interrupt yet)",
+  "summary": "Sample mtime, set mtimecmp, and poll until sampled ticks reach the target. Timer pending does not mean the CPU takes an interrupt; the individual/global enables are not set.",
+  "before": [
+    "Sample mtime, set mtimecmp, and poll until sampled ticks reach the target. Timer pending does not mean the CPU takes an interrupt; the individual/global enables are not set.",
+    "Use actual platform timebase only after verified DTB; no exact wall time or guaranteed read count."
+  ],
+  "experiment": {
+    "task": "Choose one supported DELTA; compare current s0/s1/s2 and fixed compare readback, then Continue for actual disarm. Other edits are build-only.",
+    "hint": "The authored sample and compare pending do not prove interrupt delivery. No physical time or guaranteed polling count is claimed."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": false,
+  "observe": [
+    "s0",
+    "s1",
+    "s2"
+  ],
+  "result": "s2",
+  "firstRun": "Edit DELTA to 0, 100, 10000 or 100000; Run, then Continue. Other edits are build-only.",
+  "firstObservation": "Compare actual current linked observations with the ordinary starter expectation.",
+  "projects": {
+    "starter": {
+      "folder": "timer-compare",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 1,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "--no-relax -T lab.ld",
+        "command": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic",
+        "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
+        "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
+      },
+      "gate": "Integrated ordinary browser bare-metal target candidate; scoped 12.1 and 12.6 composition approvals 7396229705 / 7398153969 retained. Current full exact-head CI, independent integrated chapter and applicable technical review, guarded merge and publication remain required. Separate external QEMU recorded reference; direct browser ELF entry and normal park are not reset-ROM, OS exit or physical timing."
+    }
+  },
+  "integrationGate": "Integrated ordinary browser bare-metal target candidate; scoped 12.1 and 12.6 composition approvals 7396229705 / 7398153969 retained. Current full exact-head CI, independent integrated chapter and applicable technical review, guarded merge and publication remain required.",
+  "cases": [
+    [
+      0
+    ],
+    [
+      100
+    ],
+    [
+      10000
+    ],
+    [
+      100000
+    ]
+  ],
+  "caseColumns": [
+    "DELTA"
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V privileged architecture",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "QEMU RISC-V virt platform",
+      "url": "https://www.qemu.org/docs/master/system/riscv/virt.html"
+    }
+  ],
+  "bounds": "DELTA exactly 0, 100, 10000 or 100000; normal sampled deadline without wrap, bounded runtime.",
+  "unit": "12.5"
+}
