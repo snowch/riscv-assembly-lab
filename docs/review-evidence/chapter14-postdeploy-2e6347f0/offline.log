@@ -1,0 +1,21 @@
+OFFLINE_INSTALL 1 Up to date. Downloaded and ready to use offline.
+OFFLINE_NEXT array-statistics
+OFFLINE_NEXT separate-caller
+OFFLINE_NEXT debug-statistics
+OFFLINE_NEXT decode-trace
+OFFLINE_NEXT performance-explanation
+OFFLINE_NEXT port-statistics
+ACTUAL_PORT offline-null-zero Actual literal s0 0 · s1 0 · s2 0 Actual linked out @ 0x00000000800000c8 · +0/+8/+16 0 · 0 · 0 · bytes 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 Actual fixed guard words: before 0x1122334455667788 · after 0x7766554433221100 · out_before 0x1122334455667788 · out_after 0x7766554433221100 Actual stats entry 0x0000000080000044 · a0 0x0000000000000000 · a1 0 · a2 0x00000000800000c8 · SP 0x00000000800010f0 · RA 0x000000008000001c Actual caller return 0x000000008000001c · SP 0x00000000800010f0 · RA 0x000000008000001c · SP matches entry · RA matches entry · s0–s11 all twelve match entry Actual input loads 0 · distinct addresses 0 · explicit null/zero, no input load Current ELF SHA-256 5ef0c44f955a3caf39ed40fc991bc72454b9b2ac4122b6f0b9c0d5e58a0393b2 · project SHA-256 6a5277e3e1044e1b7c9fa5a789dfb7ea4e6320ee782aaef615aebfd52e662c96 Actual UART at result: 1 byte · "0" · hex 30 (progress marker only)
+CURRENT_ZIP offline-null-zero 8951657b23fc9466e41f3767ab6cb403e0a123062eb315c7f155fd1178ff7157 [
+  [
+    'lesson.s',
+    '31a35db896f8222e3f019659e57eec94a5422571cccdc8fd04f92b4e7f9b3bc4'
+  ],
+  [
+    'lab.ld',
+    'd077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107'
+  ]
+]
+CURRENT_ELF offline-null-zero 5ef0c44f955a3caf39ed40fc991bc72454b9b2ac4122b6f0b9c0d5e58a0393b2
+PARK offline-null-zero Final actual UART after park: 2 bytes · "0\n" · hex 30 0a (progress marker only) Actual park 0x00000000800000a8 · after bounded 1000 cycles 0x00000000800000ac · no physical timing or OS exit claim.
+OFFLINE_XIV_PASS

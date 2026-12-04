@@ -1,0 +1,82 @@
+ROUTE array-statistics
+ACTUAL_STATS array-own Actual s0: -5 (0xfffffffffffffffb) · s1: 7 (0x0000000000000007) · s2: 5 (0x0000000000000005) Actual linked out @ 0x11040: +0 -5 (0xfffffffffffffffb) · +8 7 (0x0000000000000007) · +16 5 (0x0000000000000005) Actual guard words: before 0x1122334455667788 · after 0x7766554433221100 · out_before 0x1122334455667788 · out_after 0x7766554433221100 Current source SHA-256 21d45cd4e988abc282e04214d6bb8210bef5e9ff12f93ad3816daee92e491d17 · current ELF SHA-256 ca08210f5af7e08a5db267e65f584f03f7c9eb48e34109c9782fa9686b175f71 · current linker SHA-256 c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079 · project SHA-256 1b0dcd4e764bafe18b95c9b982670782e122203e147b5928bf5b52b003c71b37
+CURRENT_ZIP array-own 188b24fc7df602134432eab5244af43c76f4abc2d654ce4be882a141eab0c3ea [
+  [
+    'lesson.s',
+    '21d45cd4e988abc282e04214d6bb8210bef5e9ff12f93ad3816daee92e491d17'
+  ],
+  [
+    'user.ld',
+    'c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079'
+  ]
+]
+CURRENT_ELF array-own ca08210f5af7e08a5db267e65f584f03f7c9eb48e34109c9782fa9686b175f71
+ROUTE separate-caller
+ACTUAL_STATS caller-own Actual a0: 0 (0x0000000000000000) Actual linked observed result @ 0x11008: +0 -5 (0xfffffffffffffffb) · +8 7 (0x0000000000000007) · +16 5 (0x0000000000000005) Actual guard words: left 0x1122334455667788 · right 0x7766554433221100 Current source SHA-256 c0a6652500aa2ca40b0923d0b490c29d3217101f16a6eeed434f53cf29efc8b5 · current ELF SHA-256 2ee2c0684956cfadf05daf87cca88b009be82a4dd85b9a9e9e10a4bf7ab5f8bf · current linker SHA-256 c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079 · project SHA-256 725c6f85cdc3ab450263f602cf96a9db8e319adc822562f3a8d6f5d9ca61e797
+CURRENT_ZIP caller-own 8ec323cdd2692f34362f46224e9f731eb554f6e36284fc6cba5752dfebfcfb86 [
+  [
+    'start.s',
+    'c0a6652500aa2ca40b0923d0b490c29d3217101f16a6eeed434f53cf29efc8b5'
+  ],
+  [
+    'caller.c',
+    '3959860d5e2502fa8d33ea79311f9f1a00c8109343dcc258131cb6909123957c'
+  ],
+  [
+    'stats.s',
+    '321912cdb7f95f606a5b765910e0ef3adbaa96e574c7e04d2b43513a2f3cb871'
+  ],
+  [
+    'user.ld',
+    'c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079'
+  ]
+]
+CURRENT_ELF caller-own 2ee2c0684956cfadf05daf87cca88b009be82a4dd85b9a9e9e10a4bf7ab5f8bf
+ROUTE debug-statistics
+ACTUAL_STATS repair-current Actual s0: -5 (0xfffffffffffffffb) · s1: 7 (0x0000000000000007) · s2: 5 (0x0000000000000005) Actual linked out @ 0x11040: +0 -5 (0xfffffffffffffffb) · +8 7 (0x0000000000000007) · +16 5 (0x0000000000000005) Actual guard words: before 0x1122334455667788 · after 0x7766554433221100 · out_before 0x1122334455667788 · out_after 0x7766554433221100 Current source SHA-256 4403fb7fa0822e5c495cd36465e183e20d54cfca783c554d7c3dc67ae1748d87 · current ELF SHA-256 a6831f57f4b4c9c1327f3e39c5f0246cd0fd54d9641f2bc325585cbef57d5c6f · current linker SHA-256 c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079 · project SHA-256 36cd1f257c7aa4a9086f17961479bd2f8ed5f2cc4d6fe283cf24a9422cc880d0
+ROUTE decode-trace
+ACTUAL_TRACE decode-trace Actual t2 = 10
+FRESH_TRACE decode-trace Actual t2 = -12
+ROUTE performance-explanation
+ACTUAL_TRACE performance-explanation Actual t2 = 10
+FRESH_TRACE performance-explanation Actual t2 = -12
+ROUTE port-statistics
+ACTUAL_PORT qualified-starter Actual literal s0 -5 · s1 7 · s2 5 Actual linked out @ 0x0000000080000100 · +0/+8/+16 -5 · 7 · 5 · bytes fb ff ff ff ff ff ff ff 07 00 00 00 00 00 00 00 05 00 00 00 00 00 00 00 Actual fixed guard words: before 0x1122334455667788 · after 0x7766554433221100 · out_before 0x1122334455667788 · out_after 0x7766554433221100 Actual stats entry 0x0000000080000054 · a0 0x00000000800000c8 · a1 5 · a2 0x0000000080000100 · SP 0x0000000080001120 · RA 0x000000008000002c Actual caller return 0x000000008000002c · SP 0x0000000080001120 · RA 0x000000008000002c · SP matches entry · RA matches entry · s0–s11 all twelve match entry Actual input loads 6 · distinct addresses 5 · the fixed reference initially loads its first element twice. Current ELF SHA-256 de3294523486be675e081c18356b092257d4fe0753be07b7e6da68a5a2fc7063 · project SHA-256 c751df5d70b0681a149dac8e03f1fdcf59eab983f061c0b25e7cd0a3e43a9a75 Actual UART at result: 1 byte · "0" · hex 30 (progress marker only)
+CURRENT_ZIP qualified-starter e24d6af4f0485d5bcb9a5eae0b84623051c5467f6ec3176271406dcf2bee6f69 [
+  [
+    'lesson.s',
+    '98b230ed894fa69e8b455c0f470ef97a5eebef645a7bb51f3bd405f4596e7849'
+  ],
+  [
+    'lab.ld',
+    'd077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107'
+  ]
+]
+CURRENT_ELF qualified-starter de3294523486be675e081c18356b092257d4fe0753be07b7e6da68a5a2fc7063
+PARK qualified-starter Final actual UART after park: 2 bytes · "0\n" · hex 30 0a (progress marker only) Actual park 0x00000000800000b8 · after bounded 1000 cycles 0x00000000800000bc · no physical timing or OS exit claim.
+CURRENT_ZIP own-build-only eefd6d7d99cb0fd0d74632e8fa3cb8cb6d06a80364e541d6e57f159ba00df8a3 [
+  [
+    'lesson.s',
+    'b3087df405c97c7bcff386b3ea06996a1898efd0ebd895cba590b952fdd234a2'
+  ],
+  [
+    'lab.ld',
+    'd077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107'
+  ]
+]
+OWN_BUILD_ONLY Current draft: build/export-only. Run requires an exact qualified pair. 1 actual assembled objects · linked ELF 6872 bytes
+ACTUAL_PORT own-reimport-qualified Actual literal s0 -5 · s1 7 · s2 5 Actual linked out @ 0x0000000080000100 · +0/+8/+16 -5 · 7 · 5 · bytes fb ff ff ff ff ff ff ff 07 00 00 00 00 00 00 00 05 00 00 00 00 00 00 00 Actual fixed guard words: before 0x1122334455667788 · after 0x7766554433221100 · out_before 0x1122334455667788 · out_after 0x7766554433221100 Actual stats entry 0x0000000080000054 · a0 0x00000000800000c8 · a1 5 · a2 0x0000000080000100 · SP 0x0000000080001120 · RA 0x000000008000002c Actual caller return 0x000000008000002c · SP 0x0000000080001120 · RA 0x000000008000002c · SP matches entry · RA matches entry · s0–s11 all twelve match entry Actual input loads 6 · distinct addresses 5 · the fixed reference initially loads its first element twice. Current ELF SHA-256 de3294523486be675e081c18356b092257d4fe0753be07b7e6da68a5a2fc7063 · project SHA-256 c751df5d70b0681a149dac8e03f1fdcf59eab983f061c0b25e7cd0a3e43a9a75 Actual UART at result: 1 byte · "0" · hex 30 (progress marker only)
+CURRENT_ZIP own-reimport-qualified e24d6af4f0485d5bcb9a5eae0b84623051c5467f6ec3176271406dcf2bee6f69 [
+  [
+    'lesson.s',
+    '98b230ed894fa69e8b455c0f470ef97a5eebef645a7bb51f3bd405f4596e7849'
+  ],
+  [
+    'lab.ld',
+    'd077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107'
+  ]
+]
+CURRENT_ELF own-reimport-qualified de3294523486be675e081c18356b092257d4fe0753be07b7e6da68a5a2fc7063
+PARK own-reimport-qualified Final actual UART after park: 2 bytes · "0\n" · hex 30 0a (progress marker only) Actual park 0x00000000800000b8 · after bounded 1000 cycles 0x00000000800000bc · no physical timing or OS exit claim.
+OWN_REFERENCE_EXPORT_REIMPORT_RESTORE_PASS
+ONLINE_XIV_PASS

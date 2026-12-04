@@ -1,0 +1,84 @@
+{
+  "approved": "f7ca2e132392ce5276fe7667c02d79d99ca3b161",
+  "main": "2e6347f0ef7f8bfb9b990dfe7082b0c8722f7734",
+  "tree": "bdf1b728f59ec4b4866416144f63aba9c97e82c2",
+  "zeroTreeDelta": true,
+  "catalogueExact": true,
+  "sourceProvenance": [
+    {
+      "path": "content/chapter-14/array-statistics.json",
+      "blob": "ca07f732950c4506e421840f6346df37d66e51db",
+      "sha256": "f244814a08cba7a7bae8eca9a6613a7e54a916df7570d849ac7895dd69c8ee40"
+    },
+    {
+      "path": "content/chapter-14/debug-statistics-repaired-starter/lesson.s",
+      "blob": "55d8a0b4595c7b7fa27dc4911fd7f7a93df4f3e2",
+      "sha256": "4403fb7fa0822e5c495cd36465e183e20d54cfca783c554d7c3dc67ae1748d87"
+    },
+    {
+      "path": "content/chapter-14/debug-statistics-scaffold/lesson.s",
+      "blob": "8a649dc2da9ec2116bd0f1ad9b9d50239cb05ba2",
+      "sha256": "abd3f8b513e9f69180cd1a34ba30a52ccbe75b5613688e24651d8d6561c7062f"
+    },
+    {
+      "path": "content/chapter-14/port-statistics-empty/lab.ld",
+      "blob": "25b2d48eb00a8fe048a9d39b826c6e2dba44f0aa",
+      "sha256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107"
+    },
+    {
+      "path": "content/chapter-14/port-statistics-empty/lesson.s",
+      "blob": "c029952c3013a95d743a6d7c62c87ef38372914d",
+      "sha256": "31a35db896f8222e3f019659e57eec94a5422571cccdc8fd04f92b4e7f9b3bc4"
+    },
+    {
+      "path": "content/chapter-14/port-statistics-qualified.json",
+      "blob": "1e40ea355a91479a96842266d15b51a780b876fe",
+      "sha256": "a0652936e0b1cb0509aaf3ca550560d8be4a242a0687c64bf2594b2e30beeb10"
+    },
+    {
+      "path": "content/chapter-14/port-statistics-starter/lab.ld",
+      "blob": "25b2d48eb00a8fe048a9d39b826c6e2dba44f0aa",
+      "sha256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107"
+    },
+    {
+      "path": "content/chapter-14/port-statistics-starter/lesson.s",
+      "blob": "a265d765d5df9597ce30a8b0569b5a9eccc28462",
+      "sha256": "98b230ed894fa69e8b455c0f470ef97a5eebef645a7bb51f3bd405f4596e7849"
+    },
+    {
+      "path": "content/chapter-14/port-statistics.json",
+      "blob": "51443bb054195251eede7d46d83d476217fda177",
+      "sha256": "d446eb3cad1f6e04a51b9644cfcb8db1c78ea7c4ff95b122fc61cc7d559e2b1f"
+    },
+    {
+      "path": "content/chapter-14/separate-caller-scaffold/caller.c",
+      "blob": "ccceb57322a6244079681218a1971fb6c2c28cdd",
+      "sha256": "3959860d5e2502fa8d33ea79311f9f1a00c8109343dcc258131cb6909123957c"
+    },
+    {
+      "path": "content/chapter-14/separate-caller-scaffold/start.s",
+      "blob": "8bdb5f15e252aabfcf3f9494f8f08e5a79df8143",
+      "sha256": "c0a6652500aa2ca40b0923d0b490c29d3217101f16a6eeed434f53cf29efc8b5"
+    },
+    {
+      "path": "site/course/project-workspace.js",
+      "blob": "4916027b61874cd5c196c7c892e664b2b7403c9a",
+      "sha256": "e67bd5035d9d7508c412e81068617a06ffcf06eaaa91e4a412ce34e98bbfc627"
+    },
+    {
+      "path": "site/course/user.ld",
+      "blob": "e86c95a429bf2bdab73314258329b11cbd117fbc",
+      "sha256": "c830f4ee513aaaa1cad9b2a364af8f0dc18d19c994cc0272aac8f751f7edd079"
+    },
+    {
+      "path": "site/course/zip.js",
+      "blob": "c0074c7831c6d6ebddf83c12f65e1290646fc3fd",
+      "sha256": "4a15d69f9c92fde2fff668647e7e93d74d00df1e53906413b6b3a7ce7b269256"
+    },
+    {
+      "path": "tests/fixtures/chapter14-own-array.js",
+      "blob": "2aea37079012fbd15bdb8ca3d3db5e955b95b0b6",
+      "sha256": "d5108bb2a82119c4f275e0e4ac2353de59b069da42a78ea8c0d66641f22fce21"
+    }
+  ]
+}
