@@ -88,7 +88,10 @@ function render(state = { phase, ready, busy }) {
   button.dataset.runnerAvailability = availability;
   button.dataset.runnerDetail = detail;
   decorateRunner(button);
-  if (announcement.textContent !== "Code runner: " + detail)
+  // External-only routes intentionally hide this tool. Do not announce a
+  // status for an action that is unavailable on the current page.
+  announcement.hidden = !button.getClientRects().length;
+  if (!announcement.hidden && announcement.textContent !== "Code runner: " + detail)
     announcement.textContent = "Code runner: " + detail;
   const stateText = dialog.querySelector("[data-state]");
   if (stateText.textContent !== phase) stateText.textContent = phase;
