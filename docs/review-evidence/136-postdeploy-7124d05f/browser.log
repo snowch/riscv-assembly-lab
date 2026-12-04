@@ -1,0 +1,12 @@
+RUNNER_STATE explicit-prepare {"badge":"ready","name":"Code runner: ready","announcement":"Code runner: ready","localState":"Ready"}
+RUNNER_STATE ordinary-finished {"badge":"ready","name":"Code runner: ready","announcement":"Code runner: ready","localState":"Finished"}
+ACTUAL_LOCAL_OUTPUT Compact header smoke
+
+ACTUAL_PREP_AND_RUN_TRANSITIONS [{"badge":"neutral","label":"Code runner: not initialised","summary":"Stopped","local":"Ready"},{"badge":"busy","label":"Code runner: initialising","summary":"Starting","local":"Ready"},{"badge":"ready","label":"Code runner: ready","summary":"Ready","local":"Ready"},{"badge":"busy","label":"Code runner: busy","summary":"Building","local":"Starting"},{"badge":"busy","label":"Code runner: busy","summary":"Starting","local":"Loading"},{"badge":"busy","label":"Code runner: busy","summary":"Building","local":"Building"},{"badge":"busy","label":"Code runner: busy","summary":"Running","local":"Running"},{"badge":"ready","label":"Code runner: ready","summary":"Ready","local":"Finished"}]
+RUNNER_STATE free-memory {"badge":"neutral","name":"Code runner: not initialised","announcement":"Code runner: not initialised","localState":"Finished"}
+OFFLINE_INSTALL 1 Up to date. Downloaded and ready to use offline.
+OFFLINE_SAVED_BADGE app-status-summary offline-status saved
+RUNNER_STATE offline-paused {"badge":"busy","name":"Code runner: busy","announcement":"Code runner: busy","localState":"Paused"}
+ACTUAL_OFFLINE_PAUSED_REGISTER 1
+RUNNER_STATE offline-finished {"badge":"ready","name":"Code runner: ready","announcement":"Code runner: ready","localState":"Finished"}
+PUBLIC_STATUS_SMOKE_PASS

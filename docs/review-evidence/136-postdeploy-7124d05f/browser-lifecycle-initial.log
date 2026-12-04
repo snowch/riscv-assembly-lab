@@ -1,0 +1,5 @@
+RUNNER_STATE explicit-prepare {"badge":"ready","name":"Code runner: ready","announcement":"Code runner: ready","localState":"Ready"}
+RUNNER_STATE ordinary-finished {"badge":"ready","name":"Code runner: ready","announcement":"Code runner: ready","localState":"Finished"}
+ACTUAL_LOCAL_OUTPUT Compact header smoke
+
+ACTUAL_PREP_AND_RUN_TRANSITIONS [{"badge":"neutral","label":"Code runner: not initialised","summary":"Stopped","local":"Ready"},{"badge":"neutral","label":"Code runner: initialising","summary":"Starting","local":"Ready"},{"badge":"neutral","label":"Code runner: ready","summary":"Ready","local":"Ready"},{"badge":"neutral","label":"Code runner: busy","summary":"Building","local":"Starting"},{"badge":"neutral","label":"Code runner: busy","summary":"Starting","local":"Loading"},{"badge":"neutral","label":"Code runner: busy","summary":"Building","local":"Building"},{"badge":"neutral","label":"Code runner: busy","summary":"Running","local":"Running"},{"badge":"neutral","label":"Code runner: ready","summary":"Ready","local":"Finished"}]

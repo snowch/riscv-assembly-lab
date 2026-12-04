@@ -1,0 +1,77 @@
+{
+  "run": 47405891504,
+  "commit": "7124d05f191abb0fbfae51b5b0d02310d2ae0dfe",
+  "lines": [
+    "2026-12-04T19:13:00.1346107Z Built 502 verified files, 63.8 MB.",
+    "2026-12-04T19:13:00.5090405Z Exact checked-out SHA 7124d05f191abb0fbfae51b5b0d02310d2ae0dfe release e6e15aaf5654619100186af1300fc8d7f8a881582e0d19c6fb2cb5dded5cef03 package files 1007",
+    "2026-12-04T19:52:58.8488925Z Exact checked-out SHA 7124d05f191abb0fbfae51b5b0d02310d2ae0dfe release e6e15aaf5654619100186af1300fc8d7f8a881582e0d19c6fb2cb5dded5cef03 package files 1007"
+  ],
+  "jobs": [
+    {
+      "id": 145296206693,
+      "name": "Node and native background protocol",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145296207017,
+      "name": "Complete lesson and challenge corpus",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145296207175,
+      "name": "Deterministic build and full browser inventory",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145296207418,
+      "name": "Independent QEMU and reference checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145296538127,
+      "name": "Browser shard 1/4",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145296538212,
+      "name": "Browser shard 4/4",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145296538256,
+      "name": "Browser shard 2/4",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145296538287,
+      "name": "Browser shard 3/4",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145320333955,
+      "name": "check",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145320527172,
+      "name": "Package exact tested main release",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145320893628,
+      "name": "deploy",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}
