@@ -1,0 +1,28 @@
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [04/Dec/2026 09:16:08] "GET / HTTP/1.1" 200 -
+
+
+Running 6 tests using 1 worker
+
+[1A[2K(node:1836751) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1836751) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/6] [desktop] › tests/browser/chapter14-assessment.spec.js:22:1 › XIV blank own assembly, independent caller and corrected scaffold share genuine project result
+[1A[2K[2/6] [desktop] › tests/browser/chapter14-assessment.spec.js:42:1 › XIV independent decode and conceptual performance answers remain separate from actual current source
+[1A[2K[3/6] [desktop] › tests/browser/chapter14-assessment.spec.js:54:1 › 14.6 exact qualified typed starter/zero results and bounded UART; benign own edits are build-only
+[1A[2K(node:1837145) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1837145) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[4/6] [phone] › tests/browser/chapter14-assessment.spec.js:22:1 › XIV blank own assembly, independent caller and corrected scaffold share genuine project result
+[1A[2K[5/6] [phone] › tests/browser/chapter14-assessment.spec.js:42:1 › XIV independent decode and conceptual performance answers remain separate from actual current source
+[1A[2K[6/6] [phone] › tests/browser/chapter14-assessment.spec.js:54:1 › 14.6 exact qualified typed starter/zero results and bounded UART; benign own edits are build-only
+[1A[2K  6 passed (1.6m)
