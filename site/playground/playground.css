@@ -1127,3 +1127,8 @@
     max-height: 2.8em;
   }
 }
+
+/* Standalone optional transfer uses the existing project/editor; the
+   independent exercise is outside course completion and navigation. */
+.optional-transfer { max-width: 100%; overflow-wrap: anywhere; }
+.optional-transfer pre { max-width: 100%; overflow: auto; }

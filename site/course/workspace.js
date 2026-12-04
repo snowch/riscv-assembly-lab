@@ -56,7 +56,18 @@ export function setupWorkbench() {
     document.fullscreenEnabled && root.requestFullscreen,
   );
   toggle.textContent = nativeFullscreen ? "Full screen" : "Expand workspace";
+  // The canonical shell deliberately hides the old workbench bar. Preserve the
+  // visible action row instead when switching complete drafts changes the
+  // amount of material above the editor. Standalone keeps its existing anchor.
+  function visiblePositionAnchor(fallback) {
+    const bar = root.querySelector(".workbench-bar");
+    const actions = root.querySelector(".build-toolbar");
+    const visible = (node) => node?.getClientRects().length &&
+      getComputedStyle(node).visibility !== "hidden";
+    return !visible(bar) && visible(actions) ? actions : fallback;
+  }
   let placeholder,
+    previousAnchor,
     previousTop = 0,
     closing = false;
   function rememberPaneScroll() {
@@ -94,7 +105,7 @@ export function setupWorkbench() {
     toggle.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
     window.scrollBy({
-      top: root.getBoundingClientRect().top - previousTop,
+      top: previousAnchor.getBoundingClientRect().top - previousTop,
       behavior: "instant",
     });
     toggle.focus({ preventScroll: true });
@@ -107,7 +118,8 @@ export function setupWorkbench() {
       await close();
       return;
     }
-    previousTop = root.getBoundingClientRect().top;
+    previousAnchor = visiblePositionAnchor(root);
+    previousTop = previousAnchor.getBoundingClientRect().top;
     const paneScroll = rememberPaneScroll();
     placeholder = document.createComment("Workbench position");
     root.before(placeholder);
@@ -150,7 +162,7 @@ export function setupWorkbench() {
         : dialog.open
           ? dialog
           : document.scrollingElement;
-    const bar = root.querySelector(".workbench-bar");
+    const bar = visiblePositionAnchor(root.querySelector(".workbench-bar") ?? root);
     const top = bar.getBoundingClientRect().top;
     const previousAnchor =
       anchorRestorations.get(scroller)?.previous ??

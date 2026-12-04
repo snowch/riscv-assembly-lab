@@ -15,7 +15,7 @@
   ],
   "experiment": {
     "task": "Port your array routine. Initialize the stack, call the same routine, and replace OS exit with the UART progress marker and park. Build your own source; use the qualified examples for browser observations or run your own exported ELF in the documented external QEMU workflow. Record real literal s0/s1/s2, allocated output/guard bytes and actual return/park from the qualified case; repeat ordinary fresh cases. UART is progress only.",
-    "hint": "The linker and UART code are visible. The UART text only marks progress. Use the debugger and memory evidence for correctness."
+    "hint": "The linker and UART code are visible. The UART text only marks progress. For your own external exported ELF, use the optional external debugger instructions in the workbench guide: break at inspect_result, read the actual literal s0, s1 and s2, compare the three named output words and unchanged guards, then continue to park. Use the same ELF in the emulator and debugger; UART alone is not correctness."
   },
   "projects": {
     "blank": {

@@ -25,7 +25,7 @@
   "firstObservation": "With N = 3, read the counter and accumulator at each loop pause. The pairs (t1, t2) are (1, 0), (2, 1), (3, 3) and (4, 6). Step the branch at each pause to observe three fall-through paths into the body and one taken path to done.",
   "explanation": [
     "BLT jumps to done when N is less than the next number to add. When the condition is false, ADD adds that number to the accumulator, ADDI advances the counter and JAL jumps back to loop.",
-    "At N = 0 the first branch skips the body, so t2 stays zero. At done, inspect t2 before the exit code runs, then choose Continue to finish. The program produces no ordinary console output."
+    "At N = 0 the first branch skips the body, so t2 stays zero. This is a pre-test loop: the check comes before the body. A post-test loop checks after the body, so it can make one attempt even at N = 0; for a loop that promises no work at zero, test first. This comparison is conceptual; observe the actual pre-test path in this program and compare the ordinary zero-count path in 14.3. At done, inspect t2 before the exit code runs, then choose Continue to finish. The program produces no ordinary console output."
   ],
   "experiment": {
     "task": "Change the constant in the first ADDI to each value below and start debugging again. At each loop pause, compare the counter and accumulator with your prediction. To capture the path, choose Step instruction before advancing. For larger inputs, you can choose At done and start debugging to check the final sum directly.",

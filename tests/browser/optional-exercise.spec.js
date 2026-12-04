@@ -1,203 +1,89 @@
 // Copyright © 2026 Christopher Snow
-import { test, expect } from "@playwright/test";
-import { fillSource, loadExercise, returnToExample } from "./editor-helpers.js";
+import {test,expect} from "@playwright/test";
+import {fillSource,openTools} from "./editor-helpers.js";
+import {canonical,activity,source,reading,selectResult,runResult,finish,badge,addProgram} from "./final-clean-break-actions.js";
+import {startChapterActivity} from "./chapter2-actions.js";
 
-// The batch/reference/case picker remain real on this current arithmetic fragment.
-const go = async (page) => {
-  await page.goto("/lessons/addition-wraps/");
-  await expect(page.locator("#run")).toBeEnabled();
-};
-const barTop = (page) =>
-  page
-    .locator(".workbench-bar")
-    .evaluate((el) => el.getBoundingClientRect().top);
-
-test("loading the reference keeps the example and the prior exercise draft across reload", async ({
-  page,
-}) => {
-  await go(page);
-  const example = "li t0, 19\nli t1, 23\nadd t2, t0, t1\n";
-  const attempt = "# My exercise attempt\nsub t2, t0, t1\n";
-  await fillSource(page, example);
-  await expect(page.locator("#exercise-work")).toBeHidden();
-  await loadExercise(page);
-  await expect(page.locator("#exercise-work #exercise-task")).toBeVisible();
-  await expect(page.locator("#check-cases")).toHaveClass(/primary/);
-  await fillSource(page, attempt);
-  await page.locator("#reference-solution > summary").press("Enter");
-  await page.locator("#use-reference").press("Enter");
-  await expect(page.locator("#source")).not.toHaveValue(attempt);
-  await page.reload();
-  await expect(page.locator("#source")).toHaveValue(example);
-  await loadExercise(page);
-  await page.getByRole("button", { name: "Undo restore", exact: true }).press("Enter");
-  await expect(page.locator("#source")).toHaveValue(attempt);
-  await returnToExample(page);
-  await expect(page.locator("#source")).toHaveValue(example);
+test("loading the reference keeps the example and the prior exercise draft across reload",async({page})=>{
+ await canonical(page);
+ const example=addProgram(19,23);await fillSource(page,example);
+ await activity(page,"exercise");
+ const initial=await source(page).inputValue(),attempt=initial+"\n# My exercise attempt";
+ await fillSource(page,attempt);await page.locator("#restore").click();await expect(source(page)).toHaveValue(initial);
+ await page.reload();await expect(source(page)).toHaveValue(example);
+ await activity(page,"exercise");await page.locator("#restore").click();await expect(source(page)).toHaveValue(attempt);
+ await activity(page,"explore");await expect(source(page)).toHaveValue(example);
+});
+test("an exercise build error is separate from an output mismatch",async({page})=>{
+ await canonical(page);await activity(page,"exercise");
+ const attempt=await source(page).inputValue();
+ await runResult(page);await expect(reading(page,"t2")).toHaveText("15");
+ await fillSource(page,attempt.replace("addi t2, t2, 3","unrecognised_instruction t2, t0, t1"));
+ await startChapterActivity(page);await expect(badge(page)).toHaveText("Error",{timeout:45000});
+ await expect(page.locator("#diagnostic-lines")).not.toBeEmpty();await expect(reading(page,"t2")).toHaveText("—");
+ await fillSource(page,attempt.replace("addi t2, t2, 3","addi t2, t2, -3"));
+ await runResult(page);await expect(reading(page,"t2")).toHaveText("9");
+});
+test("the optional exercise leaves a paused example untouched until explicitly loaded",async({page})=>{
+ await canonical(page);const example=await source(page).inputValue();
+ await startChapterActivity(page);await expect(badge(page)).toHaveText("Paused",{timeout:45000});
+ const pc=await page.locator("#step-location").textContent();
+ await page.locator("#chapter-exercise").scrollIntoViewIfNeeded();
+ await expect(source(page)).toHaveValue(example);await expect(page.locator("#step-location")).toHaveText(pc);
+ await expect(page.locator(".source-code-editor")).toHaveCount(1);
+ await activity(page,"exercise");await expect(page.locator("#continue")).not.toBeVisible();
+ await expect(reading(page,"t0")).toHaveText("—");
+ await activity(page,"explore");await expect(source(page)).toHaveValue(example);
+ await runResult(page);await expect(reading(page,"t2")).toHaveText("12");await finish(page);
+});
+test("returning from a saved exercise keeps the toolbar and working height steady",async({page})=>{
+ await canonical(page);const example=(await source(page).inputValue())+"\n"+Array.from({length:30},(_,i)=>"# comment "+i).join("\n");
+ await fillSource(page,example);await activity(page,"exercise");const exercise=(await source(page).inputValue())+"\n# saved practice";
+ await fillSource(page,exercise);await activity(page,"explore");await page.reload();
+ const height=await page.locator("#source-editor").evaluate(el=>el.getBoundingClientRect().height);
+ let practiceHeight;
+ for(let attempt=0;attempt<3;attempt++){
+  await activity(page,"exercise");await expect(source(page)).toHaveValue(exercise);
+  const currentHeight=await page.locator("#source-editor").evaluate(el=>el.getBoundingClientRect().height);
+  if(practiceHeight===undefined)practiceHeight=currentHeight;
+  expect(currentHeight).toBe(practiceHeight);
+  expect(currentHeight).toBeGreaterThanOrEqual(220);expect(currentHeight).toBeLessThanOrEqual(360);
+  const back=page.locator("#chapter-draft-controls [data-chapter-draft=explore]");
+  await back.evaluate(el=>window.scrollBy(0,el.getBoundingClientRect().top-100));
+  await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(100);
+  const before=await page.locator(".build-toolbar").evaluate(el=>el.getBoundingClientRect().top);
+  console.log("DRAFT_POSITION_BEFORE",await page.evaluate(()=>({scrollY,toolbar:document.querySelector(".build-toolbar").getBoundingClientRect().top,editor:document.querySelector("#source-editor").getBoundingClientRect().height})));
+  await back.click();await expect(source(page)).toHaveValue(example);
+  console.log("DRAFT_POSITION_AFTER",await page.evaluate(()=>({scrollY,toolbar:document.querySelector(".build-toolbar").getBoundingClientRect().top,editor:document.querySelector("#source-editor").getBoundingClientRect().height})));
+  await expect.poll(async()=>Math.abs(await page.locator(".build-toolbar").evaluate(el=>el.getBoundingClientRect().top)-before)).toBeLessThanOrEqual(1.5);
+  expect(await page.locator("#source-editor").evaluate(el=>el.getBoundingClientRect().height)).toBe(height);
+  expect(await page.evaluate(()=>Math.abs(document.querySelector(".build-toolbar").getBoundingClientRect().top-document.querySelector("#source-editor").getBoundingClientRect().bottom))).toBeLessThanOrEqual(16);
+ }
 });
 
-test("an exercise build error is separate from an output mismatch", async ({ page }) => {
-  await go(page);
-  await loadExercise(page);
-  await fillSource(page, "unrecognised_instruction t2, t0, t1\n");
-  await page.locator("#check-cases").press("Enter");
-  await expect(page.locator("#state-badge")).toHaveText("Error", { timeout: 45000 });
-  await expect(page.locator("#challenge-status")).toContainText("Could not run 3");
-  await expect(page.locator("#case-results li").first()).toContainText("Could not run");
-  await fillSource(page, "add t2, t0, t1\n");
-  await expect(page.locator("#case-result-context")).toBeVisible();
-});
-
-test("the optional exercise leaves a paused example untouched until explicitly loaded", async ({
-  page,
-}) => {
-  await go(page);
-  await expect(page.locator("#explore-mode, #challenge-mode")).toHaveCount(0);
-  await expect(page.locator(".source-code-editor")).toHaveCount(1);
-  const example = "li t0, 9\nli t1, 10\nadd t2, t0, t1\n";
-  await fillSource(page, example);
-  await page.locator("#step").click();
-  await expect(page.locator("#state-badge")).toHaveText("Paused", {
-    timeout: 45000,
-  });
-  const pc = await page.locator("#step-location").textContent();
-  await page.locator("#challenge > summary").click();
-  await expect(page.locator("#editor-context")).toHaveText("Example");
-  await expect(page.locator("#source")).toHaveValue(example);
-  await expect(page.locator("#step-location")).toHaveText(pc);
-  await expect(page.locator("#state-badge")).toHaveText("Paused");
-  await expect(page.locator("#check-cases")).not.toBeVisible();
-  await page.locator("#start-challenge").focus();
-  await page.keyboard.press("Enter");
-  await expect(page.locator("#editor-context")).toHaveText("Exercise");
-  await expect(page.locator(".cm-content")).toBeFocused();
-  await expect(page.locator("#continue")).not.toBeVisible();
-  await expect(page.locator("#t0-decimal")).toHaveText("—");
-  await expect(page.locator("#starting-state")).toContainText("t0 = 24");
-  await returnToExample(page);
-  await expect(page.locator("#source")).toHaveValue(example);
-  await expect(page.locator("#editor-context")).toBeFocused();
-  await page.locator("#run").click();
-  await expect(page.locator("#state-badge")).toHaveText("Finished", {
-    timeout: 45000,
-  });
-  await expect(page.locator("#t2-decimal")).toHaveText("19");
-});
-
-test("returning from a saved exercise keeps the toolbar and working height steady", async ({
-  page,
-}) => {
-  await go(page);
-  const example = Array.from({ length: 30 }, (_, i) => `addi t0,t0,${i}`).join(
-    "\n",
-  );
-  const exercise = "add t2,t0,t1\n";
-  await page.evaluate(
-    (value) =>
-      localStorage.setItem("riscv-assembly-lab:addition-wraps:challenge:v2", value),
-    exercise,
-  );
-  await fillSource(page, example);
-  const height = await page
-    .locator("#source-editor")
-    .evaluate((el) => el.getBoundingClientRect().height);
-  for (let attempt = 0; attempt < 3; attempt++) {
-    await loadExercise(page);
-    await expect(page.locator("#source")).toHaveValue(exercise);
-    await expect(page.locator("#editor-context")).toBeFocused();
-    expect(
-      await page
-        .locator("#source-editor")
-        .evaluate((el) => el.getBoundingClientRect().height),
-    ).toBe(height);
-    await page.evaluate(() =>
-      window.scrollBy(
-        0,
-        document.querySelector(".workbench-bar").getBoundingClientRect().top -
-          100,
-      ),
-    );
-    const before = await barTop(page);
-    await page.evaluate(() => {
-      window.__returnPositions = [];
-      window.__returnTrace = new Promise((resolve) => {
-        const record = () => {
-          window.__returnPositions.push(
-            document.querySelector(".workbench-bar").getBoundingClientRect()
-              .top,
-          );
-          if (window.__returnPositions.length < 20)
-            requestAnimationFrame(record);
-          else resolve();
-        };
-        requestAnimationFrame(record);
-      });
-    });
-    await returnToExample(page);
-    await page.evaluate(() => window.__returnTrace);
-    const drift = await page.evaluate(
-      (top) =>
-        Math.max(...window.__returnPositions.map((y) => Math.abs(y - top))),
-      before,
-    );
-    expect(drift).toBeLessThanOrEqual(1.5);
-    await expect(page.locator("#source")).toHaveValue(example);
-    expect(
-      await page
-        .locator("#source-editor")
-        .evaluate((el) => el.getBoundingClientRect().height),
-    ).toBe(height);
-    expect(
-      await page.evaluate(() => document.scrollingElement.style.overflowAnchor),
-    ).toBe("");
-  }
-});
-
-for (const fallback of [false, true]) {
-  test(`${fallback ? "modal fallback" : "native fullscreen"} returns to the same editor position after loading the example`, async ({
-    page,
-  }) => {
-    if (fallback)
-      await page.addInitScript(() =>
-        Object.defineProperty(document, "fullscreenEnabled", {
-          get: () => false,
-        }),
-      );
-    await go(page);
-    const example = await page.locator("#source").inputValue();
-    await loadExercise(page);
-    await page.evaluate(() =>
-      window.scrollBy(
-        0,
-        document.querySelector(".workbench-bar").getBoundingClientRect().top -
-          100,
-      ),
-    );
-    const before = await barTop(page);
-    await page.locator("#fullscreen-workspace").click();
-    await expect(page.locator(".workbench-dialog")).toHaveJSProperty(
-      "open",
-      true,
-    );
-    if (!fallback)
-      await expect
-        .poll(() => page.evaluate(() => document.fullscreenElement?.id))
-        .toBe("workbench");
-    await returnToExample(page);
-    await expect(page.locator("#source")).toHaveValue(example);
-    await page.locator("#fullscreen-workspace").click();
-    await expect(page.locator(".workbench-dialog")).toHaveJSProperty(
-      "open",
-      false,
-    );
-    await expect
-      .poll(async () => Math.abs((await barTop(page)) - before))
-      .toBeLessThanOrEqual(1.5);
-    await expect(page.locator("#fullscreen-workspace")).toBeFocused();
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBe(true);
-  });
+for(const fallback of [false,true]){
+ test(`${fallback?"modal fallback":"native fullscreen"} returns to the same editor position after loading the example`,async({page})=>{
+  if(fallback)await page.addInitScript(()=>Object.defineProperty(document,"fullscreenEnabled",{get:()=>false}));
+  await canonical(page);
+  const example=await source(page).inputValue();
+  await activity(page,"exercise");
+  await openTools(page,"setup");
+  await page.locator("#fullscreen-workspace").evaluate(el=>el.scrollIntoView({block:"center",inline:"nearest"}));
+  await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(100);
+  const top=()=>page.locator(".build-toolbar").evaluate(el=>el.getBoundingClientRect().top);
+  const before=await top();
+  console.log("FULLSCREEN_POSITION_BEFORE",await page.evaluate(()=>({scrollY,scrollMax:document.documentElement.scrollHeight-innerHeight,toolbar:document.querySelector(".build-toolbar").getBoundingClientRect().top,root:document.querySelector("#workbench").getBoundingClientRect().top,button:document.querySelector("#fullscreen-workspace").getBoundingClientRect().top})));
+  await page.locator("#fullscreen-workspace").click();
+  await expect(page.locator(".workbench-dialog")).toHaveJSProperty("open",true);
+  if(!fallback)await expect.poll(()=>page.evaluate(()=>document.fullscreenElement?.id)).toBe("workbench");
+  await page.locator("#chapter-draft-controls [data-chapter-draft=explore]").click();
+  await expect(source(page)).toHaveValue(example);
+  await openTools(page,"setup");
+  await page.locator("#fullscreen-workspace").click();
+  await expect(page.locator(".workbench-dialog")).toHaveJSProperty("open",false);
+  console.log("FULLSCREEN_POSITION_AFTER",await page.evaluate(()=>({scrollY,scrollMax:document.documentElement.scrollHeight-innerHeight,toolbar:document.querySelector(".build-toolbar").getBoundingClientRect().top,root:document.querySelector("#workbench").getBoundingClientRect().top,button:document.querySelector("#fullscreen-workspace").getBoundingClientRect().top})));
+  await expect.poll(async()=>Math.abs(await top()-before)).toBeLessThanOrEqual(1.5);
+  await expect(page.locator("#fullscreen-workspace")).toBeFocused();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ });
 }

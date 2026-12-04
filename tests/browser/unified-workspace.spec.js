@@ -1,47 +1,30 @@
 import { setTheme } from "./theme-control.js";
 // Copyright © 2026 Christopher Snow
 import { test, expect } from "@playwright/test";
-import { fillSource, loadExercise } from "./editor-helpers.js";
+import { fillSource } from "./editor-helpers.js";
+import {canonical,source,reading,program,addProgram,runResult,finish,copyLesson,activity,pauseProjectResult} from "./final-clean-break-actions.js";
 test("custom lesson setup explains its project copy and preserves unapplied fields and saved projects", async ({
   page,
 }) => {
   test.setTimeout(90000);
-  await page.goto("/lessons/addition-wraps/");
-  await expect(page.locator("#run")).toBeEnabled();
-  await fillSource(page, "add t2, t0, t1");
-  await tools(page, "setup");
-  await expect(page.locator("#lesson-setup-note")).toBeVisible();
-  await expect(page.locator("#lesson-setup-note")).toContainText(
-    "project copy",
-  );
-  await page.locator("#project-inputs").fill("t0 = 81\nt1 = 4");
-  await fillSource(page, "add t2, t0, t1\n# keep this draft");
-  await tools(page, "program");
-  await tools(page, "setup");
-  await expect(page.locator("#project-inputs")).toHaveValue("t0 = 81\nt1 = 4");
-  await page.locator("#setup-form button[type=submit]").click();
-  await expect(page.locator("#lesson-setup-note")).toBeHidden();
-  await expect(page.locator("#return-lesson")).toBeVisible();
-  await page.locator("#run").click();
-  await finished(page);
-  await expect(page.locator("#t2-decimal")).toHaveText("85");
-  await page.locator("#return-lesson").click();
-  await expect(page.locator("#source")).toHaveValue(
-    "add t2, t0, t1\n# keep this draft",
-  );
-  await page.locator("#run").click();
-  await finished(page);
-  await expect(page.locator("#t2-decimal")).toHaveText("0");
-  await tools(page, "projects");
-  await page.locator(".project-actions > summary").click();
-  await expect(page.locator("#delete-project")).toBeDisabled();
-  await expect(page.locator("#project-picker option")).toHaveCount(2);
-  await page.reload();
-  await expect(page.locator("#source")).toHaveValue(
-    "add t2, t0, t1\n# keep this draft",
-  );
-  await tools(page, "projects");
-  await expect(page.locator("#project-picker option")).toHaveCount(2);
+  await canonical(page);const original=addProgram(1,0);
+  await fillSource(page,original);await tools(page,"setup");
+  await expect(page.locator("#fragment-setup")).toBeHidden();
+  await expect(page.locator("#full-program-help")).toContainText("supplies its own initialisation and data");
+  // Complete source has no injected initial registers. Setup still keeps a
+  // chosen observation (data/stack/result) in the independent project.
+  await page.locator("#project-result").selectOption("t2");
+  await tools(page,"program");await tools(page,"setup");
+  await expect(page.locator("#project-result")).toHaveValue("t2");
+  await copyLesson(page);await expect(source(page)).toHaveValue(original);
+  const edited=addProgram(81,4);await fillSource(page,edited);
+  await pauseProjectResult(page,"t2",85);await finish(page);
+  await page.locator("#return-lesson").click();await expect(source(page)).toHaveValue(original);
+  await runResult(page);await expect(reading(page,"t2")).toHaveText("1");await finish(page);
+  await tools(page,"projects");await expect(page.locator("#project-picker option")).toHaveCount(2);
+  await page.reload();await expect(source(page)).toHaveValue(original);
+  await tools(page,"projects");await expect(page.locator("#project-picker option")).toHaveCount(2);
+
 });
 async function tools(page, name) {
   const toggle = page.locator("#workspace-tools-toggle");
@@ -60,62 +43,27 @@ test("one editor retains lesson drafts and exercise case when projects use real 
   test.setTimeout(150000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/lessons/addition-wraps/");
-  await expect(page.locator("#run")).toBeEnabled();
+  await canonical(page);const example=addProgram(19,23);
   await expect(page.locator("#workspace-tools-dock")).toBeHidden();
-  await fillSource(page, "li t0, 19\nli t1, 23\nadd t2, t0, t1");
-  await page.locator("#prediction").fill("42");
-  await page.locator("#run").click();
-  await finished(page);
-  await expect(page.locator("#phone-observation-registers")).toContainText(
-    "42",
-  );
-  await tools(page, "projects");
-  await page.locator(".project-actions>summary").click();
-  await page.locator("#copy-project").click();
-  await expect(page.locator("#return-lesson")).toBeVisible();
-  await fillSource(page, "sub t2, t0, t1");
-  await tools(page, "setup");
-  await page.locator("#project-inputs").fill("t0 = 20\nt1 = 3");
-  await page.locator("#setup-form button[type=submit]").click();
-  await page.locator("#run").click();
-  await finished(page);
-  await expect(page.locator("#t2-decimal")).toHaveText("17");
-  await page.locator("#return-lesson").click();
-  await expect(page.locator("#source")).toHaveValue(
-    "li t0, 19\nli t1, 23\nadd t2, t0, t1",
-  );
-  await expect(page.locator("#prediction")).toHaveValue("42");
-  await loadExercise(page);
-  await page.locator("#case-picker button").nth(1).click();
-  await fillSource(page, "# saved exercise\nadd t2, t0, t1");
-  const inputs = await page.locator("#starting-state").textContent();
-  await tools(page, "projects");
-  await page.locator("#new-project").click();
-  await page.locator("#new-project-kind").selectOption("c");
+  await fillSource(page,example);await runResult(page);await expect(reading(page,"t2")).toHaveText("42");
+  await copyLesson(page);
+  await fillSource(page,program("    li t0, 20\n    li t1, 3\n    sub t2, t0, t1"));
+  await pauseProjectResult(page,"t2",17);await finish(page);
+  await page.locator("#return-lesson").click();await expect(source(page)).toHaveValue(example);
+  await activity(page,"exercise");const exercise=(await source(page).inputValue())+"\n# saved exercise";
+  await fillSource(page,exercise);
+  await tools(page,"projects");await page.locator("#new-project").click();await page.locator("#new-project-kind").selectOption("c");
   await page.locator("#new-project-form button[type=submit]").click();
-  await fillSource(page, "long lesson(long a,long b) { return a * 3 + b; }");
-  await tools(page, "setup");
-  await page.locator("#project-inputs").fill("a0 = 7\na1 = 5");
-  await page.locator("#setup-form button[type=submit]").click();
-  await page.locator("#run").click();
-  await finished(page);
+  await fillSource(page,"long lesson(long a,long b) { return a * 3 + b; }");
+  await tools(page,"setup");await page.locator("#project-inputs").fill("a0 = 7\na1 = 5");
+  await page.locator("#setup-form button[type=submit]").click();await page.locator("#run").click();await finished(page);
   await expect(page.locator("#a0-decimal")).toHaveText("26");
-  await tools(page, "program");
-  await page.locator("#program-mode").selectOption("instructions");
+  await tools(page,"program");await page.locator("#program-mode").selectOption("instructions");
   await expect(page.locator("#machine-listing")).not.toBeEmpty();
   await expect(page.locator(".source-code-editor")).toBeVisible();
-  await page.locator("#return-lesson").click();
-  await expect(page.locator("#editor-context")).toHaveText("Exercise");
-  await expect(page.locator("#source")).toHaveValue(
-    "# saved exercise\nadd t2, t0, t1",
-  );
-  await expect(page.locator("#starting-state")).toHaveText(inputs);
-  await page.locator("#return-example").click();
-  await expect(page.locator("#source")).toHaveValue(
-    "li t0, 19\nli t1, 23\nadd t2, t0, t1",
-  );
-  expect(errors).toEqual([]);
+  await page.locator("#return-lesson").click();await expect(source(page)).toHaveValue(exercise);
+  await activity(page,"explore");await expect(source(page)).toHaveValue(example);expect(errors).toEqual([]);
+
 });
 test("all advanced views share the editor; original and edited memory results come from execution", async ({
   page,
@@ -123,7 +71,7 @@ test("all advanced views share the editor; original and edited memory results co
   test.setTimeout(120000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/lessons/addition-wraps/");
+  await page.goto("/playground/");
   await expect(page.locator("#run")).toBeEnabled();
   const source = await page.locator("#source").inputValue();
   for (const tab of [

@@ -1,36 +1,31 @@
 import { setTheme } from "./theme-control.js";
 // Copyright © 2026 Christopher Snow
 import { test, expect } from "@playwright/test";
-import { openTools } from "./editor-helpers.js";
+import {canonical} from "./final-clean-break-actions.js";
+import {startChapterActivity} from "./chapter2-actions.js";
 
 test("opening the lesson resource guide keeps the paused execution and draft", async ({
   page,
 }) => {
-  // Prediction remains a real feature of the still-current fragment activity.
-  await page.goto("/lessons/addition-wraps/");
-  await expect(page.locator("#run")).toBeEnabled();
-  await page.locator("#prediction").fill("12");
+  await canonical(page);
   const source = await page.locator("#source").inputValue();
-  await page.locator("#step").click();
-  await expect(page.locator("#state-badge")).toHaveText("Paused", {
-    timeout: 45000,
-  });
-  const position = await page.locator("#step-location").textContent();
-  await openTools(page, "program");
-  await page.locator("#open-complete-guide").click();
-  const guide = page.locator(".lesson-resources #complete-program-guide");
-  await expect(guide).toHaveJSProperty("open", true);
-  await expect(guide.locator("summary")).toBeFocused();
+  await startChapterActivity(page);
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+  const position=await page.locator("#step-location").textContent();
+  const resources=page.getByRole("region",{name:"Lesson resources"});
+  const guide=resources.locator("#playground-help");
   await guide.locator("summary").press("Space");
-  await expect(guide).toHaveJSProperty("open", false);
+  await expect(guide).toHaveJSProperty("open",true);
   await guide.locator("summary").press("Space");
-  await expect(guide).toHaveJSProperty("open", true);
+  await expect(guide).toHaveJSProperty("open",false);
+  await guide.locator("summary").press("Space");
+  await expect(guide).toHaveJSProperty("open",true);
   await expect(page.locator("#state-badge")).toHaveText("Paused");
   await expect(page.locator("#step-location")).toHaveText(position);
   await expect(page.locator("#source")).toHaveValue(source);
-  await expect(page.locator("#prediction")).toHaveValue("12");
   await expect(page.locator("#lesson-complete")).not.toBeChecked();
   await page.locator("#stop").click();
+
 });
 
 test("breadcrumbs provide a compact accessible course menu and reveal the linked module", async ({

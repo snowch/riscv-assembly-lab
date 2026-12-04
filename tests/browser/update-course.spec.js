@@ -4,6 +4,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import http from "node:http";
+import {fillSource} from "./editor-helpers.js";
 import { buildOffline } from "../../tools/offline.mjs";
 let dir,
   server,
@@ -84,20 +85,17 @@ test("two-window update preserves real results and independent drafts, vetoes fa
   await context.addInitScript(() =>
     localStorage.setItem("riscv-assembly-lab:runner-intro:1", "1"),
   );
-  await page.goto(base + "/lessons/addition-wraps/");
+  await page.goto(base + "/lessons/hello-world/");
   await expect(page.locator("#run")).toBeEnabled();
-  await page
-    .locator("#source-editor .cm-content")
-    .fill("li t0,19\nli t1,23\nadd t2,t0,t1");
-  await page.locator("#prediction").fill("42");
+  const edited=(await page.locator("#source").inputValue()).replace("Hello, RISC-V!","Edited result 42");
+  await fillSource(page,edited);
   await page.locator("#lesson-complete").check();
   const other = await context.newPage();
-  await other.goto(base + "/lessons/compare-values/");
-  await expect(other.locator("#run")).toBeEnabled();
+  await other.goto(base + "/lessons/compare-same-bits/");
+  await expect(other.locator("#workspace-tools-toggle")).toBeEnabled();
   const otherCode =
     (await other.locator("#source").inputValue()) + "\n# independent draft";
-  await other.locator("#source-editor .cm-content").fill(otherCode);
-  await other.locator("#prediction").fill("Other prediction");
+  await fillSource(other,otherCode);
   await page.locator("#app-status-open").click();
   await page.locator("#download-update").click();
   await expect(page.locator("#version-status")).toContainText(
@@ -107,7 +105,7 @@ test("two-window update preserves real results and independent drafts, vetoes fa
   await page.locator("#app-status-close").click();
   current = b.root;
   await page.locator("#run").click();
-  await expect(page.locator("#t2-decimal")).toHaveText("42", {
+  await expect(page.locator("#console")).toContainText("Edited result 42", {
     timeout: 60000,
   });
   await page.locator("#app-status-open").click();
@@ -142,11 +140,10 @@ test("two-window update preserves real results and independent drafts, vetoes fa
       b.release.id,
       { timeout: 60000 },
     );
-  await expect(page.locator("#prediction")).toHaveValue("42");
-  await expect(page.locator("#t2-decimal")).toHaveText("42");
+  await expect(page.locator("#source")).toHaveValue(edited);
+  await expect(page.locator("#console")).toContainText("Edited result 42");
   await expect(page.locator("#lesson-complete")).toBeChecked();
   await expect(other.locator("#source")).toHaveValue(otherCode);
-  await expect(other.locator("#prediction")).toHaveValue("Other prediction");
   const port = server.address().port;
   server.closeAllConnections();
   await new Promise((resolve) => server.close(resolve));
@@ -155,7 +152,7 @@ test("two-window update preserves real results and independent drafts, vetoes fa
     await page.reload();
     await expect(page.locator("#run")).toBeEnabled();
     await page.locator("#run").click();
-    await expect(page.locator("#t2-decimal")).toHaveText("42", {
+    await expect(page.locator("#console")).toContainText("Edited result 42", {
       timeout: 60000,
     });
     await other.close();
@@ -173,7 +170,7 @@ test("missing runtime has persistent recovery, retains source and restores keybo
     localStorage.setItem("riscv-assembly-lab:runner-intro:1", "1"),
   );
   unavailable = true;
-  await page.goto(base + "/lessons/addition-wraps/");
+  await page.goto(base + "/lessons/hello-world/");
   await expect(page.locator("#run")).toBeEnabled();
   const source =
     (await page.locator("#source").inputValue()) +
