@@ -1,0 +1,8 @@
+transition-01-initial {"label":"Code runner: not initialised","badge":"neutral","nativePhase":"Stopped","local":"Ready","console":"Not run yet."}
+transition-02-preparing {"label":"Code runner: initialising","badge":"busy","nativePhase":"Starting","local":"Starting","console":""}
+transition-03-failure {"label":"Code runner: unavailable","badge":"unavailable","nativePhase":"Could not start","local":"Could not start","console":""}
+transition-04-ready-after-recovery {"label":"Code runner: ready","badge":"ready","nativePhase":"Ready","local":"Finished","console":"Hello, RISC-V!\n"}
+transition-05-running {"label":"Code runner: busy","badge":"busy","nativePhase":"Running","local":"Running","console":"Hello, RISC-V!\n"}
+transition-06-stopped-run {"label":"Code runner: ready","badge":"ready","nativePhase":"Ready","local":"Stopped","console":"Hello, RISC-V!\n"}
+transition-07-local-program-error {"label":"Code runner: ready","badge":"ready","nativePhase":"Ready","local":"Error","console":""}
+transition-08-memory-freed {"label":"Code runner: not initialised","badge":"neutral","nativePhase":"Stopped","local":"Error","console":""}

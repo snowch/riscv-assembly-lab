@@ -67,6 +67,51 @@ test("built header preserves System preference and follows the rendered device t
   await expect(page.locator("html")).toHaveAttribute("data-theme", "system");
   await expect(page.locator("body")).toHaveCSS("background-color", light);
 });
+test("compact global tool badges preserve the common header layout, names and keyboard access", async ({ page }) => {
+  await page.goto(base + "/lessons/program-structure/");
+  const runner = page.locator("#code-runner-open");
+  const offline = page.locator("#app-status-open");
+  await expect(runner).toHaveAccessibleName("Code runner: not initialised");
+  await expect(runner.locator("#runner-summary")).toBeHidden();
+  await expect(offline).toHaveAccessibleName("App status and offline access");
+  await expect(runner.locator(".lab-header-visual .lab-header-badge")).toHaveAttribute("data-badge", "neutral");
+  for (const width of [320,360,390,720,768,1440]) {
+    await page.setViewportSize({width,height: 900});
+    for (const theme of ["light","dark"]) {
+      await setTheme(page,theme);
+      await expect(runner.locator(".lab-runner-label")).toBeVisible();
+      await expect(offline.locator(".lab-header-label")).toBeVisible();
+      const layout = await page.locator("body > header").evaluate(header => {
+        const rect = el => el.getBoundingClientRect();
+        const controls = [...header.querySelectorAll("nav button")].filter(el => rect(el).width);
+        const badges = [...header.querySelectorAll(".lab-header-badge")];
+        return {
+          overflow: controls.some(el => rect(el).left < 0 || rect(el).right > innerWidth),
+          small: controls.some(el => rect(el).width < 44 || rect(el).height < 44),
+          overlap: controls.some((el,i) => controls.slice(i+1).some(other =>
+            rect(el).left < rect(other).right && rect(el).right > rect(other).left &&
+            rect(el).top < rect(other).bottom && rect(el).bottom > rect(other).top)),
+          badges: badges.map(el => ({
+            width:rect(el).width,height:rect(el).height,
+            right:rect(el).right-rect(el.parentElement).right,
+            bottom:rect(el).bottom-rect(el.parentElement).bottom,
+            hidden:el.getAttribute("aria-hidden"), focusable:el.tabIndex>=0
+          }))
+        };
+      });
+      expect(layout).toMatchObject({overflow:false,small:false,overlap:false});
+      expect(layout.badges.length).toBeGreaterThanOrEqual(1);
+      for(const badge of layout.badges)
+        expect(badge).toEqual({width:15,height:15,right:5,bottom:3,hidden:"true",focusable:false});
+    }
+  }
+  await runner.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#code-runner-dialog [data-state]")).toHaveText("Stopped");
+  await page.keyboard.press("Escape");
+  await expect(runner).toBeFocused();
+});
+
 test("runner settings close preserves focus already moved to the editor", async ({
   page,
 }) => {
@@ -133,6 +178,8 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await expect(page.locator("#runner-summary")).toHaveText("Ready", {
     timeout: 120000,
   });
+  await expect(page.locator("#code-runner-open")).toHaveAccessibleName("Code runner: ready");
+  await expect(page.locator("#code-runner-open .lab-header-badge")).toHaveAttribute("data-badge","ready");
   await page.locator("#runner-idle").selectOption("60");
   await page.locator("#code-runner-dialog [data-close]").click();
   const edited=(await page.locator("#source").inputValue()).replace("Hello, RISC-V!","Edited result 42");
@@ -144,6 +191,7 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
     timeout: 60000,
   });
   await expect(page.locator("#console")).toContainText("Edited result 42");
+  await expect(page.locator("#code-runner-open")).toHaveAccessibleName("Code runner: ready");
   await expect(page.locator("#runner-intro")).toBeHidden();
   await page.locator("#lesson-complete").check();
   const loaded = wasm.length;
@@ -171,6 +219,7 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await page.locator("#code-runner-open").click();
   await page.locator("#code-runner-dialog [data-stop]").click();
   await expect(page.locator("#runner-summary")).toHaveText("Stopped");
+  await expect(page.locator("#code-runner-open")).toHaveAccessibleName("Code runner: not initialised");
   await page.locator("#code-runner-dialog [data-close]").click();
   await expect(page.locator("#console")).toContainText("Edited result 42");
   await page.locator("#app-status-open").click();
@@ -183,6 +232,7 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
     { timeout: 120000 },
   );
   await page.locator("#app-status-close").click();
+  await expect(page.locator("#app-status-open .lab-header-badge")).toHaveAttribute("data-badge","saved");
   await context.setOffline(true);
   const plane = await context.newPage();
   await plane.goto(base + "/lessons/compare-same-bits/");
@@ -190,9 +240,12 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await chooseChapterBreakpoint(plane,"chapter-breakpoint");
   await startChapterActivity(plane);
   await expect(plane.locator("#state-badge")).toHaveText("Paused",{timeout:60000});
+  await expect(plane.locator("#code-runner-open")).toHaveAccessibleName("Code runner: busy");
+  await expect(plane.locator("#code-runner-open .lab-header-badge")).toHaveAttribute("data-badge","busy");
   await expect(plane.locator('[data-number-register="t2"] [data-read="unsigned"]')).toHaveText("1");
   await plane.locator("#continue").click();
   await expect(plane.locator("#state-badge")).toHaveText("Finished",{timeout:60000});
+  await expect(plane.locator("#code-runner-open")).toHaveAccessibleName("Code runner: ready");
   await expect(plane.locator("#open-calculator")).toBeEnabled();
   await plane.locator("#open-reference").click();
   await expect(plane.locator("#instruction-reference")).toBeVisible();

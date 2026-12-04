@@ -29,9 +29,61 @@ const symbols = {
 };
 const icon = (name) =>
   `<svg data-symbol="${name}" width="24" height="24" viewBox="${symbols[name].viewBox}" aria-hidden="true" focusable="false">${symbols[name].body}</svg>`;
+// The same compact overlay serves the runner and Offline controls. The inline
+// SVG shapes remain distinct in forced colours and with reduced motion.
+const badgeShapes = {
+  ready: icon("check"),
+  saved: icon("check"),
+  busy: '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M10 6a4 4 0 1 1-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  neutral: '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+  unavailable: '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="9" r="1" fill="currentColor"/></svg>',
+  update: '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 10V2M3 5l3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+const badge = (state) => badgeShapes[state]
+  ? `<span class="lab-header-badge" data-badge="${state}" aria-hidden="true">${badgeShapes[state]}</span>`
+  : "";
 const set = (node, name, value) => {
   if (node.getAttribute(name) !== value) node.setAttribute(name, value);
 };
+
+export function decorateRunner(control) {
+  if (!control) return;
+  control.classList.add("lab-header-runner");
+  control.dataset.headerAction = "runner";
+  // Keep native status nodes and their references intact as the runtime changes state.
+  for (const node of [...control.childNodes]) {
+    if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
+      const label = document.createElement("span");
+      label.className = "lab-runner-label";
+      node.replaceWith(label);
+      label.append(node);
+    }
+  }
+  const state = control.dataset.runnerAvailability || "neutral";
+  let visual = control.querySelector(":scope > .lab-runner-icon");
+  if (!visual) {
+    visual = document.createElement("span");
+    visual.className = "lab-runner-icon lab-header-visual";
+    visual.setAttribute("aria-hidden", "true");
+    control.prepend(visual);
+  }
+  if (visual.dataset.key !== state) {
+    visual.dataset.key = state;
+    visual.innerHTML = icon("terminal") + badge(state);
+  }
+  const nativeSummary = control.querySelector("#runner-summary");
+  if (nativeSummary) nativeSummary.hidden = true;
+  const description = {
+    ready: "ready",
+    busy: "busy",
+    neutral: "not initialised",
+    unavailable: "unavailable",
+  }[state];
+  const detail = control.dataset.runnerDetail || description;
+  const name = "Code runner: " + detail;
+  set(control, "aria-label", name);
+  set(control, "title", name);
+}
 
 /** Decorate existing controls; their handlers, storage and verified state stay native. */
 export function mountHeaderControls({ statusOnly = false } = {}) {
@@ -150,13 +202,7 @@ export function mountHeaderControls({ statusOnly = false } = {}) {
       visual.className = "lab-header-visual";
       visual.setAttribute("aria-hidden", "true");
       visual.dataset.key = visualKey;
-      visual.innerHTML =
-        icon(symbol) +
-        (state === "saved"
-          ? `<span class="lab-header-badge" data-badge="saved">${icon("check")}</span>`
-          : state === "update"
-            ? '<span class="lab-header-badge" data-badge="update"></span>'
-            : "");
+      visual.innerHTML = icon(symbol) + badge(state);
       control.append(visual);
     }
     let caption = control.querySelector(":scope > .lab-header-label");
@@ -181,30 +227,7 @@ export function mountHeaderControls({ statusOnly = false } = {}) {
     set(control, "aria-label", label);
     set(control, "title", description ? label + ": " + description : label);
   }
-  function decorateRunner() {
-    const control = header?.querySelector("#code-runner-open,#runner-open");
-    if (!control) return;
-    control.classList.add("lab-header-runner");
-    control.dataset.headerAction = "runner";
-    // Keep native status nodes and their references intact as the runtime changes state.
-    for (const node of [...control.childNodes]) {
-      if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) {
-        const label = document.createElement("span");
-        label.className = "lab-runner-label";
-        node.replaceWith(label);
-        label.append(node);
-      }
-    }
-    if (!control.querySelector(":scope > .lab-runner-icon")) {
-      const visual = document.createElement("span");
-      visual.className = "lab-runner-icon lab-header-visual";
-      visual.setAttribute("aria-hidden", "true");
-      visual.innerHTML = icon("terminal");
-      control.prepend(visual);
-    }
-  }
   function render() {
-    decorateRunner();
     decorate(
       theme,
       "theme",

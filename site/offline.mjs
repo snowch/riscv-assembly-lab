@@ -188,7 +188,13 @@ function render() {
     status = "Couldn’t verify the offline copy";
   // Keep the existing update/offline status slots for older pinned clients,
   // but expose one message under Course status in the current interface.
-  $("app-status-open").dataset.offlineState = transferring ? "busy" : (available || relevantPending || ready) ? "update" : downloaded && !(typeof checkingCopy !== "undefined" && checkingCopy) ? "saved" : "none";
+  $("app-status-open").dataset.offlineState = transferring || checkingCopy
+    ? "busy"
+    : unavailable && !downloaded && !otherCourseDownloaded
+      ? "unavailable"
+      : (available || relevantPending || ready)
+        ? "update"
+        : downloaded ? "saved" : "neutral";
   $("version-status").textContent = status;
   $("course-ready-icon").toggleAttribute(
     "hidden",

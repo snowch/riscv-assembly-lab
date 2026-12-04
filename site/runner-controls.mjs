@@ -1,4 +1,5 @@
 // Copyright © 2026 Christopher Snow
+import { decorateRunner } from "./header-controls.mjs";
 import { mountRuntimeRecovery } from "./runtime-recovery.mjs";
 import { saveReadingState } from "./experiment-state.mjs";
 const choices = [5, 15, 30, 60],
@@ -48,6 +49,12 @@ dialog.id = "code-runner-dialog";
 dialog.setAttribute("aria-labelledby", "runner-title");
 dialog.innerHTML = `<div class="status-heading"><h2 id="runner-title">Code runner</h2><button type="button" data-close>Close</button></div><p data-state role="status">Stopped</p><p>The assembler, C compiler and xv6 emulator use this device’s CPU and memory. Prepared tools make later runs faster. Each run starts a fresh machine.</p><label for="runner-idle">Stop after this long without a run</label><select id="runner-idle">${choices.map((n) => `<option value="${n}">${n} minutes</option>`).join("")}</select><p>Free memory keeps your code, predictions, results and saved projects. Browsers do not provide reliable per-runner CPU percentages or total memory measurements.</p><div class="status-actions"><button type="button" class="primary" data-start>Start runner</button><button type="button" data-stop hidden>Free memory</button></div>`;
 document.body.append(dialog);
+// Availability announcements are independent of execution progress, which
+// continues to be announced by the workbench and the open runner dialog.
+const announcement = document.createElement("div");
+announcement.className = "lab-header-status-announcement";
+announcement.setAttribute("role", "status");
+document.body.append(announcement);
 const intro = document.createElement("dialog");
 intro.id = "runner-intro";
 intro.setAttribute("aria-labelledby", "runner-intro-title");
@@ -71,8 +78,20 @@ export const runtimeRecovery = mountRuntimeRecovery({
 function render(state = { phase, ready, busy }) {
   const wasActive = ready || busy || phase === "Starting";
   ({ phase, ready, busy } = state);
-  summary.textContent = phase;
-  dialog.querySelector("[data-state]").textContent = phase;
+  if (summary.textContent !== phase) summary.textContent = phase;
+  const availability = phase === "Could not start" ? "unavailable"
+    : busy || phase === "Starting" ? "busy"
+      : ready ? "ready" : "neutral";
+  const detail = availability === "unavailable" ? "unavailable"
+    : availability === "busy" ? (!ready ? "initialising" : "busy")
+      : availability === "ready" ? "ready" : "not initialised";
+  button.dataset.runnerAvailability = availability;
+  button.dataset.runnerDetail = detail;
+  decorateRunner(button);
+  if (announcement.textContent !== "Code runner: " + detail)
+    announcement.textContent = "Code runner: " + detail;
+  const stateText = dialog.querySelector("[data-state]");
+  if (stateText.textContent !== phase) stateText.textContent = phase;
   dialog.querySelector("[data-start]").hidden = ready;
   dialog.querySelector("[data-start]").disabled = busy || phase === "Starting";
   dialog.querySelector("[data-stop]").hidden =
@@ -151,6 +170,8 @@ function connect() {
       );
     }
     requests.clear();
+    closeConnection(connection);
+    render({ phase: "Could not start", ready: false, busy: false });
     runtimeRecovery.open();
   };
   host.onerror = (event) => {
@@ -330,6 +351,7 @@ window.riscvRunner = {
 };
 
 // A light status connection can attach to tools kept by another lesson. It downloads no WASM.
+render();
 request("status").catch(() => {});
 
 intro.addEventListener("close", () =>

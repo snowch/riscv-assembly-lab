@@ -12,6 +12,12 @@ const fixtureRoute = "/lessons/hello-world/";
 const status = page => page.locator("#opening-check-status");
 const badge = page => page.locator("#state-badge");
 const output = page => page.locator("#console");
+const runner = page => page.locator("#code-runner-open");
+async function runnerAvailability(page, label, state) {
+  await expect(runner(page)).toHaveAccessibleName("Code runner: " + label);
+  await expect(runner(page).locator(".lab-header-badge")).toHaveAttribute("data-badge", state);
+  await expect(runner(page).locator("#runner-summary")).toBeHidden();
+}
 const draftKey = "riscv-assembly-lab:hello-world:explore:v2";
 const completionKey = "riscv-assembly-lab:complete:v1";
 test.use({storageState:{cookies:[],origins:[]},serviceWorkers:"block"});
@@ -21,6 +27,7 @@ async function run(page, stdout) {
   await expect(page.locator("#runner-intro")).toBeHidden();
   await expect(badge(page)).toHaveText("Finished",{timeout:60000});
   await expect(output(page)).toHaveJSProperty("textContent",stdout);
+  await runnerAvailability(page,"ready","ready");
 }
 async function completion(page) {
   return page.evaluate(key=>JSON.parse(localStorage.getItem(key)||"[]"),completionKey);
@@ -53,6 +60,7 @@ test("common output-only configuration runs the exact complete source, automatic
   await fillSource(page,".invalid_directive\n"+target);
   await page.locator("#run").click();
   await expect(badge(page)).toHaveText("Error",{timeout:60000});
+  await runnerAvailability(page,"ready","ready");
   await expect(page.locator("#diagnostic-lines")).toContainText(/hello\.s:1:.*invalid_directive/i);
   await expect(status(page)).toBeEmpty();
   await expect(output(page)).not.toHaveJSProperty("textContent","Assembly works!\n");
@@ -78,6 +86,7 @@ test("common output preparation edit retains newer draft and stale genuine resul
   try {
     await gate.requested;
     await expect(page.locator("#run-status")).toHaveText("Preparing to build and run…");
+    await runnerAvailability(page,"initialising","busy");
     await fillSource(page,newer);
   } finally { gate.release(); }
   await expect(badge(page)).toHaveText("Finished",{timeout:60000});
@@ -112,8 +121,10 @@ test("common output preparation stop retires the cancelled session and prevents 
   try {
     await gate.requested;
     await expect(page.locator("#run-status")).toHaveText("Preparing to build and run…");
+    await runnerAvailability(page,"initialising","busy");
     await page.locator("#stop").click();
     await expect(page.locator("#runner-summary")).toHaveText("Stopped");
+    await runnerAvailability(page,"not initialised","neutral");
   } finally { gate.release(); }
   await expect(badge(page)).toHaveText("Stopped");
   await expect(output(page)).not.toContainText("Assembly works!");
@@ -190,6 +201,7 @@ test("common output runtime acquisition failure preserves edit made during prepa
     await fillSource(page,newer);
   } finally {release.resolve();}
   await expect(page.locator("#runtime-recovery-dialog")).toBeVisible({timeout:60000});
+  await runnerAvailability(page,"unavailable","unavailable");
   await expect(page.locator("#source")).toHaveValue(newer);
   expect(await stored(page,draftKey)).toBe(newer);
   await expect(status(page)).toBeEmpty();
@@ -211,10 +223,14 @@ test("printing target text without normal termination does not complete the prac
   await fillSource(page,nonterminating);
   await page.locator("#run").click();
   await expect(output(page)).toHaveJSProperty("textContent","Assembly works!\n",{timeout:60000});
+  await runnerAvailability(page,"busy","busy");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(runner(page).locator(".lab-header-badge svg")).toHaveCSS("animation-name","none");
   await expect(status(page)).toBeEmpty();
   expect(await completion(page)).not.toContain("hello-world");
   await page.locator("#stop").click();
   await expect(badge(page)).toHaveText("Stopped");
+  await runnerAvailability(page,"ready","ready");
   await expect(status(page)).toBeEmpty();
   expect(await completion(page)).not.toContain("hello-world");
   await fillSource(page,target);
