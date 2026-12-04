@@ -4,7 +4,7 @@ import {readFile,readdir} from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
 import {setTheme} from "./theme-control.js";
-const basePath="/pico2/";
+const basePath="/pico2/trip-archive.html";
 const images=page=>page.locator(".pico-figure img");
 const names=await readdir(new URL("../../site/pico2/diagrams/",import.meta.url));
 function assertUf2(bytes){
@@ -57,14 +57,14 @@ test("illustrated Pico guide is responsive, readable and accessible in both them
     const link=page.getByRole("link",{name:"Mobile connection choices"});await link.focus();await link.press("Enter");await expect(page).toHaveURL(/#phone$/);
   });
 });
-test("all 13 local SVGs keep labels in bounds, nonoverlapping and readable against their surfaces",async({page},info)=>{
+test("all 15 local SVGs keep labels in bounds, nonoverlapping and readable against their surfaces",async({page},info)=>{
   test.skip(info.project.name!=="desktop","One vector file geometry check covers both projects.");
   test.setTimeout(90000);
   await servedRelease(async base=>{
     for(const theme of ["light","dark"]){
       await page.emulateMedia({colorScheme:theme});
       for(const name of names){
-        await page.goto(base+basePath+"diagrams/"+name);
+        await page.goto(base+"/pico2/diagrams/"+name);
         const result=await page.evaluate(()=>{
           const svg=document.documentElement,v=svg.viewBox.baseVal,labels=[...svg.querySelectorAll(":scope > text")],fail=[];
           const items=labels.map(e=>({text:e.textContent,box:e.getBBox(),fill:getComputedStyle(e).fill}));

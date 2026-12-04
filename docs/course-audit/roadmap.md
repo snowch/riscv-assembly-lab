@@ -256,3 +256,5 @@ legacy trip material retained pending independent disposition. See
 [final integration ledger](chapter13-final-integration.md). Exact full CI,
 independent UX/workflow/technical review, guarded merge and published
 smoke remain required; XIV and #129 separate.
+
+The 7402690662 instructional correction makes unit-specific host tasks visible before the editor, distinguishes unmodified example serial from edited current files, and makes /pico2/ the canonical optional setup with the original trip material archived. Ordinary 13.5 positive scope accepted; equivalent return-address repair remains required in 14.3. No broader legacy retirement or new board claim.

@@ -144,7 +144,7 @@ distances_end:
  <p>Check that QEMU prints the same line as the browser. QEMU’s virtual reset code hands off to the image at <code>0x80000000</code>. The program then waits in <code>park</code>. To quit QEMU, press Ctrl+A and then x. <a href="../../course/bare-metal.ld" download>Download the linker script</a>.</p>
  <h2>Run it on a Raspberry Pi Pico 2</h2>
  <p>Download the ready-to-run UF2 firmware and copy it to the Pico 2 in BOOTSEL mode. The starter firmware prints <code>Trip total: 42 km</code> over USB serial. If you want to try your own readings, edit the 32-bit RISC-V source and build a new UF2 in your browser using the guide.</p>
- <p><a href="../../pico2/">Open the Pico 2 guide</a></p>
+ <p><a href="../../pico2/trip-archive.html">Open the historical Pico 2 trip archive</a></p>
  </section>
 
   <details id="compiled-listing" class="explanation" hidden><summary>Inspect the real compiler output</summary><p>TinyCC builds the C locally. GNU objdump disassembles the resulting executable. This TinyCC build does not emit source-line mappings, so the page does not guess which C line produced each instruction.</p><div class="paired-listing"><div><h3>C used in this build</h3><pre id="compiled-source">Not compiled yet.</pre></div><div><h3>Machine instructions</h3><pre id="compiled-assembly">Not compiled yet.</pre></div></div></details>

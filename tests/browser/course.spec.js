@@ -390,7 +390,7 @@ test("the trip-computer lesson links QEMU instructions, the Pico guide and its U
   );
 
   await expect(transfer.locator('a[href$=".uf2"]')).toHaveCount(0);
-  await transfer.getByRole("link", { name: "Open the Pico 2 guide" }).click();
+  await transfer.getByRole("link", { name: "Open the historical Pico 2 trip archive" }).click();
   const saving = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download trip_computer.uf2" }).click();
   const firmware = await saving;
@@ -414,8 +414,8 @@ test("the trip-computer lesson links QEMU instructions, the Pico guide and its U
   );
 });
 
-test("the Pico 2 guide builds a UF2 from edited assembly in the browser", async ({ page }) => {
-  await page.goto("/pico2/");
+test("the historical Pico 2 trip archive builds a UF2 from edited assembly in the browser", async ({ page }) => {
+  await page.goto("/pico2/trip-archive.html");
   const source = page.getByLabel("Trip computer assembly");
   const build = page.getByRole("button", { name: "Build UF2" });
   const output = page.getByRole("link", { name: "Download your UF2" });

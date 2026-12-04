@@ -63,6 +63,18 @@ const hostTasks={
  "combined-events":"Compare conceptual event times 0,10000,50000,51000,150000us at gate50000 and100000; build the current complete project and compare recorded independent assembly operations, no physical timestamp claim.",
  "multicore-counter":"Try COUNT 0/1/5/1000, build the current complete project, and compare expected counts with the recorded independent scalar and linked firmware evidence."
 };
+// Compact first-use tasks approved in #114 review 7402690662.
+const firstTasks={
+ "board-led":"In main.c, change the final gpio_put value from 1 to 0. Build both versions; predict the LED state.",
+ "rv32-sum":"In main.c, change values to {5,-2,9}; predict the wrapping sum. Inspect sum32 in lab.S.",
+ "gpio-blink":"In main.c, change pulse(250) and board_delay(250) to 100. Keep the GP25 mask.",
+ "button-polling":"In lab.S, change li a0,20 before board_delay to 10. Compare the sample filter.",
+ "peripheral-call":"In main.c, change pulse(100) to 20. Inspect ra/s0 save/restore in lab.S.",
+ "timer-blink":"In main.c, change add_repeating_timer_ms(250,...) to 500. Predict the nominal interval.",
+ "button-irq":"Inspect on_button and foreground interrupt save/restore in main.c. Compare add_event boundary values.",
+ "combined-events":"In main.c, change the 50000 gate to 100000. Predict accepted events for the conceptual times below.",
+ "multicore-counter":"In main.c, change COUNT to 5 and predict the total."
+};
 export async function loadChapter13HostContent(){
  const workflow=await readJson("host-workflow.json");
  const units=[];
@@ -71,9 +83,9 @@ export async function loadChapter13HostContent(){
   if(spec.id!==id||spec.optional!==true)throw new Error("Expected optional authored unit "+id);
   const activity={
    id,unit:"13."+(index+1),title:spec.title,summary:spec.summary,
-   before:spec.before,
-   task:hostTasks[id]??spec.experiment.task,
-   hint:spec.experiment.hint,caseColumns:spec.caseColumns,cases:spec.cases,setup:spec.setup,
+   before:spec.before,firstTask:firstTasks[id],
+   task:id==="rv32-sum"?"For null,0 in your current main.c, replace the sum32 call arguments with 0,0 (sum32(0,0)); build and expect zero. Restore the original arguments for the other array cases. The separate CPU-only checker tests your current lab.S, not main.c.":hostTasks[id]??spec.experiment.task,
+   hint:id==="board-led"?"Expected steady on/off, not physical verification. The original qualified artifact is linked in Recorded qualification.":spec.experiment.hint,caseColumns:spec.caseColumns,cases:spec.cases,setup:spec.setup,
    project:await exactProject(spec.projects.starter,id,workflow),
    physicalEvidence:workflow.physicalEvidence,
    checkerStatus:id==="rv32-sum"?"Separate current ordinary host checker.":"Prior recorded independent qualification only; no current runtime/checker action in this adapter."
@@ -83,6 +95,7 @@ export async function loadChapter13HostContent(){
    activity.checker=await positiveChecker(workflow.ordinaryCheckers.sum);
    activity.decimalFollowUp={
     id:follow.id,title:follow.title,withinUnit:activity.unit,before:follow.before,
+    firstTask:"Inspect u32_decimal in lab.S; predict the digits and returned offset.",
     task:follow.experiment.task,
     hint:"Build/export the exact five current firmware files and compare the expected serial text, not a physical observation. No flash required. Check your current lab.S using the separate ordinary CPU-only checker.",
     caseColumns:follow.caseColumns,cases:follow.cases,

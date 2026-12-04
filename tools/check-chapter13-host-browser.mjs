@@ -59,7 +59,7 @@ try{
   await p.evaluate(()=>scrollTo(0,0));await p.waitForFunction(()=>scrollY===0);await geometry(p,"decimal-current-360-"+theme);
   await checkerDownload(p,"decimal",chapter.units[1].decimalFollowUp.checker);
   await id(p,"host-instructions-toggle").click();
-  const hist=p.locator('[data-host-activity="decimal-hundred"]');
+  const hist=p.locator('section[data-host-activity="decimal-hundred"]');
   assert.match(await hist.textContent(),/Recorded original ELF SHA-256/);
   assert.match(await hist.textContent(),/These are not outputs of current edits/);
   if(out)await p.screenshot({path:out+"/decimal-host-instructions-"+theme+".png"});
@@ -68,7 +68,7 @@ try{
  for(const [w,h] of [[360,800],[768,1024],[1024,900],[1440,1000]])for(const theme of ["light","dark"]){
   const [p,c]=await context(w,h,theme);await route(p);assert.equal(await p.locator("html").getAttribute("data-theme"),theme);
   await geometry(p,"sum-"+w+"-"+theme);await id(p,"host-instructions-toggle").click();assert.equal(await id(p,"host-build-instructions").getAttribute("open"),"");
-  assert.match(await p.locator('[data-host-activity="explore"]').textContent(),/bash build.sh.*build-fresh/s);
+  assert.match(await p.locator('section[data-host-activity="explore"]').textContent(),/bash build.sh.*build-fresh/s);
   const d=await download(p,starter);assert.deepEqual({...((await readProjectArchive(d.archive,starter)).files)},fields(starter));await c.close();
  }
  const [p,c]=await context(360,800,"dark");
@@ -96,7 +96,7 @@ try{
  await id(p,"restore").click();assert.equal(await id(p,"source").inputValue(),cMake);
  await id(p,"host-project-activity").selectOption("decimal-hundred");const decimal=lesson.projectDrafts["decimal-hundred"];
  assert.deepEqual(await api(p),decimal);await id(p,"host-instructions-toggle").click();
- assert.equal(await p.locator('[data-host-activity="decimal-hundred"]').isVisible(),true);
+ assert.equal(await p.locator('section[data-host-activity="decimal-hundred"]').isVisible(),true);
  assert.equal(await p.locator('[data-host-checker="decimal"]').isVisible(),true);
  assert.equal(await p.locator('[data-host-checker="sum"]').isVisible(),false);
  const dd=await download(p,decimal);assert.deepEqual({...((await readProjectArchive(dd.archive,decimal)).files)},fields(decimal));
@@ -113,7 +113,7 @@ try{
  const [o,oc]=await context(360,800,"dark");await o.goto(base+"/");await id(o,"app-status-open").click();await id(o,"download-update").click();
  await o.waitForFunction(()=>document.querySelector("#version-status").textContent.includes("Downloaded and ready"),null,{timeout:120000});await oc.setOffline(true);
  await route(o);await edit(o,edited);await id(o,"host-instructions-toggle").click();
- assert.match(await o.locator('[data-host-activity="explore"]').textContent(),/bash build.sh/);
+ assert.match(await o.locator('section[data-host-activity="explore"]').textContent(),/bash build.sh/);
  const offline=await download(o,starter);assert.equal((await readProjectArchive(offline.archive,starter)).files["main.c"],edited);
  await o.reload();await o.waitForFunction(()=>Boolean(window.riscvWorkbench));assert.equal(await id(o,"source").inputValue(),edited);
  console.log("OFFLINE ACTUAL DOWNLOAD / CURRENT EDIT / HOST INSTRUCTIONS / RELOAD PASS");await oc.close();

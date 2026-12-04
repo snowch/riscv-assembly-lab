@@ -66,3 +66,27 @@ test("shared source ZIP writer retains actual supplied edit",async()=>{
  const archive=projectArchive(edited);
  assert.deepEqual(await zipMembers(archive),filesOf(edited));
 });
+
+test("approved task-first copy, selected-example serial label and optional guide/ELF links",async()=>{
+ const root=new URL("../site/lessons/",import.meta.url);
+ for(const unit of chapter.units){
+  const html=await readFile(new URL(unit.id+"/index.html",root),"utf8");
+  assert.ok(unit.firstTask);
+  const brief=html.match(/<p class="host-brief"[^>]*>([\s\S]*?)<\/p>/);
+  assert.ok(brief);assert.ok(html.indexOf(brief[0])<html.indexOf('id="workbench"'));
+  assert.match(brief[1],/Host build only; no browser Run/);
+  assert.ok(brief[1].includes(unit.firstTask));
+  assert.match(html,/riscv32-pico-elf-readelf/);
+  assert.ok(html.includes("build-fresh/"+unit.project.host.artifacts[0]));
+  if(unit.id==="board-led"){
+   assert.match(html,/href="..\/..\/pico2\/#setup"/);
+   assert.doesNotMatch(html,/Reuse accepted #64 artifact/);
+  }
+  if(["button-polling","button-irq","combined-events"].includes(unit.id))assert.match(html,/href="..\/..\/pico2\/#button"/);
+  if(unit.id==="rv32-sum"){
+   assert.match(brief[1],/Inspect u32_decimal in lab.S; predict the digits and returned offset/);
+   assert.match(html,/sum32\(0,0\)/);
+   assert.equal([...html.matchAll(/Unmodified selected example — expected USB serial \(not physically observed\); for your edited source, calculate your own expected result./g)].length,8);
+  }
+ }
+});

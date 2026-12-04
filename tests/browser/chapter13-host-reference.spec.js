@@ -25,12 +25,22 @@ async function checker(p,key,c){
  const d=await pending;expect(d.suggestedFilename()).toBe(key+"-checker.zip");
  expect({...await readSourceZip(new Blob([await readFile(await d.path())]),{hostManifest:c.files.map(f=>f.name)})}).toEqual(files(c));
 }
+const serialLabel="Unmodified selected example — expected USB serial (not physically observed); for your edited source, calculate your own expected result.";
+async function exampleSerial(p,key,value){
+ const details=id(p,"host-build-instructions");if(!(await details.evaluate(el=>el.open)))await id(p,"host-instructions-toggle").click();
+ const block=p.locator('section[data-host-activity="'+key+'"]'),paragraph=block.locator("p").filter({hasText:serialLabel});
+ await expect(paragraph).toBeVisible();await expect(paragraph.locator("code")).toHaveText(value);
+}
+async function firstTask(p,copy){
+ await expect(p.locator(".host-brief span[data-host-activity]:not([hidden])")).toHaveText(copy);
+ await expect(p.locator(".host-brief")).toContainText("Host build only; no browser Run.");
+}
 test("canonical optional XIII journey: all nine genuine host source archives and no Run",async({page:p})=>{
  await p.goto("/");await p.locator("#course-contents > summary").click();await p.locator("#chapter-13 > summary").click();
  await p.locator('#chapter-13 a[href="./lessons/board-led/"]').click();
  for(const [i,u] of chapter.units.entries()){
   const selected=hostProjectLesson(u).projectDrafts.explore;
-  await expect(p).toHaveURL(new RegExp("/lessons/"+u.id+"/$"));await ready(p);
+  await expect(p).toHaveURL(new RegExp("/lessons/"+u.id+"/$"));await ready(p);await firstTask(p,u.firstTask);
   expect(await snapshot(p)).toEqual(selected);
   const g=await p.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();return {overflow:document.documentElement.scrollWidth-innerWidth,
    gap:r("#download").top-r("#source-editor").bottom,primary:r("#download").bottom,secondary:r("#host-instructions-toggle").bottom,height:innerHeight};});
@@ -49,21 +59,25 @@ test("host-only current edit, variant isolation, exact ZIP import/undo and separ
  await fillSource(p,edited);await source(p,"lab.S",starter.files[1].source);
  const changed=starter.files[1].source+"\n# ordinary comment\n";await fillSource(p,changed);
  const current=await snapshot(p),saved=await archive(p,starter);expect(saved.files).toEqual(files(current));
+ await exampleSerial(p,"explore","sum=0x00000006");
  await id(p,"restore").click();await expect(id(p,"source")).toHaveValue(starter.files[1].source);
  await id(p,"restore").click();await expect(id(p,"source")).toHaveValue(changed);
  await checker(p,"sum",sum.checker);
- await id(p,"host-project-activity").selectOption("decimal-hundred");const decimal=spec["decimal-hundred"];expect(await snapshot(p)).toEqual(decimal);
+ await id(p,"host-project-activity").selectOption("decimal-hundred");const decimal=spec["decimal-hundred"];expect(await snapshot(p)).toEqual(decimal);await firstTask(p,sum.decimalFollowUp.firstTask);
  await checker(p,"decimal",sum.decimalFollowUp.checker);
- await id(p,"host-instructions-toggle").click();
- await expect(p.locator('[data-host-activity="decimal-hundred"]')).toContainText("These are not outputs of current edits.");
- const foreign=await archive(p,decimal);await id(p,"host-project-activity").selectOption("explore");expect(await snapshot(p)).toEqual(current);
+ const decimalEdit=decimal.files[0].source.replace("{100}","{9}");await fillSource(p,decimalEdit);
+ await exampleSerial(p,"decimal-hundred","sum=100");expect((await archive(p,decimal)).files["main.c"]).toBe(decimalEdit);
+ await id(p,"restore").click();await expect(id(p,"source")).toHaveValue(decimal.files[0].source);
+ await exampleSerial(p,"decimal-hundred","sum=100");
+ await expect(p.locator('section[data-host-activity="decimal-hundred"]')).toContainText("These are not outputs of current edits.");
+ const foreign=await archive(p,decimal);await id(p,"host-project-activity").selectOption("explore");expect(await snapshot(p)).toEqual(current);await firstTask(p,sum.firstTask);await exampleSerial(p,"explore","sum=0x00000006");
  await source(p,"main.c",edited);await fillSource(p,edited+"\n/* ordinary edit */\n");const dirty=await snapshot(p);
  await id(p,"project-import-input").setInputFiles({name:"different.zip",mimeType:"application/zip",buffer:foreign.bytes});
  await expect(id(p,"project-import-status")).toContainText("selected host project");expect(await snapshot(p)).toEqual(dirty);
  await id(p,"project-import-input").setInputFiles({name:"invalid.zip",mimeType:"application/zip",buffer:Buffer.from("not a ZIP")});
  await expect(id(p,"project-import-status")).toContainText("at most 600 KB");expect(await snapshot(p)).toEqual(dirty);
  await id(p,"project-import-input").setInputFiles({name:"current.zip",mimeType:"application/zip",buffer:saved.bytes});
- await expect(id(p,"project-import-status")).toContainText("All project files imported");expect(await snapshot(p)).toEqual(current);
+ await expect(id(p,"project-import-status")).toContainText("All project files imported");expect(await snapshot(p)).toEqual(current);await exampleSerial(p,"explore","sum=0x00000006");
  await id(p,"restore").click();await expect(id(p,"source")).toHaveValue(dirty.files[0].source);
  await p.reload();await ready(p);await expect(id(p,"source")).toHaveValue(dirty.files[0].source);
 });
@@ -79,4 +93,27 @@ test("downloaded release host edit/instructions/current archive offline",async({
   expect((await archive(p,starter)).files["main.c"]).toBe(edited);
   await p.reload();await ready(p);await expect(id(p,"source")).toHaveValue(edited);
  }finally{await pack.close();}
+});
+
+test("canonical optional board setup links, actual host artifact names and safe wiring",async({page:p})=>{
+ for(const unit of ["board-led","button-polling","button-irq","combined-events"]){
+  await p.goto("/lessons/"+unit+"/");await ready(p);
+  const anchor=unit==="board-led"?"setup":"button";
+  if(unit==="board-led"){await id(p,"host-instructions-toggle").click();
+   await expect(p.locator('section[data-host-activity="explore"]')).toContainText('"$TOOLS/toolchain/bin/riscv32-pico-elf-readelf" -h -A "build-fresh/pico2_led.elf"');
+  }
+  await p.locator('a[href="../../pico2/#'+anchor+'"]').click();await expect(p).toHaveURL(new RegExp("/pico2/#"+anchor+"$"));
+  await expect(p.locator("h1")).toHaveText("Optional Pico 2 board setup");await expect(p.locator("#pico-build,#pico-source")).toHaveCount(0);
+  await expect(id(p,"build")).toContainText("pico2_led.elf and pico2_led.uf2");
+  await expect(id(p,"build")).toContainText("lab.elf and lab.uf2");
+  await expect(id(p,"button")).toContainText("disconnect the USB cable");
+  await expect(id(p,"button")).toContainText("physical pin 20");
+  await expect(id(p,"button")).toContainText("GND physical pin 18");
+  await expect.poll(()=>p.evaluate(()=>document.readyState==="complete"&&[...document.querySelectorAll(".pico-figure img")].every(i=>i.complete&&i.naturalWidth>0))).toBe(true);
+  await p.evaluate(()=>document.fonts.ready);
+  await expect.poll(()=>p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);
+ }
+ await p.getByRole("link",{name:"Historical trip-computer technical archive (optional)"}).click();
+ await expect(p).toHaveURL(/\/pico2\/trip-archive\.html$/);await expect(id(p,"pico-source")).toHaveCount(1);
+ // Archive only; do not execute its example here.
 });

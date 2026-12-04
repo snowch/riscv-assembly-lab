@@ -221,3 +221,5 @@ trip examples and technical provenance pending explicit equivalent
 objective disposition, no fault replay or unofficial target activation.
 Full exact current CI, independent integrated review, guarded merge,
 published smoke and #129 final reuse ledger remain mandatory.
+
+The Chapter XIII 7402690662 correction fixes task-first cues and selected-example (never current edited source) serial prediction, canonical optional board setup and exact pinned ELF host inspection. Retain historical trip technical archive separately. Ordinary positive 13.5 scope accepted; equivalent return-address repair objective remains mandatory in 14.3. No replay of archived diagnostic or physical claim.

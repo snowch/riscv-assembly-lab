@@ -949,7 +949,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
  <p>${inline(lesson.bootTransfer.qemuCheck)} <a href="../../course/bare-metal.ld" download>Download the linker script</a>.</p>
  <h2>Run it on a Raspberry Pi Pico 2</h2>
  <p>${inline(lesson.bootTransfer.board)}</p>
- <p><a href="../../pico2/">Open the Pico 2 guide</a></p>
+ <p><a href="../../pico2/trip-archive.html">Open the historical Pico 2 trip archive</a></p>
  </section>` : ""}
  ${lesson.c ? `<details id="lesson-c-intent" class="explanation"><summary>Compare the C intent</summary><p>The C expresses the starter’s intent. The assembly was written for this lesson.</p><div class="paired-listing"><div><h3>C intent</h3><pre>${escape(lesson.c)}</pre></div><div><h3>Starter assembly</h3><pre id="c-intent-assembly">${escape(lesson.starter)}</pre></div></div></details>` : ""}
  ${programResourcesMarkup(lesson)}
@@ -1206,7 +1206,7 @@ const picoBuilder = `<label for="pico-source">Trip computer assembly</label>
 <div class="pico-actions"><button class="primary" id="pico-build" disabled>Build UF2</button><button id="pico-restore" disabled>Restore starter</button><a id="pico-download" download="trip_computer.uf2" hidden>Download your UF2</a></div>
 <p id="pico-status" role="status"></p><pre id="pico-diagnostics" hidden></pre>
 <noscript><p>Enable JavaScript to build firmware in the browser.</p></noscript>`;
-const picoGuideBody = `<main id="main" class="workbench-guide pico-guide"><p><a class="guide-back" href="../lessons/boot-trip-computer/#boot-transfer">← Boot a bare-metal trip computer</a></p><article><div class="intro"><h1>${escape(picoGuide.title)}</h1><p>${inline(picoGuide.intro)}</p><p>For the optional current editable RISC-V projects, start <a href="../lessons/board-led/">Chapter XIII — Optional Pico 2</a>. This guide retains the earlier trip-computer example and original technical material.</p></div><nav class="guide-contents" aria-label="On this page">${picoGuide.sections.map(({ id, title }) => `<a href="#${escape(id)}">${escape(title)}</a>`).join("")}</nav>
+const picoGuideBody = `<main id="main" class="workbench-guide pico-guide"><p><a class="guide-back" href="../lessons/boot-trip-computer/#boot-transfer">← Boot a bare-metal trip computer</a></p><article><div class="intro"><h1>${escape(picoGuide.title)}</h1><p>${inline(picoGuide.intro)}</p><p>Historical technical archive, not a required Chapter XIII activity. For the current optional host projects and physical setup, <a href="./">open the canonical optional Pico 2 board setup guide</a>.</p></div><nav class="guide-contents" aria-label="On this page">${picoGuide.sections.map(({ id, title }) => `<a href="#${escape(id)}">${escape(title)}</a>`).join("")}</nav>
 ${picoGuide.sections.map((section) => `<section id="${escape(section.id)}"><h2>${escape(section.title)}</h2>
 ${paragraphs(section.paragraphs)}
 ${picoIllustrations(section.illustrations)}
@@ -1218,13 +1218,24 @@ ${paragraphs(section.after)}
 ${section.links ? `<ul>${section.links.map(({ href, label }) => `<li><a href="${escape(href)}">${escape(label)}</a></li>`).join("")}</ul>` : ""}</section>`).join("\n")}
 </article></main>`;
 await writeFile(
-  new URL("pico2/index.html", root),
+  new URL("pico2/trip-archive.html", root),
   document(picoGuide.title, picoGuideBody, {
     prefix: "../",
     script: "./build-page.js",
     styles: ["../course/guide.css", "./build.css", "./setup.css"],
   }),
 );
+
+const optionalPicoGuide=JSON.parse(await readFile(new URL("../content/guides/pico2-optional.json",import.meta.url),"utf8"));
+const optionalPicoGuideBody=`<main id="main" class="workbench-guide pico-guide"><p><a class="guide-back" href="../lessons/board-led/">← Chapter XIII — Optional Pico 2 projects</a></p><article><div class="intro"><h1>${escape(optionalPicoGuide.title)}</h1><p>${inline(optionalPicoGuide.intro)}</p></div><nav class="guide-contents" aria-label="On this page">${optionalPicoGuide.sections.map(({id,title})=>`<a href="#${escape(id)}">${escape(title)}</a>`).join("")}</nav>
+${optionalPicoGuide.sections.map(section=>`<section id="${escape(section.id)}"><h2>${escape(section.title)}</h2>
+${paragraphs(section.paragraphs)}
+${picoIllustrations(section.illustrations)}
+${section.links?`<ul>${section.links.map(({href,label})=>`<li><a href="${escape(href)}">${escape(label)}</a></li>`).join("")}</ul>`:""}</section>`).join("\n")}
+</article></main>`;
+await writeFile(new URL("pico2/index.html",root),document(optionalPicoGuide.title,optionalPicoGuideBody,{
+ prefix:"../",script:"../course/home.js",styles:["../course/guide.css","./setup.css"]
+}));
 
 // The independent app is generated from the same workbench markup as lessons.
 const { fromLesson, newProject, projectContext } =

@@ -31,9 +31,11 @@ function instructions(p,key,records){
  return '<section data-host-activity="'+e(key)+'"'+(key==="explore"?"":" hidden")+'><h3>'+e(p.id)+'</h3>'+
   '<p>'+e(p.host.prerequisites)+'</p><p>Download current source ZIP, unpack it in a new project directory and acquire the pinned tools only if not already available. Use paths without spaces.</p>'+
   code(p.host.setupCommands.join("\n"))+'<p>Build those current files in a fresh build directory:</p>'+code(p.host.buildCommand)+
-  '<p>Expected artifact names (not current browser artifacts): '+e(p.host.artifacts.join(", "))+'. A failure is not a valid artifact.</p>'+
+  '<p>Expected artifact names (not current browser artifacts): '+e(p.host.artifacts.join(", "))+'. A failure is not a valid artifact. Inspect the ELF produced by your current host build:</p>'+
+  code('"$TOOLS/toolchain/bin/riscv32-pico-elf-readelf" -h -A "build-fresh/'+p.host.artifacts[0]+'"')+
+  '<p>Check the ELF header says ELF32 and RISC-V; the architecture attributes describe the linked RISC-V image. The UF2 is a separate actual output of a successful host build, not a physical board observation.</p>'+
   '<p>After further local edits, hash and export the current source:</p>'+code(p.host.currentExportCommands.join("\n"))+
-  (p.expectedSerial?'<p>Expected USB serial (not physically observed): <code>'+e(p.expectedSerial)+'</code></p>':"")+
+  (p.expectedSerial?'<p>Unmodified selected example — expected USB serial (not physically observed); for your edited source, calculate your own expected result. <code>'+e(p.expectedSerial)+'</code></p>':"")+
   '<p>Historical pinned build record only: <a href="'+e(projectRef.link)+'">recorded artifact evidence</a> · <a href="https://github.com/snowch/riscv-assembly-lab/tree/'+e(sourceCommit)+'/content/chapter-13/'+e(p.id)+'">recorded source</a>. No current host or board result displayed.</p><p>Recorded original ELF SHA-256 <code>'+e(p.recordedArtifacts.elf)+'</code>; UF2 SHA-256 <code>'+e(p.recordedArtifacts.uf2)+'</code>. These are not outputs of current edits.</p></section>';
 }
 function checkerMarkup(c,type,record){
@@ -56,12 +58,15 @@ export function chapter13HostMarkup(unit,chapter,navigation,adjacent){
   '<p>For zero: index '+d.conceptualModel.zero.returnedIndex+', byte '+e(d.conceptualModel.zero.byte)+'.</p>'+table(d.caseColumns,d.cases)+'</details>':"";
  return '<div class="course-layout"><main id="main" class="host-project-reference">'+navigation+
   '<div class="intro"><h1>'+e(lesson.title)+'</h1></div>'+
-  '<p class="host-brief">This project builds on your computer with the pinned Pico SDK. Download the current files, then follow the host instructions. The browser does not build or run this firmware.</p>'+
+  '<p class="host-brief" aria-live="polite"><span data-host-activity="explore">'+e(unit.firstTask)+'</span>'+
+  (d?d.variants.map(v=>'<span data-host-activity="'+e(activityKey(v))+'" hidden>'+e(d.firstTask)+'</span>').join(""):"")+
+  ' <span>Host build only; no browser Run.</span></p>'+
   selector+workbenchMarkup(lesson,{identity:toolCopy.identity,feedback:toolCopy.lessonFeedback})+
   '<details id="host-build-instructions" class="host-section"><summary>Host build instructions</summary><p>'+e(chapter.scope)+'</p><p>Pinned '+e(chapter.pins.board)+' · SDK '+e(chapter.pins.sdk)+' ('+e(chapter.pins.sdkCommit)+') · GCC '+e(chapter.pins.gcc)+' · picotool '+e(chapter.pins.picotool)+' · CMake '+e(chapter.pins.cmake)+'.</p><p>Import expects the ZIP exported from this selected activity; the ZIP profile comment identifies it. Unpacking does not require that comment for a host build.</p>'+
   instructions(unit.project,"explore",records)+(d?d.variants.map(v=>instructions(v,activityKey(v),records)).join(""):"")+
   '<p><a href="./license-notices.zip" download>Download license notices</a> · '+e(chapter.licensing)+'</p></details>'+
   '<p class="host-physical"><strong>Not tested on a physical board.</strong> No board is required for the host build or separate arithmetic checker. A successful host build is not physical GPIO, USB, IRQ, timing or multicore evidence.</p>'+
+  (unit.id==="board-led"?'<p><a href="../../pico2/#setup">Optional board setup: Pico 2, USB and BOOTSEL illustrations</a>.</p>':["button-polling","button-irq","combined-events"].includes(unit.id)?'<p><a href="../../pico2/#button">Optional button wiring and board setup</a>: disconnect USB before GP15-to-GND wiring.</p>':'')+
   '<section><h2>Activity</h2>'+paragraphs(unit.before)+'<p>'+e(unit.task)+'</p><p>'+e(unit.hint)+'</p>'+table(unit.caseColumns,unit.cases)+'</section>'+
   decimal+(d?checkerMarkup(unit.checker,"sum",records.sumCpu)+checkerMarkup(d.checker,"decimal",records.decimalCpu):'<p>'+e(unit.checkerStatus)+' <a href="'+e(records.independentCpu.link)+'">Recorded independent CPU-only evidence</a> (not a current checker action).</p>')+
   (unit.setup?.safety?'<details class="host-section"><summary>Optional physical board scope and safety</summary><p>'+e(unit.setup.safety)+'</p></details>':'')+
