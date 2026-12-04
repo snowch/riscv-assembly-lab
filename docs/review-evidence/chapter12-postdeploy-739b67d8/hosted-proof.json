@@ -1,0 +1,83 @@
+{
+  "run": 47261681382,
+  "commit": "739b67d866e2ab32ce0f36c3e4f51cb6276d0ec7",
+  "packageLine": "2026-12-04T04:27:23.2022383Z Exact checked-out SHA 739b67d866e2ab32ce0f36c3e4f51cb6276d0ec7 release 6e3728180a7243d200de35c6820c8aa4e6c8788a2bb2bc0dfc343708c04a8caf package files 1025",
+  "deterministic": [
+    "2026-12-04T03:46:39.3477395Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29",
+    "2026-12-04T03:46:41.3601892Z Complete job name: Deterministic build and full browser inventory",
+    "2026-12-04T03:46:57.0098273Z Verified 58 pinned assets.",
+    "2026-12-04T03:46:57.8720644Z Verified reproducible xv6 boot checkpoint",
+    "2026-12-04T03:46:59.5971270Z Built 511 verified files, 64.9 MB.",
+    "2026-12-04T03:46:59.9254631Z Exact checked-out SHA 739b67d866e2ab32ce0f36c3e4f51cb6276d0ec7 release 6e3728180a7243d200de35c6820c8aa4e6c8788a2bb2bc0dfc343708c04a8caf package files 1025",
+    "2026-12-04T03:46:59.9361632Z \u001b[36;1mnpx playwright test --list --reporter=./tools/ci-browser-inventory-reporter.js\u001b[0m",
+    "2026-12-04T03:46:59.9391678Z   CI_BROWSER_INVENTORY: .ci/unsharded/browser.json"
+  ],
+  "jobs": [
+    {
+      "name": "Complete lesson and challenge corpus",
+      "id": 144802387485,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Node and native background protocol",
+      "id": 144802387671,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Deterministic build and full browser inventory",
+      "id": 144802387677,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Independent QEMU and reference checks",
+      "id": 144802387713,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Browser shard 2/4",
+      "id": 144802612928,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Browser shard 4/4",
+      "id": 144802612956,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Browser shard 3/4",
+      "id": 144802612957,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Browser shard 1/4",
+      "id": 144802612966,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "check",
+      "id": 144818603098,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "Package exact tested main release",
+      "id": 144818806018,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "deploy",
+      "id": 144819017870,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}

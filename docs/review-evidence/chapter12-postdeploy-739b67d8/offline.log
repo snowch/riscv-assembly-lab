@@ -1,0 +1,14 @@
+OFFLINE_INSTALL_ATTEMPT 1 Up to date. Downloaded and ready to use offline.
+OFFLINE_CANONICAL_NEXT boot-print 8a47b381183ed3bf3b36f3169c482923cf8f3203a821c70f72c7c4ca7e7a5804
+OFFLINE_CANONICAL_NEXT startup-storage 9d5f57b5c71a1030d27dfa9522286989a6d5a737cf936915d322b400a6ad4b4b
+OFFLINE_CANONICAL_NEXT linker-placement 969c5b7b96d8e972620362a268d56ec2bd6748d4223a12ff29dd24e6dae3cfdb
+OFFLINE_CANONICAL_NEXT mmio-poll ce8e49b051023dc02185854f3b56d88c9852b5df757da1214df9580773710b7f
+OFFLINE_CANONICAL_NEXT timer-compare 93a7d1ea7bb5f8c14f1861091498f0955090c7dc841bda15625d6766b1cef78e
+OFFLINE_CANONICAL_NEXT trap-save-restore 4f00bb498af0dadc604f2297d6c91da41b9b9be3460de41b118c0e34786bbae8
+OFFLINE_CANONICAL_NEXT uart-timer-counter 21dd7246c70e3b4f72e99d422f3071edbfdf9e249added9608bc4c7f14d90a9b
+ROUTE uart-timer-counter 21dd7246c70e3b4f72e99d422f3071edbfdf9e249added9608bc4c7f14d90a9b
+IDENTITY uart-timer-counter [{"name":"lesson.s","sha256":"fda277501510aa5a0b668f7d5c812b6329d09f7f30682c7380ab8a2bccdd46b3"},{"name":"lab.ld","sha256":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107"}] fedd6fbf7c110e4a2c37921cfcd4b6af7ccf368e536deb519fa6c6a16ec04473
+ACTUAL offline-fresh-count1 Actual IRQ entries 1 · s0 1 · s1 1 · s2 1 · Actual UART so far: 1 byte · "1" ["Selected COUNT 1 · DELTA 100000","Actual checkpoint s0 1 · s1 1 · s2 1 · SP 0x80001100","Actual handler entries 1","Actual handler entry PC 0x80000080 · s0 before increment 0","Actual result compare readback 0xffffffffffffffff","Actual UART at checkpoint: 1 byte · \"1\""]
+DOWNLOAD offline-fresh-count1 81eb3041d680410c9aa24177e751abc16a8b1eea3198aa60807ec3f289eab24c fedd6fbf7c110e4a2c37921cfcd4b6af7ccf368e536deb519fa6c6a16ec04473 2027 6632
+PARK offline-fresh-count1 Actual IRQ entries 1 · at result s0 1 · s1 1 · s2 1 · Final actual UART: 2 bytes · "1\n" Selected COUNT 1 · DELTA 100000Actual checkpoint s0 1 · s1 1 · s2 1 · SP 0x80001100Actual handler entries 1Actual handler entry PC 0x80000080 · s0 before increment 0Actual park compare readback 0xffffffffffffffffFinal actual UART: 2 bytes · "1\n"Actual park 0x00000000800000f4 · after 0x00000000800000f8No additional handler entry observed during bounded 1000-cycle park interval; not physical timing.
+OFFLINE_FRESH_PASS

@@ -1,0 +1,2 @@
+{"commit": "739b67d866e2ab32ce0f36c3e4f51cb6276d0ec7", "release": "6e3728180a7243d200de35c6820c8aa4e6c8788a2bb2bc0dfc343708c04a8caf", "payloads": 511, "catalogue": 131, "xi": ["boot-print", "startup-storage", "linker-placement", "mmio-poll", "timer-compare", "trap-save-restore", "uart-timer-counter"]}
+PUBLIC_XII_INTEGRITY_PASS 1022

@@ -1,0 +1,95 @@
+{
+  "commit": "739b67d866e2ab32ce0f36c3e4f51cb6276d0ec7",
+  "matches": [
+    {
+      "path": "site/course/catalog.json",
+      "blob": "33071f739322e44b71d31c8dc84d5831489723c2",
+      "sha256": "c82510e7d1e992051e513a36408d064bf5f94533f7fd1e7481ffe223a47db1e7",
+      "bytes": 38725
+    },
+    {
+      "path": "content/chapter-12/boot-print/lesson.s",
+      "blob": "9a306e9f25b699ff8a94ebfc91c9da87d5ed16d2",
+      "sha256": "8a47b381183ed3bf3b36f3169c482923cf8f3203a821c70f72c7c4ca7e7a5804",
+      "bytes": 414
+    },
+    {
+      "path": "content/chapter-12/linker-placement/lesson.s",
+      "blob": "739f3c90b08cf6c1d4621e0030173df5b127803a",
+      "sha256": "969c5b7b96d8e972620362a268d56ec2bd6748d4223a12ff29dd24e6dae3cfdb",
+      "bytes": 264
+    },
+    {
+      "path": "content/chapter-12/mmio-poll/lesson.s",
+      "blob": "4860e03c11ec9f9d5bc043f28467ae9553bf6b1d",
+      "sha256": "ce8e49b051023dc02185854f3b56d88c9852b5df757da1214df9580773710b7f",
+      "bytes": 289
+    },
+    {
+      "path": "content/chapter-12/startup-storage/lesson.s",
+      "blob": "a4dd3130331eecbeca01cc0c825754498ca2e26d",
+      "sha256": "9d5f57b5c71a1030d27dfa9522286989a6d5a737cf936915d322b400a6ad4b4b",
+      "bytes": 391
+    },
+    {
+      "path": "content/chapter-12/timer-compare/lesson.s",
+      "blob": "e2e8ec96e35211bb83bdbff6e90ea4c4d2f1f94a",
+      "sha256": "93a7d1ea7bb5f8c14f1861091498f0955090c7dc841bda15625d6766b1cef78e",
+      "bytes": 288
+    },
+    {
+      "path": "content/chapter-12/trap-save-restore/lesson.s",
+      "blob": "48323a27de23efc560f3cde8ead604aff540ab0c",
+      "sha256": "4f00bb498af0dadc604f2297d6c91da41b9b9be3460de41b118c0e34786bbae8",
+      "bytes": 747
+    },
+    {
+      "path": "content/chapter-12/uart-timer-counter/lesson.s",
+      "blob": "06f348d0601972f6fc475fc021cc0cae49de0b3f",
+      "sha256": "21dd7246c70e3b4f72e99d422f3071edbfdf9e249added9608bc4c7f14d90a9b",
+      "bytes": 1120
+    },
+    {
+      "path": "content/chapter-12/boot-print/lab.ld",
+      "blob": "25b2d48eb00a8fe048a9d39b826c6e2dba44f0aa",
+      "sha256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+      "bytes": 331
+    },
+    {
+      "path": "content/chapter-12/linker-placement/lab.ld",
+      "blob": "25b2d48eb00a8fe048a9d39b826c6e2dba44f0aa",
+      "sha256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+      "bytes": 331
+    },
+    {
+      "path": "content/chapter-12/mmio-poll/lab.ld",
+      "blob": "25b2d48eb00a8fe048a9d39b826c6e2dba44f0aa",
+      "sha256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+      "bytes": 331
+    },
+    {
+      "path": "content/chapter-12/startup-storage/lab.ld",
+      "blob": "25b2d48eb00a8fe048a9d39b826c6e2dba44f0aa",
+      "sha256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+      "bytes": 331
+    },
+    {
+      "path": "content/chapter-12/timer-compare/lab.ld",
+      "blob": "25b2d48eb00a8fe048a9d39b826c6e2dba44f0aa",
+      "sha256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+      "bytes": 331
+    },
+    {
+      "path": "content/chapter-12/trap-save-restore/lab.ld",
+      "blob": "25b2d48eb00a8fe048a9d39b826c6e2dba44f0aa",
+      "sha256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+      "bytes": 331
+    },
+    {
+      "path": "content/chapter-12/uart-timer-counter/lab.ld",
+      "blob": "25b2d48eb00a8fe048a9d39b826c6e2dba44f0aa",
+      "sha256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+      "bytes": 331
+    }
+  ]
+}

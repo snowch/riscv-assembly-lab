@@ -1,0 +1,1050 @@
+[
+  {
+    "id": "hello-world",
+    "title": "Run your first RISC-V program",
+    "summary": "Build a complete program, see its output and change its message.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.1"
+  },
+  {
+    "id": "meet-the-machine",
+    "title": "Meet the machine",
+    "summary": "Step through a complete program and see how each instruction changes the processor’s state.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.2"
+  },
+  {
+    "id": "source-to-machine",
+    "title": "From assembly source to machine instructions",
+    "summary": "Inspect the machine instructions produced by your assembly program.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.3"
+  },
+  {
+    "id": "program-structure",
+    "title": "How a complete program starts and finishes",
+    "summary": "Follow how the familiar program's data, entry point and instructions fit together.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.4"
+  },
+  {
+    "id": "add-inside-processor",
+    "title": "Add two numbers inside the processor",
+    "summary": "Connect an actual ADD instruction to its registers, machine encoding and a conceptual processor datapath.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.5"
+  },
+  {
+    "id": "focus-on-instructions",
+    "title": "Focus on instructions without hiding the program",
+    "summary": "Step through the same complete program with either source view.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.6"
+  },
+  {
+    "id": "write-your-own-program",
+    "title": "Write and debug your own program",
+    "summary": "Write a complete xv6 program and check its register result.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.7"
+  },
+  {
+    "id": "take-program-outside",
+    "title": "Take your program outside the lesson",
+    "summary": "Import your own complete program into Playground and run it independently.",
+    "module": "chapter-1",
+    "moduleTitle": "Chapter 1 — Meet the machine",
+    "unit": "1.8"
+  },
+  {
+    "id": "read-bits",
+    "title": "Read bits in binary and hexadecimal",
+    "summary": "Read one fixed-width bit pattern in three notations, then inspect real RV64 register values.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.1"
+  },
+  {
+    "id": "one-pattern-two-readings",
+    "title": "One pattern, two readings",
+    "summary": "Interpret the same bits as signed or unsigned and observe complement-plus-one in a complete RV64 program.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.2"
+  },
+  {
+    "id": "add-subtract",
+    "title": "Add, subtract and keep the bits that fit",
+    "summary": "Observe register and immediate arithmetic, the effect of writing to x0 and fixed-width results.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.3"
+  },
+  {
+    "id": "carry-overflow",
+    "title": "Detect carry and signed overflow without flags",
+    "summary": "Compute unsigned carry and signed-range overflow as ordinary register values.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.4"
+  },
+  {
+    "id": "word-results",
+    "title": "32-bit arithmetic in 64-bit registers",
+    "summary": "Compare W arithmetic with full-width arithmetic and observe sign extension.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.5"
+  },
+  {
+    "id": "change-selected-bits",
+    "title": "Change selected bits with masks",
+    "summary": "Keep, set, clear and toggle selected bits in a register.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.6"
+  },
+  {
+    "id": "shift-and-sign",
+    "title": "Shift left, shift right and preserve the sign",
+    "summary": "Observe discarded bits, zero-fill and sign-fill using real shift instructions.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.7"
+  },
+  {
+    "id": "compare-same-bits",
+    "title": "Compare the same bits as signed and unsigned",
+    "summary": "Compare actual signed and unsigned operands and ordinary 0/1 results.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.8"
+  },
+  {
+    "id": "branch-next-pc",
+    "title": "Branch to choose the next instruction",
+    "summary": "Compare operands, choose a path and observe the next program counter (PC).",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.9"
+  },
+  {
+    "id": "jump-next-pc",
+    "title": "Jump and choose the next instruction",
+    "summary": "Observe unconditional jumps, actual next PCs and optional link registers.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.10"
+  },
+  {
+    "id": "loop-sum",
+    "title": "Trace a loop that sums 1 through N",
+    "summary": "Follow the actual branch, counter and accumulator as a loop repeats and ends.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.11"
+  },
+  {
+    "id": "multiply-halves",
+    "title": "Multiply: low and high halves",
+    "summary": "Read the low 64 bits, compare three high halves and inspect the sign-extended word product.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.12"
+  },
+  {
+    "id": "divide-and-remainder",
+    "title": "Divide and find the remainder",
+    "summary": "Compare signed and unsigned quotient and remainder pairs, including word results and exceptional inputs.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.13"
+  },
+  {
+    "id": "decimal-digit-counter",
+    "title": "Write a decimal digit counter",
+    "summary": "Write and debug a complete program that counts decimal digits using unsigned division and a loop.",
+    "module": "chapter-2",
+    "moduleTitle": "Chapter 2 — Integer assembly",
+    "unit": "2.14"
+  },
+  {
+    "id": "read-add-bits",
+    "title": "Read an ADD instruction’s bits",
+    "summary": "Read real linked instruction bytes, decode the register fields, then step and observe the processor.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.1"
+  },
+  {
+    "id": "read-immediate-offsets",
+    "title": "Read I-format immediates and S-format offsets",
+    "summary": "Decode actual linked ADDI, LD and SD bytes; follow signed offsets to byte addresses and verify actual readbacks.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.2"
+  },
+  {
+    "id": "read-pc-relative-offsets",
+    "title": "Read B-format and J-format PC-relative offsets",
+    "summary": "Reconstruct signed branch and jump displacements from actual linked bytes; compare calculated targets and links with real execution.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.3"
+  },
+  {
+    "id": "read-upper-immediates",
+    "title": "Read U-format instructions: LUI and AUIPC",
+    "summary": "Read the actual 20-bit upper immediate, sign-extend it on RV64 and compare LUI and AUIPC against real destination changes.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.4"
+  },
+  {
+    "id": "pseudo-instructions-and-linking",
+    "title": "From pseudo-instruction to linked machine code",
+    "summary": "Inspect the actual object and linked instructions emitted for LI, LA and CALL, then step the real machine.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.5"
+  },
+  {
+    "id": "fetch-to-next-pc",
+    "title": "From instruction fetch to the next PC",
+    "summary": "Identify the instruction at the actual PC, predict its register and PC effects, and compare genuine ADD and branch steps.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.6"
+  },
+  {
+    "id": "single-cycle-datapath",
+    "title": "A single-cycle teaching datapath: select the path for ADD, LD and BEQ",
+    "summary": "Follow the operands, selected result and next PC through a conceptual single-cycle datapath, comparing real debugger observations.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.7"
+  },
+  {
+    "id": "multi-cycle-execution",
+    "title": "One instruction, several model clock periods",
+    "summary": "Compare one specific non-overlapped multi-cycle design with a single-cycle design, without confusing model periods with actual debugger steps.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.8"
+  },
+  {
+    "id": "independent-loop-decode",
+    "title": "Independently decode and trace a loop",
+    "summary": "Predict, decode and trace actual linked R/I/B/J instructions, repair a repeated-increment loop, and verify independent cases.",
+    "module": "chapter-3",
+    "moduleTitle": "Chapter 3 — Instruction encoding and processor",
+    "unit": "3.9"
+  },
+  {
+    "id": "addresses-and-values",
+    "title": "An address is not the value stored there",
+    "summary": "Compare the addresses of two data labels and the values loaded from those addresses.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.1"
+  },
+  {
+    "id": "load-store-eight-bytes",
+    "title": "Load and store eight bytes",
+    "summary": "Follow one real load and store at linked addresses.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.2"
+  },
+  {
+    "id": "memory-widths-and-endian",
+    "title": "Read and write bytes, halfwords, words and doublewords",
+    "summary": "Observe little-endian byte order, extension and affected-byte ranges.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.3"
+  },
+  {
+    "id": "alignment-and-target-behavior",
+    "title": "Natural alignment and actual target behavior",
+    "summary": "Distinguish alignment, bounds and execution-environment behavior.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.4"
+  },
+  {
+    "id": "array-indexing",
+    "title": "Array indexing, sum, minimum and maximum",
+    "summary": "Compute a signed sum and extrema while checking the element count before each load.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.5"
+  },
+  {
+    "id": "pointer-reversal",
+    "title": "Pointer traversal and in-place reversal",
+    "summary": "Reverse a bounded prefix using two pointers and observe both guards.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.6"
+  },
+  {
+    "id": "bounded-strings",
+    "title": "Bounded NUL string length and copy",
+    "summary": "Find a terminator within capacity before copying it and the bytes before it.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.7"
+  },
+  {
+    "id": "record-layout",
+    "title": "Record layout, padding and arrays of records",
+    "summary": "Read explicit field offsets and update only one record.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.8"
+  },
+  {
+    "id": "array-string-library",
+    "title": "Independent array and string routine library",
+    "summary": "Implement two leaf routines in a complete visible caller program.",
+    "module": "chapter-4",
+    "moduleTitle": "Chapter 4 — Memory",
+    "unit": "4.9"
+  },
+  {
+    "id": "leaf-call",
+    "title": "Call and return from a leaf function",
+    "summary": "Follow the actual program counter and return address through JAL and JALR.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.1"
+  },
+  {
+    "id": "argument-return-convention",
+    "title": "Agree on argument and return registers",
+    "summary": "Compare the integer calling convention and a callee-saved sentinel.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.2"
+  },
+  {
+    "id": "stack-frame",
+    "title": "Allocate a stack frame and save return bytes",
+    "summary": "Trace actual nested calls, stack allocation and return-address preservation.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.3"
+  },
+  {
+    "id": "nested-call-repair",
+    "title": "Repair a nested call",
+    "summary": "Repair a missing saved return address and verify actual independent callers.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.4"
+  },
+  {
+    "id": "stack-arguments-recursion",
+    "title": "Stack arguments and bounded recursion",
+    "summary": "Follow the ninth integer argument and actual recursively allocated stack frames.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.5"
+  },
+  {
+    "id": "c-assembly-interoperability",
+    "title": "Call assembly from C, and C from assembly",
+    "summary": "Build two complete multi-file projects and observe the actual integer ABI.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.6"
+  },
+  {
+    "id": "aggregate-layout-abi",
+    "title": "Aggregate layout and ABI",
+    "summary": "Inspect actual compiler layout and by-value aggregate calling convention.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.7"
+  },
+  {
+    "id": "stats-library",
+    "title": "Independent min/max/sum library",
+    "summary": "Implement a leaf routine in a separate explicit object and verify ABI and actual bounded memory outputs.",
+    "module": "chapter-5",
+    "moduleTitle": "Chapter 5 — Calls, stack and ABI",
+    "unit": "5.8"
+  },
+  {
+    "id": "directives-sections-symbols",
+    "title": "Directives, sections and symbols in two files",
+    "summary": "Assemble two complete source files, link them and inspect actual symbols and bytes.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.1"
+  },
+  {
+    "id": "object-unresolved-symbols",
+    "title": "Object files and unresolved symbols",
+    "summary": "Observe an actual unresolved symbol in an object and a real linker error.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.2"
+  },
+  {
+    "id": "pc-relative-relocations",
+    "title": "Relocations and PC-relative addresses",
+    "summary": "Read real high/low relocations then decode and execute the linked pair.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.3"
+  },
+  {
+    "id": "linker-relaxation",
+    "title": "Linker relaxation",
+    "summary": "Compare two real executable forms with identical source and explicit link options.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.4"
+  },
+  {
+    "id": "elf-headers-segments",
+    "title": "ELF headers, sections versus load segments, and entry",
+    "summary": "Inspect genuine executable header, section ranges, PT_LOAD rows and loaded storage.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.5"
+  },
+  {
+    "id": "linker-scripts-placement",
+    "title": "Linker scripts and memory placement",
+    "summary": "Link an explicit script, inspect load addresses and observe actual relocated data pointers.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.6"
+  },
+  {
+    "id": "mixed-project-repair",
+    "title": "Mixed C/assembly multi-object repair",
+    "summary": "Separate link-time symbol failure from a successful build with wrong result.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.7"
+  },
+  {
+    "id": "rebuild-exported-source",
+    "title": "Rebuild exported source and inspect with GNU tools",
+    "summary": "Reproduce exact files/options, inspect real objects and compare behavior across qualified environments.",
+    "module": "chapter-6",
+    "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
+    "unit": "6.8"
+  },
+  {
+    "id": "clock-latency-throughput",
+    "title": "Clock, latency, throughput and CPI",
+    "summary": "Compare instruction count with a transparent assumed timing calculation.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.1"
+  },
+  {
+    "id": "five-stage-pipeline",
+    "title": "Five-stage pipeline",
+    "summary": "Overlap independent instructions in a five-stage model.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.2"
+  },
+  {
+    "id": "data-hazards-forwarding",
+    "title": "Data hazards, forwarding and stalls",
+    "summary": "Compare a load-use dependency with and without forwarding.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.3"
+  },
+  {
+    "id": "control-hazards-flush",
+    "title": "Control hazards and flush",
+    "summary": "Distinguish a real branch trace from speculative wrong-path model slots.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.4"
+  },
+  {
+    "id": "branch-prediction-model",
+    "title": "Branch prediction model",
+    "summary": "Step one-bit and two-bit predictors through a bounded outcome string.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.5"
+  },
+  {
+    "id": "memory-hierarchy-locality",
+    "title": "Memory hierarchy, cache lines and locality",
+    "summary": "Track nearby addresses and reuse in an initially empty unlimited line model.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.6"
+  },
+  {
+    "id": "cache-mapping-lru",
+    "title": "Direct-mapped and set-associative cache",
+    "summary": "Compare actual deterministic mapping conflicts in a conceptual LRU model.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.7"
+  },
+  {
+    "id": "cache-write-policies",
+    "title": "Writes, allocation and eviction",
+    "summary": "Compare fills and memory-write transactions for three explicit cache policies.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.8"
+  },
+  {
+    "id": "sequential-strided-arrays",
+    "title": "Sequential versus strided arrays",
+    "summary": "Compare genuine access traces and separate normalized cache predictions.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.9"
+  },
+  {
+    "id": "superscalar-renaming-ooo",
+    "title": "Superscalar, renaming and out-of-order",
+    "summary": "Compare actual functional arithmetic with a separate oldest-ready issue model.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.10"
+  },
+  {
+    "id": "integrated-performance-comparison",
+    "title": "Integrated independent trace and performance comparison",
+    "summary": "Repair the complete array source; compare actual trace and explicitly additive model estimates.",
+    "module": "chapter-7",
+    "moduleTitle": "Chapter 7 — Processor performance",
+    "unit": "7.11"
+  },
+  {
+    "id": "read-binary32",
+    "title": "Read binary32",
+    "summary": "Decode exact binary32 fields and signed special values.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.1"
+  },
+  {
+    "id": "precision-binary64-rounding",
+    "title": "Precision, binary64 and rounding",
+    "summary": "Compare representable neighbors and exact midpoint rounding.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.2"
+  },
+  {
+    "id": "fp-load-store",
+    "title": "Real loads/stores and floating registers",
+    "summary": "FLW/FLD load bits; FSW/FSD store them.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.3"
+  },
+  {
+    "id": "fp-arithmetic-rounding",
+    "title": "Execute arithmetic, compare, convert, round",
+    "summary": "Compare real FP results and flags.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.4"
+  },
+  {
+    "id": "hard-float-call",
+    "title": "Hard-float calls and context",
+    "summary": "Observe fa0 return and fs0 preservation.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.5"
+  },
+  {
+    "id": "numerical-calibration",
+    "title": "Independent numerical calibration",
+    "summary": "Compute y=m×x+b and compare raw results.",
+    "module": "chapter-8",
+    "moduleTitle": "Chapter 8 — Floating-point arithmetic",
+    "unit": "8.6"
+  },
+  {
+    "id": "compressed-mixed-width",
+    "title": "Mixed-width compressed instructions",
+    "summary": "Follow actual mixed-length PC and instruction boundaries.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.1"
+  },
+  {
+    "id": "zbb-bit-operations",
+    "title": "Selected Zbb bit operations",
+    "summary": "Compare actual population/zero counts and rotate.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.2"
+  },
+  {
+    "id": "vector-length",
+    "title": "Vector length, SEW and LMUL",
+    "summary": "Observe actual returned active length and raw vector CSR.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.3"
+  },
+  {
+    "id": "vector-load-add-store",
+    "title": "Vector loads, arithmetic and stores",
+    "summary": "Observe actual active-element memory result and guards.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.4"
+  },
+  {
+    "id": "vector-mask-strip-mining",
+    "title": "Masks, tails and strip-mining",
+    "summary": "Advance by actual returned vl, masked negative-element updates and real guard.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.5"
+  },
+  {
+    "id": "scalar-vector-add",
+    "title": "Scalar and vector array addition independent project",
+    "summary": "Repair the vector loop, compare actual equal outputs and guard under scoped targets.",
+    "module": "chapter-9",
+    "moduleTitle": "Chapter 9 — ISA extensions",
+    "unit": "9.6"
+  },
+  {
+    "id": "two-harts-shared-word",
+    "title": "10.1 — Two harts, one shared word",
+    "summary": "Compare an intentionally synchronized lost-update case with a conceptual event model.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.1"
+  },
+  {
+    "id": "reservation-retry",
+    "title": "10.2 — Reservation and retry",
+    "summary": "Trace actual LR/SC reservation/status and retry under contention.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.2"
+  },
+  {
+    "id": "atomic-add",
+    "title": "10.3 — Atomic add",
+    "summary": "Compare actual indivisible AMOADD and returned old value.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.3"
+  },
+  {
+    "id": "lock-acquire-release",
+    "title": "10.4 — Lock acquire/release",
+    "summary": "Observe real lock acquisition/release and protected shared increments.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.4"
+  },
+  {
+    "id": "rvwmo-message-passing",
+    "title": "10.5 — RVWMO and message passing",
+    "summary": "Compare possible observations in a stated simplified weak-order model.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.5"
+  },
+  {
+    "id": "coherence-consistency",
+    "title": "10.6 — Coherence versus consistency",
+    "summary": "Distinguish a per-address coherent order from cross-address visibility.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.6"
+  },
+  {
+    "id": "fence-i-local",
+    "title": "10.7 — Instruction fetch and FENCE.I",
+    "summary": "Observe two statically linked functions and local instruction-fetch synchronization; no instruction memory is modified.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.7"
+  },
+  {
+    "id": "shared-counter-repair",
+    "title": "10.8 — Independent shared counter repair",
+    "summary": "Repair a deterministic lost-update draft with real qualified atomic or LR/SC code.",
+    "module": "chapter-10",
+    "moduleTitle": "Chapter 10 — Harts and atomics",
+    "unit": "10.8"
+  },
+  {
+    "id": "privilege-csr",
+    "title": "11.1 — Privilege levels and CSRs",
+    "summary": "The actual user arithmetic is an ordinary instruction, not a CSR or privilege reading.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.1"
+  },
+  {
+    "id": "elf-load-stack",
+    "title": "11.2 — Real ELF load and initial stack",
+    "summary": "Inspect actual entry register/stack values and linked marker.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.2"
+  },
+  {
+    "id": "ecall-write",
+    "title": "11.3 — ECALL into xv6 and return",
+    "summary": "Observe actual user write arguments, returned count and stdout; intermediate kernel trace unavailable.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.3"
+  },
+  {
+    "id": "exceptions-interrupts",
+    "title": "11.4 — Exceptions and interrupts",
+    "summary": "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.4"
+  },
+  {
+    "id": "timer-context-switch",
+    "title": "11.5 — Timer and context switch",
+    "summary": "Observe ordinary named user checkpoints and current registers; timer and scheduler trace unavailable.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.5"
+  },
+  {
+    "id": "sv39-page-walk",
+    "title": "11.6 — Sv39 address fields and page walk",
+    "summary": "Compute a clearly conceptual translation from three indices and byte offset.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.6"
+  },
+  {
+    "id": "guard-page-fault",
+    "title": "11.7 — Page permissions and protected boundaries",
+    "summary": "This complete ordinary array source is reused from Chapter IV. The actual final a3/a4 registers are the starter's last selected element address and value; they are not a mapped page or PTE.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.7"
+  },
+  {
+    "id": "tlb-sfence",
+    "title": "11.8 — TLB and SFENCE.VMA",
+    "summary": "Step a separate deterministic illustrative translation cache.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.8"
+  },
+  {
+    "id": "ascii-uppercase",
+    "title": "11.9 — Independent output utility — ASCII uppercase",
+    "summary": "Implement and verify exact byte processing and real xv6 output result.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.9"
+  },
+  {
+    "id": "boot-print",
+    "title": "12.1 — Boot and print",
+    "summary": "An OS normally sets up a process and provides services. This program writes directly to a UART without an OS. Here the browser loads the ELF and starts at its entry; on the QEMU virt reference, a boot ROM transfers control to that entry. The entry is not the CPU’s reset address.",
+    "module": "chapter-12",
+    "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
+    "unit": "12.1"
+  },
+  {
+    "id": "startup-storage",
+    "title": "12.2 — Startup: stack, initialized data and zeroed storage",
+    "summary": "QEMU ELF loader may already initialize or zero segments. This explicit example copies a distinct source image into RAM and zeros storage; it is not evidence that the boot ROM or loader failed.",
+    "module": "chapter-12",
+    "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
+    "unit": "12.2"
+  },
+  {
+    "id": "linker-placement",
+    "title": "12.3 — Linker placement",
+    "summary": "A linker places sections, defines addresses and produces the actual ELF entry and load segments.",
+    "module": "chapter-12",
+    "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
+    "unit": "12.3"
+  },
+  {
+    "id": "mmio-poll",
+    "title": "12.4 — MMIO and polling",
+    "summary": "Memory-mapped device registers have device semantics rather than ordinary RAM semantics. UART register offset 5 is the line status; mask 0x20 tests transmit holding register empty.",
+    "module": "chapter-12",
+    "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
+    "unit": "12.4"
+  },
+  {
+    "id": "timer-compare",
+    "title": "12.5 — Timer compare (polling, no interrupt yet)",
+    "summary": "Sample mtime, set mtimecmp, and poll until sampled ticks reach the target. Timer pending does not mean the CPU takes an interrupt; the individual/global enables are not set.",
+    "module": "chapter-12",
+    "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
+    "unit": "12.5"
+  },
+  {
+    "id": "trap-save-restore",
+    "title": "12.6 — Trap setup and save/restore",
+    "summary": "Configure mtvec, timer compare and individual/global machine interrupt enables explicitly. The timer handler disarms its source and saves/restores scratch registers.",
+    "module": "chapter-12",
+    "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
+    "unit": "12.6"
+  },
+  {
+    "id": "uart-timer-counter",
+    "title": "12.7 — Independent UART timer event counter",
+    "summary": "The handler counts actual timer interrupts; main catches up printing each count. The handler modifies shared s0, restores scratch registers, does not touch ra or a0, and acknowledges by reprogramming compare or disarming.",
+    "module": "chapter-12",
+    "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
+    "unit": "12.7"
+  },
+  {
+    "id": "addition-wraps",
+    "title": "Keep the bits that fit",
+    "summary": "Observe a sum that exceeds a 64-bit register’s unsigned range.",
+    "module": "arithmetic",
+    "moduleTitle": "Arithmetic and range",
+    "legacy": true
+  },
+  {
+    "id": "carry-without-flags",
+    "title": "Check unsigned carry explicitly",
+    "summary": "Compare the wrapped sum with an original input to detect unsigned overflow.",
+    "module": "arithmetic",
+    "moduleTitle": "Arithmetic and range",
+    "legacy": true
+  },
+  {
+    "id": "signed-overflow",
+    "title": "Check the signed range",
+    "summary": "Detect when a wrapped addition disagrees with the expected signed direction.",
+    "module": "arithmetic",
+    "moduleTitle": "Arithmetic and range",
+    "legacy": true
+  },
+  {
+    "id": "elapsed-time",
+    "title": "Measure ticks across a wrap",
+    "summary": "Use unsigned subtraction when a counter crosses its fixed-width boundary.",
+    "module": "arithmetic",
+    "moduleTitle": "Arithmetic and range",
+    "legacy": true
+  },
+  {
+    "id": "bit-masks",
+    "title": "Keep selected warning bits",
+    "summary": "Use AND to retain only the positions selected by a mask.",
+    "module": "logic",
+    "moduleTitle": "Bits, shifts and masks",
+    "legacy": true
+  },
+  {
+    "id": "set-clear-toggle",
+    "title": "Set, clear and toggle warnings",
+    "summary": "Change selected positions while preserving every unrelated bit.",
+    "module": "logic",
+    "moduleTitle": "Bits, shifts and masks",
+    "legacy": true
+  },
+  {
+    "id": "logical-shifts",
+    "title": "Move and replace a field",
+    "summary": "Use logical shifts and masks to place a group of bits.",
+    "module": "logic",
+    "moduleTitle": "Bits, shifts and masks",
+    "legacy": true
+  },
+  {
+    "id": "arithmetic-shifts",
+    "title": "Shift a signed reading right",
+    "summary": "Compare zero filling with copying the sign bit.",
+    "module": "logic",
+    "moduleTitle": "Bits, shifts and masks",
+    "legacy": true
+  },
+  {
+    "id": "compare-values",
+    "title": "Turn a comparison into a value",
+    "summary": "Use a signed comparison to produce a zero-or-one result.",
+    "module": "branches",
+    "moduleTitle": "Comparisons and branches",
+    "legacy": true
+  },
+  {
+    "id": "signed-unsigned-comparison",
+    "title": "Compare the same bits two ways",
+    "summary": "Choose signed or unsigned comparison without changing the input bits.",
+    "module": "branches",
+    "moduleTitle": "Comparisons and branches",
+    "legacy": true
+  },
+  {
+    "id": "branch-paths",
+    "title": "Choose which instructions run",
+    "summary": "Use a label and a conditional branch to select a warning path.",
+    "module": "branches",
+    "moduleTitle": "Comparisons and branches",
+    "legacy": true
+  },
+  {
+    "id": "choosing-maximum",
+    "title": "Keep the larger input",
+    "summary": "Use two paths to copy the selected input into a result register.",
+    "module": "branches",
+    "moduleTitle": "Comparisons and branches",
+    "legacy": true
+  },
+  {
+    "id": "counting-up",
+    "title": "Count upwards through repeated work",
+    "summary": "Build a loop from an entry test, a body and a backward jump.",
+    "module": "loops",
+    "moduleTitle": "Loops",
+    "legacy": true
+  },
+  {
+    "id": "counting-down",
+    "title": "Count down to zero",
+    "summary": "Reduce a remaining-work count after each operation.",
+    "module": "loops",
+    "moduleTitle": "Loops",
+    "legacy": true
+  },
+  {
+    "id": "test-before-body",
+    "title": "Choose when the first test happens",
+    "summary": "Compare a loop that can skip its body with one that always enters once.",
+    "module": "loops",
+    "moduleTitle": "Loops",
+    "legacy": true
+  },
+  {
+    "id": "products",
+    "title": "Keep the product bits you need",
+    "summary": "Multiply a pulse count by its scale and inspect the low 64 bits that survive.",
+    "module": "multiply",
+    "moduleTitle": "Products and division",
+    "legacy": true
+  },
+  {
+    "id": "high-products",
+    "title": "Read both halves of a product",
+    "summary": "Use the signed or unsigned high-product instruction when a low half is not enough.",
+    "module": "multiply",
+    "moduleTitle": "Products and division",
+    "legacy": true
+  },
+  {
+    "id": "division-remainders",
+    "title": "Keep the quotient and the remainder",
+    "summary": "Choose signed or unsigned division and inspect the remainder left by the same operation.",
+    "module": "multiply",
+    "moduleTitle": "Products and division",
+    "legacy": true
+  },
+  {
+    "id": "safe-scaling",
+    "title": "Scale before dividing",
+    "summary": "Calculate a consumption figure without discarding its fractional contribution or overflowing a narrow intermediate.",
+    "module": "multiply",
+    "moduleTitle": "Products and division",
+    "legacy": true
+  },
+  {
+    "id": "debug-loop-boundary",
+    "title": "Stop before the extra iteration",
+    "summary": "Use a breakpoint to find a loop that includes one reading beyond its count.",
+    "module": "debugging",
+    "moduleTitle": "Debugging working code",
+    "legacy": true
+  },
+  {
+    "id": "debug-return-address",
+    "title": "Follow the saved return address",
+    "summary": "Inspect a helper’s stack slot and find why a nested call can return to the wrong instruction.",
+    "module": "debugging",
+    "moduleTitle": "Debugging working code",
+    "legacy": true
+  },
+  {
+    "id": "c-loops",
+    "title": "Compile a counted loop",
+    "summary": "Connect a C loop’s test, body and update to a returned total.",
+    "module": "c",
+    "moduleTitle": "C and real instructions",
+    "legacy": true
+  },
+  {
+    "id": "checked-addition",
+    "title": "Check a sum before using it",
+    "summary": "Turn a defined unsigned carry check into a saturating C addition.",
+    "module": "c-edges",
+    "moduleTitle": "C at the boundaries",
+    "legacy": true
+  },
+  {
+    "id": "complete-assembly-program",
+    "title": "Write and run a complete assembly program",
+    "summary": "Define the entry point, store your own data, call a helper, write to the console and exit.",
+    "module": "xv6",
+    "moduleTitle": "Working programs in xv6",
+    "legacy": true
+  },
+  {
+    "id": "trip-computer",
+    "title": "Build a checked trip calculation",
+    "summary": "Combine bounded records, status masks, a loop and a helper call in one executed program.",
+    "module": "xv6",
+    "moduleTitle": "Working programs in xv6",
+    "legacy": true
+  },
+  {
+    "id": "boot-trip-computer",
+    "title": "Boot a bare-metal trip computer",
+    "summary": "Boot your own assembly image in the browser, then run the same ELF on QEMU’s RISC-V virtual board.",
+    "module": "bare-metal",
+    "moduleTitle": "Bare-metal boot",
+    "legacy": true
+  },
+  {
+    "id": "twos-complement",
+    "title": "Derive fixed-width negation",
+    "summary": "Use complement and addition to negate a 64-bit bit pattern.",
+    "module": "appendices",
+    "moduleTitle": "Further readings",
+    "legacy": true
+  },
+  {
+    "id": "riscv-and-arm",
+    "title": "Moving from RISC-V to Arm",
+    "summary": "Translate a function’s register roles and width, then run its Arm version in the other lab.",
+    "module": "appendices",
+    "moduleTitle": "Further readings",
+    "legacy": true
+  }
+]
