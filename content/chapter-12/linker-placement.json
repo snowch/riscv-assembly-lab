@@ -8,12 +8,12 @@
     "A change in alignment may not change a symbol already aligned. Distinguish relative RAM ranges, actual file/memory sizes and conceptual load versus run addresses."
   ],
   "experiment": {
-    "task": "Insert . = ALIGN(64); within .data before inputs and independently within .bss. Try 8/32/64/256 and marker 0/-1. Set LENGTH=16 for real link error and restore.",
-    "hint": "Inspect actual PT_LOAD flags, nonoverlap, section/symbol addresses modulo alignment and file/memory sizes."
+    "task": "Change marker to 0 or −1. In lab.ld insert . = ALIGN(8/32/64/256); (one value) before inputs in .data or .bss, or the same value in both. Other edits are build-only. Stop at the held result.",
+    "hint": "Actual ELF declarations and named allocated entry/result words are separate. Alignment may not change an already-aligned symbol; section and segment sizes are actual linked artifacts."
   },
   "kind": "program",
   "language": "asm",
-  "foldSource": true,
+  "foldSource": false,
   "observe": [
     "t0",
     "t1",
@@ -21,8 +21,8 @@
     "t3"
   ],
   "result": "t3",
-  "firstRun": "Inspect actual linked sections and loaded data; actual memory only on qualified target.",
-  "firstObservation": "Expected t0=marker, t1=scratch, t2=t3=marker value.",
+  "firstRun": "Run the supported marker and alignment edits only. Other edits are build-only. Result held; Stop ends it.",
+  "firstObservation": "Compare actual current linked observations with the ordinary starter expectation.",
   "projects": {
     "starter": {
       "folder": "linker-placement",
@@ -46,10 +46,10 @@
         "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
         "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
       },
-      "gate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit."
+      "gate": "Scoped browser bare-metal target ordinary reference under accepted 12.1 composition; exact independent integrated chapter acceptance and publication remain required. The separate external QEMU record is historical; park is not OS exit or physical timing."
     }
   },
-  "integrationGate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit.",
+  "integrationGate": "Scoped browser bare-metal target ordinary reference under accepted 12.1 composition; exact independent integrated chapter acceptance and publication remain required.",
   "cases": [
     [
       8,

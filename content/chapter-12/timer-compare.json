@@ -8,20 +8,20 @@
     "Use actual platform timebase only after verified DTB; no exact wall time or guaranteed read count."
   ],
   "experiment": {
-    "task": "Set DELTA to 0/100/10000/100000, observe actual compare readback and current ticks; continue from checkpoint to disarm.",
-    "hint": "Bounded no wrap; reject impossible values honestly; measure debugger time policy."
+    "task": "Choose one supported DELTA; compare current s0/s1/s2 and fixed compare readback, then Continue for actual disarm. Other edits are build-only.",
+    "hint": "The authored sample and compare pending do not prove interrupt delivery. No physical time or guaranteed polling count is claimed."
   },
   "kind": "program",
   "language": "asm",
-  "foldSource": true,
+  "foldSource": false,
   "observe": [
     "s0",
     "s1",
     "s2"
   ],
   "result": "s2",
-  "firstRun": "Inspect actual timer samples, compare and disarm; no synthesized timer trace.",
-  "firstObservation": "Expected s1=s0+DELTA and s2>=s1 before actual compare disarm.",
+  "firstRun": "Edit DELTA to 0, 100, 10000 or 100000; Run, then Continue. Other edits are build-only.",
+  "firstObservation": "Compare actual current linked observations with the ordinary starter expectation.",
   "projects": {
     "starter": {
       "folder": "timer-compare",
@@ -45,10 +45,10 @@
         "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
         "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
       },
-      "gate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit."
+      "gate": "Scoped browser bare-metal target ordinary reference under accepted 12.1 composition; exact independent integrated chapter acceptance and publication remain required. The separate external QEMU record is historical; park is not OS exit or physical timing."
     }
   },
-  "integrationGate": "BLOCKED actual learner activation: C qualifies actual selected QEMU virt platform DTB/timebase, MMIO/timer/trap, ELF boot, debugger and serial, and real browser bare-metal target; external QEMU is independent executable reference only. New 12.1 boot/MMIO and 12.6 trap UX references need independent approval before propagation. Park is not OS exit.",
+  "integrationGate": "Scoped browser bare-metal target ordinary reference under accepted 12.1 composition; exact independent integrated chapter acceptance and publication remain required.",
   "cases": [
     [
       0
@@ -76,5 +76,5 @@
       "url": "https://www.qemu.org/docs/master/system/riscv/virt.html"
     }
   ],
-  "bounds": "DELTA 0..100000, sampled deadline must not wrap; bounded runtime."
+  "bounds": "DELTA exactly 0, 100, 10000 or 100000; normal sampled deadline without wrap, bounded runtime."
 }

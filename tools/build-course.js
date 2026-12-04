@@ -519,23 +519,10 @@ if(process.argv.includes("--review-baremetal")||process.argv.includes("--review-
 }
 // Scoped 12.2–12.6 reference review only. The later counter route is not activated.
 const typedXii=[
- ["startup-storage","12.2","Run to compare the actual entry and result words. Run supports the specified image values; other edits are build-only.",
-  "Change only init_image to 0, −1, 0x0102030405060708 or 0x8000000000000000. Compare actual loaded entry and result words, then Continue to park.",
-  "The browser loader already loads/zeros ELF segments. The distinct image and destination show the visible startup-copy contract, not a ROM or loader failure."],
- ["linker-placement","12.3","Run the supported marker and alignment edits only. Other edits are build-only. Result held; Stop ends it.",
-  "Change marker to 0 or −1. In lab.ld insert . = ALIGN(8/32/64/256); (one value) before inputs in .data or .bss, or the same value in both. Other edits are build-only. Stop at the held result.",
-  "Actual ELF declarations and named allocated entry/result words are separate. Alignment may not change an already-aligned symbol; section and segment sizes are actual linked artifacts."],
- ["mmio-poll","12.4","Edit first character (65/66/48/90/32) only; Run, then Continue. Other edits are build-only.",
-  "Use first character A, B, 0, Z or space, followed by the unchanged newline. Run and inspect the actual loaded status, mask, branch and executed store events; Continue for final actual UART. Other edits are build-only.",
-  "Transmit holding register empty is not physical transmission complete. Actual instruction events record only the fixed ordinary sequence, no arbitrary device read or host bus acknowledgment."],
- ["timer-compare","12.5","Edit DELTA to 0, 100, 10000 or 100000; Run, then Continue. Other edits are build-only.",
-  "Choose one supported DELTA; compare current s0/s1/s2 and fixed compare readback, then Continue for actual disarm. Other edits are build-only.",
-  "The authored sample and compare pending do not prove interrupt delivery. No physical time or guaranteed polling count is claimed."],
- ["trap-save-restore","12.6","Run starter, 7/9 or −1/0 sentinels; DELTA 1000/10000/100000. Other edits are build-only.",
-  "Use the approved t0/t1 pairs 0x1234/0x5678, 7/9 or −1/0 and DELTA 1000/10000/100000. Compare actual incoming/saved/resumed values and current compare readback. Other edits are build-only.",
-  "Conceptual save/restore contract: saving scratch values before ordinary handler work and restoring them before return preserves the interrupted values. An omitted restore may leave a changed value; this reference runs only ordinary preservation and does not test such a failure."]
+ ["startup-storage","12.2"],["linker-placement","12.3"],["mmio-poll","12.4"],
+ ["timer-compare","12.5"],["trap-save-restore","12.6"]
 ];
-for(const [id,unit,firstRun,task,teaching] of typedXii){
+for(const [id,unit] of typedXii){
   const dir=new URL("lessons/"+id+"/",root),marker=new URL(id==="trap-save-restore"?".local-trap-review":".local-typed-xii-review",dir);
   const enabled=process.argv.includes("--review-chapter-xii")||id==="trap-save-restore"&&process.argv.includes("--review-trap");
   if(enabled){
@@ -543,17 +530,17 @@ for(const [id,unit,firstRun,task,teaching] of typedXii){
    const lesson=JSON.parse(await readFile(new URL(id+".json",sourceDir),"utf8")),project=lesson.projects.starter;
    const files=await Promise.all(project.files.map(async name=>({name,source:await readFile(new URL(id+"/"+name,sourceDir),"utf8")})));
    lesson.starter=files.find(f=>f.name===project.entry).source;
-   lesson.target="bare-metal";lesson.memory="stack";lesson.foldSource=false;lesson.referenceShell="result";
+   lesson.target="bare-metal";lesson.memory="stack";lesson.referenceShell="result";
+   if(lesson.foldSource!==false||Object.keys(lesson.projects).join(",")!=="starter")throw new Error("Canonical XII reference must define expanded positive-only source: "+id);
    lesson.unit=unit;lesson.title=unit+" — "+lesson.title;
    lesson.projectReference=true;lesson.baremetalReference=true;lesson.chapterResultLabel="inspect_result";
    if(id==="timer-compare")lesson.typedTimerReference=true;else if(id==="trap-save-restore")lesson.typedTimerInterruptReference=true;else lesson.typedStorageReference=true;
-   lesson.numberReadings="arithmetic";lesson.chapterDrafts={};lesson.projects={starter:project};
+   lesson.numberReadings="arithmetic";lesson.chapterDrafts={};
    lesson.projectDrafts={explore:{entry:project.entry,files,boundaries:[],debugLabels:["_start"],results:lesson.observe,dataLabels:[],artifactFocus:"elf",buildOptions:{target:"bare-metal",hartCount:1,march:"rv64ima_zicsr_zifencei",mabi:"lp64",assemblerRelax:false,linkerRelax:false,linkerScript:"lab.ld"}}};
-   lesson.references=["rv64","qemu-virt"];lesson.firstRun=firstRun;lesson.experiment={task,hint:teaching};
-   lesson.explanation=[...lesson.before,teaching,"Historical external QEMU evidence is a separate target; this browser begins directly at actual ELF entry."];
-   lesson.before=[];lesson.firstObservation="Compare actual current linked observations with the ordinary starter expectation.";
-   if(id==="trap-save-restore")lesson.cases=lesson.cases.filter(c=>c[0]!=="0x55");
-   lesson.independentTask=[task];lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
+   lesson.references=["rv64","qemu-virt"];
+   lesson.explanation=[...lesson.before,lesson.experiment.hint,"Historical external QEMU evidence is a separate target; this browser begins directly at actual ELF entry."];
+   lesson.before=[];
+   lesson.independentTask=[lesson.experiment.task];lesson.workedCases={columns:lesson.caseColumns,rows:lesson.cases};
    localChapterTwelve.push(lesson);await mkdir(dir,{recursive:true});await writeFile(marker,id==="trap-save-restore"?"#108 local positive 12.6 reference review\n":"#108 local typed XII review\n");
   }else{
    const old=await readFile(marker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});

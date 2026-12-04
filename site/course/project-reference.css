@@ -54,3 +54,12 @@
 #static-fence-identity{overflow-wrap:anywhere}
 
 #boot-identity{overflow-wrap:anywhere}
+
+/* Read-only conceptual frame, separate from all current observed rows. */
+#typed-trap-concept {border-block-start:1px solid var(--border);margin-block-start:0.75rem;padding-block-start:0.5rem}
+#typed-trap-concept h3 {font-size:1rem;margin:0 0 0.35rem}
+#typed-trap-concept p {margin:0.35rem 0}
+.typed-trap-frame {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.25rem;margin:0}
+.typed-trap-frame > div {display:flex;justify-content:space-between;gap:0.4rem;border:1px solid var(--border);border-radius:0.35rem;padding:0.25rem 0.4rem}
+.typed-trap-frame dd {margin:0;font-weight:600}
+#typed-current-rows {overflow-wrap:anywhere}

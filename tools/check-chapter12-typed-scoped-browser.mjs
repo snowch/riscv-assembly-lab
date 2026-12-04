@@ -45,13 +45,49 @@ async function exportCurrent(p,src,ld,elf){
  if(await id(p,"workspace-tools-dock").isVisible())await id(p,"workspace-tools-toggle").click();
 }
 try{
- if(process.env.TRAP_MATRIX_ONLY==="1"){
+ if(process.env.TRAP_REVIEW_ONLY==="1"){
+  const route="trap-save-restore",src=await read(route),ld=await read(route,"lab.ld");
+  const fresh=src.replace("li t0,0x1234","li t0,7").replace("li t1,0x5678","li t1,9");
+  for(const [w,h,theme,edited] of [[360,800,"light",false],[360,800,"dark",true],[1440,1000,"light",false],[1440,1000,"dark",true]]){
+   const [p,c]=await open(theme,w,h),tag="review-"+w+"-"+theme;
+   await navigate(p,route,"initial-"+tag);
+   const action=p.locator(".reference-first-action");
+   assert.match(await action.textContent(),/sentinel li lines just before enabling mstatus.*not earlier MMIO.*7\/9.*−1\/0.*predict equal/);
+   const concept=id(p,"typed-trap-concept"),frame=concept.locator("dl");
+   assert.equal(await concept.isVisible(),true);assert.match(await concept.textContent(),/Conceptual.*not actual memory/);
+   assert.deepEqual(await frame.locator("dt").allTextContents(),["sp+0","sp+8","sp+16","sp+24"]);
+   assert.deepEqual(await frame.locator("dd").allTextContents(),["t0","t1","t2","t3"]);
+   assert.match(await concept.textContent(),/32 bytes.*sp is restored/);
+   assert.match(await concept.textContent(),/mtvec.*mepc.*mcause.*mret.*high bit and code 7.*reloads the saved t2=8/);
+   await concept.scrollIntoViewIfNeeded();
+   if(out)await p.screenshot({path:out+"/concept-"+tag+".png"});
+   if(edited)await edit(p,fresh);await p.locator(".cm-content").press("Control+Home");await p.evaluate(()=>scrollTo(0,0));
+   await run(p,edited?fresh:src,ld,tag,edited?/Actual entries 1.*t0 0x7 → 0x7 · t1 0x9 → 0x9/:/Actual entries 1.*t0 0x1234 → 0x1234 · t1 0x5678 → 0x5678/);
+   await p.getByRole("link",{name:"Detailed current observations"}).click();
+   assert.equal(await id(p,"typed-current-details").getAttribute("open"),"");
+   const rows=await id(p,"typed-current-rows").allTextContents();
+   assert.ok(rows.some(x=>/Actual t2 \(sp\+16\): incoming 0x8 · saved 0x8 → resumed 0x8 · pre-return 0x8/.test(x)),JSON.stringify(rows));
+   assert.ok(rows.some(x=>/Actual interrupted PC \(mepc\) (0x[0-9a-f]+) → resumed PC \1 \(equal\)/.test(x)),JSON.stringify(rows));
+   assert.ok(rows.some(x=>/Actual SP: incoming (0x[0-9a-f]+).*→ resumed \1 \(restored\)/.test(x)),JSON.stringify(rows));
+   assert.ok(rows.some(x=>/captured cause 0x8000000000000007 \(machine timer interrupt\)/.test(x)));
+   assert.ok(rows.some(x=>/literal s1 0x8000000000000007.*compare readback 0xffffffffffffffff/.test(x)));
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+   if(out)await p.screenshot({path:out+"/detail-"+tag+".png"});
+   if(w===360&&theme==="light"){
+    await edit(p,fresh);assert.equal(await id(p,"typed-current-details").isHidden(),true);assert.equal(await id(p,"typed-current-rows").textContent(),"");assert.equal(await concept.isVisible(),true);
+    await p.locator(".cm-content").press("Control+Home");await p.evaluate(()=>scrollTo(0,0));await run(p,fresh,ld,"review-stale-fresh",/Actual entries 1.*t0 0x7 → 0x7 · t1 0x9 → 0x9/);
+   }
+   await id(p,"stop").click();await wait(p,"Stopped");assert.equal(await id(p,"typed-current-result").isHidden(),true);assert.equal(await id(p,"typed-current-details").isHidden(),true);assert.equal(await id(p,"typed-current-rows").textContent(),"");assert.equal(await concept.isVisible(),true);
+   await c.close();
+  }
+  assert.deepEqual(errors,[]);console.log("TYPED_TRAP_CORRECTED_REVIEW_PASS");
+ }else if(process.env.TRAP_MATRIX_ONLY==="1"){
   const route="trap-save-restore",src=await read(route),ld=await read(route,"lab.ld");
   for(const [w,h] of [[360,800],[768,1024],[1024,900],[1440,1000]])for(const theme of ["light","dark"]){
    const [p,c]=await open(theme,w,h),tag="trap-"+w+"-"+theme;
    await navigate(p,route,"initial-"+tag);await run(p,src,ld,tag,/Actual entries 1 · s1 0x8000000000000007.*t0 0x1234 → 0x1234 · t1 0x5678 → 0x5678/);
    await p.getByRole("link",{name:"Detailed current observations"}).click();assert.equal(await id(p,"typed-current-details").getAttribute("open"),"");
-   assert.match(await id(p,"typed-current-rows").textContent(),/Actual saved frame PC .*Actual pre-return PC .*Actual resumed PC/);
+   assert.match(await id(p,"typed-current-rows").textContent(),/Actual handler PC .*saved frame PC .*Actual pre-return PC .*Actual interrupted PC .*resumed PC/);
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
    if(out)await p.screenshot({path:out+"/detail-"+tag+".png"});
    await finish(p,tag);await c.close();
@@ -79,7 +115,7 @@ try{
    if(route==="linker-placement"){const m=details.match(/marker \.data · (0x[0-9a-f]+)/);assert.ok(m&&BigInt(m[1])%64n===0n);}
    if(route==="mmio-poll"){assert.match(details,/actual loaded sample.*mask 0x20.*actual taken.*executed store byte 66/);if(process.env.SCOPED_CASE_ONLY){await p.getByRole("link",{name:"Detailed current observations"}).click();assert.equal(await id(p,"typed-current-details").getAttribute("open"),"");if(out)await p.screenshot({path:out+"/detail-"+tag+".png"});}}
    if(route==="timer-compare")assert.match(details,/Actual s1−s0 100; selected DELTA 100; actual s2≥s1: true/);
-   if(route==="trap-save-restore")assert.match(details,/Actual saved frame PC .*words 0x0000000000000007 · 0x0000000000000009 · 0x0000000000000008.*Actual resumed PC/);
+   if(route==="trap-save-restore")assert.match(details,/Actual t0 \(sp\+0\): incoming 0x7 · saved 0x7 → resumed 0x7.*Actual t1 \(sp\+8\): incoming 0x9 · saved 0x9 → resumed 0x9.*Actual t2 \(sp\+16\): incoming 0x8 · saved 0x8 → resumed 0x8.*resumed PC/);
 
    if(theme==="dark"&&["linker-placement","trap-save-restore"].includes(route))await exportCurrent(p,src,ld,elf);
    await finish(p,tag,route==="linker-placement");

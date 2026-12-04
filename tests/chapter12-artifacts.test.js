@@ -55,8 +55,18 @@ const edit=(s,old,next)=>{assert.ok(s.includes(old),old);return s.replace(old,ne
 
 test("12.1–12.7 complete source/export manifest, real artifact entry, PT_LOAD and stack",async()=>{
  for(const id of ids){
-  const c=JSON.parse(await load(id+".json"));assert.equal(c.id,id);assert.equal(c.module,"chapter-12");assert.equal(c.kind,"program");assert.ok(c.foldSource);assert.match(c.integrationGate,/BLOCKED/);assert.match(c.integrationGate,/browser bare-metal target/);
-  for(const x of Object.values(c.projects)){
+  const c=JSON.parse(await load(id+".json"));assert.equal(c.id,id);assert.equal(c.module,"chapter-12");assert.equal(c.kind,"program");
+  // 12.1's already accepted preview retains its original authored contract;
+  // 12.2–12.7 now declare the approved expanded ordinary-only project.
+  assert.equal(c.foldSource,id==="boot-print");
+  assert.match(c.integrationGate,/browser bare-metal target/);
+  assert.deepEqual(Object.keys(c.projects),["starter"]);
+  if(id==="uart-timer-counter")assert.match(c.integrationGate,/BLOCKED.*12.6/);
+  const historical={"startup-storage":"lesson-diagnostic.s","trap-save-restore":"lesson-omit-restore.s","uart-timer-counter":"lesson-repair-exercise.s"}[id];
+  // Preserve the old artifact-only qualification inventory separately from
+  // the active learner manifest. This test assembles/links; never executes.
+  const manifest=[...Object.values(c.projects),...(historical?[{entry:historical,files:[historical,"lab.ld"],exportFiles:[historical,"lab.ld"]}]:[])];
+  for(const x of manifest){
    assert.deepEqual(x.files,x.exportFiles);assert.deepEqual(x.files,[x.entry,"lab.ld"]);
    const s=await source(id,x.entry),ld=await source(id,"lab.ld");
    assert.match(s,/^_start:$/m);assert.match(s,/^inspect_result:$/m);assert.doesNotMatch(s,/RVLAB_STATE|__COURSE_(?:DONE|STATE)__|\.incbin|\.include/);

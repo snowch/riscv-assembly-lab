@@ -3,6 +3,7 @@
 // No runtime reads, device probes or synthesized results.
 import {projectReferenceMarkup} from "./project-reference.js";
 import {renderLiveStepSummary} from "./live-step-summary.js";
+import {escape} from "./html.js";
 const hex=v=>v==null?"unavailable":"0x"+BigInt.asUintN(64,BigInt(v)).toString(16).padStart(16,"0");
 const same=(a,b)=>a!=null&&b!=null&&BigInt(a)===BigInt(b);
 const bytes=a=>Array.isArray(a)&&a.every(x=>Number.isInteger(x)&&x>=0&&x<=255)?a.map(x=>x.toString(16).padStart(2,"0")).join(" "):"unavailable";
@@ -23,7 +24,9 @@ export function currentTypedBaremetal(view,lesson){
  return finished?{a:p,phase:"park",park}:null;
 }
 export function typedBaremetalMarkup(lesson){
- return projectReferenceMarkup(lesson,'<section id="typed-current-observation" aria-label="Actual current ordinary observation"><p id="typed-current-result" hidden></p><pre id="typed-current-uart" aria-label="Actual UART text" hidden></pre><details id="typed-current-details" hidden><summary>Detailed actual current observations</summary><ul id="typed-current-rows"></ul><p id="typed-current-identity"></p></details><p>Only the visible supported ordinary parameters qualify for Run. Other source/linker edits may be assembled, linked and exported, but are not executed under this reference. Browser entry is direct ELF entry; no physical time or reset-ROM claim. See the <a href="https://github.com/snowch/riscv-assembly-lab/pull/113">separate historical external QEMU record</a>.</p></section>');
+ const frame=lesson.typedTimerInterruptReference&&lesson.conceptualFrame;
+ const conceptual=frame?'<section id="typed-trap-concept" aria-labelledby="typed-trap-concept-heading"><h3 id="typed-trap-concept-heading">'+escape(frame.title)+'</h3><dl class="typed-trap-frame">'+frame.slots.map(([offset,reg])=>'<div><dt><code>'+escape(offset)+'</code></dt><dd><code>'+escape(reg)+'</code></dd></div>').join("")+'</dl><p>'+escape(frame.return)+'</p><p>'+escape(frame.explanation)+'</p></section>':"";
+ return projectReferenceMarkup(lesson,'<section id="typed-current-observation" aria-label="Actual current ordinary observation"><p id="typed-current-result" hidden></p><pre id="typed-current-uart" aria-label="Actual UART text" hidden></pre><details id="typed-current-details" hidden><summary>Detailed actual current observations</summary><ul id="typed-current-rows"></ul><p id="typed-current-identity"></p></details><p>Only the visible supported ordinary parameters qualify for Run. Other source/linker edits may be assembled, linked and exported, but are not executed under this reference. Browser entry is direct ELF entry; no physical time or reset-ROM claim. See the <a href="https://github.com/snowch/riscv-assembly-lab/pull/113">separate historical external QEMU record</a>.</p></section>'+conceptual);
 }
 export function mountTypedBaremetal(root,lesson){
  const $=id=>root.querySelector("#"+id),set=(id,v="")=>$(id).textContent=v;
@@ -63,14 +66,21 @@ export function mountTypedBaremetal(root,lesson){
    lines.push(a.s0!=null&&a.s1!=null&&a.s2!=null?"Actual s1−s0 "+(BigInt(a.s1)-BigInt(a.s0))+"; selected DELTA "+a.delta+"; actual s2≥s1: "+(BigInt(a.s2)>=BigInt(a.s1)):"Timer register comparison unavailable.");
    lines.push("Compare pending is not proof of interrupt delivery.");interpretation="Continue to observe disarm.";
   }else if(lesson.typedTimerInterruptReference&&a.kind==="trap"){
-   const t=a.trap,reg=r=>r?["t0","t1","t2","t3","sp"].map(k=>k+" "+hex(r[k])).join(" · "):"unavailable";
-   last="Actual entries "+a.handlerEntries+" · s1 "+hex(a.s1);destination="t0 "+short(t?.incoming?.t0)+" → "+short(t?.resumed?.registers?.t0)+" · t1 "+short(t?.incoming?.t1)+" → "+short(t?.resumed?.registers?.t1);
-   lines.push("Actual handler PC "+hex(t?.handlerPC)+" · incoming "+reg(t?.incoming));
-   lines.push("Actual saved frame PC "+hex(t?.saved?.pc)+" · sp "+hex(t?.saved?.sp)+" · words "+(t?.saved?.words?.map(cmp).join(" · ")??"unavailable"));
-   lines.push("Actual pre-return PC "+hex(t?.beforeReturn?.pc)+" · "+reg(t?.beforeReturn?.registers)+" · cause "+hex(t?.beforeReturn?.cause)+" · interrupted PC "+hex(t?.beforeReturn?.mepc));
-   lines.push("Actual resumed PC "+hex(t?.resumed?.pc)+" · "+reg(t?.resumed?.registers));
-   lines.push("Actual result s0 "+hex(a.s0)+" · s2 "+hex(a.s2)+" · sp "+hex(a.sp)+" · compare "+cmp(a.compareReadback));
-   interpretation="Compare saved and resumed values.";
+   const t=a.trap,incoming=t?.incoming,returned=t?.resumed?.registers,pre=t?.beforeReturn?.registers;
+   const cause=t?.beforeReturn?.cause,interrupted=t?.beforeReturn?.mepc,resumed=t?.resumed?.pc;
+   const match=(x,y)=>x==null||y==null?"unavailable":same(x,y)?"equal":"different";
+   const word=x=>x?.error===0&&x.value!=null?short(x.value):"unavailable";
+   last="Actual entries "+a.handlerEntries+" · s1 "+hex(a.s1);destination="t0 "+short(incoming?.t0)+" → "+short(returned?.t0)+" · t1 "+short(incoming?.t1)+" → "+short(returned?.t1);
+   lines.push("Actual handler PC "+short(t?.handlerPC)+" · saved frame PC "+short(t?.saved?.pc));
+   for(const [i,reg] of ["t0","t1","t2","t3"].entries()){
+    const saved=t?.saved?.words?.[i];
+    lines.push("Actual "+reg+" (sp+"+i*8+"): incoming "+short(incoming?.[reg])+" · saved "+word(saved)+" → resumed "+short(returned?.[reg])+" · pre-return "+short(pre?.[reg]));
+   }
+   lines.push("Actual SP: incoming "+short(incoming?.sp)+" · frame "+short(t?.saved?.sp)+" · pre-return "+short(pre?.sp)+" → resumed "+short(returned?.sp)+" ("+(match(incoming?.sp,returned?.sp)==="equal"?"restored":match(incoming?.sp,returned?.sp))+")");
+   lines.push("Actual pre-return PC "+short(t?.beforeReturn?.pc)+" · captured cause "+hex(cause)+(same(cause,0x8000000000000007n)?" (machine timer interrupt)":"") );
+   lines.push("Actual interrupted PC (mepc) "+short(interrupted)+" → resumed PC "+short(resumed)+" ("+match(interrupted,resumed)+")");
+   lines.push("Actual result s0 "+hex(a.s0)+" · literal s1 "+hex(a.s1)+" · s2 "+hex(a.s2)+" · sp "+short(a.sp)+" · compare readback "+cmp(a.compareReadback));
+   interpretation="Inspect saved t2, SP and return PC in details.";
   }
   for(const line of lines){const li=document.createElement("li");li.textContent=line;rows.append(li);}
   detail.hidden=false;set("typed-current-identity","Current ELF SHA-256 "+a.elfSHA256+" · project SHA-256 "+a.projectSHA256);
