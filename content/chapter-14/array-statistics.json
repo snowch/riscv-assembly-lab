@@ -30,7 +30,7 @@
     ]
   },
   "experiment": {
-    "task": "Write your complete source in the blank draft. Compare actual s0, s1 and s2 with the three output dwords for the current build and inspect the surrounding guards. For every fresh case, edit your own source and its input data and arguments as specified in the case; do not switch to a revealed reference.",
+    "task": "Write your complete source in the blank draft. Compare actual s0, s1 and s2 with the three output dwords for the current build and inspect the surrounding guards. For every fresh case, edit your own source and its input data and arguments as specified in the case; do not switch to a revealed reference. For the manual rubric, use the existing Start debugging and actual linked source-line breakpoints on your own ordinary valid case. Record the actual a0/a1/a2 and stack/register values at stats entry and the actual caller return; compare sp and s0–s11 before and after stats, before the caller copies results. Step each input load and compare its actual effective address (from the linked instruction and current base register) with the linked values/end_values extent. Record distinct in-range element addresses, and for the explicit zero/null case verify no input load executes. The result panel and unchanged guards alone do not establish this evidence; if any field is unavailable, do not infer it.",
     "hint": "Use signed comparisons and modulo 2^64 sum. The complete reference projects are available by explicit reveal."
   },
   "projects": {

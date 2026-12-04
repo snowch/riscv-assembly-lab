@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {readFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {chromium} from '@playwright/test';
+import {ownStatsSource} from '../tests/fixtures/chapter14-own-array.js';
 const base=process.env.BASE_URL??'http://127.0.0.1:4714',route=base+'/lessons/array-statistics/',out=process.env.ARTIFACTS??'.build/chapter14-array-review';
 await mkdir(out,{recursive:true});
 const spec=JSON.parse(await readFile(new URL('../content/chapter-14/array-statistics.json',import.meta.url),'utf8'));
@@ -14,50 +15,7 @@ const id=(p,n)=>p.locator('#'+n),live=(p,k)=>p.locator('[data-live-step="'+k+'"]
 const draft=(p,k)=>p.locator('[data-chapter-draft="'+k+'"]').filter({visible:true}).first();
 const wait=(p,state)=>p.waitForFunction(s=>document.querySelector('#state-badge').textContent===s,state,{timeout:60000});
 const hash=s=>createHash('sha256').update(s).digest('hex');
-const fresh=(values)=>'.option norvc\n'+spec.blankTaskContract.dataSpecification.source.replace('values: .dword -3,7,2,-5,4',values.length?'values: .dword '+values.join(','):'values:')+`
-.text
-.globl _start
-_start:
-`+(values.length?'    la a0,values\n    la t0,end_values\n    sub t0,t0,a0\n    srli a1,t0,3\n':'    li a0,0\n    li a1,0\n')+`    la a2,out
-    call stats
-    la t0,out
-    ld s0,0(t0)
-    ld s1,8(t0)
-    ld s2,16(t0)
-inspect_result:
-    li a0,0
-    li a7,2
-    ecall
-.globl stats
-stats:
-    li t2,0
-    li t3,0
-    li t4,0
-    beqz a1,store
-    ld t2,0(a0)
-    mv t3,t2
-    mv t4,t2
-    addi a0,a0,8
-    addi a1,a1,-1
-    beqz a1,store
-again:
-    ld t0,0(a0)
-    bge t0,t2,notmin
-    mv t2,t0
-notmin:
-    ble t0,t3,notmax
-    mv t3,t0
-notmax:
-    add t4,t4,t0
-    addi a0,a0,8
-    addi a1,a1,-1
-    bnez a1,again
-store:
-    sd t2,0(a2)
-    sd t3,8(a2)
-    sd t4,16(a2)
-    ret
-`;
+const fresh=values=>ownStatsSource(values,spec.blankTaskContract.dataSpecification.source);
 async function context(w,h,theme,visit=true){
  const c=await browser.newContext({viewport:{width:w,height:h},isMobile:w===360,hasTouch:w===360,acceptDownloads:true,storageState:{cookies:[],origins:[{origin:base,localStorage:[{name:'riscv-assembly-lab:runner-intro:1',value:'1'},{name:'riscv-assembly-lab:theme',value:theme}]}]}}),p=await c.newPage();
  p.on('pageerror',e=>{err.push(e.message);console.log('PAGEERROR',e.message)});
