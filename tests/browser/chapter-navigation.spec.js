@@ -15,6 +15,12 @@ const sequence=[
 ];
 const next=page=>page.getByRole("navigation",{name:"Lesson navigation"}).getByRole("link",{name:/Next lesson/});
 const marks=page=>page.locator("#course-navigation [data-completion]");
+async function assertCatalogueInventory(page) {
+  const catalogue=await page.evaluate(()=>fetch("./course/catalog.json").then(r=>r.json()));
+  expect(catalogue).toHaveLength(146);
+  expect(catalogue.filter(item=>item.optional===true)).toHaveLength(9);
+  expect(catalogue.filter(item=>item.optional!==true)).toHaveLength(137);
+}
 async function menu(page,id) {
   const toggle=page.locator("#course-toggle"), panel=page.locator("#course-navigation");
   await expect(toggle).toBeVisible();
@@ -49,7 +55,8 @@ async function capture(page,moment,selector) {
 test("Start follows all eight opening lessons, with the same compact menu and completion state",async({page},info)=>{
   test.setTimeout(140000);
   await page.goto("/");
-  await expect(page.locator("#course-progress")).toHaveText("131 lessons · 0 marked complete in this browser. Optional Chapter XIII: 9 lessons · 0 marked complete.");
+  await assertCatalogueInventory(page);
+  await expect(page.locator("#course-progress")).toHaveText("137 lessons · 0 marked complete in this browser. Optional Chapter XIII: 9 lessons · 0 marked complete.");
   await page.locator("#course-contents > summary").click();
   await page.locator("#chapter-1 > summary").click();
   await expect(page.locator("#chapter-1 li")).toHaveCount(8);
@@ -96,22 +103,23 @@ test("Start follows all eight opening lessons, with the same compact menu and co
   await expect(page).toHaveURL(/\/#chapter-1$/);
   await expect(page.locator("#course-contents")).toHaveJSProperty("open",true);
   await expect(page.locator("#chapter-1")).toHaveJSProperty("open",true);
-  await expect(page.locator("#course-progress")).toHaveText("131 lessons · 2 marked complete in this browser. Optional Chapter XIII: 9 lessons · 0 marked complete.");
+  await expect(page.locator("#course-progress")).toHaveText("137 lessons · 2 marked complete in this browser. Optional Chapter XIII: 9 lessons · 0 marked complete.");
 });
 test("progress counts only catalogue IDs and refreshes across tabs",async({page,context})=>{
   await page.goto("/");
+  await assertCatalogueInventory(page);
   await page.evaluate(()=>localStorage.setItem("riscv-assembly-lab:complete:v1",JSON.stringify(["add-subtract","retired-route"])));
   await page.reload();
-  await expect(page.locator("#course-progress")).toHaveText("131 lessons · 1 marked complete in this browser. Optional Chapter XIII: 9 lessons · 0 marked complete.");
+  await expect(page.locator("#course-progress")).toHaveText("137 lessons · 1 marked complete in this browser. Optional Chapter XIII: 9 lessons · 0 marked complete.");
   const tab=await context.newPage();
   await tab.goto("/lessons/take-program-outside/");
   await tab.locator("#lesson-complete").check();
-  await expect(page.locator("#course-progress")).toHaveText("131 lessons · 2 marked complete in this browser. Optional Chapter XIII: 9 lessons · 0 marked complete.");
+  await expect(page.locator("#course-progress")).toHaveText("137 lessons · 2 marked complete in this browser. Optional Chapter XIII: 9 lessons · 0 marked complete.");
   const toggle=await menu(tab,"take-program-outside");
   await expect(tab.locator('#course-navigation [data-completion="take-program-outside"]')).toBeVisible();
   await toggle.press("Escape");
   await tab.locator("#lesson-complete").uncheck();
-  await expect(page.locator("#course-progress")).toHaveText("131 lessons · 1 marked complete in this browser. Optional Chapter XIII: 9 lessons · 0 marked complete.");
+  await expect(page.locator("#course-progress")).toHaveText("137 lessons · 1 marked complete in this browser. Optional Chapter XIII: 9 lessons · 0 marked complete.");
   expect(await tab.evaluate(()=>JSON.parse(localStorage.getItem("riscv-assembly-lab:complete:v1")))).toContain("retired-route");
   await tab.close();
 });
