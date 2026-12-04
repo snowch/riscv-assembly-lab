@@ -1,0 +1,53 @@
+{
+  "approved": "9d39041ace176badf969a6725def98e3c347fdf5",
+  "main": "91c902a779f1a684f94f8b1e29a2bddf5f76b51b",
+  "tree": "db1181a65e6a2606ced2d5acd27f0ea0aac93696",
+  "zeroTreeDelta": true,
+  "trackedSitePaths": 502,
+  "htmlPages": 123,
+  "references": 18471,
+  "dangling": [],
+  "sourceProvenance": [
+    {
+      "path": "content/chapter-12/boot-print/lab.ld",
+      "blob": "25b2d48eb00a8fe048a9d39b826c6e2dba44f0aa",
+      "sha256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107"
+    },
+    {
+      "path": "content/chapter-12/boot-print/lesson.s",
+      "blob": "9a306e9f25b699ff8a94ebfc91c9da87d5ed16d2",
+      "sha256": "8a47b381183ed3bf3b36f3169c482923cf8f3203a821c70f72c7c4ca7e7a5804"
+    },
+    {
+      "path": "content/final-transfer/baremetal-readings.ld",
+      "blob": "8f78d9943c929c125bc99cddb1d45fe27008c44f",
+      "sha256": "526332b5463edd92590f3ede9adc5ca2a7a9511c91369291c75e3c87e9fe9486"
+    },
+    {
+      "path": "content/final-transfer/baremetal-readings.s",
+      "blob": "f73e40066bd3a93ec3eb20e01ae3dbec8b724784",
+      "sha256": "38573399e0b05350f518df25b3ddb43c34825561005dedb2d4e08f45dbbdb069"
+    },
+    {
+      "path": "content/final-transfer/record-transfer.json",
+      "blob": "a97d1f2355bed85b0f583c24838c336e800ba351",
+      "sha256": "ca4f1af0b8f2a1cfd235ae162deca0dc7405f15ef68e395bc119349f9aad8cac"
+    },
+    {
+      "path": "content/final-transfer/record-transfer.s",
+      "blob": "14f16f8098b0231583f7195a7b686c195e214d43",
+      "sha256": "dd5f1449a1e9a9fa559812b8443fa1a6b3e9d9907a363725baf62cd3ac6c615d"
+    },
+    {
+      "path": "site/course/project-workspace.js",
+      "blob": "4916027b61874cd5c196c7c892e664b2b7403c9a",
+      "sha256": "e67bd5035d9d7508c412e81068617a06ffcf06eaaa91e4a412ce34e98bbfc627"
+    },
+    {
+      "path": "site/course/zip.js",
+      "blob": "c0074c7831c6d6ebddf83c12f65e1290646fc3fd",
+      "sha256": "4a15d69f9c92fde2fff668647e7e93d74d00df1e53906413b6b3a7ce7b269256"
+    }
+  ],
+  "scope": "local Git-only inventory/parser sanity; no live HTTP or browser"
+}

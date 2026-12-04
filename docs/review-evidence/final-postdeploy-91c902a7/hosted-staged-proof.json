@@ -1,0 +1,59 @@
+{
+  "run": 47354493611,
+  "commit": "5274f105380a669065defb6d247c562933f823db",
+  "stagedOnly": true,
+  "lines": [
+    "2026-12-04T14:36:09.2421162Z Built 502 verified files, 63.8 MB.",
+    "2026-12-04T14:36:09.5846858Z Exact checked-out SHA 5274f105380a669065defb6d247c562933f823db release 1516dafee14dc78123e767a025ede1cd9a4bf77c033f2befe758cbd003c6ba66 package files 1007"
+  ],
+  "jobs": [
+    {
+      "id": 145115296966,
+      "name": "Complete lesson and challenge corpus",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145115297006,
+      "name": "Independent QEMU and reference checks",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145115297014,
+      "name": "Node and native background protocol",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 145115297130,
+      "name": "Deterministic build and full browser inventory",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145119530720,
+      "name": "Browser shard 2/4",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 145119531320,
+      "name": "Browser shard 4/4",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 145119531760,
+      "name": "Browser shard 1/4",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "id": 145119532965,
+      "name": "Browser shard 3/4",
+      "status": "in_progress",
+      "conclusion": null
+    }
+  ]
+}
