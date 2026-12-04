@@ -1,0 +1,4 @@
+/* Keep actual long 64-bit words and data-only specification readable without widening the page. */
+#stats-detail p,.reference-introduction pre,#stats-cases li {overflow-wrap:anywhere}
+.reference-introduction pre {max-width:100%;overflow:auto}
+#stats-cases ul {padding-inline-start:1.25rem}

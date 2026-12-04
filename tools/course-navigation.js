@@ -2,7 +2,7 @@
 import { escape, icon } from "../site/course/html.js";
 
 export const chapterOneId = "chapter-1";
-export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], chapterThree = [], chapterFour = [], chapterFive = [], chapterSix = [], chapterSeven = [], localChapterTwelve = [], chapterEight = [], chapterNine = [], localChapterTen = [], chapterEleven = []) {
+export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], chapterThree = [], chapterFour = [], chapterFive = [], chapterSix = [], chapterSeven = [], localChapterTwelve = [], chapterEight = [], chapterNine = [], localChapterTen = [], chapterEleven = [], localChapterFourteen = []) {
   const groups = [
     {
       id: chapterOneId,
@@ -21,6 +21,7 @@ export function createCourseNavigation(opening, lessons, legacyModules, chapterT
     ...(localChapterTen.length ? [{id:"chapter-10",title:"Chapter 10 — Harts and atomics",summary:"Observe actual shared-word operations, reservations, locks, static instruction fetch, and distinguish conceptual memory-order models.",lessons:[...localChapterTen].sort((a,b)=>Number(a.unit.split(".")[1])-Number(b.unit.split(".")[1])).map(l=>({...l,module:"chapter-10"}))}] : []),
     ...(chapterEleven.length ? [{id:"chapter-11",title:"Chapter 11 — Operating systems",summary:"Observe ordinary user processes and compare clearly labelled recorded kernel examples and conceptual translation models.",lessons:[...chapterEleven].sort((a,b)=>Number(a.unit.split(".")[1])-Number(b.unit.split(".")[1]))}] : []),
     ...(localChapterTwelve.length ? [{id:"chapter-12",title:"Chapter 12 — Bare-metal boot and I/O (local reference)",summary:"Local approved-reference review only.",lessons:localChapterTwelve.map(lesson=>({...lesson,module:"chapter-12",unit:lesson.unit??"12.1"}))}] : []),
+    ...(localChapterFourteen.length ? [{id:"chapter-14",title:"Chapter 14 — Mastery assessments (local reference)",summary:"Local scoped assessment reference only.",lessons:localChapterFourteen}] : []),
     ...legacyModules.filter(module => lessons.some(lesson => lesson.module === module.id)).map(module => ({
       ...module,
       legacy: true,

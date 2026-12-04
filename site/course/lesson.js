@@ -3,6 +3,7 @@ import { mountProcess } from "./process-observation.js";
 import { mountEcallWrite } from "./ecall-write-observation.js";
 import { mountElfStack } from "./elf-stack-observation.js";
 import { mountAsciiOutput } from "./ascii-output.js";
+import { mountStatsOutput } from "./array-statistics-observation.js";
 import { mountFloatingReference } from "./floating-reference.js";
 import { mountFpReference } from "./fp-reference.js";
 import { mountMixedWidth } from "./mixed-width-observation.js";
@@ -95,7 +96,8 @@ const processObserver=lesson.processReference?mountProcess():null;
 const ecallWriteObserver=lesson.ecallWriteReference?mountEcallWrite():null;
 const elfStackObserver=lesson.elfStackReference?mountElfStack():null;
 const asciiObserver=lesson.asciiReference?mountAsciiOutput():null;
-const xiObserver=positiveXiObserver??processObserver??ecallWriteObserver??elfStackObserver??asciiObserver;
+const statsObserver=lesson.statsReference?mountStatsOutput():null;
+const xiObserver=statsObserver??positiveXiObserver??processObserver??ecallWriteObserver??elfStackObserver??asciiObserver;
 const controller = createWorkbench(lesson, {
   messages: independentProgram ? {
     ready: "Write your program in the editor, then choose Run to result to pause at inspect_result.",

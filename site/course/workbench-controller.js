@@ -85,7 +85,7 @@ export function createWorkbench(
   const independentEditorStates = new Map();
   const attemptKey = `riscv-assembly-lab:${initialContext.id}:attempted:v1`;
   let independentAttempted = false, asciiRunRevision=0;
-  const xiObserved=()=>Boolean(lesson.asciiReference||lesson.elfStackReference||lesson.ecallWriteReference||lesson.processReference);
+  const xiObserved=()=>Boolean(lesson.statsReference||lesson.asciiReference||lesson.elfStackReference||lesson.ecallWriteReference||lesson.processReference);
   const xiReveal=()=>xiObserved()||lesson.positiveXiReference;
   if (initialContext.id === independentProgramId || initialContext.chapterFourMemory && initialContext.id === "array-string-library" || initialContext.projectAttemptGatedReference) {
     try { independentAttempted = localStorage.getItem(attemptKey) === "1"; } catch {}
@@ -550,7 +550,7 @@ export function createWorkbench(
   function completeSource() {
     const program = makeProgram(source.value, lesson, fixture());
     const bareMetal = lesson.target === "bare-metal";
-    $("download-elf").hidden = !bareMetal && !explicitOptions() && !lesson.elfStackReference && !lesson.ecallWriteReference && !lesson.processReference && !["source-to-machine", focusLessonId].includes(lesson.id);
+    $("download-elf").hidden = !bareMetal && !explicitOptions() && !lesson.statsReference && !lesson.elfStackReference && !lesson.ecallWriteReference && !lesson.processReference && !["source-to-machine", focusLessonId].includes(lesson.id);
     const outputLabel = bareMetal ? "UART output" : "Program output";
     $("program-output-label").textContent = outputLabel;
     $("console").setAttribute("aria-label", outputLabel);
@@ -1142,6 +1142,7 @@ export function createWorkbench(
       const atResult=Boolean(target&&BigInt(event.pc)===BigInt(target.address)&&(!event.state.pairObservation||event.state.pairObservation.selectedHart===0));
       if(atResult)resultReached=true;
       if(isProjectReference()||lesson.performanceTrace)recordProjectAttempt(event);
+      if(lesson.statsReference&&event.state.statsOutput?.runRevision===asciiRunRevision&&event.state.statsOutput.pauseId===event.pauseId)recordProjectAttempt(event);
       if(lesson.asciiReference&&event.state.asciiOutput?.runRevision===asciiRunRevision&&event.state.asciiOutput.pauseId===event.pauseId)recordProjectAttempt(event);
       if (event.complete) debugFinalState = event.state;
       showState(event.state, event.when);

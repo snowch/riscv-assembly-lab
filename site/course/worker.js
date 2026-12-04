@@ -300,6 +300,7 @@ function pairTick(){
   }
   schedule();
 }
+let statsOutputSampler=null,statsIdentity=null;
 let asciiRunRevision=null,asciiOutputSampler=null,elfStackSampler=null,elfStackIdentity=null,ecallWriteSampler=null,ecallWriteIdentity=null,processSampler=null,processIdentity=null;
 function snapshot(when, trace = null) {
   if(pair){pairSnapshot(when,trace);return;}
@@ -312,6 +313,7 @@ function snapshot(when, trace = null) {
   const ecallWrite=ecallWriteSampler?.({lesson,binding:built.ecallWriteBinding,registers,pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,identity:ecallWriteIdentity,trace});
   const elfStack=elfStackSampler?.({lesson,binding:built.elfStackBinding,registers,entry:{pc:initialPc,sp:initialSp},pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,identity:elfStackIdentity,observe:(address,count)=>inspection.observedBytes(vm,address,count)});
   const asciiOutput=asciiOutputSampler?.({lesson,binding:built.asciiOutputBinding,registers,pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,observe:(address,count)=>inspection.observedBytes(vm,address,count)});
+  const statsOutput=statsOutputSampler?.({lesson,binding:built.statsOutputBinding,identity:statsIdentity,pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,observe:(address,count)=>inspection.observedBytes(vm,address,count)});
   const address =
     lesson.memory === "stack" ? vm.read_register(2) : BigInt(built.data);
   const bytes = staticFenceIdentity?[]:
@@ -349,6 +351,7 @@ function snapshot(when, trace = null) {
       ...(lesson.id === "program-structure" && Number.isSafeInteger(built.messageAddress) && Number.isSafeInteger(built.messageLength) && built.messageLength >= 0 ? { message: { address: text(built.messageAddress), length: built.messageLength, bytes: inspection.observedBytes(vm, BigInt(built.messageAddress), Math.min(built.messageLength, 64)) } } : {}),
       ...detail,
       ...(asciiOutput?{asciiOutput}:{}),
+      ...(statsOutput?{statsOutput}:{}),
       ...(elfStack?{elfStack}:{}),
       ...(ecallWrite?{ecallWrite}:{}),
       ...(processObservation?{processObservation}:{}),
@@ -579,6 +582,7 @@ async function publishBuild(data) {
     ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
   staticFenceIdentity=lesson.staticFenceReference&&lesson.id==="fence-i-local"&&built.staticFence&&projectMode(data)==="run"
     ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
+  if(statsOutputSampler)statsIdentity={source:await sha256(new TextEncoder().encode(data.source)),elf:await sha256(built.elf)};
   if(elfStackSampler||ecallWriteSampler||processSampler){
     const identity={source:await sha256(new TextEncoder().encode(data.source)),elf:await sha256(built.elf)};
     if(elfStackSampler)elfStackIdentity=identity;else if(ecallWriteSampler)ecallWriteIdentity=identity;else processIdentity=identity;
@@ -595,7 +599,7 @@ async function publishBuild(data) {
     } } : {}),
     ...(projectCapture ? {retainProjectCapture:true} : {}),
     bytes: built.elf.length,
-    ...(projectCapture || runtimeContext.bareMetal || lesson.datapathModel || lesson.elfStackReference || lesson.ecallWriteReference || lesson.processReference || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
+    ...(projectCapture || runtimeContext.bareMetal || lesson.datapathModel || lesson.statsReference || lesson.elfStackReference || lesson.ecallWriteReference || lesson.processReference || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
     objectBytes: built.objectBytes,
     ...(built.project ? { project: built.project } : {}),
     ...(lesson.inspectObject ? {objectInspection:built.objectInspection,objectInspectionError:built.objectInspectionError,elf:built.elf} : {}),
@@ -615,6 +619,7 @@ async function publishBuild(data) {
     hasDataSymbol: built.hasDataSymbol,
     ...(built.dataSymbols?{dataSymbols:built.dataSymbols}:{}),
     ...(built.asciiOutputBinding?{asciiOutputBinding:built.asciiOutputBinding}:{}),
+    ...(built.statsOutputBinding?{statsOutputBinding:built.statsOutputBinding,statsIdentity}:{}),
     ...(built.elfStackBinding?{elfStackBinding:built.elfStackBinding,elfStackIdentity}:{}),
     ...(built.ecallWriteBinding?{ecallWriteBinding:built.ecallWriteBinding,ecallWriteIdentity}:{}),
     ...(built.processBinding?{processBinding:built.processBinding,processIdentity}:{}),
@@ -786,6 +791,7 @@ onmessage = async ({ data }) => {
   projectOperation = data.project?.buildOptions ? data.projectOperation : null;
   try {
     lesson = { ...data.lesson, debug: !!data.debug };
+    if(lesson.id==="array-statistics"&&lesson.statsReference){asciiRunRevision=data.asciiRunRevision;statsOutputSampler=(await import("./array-statistics-observation.js")).sampleStatsOutput;}
     if(lesson.id==="ascii-uppercase"&&lesson.asciiReference){asciiRunRevision=data.asciiRunRevision;asciiOutputSampler=(await import("./ascii-output.js")).sampleAsciiOutput;}
     if(lesson.id==="elf-load-stack"&&lesson.elfStackReference){asciiRunRevision=data.asciiRunRevision;elfStackSampler=(await import("./elf-stack-observation.js")).sampleElfStack;}
     if(["ecall-write","exceptions-interrupts"].includes(lesson.id)&&lesson.ecallWriteReference){asciiRunRevision=data.asciiRunRevision;ecallWriteSampler=(await import("./ecall-write-observation.js")).sampleEcallWrite;}
