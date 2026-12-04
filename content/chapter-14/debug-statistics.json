@@ -169,7 +169,7 @@
     "Complete the genuine assembler-diagnostic scaffold in your own draft and demonstrate actual linked ordinary input/read-bound and correct nested-call ABI path, including explicit zero/no input read.",
     "Record the own draft actual fresh outputs/guards, caller return, preserved sp and s0–s11; retain source/linker/ELF identity and separate actual observation from expectations."
   ],
-  "integrationGate": "BLOCKED pending integrated shared-assessment UI, ordinary current project UX/manual evidence, full exact-head CI and independent chapter acceptance. No live historical faulty-variant execution.",
+  "integrationGate": "BLOCKED for publication until current full exact-head CI and independent integrated review/merge. The approved ordinary corrected-path scaffold is integrated; no live historical faulty-variant execution.",
   "referenceReveal": {
     "count": "The remaining-element count describes whether another element belongs to the contract. The correct routine leaves the input loop when no elements remain; empty/null does not enter it.",
     "return": "The correct outer routine saves the incoming continuation in an aligned frame, performs the ordinary nested identity call, and restores the saved continuation and stack pointer before returning. This exact identity preserves the live scratch values; most routines may clobber caller-saved registers."

@@ -431,7 +431,7 @@
     "15% source and debug clarity",
     "15% fresh-case explanation"
   ],
-  "integrationGate": "BLOCKED until A integrates the approved assessment and reveal controls, real actions and source exports, then independently verifies the complete chapter.",
+  "integrationGate": "BLOCKED for publication until current full exact-head CI and independent integrated review/merge; the ordinary shared assessment reference is independently approved.",
   "assessmentProject": {
     "entry": "lesson.s",
     "linkerFile": "user.ld",

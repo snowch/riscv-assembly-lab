@@ -86,3 +86,30 @@ retirement: the separate complete boot-trip-computer calculation still has
 unmapped distinct objectives. See [Chapter XII integrated ledger](chapter12-final-integration.md).
 Final exact independent technical/UX, full CI, protected merge and
 publication gates remain.
+
+### Chapter XIV candidate — independent mastery
+
+All six required new canonical routes are integrated on accepted XIII. No
+additional legacy route retirement or replacement is claimed. The 14.1
+independently approved common assessment project reference is reused for
+ordinary 14.2–14.5; current complete source/linker/options archives and
+separate own/reference activities, real diagnostics, literal registers and
+bounded linked result observations remain distinct from expected cases.
+14.4 actual linked Step count/words/next PC is architecture evidence;
+14.5 canonical VII worksheet timing/cache results are conceptual only.
+
+Two owner/reviewer scope decisions explicitly limit hands-on execution.
+#109 SPEC_READY 7405140779 replaces live historical 14.3 defective-path
+reproduction with non-executable conceptual diagnosis, a genuinely
+incomplete assembler-diagnostic scaffold, and actual ordinary corrected
+nested-call frame/entry/return/read-bound/guard and fresh-result evidence.
+No equivalent live faulty path is claimed. #109 SPEC_READY 7406491783
+permits browser execution only for the eleven exact authored positive
+14.6 source/linker/ELF pairs. Independently authored own ports keep
+complete editable build/export and external QEMU transfer; other browser
+edits do not Run. Actual current qualified named output/guard/ABI and
+bounded park/UART capture remain distinct from the separate recorded
+native QEMU target, physical timing, or a correctness claim from the
+marker. These reproducible scope limitations and retained historical
+records are part of final [integration ledger](chapter14-final-integration.md)
+and require independent final review, exact full CI and publication smoke.

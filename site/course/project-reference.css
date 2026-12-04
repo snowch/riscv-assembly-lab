@@ -63,3 +63,8 @@
 .typed-trap-frame > div {display:flex;justify-content:space-between;gap:0.4rem;border:1px solid var(--border);border-radius:0.35rem;padding:0.25rem 0.4rem}
 .typed-trap-frame dd {margin:0;font-weight:600}
 #typed-current-rows {overflow-wrap:anywhere}
+/* Scoped XIV ordinary port: keep the exact availability cue and actual named
+   output/identity readable without widening the shared workbench. */
+#port-run-availability { margin-block: .25rem; }
+#port-current p,#port-current li { overflow-wrap: anywhere; }
+#port-activities pre { max-width: 100%; overflow: auto; }

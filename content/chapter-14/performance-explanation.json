@@ -438,7 +438,7 @@
     "cache model explanation",
     "distinguish model vs observed hardware"
   ],
-  "integrationGate": "BLOCKED integrated actual trace and Chapter VII model/reveal/assessment UX gates. No new model UI or measured timing.",
+  "integrationGate": "BLOCKED for publication until current full exact-head CI and independent integrated review/merge; current actual trace and separate canonical VII conceptual model worksheet integrated.",
   "firstRun": "Run the current exact ordinary loop from 14.4 and record its actual architectural trace. Predict the result and use that actual instruction/branch/address input for the separately labelled Chapter VII model.",
   "worksheet": {
     "currentTraceRequired": true,

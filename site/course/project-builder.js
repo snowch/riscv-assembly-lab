@@ -1,6 +1,7 @@
 // Copyright © 2026 Christopher Snow
 // Explicit multi-object freestanding project build. Every linked object comes
 // from one named, visible source file in the submitted immutable snapshot.
+import { typedPortScope,linkedPortScope } from "./port-typed-scope.js";
 import { typedStorageScope, linkedStorageScope } from "./baremetal-storage-scope.js";
 import { typedBootSource } from "./boot-typed-scope.js";
 import { typedTimerScope, linkedTimerScope, typedTimerInterruptScope, linkedTimerInterruptScope } from "./timer-typed-scope.js";
@@ -72,6 +73,8 @@ export function validateProjectRequest(input, lesson, mode) {
       if(!scope||scope.kind!==(lesson.id==="trap-save-restore"?"trap":"counter"))
         throw new Error("Run this one-hart timer reference with the supplied source/linker and approved ordinary sentinel/count and DELTA inputs. Other edits may be assembled or linked only.");
     }
+    const port=lesson.id==="port-statistics"&&lesson.typedPortReference===true;
+    if(port&&!typedPortScope(snapshot))throw new Error("This current port is build/export-only. Browser execution requires one of the eleven exact qualified ordinary source/linker pairs.");
     const storage=lesson.typedStorageReference===true&&["startup-storage","linker-placement","mmio-poll"].includes(lesson.id);
     if(storage){
       const scope=typedStorageScope(snapshot),expected={"startup-storage":"startup","linker-placement":"placement","mmio-poll":"uart"}[lesson.id];
@@ -98,7 +101,7 @@ export function validateProjectRequest(input, lesson, mode) {
         selectedMode=Number(modes[0]?.[1]),n=Number(counts[0]?.[1]);
       if(modes.length!==1||counts.length!==1||!allowed.includes(selectedMode)||!Number.isSafeInteger(n)||n>1000||(selectedMode===0&&n!==1))
         throw new Error("Choose this activity's specified MODE and bounded COUNT before running.");
-    } else if (!timer&&!irq&&!storage&&!staticFence&&!single&&(lesson.id !== "boot-print" || !lesson.baremetalReference))
+    } else if (!timer&&!irq&&!storage&&!port&&!staticFence&&!single&&(lesson.id !== "boot-print" || !lesson.baremetalReference))
       throw new Error("This typed bare-metal activity is not yet qualified for execution; assemble or link only.");
   }
   return snapshot;
@@ -280,6 +283,7 @@ export async function linkProject(handle, settings = {}) {
   const timerScope=bare?linkedTimerScope(project,elf,linked):null;
   const timerInterruptScope=bare?linkedTimerInterruptScope(project,elf,linked):null;
   const storageScope=bare?linkedStorageScope(project,elf,linked,segments):null;
+  const portScope=bare?linkedPortScope(project,elf,linked,segments):null;
   // Selected static checkpoint is a held boundary, not an executed loop.
   if(staticFence)park=staticFence.result;
   if(storageScope?.held)park=storageScope.result;
@@ -313,11 +317,11 @@ export async function linkProject(handle, settings = {}) {
     elf: bytes, objectBytes: objects.reduce((n, o) => n + o.bytes.length, 0),
     diagnostics: diagnostics.join("\n").trim(), program: source, lineOffset: 0,
     elfMetadata: { entry: elf.entry, elfClass: elf.elfClass, machine: elf.machine },
-    ...(bare ? {park,buildOptions:project.buildOptions,...(staticFence?{staticFence}: {}),...(timerScope?{timerScope}: {}),...(timerInterruptScope?{timerInterruptScope}: {}),...(storageScope?{storageScope}: {})} : {}),
+    ...(bare ? {park,buildOptions:project.buildOptions,...(staticFence?{staticFence}: {}),...(timerScope?{timerScope}: {}),...(timerInterruptScope?{timerInterruptScope}: {}),...(storageScope?{storageScope}: {}),...(portScope?{portScope}: {})} : {}),
     entry, end: 0, data, hasDataSymbol: elf.symbols.has("lesson_data"),
     symbols: textSymbols(elf, text), text, segments, ...linked,
     project: { ...(bare?{target:"bare-metal",hartCount:project.buildOptions.hartCount}:{}), entry: project.entry, files: project.files.map(f => f.name),
-      commands, objects: objects.map(o => objectMetadata(o.name, o.bytes)), linkedBytes: bytes.length, dataSymbols, ...(singleCounter?{singleCounter}:{}), ...(staticFence?{staticFence}:{}),...(timerScope?{timerScope}:{}),...(timerInterruptScope?{timerInterruptScope}:{}),...(storageScope?{storageScope}:{}),
+      commands, objects: objects.map(o => objectMetadata(o.name, o.bytes)), linkedBytes: bytes.length, dataSymbols, ...(singleCounter?{singleCounter}:{}), ...(staticFence?{staticFence}:{}),...(timerScope?{timerScope}:{}),...(timerInterruptScope?{timerInterruptScope}:{}),...(storageScope?{storageScope}:{}),...(portScope?{portScope}:{}),
       linkerScript: script,
       ...(artifact ? {artifact,...(objects.reduce((n,o)=>n+o.bytes.length,0)<=2*1024*1024?{artifactObjects:objects.map(o=>({name:o.name,bytes:o.bytes.slice()}))}:{})} : {}) },
   };

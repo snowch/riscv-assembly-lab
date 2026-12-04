@@ -258,3 +258,18 @@ independent UX/workflow/technical review, guarded merge and published
 smoke remain required; XIV and #129 separate.
 
 The 7402690662 instructional correction makes unit-specific host tasks visible before the editor, distinguishes unmodified example serial from edited current files, and makes /pico2/ the canonical optional setup with the original trip material archived. Ordinary 13.5 positive scope accepted; equivalent return-address repair remains required in 14.3. No broader legacy retirement or new board claim.
+
+### Chapter XIV integrated final candidate
+
+[#109](https://github.com/snowch/riscv-assembly-lab/issues/109) /
+[#115](https://github.com/snowch/riscv-assembly-lab/pull/115) now integrates
+all six required canonical mastery assessments on accepted Chapter XIII
+main 7e31b131. Existing 140 routes remain; candidate total is 146.
+Use the one approved shared project shell, genuine blank/own/explicit
+separate reference, current source/artifact/archive and actual ordinary
+results. The independently approved bounded 14.3 repair and 14.6 exact
+typed-port scope decisions and reduced hands-on limitations are explicit
+in [the final integration ledger](chapter14-final-integration.md).
+Current full exact-head CI and independent integrated review, protected
+merge, publication identity and live smoke precede closure of the epic
+and outstanding course-wide acceptance issues. No self-merge.

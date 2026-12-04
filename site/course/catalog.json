@@ -905,6 +905,54 @@
     "optional": true
   },
   {
+    "id": "array-statistics",
+    "title": "14.1 — Blank-file array statistics",
+    "summary": "Implement a complete signed RV64 array statistics program and verify its results and memory bounds.",
+    "module": "chapter-14",
+    "moduleTitle": "Chapter 14 — Mastery assessments",
+    "unit": "14.1"
+  },
+  {
+    "id": "separate-caller",
+    "title": "14.2 — Separate C caller and assembly library",
+    "summary": "Implement and link the signed array statistics routine through an independent C caller.",
+    "module": "chapter-14",
+    "moduleTitle": "Chapter 14 — Mastery assessments",
+    "unit": "14.2"
+  },
+  {
+    "id": "debug-statistics",
+    "title": "14.3 — Diagnose and repair loop and call contracts",
+    "summary": "Predict two historical contract mistakes conceptually, then complete a correct nested-call routine and verify the actual linked read and return path.",
+    "module": "chapter-14",
+    "moduleTitle": "Chapter 14 — Mastery assessments",
+    "unit": "14.3"
+  },
+  {
+    "id": "decode-trace",
+    "title": "14.4 — Decode actual instructions and trace state",
+    "summary": "Use actual linked instruction state, not a multiple-choice decoder.",
+    "module": "chapter-14",
+    "moduleTitle": "Chapter 14 — Mastery assessments",
+    "unit": "14.4"
+  },
+  {
+    "id": "performance-explanation",
+    "title": "14.5 — Explain performance without false measurements",
+    "summary": "Use the exact actual 14.4 loop path as input to a separately labelled conceptual model.",
+    "module": "chapter-14",
+    "moduleTitle": "Chapter 14 — Mastery assessments",
+    "unit": "14.5"
+  },
+  {
+    "id": "port-statistics",
+    "title": "14.6 — Port array statistics to bare metal",
+    "summary": "Port the same guarded RV64 routine to the Chapter XII bare-metal startup and UART pattern.",
+    "module": "chapter-14",
+    "moduleTitle": "Chapter 14 — Mastery assessments",
+    "unit": "14.6"
+  },
+  {
     "id": "addition-wraps",
     "title": "Keep the bits that fit",
     "summary": "Observe a sum that exceeds a 64-bit register’s unsigned range.",

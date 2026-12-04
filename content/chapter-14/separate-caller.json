@@ -874,7 +874,7 @@
     "actual ABI SP/s0–s11 and guards",
     "complete exact source/export; independent explanation"
   ],
-  "integrationGate": "BLOCKED product integration: separate project/draft/reveal, true linker errors, result and actual memory/ABI observation, source/object identity, local UX/accessibility/offline and final independent review. This is not a learner activation.",
+  "integrationGate": "BLOCKED for publication until current full exact-head CI and independent integrated review/merge; current ordinary shared project and actual linked caller observations are integrated.",
   "blankTaskContract": {
     "placement": "before-or-immediately-adjacent-to-editor",
     "startProject": "scaffold",

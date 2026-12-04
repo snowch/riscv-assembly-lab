@@ -1,3 +1,5 @@
+import {portContractMarkup,portPracticeMarkup} from "../site/course/port-statistics-observation.js";
+import {writePortScopeData} from "./chapter14-port-scope-data.js";
 import {loadChapter13HostContent} from "./chapter13-host-content.js";
 import {chapter13HostMarkup,hostProjectLesson} from "./chapter13-host-markup.js";
 import {typedBaremetalMarkup,typedBaremetalObservation} from "../site/course/typed-baremetal-observation.js";
@@ -677,9 +679,10 @@ done.checked=completion().includes(lesson.id);
 done.addEventListener("change",()=>{setComplete(lesson.id,done.checked);renderCompletion();});
 mountTlbReference(document.getElementById("tlb-model"),createTlbTimeline,lesson.model);
 `);
-const localChapterFourteen=[];
+await writePortScopeData();
+const chapterFourteen=[];
 const statsDir=new URL("lessons/array-statistics/",root);
-if(process.argv.includes("--review-array-statistics")||process.argv.includes("--review-chapter-fourteen")){
+{
  const source=new URL("../content/chapter-14/",import.meta.url);
  const lesson=JSON.parse(await readFile(new URL("array-statistics.json",source),"utf8"));
  const readProject=key=>readFile(new URL(lesson.projects[key].folder+"/"+lesson.projects[key].entry,source),"utf8");
@@ -695,18 +698,12 @@ if(process.argv.includes("--review-array-statistics")||process.argv.includes("--
    chapterDrafts:{reference:{title:"Separate complete reference",starter:reference,task:"Read the separate complete reference; return to your own preserved draft."}},
    firstRun:"Write your own complete source, then choose Run to result. Compare actual literal s0–s2 with the three linked output words.",
    firstObservation:lesson.observationContract.copy,explanation:[],references:["rv64","xv6"]});
- localChapterFourteen.push(lesson);
- await mkdir(statsDir,{recursive:true});await writeFile(new URL(".local-stats-review",statsDir),"local only");
-}else{
- try{await readFile(new URL(".local-stats-review",statsDir));await rm(statsDir,{recursive:true});}catch(e){if(e.code!=="ENOENT")throw e;}
+ chapterFourteen.push(lesson);
+ await mkdir(statsDir,{recursive:true});
 }
 const xivUnits=[["separate-caller","14.2"],["debug-statistics","14.3"],["decode-trace","14.4"],["performance-explanation","14.5"]];
 for(const [key,unit] of xivUnits){
  const dir=new URL("lessons/"+key+"/",root);
- if(!process.argv.includes("--review-chapter-fourteen")){
-   try{await readFile(new URL(".local-stats-review",dir));await rm(dir,{recursive:true});}catch(e){if(e.code!=="ENOENT")throw e;}
-   continue;
- }
  const base=new URL("../content/chapter-14/",import.meta.url);
  const lesson=JSON.parse(await readFile(new URL(key+".json",base),"utf8"));
  const cfg=lesson.assessmentProject??JSON.parse(await readFile(new URL("array-statistics.json",base),"utf8")).assessmentProject;
@@ -731,12 +728,34 @@ for(const [key,unit] of xivUnits){
    firstRun:lesson.firstRun??(worksheet?"Link the current source, then choose Run to result. Use actual linked-address manual Step for the worksheet.":"Complete the own scaffold, assemble and link, then Run to actual inspect_result."),
    firstObservation:lesson.firstObservation??"Compare actual linked registers and observations with your own expectations; no automatic grade.",
    numberReadings:"hex",foldSource:false,referenceShell:"result",referenceStart:"run",referenceComposition:true,explanation:[],references:["rv64","xv6"]});
- localChapterFourteen.push(lesson);
- await mkdir(dir,{recursive:true});await writeFile(new URL(".local-stats-review",dir),"local only");
+ chapterFourteen.push(lesson);
+ await mkdir(dir,{recursive:true});
+}
+{
+ const base=new URL("../content/chapter-14/",import.meta.url);
+ const lesson=JSON.parse(await readFile(new URL("port-statistics.json",base),"utf8"));
+ const cfg={target:"bare-metal",hartCount:1,march:"rv64ima_zicsr_zifencei",mabi:"lp64",assemblerRelax:false,linkerRelax:false,linkerScript:"lab.ld"};
+ const project=async name=>{
+   const p=lesson.projects[name];
+   const files=await Promise.all(p.files.map(async file=>({name:file,source:await readFile(new URL(p.folder+"/"+file,base),"utf8")})));
+   return {entry:p.entry,files,buildOptions:cfg,boundaries:[],results:["s0","s1","s2"],dataLabels:["values","end_values","before","after","out","out_before","out_after"]};
+ };
+ const drafts={explore:await project("blank"),reference:await project("starter")};
+ for(const row of lesson.caseTable)if(row.id!=="starter")drafts["ref-"+row.id]=await project(row.id);
+ const starter=drafts.explore.files.find(f=>f.name==="lesson.s").source;
+ if(starter!=="")throw Error("The own port must remain genuinely blank.");
+ const chapterDrafts=Object.fromEntries(Object.entries(drafts).filter(([k])=>k!=="explore").map(([k,p])=>[k,{title:k==="reference"?"Separate qualified starter reference":"Separate qualified "+k.slice(4)+" reference",starter:p.files.find(f=>f.name==="lesson.s").source,task:"Observe this exact current ordinary reference. Return to your independent preserved own port."}]));
+ Object.assign(lesson,{unit:"14.6",title:"14.6 — "+lesson.title,target:"bare-metal",baremetalReference:true,typedPortReference:true,projectReference:true,projectDrafts:drafts,chapterDrafts,starter,
+   chapterExploreLabel:"My blank port",chapterReturnLabel:"Return to my own port",
+   firstRun:"Build your own source; select an exact qualified separate example for browser Run. Other edits can be built and exported.",
+   firstObservation:"Actual literal registers, output bytes and guards are distinct from expected values; UART is progress only.",
+   numberReadings:"hex",foldSource:false,referenceShell:"result",referenceStart:"run",referenceComposition:true,explanation:[],references:["rv64","xv6"]});
+ chapterFourteen.push(lesson);
+ await mkdir(new URL("lessons/port-statistics/",root),{recursive:true});
 }
 const hostChapter=await loadChapter13HostContent();
 for(const unit of hostChapter.units)await mkdir(new URL("lessons/"+unit.id+"/",root),{recursive:true});
-const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, chapterTwelve, chapterEight, chapterNine, [...localChapterTen,...localOrdering], [...localAscii,...localSv39,...localTlb],hostChapter.units.map(l=>({...l,title:l.unit+" — "+l.title})),localChapterFourteen);
+const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, chapterTwelve, chapterEight, chapterNine, [...localChapterTen,...localOrdering], [...localAscii,...localSv39,...localTlb],hostChapter.units.map(l=>({...l,title:l.unit+" — "+l.title})),chapterFourteen);
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -870,7 +889,7 @@ function validate() {
       throw new Error("Empty module " + module.id);
 }
 validate();
-for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive, ...chapterSix, ...chapterEight.filter(lesson=>lesson.fpReference), ...localChapterTen, ...chapterTwelve, ...localAscii, ...localChapterFourteen]) {
+for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo, ...chapterThree, ...chapterFour, ...chapterFive, ...chapterSix, ...chapterEight.filter(lesson=>lesson.fpReference), ...localChapterTen, ...chapterTwelve, ...localAscii, ...chapterFourteen]) {
   const index = lessons.indexOf(lesson);
   const machine = lesson === machineLesson;
   const instructionLesson = lesson === sourceLesson;
@@ -898,7 +917,7 @@ for (const lesson of [...lessons, ...openingSequence.slice(1, -1), ...chapterTwo
   const notation = lesson.id === "read-bits";
   const signedReference = lesson.id === "one-pattern-two-readings";
   const numberModel = notation || signedReference;
-  const compactIntro = lesson.statsReference?statsContractMarkup(lesson):lesson.assessmentWorksheet?worksheetContractMarkup(lesson):composition && !xiProgram(lesson) && !lesson.projectDrafts?.explore?.buildOptions ? `<section class="reference-introduction${numberModel?' reference-introduction-model':''}" aria-label="Before you run"><div class="reference-introduction-copy">${notation?paragraphs(lesson.before)+'<p class="reference-worked-notation"><code>0010 1010 = 0x2A = 42</code></p>':signedReference?'<p>Same bits, two readings: the leftmost weight is +128 unsigned or −128 signed. To negate +5, flip the eight bits and add one.</p>':addReference?'<p>ADD reads t0 and t1, adds their values and writes the result to t2. The destination comes first.</p>':machine?'<p>Registers hold values inside the processor. The program counter (PC) is the address of the next instruction. Here t0 and t1 receive inputs; t2 receives their sum. Temporary registers may start nonzero: old t2 is not an input to ADD.</p>':instructionLesson?'<p>The assembler can turn one source line, a pseudo-instruction such as <code>li</code>, into several machine instructions.</p>':lesson.encodingMode?paragraphs([lesson.summary]):lesson.arithmeticMode?paragraphs(lesson.before):paragraphs([lesson.summary])}</div>${numberModel?scratchMarkup(lesson):""}</section>` : "";
+  const compactIntro = lesson.typedPortReference?portContractMarkup(lesson):lesson.statsReference?statsContractMarkup(lesson):lesson.assessmentWorksheet?worksheetContractMarkup(lesson):composition && !xiProgram(lesson) && !lesson.projectDrafts?.explore?.buildOptions ? `<section class="reference-introduction${numberModel?' reference-introduction-model':''}" aria-label="Before you run"><div class="reference-introduction-copy">${notation?paragraphs(lesson.before)+'<p class="reference-worked-notation"><code>0010 1010 = 0x2A = 42</code></p>':signedReference?'<p>Same bits, two readings: the leftmost weight is +128 unsigned or −128 signed. To negate +5, flip the eight bits and add one.</p>':addReference?'<p>ADD reads t0 and t1, adds their values and writes the result to t2. The destination comes first.</p>':machine?'<p>Registers hold values inside the processor. The program counter (PC) is the address of the next instruction. Here t0 and t1 receive inputs; t2 receives their sum. Temporary registers may start nonzero: old t2 is not an input to ADD.</p>':instructionLesson?'<p>The assembler can turn one source line, a pseudo-instruction such as <code>li</code>, into several machine instructions.</p>':lesson.encodingMode?paragraphs([lesson.summary]):lesson.arithmeticMode?paragraphs(lesson.before):paragraphs([lesson.summary])}</div>${numberModel?scratchMarkup(lesson):""}</section>` : "";
   const compactTask = lesson.statsReference?lesson.firstRun:xiProgram(lesson)?lesson.firstRun:lesson.fpReference?lesson.firstRun:lesson.baremetalReference||lesson.projectDrafts?.explore?.buildOptions?lesson.firstRun:lesson.encodingMode?`Choose Start debugging (${lesson.chapterStartBreakpoint.label}). Read the linked word; select a field under Detailed actual observations. Predict, then Step instruction and compare the actual result.`:lesson.arithmeticMode==="digit-counter"?"Write the calculation between entry and exit. Initialize every algorithm register; untouched t2 is incoming state, not the answer. Choose Run to result and compare actual t0 and t2.":lesson.arithmeticMode?lesson.firstRun:notation?lesson.firstRun:signedReference?"Choose Start stepping, then Step instruction three times. Compare the signed and full hex readings.":addReference?"Choose Start debugging (Before ADD). Predict t2, then Step instruction once and compare the actual sum.":machine?"Choose Start stepping, then Step instruction three times. Compare the PC and changed registers; x0 stays zero.":instructionLesson?"Choose Start stepping, then Step instruction. Compare the linked bytes for li t0, 4097 and the actual register readings.":focus?"Choose Start stepping, then Step instruction. Compare t0 and t2 with the source expanded or folded.":programStructure?"Choose Start debugging to pause before write. Step instruction to observe the actual output and a0. Continue to the exit call.":"Write a complete xv6 program: set t0=7, t1=5, t3=9; add them into t2. Label the next instruction inspect_result, then exit. Predict the sum and choose Run to result.";
   lesson.ui = {
     stack: index >= lessons.findIndex((l) => l.id === "calls-and-returns"),
@@ -1000,7 +1019,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
  ${`<section id="experiment" class="next-step"><div><h2>Change it and run again</h2><p>${inline(lesson.experiment.task)}</p><details><summary>A hint</summary><p>${inline(lesson.experiment.hint)}</p></details>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}
  ${lesson.workedCases ? `<section class="next-step" id="arithmetic-worked-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.workedCases.columns,lesson.workedCases.rows,lesson.ecallWriteReference?"Expected user write result":lesson.asciiReference?"Expected output bytes and count":lesson.loopLabel?"Expected sums":lesson.branchReference?"Expected branch paths and readings":lesson.arithmeticMode==="jump"?"Expected jump results":lesson.chapterFourMemory?"Expected memory and register readings":"Expected arithmetic readings",lesson.chapterFourMemory&&lesson.workedCases.columns.length>5?"chapter4-wide":lesson.arithmeticMode)}</div></section>` : ""}
  ${lesson.followups?.map((item,index)=>`<section class="next-step" id="arithmetic-followup-${index+1}"><div><h2>${inline(item.title)}</h2><p>${inline(item.task)}</p><details><summary>A hint</summary><p>${inline(item.hint)}</p></details><p><a href="#workbench">Return to the code workbench</a></p></div></section>`).join("")??""}
- ${lesson.fpReference ? fpPracticeMarkup(lesson)+(lesson.fpConceptual??"") : lesson.statsReference ? statsPracticeMarkup(lesson) : lesson.assessmentWorksheet ? worksheetPracticeMarkup(lesson) : lesson.baremetalReference ? `<section class="next-step" id="baremetal-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.caseColumns,lesson.cases,typedBaremetalObservation(lesson)?"Supported ordinary cases":lesson.trapReference?"Expected preserved register":"Expected serial byte counts")}</div></section>` : numberReadings ? (lesson.asciiReference || lesson.algorithmHints || lesson.chapterFourMemory || lesson.callStackReference || lesson.projectReference ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "") + Object.entries(lesson.chapterDrafts).filter(([,d])=>d.objectiveFollowup).map(([key])=>numberPracticeMarkup(lesson,key)).join("")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
+ ${lesson.fpReference ? fpPracticeMarkup(lesson)+(lesson.fpConceptual??"") : lesson.typedPortReference ? portPracticeMarkup(lesson) : lesson.statsReference ? statsPracticeMarkup(lesson) : lesson.assessmentWorksheet ? worksheetPracticeMarkup(lesson) : lesson.baremetalReference ? `<section class="next-step" id="baremetal-cases"><div><h2>Compare the cases</h2>${caseTable(lesson.caseColumns,lesson.cases,typedBaremetalObservation(lesson)?"Supported ordinary cases":lesson.trapReference?"Expected preserved register":"Expected serial byte counts")}</div></section>` : numberReadings ? (lesson.asciiReference || lesson.algorithmHints || lesson.chapterFourMemory || lesson.callStackReference || lesson.projectReference ? numberPracticeMarkup(lesson) : numberPracticeMarkup(lesson,"exercise") + (lesson.chapterDrafts.elapsed ? numberPracticeMarkup(lesson,"elapsed") : "") + Object.entries(lesson.chapterDrafts).filter(([,d])=>d.objectiveFollowup).map(([key])=>numberPracticeMarkup(lesson,key)).join("")) : lesson.challenge ? `<details id="challenge" class="challenge-section"><summary>Optional exercise <span>Practise on fresh inputs</span></summary><div id="exercise-preview" class="exercise-body"><p id="exercise-task">${inline(lesson.challenge.task)}</p><p>Load exercise opens your exercise draft or its starter. Return to example brings back your separate example draft.</p><button id="start-challenge">Load exercise</button></div></details>` : `<section id="independent-task" class="next-step"><div><h2>${opening ? "Practical check" : "Write your own program"}</h2><ol>${lesson.independentTask.map((step) => `<li>${inline(step)}</li>`).join("")}</ol>${opening ? '<p><a href="#workbench">Return to the code workbench</a></p>' : ""}</div></section>`}`}
  ${lesson.afterActivities ? `<section class="lesson-explanation" id="after-activities"><h2>Alignment, bounds and accessibility</h2>${paragraphs(lesson.afterActivities)}</section>` : ""}${lesson.bootTransfer ? `<section id="boot-transfer" class="lesson-explanation">
  <h2>Boot in QEMU</h2>
  <p>${inline(lesson.bootTransfer.qemuIntro)}</p>

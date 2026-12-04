@@ -14,7 +14,7 @@
     "Read the three output dwords in both 64-bit hexadecimal and signed decimal."
   ],
   "experiment": {
-    "task": "Build your full port and inspect the real source and ELF in the qualified target. At inspect_result record actual s0, s1, s2, the output bytes, guards and UART. Repeat the fresh cases using the same routine as the xv6 program.",
+    "task": "Port your array routine. Initialize the stack, call the same routine, and replace OS exit with the UART progress marker and park. Build your own source; use the qualified examples for browser observations or run your own exported ELF in the documented external QEMU workflow. Record real literal s0/s1/s2, allocated output/guard bytes and actual return/park from the qualified case; repeat ordinary fresh cases. UART is progress only.",
     "hint": "The linker and UART code are visible. The UART text only marks progress. Use the debugger and memory evidence for correctness."
   },
   "projects": {
@@ -400,5 +400,7 @@
     "Reproduce the exact external QEMU source and ELF",
     "Explain RV32 limits for optional transfer"
   ],
-  "integrationGate": "BLOCKED until C qualifies the production browser bare-metal target and A integrates and verifies the assessment chapter. The external QEMU observation applies to the specified native virt target."
+  "integrationGate": "BLOCKED for publication until current full exact-head CI and independent integrated review/merge. The eleven exact qualified source/linker/ELF pairs only may Run; any other current edit is build/export-only with external learner workflow.",
+  "primaryTask": "Port your array routine. Initialize the stack, call the same routine, and replace OS exit with the UART progress marker and park. Build your own source; use the qualified examples for browser observations or run your own exported ELF in the documented external QEMU workflow.",
+  "qualificationScope": "Eleven exact authored, independently qualified source/linker/ELF pairs only. Other own edits remain complete editable build/export-only; external QEMU is a separate target and no live physical/ROM claim."
 }

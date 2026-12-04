@@ -28,7 +28,7 @@ async function menu(page,id) {
   await expect(panel.locator(".course-menu-legacy")).toHaveJSProperty("open",false);
   await expect(panel.locator('.chapter-menu-group[data-course-module="chapter-1"] a')).toHaveCount(8);
   await expect(panel.locator('a[aria-current="page"]')).toHaveAttribute("href",`../${id}/`);
-  await expect(marks(page)).toHaveCount(140);
+  await expect(marks(page)).toHaveCount(146);
   return toggle;
 }
 async function capture(page,moment,selector) {
@@ -159,7 +159,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     await page.goto(base+"/");
     const catalogue=await page.evaluate(()=>fetch("./course/catalog.json").then(r=>r.json()));
     expect(catalogue.slice(0,8).map(x=>x.id)).toEqual(sequence);
-    expect(catalogue.length).toBe(140);
+    expect(catalogue.length).toBe(146);
     await page.getByRole("link",{name:/Start the course/}).click();
     for(const id of sequence){
       await expect(page).toHaveURL(new RegExp(`/lessons/${id}/$`));
@@ -411,6 +411,20 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
       await expect(page.locator("#download")).toBeEnabled();
       await expect(page.locator("#run,#debug,#step,#project-link,#project-assemble")).toHaveCount(0);
       console.log("OFFLINE_JOURNEY optional host",id);
+    }
+    const chapterFourteen=["array-statistics","separate-caller","debug-statistics","decode-trace","performance-explanation","port-statistics"];
+    expect(catalogue.filter(l=>l.module==="chapter-14").map(l=>l.id)).toEqual(chapterFourteen);
+    for(const id of chapterFourteen){
+      await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
+      await expect(page.getByRole("navigation",{name:"Breadcrumb"})).toContainText("Chapter 14 — Mastery assessments");
+      expect(await page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
+      await expect(page.locator("#project-link")).toBeEnabled();
+      if(id==="port-statistics"){
+        await expect(page.locator("#source")).toHaveValue("");
+        await expect(page.locator("#run")).toBeDisabled();
+        await expect(page.locator("#port-run-availability")).toContainText("build/export-only");
+      }else if(id==="array-statistics")await expect(page.locator("#source")).toHaveValue("");
+      console.log("OFFLINE_JOURNEY assessment",id);
     }
     await next(page).click();
     await expect(page).toHaveURL(/\/lessons\/addition-wraps\/$/);

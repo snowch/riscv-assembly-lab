@@ -2,7 +2,7 @@
 import { escape, icon } from "../site/course/html.js";
 
 export const chapterOneId = "chapter-1";
-export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], chapterThree = [], chapterFour = [], chapterFive = [], chapterSix = [], chapterSeven = [], chapterTwelve = [], chapterEight = [], chapterNine = [], localChapterTen = [], chapterEleven = [], chapterThirteen = [], localChapterFourteen = []) {
+export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], chapterThree = [], chapterFour = [], chapterFive = [], chapterSix = [], chapterSeven = [], chapterTwelve = [], chapterEight = [], chapterNine = [], localChapterTen = [], chapterEleven = [], chapterThirteen = [], chapterFourteen = []) {
   const groups = [
     {
       id: chapterOneId,
@@ -22,7 +22,7 @@ export function createCourseNavigation(opening, lessons, legacyModules, chapterT
     ...(chapterEleven.length ? [{id:"chapter-11",title:"Chapter 11 — Operating systems",summary:"Observe ordinary user processes and compare clearly labelled recorded kernel examples and conceptual translation models.",lessons:[...chapterEleven].sort((a,b)=>Number(a.unit.split(".")[1])-Number(b.unit.split(".")[1]))}] : []),
     ...(chapterTwelve.length ? [{id:"chapter-12",title:"Chapter 12 — Bare-metal boot and I/O",summary:"Build complete bare-metal projects, observe ordinary boot/storage, UART and timer activity, and distinguish actual current evidence from conceptual or recorded references.",lessons:chapterTwelve.map(lesson=>({...lesson,module:"chapter-12",unit:lesson.unit??"12.1"}))}] : []),
     ...(chapterThirteen.length?[{id:"chapter-13",title:"Chapter 13 — Optional Pico 2 (host projects)",summary:"Optional complete RV32 board projects: edit all files and build on your own computer with the pinned SDK. No physical board required for host build or arithmetic checking.",lessons:chapterThirteen.map(lesson=>({...lesson,module:"chapter-13",optional:true}))}]:[]),
-    ...(localChapterFourteen.length ? [{id:"chapter-14",title:"Chapter 14 — Mastery assessments (local reference)",summary:"Local scoped assessment reference only.",lessons:localChapterFourteen}] : []),
+    ...(chapterFourteen.length ? [{id:"chapter-14",title:"Chapter 14 — Mastery assessments",summary:"Complete independent assessments from signed array routines to linking, debugging, performance and a qualified bare-metal port.",lessons:chapterFourteen}] : []),
     ...legacyModules.filter(module => lessons.some(lesson => lesson.module === module.id)).map(module => ({
       ...module,
       legacy: true,
