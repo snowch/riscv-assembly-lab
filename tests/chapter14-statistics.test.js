@@ -170,13 +170,13 @@ test("14.1 blank draft and eleven real guarded xv6 reference runs",async()=>{
   }
 });
 
-test("14.3 real count and return failures and separate repaired drafts",async()=>{
-  for (const row of debugging.caseTable) {
-    for (const variant of ["count","return","combined","repaired"]) {
-      const project = debugging.projects[variant+"-"+row.id];
-      assert.equal(project.revealOnly,variant==="repaired");
-      await guest(project,row,variant);
-    }
+test("14.3 ordinary corrected nested-call reference runs; historical fault projects are excluded",async()=>{
+  assert.deepEqual(Object.keys(debugging.projects).sort(),["repaired-empty","repaired-negative","repaired-one","repaired-starter","repaired-wrap","scaffold"]);
+  assert.equal(debugging.projects.scaffold.revealOnly,false);
+  for(const row of debugging.caseTable){
+    const project=debugging.projects["repaired-"+row.id];
+    assert.equal(project.revealOnly,true);
+    await guest(project,row,"repaired");
   }
 });
 

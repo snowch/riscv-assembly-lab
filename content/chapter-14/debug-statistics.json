@@ -4,54 +4,18 @@
   "language": "asm",
   "kind": "program",
   "foldSource": true,
-  "title": "Debug two planted faults",
-  "summary": "Use actual array reads, return addresses and bounded execution to reproduce and repair two independent faults.",
+  "title": "Diagnose and repair loop and call contracts",
+  "summary": "Predict two historical contract mistakes conceptually, then complete a correct nested-call routine and verify the actual linked read and return path.",
   "before": [
-    "The two labels mark the start of the array and the first byte after it. Subtract their addresses to get the array size in bytes. Each element occupies eight bytes, so shifting the byte count right by three gives the number of elements. For the empty case, pass zero elements and a null pointer explicitly.",
-    "A null pointer means address zero. The address difference is nonnegative and a multiple of eight because these labels surround only the contiguous array.",
-    "Use the linked address trace and the actual return path to locate the two faults. Start with each separate draft, then use the combined draft."
+    "First diagnose two historical mistakes without running them. A loop that continues when no elements remain violates the input contract. A nested call must preserve the outer caller’s saved continuation. Explain the first wrong next action and why in each conceptual case.",
+    "Complete the assembly-time placeholders in your own scaffold before running. The explicit aligned stack frame and common epilogue must preserve the outer return address on every path, including null/zero. The visible identity helper is a special case: it immediately returns and leaves the live scratch temporaries alone; ordinary callees may clobber them.",
+    "The two data labels surround the contiguous eight-byte input words. Subtract the actual linked addresses and shift the byte extent right by three to obtain the count. For the null/zero case pass a0=0 and a1=0 explicitly. Use only complete, in-range inputs when running."
   ],
   "experiment": {
-    "task": "Find the first incorrect instruction in each separate fault, then diagnose the combined file. Record actual addresses, output, PC and ra. Repair both, rerun empty, one and negative-only cases, and explain what you changed.",
-    "hint": "An empty input still has to return to the caller. Keep the run bounded while tracing execution and reveal the repair only after recording your explanation."
+    "task": "Write the missing instructions in your own complete scaffold. Assemble and link only first, then use actual linked instruction-address breakpoints to record incoming ra/sp at stats entry. Step the actual frame allocation and return-address save and inspect the saved word at the established frame slot. For ordinary nonempty inputs, compare each actual input load’s effective address with the linked extent. Verify the last remaining count is zero and the actual branch exits the loop without another input read. Zero/null reaches the result path without any input read. Observe the ordinary nested identity call, its linked post-call return, the restored outer ra/sp and the actual caller checkpoint. Compare actual output and saved registers on every fresh case. Record your prediction and chosen correction separately from observed values.",
+    "hint": "The assembler reports each incomplete placeholder. Complete all of them before executing. Use the separate correct reference only after your own attempt; it does not replace your own solution or evidence."
   },
   "projects": {
-    "count-starter": {
-      "folder": "debug-statistics-count-starter",
-      "entry": "lesson.s",
-      "files": [
-        "lesson.s"
-      ],
-      "exportFiles": [
-        "lesson.s"
-      ],
-      "revealOnly": false,
-      "target": "xv6"
-    },
-    "return-starter": {
-      "folder": "debug-statistics-return-starter",
-      "entry": "lesson.s",
-      "files": [
-        "lesson.s"
-      ],
-      "exportFiles": [
-        "lesson.s"
-      ],
-      "revealOnly": false,
-      "target": "xv6"
-    },
-    "combined-starter": {
-      "folder": "debug-statistics-combined-starter",
-      "entry": "lesson.s",
-      "files": [
-        "lesson.s"
-      ],
-      "exportFiles": [
-        "lesson.s"
-      ],
-      "revealOnly": false,
-      "target": "xv6"
-    },
     "repaired-starter": {
       "folder": "debug-statistics-repaired-starter",
       "entry": "lesson.s",
@@ -62,42 +26,6 @@
         "lesson.s"
       ],
       "revealOnly": true,
-      "target": "xv6"
-    },
-    "count-empty": {
-      "folder": "debug-statistics-count-empty",
-      "entry": "lesson.s",
-      "files": [
-        "lesson.s"
-      ],
-      "exportFiles": [
-        "lesson.s"
-      ],
-      "revealOnly": false,
-      "target": "xv6"
-    },
-    "return-empty": {
-      "folder": "debug-statistics-return-empty",
-      "entry": "lesson.s",
-      "files": [
-        "lesson.s"
-      ],
-      "exportFiles": [
-        "lesson.s"
-      ],
-      "revealOnly": false,
-      "target": "xv6"
-    },
-    "combined-empty": {
-      "folder": "debug-statistics-combined-empty",
-      "entry": "lesson.s",
-      "files": [
-        "lesson.s"
-      ],
-      "exportFiles": [
-        "lesson.s"
-      ],
-      "revealOnly": false,
       "target": "xv6"
     },
     "repaired-empty": {
@@ -112,42 +40,6 @@
       "revealOnly": true,
       "target": "xv6"
     },
-    "count-one": {
-      "folder": "debug-statistics-count-one",
-      "entry": "lesson.s",
-      "files": [
-        "lesson.s"
-      ],
-      "exportFiles": [
-        "lesson.s"
-      ],
-      "revealOnly": false,
-      "target": "xv6"
-    },
-    "return-one": {
-      "folder": "debug-statistics-return-one",
-      "entry": "lesson.s",
-      "files": [
-        "lesson.s"
-      ],
-      "exportFiles": [
-        "lesson.s"
-      ],
-      "revealOnly": false,
-      "target": "xv6"
-    },
-    "combined-one": {
-      "folder": "debug-statistics-combined-one",
-      "entry": "lesson.s",
-      "files": [
-        "lesson.s"
-      ],
-      "exportFiles": [
-        "lesson.s"
-      ],
-      "revealOnly": false,
-      "target": "xv6"
-    },
     "repaired-one": {
       "folder": "debug-statistics-repaired-one",
       "entry": "lesson.s",
@@ -160,42 +52,6 @@
       "revealOnly": true,
       "target": "xv6"
     },
-    "count-negative": {
-      "folder": "debug-statistics-count-negative",
-      "entry": "lesson.s",
-      "files": [
-        "lesson.s"
-      ],
-      "exportFiles": [
-        "lesson.s"
-      ],
-      "revealOnly": false,
-      "target": "xv6"
-    },
-    "return-negative": {
-      "folder": "debug-statistics-return-negative",
-      "entry": "lesson.s",
-      "files": [
-        "lesson.s"
-      ],
-      "exportFiles": [
-        "lesson.s"
-      ],
-      "revealOnly": false,
-      "target": "xv6"
-    },
-    "combined-negative": {
-      "folder": "debug-statistics-combined-negative",
-      "entry": "lesson.s",
-      "files": [
-        "lesson.s"
-      ],
-      "exportFiles": [
-        "lesson.s"
-      ],
-      "revealOnly": false,
-      "target": "xv6"
-    },
     "repaired-negative": {
       "folder": "debug-statistics-repaired-negative",
       "entry": "lesson.s",
@@ -206,6 +62,30 @@
         "lesson.s"
       ],
       "revealOnly": true,
+      "target": "xv6"
+    },
+    "repaired-wrap": {
+      "folder": "debug-statistics-repaired-wrap",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "scaffold": {
+      "folder": "debug-statistics-scaffold",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
       "target": "xv6"
     }
   },
@@ -223,7 +103,8 @@
         "-5",
         "7",
         "5"
-      ]
+      ],
+      "ownDraftTask": "Edit the current completed own source input data and its arguments to match this case; retain the aligned frame, complete nested call, and common ordinary return."
     },
     {
       "id": "empty",
@@ -232,7 +113,8 @@
         "0",
         "0",
         "0"
-      ]
+      ],
+      "ownDraftTask": "Use explicit null pointer and zero count on the current completed own source, with zero input words. Verify no input load, correct nested return and result 0/0/0."
     },
     {
       "id": "one",
@@ -243,7 +125,8 @@
         "9",
         "9",
         "9"
-      ]
+      ],
+      "ownDraftTask": "Edit the current completed own source input data and its arguments to match this case; retain the aligned frame, complete nested call, and common ordinary return."
     },
     {
       "id": "negative",
@@ -256,7 +139,21 @@
         "-11",
         "-2",
         "-22"
-      ]
+      ],
+      "ownDraftTask": "Edit the current completed own source input data and its arguments to match this case; retain the aligned frame, complete nested call, and common ordinary return."
+    },
+    {
+      "id": "wrap",
+      "input": [
+        "9223372036854775807",
+        "1"
+      ],
+      "expected": [
+        "1",
+        "9223372036854775807",
+        "-9223372036854775808"
+      ],
+      "ownDraftTask": "Edit the current completed own source input data and its arguments to match this case; retain the aligned frame, complete nested call, and common ordinary return."
     }
   ],
   "observe": [
@@ -268,13 +165,46 @@
   ],
   "result": "s2",
   "rubric": [
-    "Reproduce each fault and record real PC, registers and memory",
-    "Explain the first incorrect instruction and chosen repair",
-    "Check actual complete fresh cases and normal return"
+    "Explain the conceptual contract mistakes and expected next action without executing either historical faulty variant.",
+    "Complete the genuine assembler-diagnostic scaffold in your own draft and demonstrate actual linked ordinary input/read-bound and correct nested-call ABI path, including explicit zero/no input read.",
+    "Record the own draft actual fresh outputs/guards, caller return, preserved sp and s0–s11; retain source/linker/ELF identity and separate actual observation from expectations."
   ],
-  "integrationGate": "BLOCKED until A integrates the approved assessment and reveal controls, real actions and source exports, then independently verifies the complete chapter.",
+  "integrationGate": "BLOCKED pending integrated shared-assessment UI, ordinary current project UX/manual evidence, full exact-head CI and independent chapter acceptance. No live historical faulty-variant execution.",
   "referenceReveal": {
-    "count": "The nonnegative branch after decrement reads the after guard on nonempty input. The corrected loop stops when the remaining count reaches zero.",
-    "return": "The call to identity overwrites ra even when the array is empty. The repair saves the caller return address in a 16-byte aligned frame and restores it on the common return path. This exact identity only returns, so it leaves the scratch result registers intact."
+    "count": "The remaining-element count describes whether another element belongs to the contract. The correct routine leaves the input loop when no elements remain; empty/null does not enter it.",
+    "return": "The correct outer routine saves the incoming continuation in an aligned frame, performs the ordinary nested identity call, and restores the saved continuation and stack pointer before returning. This exact identity preserves the live scratch values; most routines may clobber caller-saved registers."
+  },
+  "conceptualDiagnosis": {
+    "label": "Historical conceptual diagnosis (not executable and not measured)",
+    "questions": [
+      {
+        "title": "Input bound",
+        "model": "The counter represents how many elements are still unprocessed. At zero the next action must be the result path, not another input read.",
+        "prompt": "What contract would be violated by continuing the loop after the count reaches zero?"
+      },
+      {
+        "title": "Nested call",
+        "model": "The outer call has an incoming continuation. The nested identity call has its own continuation. The aligned stack frame preserves the outer continuation until the common return.",
+        "prompt": "Why must the outer return resume its own caller rather than the nested-call continuation?"
+      }
+    ],
+    "scope": "The historical mistaken programs are not active learner drafts. Predict and explain conceptually, then execute only the completed ordinary correct routine. This deliberately replaces live fault reproduction."
+  },
+  "assessmentProject": {
+    "entry": "lesson.s",
+    "linkerFile": "user.ld",
+    "linkerSource": "site/course/user.ld",
+    "buildOptions": {
+      "march": "rv64gc",
+      "mabi": "lp64d",
+      "assemblerRelax": false,
+      "linkerRelax": false,
+      "linkerScript": "user.ld"
+    }
+  },
+  "historicalProvenance": {
+    "commit": "e6683f963ebec57fa5c3016006b7bef60bc61421",
+    "documentation": "docs/course-audit/chapter14-content-integration.md",
+    "scope": "Historical source and recorded evidence only; not active routes, draft choices, or executed tests. Replaced by conceptual diagnosis and actual correct-path evidence."
   }
 }

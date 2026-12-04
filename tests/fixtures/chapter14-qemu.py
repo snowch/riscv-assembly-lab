@@ -219,10 +219,11 @@ if __name__ == "__main__":
         for key, config in configs.items():
             for row in config["caseTable"]:
                 if key == "debug-statistics":
-                    for variant in ("count","return","combined","repaired"):
-                        inspect(temp,source_project(config,variant+"-"+row["id"]),row,variant,False)
-                        total += 1
+                    # The replacement specification removes live historical
+                    # fault replay. Only the ordinary corrected source is active.
+                    inspect(temp,source_project(config,"repaired-"+row["id"]),row,"repaired",False)
+                    total += 1
                 else:
                     inspect(temp,source_project(config,row["id"]),row,"reference",key=="port-statistics")
                     total += 1
-    print(json.dumps({"actualCases":total,"userDebugger":27,"bareMetal":11}),flush=True)
+    print(json.dumps({"actualCases":total,"userDebugger":len(configs["array-statistics"]["caseTable"])+len(configs["debug-statistics"]["caseTable"]),"bareMetal":len(configs["port-statistics"]["caseTable"])}),flush=True)

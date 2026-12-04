@@ -45,6 +45,7 @@ test("14.1, 14.3 and 14.6 keep complete standalone sources, blanks and repair re
     assert.match(source,/la a0,values\n    la t0,end_values\n    sub t0,t0,a0\n    srli a1,t0,3\n    la a2,out/);
    }
    assert.equal(project.revealOnly,id!=="debug-statistics"||label.startsWith("repaired-"));
+   if(id==="debug-statistics"&&label==="scaffold")assert.equal((source.match(/\.error "TODO:/g)??[]).length,5);
   }
  }
 });
