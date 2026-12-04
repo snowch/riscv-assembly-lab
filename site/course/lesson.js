@@ -112,7 +112,7 @@ const controller = createWorkbench(lesson, {
     if (programStructure) renderProgramStructure(view);
     openingStep?.(view);
     renderAdd?.(view);
-    if(projectObserver){projectObserver(view);if(fpObserver)fpObserver(view);if(statsObserver)statsObserver(view);if(lesson.typedBootReference||typedBaremetalObservation(lesson))baremetalObserver?.(view);return;}
+    if(projectObserver){projectObserver(view);if(fpObserver)fpObserver(view);if(statsObserver)statsObserver(view);if(lesson.assessmentWorksheet){loopDecodeObserver?.(view);document.getElementById("assessment-answers").hidden=view.activity!=="reference";}if(lesson.typedBootReference||typedBaremetalObservation(lesson))baremetalObserver?.(view);return;}
     if (xiObserver){xiObserver(view);return;}
     if (objectiveObserver(view)) return;
     if (fpObserver) fpObserver(view);

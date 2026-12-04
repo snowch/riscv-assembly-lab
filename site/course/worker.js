@@ -786,10 +786,10 @@ async function publishBuild(data) {
     if(data.project){
       const {readElf}=await import("./elf.js"),{linkedStatsOutput}=await import("./array-statistics-observation.js");
       const snapshot=projectModule.validateProject(data.project);
-      built.statsOutputBinding=linkedStatsOutput(lesson,readElf(built.elf),built.segments);
+      built.statsOutputBinding=linkedStatsOutput(lesson,readElf(built.elf),built.segments,snapshot.files.map(f=>f.name));
       statsIdentity={source:await digest(snapshot.files.find(f=>f.name===snapshot.entry).source),elf:await sha256(built.elf),
         linker:await digest(snapshot.files.find(f=>f.name===snapshot.buildOptions.linkerScript).source),
-        projectSHA256:await digest(JSON.stringify(snapshot)),projectOperation};
+        projectSHA256:await digest(JSON.stringify(snapshot)),files:await Promise.all(snapshot.files.map(async f=>({name:f.name,sha256:await digest(f.source)}))),projectOperation};
     }
   }
   if(elfStackSampler||ecallWriteSampler||processSampler){
@@ -1018,7 +1018,7 @@ onmessage = async ({ data }) => {
   projectOperation = data.project?.buildOptions ? data.projectOperation : null;
   try {
     lesson = { ...data.lesson, debug: !!data.debug };
-    if(lesson.id==="array-statistics"&&lesson.statsReference){asciiRunRevision=data.asciiRunRevision;statsOutputSampler=(await import("./array-statistics-observation.js")).sampleStatsOutput;}
+    if(["array-statistics","debug-statistics","separate-caller"].includes(lesson.id)&&lesson.statsReference){asciiRunRevision=data.asciiRunRevision;statsOutputSampler=(await import("./array-statistics-observation.js")).sampleStatsOutput;}
     if(lesson.id==="ascii-uppercase"&&lesson.asciiReference){asciiRunRevision=data.asciiRunRevision;asciiOutputSampler=(await import("./ascii-output.js")).sampleAsciiOutput;}
     if(lesson.id==="elf-load-stack"&&lesson.elfStackReference){asciiRunRevision=data.asciiRunRevision;elfStackSampler=(await import("./elf-stack-observation.js")).sampleElfStack;}
     if(["ecall-write","exceptions-interrupts"].includes(lesson.id)&&lesson.ecallWriteReference){asciiRunRevision=data.asciiRunRevision;ecallWriteSampler=(await import("./ecall-write-observation.js")).sampleEcallWrite;}
