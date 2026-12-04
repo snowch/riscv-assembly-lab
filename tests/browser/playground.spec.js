@@ -371,6 +371,32 @@ test("lesson footers omit the redundant playground link and projects remain acce
   await expect(page.locator("#open-playground")).toHaveCount(0);
 });
 
+// The editor gutter is virtualized: a numbered source line outside the
+// current editor viewport may not have a DOM button. Use the visible Debugger
+// line-number form, then verify its actual linked address against the real PC.
+async function selectRecordBreakpoint(page,line){
+  await openTools(page,"debugger");
+  const list=page.locator("#debug-breakpoints li");
+  await expect(list).toHaveCount(0);
+  await page.getByRole("spinbutton",{name:"Assembly line"}).fill(String(line));
+  await page.getByRole("button",{name:"Toggle breakpoint"}).click();
+  await expect(list).toHaveCount(1);
+  await expect(list).toContainText(`Line ${line} ·`);
+  await expect(page.getByRole("button",{name:`Remove line ${line}`,exact:true})).toBeVisible();
+  await expect(page.locator("#debug-breakpoint-status")).toHaveText("1 selected breakpoint.");
+}
+async function actualRecordPause(page,line){
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+  await expect(page.locator("#step-location")).toContainText(`source line ${line}`);
+  const linked=page.locator("#debug-breakpoints li span");
+  await expect(linked).toHaveText(new RegExp(`^Line ${line} · 0x[0-9a-f]+$`,"i"));
+  const address=(await linked.textContent()).match(/0x[0-9a-f]+/i)[0];
+  const pc=(await page.locator("#step-location").textContent()).match(/PC (0x[0-9a-f]+)/i)?.[1];
+  expect(pc).toBeTruthy();
+  expect(BigInt(pc)).toBe(BigInt(address));
+  return BigInt(pc);
+}
+
 test("optional complete record selection and scale keeps original cases and exports current source",async({page})=>{
  test.setTimeout(150000);
  const folder=new URL("../../content/final-transfer/",import.meta.url);
@@ -392,17 +418,31 @@ test("optional complete record selection and scale keeps original cases and expo
    const lines=edited.split("\n");
    const bound=lines.findIndex(x=>x.includes("bgeu t4, t0, scale_records"))+1;
    const scale=lines.findIndex(x=>x.trim()==="mv a1, t2")+1;
-   await openTools(page,"debugger");
-   await page.locator(`[data-breakpoint-line="${bound}"]`).click();
+   // Exercise the supported offscreen source-line path explicitly: after
+   // navigating to the end of this long source, line 15 need not be rendered.
+   await page.locator(".source-code-editor .cm-content").press("Control+End");
+   await selectRecordBreakpoint(page,bound);
    await page.locator("#debug").click();
-   await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
-   await expect(page.locator("#step-location")).toContainText(`source line ${bound}`);
+   const boundPC=await actualRecordPause(page,bound);
    await page.locator("#step").click();
    await expect(page.locator("#step-location")).toContainText(`source line ${scale}`);
+   await expect(page.locator("#state-badge")).toHaveText("Paused");
+   const scalePC=(await page.locator("#step-location").textContent()).match(/PC (0x[0-9a-f]+)/i)?.[1];
+   expect(scalePC).toBeTruthy();expect(BigInt(scalePC)).not.toBe(boundPC);
    await page.locator("#stop").click();
-   await page.locator(`[data-breakpoint-line="${bound}"]`).click();
+   await expect(page.locator("#state-badge")).toHaveText("Stopped");
+   await openTools(page,"debugger");
+   await page.getByRole("button",{name:`Remove line ${bound}`,exact:true}).click();
+   await expect(page.locator("#debug-breakpoints li")).toHaveCount(0);
   }
-  await pauseProjectResult(page,"a0",c.expect.a0);
+  const lines=edited.split("\n"),label=lines.findIndex(x=>x.trim()==="inspect_result:");
+  const resultLine=lines.findIndex((x,i)=>i>label&&x.trim()&&!x.trim().startsWith("#"))+1;
+  expect(label).toBeGreaterThan(-1);expect(resultLine).toBeGreaterThan(label+1);
+  await selectRecordBreakpoint(page,resultLine);
+  await page.locator("#debug").click();
+  await actualRecordPause(page,resultLine);
+  await openTools(page,"registers");
+  await expect(page.locator("#a0-decimal")).toHaveText(String(c.expect.a0));
   await finish(page);
   const pending=page.waitForEvent("download");await page.locator("#download").click();
   expect((await readFile(await (await pending).path())).toString()).toBe(edited);
