@@ -136,11 +136,11 @@ test("runner settings close preserves focus already moved to the editor", async 
   await expect(opener).toBeFocused();
 
   await opener.click();
-  // Closing a native dialog queues its close event. Move focus in the
-  // same turn to exercise the close handler after focus has moved.
+  // Dismiss the popover and move focus in the same task; the asynchronous
+  // native toggle event must not steal focus from the editor.
   await dialog.evaluate(async (settings) => {
     const closed = new Promise((resolve) =>
-      settings.addEventListener("close", resolve, { once: true }),
+      settings.addEventListener("toggle", resolve, { once: true }),
     );
     settings.querySelector("[data-close]").click();
     document.querySelector("#source-editor .cm-content").focus();
