@@ -1,0 +1,9 @@
+starterArtifactTable: {"download_url":"https://raw.githubusercontent.com/snowch/riscv-assembly-lab/58e542c1536762b7364177d96db87b1e36853279/docs/course-audit/chapter13-content-integration.md","path":"docs/course-audit/chapter13-content-integration.md","sha":"d3070b4aca6adf067f3cc06cadd54c5c8fd7011e"}
+
+independentSdkArtifacts: {"download_url":"https://raw.githubusercontent.com/snowch/riscv-assembly-lab/cf1bd7c77ab3a14a613c25f72d5a194c4762acba/docs/review-evidence/pico2-target-58e542c/artifacts.log","path":"docs/review-evidence/pico2-target-58e542c/artifacts.log","sha":"d251ce63d242ad1dc347a295b3d4ad3982822777"}
+
+decimalBuilds: {"download_url":"https://raw.githubusercontent.com/snowch/riscv-assembly-lab/77bb51d2996e2665a9f586e26a860f30e85c4380/review-evidence/chapter13-decimal-correction/logs/b-xiii-new-builds-final.log","path":"review-evidence/chapter13-decimal-correction/logs/b-xiii-new-builds-final.log","sha":"ce23fba51389b72bf33cca7d86bebb156d7c79a4"}
+
+decimalCpu: {"download_url":"https://raw.githubusercontent.com/snowch/riscv-assembly-lab/77bb51d2996e2665a9f586e26a860f30e85c4380/review-evidence/chapter13-decimal-correction/logs/b-xiii-new-qemu.log","path":"review-evidence/chapter13-decimal-correction/logs/b-xiii-new-qemu.log","sha":"66cf52366ef5ed31fb361a4b5ebdb0cdd000620b"}
+
+sumCpu: {"download_url":"https://raw.githubusercontent.com/snowch/riscv-assembly-lab/e9baed61684e114abc72714430663a1f81e4a805/docs/review-evidence/chapter13-rv32-host-local/rv32-host-downloaded-result.log","path":"docs/review-evidence/chapter13-rv32-host-local/rv32-host-downloaded-result.log","sha":"af609b3de45c033977eb681006f7afffa9c6701c"}

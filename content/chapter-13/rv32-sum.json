@@ -491,7 +491,7 @@
     "recordedFirmware": {
       "elf": "b62370a6660ca1be5ea58ac5827a49aab443948e99300cd3fed733eb5cb1cec6",
       "uf2": "ad853a722c5ec653fcab182492a9c16087a8d4cc59229250def3157763f9399e",
-      "evidence": "https://github.com/snowch/riscv-assembly-lab/blob/0191d3e071f628ac04fe6ad6a5dc293551a878e6/docs/course-audit/chapter13-content-integration.md"
+      "evidence": "https://github.com/snowch/riscv-assembly-lab/blob/58e542c1536762b7364177d96db87b1e36853279/docs/course-audit/chapter13-content-integration.md#actual-starter-and-diagnostic-artifact-hashes"
     },
     "recordedCPU": {
       "labSHA256": "bca4d49413abc5d36b51a15c8188f8eddcf907705cfe5310bfa3d28c8b7356bf",

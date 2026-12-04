@@ -1,0 +1,5 @@
+riscv32-pico-elf-gcc (g40a0c160a) 16.1.0
+QEMU emulator version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f  /dev/shm/ch13-sum-reference/content/chapter-13/rv32-sum-decimal/lab.S
+cfc46bb38b603a8fffbbe526444021ed3b76af4f5f43b9524457b9e16454ea72  /dev/shm/ch13-decimal-positive-current/decimal-check.elf
+Actual current lab.S: RV32 CPU-only seven decimal values plus both zero paths, pointer/byte/NUL/guard/ABI checks PASS

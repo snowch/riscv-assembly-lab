@@ -1,0 +1,88 @@
+{
+  "scope": "Optional pinned non-W Pico 2 RP2350 RISC-V host build. Host build and qualified CPU-only numerical checks do not require a board. No browser RP2350 build/Run, SDK USB execution, physical observation, or new target qualification.",
+  "physicalEvidence": "NOT PERFORMED",
+  "units": [
+    "board-led",
+    "rv32-sum",
+    "gpio-blink",
+    "button-polling",
+    "peripheral-call",
+    "timer-blink",
+    "button-irq",
+    "combined-events",
+    "multicore-counter"
+  ],
+  "decimalVariants": [
+    "starter",
+    "zero",
+    "nine",
+    "ten",
+    "hundred",
+    "high-bit",
+    "max-u32"
+  ],
+  "pins": {
+    "board": "non-W Pico 2 RP2350 RISC-V",
+    "sdk": "2.3.1",
+    "sdkCommit": "079c6f39023649b154152db30f1d781e884879bc",
+    "gcc": "16.1.0",
+    "picotool": "2.3.1",
+    "cmake": "3.31.10",
+    "qemuCpuOnly": "10.0.13"
+  },
+  "hostPrerequisites": "Linux x86_64 host, Bash, CMake 3.31.10, GNU Make, Git, curl, tar, unzip and coreutils. Acquire the pinned SDK/toolchain/picotool into a new empty tools directory. QEMU system RV32 10.0.13 is required only for the separate arithmetic CPU-only check.",
+  "artifactNames": [
+    "lab.elf",
+    "lab.uf2"
+  ],
+  "licensing": "Existing firmware/pico2-led/licenses and the repository license are separate downloads; preserve them with the pinned upstream tools.",
+  "ordinaryCheckers": {
+    "sum": {
+      "files": [
+        "run-rv32-sum.sh",
+        "rv32-sum-cases.c",
+        "rv32-test.S",
+        "rv32-test.ld"
+      ],
+      "command": "bash run-rv32-sum.sh \"$TOOLS/toolchain\" \"$QEMU_SYSTEM_RISCV32\" \"$NEW_CHECK_DIR\" \"$PROJECT_DIR/lab.S\"",
+      "success": "Actual current lab.S: QEMU RV32 CPU-only six numerical/ABI cases PASS"
+    },
+    "decimal": {
+      "files": [
+        "run-rv32-decimal-positive.sh",
+        "rv32-decimal-positive-cases.c",
+        "rv32-test.S",
+        "rv32-test.ld"
+      ],
+      "command": "bash run-rv32-decimal-positive.sh \"$TOOLS/toolchain\" \"$QEMU_SYSTEM_RISCV32\" \"$NEW_CHECK_DIR\" \"$PROJECT_DIR/lab.S\"",
+      "success": "Actual current lab.S: RV32 CPU-only seven decimal values plus both zero paths, pointer/byte/NUL/guard/ABI checks PASS"
+    }
+  },
+  "records": {
+    "starterArtifactTable": {
+      "commit": "58e542c1536762b7364177d96db87b1e36853279",
+      "path": "docs/course-audit/chapter13-content-integration.md",
+      "blob": "d3070b4aca6adf067f3cc06cadd54c5c8fd7011e"
+    },
+    "independentSdkArtifacts": {
+      "commit": "cf1bd7c77ab3a14a613c25f72d5a194c4762acba",
+      "path": "docs/review-evidence/pico2-target-58e542c/artifacts.log",
+      "blob": "d251ce63d242ad1dc347a295b3d4ad3982822777"
+    },
+    "decimalBuilds": {
+      "commit": "77bb51d2996e2665a9f586e26a860f30e85c4380",
+      "path": "review-evidence/chapter13-decimal-correction/logs/b-xiii-new-builds-final.log",
+      "blob": "ce23fba51389b72bf33cca7d86bebb156d7c79a4"
+    },
+    "decimalCpu": {
+      "commit": "77bb51d2996e2665a9f586e26a860f30e85c4380",
+      "path": "review-evidence/chapter13-decimal-correction/logs/b-xiii-new-qemu.log",
+      "blob": "66cf52366ef5ed31fb361a4b5ebdb0cdd000620b"
+    },
+    "sumCpu": {
+      "commit": "e9baed61684e114abc72714430663a1f81e4a805",
+      "path": "docs/review-evidence/chapter13-rv32-host-local/rv32-host-downloaded-result.log",
+      "blob": "af609b3de45c033977eb681006f7afffa9c6701c"
+    }
+  }
+}
