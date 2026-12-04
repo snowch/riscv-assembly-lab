@@ -40,7 +40,8 @@ async function exactProject(project,folder,workflow){
    artifactState:"Only the host can build these current sources; no browser build or physical result.",
    physicalEvidence:workflow.physicalEvidence
   },
-  ...(Object.hasOwn(project,"expectedSerial")?{expectedSerial:project.expectedSerial}:{})
+  recordedArtifacts:workflow.recordedArtifacts[folder],
+  ...(Object.hasOwn(project,"expectedSerial")?{expectedSerial:project.expectedSerial}:folder==="rv32-sum"?{expectedSerial:"sum=0x00000006\n"}:{})
  };
 }
 
@@ -61,7 +62,7 @@ export async function loadChapter13HostContent(){
    id,unit:"13."+(index+1),title:spec.title,summary:spec.summary,
    before:spec.before,
    task:id==="peripheral-call"?"Change pulse width 20/100/300 and compare the recorded independent caller log.":spec.experiment.task,
-   hint:spec.experiment.hint,caseColumns:spec.caseColumns,cases:spec.cases,
+   hint:spec.experiment.hint,caseColumns:spec.caseColumns,cases:spec.cases,setup:spec.setup,
    project:await exactProject(spec.projects.starter,id,workflow),
    physicalEvidence:workflow.physicalEvidence,
    checkerStatus:id==="rv32-sum"?"Separate current ordinary host checker.":"Prior recorded independent qualification only; no current runtime/checker action in this adapter."

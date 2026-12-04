@@ -110,11 +110,12 @@ export function createWorkbench(
     activity === "broken-sum" ? lesson.debugSource : lesson.projectDrafts?.[activity]?.files.find(f=>f.name===projectFile)?.source ?? lesson.chapterDrafts?.[activity]?.starter ?? lesson.starter;
   const isProjectReference = () => curriculum && Boolean(lesson.projectDrafts);
   const projectDraft = () => lesson.projectDrafts?.[activity];
+  const hostOnly=()=>isProjectReference()&&Boolean(projectDraft()?.hostProfile);
   let projectFile=initialContext.projectDrafts?.explore?.entry??null, parkObservation=null, uartObservation=null, projectTracker=null;
   let projectAssembly=null, capturedAssemblyKey=null;
   const projectKey=(name,which=activity)=>lessonDraftKeys(lesson.id,which+":file:"+name);
   const editorStateKey=()=>isProjectReference()?activity+":"+projectFile:activity;
-  const currentLanguage=()=>isProjectReference()?(projectFile?.endsWith(".ld")?"linker":projectFile?.endsWith(".c")?"c":"asm"):lesson.language;
+  const currentLanguage=()=>isProjectReference()?(projectFile?.endsWith(".c")?"c":hostOnly()&&!projectFile?.endsWith(".S")?"linker":projectFile?.endsWith(".ld")?"linker":"asm"):lesson.language;
   const caseRecords = new Map();
   const workbench = setupWorkbench();
   $("source").disabled = false;
@@ -156,7 +157,7 @@ export function createWorkbench(
       },
     });
   let source = mountEditor();
-  let debuggerPanel = mountDebugger();
+  let debuggerPanel = hostOnly()?null:mountDebugger();
   const key = () => isProjectReference()?projectKey(projectFile).source:lessonDraftKeys(lesson.id, activity).source;
   const undoKey = () => isProjectReference()?projectKey(projectFile).undo:lessonDraftKeys(lesson.id, activity).undo;
   const fixture = () =>
@@ -201,7 +202,7 @@ export function createWorkbench(
   function projectSnapshot(){
     const p=projectDraft();
     return {entry:p.entry,files:p.files.map(f=>({name:f.name,source:f.name===projectFile?source.value:storedProjectFile(f)})),
-      ...(p.buildOptions?{buildOptions:readOptions()}: {})};
+      ...(p.buildOptions?{buildOptions:readOptions()}: {}),...(p.hostProfile?{hostProfile:p.hostProfile}:{})};
   }
   function assemblyKey(snapshot=projectSnapshot()){
     return projectAssemblyIdentity(snapshot);
@@ -412,6 +413,17 @@ export function createWorkbench(
     picker.replaceChildren(...files.map(f=>{const option=document.createElement("option");option.value=f.name;option.textContent=f.name;return option;}));
     picker.value=projectFile;
     $("source-heading").textContent=projectFile;
+    if(hostOnly()){
+      $("project-language").textContent="RV32 · pinned SDK host";
+      $("source-help").textContent="Editable complete host source";
+      $("source").setAttribute("aria-label","Project source: "+projectFile);
+      $("download").textContent="Download current source ZIP";
+      $("editor-context").textContent=lesson.hostActivityLabels?.[activity]??"Example";
+      if($("host-project-activity"))$("host-project-activity").value=activity;
+      for(const section of document.querySelectorAll("[data-host-activity]"))section.hidden=section.dataset.hostActivity!==activity;
+      for(const section of document.querySelectorAll("[data-host-checker]"))section.hidden=section.dataset.hostChecker!==(activity==="explore"?"sum":"decimal");
+      return;
+    }
     const typedBare=explicitOptions()&&projectTarget(readOptions())==="bare-metal";
     $("project-language").textContent=currentLanguage()==="linker"?(lesson.baremetalReference?"GNU linker · lab.ld":"Linker script"):typedBare?"RV64IMA/Zicsr/Zifencei · LP64":lesson.baremetalReference?"RV64IMA · LP64":currentLanguage()==="c"?"TinyCC · RV64":"RV64GC · xv6";
     if(explicitOptions())$("source-help").textContent=currentLanguage()==="linker"?"Editable linker script (GNU ld input)":currentLanguage()==="c"?"Editable C source":"Editable assembly source";
@@ -437,6 +449,47 @@ export function createWorkbench(
     $("project-file-picker").focus({preventScroll:true});
   }
   $("project-file-picker")?.addEventListener("change",event=>switchProjectFile(event.target.value));
+  if(hostOnly()){
+    // Reuse the existing file picker, editor, per-file draft/undo keys and
+    // archive handlers, without constructing a runtime Session or Run actions.
+    source.value=restoreDraft(draftStarter());refreshProjectPicker();restoreUndo();completeSource();
+    source.setLanguage(currentLanguage(),"Project source: "+projectFile);
+    $("restore").addEventListener("click",restoreSource);bindSourceTransfers();
+    $("expand-editor").addEventListener("click",()=>{
+      const expanded=$("source-editor").classList.toggle("expanded");
+      $("expand-editor").setAttribute("aria-expanded",String(expanded));
+      $("expand-editor").textContent=expanded?"Collapse editor":"Expand editor";
+    });
+    $("host-project-activity")?.addEventListener("change",event=>{
+      const next=event.target.value;
+      if(next===activity||!lesson.projectDrafts[next]?.hostProfile)return;
+      workbench.preservePosition(()=>{
+        saveDraft();independentEditorStates.set(editorStateKey(),source.draftState);
+        activity=next;projectFile=projectDraft().entry;restoreUndo();
+        const value=restoreDraft(draftStarter()),previous=independentEditorStates.get(editorStateKey());
+        remountProjectEditor(value,previous);completeSource();
+      });
+    });
+    const instructions=$("host-build-instructions"),toggle=$("host-instructions-toggle");
+    toggle.addEventListener("click",()=>{
+      instructions.open=!instructions.open;
+      if(instructions.open)instructions.scrollIntoView({block:"nearest"});
+    });
+    instructions.addEventListener("toggle",()=>toggle.setAttribute("aria-expanded",String(instructions.open)));
+    const complete=$("lesson-complete");
+    if(complete){
+      complete.checked=completion().includes(lesson.id);
+      complete.addEventListener("change",()=>{const saved=setComplete(lesson.id,complete.checked);renderCompletion();
+        $("transfer-completion-status").textContent=saved?"Completion saved in this browser.":"Completion is tab-only.";});
+    }
+    window.addEventListener("resize",sizeEditor);
+    document.fonts.ready.then(sizeEditor);
+    const api={snapshot:()=>({curriculum:true,lesson,activity,source:source.value,project:projectSnapshot()}),
+      closeWorkspace:()=>workbench.close()};
+    window.riscvWorkbench=api;window.dispatchEvent(new Event("riscv-workbench-ready"));
+    return api;
+  }
+
   for(const id of ["project-assembler-relax","project-linker-relax"])$(id)?.addEventListener("change",()=>{
     if(!explicitOptions())return;
     updateProjectOptions({...readOptions(),assemblerRelax:$("project-assembler-relax").checked,linkerRelax:$("project-linker-relax").checked},readOptions(true));
@@ -543,6 +596,7 @@ export function createWorkbench(
     });
   }
   function completeSource() {
+    if(hostOnly()){sizeEditor();$("host-source-status").textContent="Current editable source · download these files and build on your computer. Recorded evidence is historical.";return;}
     const program = makeProgram(source.value, lesson, fixture());
     const bareMetal = lesson.target === "bare-metal";
     $("download-elf").hidden = !bareMetal && !explicitOptions() && !["source-to-machine", focusLessonId].includes(lesson.id);
@@ -587,6 +641,7 @@ export function createWorkbench(
     });
   }
   function controls() {
+    if(hostOnly())return;
     for (const button of document.querySelectorAll(
       ".project-tools button,.project-tools select,#setup-form button",
     )) {
@@ -1532,6 +1587,7 @@ export function createWorkbench(
       renderFoldingControls();
     });
   function onSourceChange() {
+    if(hostOnly()){updateRestoreLabel();saveDraft();completeSource();return;}
     showHelloCompletion();
     clearIndependentCompletion();
     if (supportsFolding()) {
@@ -1801,10 +1857,9 @@ export function createWorkbench(
     button.addEventListener("click", () => switchIndependentDraft(button.dataset.chapterDraft));
   $("open-broken-sum")?.addEventListener("click", () => switchIndependentDraft("broken-sum"));
   $("return-independent-draft")?.addEventListener("click", () => switchIndependentDraft("explore"));
-  $("restore").addEventListener("click", () => {
+  function restoreSource(){
     showHelloCompletion();
-    cancelExecution();
-    debuggerPanel.sourceChanged();
+    if(!hostOnly()){cancelExecution();debuggerPanel.sourceChanged();}
     const fallback = draftStarter();
     if (undoSource !== null || source.value !== fallback) clearIndependentCompletion();
     if (undoSource !== null) {
@@ -1818,7 +1873,8 @@ export function createWorkbench(
     updateRestoreLabel();
     saveDraft();
     completeSource();
-  });
+  }
+  $("restore").addEventListener("click",restoreSource);
   if (curriculum && lesson.challenge) {
     $("next-hint").addEventListener("click", () => {
       if (hintIndex >= lesson.challenge.hints.length) return;
@@ -1892,10 +1948,11 @@ export function createWorkbench(
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   function downloadProject(){
-    download(projectArchive(projectSnapshot()),lesson.id+"-"+activity+".zip");
+    download(projectArchive(projectSnapshot()),hostOnly()?projectDraft().hostProfile.id+"-source.zip":lesson.id+"-"+activity+".zip");
   }
+  function bindSourceTransfers(){
   $("download").addEventListener("click", () => {
-    if(isProjectReference())downloadProject();
+    if(isProjectReference()){try{downloadProject();}catch(error){if(hostOnly())$("host-source-status").textContent=error.message;else throw error;}}
     else download(new Blob([source.value], {type:"text/plain"}),lesson.sourceName??(lesson.language==="c"?"lesson.c":"lesson.s"));
   });
   $("project-import-button")?.addEventListener("click",()=>$("project-import-input").click());
@@ -1907,7 +1964,7 @@ export function createWorkbench(
       const selected=projectDraft();
       const {files:imported,buildOptions}=await readProjectArchive(file,selected);
       if(which!==activity||importLesson!==lesson)throw new Error("Project changed while the archive was read.");
-      cancelExecution();saveDraft();parkObservation=null;uartObservation=null;projectTracker=null;
+      if(!hostOnly())cancelExecution();saveDraft();parkObservation=null;uartObservation=null;projectTracker=null;
       for(const f of projectSnapshot().files){
         const k=projectKey(f.name);
         if(f.source===imported[f.name])continue;
@@ -1918,10 +1975,12 @@ export function createWorkbench(
       if(buildOptions)writeOptions(buildOptions,readOptions());
       projectAssembly=null;capturedAssemblyKey=null;
       restoreUndo();remountProjectEditor(restoreDraft(draftStarter()),null);
-      builtInfo=builtFingerprint=builtSource=null;clearState();completeSource();controls();
+      builtInfo=builtFingerprint=builtSource=null;if(!hostOnly())clearState();completeSource();controls();
       $("project-import-status").textContent="All project files imported. Undo restore can recover each previous file."+(buildOptions?" Build options imported; undo options restore is available.":"");
     }catch(error){$("project-import-status").textContent=error.message;}
   });
+  }
+  bindSourceTransfers();
   $("project-download-evidence")?.addEventListener("click",()=>{
     if(!isProjectReference()||!builtInfo?.project?.artifact||fingerprint()!==builtFingerprint)return;
     try{download(projectEvidenceArchive(projectSnapshot(),builtInfo,lesson.toolchainPins),lesson.id+"-build-evidence.zip");}

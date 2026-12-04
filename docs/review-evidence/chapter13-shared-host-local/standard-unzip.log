@@ -1,0 +1,8 @@
+Archive:  /dev/shm/ch13-host-standard-zip.zip
+{"schema":1,"target":"pico2-rv32-host","id":"rv32-sum-decimal-hundred"}
+    testing: main.c                   OK
+    testing: lab.S                    OK
+    testing: CMakeLists.txt           OK
+    testing: build.sh                 OK
+    testing: acquire.sh               OK
+No errors detected in compressed data of /dev/shm/ch13-host-standard-zip.zip.

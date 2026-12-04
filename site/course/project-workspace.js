@@ -42,16 +42,35 @@ export function projectAssemblyIdentity(snapshot) {
   const {linkerRelax,...assemblyOptions}=projectOptions(snapshot.buildOptions,snapshot.files);
   return JSON.stringify({entry:snapshot.entry,files:snapshot.files,buildOptions:assemblyOptions});
 }
+// Host-only profiles are not browser-build target options. The ZIP contains
+// exactly the current authored files; its bounded comment identifies the
+// selected activity without introducing a generated firmware file.
+export function hostProjectIdentity(project) {
+  const p=project.hostProfile,names=project.files.map(f=>f.name);
+  if(!p||p.target!=="pico2-rv32-host"||!/^[a-z0-9-]{1,64}$/.test(p.id)||
+     project.buildOptions||project.entry!=="main.c"||!Array.isArray(p.manifest)||
+     names.length<4||names.length>8||JSON.stringify(p.manifest)!==JSON.stringify(names)||
+     !names.includes(project.entry)||new Set(names.map(n=>n.toLowerCase())).size!==names.length||
+     names.some(n=>typeof n!=="string"||n.length>80||!n.split("/").every(s=>/^[A-Za-z0-9_-][A-Za-z0-9_.-]*$/.test(s)&&s!=="."&&s!=="..")||
+       !/(?:\.(?:c|S|cmake|sh|txt|h))$/.test(n)))
+    throw new Error("Expected the exact selected host source profile and file manifest.");
+  return {manifest:[...names],comment:JSON.stringify({schema:1,target:p.target,id:p.id})};
+}
 export function projectArchive(snapshot) {
+  const host=snapshot.hostProfile?hostProjectIdentity(snapshot):null;
+  if(host&&snapshot.files.some(f=>typeof f.source!=="string"||new TextEncoder().encode(f.source).length>65536))throw new Error("A host source file is larger than 64 KB.");
   const entries=Object.fromEntries(snapshot.files.map(f=>[f.name,f.source]));
   if(snapshot.buildOptions) {
     entries["project-options.json"]=JSON.stringify({schema:1,entry:snapshot.entry,buildOptions:projectOptions(snapshot.buildOptions,snapshot.files)},null,2)+"\n";
   }
-  return sourceZip(entries);
+  const zip=sourceZip(entries,host?{comment:host.comment}:undefined);
+  if(host&&zip.size>600000)throw new Error("Host source ZIP exceeds 600 KB.");
+  return zip;
 }
 // Actual export is separate from source-only import. Controller verifies the
 // current build fingerprint; no binary or metadata is substituted into a run.
 export function projectEvidenceArchive(snapshot,build,pins={}){
+  if(snapshot.hostProfile)throw new Error("Host project builds are performed outside the browser.");
   const artifact=build?.project?.artifact,objects=build?.project?.artifactObjects;
   if(!artifact||!(build.elf instanceof Uint8Array)||!Array.isArray(objects)||objects.length!==artifact.objects.length||
      objects.some((o,i)=>o.name!==artifact.objects[i].name||!(o.bytes instanceof Uint8Array)||o.bytes.length!==artifact.objects[i].bytes))
@@ -66,8 +85,9 @@ export function projectEvidenceArchive(snapshot,build,pins={}){
    "build.json":JSON.stringify({schema:1,entry:snapshot.entry,buildOptions:options,commands:build.project.commands,files:artifact.files,objects:artifact.objects,elf:artifact.elf,loadedTools:toolRecords},null,2)+"\n"});
 }
 export async function readProjectArchive(blob, selected) {
+  const host=selected.hostProfile?hostProjectIdentity(selected):null;
   const explicit=Boolean(selected.buildOptions);
-  const imported=await readSourceZip(blob,{explicitProject:explicit});
+  const imported=await readSourceZip(blob,host?{hostManifest:host.manifest,profileComment:host.comment}:{explicitProject:explicit});
   let buildOptions;
   if(explicit){
     let metadata;

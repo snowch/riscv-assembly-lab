@@ -1,3 +1,5 @@
+import {loadChapter13HostContent} from "./chapter13-host-content.js";
+import {chapter13HostMarkup,hostProjectLesson} from "./chapter13-host-markup.js";
 import {rv32HostMarkup} from "./rv32-host-reference-markup.js";
 import { sharedCounterMarkup } from "../site/course/shared-counter-reference.js";
 import { orderingMarkup } from "../site/course/ordering-reference.js";
@@ -652,7 +654,22 @@ if(process.argv.includes("--review-rv32-sum-host")){
  const marker=await readFile(rv32Marker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
  if(marker==="#114 local ordinary RV32 host reference\n")await rm(rv32Dir,{recursive:true,force:true});
 }
-const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve, chapterEight, chapterNine, [...localChapterTen,...localOrdering],localRv32.map(l=>({...l,title:l.unit+" — "+l.title})));
+const hostReview=process.argv.includes("--review-chapter13-host");
+if(hostReview&&localRv32.length)throw new Error("Choose one Chapter XIII review composition.");
+const hostWorkflow=JSON.parse(await readFile(new URL("../content/chapter-13/host-workflow.json",import.meta.url),"utf8"));
+const hostChapter=hostReview?await loadChapter13HostContent():null;
+for(const id of hostWorkflow.units){
+ const dir=new URL("lessons/"+id+"/",root),marker=new URL(".local-host-project-review",dir);
+ if(hostReview){await mkdir(dir,{recursive:true});await writeFile(marker,"#114 local editable host project review\n");}
+ else{
+  const old=await readFile(marker,"utf8").catch(e=>{if(e.code==="ENOENT")return null;throw e;});
+  if(old==="#114 local editable host project review\n"){
+   if(id==="rv32-sum"&&localRv32.length){await rm(marker,{force:true});for(const file of ["sum-checker.zip","decimal-checker.zip"])await rm(new URL(file,dir),{force:true});}
+   else await rm(dir,{recursive:true,force:true});
+  }
+ }
+}
+const courseNavigation = createCourseNavigation(openingSequence, lessons, publishedModules, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, localChapterTwelve, chapterEight, chapterNine, [...localChapterTen,...localOrdering],[...localRv32,...(hostChapter?.units??[])].map(l=>({...l,title:l.unit+" — "+l.title})));
 const counterWrapCopy = JSON.parse(
   await readFile(
     new URL("../content/guides/counter-wrap.json", import.meta.url),
@@ -1111,6 +1128,22 @@ for(const lesson of localRv32){
   script:"../../course/rv32-host-reference-page.js",styles:["../../course/program-transfer.css","../../course/rv32-host-reference.css"],composition:true,
   data:`<script type="application/json" id="lesson-data">${JSON.stringify({id:lesson.id,unit:lesson.unit,kind:"external-host",optional:true,physicalEvidence:"NOT PERFORMED"}).replaceAll("<","\\u003c")}</script>`
  }));
+}
+if(hostChapter){
+ const notices=Object.fromEntries(await Promise.all(["GCC-GPL-3.txt","GCC-runtime-exception.txt","Newlib-LICENSE.txt","Pico-SDK-LICENSE.txt","Pico-printf-MIT.txt","Picotool-LICENSE.txt"].map(async n=>[n,await readFile(new URL("../firmware/pico2-led/licenses/"+n,import.meta.url),"utf8")])));
+ notices["LICENSE.txt"]=await readFile(new URL("../LICENSE",import.meta.url),"utf8");
+ for(const unit of hostChapter.units){
+  const dir=new URL("lessons/"+unit.id+"/",root),lesson=hostProjectLesson(unit);
+  await writeFile(new URL("license-notices.zip",dir),new Uint8Array(await sourceZip(notices).arrayBuffer()));
+  for(const [name,checker] of [["sum",unit.checker],["decimal",unit.decimalFollowUp?.checker]]){
+   if(!checker)continue;
+   const contents=Object.fromEntries(checker.files.map(f=>[f.name,f.source]));
+   await writeFile(new URL(name+"-checker.zip",dir),new Uint8Array(await sourceZip(contents).arrayBuffer()));
+  }
+  const body=chapter13HostMarkup(unit,hostChapter,courseNavigation.navigation(unit.id),courseNavigation.adjacent(unit.id));
+  await writeFile(new URL("index.html",dir),document(lesson.title,body,{script:"../../course/host-project-page.js",styles:["../../course/host-project-reference.css"],composition:true,
+   data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`}));
+ }
 }
 const courseContents = courseNavigation.contents();
 const home = `<main id="main" class="course-home"><section class="intro home-hero"><div class="home-hero-copy"><h1>Learn <span class="architecture-name">RISC-V</span> assembly by running it.</h1><p>Run a complete RISC-V assembly program in xv6.</p><h2>Before you start</h2><p>You should know basic C, including variables, if statements, loops, functions and arrays. You can read small binary numbers using place values. No assembly, hexadecimal, two’s complement or pointers are assumed. <a href="https://snowch.github.io/bit-lab/">Bit Lab</a> offers an optional binary refresher.</p><a class="primary home-start" href="./lessons/${courseNavigation.catalogue[0].id}/">Start the course →</a></div><div class="home-hero-art"><img src="./assets/riscv-hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></div></section>${courseContents}<section class="course-introduction"><p><a href="./playground/">${escape(playgroundCopy.links.homeLabel)}</a> · ${escape(playgroundCopy.links.homeDescription)}</p><p>Optional guide: <a href="./using-the-workbench/">Using the workbench</a>.</p><h2>Registers hold bits. Instructions decide what they mean.</h2><p>Start with a complete program in Chapter 1. Predict a result, run or step the code, and inspect actual observations. Earlier course modules remain available and include fragment exercises with supplied entry and reporting code.</p><p>The target is 64-bit RISC-V with the RV64GC instruction set and the standard integer calling convention. Programs run as real xv6 user processes. RISC-V has no Arm condition flags; the arithmetic and branch lessons teach its own mechanisms.</p><p>An assembler turns assembly text into machine-code bytes. A linker joins those pieces and resolves their addresses to make an executable file. The GNU assembler and linker do that locally here. The C lessons add the pinned TinyCC compiler. Source drafts and completion marks stay in this browser; guest files are disposable. <a href="./NOTICE.md">Sources and runtime details</a>.</p></section></main>`;
