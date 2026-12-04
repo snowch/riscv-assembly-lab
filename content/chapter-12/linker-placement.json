@@ -9,7 +9,7 @@
   ],
   "experiment": {
     "task": "Change marker to 0 or −1. In lab.ld insert . = ALIGN(8/32/64/256); (one value) before inputs in .data or .bss, or the same value in both. Other edits are build-only. Stop at the held result.",
-    "hint": "Actual ELF declarations and named allocated entry/result words are separate. Alignment may not change an already-aligned symbol; section and segment sizes are actual linked artifacts."
+    "hint": "Actual ELF declarations and named allocated entry/result words are separate. Alignment may not change an already-aligned symbol; section and segment sizes are actual linked artifacts. For the separate Link-only diagnostic, replace LENGTH with 16 in lab.ld, choose Link without running, inspect the actual diagnostic, then restore the script. No CPU execution for this check."
   },
   "kind": "program",
   "language": "asm",
