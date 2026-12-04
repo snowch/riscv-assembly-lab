@@ -303,8 +303,12 @@ export function mountRunnerPanel(button, panel) {
     if (!opened()) return;
     if (native) panel.hidePopover(); else panel.hidden = true;
     button.setAttribute("aria-expanded", "false");
-    if (restore && origin?.isConnected && origin.getClientRects().length)
+    if (restore && origin?.isConnected && origin.getClientRects().length) {
       origin.focus({ preventScroll: true });
+      const rect = origin.getBoundingClientRect();
+      if (rect.top < 0 || rect.bottom > window.innerHeight || rect.left < 0 || rect.right > window.innerWidth)
+        origin.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
   }
   function open(from = button) {
     if (opened()) return;

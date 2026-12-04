@@ -191,6 +191,7 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await expect(page.locator("#runner-summary")).toHaveText("Ready", {
     timeout: 120000,
   });
+  await expect(page.locator("#code-runner-dialog [data-close]")).toBeFocused();
   await expect(page.locator("#code-runner-open")).toHaveAccessibleName("Code runner: ready");
   await expect(page.locator("#code-runner-open .lab-header-badge")).toHaveAttribute("data-badge","ready");
   await page.locator("#runner-idle").selectOption("60");
