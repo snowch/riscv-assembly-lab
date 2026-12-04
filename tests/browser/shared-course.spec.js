@@ -1,7 +1,7 @@
 import { setTheme } from "./theme-control.js";
 // Copyright © 2026 Christopher Snow
 import { test, expect } from "@playwright/test";
-import {fillSource} from "./editor-helpers.js";
+import {fillSource,openTools} from "./editor-helpers.js";
 import {chooseChapterBreakpoint,startChapterActivity} from "./chapter2-actions.js";
 import http from "node:http";
 import fs from "node:fs/promises";
@@ -106,12 +106,14 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   page.on("request", (r) => {
     if (r.url().endsWith(".wasm")) wasm.push(r.url());
   });
-  await page.goto(base + "/lessons/hello-world/");
+  await page.goto(base + "/lessons/program-structure/");
   await expect(page.locator("#run")).toBeEnabled();
   await expect(page.locator("#app-status-open")).toBeVisible();
   await expect(page.locator("#open-calculator")).toBeEnabled();
   await expect(page.locator("#open-reference")).toBeEnabled();
   expect(wasm).toEqual([]);
+  await openTools(page,"output");
+  await expect(page.locator("#run")).toBeVisible();
   await page.locator("#run").click();
   await expect(page.locator("#runner-intro")).toBeVisible();
   expect(
@@ -135,6 +137,8 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await page.locator("#code-runner-dialog [data-close]").click();
   const edited=(await page.locator("#source").inputValue()).replace("Hello, RISC-V!","Edited result 42");
   await fillSource(page,edited);
+  await openTools(page,"output");
+  await expect(page.locator("#run")).toBeVisible();
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished", {
     timeout: 60000,
@@ -157,6 +161,8 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await expect(page.locator("#console")).toContainText("Edited result 42");
   await expect(page.locator("#source")).toHaveValue(edited);
   await expect(page.locator("#lesson-complete")).toBeChecked();
+  await openTools(page,"output");
+  await expect(page.locator("#run")).toBeVisible();
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished", {
     timeout: 60000,
@@ -185,6 +191,8 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await startChapterActivity(plane);
   await expect(plane.locator("#state-badge")).toHaveText("Paused",{timeout:60000});
   await expect(plane.locator('[data-number-register="t2"] [data-read="unsigned"]')).toHaveText("1");
+  await plane.locator("#continue").click();
+  await expect(plane.locator("#state-badge")).toHaveText("Finished",{timeout:60000});
   await expect(plane.locator("#open-calculator")).toBeEnabled();
   await plane.locator("#open-reference").click();
   await expect(plane.locator("#instruction-reference")).toBeVisible();

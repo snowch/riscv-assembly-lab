@@ -4,7 +4,7 @@ import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import http from "node:http";
-import {fillSource} from "./editor-helpers.js";
+import {fillSource,openTools} from "./editor-helpers.js";
 import { buildOffline } from "../../tools/offline.mjs";
 let dir,
   server,
@@ -85,7 +85,7 @@ test("two-window update preserves real results and independent drafts, vetoes fa
   await context.addInitScript(() =>
     localStorage.setItem("riscv-assembly-lab:runner-intro:1", "1"),
   );
-  await page.goto(base + "/lessons/hello-world/");
+  await page.goto(base + "/lessons/program-structure/");
   await expect(page.locator("#run")).toBeEnabled();
   const edited=(await page.locator("#source").inputValue()).replace("Hello, RISC-V!","Edited result 42");
   await fillSource(page,edited);
@@ -104,7 +104,10 @@ test("two-window update preserves real results and independent drafts, vetoes fa
   );
   await page.locator("#app-status-close").click();
   current = b.root;
+  await openTools(page,"output");
+  await expect(page.locator("#run")).toBeVisible();
   await page.locator("#run").click();
+  await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:60000});
   await expect(page.locator("#console")).toContainText("Edited result 42", {
     timeout: 60000,
   });
@@ -151,7 +154,10 @@ test("two-window update preserves real results and independent drafts, vetoes fa
     await context.setOffline(true);
     await page.reload();
     await expect(page.locator("#run")).toBeEnabled();
+    await openTools(page,"output");
+    await expect(page.locator("#run")).toBeVisible();
     await page.locator("#run").click();
+    await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:60000});
     await expect(page.locator("#console")).toContainText("Edited result 42", {
       timeout: 60000,
     });
