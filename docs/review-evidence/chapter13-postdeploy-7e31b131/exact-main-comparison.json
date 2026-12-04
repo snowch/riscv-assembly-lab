@@ -1,0 +1,462 @@
+{
+  "approved": "141edfcd4f6e49e8d7f66f15f8e8889edf9327db",
+  "main": "7e31b131030a5adac83f538cc2d2274d05323452",
+  "tree": "e8c4aea78d99005a6ced3ee040f6044c8e22bb9f",
+  "zeroTreeDelta": true,
+  "manifestEntriesExact": 538,
+  "catalogueExact": true,
+  "sourceProvenance": [
+    {
+      "path": "content/chapter-13/board-led.json",
+      "blob": "b58fb28153ed1ff63a9f8c59c07a022baa6dbee0"
+    },
+    {
+      "path": "content/chapter-13/board-led/CMakeLists.txt",
+      "blob": "bdc60dd4016c3a00b4e2ed3fc1754729505e65b4"
+    },
+    {
+      "path": "content/chapter-13/board-led/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/board-led/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/board-led/main.c",
+      "blob": "bec397aa2dc4156ec741c857d12b50f78e31f895"
+    },
+    {
+      "path": "content/chapter-13/button-irq.json",
+      "blob": "ad2b0b65f83ed8ca6f32487f2e001b5501ee64a0"
+    },
+    {
+      "path": "content/chapter-13/button-irq/CMakeLists.txt",
+      "blob": "53e18549e13008bdc1f73e1d22897c2b26b99ae9"
+    },
+    {
+      "path": "content/chapter-13/button-irq/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/button-irq/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/button-irq/lab.S",
+      "blob": "a4cbc2df4fdfce6ab155f6207e032a4389f0bc53"
+    },
+    {
+      "path": "content/chapter-13/button-irq/main.c",
+      "blob": "ee27265ef4eddbb01cc23d728de15e0bd5c81349"
+    },
+    {
+      "path": "content/chapter-13/button-polling.json",
+      "blob": "a15776772e3f16b8ab5d13548704b4c596f9d272"
+    },
+    {
+      "path": "content/chapter-13/button-polling/CMakeLists.txt",
+      "blob": "105fc6d1d71269cf9d5e0075f2001483f176f28b"
+    },
+    {
+      "path": "content/chapter-13/button-polling/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/button-polling/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/button-polling/lab.S",
+      "blob": "8164e23287a6367e4b19b27708d475e0588bc7eb"
+    },
+    {
+      "path": "content/chapter-13/button-polling/main.c",
+      "blob": "220c59f7a000d08f68de1606f0f558133c81de73"
+    },
+    {
+      "path": "content/chapter-13/combined-events.json",
+      "blob": "0b3be9961cbb06b98870fb33729690d2f7a85759"
+    },
+    {
+      "path": "content/chapter-13/combined-events/CMakeLists.txt",
+      "blob": "53e18549e13008bdc1f73e1d22897c2b26b99ae9"
+    },
+    {
+      "path": "content/chapter-13/combined-events/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/combined-events/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/combined-events/lab.S",
+      "blob": "0b827365ffe506dcfb57586d33c017d821a5a1d4"
+    },
+    {
+      "path": "content/chapter-13/combined-events/main.c",
+      "blob": "658bcb872a8420b431e135f637261e2d2434d4b2"
+    },
+    {
+      "path": "content/chapter-13/gpio-blink.json",
+      "blob": "7c691e501bf83ee1ae08c3430e25225e077ec79b"
+    },
+    {
+      "path": "content/chapter-13/gpio-blink/CMakeLists.txt",
+      "blob": "105fc6d1d71269cf9d5e0075f2001483f176f28b"
+    },
+    {
+      "path": "content/chapter-13/gpio-blink/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/gpio-blink/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/gpio-blink/lab.S",
+      "blob": "7249cfb0142a32e2477242889393d4173c59c21b"
+    },
+    {
+      "path": "content/chapter-13/gpio-blink/main.c",
+      "blob": "1bd4a6939dee7eb99185599b9d953a1669c6ee63"
+    },
+    {
+      "path": "content/chapter-13/host-workflow.json",
+      "blob": "b1f373b8c4190f851fe866be065b03e44c910ce9"
+    },
+    {
+      "path": "content/chapter-13/multicore-counter.json",
+      "blob": "c2a3d4035cc80d8e75db3d2a00134da0997addda"
+    },
+    {
+      "path": "content/chapter-13/multicore-counter/CMakeLists.txt",
+      "blob": "482919b2bfa6a6997100883661fb1e62b4c91324"
+    },
+    {
+      "path": "content/chapter-13/multicore-counter/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/multicore-counter/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/multicore-counter/lab.S",
+      "blob": "a4cbc2df4fdfce6ab155f6207e032a4389f0bc53"
+    },
+    {
+      "path": "content/chapter-13/multicore-counter/main.c",
+      "blob": "65074c18f471e72952c48d14de058901f34f6a9b"
+    },
+    {
+      "path": "content/chapter-13/peripheral-call-fault/CMakeLists.txt",
+      "blob": "105fc6d1d71269cf9d5e0075f2001483f176f28b"
+    },
+    {
+      "path": "content/chapter-13/peripheral-call-fault/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/peripheral-call-fault/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/peripheral-call-fault/lab.S",
+      "blob": "502962764b30c4e09e3c11c3deb3c82e493db949"
+    },
+    {
+      "path": "content/chapter-13/peripheral-call-fault/main.c",
+      "blob": "5ef4896b6d3be056acd334a0253dd6dfad30b3b2"
+    },
+    {
+      "path": "content/chapter-13/peripheral-call.json",
+      "blob": "260ea8bb7f8e88f3c666338ceb79141d81a7b150"
+    },
+    {
+      "path": "content/chapter-13/peripheral-call/CMakeLists.txt",
+      "blob": "105fc6d1d71269cf9d5e0075f2001483f176f28b"
+    },
+    {
+      "path": "content/chapter-13/peripheral-call/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/peripheral-call/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/peripheral-call/lab.S",
+      "blob": "7249cfb0142a32e2477242889393d4173c59c21b"
+    },
+    {
+      "path": "content/chapter-13/peripheral-call/main.c",
+      "blob": "5ef4896b6d3be056acd334a0253dd6dfad30b3b2"
+    },
+    {
+      "path": "content/chapter-13/rv32-decimal-cpu-checker.md",
+      "blob": "34b6e519abd3bec3be1685bba969ae53ee2f0e05"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-high-bit/CMakeLists.txt",
+      "blob": "105fc6d1d71269cf9d5e0075f2001483f176f28b"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-high-bit/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-high-bit/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-high-bit/lab.S",
+      "blob": "15b47304369f89131919f233e585dec70faf9ca4"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-high-bit/main.c",
+      "blob": "49db18761ef8d4e13faf02834b217c2213926c4e"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-hundred/CMakeLists.txt",
+      "blob": "105fc6d1d71269cf9d5e0075f2001483f176f28b"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-hundred/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-hundred/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-hundred/lab.S",
+      "blob": "15b47304369f89131919f233e585dec70faf9ca4"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-hundred/main.c",
+      "blob": "47404a86783cf513b1b3b155eb00b4e98a482a3e"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-max-u32/CMakeLists.txt",
+      "blob": "105fc6d1d71269cf9d5e0075f2001483f176f28b"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-max-u32/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-max-u32/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-max-u32/lab.S",
+      "blob": "15b47304369f89131919f233e585dec70faf9ca4"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-max-u32/main.c",
+      "blob": "6b3fa211bc916dda24b5e5068dacf3c1574507dd"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-nine/CMakeLists.txt",
+      "blob": "105fc6d1d71269cf9d5e0075f2001483f176f28b"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-nine/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-nine/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-nine/lab.S",
+      "blob": "15b47304369f89131919f233e585dec70faf9ca4"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-nine/main.c",
+      "blob": "9cf71b5075449d23e233c9b2c835cc979683768b"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-ten/CMakeLists.txt",
+      "blob": "105fc6d1d71269cf9d5e0075f2001483f176f28b"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-ten/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-ten/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-ten/lab.S",
+      "blob": "15b47304369f89131919f233e585dec70faf9ca4"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-ten/main.c",
+      "blob": "d11b476273bfb72d052c768c0d3006517b8edadf"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-zero/CMakeLists.txt",
+      "blob": "105fc6d1d71269cf9d5e0075f2001483f176f28b"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-zero/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-zero/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-zero/lab.S",
+      "blob": "15b47304369f89131919f233e585dec70faf9ca4"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal-zero/main.c",
+      "blob": "fd549e2867ef2810d5c2e945ab34244c9c0537b7"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal/CMakeLists.txt",
+      "blob": "105fc6d1d71269cf9d5e0075f2001483f176f28b"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal/lab.S",
+      "blob": "15b47304369f89131919f233e585dec70faf9ca4"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum-decimal/main.c",
+      "blob": "40b241977c5cdc19ff20734f3347a00d601ef915"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum.json",
+      "blob": "945246ce3d55865cfe2844c4d98437b63995ce53"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum/CMakeLists.txt",
+      "blob": "105fc6d1d71269cf9d5e0075f2001483f176f28b"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum/lab.S",
+      "blob": "c0759e5057768bf30f82253ed8f5839557b68e66"
+    },
+    {
+      "path": "content/chapter-13/rv32-sum/main.c",
+      "blob": "ca4e7075a211d50dee757075b43cf460d0b9d024"
+    },
+    {
+      "path": "content/chapter-13/timer-blink.json",
+      "blob": "8e08999696177e4564a79a80a5df79eb0a985bfb"
+    },
+    {
+      "path": "content/chapter-13/timer-blink/CMakeLists.txt",
+      "blob": "105fc6d1d71269cf9d5e0075f2001483f176f28b"
+    },
+    {
+      "path": "content/chapter-13/timer-blink/acquire.sh",
+      "blob": "89c5985dd8a7d1949b2da10e711b785a8b1ecaf9"
+    },
+    {
+      "path": "content/chapter-13/timer-blink/build.sh",
+      "blob": "0ce5151d602c9b59549abee9732a213adbf40514"
+    },
+    {
+      "path": "content/chapter-13/timer-blink/lab.S",
+      "blob": "bb1575fbbd77722b5dec5d11bd8dbc065811536a"
+    },
+    {
+      "path": "content/chapter-13/timer-blink/main.c",
+      "blob": "4b433beb7865614d5c0271413ff68a29f1e58e12"
+    },
+    {
+      "path": "site/course/project-workspace.js",
+      "blob": "4916027b61874cd5c196c7c892e664b2b7403c9a"
+    },
+    {
+      "path": "site/course/zip.js",
+      "blob": "c0074c7831c6d6ebddf83c12f65e1290646fc3fd"
+    },
+    {
+      "path": "tests/fixtures/chapter13/run-decimal-builds.sh",
+      "blob": "bd404b85145d9b54ab64441b814ddf245ba637c1"
+    },
+    {
+      "path": "tests/fixtures/chapter13/run-firmware-variants.py",
+      "blob": "4c01eea096f4d9d8ae2ef899e2477cbb8c7329f2"
+    },
+    {
+      "path": "tests/fixtures/chapter13/run-rv32-cases.sh",
+      "blob": "6cdcfaff6397d90f6403fa1a519c553d389c67d6"
+    },
+    {
+      "path": "tests/fixtures/chapter13/run-rv32-decimal-positive.sh",
+      "blob": "9d0b0c1325bef551c86a673c89fd19535cf9f375"
+    },
+    {
+      "path": "tests/fixtures/chapter13/run-rv32-decimal.sh",
+      "blob": "c966313a84580cef667039db2c558235879b4d3c"
+    },
+    {
+      "path": "tests/fixtures/chapter13/run-rv32-sum.sh",
+      "blob": "46c78369eb198fb064ad1caea1b18f463e3efc4b"
+    },
+    {
+      "path": "tests/fixtures/chapter13/rv32-cases.c",
+      "blob": "641f730baa3689cb9531e9de88e6ee79e76cb2dc"
+    },
+    {
+      "path": "tests/fixtures/chapter13/rv32-decimal-cases.c",
+      "blob": "afbd14e763b50d2cbdd3deb3922f566d1eef34ed"
+    },
+    {
+      "path": "tests/fixtures/chapter13/rv32-decimal-positive-cases.c",
+      "blob": "798fe01eae6f2ee79ec9709aa6618c7f215361f7"
+    },
+    {
+      "path": "tests/fixtures/chapter13/rv32-decimal-zero-fault.S",
+      "blob": "ad162f406b2c81389b9dfa006416e0a6f96cd6b9"
+    },
+    {
+      "path": "tests/fixtures/chapter13/rv32-sum-cases.c",
+      "blob": "cddb638fcdbe9e4c07c37e0062dbfc59b10f3163"
+    },
+    {
+      "path": "tests/fixtures/chapter13/rv32-test.S",
+      "blob": "47bb9ab9c89585d76ef8647624c06bdcfc66a604"
+    },
+    {
+      "path": "tests/fixtures/chapter13/rv32-test.ld",
+      "blob": "7396842288b079251f307c76904a50e9243f0511"
+    },
+    {
+      "path": "tests/fixtures/chapter13/verify-firmware.py",
+      "blob": "cd111f30ba654760e43dd2854e31fe382ca8487f"
+    },
+    {
+      "path": "tools/chapter13-host-content.js",
+      "blob": "22001760cff900162fbc3f02f04eb8e34c8d942b"
+    },
+    {
+      "path": "tools/chapter13-host-markup.js",
+      "blob": "891726a36de43514dff34f8d104b12f282f3c1c7"
+    }
+  ]
+}

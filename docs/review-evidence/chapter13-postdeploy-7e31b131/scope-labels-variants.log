@@ -1,0 +1,9 @@
+UNMODIFIED_EXAMPLE_ONLY variant-label-starter "Unmodified selected example — expected USB serial (not physically observed); for your edited source, calculate your own expected result. sum=6\n"
+UNMODIFIED_EXAMPLE_ONLY variant-label-zero "Unmodified selected example — expected USB serial (not physically observed); for your edited source, calculate your own expected result. sum=0\n"
+UNMODIFIED_EXAMPLE_ONLY variant-label-nine "Unmodified selected example — expected USB serial (not physically observed); for your edited source, calculate your own expected result. sum=9\n"
+UNMODIFIED_EXAMPLE_ONLY variant-label-ten "Unmodified selected example — expected USB serial (not physically observed); for your edited source, calculate your own expected result. sum=10\n"
+UNMODIFIED_EXAMPLE_ONLY variant-label-hundred "Unmodified selected example — expected USB serial (not physically observed); for your edited source, calculate your own expected result. sum=100\n"
+UNMODIFIED_EXAMPLE_ONLY variant-label-high-bit "Unmodified selected example — expected USB serial (not physically observed); for your edited source, calculate your own expected result. sum=2147483648\n"
+UNMODIFIED_EXAMPLE_ONLY variant-label-max-u32 "Unmodified selected example — expected USB serial (not physically observed); for your edited source, calculate your own expected result. sum=4294967295\n"
+APPROVED_SERIAL_VARIANTS_PASS
+NO_BROWSER_EXECUTION_WORKER

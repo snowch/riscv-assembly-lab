@@ -1,0 +1,2 @@
+{"commit": "7e31b131030a5adac83f538cc2d2274d05323452", "release": "b11ff7e1fda1baf7dd4dbf221b7eead4dacd8ddddb76e7ce3f2017cecd8168a7", "payloads": 538, "catalogue": 140, "xiii": ["board-led", "rv32-sum", "gpio-blink", "button-polling", "peripheral-call", "timer-blink", "button-irq", "combined-events", "multicore-counter"]}
+PUBLIC_XIII_INTEGRITY_PASS 1076
