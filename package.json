@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test:runner-panel": "node tests/runner-panel.cjs",
     "serve": "npm run build && python3 -m http.server 4220 --directory .build/site",
     "test": "node --test tests/*.test.js && node tests/background-protocol.cjs",
     "test:browser": "npm run build && playwright test",
