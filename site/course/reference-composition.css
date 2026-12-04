@@ -52,11 +52,17 @@ body.reference-composition .unified-workbench { margin-top: 0; }
 @media(max-width:520px) {
   body.reference-composition > header .brand-subtitle { display: none; }
   body.reference-composition > header .brand { font-size: 18px; }
-  body.reference-composition > header .lab-header-label,
+  body.reference-composition > header .lab-header-control:not([data-header-action="offline"]) .lab-header-label,
   body.reference-composition > header .header-tool-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   body.reference-composition > header button { min-width: 48px; min-height: 48px; }
-  body.reference-composition > header .lab-header-runner { font-size: 13px !important; }
-  body.reference-composition > header > nav { font-size: 14px; }
+  body.reference-composition > header > nav { font-size: 14px; column-gap: 0; }
+  body.reference-composition > header button:is(.lab-header-runner, [data-header-action="offline"]) {
+    padding-inline: 3px !important;
+  }
+  /* The unversioned source fixture retains its native theme select instead
+     of the packaged icon. Allow the status icon without a spurious wrap. */
+  body.reference-composition > header > nav .theme-label { gap: 2px; }
+  body.reference-composition > header > nav .theme-label #theme { padding-inline: 4px; }
 }
 .reference-introduction .scratch-actions:not(:has(button)) { display: none; }
 @media(max-width:520px) {

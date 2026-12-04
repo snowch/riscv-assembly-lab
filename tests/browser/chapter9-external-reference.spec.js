@@ -16,6 +16,7 @@ for(const theme of ["light","dark"])test("9.3 vector length external reference "
  await expect(page.locator(".external-target")).toContainText("There is no browser Run");
  await expect(page.locator("#run,#debug,#step")).toHaveCount(0);
  await expect(id(page,"code-runner-open")).toBeHidden();
+ await expect(page.locator(".lab-header-status-announcement")).toBeHidden();
  expect(page.workers()).toHaveLength(0);
  await expect(id(page,"external-build-command")).toContainText("-march=rv64gcv -mabi=lp64d -mno-relax");
  await expect(id(page,"external-debug-command")).toContainText("info registers t0 t1 t2 t3 t4");

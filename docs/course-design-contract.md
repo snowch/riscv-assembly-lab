@@ -72,3 +72,28 @@ or use observation/window metadata to authorize execution memory accesses.
 After the independently accepted Chapter XIV integration, one canonical ordered course (118 numbered lessons intended), existing standalone Playground and guide(s), no superseded learner fragments or old-module links. The [route/objective disposition](course-audit/final-clean-break-disposition.md) and [exact UX ledger](course-audit/ux-route-ledger.csv) retain all required coverage and approved reduced historical-fault scope; original 60 records remain technical corpus. Current authored complete-source execution, real result, diagnostics and export/import/offline remain the same common surface; see [actual shared reuse/limits](course-audit/shared-workbench-reuse.md).
 
 Optional record-mask/count/scale transfer is complete visible XV6-style Playground source; optional archived bare-metal threshold/decimal transfer is external exact-source/linker only, with expected vs recorded/current evidence distinguished; Arm comparison is non-executable; XIII guide remains optional and physical untested. Own XIV 14.6 external exported ELF uses a local debugger at the actual named result; UART is progress only. These do not create new numbered modules, fake execution controls or wider target capability. Final actual viewport/accessibility, route/source/links/navigation/offline verification, exact full CI, independent integrated review and published smoke required.
+
+## Compact global tool status (#136)
+
+Follow Pico Embedded Systems Lab's Offline icon-overlay reference. Existing
+global status-bearing controls keep their single-line name and normal hit
+area, with one 15 × 15 CSS-pixel badge at the icon's lower right (right -5px,
+bottom -3px, 2px surface border, 11px glyph). Use green tick #176b5b for
+ready, blue activity #175cd3 for preparing/busy (static with reduced motion),
+grey minus #52616b for not initialised, red exclamation #b42318 for genuine
+runner/unavailable failures; white glyphs carry meaning independent of
+colour. Retain update availability as an explicit arrow, not a ready tick.
+The badge is decorative; the existing button exposes full accessible status
+and opens keyboard-/touch-accessible details. Announce availability changes
+without repeatedly announcing every execution phase.
+
+Runner availability comes from prepared tools and ownership, not program
+results: normal exit, ordinary assembler/program diagnostics and stopping a
+prepared run return to ready; freeing the host or stopping preparation makes
+it not initialised. A paused program still reserves the runner and stays busy
+globally; its pause and step state remain explicit beside the editor. Offline
+state comes from the verified saved release, not connectivity. Do not add
+other global controls, second-line status text, fixed-width header columns,
+or remove local diagnostics. Verify actual status transitions and stable,
+unclipped responsive layout at 320/360/390, tablet and desktop widths, 200%
+zoom and both themes; preserve the existing independent exact-head review gate.

@@ -99,16 +99,6 @@ body > header button {
   padding: 8px;
   min-height: 44px;
 }
-#code-runner-open {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  line-height: 1.4;
-}
-#runner-summary {
-  font-size: max(0.78em, 11px);
-  color: var(--muted);
-}
 .theme-label {
   font-size: 14px;
   gap: 6px;
