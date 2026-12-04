@@ -1,0 +1,118 @@
+{
+  "id": "linker-placement",
+  "module": "chapter-12",
+  "title": "Linker placement",
+  "summary": "A linker places sections, defines addresses and produces the actual ELF entry and load segments.",
+  "before": [
+    "A linker places sections, defines addresses and produces the actual ELF entry and load segments.",
+    "A change in alignment may not change a symbol already aligned. Distinguish relative RAM ranges, actual file/memory sizes and conceptual load versus run addresses."
+  ],
+  "experiment": {
+    "task": "Change marker to 0 or −1. In lab.ld insert . = ALIGN(8/32/64/256); (one value) before inputs in .data or .bss, or the same value in both. Other edits are build-only. Stop at the held result.",
+    "hint": "Actual ELF declarations and named allocated entry/result words are separate. Alignment may not change an already-aligned symbol; section and segment sizes are actual linked artifacts. For the separate Link-only diagnostic, replace LENGTH with 16 in lab.ld, choose Link without running, inspect the actual diagnostic, then restore the script. No CPU execution for this check."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": false,
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3"
+  ],
+  "result": "t3",
+  "firstRun": "Run the supported marker and alignment edits only. Other edits are build-only. Result held; Stop ends it.",
+  "firstObservation": "Compare actual current linked observations with the ordinary starter expectation.",
+  "projects": {
+    "starter": {
+      "folder": "linker-placement",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 1,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "--no-relax -T lab.ld",
+        "command": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic",
+        "debugCommand": "qemu-system-riscv64 -machine virt -smp 1 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234",
+        "limits": "Candidate device map RAM 0x80000000, UART 0x10000000, mtime 0x0200bff8, hart0 mtimecmp 0x02004000; verify actual DTB/timebase/tool versions independently before execution claims. Bounded timeout and stop after checkpoint."
+      },
+      "gate": "Integrated ordinary browser bare-metal target candidate; scoped 12.1 and 12.6 composition approvals 7396229705 / 7398153969 retained. Current full exact-head CI, independent integrated chapter and applicable technical review, guarded merge and publication remain required. Separate external QEMU recorded reference; direct browser ELF entry and normal park are not reset-ROM, OS exit or physical timing."
+    }
+  },
+  "integrationGate": "Integrated ordinary browser bare-metal target candidate; scoped 12.1 and 12.6 composition approvals 7396229705 / 7398153969 retained. Current full exact-head CI, independent integrated chapter and applicable technical review, guarded merge and publication remain required.",
+  "cases": [
+    [
+      8,
+      "0x123456789abcdef0"
+    ],
+    [
+      8,
+      "0"
+    ],
+    [
+      8,
+      "-1"
+    ],
+    [
+      32,
+      "0x123456789abcdef0"
+    ],
+    [
+      32,
+      "0"
+    ],
+    [
+      32,
+      "-1"
+    ],
+    [
+      64,
+      "0x123456789abcdef0"
+    ],
+    [
+      64,
+      "0"
+    ],
+    [
+      64,
+      "-1"
+    ],
+    [
+      256,
+      "0x123456789abcdef0"
+    ],
+    [
+      256,
+      "0"
+    ],
+    [
+      256,
+      "-1"
+    ]
+  ],
+  "caseColumns": [
+    "Alignment",
+    "Marker"
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V privileged architecture",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "QEMU RISC-V virt platform",
+      "url": "https://www.qemu.org/docs/master/system/riscv/virt.html"
+    }
+  ],
+  "unit": "12.3"
+}

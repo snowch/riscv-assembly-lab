@@ -1,0 +1,85 @@
+{
+  "timer": {
+    "head": "796ffe5c468a7c917586f07bf4e998902739a302",
+    "comment": 7334272282,
+    "sourceSHA256": "d0519ea0277609636079c5ac59d051299e444fbd995f7e08a30c13582e571445",
+    "elfSHA256": "e46552475902ea40ea6ed5be58473eb3d1efb11df29f18f06ee45c6a7c089dec",
+    "kernelSHA256": "4a0a1555faa8160bf5e445cbb95af73d6cff28f1a45257db98e30417dc4507af",
+    "mode": "cold",
+    "label": "starter",
+    "events": [
+      {
+        "event": "Timer interruption",
+        "cause": "0x8000000000000001",
+        "pid": 4,
+        "pc": "0x1003c"
+      },
+      {
+        "event": "Switch to peer",
+        "from": 4,
+        "to": 5
+      },
+      {
+        "event": "Resume interrupted user work",
+        "pid": 4,
+        "pc": "0x1003c"
+      }
+    ]
+  },
+  "ecall": {
+    "head": "b22b3c84b3984139fa12a310b5d65128be0a1c19",
+    "comment": 7337426730,
+    "sourceSHA256": "efde1bd011602a2a098518b1f26b6c3cac129ecd59ffafa4005dc1ff33c0ee93",
+    "elfSHA256": "6ae7a4d4c81cbb2c2f230cba0be27d900c6836ebdce0b273543f91c16bf5fb67",
+    "kernelSHA256": "4a0a1555faa8160bf5e445cbb95af73d6cff28f1a45257db98e30417dc4507af",
+    "mode": "cold",
+    "label": "starter",
+    "events": [
+      {
+        "event": "User ECALL trap",
+        "cause": "0x8",
+        "pc": "0x10014"
+      },
+      {
+        "event": "User return",
+        "pc": "0x10018",
+        "result": "0x3"
+      },
+      {
+        "event": "User checkpoint",
+        "pc": "0x1001c",
+        "s0": "0x3",
+        "serialHex": "48690a"
+      }
+    ]
+  },
+  "elf": {
+    "head": "abb0c528268481732cf93d182c635edde2f23a00",
+    "comment": 7337439567,
+    "sourceSHA256": "82e79291667bc37ccec9fa522060c47385f1686024b1add12e6bf7fdbac93391",
+    "elfSHA256": "81979390ad4430f390b67058e5670958521010e200d6b7fa78261abaa9db245b",
+    "kernelSHA256": "4a0a1555faa8160bf5e445cbb95af73d6cff28f1a45257db98e30417dc4507af",
+    "mode": "cold",
+    "label": "starter",
+    "entry": {
+      "pc": "0x10000",
+      "sp": "0x13fe0",
+      "argc": "0x1",
+      "argv": "0x13fe0",
+      "argv0Hex": "776f726b62656e636800",
+      "programMappedPages": [
+        {
+          "page": "0x10000",
+          "flags": 31,
+          "declaredElfFlags": 5
+        },
+        {
+          "page": "0x11000",
+          "flags": 31,
+          "declaredElfFlags": 6
+        }
+      ],
+      "stackFlags": 31
+    }
+  }
+}

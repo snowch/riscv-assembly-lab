@@ -696,6 +696,215 @@
     "unit": "10.8"
   },
   {
+    "id": "privilege-csr",
+    "title": "11.1 — Privilege levels and CSRs",
+    "summary": "The actual user arithmetic is an ordinary instruction, not a CSR or privilege reading.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.1"
+  },
+  {
+    "id": "elf-load-stack",
+    "title": "11.2 — Real ELF load and initial stack",
+    "summary": "Inspect actual entry register/stack values and linked marker.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.2"
+  },
+  {
+    "id": "ecall-write",
+    "title": "11.3 — ECALL into xv6 and return",
+    "summary": "Observe actual user write arguments, returned count and stdout; intermediate kernel trace unavailable.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.3"
+  },
+  {
+    "id": "exceptions-interrupts",
+    "title": "11.4 — Exceptions and interrupts",
+    "summary": "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.4"
+  },
+  {
+    "id": "timer-context-switch",
+    "title": "11.5 — Timer and context switch",
+    "summary": "Observe ordinary named user checkpoints and current registers; timer and scheduler trace unavailable.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.5"
+  },
+  {
+    "id": "sv39-page-walk",
+    "title": "11.6 — Sv39 address fields and page walk",
+    "summary": "Compute a clearly conceptual translation from three indices and byte offset.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.6"
+  },
+  {
+    "id": "guard-page-fault",
+    "title": "11.7 — Page permissions and protected boundaries",
+    "summary": "This complete ordinary array source is reused from Chapter IV. The actual final a3/a4 registers are the starter's last selected element address and value; they are not a mapped page or PTE.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.7"
+  },
+  {
+    "id": "tlb-sfence",
+    "title": "11.8 — TLB and SFENCE.VMA",
+    "summary": "Step a separate deterministic illustrative translation cache.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.8"
+  },
+  {
+    "id": "ascii-uppercase",
+    "title": "11.9 — Independent output utility — ASCII uppercase",
+    "summary": "Implement and verify exact byte processing and real xv6 output result.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.9"
+  },
+  {
+    "id": "boot-print",
+    "title": "12.1 — Boot and print",
+    "summary": "An OS normally sets up a process and provides services. This program writes directly to a UART without an OS. Here the browser loads the ELF and starts at its entry; on the QEMU virt reference, a boot ROM transfers control to that entry. The entry is not the CPU’s reset address.",
+    "module": "chapter-12",
+    "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
+    "unit": "12.1"
+  },
+  {
+    "id": "startup-storage",
+    "title": "12.2 — Startup: stack, initialized data and zeroed storage",
+    "summary": "QEMU ELF loader may already initialize or zero segments. This explicit example copies a distinct source image into RAM and zeros storage; it is not evidence that the boot ROM or loader failed.",
+    "module": "chapter-12",
+    "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
+    "unit": "12.2"
+  },
+  {
+    "id": "linker-placement",
+    "title": "12.3 — Linker placement",
+    "summary": "A linker places sections, defines addresses and produces the actual ELF entry and load segments.",
+    "module": "chapter-12",
+    "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
+    "unit": "12.3"
+  },
+  {
+    "id": "mmio-poll",
+    "title": "12.4 — MMIO and polling",
+    "summary": "Memory-mapped device registers have device semantics rather than ordinary RAM semantics. UART register offset 5 is the line status; mask 0x20 tests transmit holding register empty.",
+    "module": "chapter-12",
+    "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
+    "unit": "12.4"
+  },
+  {
+    "id": "timer-compare",
+    "title": "12.5 — Timer compare (polling, no interrupt yet)",
+    "summary": "Sample mtime, set mtimecmp, and poll until sampled ticks reach the target. Timer pending does not mean the CPU takes an interrupt; the individual/global enables are not set.",
+    "module": "chapter-12",
+    "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
+    "unit": "12.5"
+  },
+  {
+    "id": "trap-save-restore",
+    "title": "12.6 — Trap setup and save/restore",
+    "summary": "Configure mtvec, timer compare and individual/global machine interrupt enables explicitly. The timer handler disarms its source and saves/restores scratch registers.",
+    "module": "chapter-12",
+    "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
+    "unit": "12.6"
+  },
+  {
+    "id": "uart-timer-counter",
+    "title": "12.7 — Independent UART timer event counter",
+    "summary": "The handler counts actual timer interrupts; main catches up printing each count. The handler modifies shared s0, restores scratch registers, does not touch ra or a0, and acknowledges by reprogramming compare or disarming.",
+    "module": "chapter-12",
+    "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
+    "unit": "12.7"
+  },
+  {
+    "id": "board-led",
+    "title": "13.1 — Identify board and build LED",
+    "summary": "RV64 xv6 ELF is not RV32 board firmware; SDK supplies startup and GPIO access.",
+    "module": "chapter-13",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "unit": "13.1",
+    "optional": true
+  },
+  {
+    "id": "rv32-sum",
+    "title": "13.2 — RV32 sum",
+    "summary": "RV32 XLEN is 32 bits; the 4-byte elements are loaded and added with wrap at 2^32. Compare RV64 integer operations in Chapter II.",
+    "module": "chapter-13",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "unit": "13.2",
+    "optional": true
+  },
+  {
+    "id": "gpio-blink",
+    "title": "13.3 — GPIO mask and blink",
+    "summary": "The assembly computes the GPIO25 mask by shifting 1 left 25 bits. The C adapter passes it and the value to the SDK.",
+    "module": "chapter-13",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "unit": "13.3",
+    "optional": true
+  },
+  {
+    "id": "button-polling",
+    "title": "13.4 — Button polling and debounce",
+    "summary": "A switch to GND and internal pull-up make pressed active-low GP15. Two samples 20ms apart are a simple filter, not proof of continuously stable input.",
+    "module": "chapter-13",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "unit": "13.4",
+    "optional": true
+  },
+  {
+    "id": "peripheral-call",
+    "title": "13.5 — Function and peripheral routine",
+    "summary": "The same complete pulse routine saves ra and s0 on an aligned stack and calls explicit board adapters.",
+    "module": "chapter-13",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "unit": "13.5",
+    "optional": true
+  },
+  {
+    "id": "timer-blink",
+    "title": "13.6 — Timer blink",
+    "summary": "SDK repeating timer callbacks run in IRQ context; verify exact pinned implementation and scheduling semantics.",
+    "module": "chapter-13",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "unit": "13.6",
+    "optional": true
+  },
+  {
+    "id": "button-irq",
+    "title": "13.7 — Button IRQ",
+    "summary": "A raw falling-edge count may include mechanical bounce. SDK dispatches the callback; single core foreground snapshots with interrupts disabled then restores prior state.",
+    "module": "chapter-13",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "unit": "13.7",
+    "optional": true
+  },
+  {
+    "id": "combined-events",
+    "title": "13.8 — Independent combined project",
+    "summary": "Each accepted falling edge toggles blinking; disabled LED turns off by the next tick. The time-gated edge policy is not perfect debounce.",
+    "module": "chapter-13",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "unit": "13.8",
+    "optional": true
+  },
+  {
+    "id": "multicore-counter",
+    "title": "13.9 — Optional multicore counter",
+    "summary": "A mutex protects the update on both cores; a semaphore signals completion before observing final counter.",
+    "module": "chapter-13",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "unit": "13.9",
+    "optional": true
+  },
+  {
     "id": "addition-wraps",
     "title": "Keep the bits that fit",
     "summary": "Observe a sum that exceeds a 64-bit register’s unsigned range.",
@@ -877,30 +1086,6 @@
     "summary": "Turn a defined unsigned carry check into a saturating C addition.",
     "module": "c-edges",
     "moduleTitle": "C at the boundaries",
-    "legacy": true
-  },
-  {
-    "id": "system-calls",
-    "title": "Ask xv6 to write bytes",
-    "summary": "Pass a byte range to xv6 and inspect the system call’s returned count.",
-    "module": "xv6",
-    "moduleTitle": "Working programs in xv6",
-    "legacy": true
-  },
-  {
-    "id": "elf-entry",
-    "title": "Follow the executable’s entry contract",
-    "summary": "Connect a source fragment, a callable function and the complete ELF user program.",
-    "module": "xv6",
-    "moduleTitle": "Working programs in xv6",
-    "legacy": true
-  },
-  {
-    "id": "memory-protection",
-    "title": "Keep an access inside its permitted range",
-    "summary": "Separate an application’s byte bounds from xv6’s process memory protection.",
-    "module": "xv6",
-    "moduleTitle": "Working programs in xv6",
     "legacy": true
   },
   {

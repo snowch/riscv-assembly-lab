@@ -293,26 +293,20 @@ test("fixture controls stay locked while paused and restoring code starts a fres
   await expect(page.locator("#case-picker button").first()).toBeEnabled();
 });
 
-test("recorded system-call cases restore their own output and state", async ({
-  page,
-}) => {
+test("complete user write cases retain current output and count, clearing old results on edit", async ({page})=>{
   test.setTimeout(90000);
-  await go(page, "system-calls");
-  await loadExercise(page);
-  await page.locator("#reference-solution > summary").click();
-  await page.locator("#use-reference").click();
-  await page.locator("#check-cases").click();
-  await expect(page.locator("#state-badge")).toHaveText("Passed", {
-    timeout: 60000,
-  });
-  await expect(page.locator("#console")).toHaveText("trip\n");
-  await page.getByRole("button", { name: "Inspect this case" }).first().click();
-  await expect(page.locator("#t2-decimal")).toHaveText("0");
-  await expect(page.locator("#console")).toContainText("No console text");
-  await expect(page.locator("#serial")).toContainText("RVLAB_STATE_V2");
-  await page.getByRole("button", { name: "Inspect this case" }).nth(1).click();
-  await expect(page.locator("#t2-decimal")).toHaveText("1");
-  await expect(page.locator("#console")).toHaveText("t");
+  await go(page,"ecall-write");
+  const starter=await page.locator("#source").inputValue();
+  for(const [length,output] of [[3,"Hi\n"],[0,"(empty)"],[1,"H"]]){
+    await fillSource(page,starter.replace("li a2,3","li a2,"+length));
+    await expect(page.locator("#ecall-write-detail")).toBeHidden();
+    await page.locator("#run").click();
+    await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:60000});
+    await expect(page.locator("#ecall-write-saved")).toHaveText("Actual s0 "+length);
+    await expect(page.locator("#ecall-write-output")).toHaveText(output);
+    await page.locator("#continue").click();await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:60000});
+    await expect(page.locator("#ecall-write-detail")).toBeHidden();
+  }
 });
 
 test("compiler warnings and download failures remain visible, tab drafts survive blocked storage", async ({

@@ -1,0 +1,28 @@
+GEOMETRY journey-boot-print {"w":360,"h":800,"overflow":0,"scroll":0,"run":{"top":584.328125,"bottom":624.328125,"left":23,"right":117.734375},"debug":{"top":584.328125,"bottom":624.328125,"left":121.734375,"right":235.75},"editor":{"top":385.328125,"bottom":575.328125,"left":15,"right":345},"rows":[]}
+GEOMETRY journey-startup-storage {"w":360,"h":800,"overflow":0,"scroll":0,"run":{"top":651.515625,"bottom":691.515625,"left":23,"right":117.734375},"debug":{"top":651.515625,"bottom":691.515625,"left":121.734375,"right":235.75},"editor":{"top":452.515625,"bottom":642.515625,"left":15,"right":345},"rows":[]}
+GEOMETRY journey-linker-placement {"w":360,"h":800,"overflow":0,"scroll":0,"run":{"top":584.328125,"bottom":624.328125,"left":23,"right":117.734375},"debug":{"top":584.328125,"bottom":624.328125,"left":121.734375,"right":235.75},"editor":{"top":385.328125,"bottom":575.328125,"left":15,"right":345},"rows":[]}
+GEOMETRY journey-mmio-poll {"w":360,"h":800,"overflow":0,"scroll":0,"run":{"top":584.328125,"bottom":624.328125,"left":23,"right":117.734375},"debug":{"top":584.328125,"bottom":624.328125,"left":121.734375,"right":235.75},"editor":{"top":385.328125,"bottom":575.328125,"left":15,"right":345},"rows":[]}
+GEOMETRY journey-timer-compare {"w":360,"h":800,"overflow":0,"scroll":0,"run":{"top":617.921875,"bottom":657.921875,"left":23,"right":117.734375},"debug":{"top":617.921875,"bottom":657.921875,"left":121.734375,"right":235.75},"editor":{"top":418.921875,"bottom":608.921875,"left":15,"right":345},"rows":[]}
+GEOMETRY journey-trap-save-restore {"w":360,"h":800,"overflow":0,"scroll":0,"run":{"top":665.515625,"bottom":705.515625,"left":23,"right":117.734375},"debug":{"top":665.515625,"bottom":705.515625,"left":121.734375,"right":235.75},"editor":{"top":466.515625,"bottom":656.515625,"left":15,"right":345},"rows":[]}
+GEOMETRY journey-uart-timer-counter {"w":360,"h":800,"overflow":0,"scroll":0,"run":{"top":641.71875,"bottom":681.71875,"left":23,"right":117.734375},"debug":{"top":641.71875,"bottom":681.71875,"left":121.734375,"right":235.75},"editor":{"top":442.71875,"bottom":632.71875,"left":15,"right":345},"rows":[]}
+CANONICAL_XII_ACTUAL_JOURNEY_PASS
+GEOMETRY initial-360-light-count3 {"w":360,"h":800,"overflow":0,"scroll":0,"run":{"top":641.71875,"bottom":681.71875,"left":23,"right":117.734375},"debug":{"top":641.71875,"bottom":681.71875,"left":121.734375,"right":235.75},"editor":{"top":442.71875,"bottom":632.71875,"left":15,"right":345},"rows":[]}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(rows.some(x=>x==="Selected COUNT "+n+" · DELTA "+d))
+
+    at run (file:///dev/shm/ch12-boot-reference/tools/check-chapter12-counter-integrated-browser.mjs:41:9)
+    at async file:///dev/shm/ch12-boot-reference/tools/check-chapter12-counter-integrated-browser.mjs:100:13 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

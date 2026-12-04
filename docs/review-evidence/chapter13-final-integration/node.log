@@ -1,0 +1,35 @@
+✔ the canonical course catalogue contains ordered Chapters I–XIII and every still-active legacy lesson (186.870426ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (168.647956ms)
+✔ board-led complete optional projects and honest admission gate (15.584319ms)
+✔ rv32-sum complete optional projects and honest admission gate (4.973333ms)
+✔ gpio-blink complete optional projects and honest admission gate (6.794781ms)
+✔ button-polling complete optional projects and honest admission gate (6.34707ms)
+✔ peripheral-call complete optional projects and honest admission gate (13.549269ms)
+✔ timer-blink complete optional projects and honest admission gate (3.885941ms)
+✔ button-irq complete optional projects and honest admission gate (3.100038ms)
+✔ combined-events complete optional projects and honest admission gate (4.714627ms)
+✔ multicore-counter complete optional projects and honest admission gate (4.302733ms)
+✔ 13.1 preserves exact accepted source, build files and prior ELF/UF2 identity (7.280041ms)
+✔ 13.3/5 actual assembly mask source reused, complete explicit faulty draft differs only by RA restore (1.51971ms)
+✔ 13.8 explicitly conceptual accepted-event time policy, not IRQ/device observation (0.303501ms)
+✔ 13.2 optional decimal follow-up uses complete visible exact sum routine and separate CPU-only diagnostic (19.871648ms)
+✔ 13.2 precise conceptual buffer and exposed current-source CPU checker stay separate from board build (2.357729ms)
+✔ nine ordered authored host projects, every complete source and exact artifact name (36.656833ms)
+✔ one same-unit decimal follow-up, seven complete projects and conceptual math only (24.747768ms)
+✔ shared source ZIP writer retains actual supplied edit (1.209509ms)
+✔ host profile roundtrip exact 16 authored manifests and supplied edits (34.847587ms)
+✔ reject unrelated source archives and invalid ordinary manifests without changing selected source (24.025464ms)
+✔ ordinary host reference manifests keep visible exact firmware and separate fixed numerical checker (4.814311ms)
+✔ six ordinary numerical vectors recompute modulo RV32 without physical claim (0.388645ms)
+✔ explicit source/linker/options archive round trip preserves every byte and typed setting (3.725768ms)
+✔ fixed V archives retain exact original source-only contract (0.552274ms)
+✔ archive options must match visible project identity and exact supported profile (0.865538ms)
+✔ only real named tool file/line diagnostics provide editor focus (0.393872ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 477.914622

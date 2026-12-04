@@ -83,6 +83,11 @@
       "commit": "e9baed61684e114abc72714430663a1f81e4a805",
       "path": "docs/review-evidence/chapter13-rv32-host-local/rv32-host-downloaded-result.log",
       "blob": "af609b3de45c033977eb681006f7afffa9c6701c"
+    },
+    "independentCpu": {
+      "commit": "cf1bd7c77ab3a14a613c25f72d5a194c4762acba",
+      "path": "docs/review-evidence/pico2-target-58e542c/rv32-cpu-only.log",
+      "blob": "54101bfd7e9eb9cd7f2b4998f350c97dfb69d051"
     }
   },
   "recordedArtifacts": {

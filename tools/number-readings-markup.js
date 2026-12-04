@@ -50,7 +50,7 @@ export function chapterSourceControls(lesson) {
   const manual = lesson.referenceComposition && (lesson.arithmeticMode||lesson.fpReference)
     ? `<div id="chapter-manual-breakpoint"><p>${lesson.callStackReference?"Start debugging uses the specified current linked call or missing-save site. After repair use the outer call. For other edits, select an actual instruction in Debugger.":lesson.memoryReference?"Start debugging pauses at the unique linked load if one is present. For ambiguous or different code, use the actual Debugger to select an instruction.":lesson.encodingMode?"These choices control Start debugging.":"These choices control Start debugging. Run to result uses the linked result checkpoint."}</p>${namedBreakpoints}${feedback}</div>`
     : lesson.referenceShell==="result"
-      ? '<div id="chapter-manual-breakpoint"><p><strong>Manual debugging only.</strong> Run to result always pauses at inspect_result.</p><label><input id="chapter-breakpoint" type="checkbox" checked> Manual debug: pause at <code>inspect_result</code></label>'+feedback+'</div>'
+      ? '<div id="chapter-manual-breakpoint"><p><strong>Manual debugging only.</strong> Run to result always pauses at inspect_result.</p><label><input id="chapter-breakpoint" type="checkbox" checked> Manual debug: pause at '+(lesson.processReference?'<code>parent_before</code>, <code>child_after</code>, <code>parent_after</code>, <code>inspect_result</code>':lesson.ecallWriteReference?'<code>call_write</code>, <code>after_write</code>, <code>inspect_result</code>':'<code>inspect_result</code>')+'</label>'+feedback+'</div>'
       : namedBreakpoints+feedback;
   return `<section id="chapter-draft-controls" aria-label="Complete program activities">
     ${manual}

@@ -1,0 +1,27 @@
+
+Running 6 tests using 1 worker
+
+(node:1718364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1718364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ACTUAL privilege-csr initial [33m360[39m light {"w":360,"h":800,"scroll":360,"y":0,"run":{"t":573.578125,"b":613.578125,"l":23,"r":123.765625},"rows":[]}
+ACTUAL privilege-csr result [33m360[39m light {"w":360,"h":800,"scroll":360,"y":21,"run":{"t":552.578125,"b":592.578125,"l":23,"r":123.765625},"rows":[{"t":716.5,"b":735.5,"l":28.59375,"r":258.25},{"t":744.390625,"b":760.390625,"l":28.59375,"r":132.90625},{"t":770.28125,"b":789.28125,"l":28.59375,"r":145.921875}]}
+  ✓  1 tests/review/xi-classification.spec.js:31:121 › privilege-csr normal current result and classification 360 light (7.2s)
+ACTUAL exceptions-interrupts initial [33m360[39m light {"w":360,"h":800,"scroll":360,"y":0,"run":{"t":597.375,"b":637.375,"l":23,"r":123.765625},"rows":[]}
+ACTUAL exceptions-interrupts result [33m360[39m light {"w":360,"h":800,"scroll":360,"y":78,"run":{"t":519.375,"b":559.375,"l":23,"r":123.765625},"rows":[{"t":683.296875,"b":702.296875,"l":28.59375,"r":234.53125},{"t":713.078125,"b":732.078125,"l":39.234375,"r":191.734375},{"t":740.96875,"b":756.96875,"l":39.234375,"r":195.703125},{"t":769.75,"b":788.75,"l":28.59375,"r":145.921875}]}
+  ✓  2 tests/review/xi-classification.spec.js:31:121 › exceptions-interrupts normal current result and classification 360 light (8.6s)
+ACTUAL guard-page-fault initial [33m360[39m light {"w":360,"h":800,"scroll":360,"y":0,"run":{"t":597.375,"b":637.375,"l":23,"r":123.765625},"rows":[]}
+ACTUAL guard-page-fault result [33m360[39m light {"w":360,"h":800,"scroll":360,"y":78,"run":{"t":519.375,"b":559.375,"l":23,"r":123.765625},"rows":[{"t":683.296875,"b":702.296875,"l":28.59375,"r":257.03125},{"t":713.078125,"b":732.078125,"l":39.234375,"r":223.625},{"t":740.96875,"b":756.96875,"l":39.234375,"r":187.015625},{"t":769.75,"b":788.75,"l":28.59375,"r":145.921875}]}
+  ✓  3 tests/review/xi-classification.spec.js:31:121 › guard-page-fault normal current result and classification 360 light (7.0s)
+ACTUAL privilege-csr initial [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":0,"run":{"t":573.578125,"b":613.578125,"l":23,"r":123.765625},"rows":[]}
+ACTUAL privilege-csr result [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":21,"run":{"t":552.578125,"b":592.578125,"l":23,"r":123.765625},"rows":[{"t":716.5,"b":735.5,"l":28.59375,"r":258.25},{"t":744.390625,"b":760.390625,"l":28.59375,"r":132.90625},{"t":770.28125,"b":789.28125,"l":28.59375,"r":145.921875}]}
+  ✓  4 tests/review/xi-classification.spec.js:31:121 › privilege-csr normal current result and classification 360 dark (6.7s)
+ACTUAL exceptions-interrupts initial [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":0,"run":{"t":597.375,"b":637.375,"l":23,"r":123.765625},"rows":[]}
+ACTUAL exceptions-interrupts result [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":78,"run":{"t":519.375,"b":559.375,"l":23,"r":123.765625},"rows":[{"t":683.296875,"b":702.296875,"l":28.59375,"r":234.53125},{"t":713.078125,"b":732.078125,"l":39.234375,"r":191.734375},{"t":740.96875,"b":756.96875,"l":39.234375,"r":195.703125},{"t":769.75,"b":788.75,"l":28.59375,"r":145.921875}]}
+  ✓  5 tests/review/xi-classification.spec.js:31:121 › exceptions-interrupts normal current result and classification 360 dark (6.8s)
+ACTUAL guard-page-fault initial [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":0,"run":{"t":597.375,"b":637.375,"l":23,"r":123.765625},"rows":[]}
+ACTUAL guard-page-fault result [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":78,"run":{"t":519.375,"b":559.375,"l":23,"r":123.765625},"rows":[{"t":683.296875,"b":702.296875,"l":28.59375,"r":257.03125},{"t":713.078125,"b":732.078125,"l":39.234375,"r":223.625},{"t":740.96875,"b":756.96875,"l":39.234375,"r":187.015625},{"t":769.75,"b":788.75,"l":28.59375,"r":145.921875}]}
+  ✓  6 tests/review/xi-classification.spec.js:31:121 › guard-page-fault normal current result and classification 360 dark (8.2s)
+
+  6 passed (45.8s)

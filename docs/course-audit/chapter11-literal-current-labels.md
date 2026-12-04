@@ -1,0 +1,14 @@
+# Chapter XI — literal current register observations
+
+Bounded response to #107 final CHANGES_REQUESTED 7394726755 on exact 03de9a2018c8aeacd0158bc26fbce6a53ea73f8d. Corrected product dfa008591c90767caac0fd4b6273dafaa41d9b49; unchanged accepted base 97441f96a098e554ec52b0300ab4a78470f437bb. No worker/runtime, builder, controller or actual observation binding changes, no new privileged/fault work. Only labels/copy and corresponding regression assertions. Current identity/pause/state checks remain.
+
+- 11.9 adjacent actual bytes and literal s0/a0. The starter copies write's return into s0; edited registers do not themselves prove the service return or successful conversion. Shown length is actual t2, not an inferred service request. Keep raw output memory distinct from decoded terminal.
+- 11.5 literal linked user checkpoint names and s2/s3 equality; no wait inferred from equal positive registers, nor claimed current PID or scheduling. Starter-specific fork/wait and child interpretation separate.
+- 11.2 actual s0/s3 literal, independently observed entry sp, current sp and actual modulo 16; no saved-role or alignment attribution solely from the edited register values.
+- 11.3/11.4 actual registers and stdout heading, actual a0/s0 at named labels; actual linked ECALL service-16 Step trace if captured, no assumption that edited s0 represents saved write count. Intended starter service/result role separate from observations.
+
+Prior approved canonical chapter evidence retained. Targeted 18/18 Node tests passed, default 124 lessons/22 groups, 493 verified package files. Scoped actual browser regression is permanently in the full browser suite `tests/browser/chapter11-literal-registers.spec.js`; only ordinary benign register edits, no unsafe execution. Existing browser harness expectations updated without dropping data or identity assertions. Current initial/normal/fresh and other non-affected viewport/offline proof reused, no redundant broad rerun.
+
+Actual both 360×800 themes: 11.9 repaired ordinary write kept actual bytes 41 5a 30 39 21 0a; replace the ordinary saved-value instruction with literal 99, actual s0=99 and a0=6, visible adjacent summary literal, exact edited source export. 11.2 literal s0=99 and s3=7 while independently observed actual current sp mod16=0; current source/ELF identity. 11.5 ordinary wait still executes, benign s3 copy from s2 yields observed equal positive values, no matching wait claim; current source/ELF identity/history. 11.3 ordinary write current a0=3 and edited s0=99, no claim of a 99-byte service return, actual decoded stdout and current source/ELF. All four Finish clears, actual visible row bounds and zero horizontal overflow. Exact retained actual logs/checksums in ../review-evidence/chapter11-literal-current/.
+
+Current full exact CI and independent final architect review remain mandatory; no self merge or archive closure.

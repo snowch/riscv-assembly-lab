@@ -1,0 +1,12 @@
+real linker diagnostic: /dev/shm/ch12-boot-reference/tests/chapter12-artifacts.test.js: lab.elf section `.text' will not fit in region `RAM'
+/dev/shm/ch12-boot-reference/tests/chapter12-artifacts.test.js: region `RAM' overflowed by 4144 bytes
+/dev/shm/ch12-boot-reference/tests/chapter12-artifacts.test.js: warning: lab.elf has a LOAD segment with RWX permissions
+✔ 12.2/12.3 actual image bytes, BSS/stack NOLOAD and aligned symbol placement, real link error (466.445213ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 751.686564

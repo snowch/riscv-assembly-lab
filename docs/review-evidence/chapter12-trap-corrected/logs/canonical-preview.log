@@ -1,0 +1,6 @@
+startup-storage canonical fields match generated review data
+linker-placement canonical fields match generated review data
+mmio-poll canonical fields match generated review data
+timer-compare canonical fields match generated review data
+trap-save-restore canonical fields match generated review data
+CANONICAL_PREVIEW_AND_NAVIGATION_MATCH

@@ -1,0 +1,25 @@
+✔ the canonical course catalogue contains all eight ordered opening routes and every legacy lesson (99.908273ms)
+✔ 11.1/11.4/11.7 classification is static, named, distinct from current user observations (3.960425ms)
+✔ 11.1/11.7 only current linked user checkpoint registers, stale and unavailable suppressed (1.777507ms)
+✔ accepted positive historical projections match retained exact raw records (1.043203ms)
+✔ canonical positive configurations expose only complete ordinary starter and authored classification (1.351758ms)
+✔ recorded display is readable and exact immutable origin archive inventory is retained (3.090869ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 174.43067
+✔ privilege-csr authored source, explicit gate and actual assembled complete source (144.55262ms)
+✔ exceptions-interrupts authored source, explicit gate and actual assembled complete source (71.930199ms)
+✔ guard-page-fault authored source, explicit gate and actual assembled complete source (51.274667ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 508.566826

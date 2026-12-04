@@ -1,0 +1,25 @@
+# XII scoped current review (12.1–12.6; no activation)
+
+Current accepted main: `d824585a7e49a2efcf8eef60598829d844fdc796` (XI). Product and all actual scoped local evidence below: `a60040d6570844c403e194b8849367abfcf21f84`, integrating retained typed C foundation `7f838bee85e8acf82e5423042e545f3bb11b0a53`. The evidence-only child commit does not change executable code. The default catalogue, index, all published lesson pages, and vendor binaries remain byte-identical to accepted XI; 124 lessons / 22 modules. The opt-in review command `node tools/build-course.js --review-chapter-xii` exposes exactly six XII units (130 lessons / 23 modules). 12.7 remains withheld. The package built on the product identity verified 515 files (64.7 MB). No public activation or chapter-ready claim.
+
+#111 UX_REFERENCE_APPROVED comment 7396229705 covers the first 12.1 reference and permits current shared work for 12.2–12.5. The distinct ordinary 12.6 preservation reference is submitted for **independent scoped UX review before propagation to 12.7**. #108 SPEC_READY 7394742145 governs the safe revised conceptual scope. No deliberate corruption, fault, nonprogress or unqualified experiment was run. Existing separate external QEMU boot provenance #113 remains recorded; this browser enters its direct linked ELF, not reset/ROM, physical timing or external boot. Existing C technical matrix is retained as historical evidence, not independent approval of this candidate.
+
+## Current observations and gates
+
+| Unit | Actual current normal observations |
+|---|---|
+| 12.1 | Previously approved first reference retained; current one-byte singular visible checkpoint polish independently exercised at true 360 dark. Actual UART checkpoint and final bounded drain, not an authored output claim. |
+| 12.2 | Actual allocated named entry/result storage bytes and literal registers, fresh ordinary -1 data copy with zero-filled destination observed at entry, then copied -1 at result; zero data observed separately. |
+| 12.3 | Actual current ELF linked sections and allocated named marker/scratch; fresh ALIGN64 data layout places marker at `0x80000040`, actual copied -1. Result deliberately held: Step unavailable and Stop clears actual current result rather than inventing Finish. |
+| 12.4 | Fresh normal B first byte (actual store value 66), second byte newline (10); actual UART checkpoint one byte B and final two bytes. Progressive detail is reachable directly and reports actual fixed authored status sample, mask, branch and executed store; no arbitrary device reads. |
+| 12.5 | Fresh approved DELTA100 actual start 3, chosen compare 103, readback 103 (`0x67`), actual normal disarm/park reports maximum compare value. No elapsed physical time or general interrupt timing claim. |
+| 12.6 | Actual one handler entry in fixed approved ordinary sentinel-preservation program; actual literal s1 cause, t0/t1 incoming and resumed equality, actual four saved frame words, frame stack, pre-return and resumed PCs and restored SP. Starter retains 0x1234/0x5678; fresh 7/9 and disconnected offline -1/0 remain preserved. No missing-restore or fault path. The reference requires independent novel UX disposition. |
+| 12.7 | Retained authored/typed foundation only. Not exposed by opt-in scoped current review. Wider propagation waits for independent 12.6 UX disposition and applicable technical gates. |
+
+Actual linked artifact hashes and project identity gate every observation; stale/failed/stopped operation suppresses results. Supported normal source variants are explicit; outside qualified browser execution scope, complete source remains editable and the actual Build/Link artifacts remain available, with no substituted execution. The existing shared editor, project ZIP import/export, actual ELF download, typed linker profile and common action row are reused. No arbitrary read interface, new runtime binary or parallel editor.
+
+## Evidence and exact conditions
+
+Durable `docs/review-evidence/chapter12-scoped-current/` contains generated review snapshots (not active pages), actual screenshots and logs, and SHA256SUMS for all files. The final scoped actual browser log passes fresh safe cases at 360 light/dark; 12.6 starter matrix passes 360x800, 768x1024, 1024x900, 1440x1000 in each theme with real initial/result and opened detail screenshots, primary action and result reachable, zero horizontal clipping. UART progressive details at true 360 in both themes. Fresh source/linker/actual ELF identity/download and ZIP byte evidence at 12.3 and 12.6, ordinary unsupported-scope Build-only and restore, actual Stop/stale clearing, real disconnected offline 12.6 normal execution. Node focused identity/scoped artifact/XI regression 10/10; actual accepted XI literal register regression a0=3/s0=99 and normal Finish passed. Evidence only, no repeat of unrelated accepted cases.
+
+The existing default route absence, exact full hosted CI, independent scoped/reference and later whole-chapter review, protected merge and publication smoke remain mandatory. No READY_FOR_REVIEW or merge authority asserted.

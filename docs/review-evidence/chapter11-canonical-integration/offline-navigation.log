@@ -1,0 +1,11 @@
+LOCAL_RELEASE 1a72d2ebc72b620c50b892356108578ce675a079 e850595fc8c1ec245909335f2a5e7d80ae5f47108ea412a3f22cd90a1e9cc2b0 493
+OFFLINE_CANONICAL 11.1 privilege-csr program
+OFFLINE_CANONICAL 11.2 elf-load-stack program
+OFFLINE_CANONICAL 11.3 ecall-write program
+OFFLINE_CANONICAL 11.4 exceptions-interrupts program
+OFFLINE_CANONICAL 11.5 timer-context-switch program
+OFFLINE_CANONICAL 11.6 sv39-page-walk conceptual-model
+OFFLINE_CANONICAL 11.7 guard-page-fault program
+OFFLINE_CANONICAL 11.8 tlb-sfence conceptual-model
+OFFLINE_CANONICAL 11.9 ascii-uppercase program
+XI_INTEGRATED_OFFLINE_PASS

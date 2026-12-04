@@ -1,0 +1,33 @@
+
+Running 4 tests using 1 worker
+
+(node:1716240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1716240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+MODEL initial [33m360[39m light {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":424.203125,"b":468.203125,"l":21,"r":339},"result":{"t":473.296875,"b":554.3125,"l":21,"r":339},"table":{"t":559.40625,"b":694.03125,"l":21,"r":339}}
+MODEL decoded [33m360[39m light {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":424.203125,"b":468.203125,"l":21,"r":339},"result":{"t":473.296875,"b":554.3125,"l":21,"r":339},"table":{"t":559.40625,"b":694.03125,"l":21,"r":339}}
+MODEL level2 [33m360[39m light {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":424.203125,"b":468.203125,"l":21,"r":339},"result":{"t":473.296875,"b":554.3125,"l":21,"r":339},"table":{"t":559.40625,"b":694.03125,"l":21,"r":339}}
+MODEL level1 [33m360[39m light {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":424.203125,"b":468.203125,"l":21,"r":339},"result":{"t":473.296875,"b":554.3125,"l":21,"r":339},"table":{"t":559.40625,"b":694.03125,"l":21,"r":339}}
+MODEL worked [33m360[39m light {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":424.203125,"b":468.203125,"l":21,"r":339},"result":{"t":473.296875,"b":554.3125,"l":21,"r":339},"table":{"t":559.40625,"b":694.03125,"l":21,"r":339}}
+MODEL fresh-1 [33m360[39m light {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":424.203125,"b":468.203125,"l":21,"r":339},"result":{"t":473.296875,"b":554.3125,"l":21,"r":339},"table":{"t":559.40625,"b":694.03125,"l":21,"r":339}}
+MODEL fresh-2 [33m360[39m light {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":424.203125,"b":468.203125,"l":21,"r":339},"result":{"t":473.296875,"b":554.3125,"l":21,"r":339},"table":{"t":559.40625,"b":694.03125,"l":21,"r":339}}
+  ✓  1 tests/review/sv39-positive.spec.js:48:80 › 11.6 fixed positive Sv39 model 360 light (1.9s)
+MODEL initial [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":424.203125,"b":468.203125,"l":21,"r":339},"result":{"t":473.296875,"b":554.3125,"l":21,"r":339},"table":{"t":559.40625,"b":694.03125,"l":21,"r":339}}
+MODEL decoded [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":424.203125,"b":468.203125,"l":21,"r":339},"result":{"t":473.296875,"b":554.3125,"l":21,"r":339},"table":{"t":559.40625,"b":694.03125,"l":21,"r":339}}
+MODEL level2 [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":424.203125,"b":468.203125,"l":21,"r":339},"result":{"t":473.296875,"b":554.3125,"l":21,"r":339},"table":{"t":559.40625,"b":694.03125,"l":21,"r":339}}
+MODEL level1 [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":424.203125,"b":468.203125,"l":21,"r":339},"result":{"t":473.296875,"b":554.3125,"l":21,"r":339},"table":{"t":559.40625,"b":694.03125,"l":21,"r":339}}
+MODEL worked [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":424.203125,"b":468.203125,"l":21,"r":339},"result":{"t":473.296875,"b":554.3125,"l":21,"r":339},"table":{"t":559.40625,"b":694.03125,"l":21,"r":339}}
+MODEL fresh-1 [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":424.203125,"b":468.203125,"l":21,"r":339},"result":{"t":473.296875,"b":554.3125,"l":21,"r":339},"table":{"t":559.40625,"b":694.03125,"l":21,"r":339}}
+MODEL fresh-2 [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":424.203125,"b":468.203125,"l":21,"r":339},"result":{"t":473.296875,"b":554.3125,"l":21,"r":339},"table":{"t":559.40625,"b":694.03125,"l":21,"r":339}}
+  ✓  2 tests/review/sv39-positive.spec.js:48:80 › 11.6 fixed positive Sv39 model 360 dark (1.4s)
+MODEL initial [33m360[39m light {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":495.59375,"b":539.59375,"l":21,"r":339},"result":{"t":544.6875,"b":594.3125,"l":21,"r":339},"table":{"t":599.40625,"b":709.8125,"l":21,"r":339}}
+MODEL worked [33m360[39m light {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":495.59375,"b":539.59375,"l":21,"r":339},"result":{"t":544.6875,"b":643.9375,"l":21,"r":339},"table":{"t":649.03125,"b":759.4375,"l":21,"r":339}}
+MODEL lru [33m360[39m light {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":495.59375,"b":539.59375,"l":21,"r":339},"result":{"t":544.6875,"b":643.9375,"l":21,"r":339},"table":{"t":649.03125,"b":759.4375,"l":21,"r":339}}
+  ✓  3 tests/review/tlb-reference.spec.js:48:80 › 11.8 pure translation cache 360 light (2.3s)
+MODEL initial [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":495.59375,"b":539.59375,"l":21,"r":339},"result":{"t":544.6875,"b":594.3125,"l":21,"r":339},"table":{"t":599.40625,"b":709.8125,"l":21,"r":339}}
+MODEL worked [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":495.59375,"b":539.59375,"l":21,"r":339},"result":{"t":544.6875,"b":643.9375,"l":21,"r":339},"table":{"t":649.03125,"b":759.4375,"l":21,"r":339}}
+MODEL lru [33m360[39m dark {"w":360,"h":800,"scroll":360,"y":0,"actions":{"t":495.59375,"b":539.59375,"l":21,"r":339},"result":{"t":544.6875,"b":643.9375,"l":21,"r":339},"table":{"t":649.03125,"b":759.4375,"l":21,"r":339}}
+  ✓  4 tests/review/tlb-reference.spec.js:48:80 › 11.8 pure translation cache 360 dark (1.8s)
+
+  4 passed (8.7s)

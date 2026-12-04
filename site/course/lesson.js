@@ -1,3 +1,9 @@
+import {typedBaremetalObservation,mountTypedBaremetal} from "./typed-baremetal-observation.js";
+import {mountPositiveXi} from "./chapter11-positive-observation.js";
+import { mountProcess } from "./process-observation.js";
+import { mountEcallWrite } from "./ecall-write-observation.js";
+import { mountElfStack } from "./elf-stack-observation.js";
+import { mountAsciiOutput } from "./ascii-output.js";
 import { mountFloatingReference } from "./floating-reference.js";
 import { mountFpReference } from "./fp-reference.js";
 import { mountMixedWidth } from "./mixed-width-observation.js";
@@ -71,7 +77,7 @@ const programStructure = lesson.id === "program-structure";
 const renderAdd = lesson.id === "add-inside-processor" ? mountAddReference() : null;
 const objectiveObserver=mountObjectiveFollowup(document.getElementById("number-observation"),lesson);
 const branchObserver = lesson.branchReference ? mountBranchReference(document.getElementById("number-observation"), lesson) : null;
-const projectObserver=lesson.projectReference&&!lesson.baremetalReference?mountProjectReference(document.getElementById("number-observation"),lesson):null;
+const projectObserver=lesson.projectReference&&(!lesson.baremetalReference||lesson.typedBootReference||typedBaremetalObservation(lesson))?mountProjectReference(document.getElementById("number-observation"),lesson):null;
 const callStackObserver = lesson.callStackReference ? mountCallStack(document.getElementById("number-observation"),lesson) : null;
 const chapterFourObserver = lesson.chapterFourMemory ? mountChapterFour(document.getElementById("number-observation"),lesson) : null;
 const loadStoreObserver = lesson.memoryReference ? mountLoadStore(document.getElementById("number-observation"), lesson) : null;
@@ -81,10 +87,16 @@ const mixedWidthObserver=lesson.mixedWidthReference?mountMixedWidth(document.get
 const fetchObserver=lesson.fetchModel?mountFetchModel(document.getElementById("number-observation"),lesson):null;
 const pseudoObserver=lesson.inspectObject?mountPseudoLink(document.getElementById("number-observation"),lesson):null;
 const fpObserver=lesson.fpReference?mountFpReference(document.getElementById("number-observation"),lesson):null;
-const baremetalObserver=lesson.trapReference?mountTrapReference(document.getElementById("number-observation"),lesson):lesson.baremetalReference?mountBaremetalReference(document.getElementById("number-observation"),lesson):null;
+const baremetalObserver=typedBaremetalObservation(lesson)?mountTypedBaremetal(document.getElementById("number-observation"),lesson):lesson.trapReference?mountTrapReference(document.getElementById("number-observation"),lesson):lesson.baremetalReference?mountBaremetalReference(document.getElementById("number-observation"),lesson):null;
 const arithmeticObserver = lesson.arithmeticMode && !lesson.branchReference && !lesson.callStackReference && !lesson.projectReference && !lesson.memoryReference && !lesson.encodingMode && !lesson.inspectObject && !lesson.fetchModel && !lesson.loopTrace ? createArithmeticObserver(document.getElementById("number-observation"), lesson) : null;
 const openingStep = lesson.referenceComposition && (machineLesson || instructionLesson || programStructure) ? createOpeningStepObserver(lesson.id) : null;
 const performanceObserver=lesson.performanceTrace?mountPerformanceTrace(lesson,mountTraceModel(lesson)):null;
+const positiveXiObserver=lesson.positiveXiReference?mountPositiveXi(lesson):null;
+const processObserver=lesson.processReference?mountProcess():null;
+const ecallWriteObserver=lesson.ecallWriteReference?mountEcallWrite():null;
+const elfStackObserver=lesson.elfStackReference?mountElfStack():null;
+const asciiObserver=lesson.asciiReference?mountAsciiOutput():null;
+const xiObserver=positiveXiObserver??processObserver??ecallWriteObserver??elfStackObserver??asciiObserver;
 const controller = createWorkbench(lesson, {
   messages: independentProgram ? {
     ready: "Write your program in the editor, then choose Run to result to pause at inspect_result.",
@@ -98,7 +110,8 @@ const controller = createWorkbench(lesson, {
     if (programStructure) renderProgramStructure(view);
     openingStep?.(view);
     renderAdd?.(view);
-    if(projectObserver){projectObserver(view);if(fpObserver)fpObserver(view);return;}
+    if(projectObserver){projectObserver(view);if(fpObserver)fpObserver(view);if(lesson.typedBootReference||typedBaremetalObservation(lesson))baremetalObserver?.(view);return;}
+    if (xiObserver){xiObserver(view);return;}
     if (objectiveObserver(view)) return;
     if (fpObserver) fpObserver(view);
     else if (baremetalObserver) baremetalObserver(view);
@@ -129,5 +142,5 @@ if(!lesson.projectReference)manager = mountProjects(projectConfig, { layout, con
 else host.hidden=true;
 
 if (lesson.module === "debugging") layout.select("debugger");
-else if (requiredMemory && !lesson.hartPairReference&&!lesson.staticFenceReference) layout.select("memory");
-if(lesson.hartPairReference||lesson.staticFenceReference)layout.setToolsOpen(false);
+else if (requiredMemory && !lesson.hartPairReference&&!lesson.staticFenceReference&&!lesson.typedBootReference&&!typedBaremetalObservation(lesson)&&!xiObserver) layout.select("memory");
+if(lesson.hartPairReference||lesson.staticFenceReference||lesson.typedBootReference||typedBaremetalObservation(lesson)||xiObserver)layout.setToolsOpen(false);

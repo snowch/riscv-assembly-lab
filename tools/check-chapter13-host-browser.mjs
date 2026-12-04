@@ -18,10 +18,9 @@ async function context(w,h,theme) {
   storageState:{cookies:[],origins:[{origin:base,localStorage:[{name:"riscv-assembly-lab:theme",value:theme},{name:"riscv-assembly-lab:runner-intro:1",value:"1"}]}]}}),p=await c.newPage();
  p.on("pageerror",e=>errors.push(e.stack));p.on("worker",worker=>workers.push(worker.url()));return [p,c];
 }
-async function route(p,slug="rv32-sum"){
- await p.goto(base+"/lessons/"+slug+"/");await p.waitForFunction(()=>Boolean(window.riscvWorkbench));
- assert.equal(await p.locator("#run,#debug,#step,#continue,#project-assemble,#project-link").count(),0);
-}
+async function readyHost(p){await p.waitForFunction(()=>Boolean(window.riscvWorkbench));
+ assert.equal(await p.locator("#run,#debug,#step,#continue,#project-assemble,#project-link").count(),0);}
+async function route(p,slug="rv32-sum"){await p.goto(base+"/lessons/"+slug+"/");await readyHost(p);}
 async function download(p,spec){
  const pending=p.waitForEvent("download");await id(p,"download").click();let d=await pending;
  assert.equal(d.suggestedFilename(),spec.hostProfile.id+"-source.zip");
@@ -50,18 +49,20 @@ async function checkerDownload(p,type,checker){
 }
 try{
  if(process.env.HOST_SUPPLEMENT_ONLY==="1"){
-  const [p,c]=await context(360,800,"dark");
+  const theme=process.env.HOST_SUPPLEMENT_THEME??"dark";
+  const [p,c]=await context(360,800,theme);
   for(const unit of chapter.units){
-   await route(p,unit.id);await geometry(p,"unit-"+unit.unit+"-360-dark");
+   await route(p,unit.id);await geometry(p,"unit-"+unit.unit+"-360-"+theme);
   }
   await route(p);await checkerDownload(p,"sum",chapter.units[1].checker);
   await id(p,"host-project-activity").selectOption("decimal-hundred");
+  await p.evaluate(()=>scrollTo(0,0));await p.waitForFunction(()=>scrollY===0);await geometry(p,"decimal-current-360-"+theme);
   await checkerDownload(p,"decimal",chapter.units[1].decimalFollowUp.checker);
   await id(p,"host-instructions-toggle").click();
   const hist=p.locator('[data-host-activity="decimal-hundred"]');
   assert.match(await hist.textContent(),/Recorded original ELF SHA-256/);
   assert.match(await hist.textContent(),/These are not outputs of current edits/);
-  if(out)await p.screenshot({path:out+"/decimal-host-instructions.png"});
+  if(out)await p.screenshot({path:out+"/decimal-host-instructions-"+theme+".png"});
   assert.deepEqual(errors,[]);assert.deepEqual(workers,[]);console.log("SUPPLEMENTAL HOST GEOMETRY / CHECKER / HISTORICAL LABEL PASS");await c.close();
  }else{
  for(const [w,h] of [[360,800],[768,1024],[1024,900],[1440,1000]])for(const theme of ["light","dark"]){
@@ -71,16 +72,23 @@ try{
   const d=await download(p,starter);assert.deepEqual({...((await readProjectArchive(d.archive,starter)).files)},fields(starter));await c.close();
  }
  const [p,c]=await context(360,800,"dark");
- for(const unit of chapter.units){
-  await route(p,unit.id);const s=hostProjectLesson(unit).projectDrafts.explore;
+ await p.goto(base+"/");await p.locator("#course-contents > summary").click();await p.locator("#chapter-13 > summary").click();
+ await p.locator('#chapter-13 a[href="./lessons/board-led/"]').click();
+ for(const [i,unit] of chapter.units.entries()){
+  await readyHost(p);assert.ok(p.url().endsWith("/lessons/"+unit.id+"/"));const s=hostProjectLesson(unit).projectDrafts.explore;
   assert.deepEqual(await api(p),s);
   for(const f of s.files){await id(p,"project-file-picker").selectOption(f.name);assert.equal(await id(p,"source").inputValue(),f.source);}
   const d=await download(p,s);assert.deepEqual({...((await readProjectArchive(d.archive,s)).files)},fields(s));
-  console.log("EXACT STARTER",unit.unit,s.files.length,s.hostProfile.id);
+  console.log("CANONICAL NEXT / EXACT STARTER",unit.unit,s.files.length,s.hostProfile.id);
+  if(i+1<chapter.units.length)await p.getByRole("navigation",{name:"Lesson navigation"}).getByRole("link",{name:/Next lesson/}).click();
  }
+ await id(p,"lesson-complete").check();await p.locator(".brand").click();
+ assert.match(await id(p,"course-progress").textContent(),/131 lessons · 0 marked complete in this browser. Optional Chapter XIII: 9 lessons · 1 marked complete./);
+ console.log("OPTIONAL COMPLETION DOES NOT COUNT TOWARD OTHER LESSONS");
  await route(p);await id(p,"project-file-picker").selectOption("main.c");
  const edited=starter.files[0].source.replace("{-3,7,2}","{5,-2,9}");
- await edit(p,edited);
+ await edit(p,edited);await p.locator(".cm-content").press("Control+Home");await p.evaluate(()=>scrollTo(0,0));
+ if(out)await p.screenshot({path:out+"/edited-current-main.png"});
  await id(p,"project-file-picker").selectOption("lab.S");const asm=starter.files[1].source+"\n# ordinary comment\n";await edit(p,asm);
  const cMake=starter.files[2].source+"\n# ordinary comment\n";await id(p,"project-file-picker").selectOption("CMakeLists.txt");await edit(p,cMake);
  let actual=await api(p);const saved=await download(p,starter);assert.deepEqual({...((await readProjectArchive(saved.archive,starter)).files)},fields(actual));

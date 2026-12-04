@@ -52,6 +52,17 @@ async function positiveChecker(checker){
  return {...checker,files,scope:"Separate ordinary CPU-only checker of the current lab.S, not firmware, USB transport, or board execution."};
 }
 
+// Other units expose existing recorded independent proof, not a false current
+// checker action. Keep the approved ordinary fresh cases and host build task.
+const hostTasks={
+ "gpio-blink":"Try nominal on/off delay 100/500/1000, build the current complete project, and compare the expected mask/value with the recorded independent RV32 caller and ABI evidence.",
+ "button-polling":"Try sample delay 10/50 ms, build the current complete project, and compare the expected sample pairs, event and prior with the recorded independent RV32 caller, ABI and guard evidence.",
+ "peripheral-call":"Change pulse width 20/100/300, build the current complete project, and compare the recorded independent caller log.",
+ "timer-blink":"Try interval 100/500/1000, build the current complete project, and compare the expected next_led values with the recorded independent RV32 cases.",
+ "button-irq":"Build the current complete project, compare ordinary wrapped arithmetic and inspect the recorded SDK dispatch/ack and foreground snapshot.",
+ "combined-events":"Compare conceptual event times 0,10000,50000,51000,150000us at gate50000 and100000; build the current complete project and compare recorded independent assembly operations, no physical timestamp claim.",
+ "multicore-counter":"Try COUNT 0/1/5/1000, build the current complete project, and compare expected counts with the recorded independent scalar and linked firmware evidence."
+};
 export async function loadChapter13HostContent(){
  const workflow=await readJson("host-workflow.json");
  const units=[];
@@ -61,7 +72,7 @@ export async function loadChapter13HostContent(){
   const activity={
    id,unit:"13."+(index+1),title:spec.title,summary:spec.summary,
    before:spec.before,
-   task:id==="peripheral-call"?"Change pulse width 20/100/300 and compare the recorded independent caller log.":spec.experiment.task,
+   task:hostTasks[id]??spec.experiment.task,
    hint:spec.experiment.hint,caseColumns:spec.caseColumns,cases:spec.cases,setup:spec.setup,
    project:await exactProject(spec.projects.starter,id,workflow),
    physicalEvidence:workflow.physicalEvidence,

@@ -1,0 +1,77 @@
+{
+  "id": "sv39-page-walk",
+  "module": "chapter-11",
+  "title": "Sv39 address fields and page walk",
+  "summary": "Compute a clearly conceptual translation from three indices and byte offset.",
+  "before": [
+    "Sv39 translates a canonical 39-bit virtual address using three 9-bit indices and a 12-bit byte offset. Page table entries contain a physical page number and permission bits; a leaf can map a page."
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V Privileged Architecture v1.13",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "RISC-V unprivileged ISA 20240411",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    }
+  ],
+  "experiment": {
+    "task": "Use the fixed worked address and fresh same-page offsets 0 and fff. Compare the three indices, byte offset and illustrated translated address using Next, Back and Reset.",
+    "hint": "No actual guest mapping claimed; 4KiB leaf only here."
+  },
+  "kind": "conceptual-model",
+  "model": {
+    "title": "Conceptual page table, not actual guest",
+    "va": "0000000041234567",
+    "vpn": [
+      1,
+      9,
+      52
+    ],
+    "offset": "0x567",
+    "rootPpn": "0x100",
+    "entries": [
+      "0x100008",
+      "0x200048",
+      "0x3001a0"
+    ],
+    "nextPpn": [
+      "0x200",
+      "0x300",
+      "0xabc"
+    ],
+    "leafFlags": [
+      "V",
+      "R",
+      "W",
+      "U",
+      "A",
+      "D"
+    ],
+    "pa": "0xabc567",
+    "cases": [
+      [
+        "41234000",
+        "abc000"
+      ],
+      [
+        "41234fff",
+        "abcfff"
+      ],
+      [
+        "41235000",
+        "invalid"
+      ],
+      [
+        "0000008000000000",
+        "noncanonical"
+      ],
+      [
+        "ffffffc000000000",
+        "VPN2=256 unmapped"
+      ]
+    ]
+  },
+  "integrationGate": "Model-only no Run; fixed positive examples; independent integrated review and publication required."
+}

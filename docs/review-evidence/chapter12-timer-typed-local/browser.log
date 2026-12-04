@@ -1,0 +1,106 @@
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:57] "GET / HTTP/1.1" 200 -
+
+Running 1 test using 1 worker
+
+(node:1742766) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1742766) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /vendor/binutils/ld-new.wasm HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /vendor/binutils/objdump.wasm HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /vendor/binutils/as-new.wasm HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /vendor/compiler/tcc.wasm HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /vendor/runtime/riscv_emu_rust_wasm_bg.wasm HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/project-workspace.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/zip.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/worker.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /vendor/binutils/riscv64-linux-gnu-as.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /vendor/binutils/riscv64-linux-gnu-ld.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /vendor/binutils/riscv64-linux-gnu-objdump.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/project-builder.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/boot-typed-scope.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/timer-typed-scope.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/static-fence.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/elf.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /build.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/compiler.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/builder.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/project-workspace.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/object-inspection.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/named-data-window.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/model.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/zip.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/independent-program.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /filesystem.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /vendor/runtime/riscv_emu_rust_wasm.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:00:59] "GET /course/debugging.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /course/worker.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /vendor/binutils/riscv64-linux-gnu-as.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /vendor/binutils/riscv64-linux-gnu-ld.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /vendor/binutils/riscv64-linux-gnu-objdump.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /course/project-builder.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /course/boot-typed-scope.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /course/timer-typed-scope.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /course/static-fence.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /build.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /course/compiler.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /course/elf.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /course/builder.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /course/object-inspection.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /course/project-workspace.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /course/independent-program.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /course/named-data-window.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /course/model.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /course/zip.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /vendor/runtime/riscv_emu_rust_wasm.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /filesystem.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:00] "GET /course/debugging.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /course/worker.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /vendor/binutils/riscv64-linux-gnu-as.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /vendor/binutils/riscv64-linux-gnu-ld.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /vendor/binutils/riscv64-linux-gnu-objdump.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /course/project-builder.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /course/boot-typed-scope.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /course/timer-typed-scope.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /course/static-fence.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /build.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /course/compiler.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /course/elf.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /course/builder.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /course/object-inspection.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /course/project-workspace.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /course/model.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /course/named-data-window.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /course/independent-program.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /course/zip.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /vendor/runtime/riscv_emu_rust_wasm.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /filesystem.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:01] "GET /course/debugging.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /course/worker.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /vendor/binutils/riscv64-linux-gnu-as.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /vendor/binutils/riscv64-linux-gnu-ld.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /vendor/binutils/riscv64-linux-gnu-objdump.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /course/project-builder.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /course/boot-typed-scope.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /course/timer-typed-scope.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /build.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /course/compiler.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /course/elf.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /course/builder.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /course/static-fence.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /course/object-inspection.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /course/project-workspace.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /course/model.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /course/named-data-window.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /course/independent-program.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /course/zip.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /vendor/runtime/riscv_emu_rust_wasm.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /filesystem.js HTTP/1.1" 200 -
+[2m[WebServer] [22m127.0.0.1 - - [03/Dec/2026 23:01:02] "GET /course/debugging.js HTTP/1.1" 200 -
+ACTUAL_TYPED_TIMER {"delta":0,"runtimeSHA256":"0ba28484098f7392088466d0e5f698d660ec29f330fc92875f8522e49d4982cc","identity":{"runId":"bc4666c3-caa5-42d3-abad-937a72f28ab8","elfSHA256":"ac13c70c07b4ae99ce3d91a985d73442976820c8632ee395ed1ff2c24117ff0d","projectSHA256":"484596f3782c1e908a3aa9e52888212dba9095f4287024fda8ee1d1c2d1db7d2","projectOperation":1},"files":[{"name":"lesson.s","sha256":"7e865e841de87073c14aa7f5a009931d28cb6822bed964d7cbaae75078cd8f97"},{"name":"lab.ld","sha256":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107"}],"scope":{"delta":0,"result":2147483684,"park":2147483692},"initial":{"runId":"bc4666c3-caa5-42d3-abad-937a72f28ab8","elfSHA256":"ac13c70c07b4ae99ce3d91a985d73442976820c8632ee395ed1ff2c24117ff0d","projectSHA256":"484596f3782c1e908a3aa9e52888212dba9095f4287024fda8ee1d1c2d1db7d2","projectOperation":1,"phase":"pause","pauseId":1,"pc":"0x0000000080000000","atResult":false},"result":{"runId":"bc4666c3-caa5-42d3-abad-937a72f28ab8","elfSHA256":"ac13c70c07b4ae99ce3d91a985d73442976820c8632ee395ed1ff2c24117ff0d","projectSHA256":"484596f3782c1e908a3aa9e52888212dba9095f4287024fda8ee1d1c2d1db7d2","projectOperation":1,"phase":"pause","pauseId":2,"pc":"0x0000000080000024","atResult":true,"delta":0,"s0":"0x0000000000000003","s1":"0x0000000000000003","s2":"0x0000000000000007","compareReadback":{"error":0,"value":"0x0000000000000003"}},"park":{"runId":"bc4666c3-caa5-42d3-abad-937a72f28ab8","elfSHA256":"ac13c70c07b4ae99ce3d91a985d73442976820c8632ee395ed1ff2c24117ff0d","projectSHA256":"484596f3782c1e908a3aa9e52888212dba9095f4287024fda8ee1d1c2d1db7d2","projectOperation":1,"phase":"park","pc":"0x000000008000002c","checkpointPauseId":2,"checkpointPC":"0x0000000080000024","compareReadback":{"error":0,"value":"0xffffffffffffffff"}},"completion":1}
+ACTUAL_TYPED_TIMER {"delta":100,"runtimeSHA256":"0ba28484098f7392088466d0e5f698d660ec29f330fc92875f8522e49d4982cc","identity":{"runId":"3384e812-7043-4a07-bfdf-de96b0660070","elfSHA256":"896571a9d34c18b4243c88e97f185b6cce81480d50d72fae2e947ab4fc433663","projectSHA256":"5a7ffd882906660f43a8f99a3aa14680b4881a2ae673b05138374acaf46c35ae","projectOperation":2},"files":[{"name":"lesson.s","sha256":"4e0a9b0d3b72b25f8ab17d7e0ef7adc8fc4b2dab029aac615e77b3e518f51e3e"},{"name":"lab.ld","sha256":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107"}],"scope":{"delta":100,"result":2147483684,"park":2147483692},"result":{"runId":"3384e812-7043-4a07-bfdf-de96b0660070","elfSHA256":"896571a9d34c18b4243c88e97f185b6cce81480d50d72fae2e947ab4fc433663","projectSHA256":"5a7ffd882906660f43a8f99a3aa14680b4881a2ae673b05138374acaf46c35ae","projectOperation":2,"phase":"pause","pauseId":1,"pc":"0x0000000080000024","atResult":true,"delta":100,"s0":"0x0000000000000003","s1":"0x0000000000000067","s2":"0x0000000000000067","compareReadback":{"error":0,"value":"0x0000000000000067"}},"intermediate":{"runId":"3384e812-7043-4a07-bfdf-de96b0660070","elfSHA256":"896571a9d34c18b4243c88e97f185b6cce81480d50d72fae2e947ab4fc433663","projectSHA256":"5a7ffd882906660f43a8f99a3aa14680b4881a2ae673b05138374acaf46c35ae","projectOperation":2,"phase":"pause","pauseId":2,"pc":"0x0000000080000028","atResult":false},"park":{"runId":"3384e812-7043-4a07-bfdf-de96b0660070","elfSHA256":"896571a9d34c18b4243c88e97f185b6cce81480d50d72fae2e947ab4fc433663","projectSHA256":"5a7ffd882906660f43a8f99a3aa14680b4881a2ae673b05138374acaf46c35ae","projectOperation":2,"phase":"park","pc":"0x000000008000002c","checkpointPauseId":1,"checkpointPC":"0x0000000080000024","compareReadback":{"error":0,"value":"0xffffffffffffffff"}},"completion":2}
+ACTUAL_TYPED_TIMER {"delta":10000,"runtimeSHA256":"0ba28484098f7392088466d0e5f698d660ec29f330fc92875f8522e49d4982cc","identity":{"runId":"efb3d1e6-3ebc-4ed5-b5b0-517b5db18376","elfSHA256":"789d629d7b7dcb479b08f7c0fa7e3e82074777b933d78ac4fefa9ec895231747","projectSHA256":"6d12b8b2af5e4120caedf63d29995b4b486818a23e343aa36ca1d4a4f155fee7","projectOperation":3},"files":[{"name":"lesson.s","sha256":"93a7d1ea7bb5f8c14f1861091498f0955090c7dc841bda15625d6766b1cef78e"},{"name":"lab.ld","sha256":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107"}],"scope":{"delta":10000,"result":2147483688,"park":2147483696},"result":{"runId":"efb3d1e6-3ebc-4ed5-b5b0-517b5db18376","elfSHA256":"789d629d7b7dcb479b08f7c0fa7e3e82074777b933d78ac4fefa9ec895231747","projectSHA256":"6d12b8b2af5e4120caedf63d29995b4b486818a23e343aa36ca1d4a4f155fee7","projectOperation":3,"phase":"pause","pauseId":1,"pc":"0x0000000080000028","atResult":true,"delta":10000,"s0":"0x0000000000000003","s1":"0x0000000000002713","s2":"0x0000000000002714","compareReadback":{"error":0,"value":"0x0000000000002713"}},"park":{"runId":"efb3d1e6-3ebc-4ed5-b5b0-517b5db18376","elfSHA256":"789d629d7b7dcb479b08f7c0fa7e3e82074777b933d78ac4fefa9ec895231747","projectSHA256":"6d12b8b2af5e4120caedf63d29995b4b486818a23e343aa36ca1d4a4f155fee7","projectOperation":3,"phase":"park","pc":"0x0000000080000030","checkpointPauseId":1,"checkpointPC":"0x0000000080000028","compareReadback":{"error":0,"value":"0xffffffffffffffff"}},"completion":3}
+ACTUAL_TYPED_TIMER {"delta":100000,"runtimeSHA256":"0ba28484098f7392088466d0e5f698d660ec29f330fc92875f8522e49d4982cc","identity":{"runId":"a3480213-51aa-4b6e-9597-66b97087d440","elfSHA256":"866abe3dcdde0c316dd83dc5bbeb7d146cf94501bb149bf9d745a0b4cc6561e6","projectSHA256":"1372fba0e1f15225ced13de7622c1774117c2d18c60cd366822105975bb2115d","projectOperation":4},"files":[{"name":"lesson.s","sha256":"f1604880af8a742c255d2daafffbea60a671fba849de5b40d8dbe313319598cf"},{"name":"lab.ld","sha256":"d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107"}],"scope":{"delta":100000,"result":2147483688,"park":2147483696},"result":{"runId":"a3480213-51aa-4b6e-9597-66b97087d440","elfSHA256":"866abe3dcdde0c316dd83dc5bbeb7d146cf94501bb149bf9d745a0b4cc6561e6","projectSHA256":"1372fba0e1f15225ced13de7622c1774117c2d18c60cd366822105975bb2115d","projectOperation":4,"phase":"pause","pauseId":1,"pc":"0x0000000080000028","atResult":true,"delta":100000,"s0":"0x0000000000000003","s1":"0x00000000000186a3","s2":"0x00000000000186a4","compareReadback":{"error":0,"value":"0x00000000000186a3"}},"park":{"runId":"a3480213-51aa-4b6e-9597-66b97087d440","elfSHA256":"866abe3dcdde0c316dd83dc5bbeb7d146cf94501bb149bf9d745a0b4cc6561e6","projectSHA256":"1372fba0e1f15225ced13de7622c1774117c2d18c60cd366822105975bb2115d","projectOperation":4,"phase":"park","pc":"0x0000000080000030","checkpointPauseId":1,"checkpointPC":"0x0000000080000028","compareReadback":{"error":0,"value":"0xffffffffffffffff"}},"completion":4}
+  ✓  1 [desktop] › tests/browser/chapter12-typed-timer-worker.spec.js:9:1 › ordinary typed timer polling current identity, real checkpoint and disarm (3.7s)
+
+  1 passed (5.3s)

@@ -4,6 +4,10 @@ import { compileObject } from "./compiler.js";
 import { makeProgram } from "./model.js";
 import { readElf } from "./elf.js";
 import { inspectObjectBuild } from "./object-inspection.js";
+import { linkedProcess } from "./process-observation.js";
+import { linkedEcallWrite } from "./ecall-write-observation.js";
+import { linkedElfStack } from "./elf-stack-observation.js";
+import { linkedAsciiOutput } from "./ascii-output.js";
 import { linkedDataWindows } from "./named-data-window.js";
 import { independentProgramId } from "./independent-program.js";
 export async function buildLesson(
@@ -54,7 +58,16 @@ export async function buildLesson(
     try { objectInspection=await inspectObjectBuild(built.object,program.source,linked.disassembly,elf,factories.objdump,assets.objdump); }
     catch(error){objectInspectionError=String(error.message??error);}
   }
+  const segments=readSegments(built.elf);
+  const asciiOutputBinding=linkedAsciiOutput(lesson,elf,segments);
+  const elfStackBinding=linkedElfStack(lesson,elf,segments);
+  const ecallWriteBinding=linkedEcallWrite(lesson,elf);
+  const processBinding=linkedProcess(lesson,elf);
   return {
+    ...(asciiOutputBinding?{asciiOutputBinding}:{}),
+    ...(elfStackBinding?{elfStackBinding}:{}),
+    ...(ecallWriteBinding?{ecallWriteBinding}:{}),
+    ...(processBinding?{processBinding}:{}),
     park,
     ...built,
     diagnostics: [...compilerDiagnostics, built.diagnostics]
@@ -97,7 +110,7 @@ export async function buildLesson(
       )
       .map((s) => ({ name: s.name, address: s.value, size: s.size })),
     text,
-    segments: readSegments(built.elf),
+    segments,
     ...linked,
     ...(objectInspection ? { objectInspection } : {}),
     ...(objectInspectionError ? { objectInspectionError } : {}),
