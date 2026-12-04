@@ -36,7 +36,7 @@
   "firstObservation": "Each starter gives s1=24. At the linked call boundaries a0=7, a1=5; the assembly or C add returns 12 and the caller's calculation doubles it.",
   "explanation": [
     "Project A has start.s, calculate.c and add.s. Project B has start.s and add.c. All files are editable and must be explicitly included in the link.",
-    "The source is standard small integer C without signed overflow and no stdlib. Do not invent C source line mapping. Show exact assembler/compiler/link invocation and actual objects/symbols."
+    "The source is standard small integer C without signed overflow and no stdlib. The application may instead require a defined saturation policy: unsigned wrap is legal C, but the optional complete two-file saturation-policy activity in 6.7 checks the remaining unsigned range before adding and returns the maximum when the sum would exceed it. Compare the actual carry in 2.4 and the actual C returns in 6.7; do not rely on signed overflow. Do not invent C source line mapping. Show exact assembler/compiler/link invocation and actual objects/symbols."
   ],
   "experiment": {
     "task": "In project B change c_add call to c_missing; inspect the real linker diagnostic, then repair. In both exercises repair the faulty subtract and test the fresh inputs.",

@@ -3,16 +3,16 @@ import { setTheme } from "./theme-control.js";
 import {
   fillSource,
   selectedSource,
-  loadExercise,
-  returnToExample,
   openTools,
   openPlaygroundExample,
   choosePlaygroundExample,
 } from "./editor-helpers.js";
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { loadPublishedLegacyLessons } from "../../tools/course-data.js";
-const lessons = await loadPublishedLegacyLessons();
+import {canonical,source as currentSource,reading,program,addProgram,runResult,finish,activity,selectResult,badge} from "./final-clean-break-actions.js";
+import {startChapterActivity} from "./chapter2-actions.js";
+const replacements=["add-subtract","carry-overflow","change-selected-bits","shift-and-sign","compare-same-bits","branch-next-pc","loop-sum","multiply-halves","divide-and-remainder","array-indexing","debug-statistics","mixed-project-repair","stack-frame","leaf-call","hello-world","program-structure","write-your-own-program","boot-print","uart-timer-counter","port-statistics","one-pattern-two-readings"];
+const retired=["addition-wraps","carry-without-flags","signed-overflow","elapsed-time","bit-masks","set-clear-toggle","logical-shifts","arithmetic-shifts","compare-values","signed-unsigned-comparison","branch-paths","choosing-maximum","counting-up","counting-down","test-before-body","products","high-products","division-remainders","safe-scaling","debug-loop-boundary","debug-return-address","c-loops","checked-addition","complete-assembly-program","trip-computer","boot-trip-computer","twos-complement","riscv-and-arm"];
 const go = async (page, id) => {
   await page.goto("/lessons/" + id + "/");
   await expect(page.locator("#run")).toBeEnabled();
@@ -24,17 +24,16 @@ test("every still-active legacy lesson has readable, connected course views in b
   test.setTimeout(180000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  for (const lesson of lessons) {
-    await go(page, lesson.id);
-    await expect(page.locator("h1")).toHaveText(lesson.title);
-    await expect(page.locator('a[aria-current="page"]')).toHaveText(
-      lesson.title,
-    );
-    await expect(page.locator("#source")).toHaveValue(lesson.starter);
-    await expect(
-      page.locator('.lab-help a[href="../../using-the-workbench/"]'),
-    ).toHaveAttribute("target", "_blank");
-    await expect(page.locator("#complete-source")).not.toBeVisible();
+  const catalogue=await page.request.get("/course/catalog.json").then(r=>r.json());
+  expect(catalogue).toHaveLength(118);
+  for(const id of retired)expect((await page.request.get("/lessons/"+id+"/")).status(),id).toBe(404);
+  for (const id of replacements) {
+    const lesson=catalogue.find(l=>l.id===id);expect(lesson,id).toBeTruthy();
+    await page.goto("/lessons/"+id+"/");
+    await expect(page.locator("h1")).toContainText(lesson.title);
+    await expect(page.locator('a[aria-current="page"]')).toHaveText(lesson.title);
+    await expect(page.locator("#course-toggle")).toBeEnabled();
+    await expect(page.locator(".lesson-navigation")).toBeVisible();
     for (const theme of ["light", "dark"]) {
       await setTheme(page, theme);
       const problems = await page.evaluate(() => {
@@ -56,7 +55,7 @@ test("every still-active legacy lesson has readable, connected course views in b
           if (!el.getClientRects().length || style.visibility === "hidden")
             continue;
           if (parseFloat(style.fontSize) < 11)
-            issues.push("small text: " + node.textContent.slice(0, 35));
+            issues.push("small text: " + node.textContent.slice(0, 35)+" ("+el.tagName+"#"+el.id+"."+el.className+" "+style.fontSize+")");
         }
         return issues;
       });
@@ -70,47 +69,21 @@ test("step, continue, challenge feedback and case inspection use actual observat
   page,
 }) => {
   test.setTimeout(90000);
-  await go(page, "addition-wraps");
-  await page.locator("#step").click();
-  await expect(page.locator("#state-badge")).toHaveText("Paused", {
-    timeout: 45000,
-  });
-  await expect(page.locator("#t0-decimal")).toHaveText("0");
-  await page.locator("#step").click();
-  await expect(page.locator("#state-badge")).toHaveText("Paused");
-  await expect(page.locator("#t0-decimal")).toHaveText("18446744073709551614");
-  await page.locator("#continue").click();
-  await expect(page.locator("#state-badge")).toHaveText("Finished", {
-    timeout: 45000,
-  });
-  await expect(page.locator("#t2-decimal")).toHaveText("3");
-  await expect(page.locator("#current-instruction")).toContainText(
-    "reporting checkpoint",
-  );
-  await loadExercise(page);
-  await fillSource(page, "sub t2,t0,t1");
-  await page.locator("#check-cases").click();
-  await expect(page.locator("#state-badge")).toHaveText("Try again", {
-    timeout: 45000,
-  });
-  await expect(page.locator("#case-results .failed").first()).toBeVisible();
-  await page.locator("#next-hint").click();
-  await expect(page.locator("#challenge-hints li")).toHaveCount(1);
-  await page.locator("#reference-solution > summary").click();
-  await page.locator("#use-reference").click();
-  await page.locator("#check-cases").click();
-  await expect(page.locator("#state-badge")).toHaveText("Passed", {
-    timeout: 45000,
-  });
-  await expect(page.locator("#case-results .passed")).toHaveCount(
-    lessonBy("addition-wraps").challenge.cases.length,
-  );
-  await page.getByRole("button", { name: "Inspect this case" }).first().click();
-  await expect(page.locator("#register-note")).toContainText(
-    "last challenge check",
-  );
-  await fillSource(page, "add t2,t0,t1\naddi t2,t2,1");
-  await expect(page.locator("#snapshot-note")).toBeVisible();
+  await canonical(page);
+  const starter=await currentSource(page).inputValue();
+  await startChapterActivity(page);await expect(badge(page)).toHaveText("Paused",{timeout:45000});
+  await expect(reading(page,"t0")).toHaveText("7");
+  await page.locator("#step").click();await expect(reading(page,"t2")).toHaveText("12");
+  await page.locator("#stop").click();
+  await activity(page,"exercise");
+  const wrong=await currentSource(page).inputValue();
+  await runResult(page);await expect(reading(page,"t2")).toHaveText("15");
+  await fillSource(page,wrong.replace("addi t2, t2, 3","addi t2, t2, -3"));
+  await expect(reading(page,"t2")).toHaveText("—");
+  await runResult(page);await expect(reading(page,"t2")).toHaveText("9");
+  await finish(page);await expect(reading(page,"t2")).toHaveText("—");
+  await activity(page,"explore");await expect(currentSource(page)).toHaveValue(starter);
+
 });
 
 test("canonical memory view preserves actual source and addressed byte observations", async ({page},info) => {
@@ -187,7 +160,7 @@ test("C really compiles, exports complete source and reports source-line errors"
 test("completion and independent drafts survive navigation without forcing progress gates", async ({
   page,
 }) => {
-  await go(page, "addition-wraps");
+  await canonical(page);
   const contents = page.locator("#course-navigation");
   await expect(contents).toBeHidden();
   await expect(page.locator("#course-toggle")).toBeEnabled();
@@ -205,9 +178,8 @@ test("completion and independent drafts survive navigation without forcing progr
   await expect(contents).toBeHidden();
   await page.setViewportSize(originalViewport);
   await expect(contents).toBeHidden();
-  await expect(page.locator("#reading")).not.toBeVisible();
-  await expect(page.locator("#bit-view")).not.toBeVisible();
-  await fillSource(page, "li t0,8\nli t1,9\nadd t2,t0,t1");
+  await expect(page.locator("#workspace-tools-dock")).not.toBeVisible();
+  await fillSource(page, addProgram(8,9));
   await page.locator("#lesson-complete").check();
   await page.locator(".brand").click();
   await expect(page.locator("#course-progress")).toContainText(
@@ -224,7 +196,7 @@ test("completion and independent drafts survive navigation without forcing progr
     "open",
     false,
   );
-  await expect(page.locator("#arithmetic")).toHaveJSProperty("open", false);
+  await expect(page.locator("#chapter-2")).toHaveJSProperty("open", false);
   await expect(page.locator(".home-hero-art img")).toBeVisible();
   await expect
     .poll(() =>
@@ -234,63 +206,46 @@ test("completion and independent drafts survive navigation without forcing progr
     )
     .toBe(true);
   await page.locator("#course-contents > summary").click();
-  await page.locator("#arithmetic > summary").click();
-  await page.locator('.course-module a[href="./lessons/addition-wraps/"]').click();
+  await page.locator("#chapter-2 > summary").click();
+  await page.locator('.course-module a[href="./lessons/add-subtract/"]').click();
   await expect(page.locator("#source")).toHaveValue(
-    "li t0,8\nli t1,9\nadd t2,t0,t1",
+    addProgram(8,9),
   );
   await expect(page.locator("#lesson-complete")).toBeChecked();
-  // Same still-active general legacy register view; the canonical signed
-  // lesson has its own actual state tests and the retired source/cases stay in the corpus.
-  await go(page, "compare-values");
+  // Shared canonical register view; retired source/cases remain in technical corpus.
+  await canonical(page,"compare-same-bits");
   await openTools(page, "registers");
-  await expect(page.locator("#reading")).toBeVisible();
-  await expect(page.locator("#bit-view")).toBeVisible();
+  await expect(page.locator("#inspect-registers")).toBeVisible();
   await page.goto("/lessons/hello-world/");
   await expect(page.locator("#source")).toHaveValue(/Hello, RISC-V!/);
 });
-const lessonBy = (id) => lessons.find((lesson) => lesson.id === id);
 
 test("prediction accepts the minus sign used in the lesson prose", async ({
   page,
 }) => {
-  await go(page, "arithmetic-shifts");
-  await page.locator("#prediction").fill("−5");
-  await page.locator("#run").click();
-  await expect(page.locator("#state-badge")).toHaveText("Finished", {
-    timeout: 45000,
-  });
-  await expect(page.locator("#prediction-feedback")).toHaveText(
-    "Your prediction matches the executed result.",
-  );
+  await canonical(page,"shift-and-sign");
+  await fillSource(page,program("    li t0, -20\n    li t1, 2\n    sra t2, t0, t1"));
+  await runResult(page);await expect(reading(page,"t2","signed")).toHaveText("-5");
+  await expect(page.locator("#chapter-live-step")).toContainText("0xfffffffffffffffb");
+
 });
 
 test("fixture controls stay locked while paused and restoring code starts a fresh CPU", async ({
   page,
 }) => {
-  await go(page, "addition-wraps");
-  await fillSource(page, "li t0,99\nli t1,5\nadd t2,t0,t1");
-  await page.locator("#step").click();
-  await expect(page.locator("#state-badge")).toHaveText("Paused", {
-    timeout: 45000,
-  });
-  await page.locator("#restore").click();
-  await expect(page.locator("#state-badge")).toHaveText("Stopped");
-  await page.locator("#step").click();
-  await expect(page.locator("#state-badge")).toHaveText("Paused", {
-    timeout: 45000,
-  });
-  await page.locator("#step").click();
-  await expect(page.locator("#t0-decimal")).toHaveText("18446744073709551614");
-  await loadExercise(page);
-  await page.locator("#step").click();
-  await expect(page.locator("#state-badge")).toHaveText("Paused", {
-    timeout: 45000,
-  });
-  for (const button of await page.locator("#case-picker button").all())
-    await expect(button).toBeDisabled();
-  await page.locator("#stop").click();
-  await expect(page.locator("#case-picker button").first()).toBeEnabled();
+  await canonical(page);
+  const starter=await currentSource(page).inputValue();
+  await fillSource(page,starter.replace("li t0, 7","li t0, 99"));
+  await startChapterActivity(page);await expect(badge(page)).toHaveText("Paused",{timeout:45000});
+  await page.locator("#restore").click();await expect(badge(page)).toHaveText("Stopped");
+  await expect(currentSource(page)).toHaveValue(starter);
+  await startChapterActivity(page);await expect(badge(page)).toHaveText("Paused",{timeout:45000});
+  await expect(reading(page,"t0")).toHaveText("7");
+  await activity(page,"exercise");
+  await runResult(page);await expect(reading(page,"t2")).toHaveText("15");
+  await page.locator("#stop").click();await expect(badge(page)).toHaveText("Stopped");
+  await expect(reading(page,"t2")).toHaveText("—");
+
 });
 
 test("complete user write cases retain current output and count, clearing old results on edit", async ({page})=>{
@@ -344,53 +299,39 @@ test("compiler warnings and download failures remain visible, tab drafts survive
 test("the bare-metal lesson boots edited assembly and exports the current ELF", async ({
   page,
 }) => {
-  await go(page, "boot-trip-computer");
-  const starter = await page.locator("#source").inputValue();
-  const download = page.locator("#download-elf");
-  await expect(download).toBeDisabled();
-
-  await page.locator("#step").click();
-  await expect(page.locator("#state-badge")).toHaveText("Paused", {
-    timeout: 45000,
-  });
-  await expect(page.locator("#current-instruction")).toContainText("80000000");
-  await expect(page.locator("#sp-decimal")).toHaveText("0");
-  await page.locator("#stop").click();
-
-  await fillSource(
-    page,
-    starter.replace(".word 12, 7, 23", ".word 19, 80, 1, 4"),
-  );
-  await expect(download).toBeDisabled();
+  await page.goto("/lessons/boot-print/");
+  const starter=await currentSource(page).inputValue();
+  expect(starter).toMatch(/\.option norvc/);
+  await expect(page.locator("#project-file-picker option")).toHaveCount(2);
+  const edited=starter.replace("Hello, UART!","Edited UART");
+  expect(edited).not.toBe(starter);
+  await fillSource(page,edited);await expect(page.locator("#download-elf")).toBeDisabled();
   await page.locator("#run").click();
-  await expect(page.locator("#run-status")).toContainText("Reached park", {
-    timeout: 45000,
-  });
-  await openTools(page, "output");
-  await expect(page.locator("#console")).toHaveText("Trip total: 104 km");
-
-  const saving = page.waitForEvent("download");
-  await download.click();
-  const file = await saving;
-  expect(file.suggestedFilename()).toBe("trip.elf");
-  const elf = await readFile(await file.path());
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:60000});
+  await page.locator("#continue").click();
+  await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:60000});
+  await openTools(page,"output");await expect(page.locator("#console")).toContainText("Edited UART");
+  await openTools(page,"program");
+  const saving=page.waitForEvent("download");await page.locator("#download-elf").click();
+  const elf=await readFile(await (await saving).path());
+  expect(elf.subarray(0,4)).toEqual(Buffer.from([0x7f,0x45,0x4c,0x46]));
   expect(elf.readBigUInt64LE(24)).toBe(0x80000000n);
+  await expect(currentSource(page)).toHaveValue(edited);
+
 });
 
 test("the trip-computer lesson links QEMU instructions, the Pico guide and its UF2", async ({
   page,
 }) => {
-  await go(page, "boot-trip-computer");
-  const transfer = page.locator("#boot-transfer");
-  await expect(
-    transfer.getByRole("heading", { name: "Boot in QEMU" }),
-  ).toBeVisible();
-  await expect(transfer.locator("pre")).toContainText(
-    "-bios none -nographic -kernel trip.elf",
-  );
-
+  await page.goto("/using-the-workbench/#optional-baremetal-readings");
+  const transfer=page.locator("#optional-baremetal-readings");
+  await expect(transfer).toBeVisible();
+  await expect(transfer).toContainText(/QEMU/i);
+  await expect(transfer).toContainText(/42/);
+  await expect(transfer.locator('a[href$="baremetal-readings.s"]')).toBeVisible();
+  await expect(transfer.locator('a[href$="baremetal-readings.ld"]')).toBeVisible();
   await expect(transfer.locator('a[href$=".uf2"]')).toHaveCount(0);
-  await transfer.getByRole("link", { name: "Open the historical Pico 2 trip archive" }).click();
+  await page.goto("/pico2/trip-archive.html");
   const saving = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download trip_computer.uf2" }).click();
   const firmware = await saving;

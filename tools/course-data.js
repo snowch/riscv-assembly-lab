@@ -174,12 +174,46 @@ export const chapterElevenRetiredLessons = Object.freeze({
   "elf-entry":["1.3","5.1","5.2","11.2"],
   "memory-protection":["4.4","4.7","11.7"],
 });
+// Final owner-approved clean-break, #76 7406513070. Optional transfers and
+// conceptual guide stay outside required canonical progression; these values
+// describe objective disposition, never redirects or compatibility aliases.
+export const finalRetiredLessons = Object.freeze({
+  "addition-wraps": ["2.3"],
+  "carry-without-flags": ["2.4"],
+  "signed-overflow": ["2.4"],
+  "elapsed-time": ["2.4"],
+  "bit-masks": ["2.6"],
+  "set-clear-toggle": ["2.6"],
+  "logical-shifts": ["2.7"],
+  "arithmetic-shifts": ["2.7"],
+  "compare-values": ["2.8"],
+  "signed-unsigned-comparison": ["2.8"],
+  "branch-paths": ["2.9"],
+  "choosing-maximum": ["2.9"],
+  "counting-up": ["2.11", "4.5"],
+  "counting-down": ["2.11"],
+  "test-before-body": ["2.11", "14.3"],
+  "products": ["2.12"],
+  "high-products": ["2.12"],
+  "division-remainders": ["2.13"],
+  "safe-scaling": ["2.13"],
+  "debug-loop-boundary": ["14.3"],
+  "debug-return-address": ["14.3"],
+  "c-loops": ["6.7"],
+  "checked-addition": ["2.4", "5.6", "6.7"],
+  "complete-assembly-program": ["1.1", "1.4", "1.7", "5.1"],
+  "twos-complement": ["2.2"],
+  "trip-computer": ["4.8", "5.2", "optional:playground#optional-record-transfer"],
+  "boot-trip-computer": ["12.1", "12.7", "14.6", "optional:using-the-workbench#optional-baremetal-readings"],
+  "riscv-and-arm": ["2.4", "2.5", "2.8", "optional:using-the-workbench#arm-comparison"],
+});
 export const retiredLessonIds = new Set([
   ...Object.keys(earlyRetiredLessons),
   ...Object.keys(chapterFourRetiredLessons),
   ...Object.keys(chapterFiveRetiredLessons),
   ...Object.keys(chapterEightRetiredLessons),
   ...Object.keys(chapterElevenRetiredLessons),
+  ...Object.keys(finalRetiredLessons),
 ]);
 export async function loadPublishedLegacyLessons() {
   return (await loadLessons()).filter(lesson => !retiredLessonIds.has(lesson.id));

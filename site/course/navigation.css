@@ -80,8 +80,7 @@
   min-height: 44px;
   text-decoration: underline;
 }
-.course-menu-group,
-.course-menu-legacy {
+.course-menu-group {
   border-top: 1px solid var(--border);
   min-width: 0;
 }
@@ -172,10 +171,6 @@
   font-size: .75rem;
   font-weight: 400;
   margin-bottom: .4rem;
-}
-.legacy-course-modules h2 {
-  margin: .8rem 0 .35rem;
-  font-size: 1rem;
 }
 @media (max-width: 1000px) {
   .course-outline-grid {

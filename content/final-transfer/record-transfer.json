@@ -1,0 +1,117 @@
+{
+  "id": "optional-record-transfer",
+  "mode": "playground",
+  "title": "Optional transfer: select readings, then scale the total",
+  "summary": "Use a complete independent RV64 xv6 Playground program to combine record layout, bit selection, counting and a helper return.",
+  "before": [
+    "Each four-byte record has an unsigned little-endian 16-bit reading at offset 0, status byte at offset 2 and padding at offset 3.",
+    "Use only count 0 through 4 and that many initialized records. Test status AND mask for any selected bit, add only selected readings, then call the scaling helper. The cases keep the product in unsigned range.",
+    "At count zero the loop must not read a record. The visible source ends with the explicit xv6 exit, so inspect a0 at inspect_result before continuing."
+  ],
+  "exercise": "Download/open the complete reference in the independent Playground. Explain the stride, mask, loop bound and helper argument/return, then adapt your own copy and predict each case. Edit the three visible li operands and record bytes, pause at inspect_result, record actual a0, continue to finish, and export your own source. For a short case keep any unused data records or pad them with zero bytes; use only the count specified. This is optional transfer practice, not an additional assessment lesson.",
+  "sourceFile": "record-transfer.s",
+  "resultLabel": "inspect_result",
+  "observe": [
+    "a0"
+  ],
+  "cases": [
+    {
+      "name": "Empty log",
+      "inputs": {
+        "t0": "0",
+        "t1": "1",
+        "t2": "10"
+      },
+      "data": [
+        12,
+        0,
+        1,
+        0
+      ],
+      "expect": {
+        "a0": "0"
+      }
+    },
+    {
+      "name": "Mixed active records",
+      "inputs": {
+        "t0": "3",
+        "t1": "1",
+        "t2": "10"
+      },
+      "data": [
+        12,
+        0,
+        1,
+        0,
+        7,
+        0,
+        0,
+        0,
+        20,
+        0,
+        3,
+        0,
+        99,
+        0,
+        1,
+        0
+      ],
+      "expect": {
+        "a0": "320"
+      }
+    },
+    {
+      "name": "A different selected bit",
+      "inputs": {
+        "t0": "4",
+        "t1": "2",
+        "t2": "5"
+      },
+      "data": [
+        4,
+        0,
+        2,
+        0,
+        8,
+        0,
+        1,
+        0,
+        6,
+        0,
+        3,
+        0,
+        9,
+        0,
+        0,
+        0
+      ],
+      "expect": {
+        "a0": "50"
+      }
+    },
+    {
+      "name": "No status bit selected",
+      "inputs": {
+        "t0": "1",
+        "t1": "0",
+        "t2": "9"
+      },
+      "data": [
+        255,
+        0,
+        255,
+        0
+      ],
+      "expect": {
+        "a0": "0"
+      }
+    }
+  ],
+  "provenance": {
+    "originalSource": "content/c-xv6-appendices.json#trip-computer",
+    "originalFragment": "site/lessons/trip-computer/lesson.s at 7e31b131030a5adac83f538cc2d2274d05323452",
+    "approvedScope": "https://github.com/snowch/riscv-assembly-lab/issues/76#issuecomment-7406513070",
+    "identity": "Original ordinary loop/helper logic and exact old case inputs/expectation retained; complete visible entry/data/exit added. New current source requires ordinary positive execution evidence."
+  }
+}

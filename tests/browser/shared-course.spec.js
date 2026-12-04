@@ -1,6 +1,7 @@
 import { setTheme } from "./theme-control.js";
 // Copyright © 2026 Christopher Snow
 import { test, expect } from "@playwright/test";
+import {fillSource,openTools} from "./editor-helpers.js";
 import {chooseChapterBreakpoint,startChapterActivity} from "./chapter2-actions.js";
 import http from "node:http";
 import fs from "node:fs/promises";
@@ -105,12 +106,14 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   page.on("request", (r) => {
     if (r.url().endsWith(".wasm")) wasm.push(r.url());
   });
-  await page.goto(base + "/lessons/addition-wraps/");
+  await page.goto(base + "/lessons/program-structure/");
   await expect(page.locator("#run")).toBeEnabled();
   await expect(page.locator("#app-status-open")).toBeVisible();
   await expect(page.locator("#open-calculator")).toBeEnabled();
   await expect(page.locator("#open-reference")).toBeEnabled();
   expect(wasm).toEqual([]);
+  await openTools(page,"output");
+  await expect(page.locator("#run")).toBeVisible();
   await page.locator("#run").click();
   await expect(page.locator("#runner-intro")).toBeVisible();
   expect(
@@ -132,25 +135,15 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   });
   await page.locator("#runner-idle").selectOption("60");
   await page.locator("#code-runner-dialog [data-close]").click();
-  await page.locator("#prediction").fill("42");
-  const editor = page.locator("#source-editor .cm-content");
-  // Enter each line via the editor rather than injecting a multiline text
-  // replacement, which can lose lines on the mobile Chromium input path.
-  await editor.press("Control+a");
-  await page.keyboard.insertText("li t0,19");
-  await expect(page.locator("#source")).toHaveValue("li t0,19");
-  await editor.press("End");
-  await editor.press("Enter");
-  await page.keyboard.insertText("li t1,23");
-  await editor.press("End");
-  await editor.press("Enter");
-  await page.keyboard.insertText("add t2,t0,t1");
-  await expect(page.locator("#source")).toHaveValue("li t0,19\nli t1,23\nadd t2,t0,t1");
+  const edited=(await page.locator("#source").inputValue()).replace("Hello, RISC-V!","Edited result 42");
+  await fillSource(page,edited);
+  await openTools(page,"output");
+  await expect(page.locator("#run")).toBeVisible();
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished", {
     timeout: 60000,
   });
-  await expect(page.locator("#t2-decimal")).toHaveText("42");
+  await expect(page.locator("#console")).toContainText("Edited result 42");
   await expect(page.locator("#runner-intro")).toBeHidden();
   await page.locator("#lesson-complete").check();
   const loaded = wasm.length;
@@ -165,9 +158,11 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
     ).saveReadingState();
   });
   await page.reload();
-  await expect(page.locator("#t2-decimal")).toHaveText("42");
-  await expect(page.locator("#prediction")).toHaveValue("42");
+  await expect(page.locator("#console")).toContainText("Edited result 42");
+  await expect(page.locator("#source")).toHaveValue(edited);
   await expect(page.locator("#lesson-complete")).toBeChecked();
+  await openTools(page,"output");
+  await expect(page.locator("#run")).toBeVisible();
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished", {
     timeout: 60000,
@@ -177,7 +172,7 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await page.locator("#code-runner-dialog [data-stop]").click();
   await expect(page.locator("#runner-summary")).toHaveText("Stopped");
   await page.locator("#code-runner-dialog [data-close]").click();
-  await expect(page.locator("#t2-decimal")).toHaveText("42");
+  await expect(page.locator("#console")).toContainText("Edited result 42");
   await page.locator("#app-status-open").click();
   await expect(page.locator("#download-update")).toHaveText(
     "Save offline copy",
@@ -190,12 +185,14 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await page.locator("#app-status-close").click();
   await context.setOffline(true);
   const plane = await context.newPage();
-  await plane.goto(base + "/lessons/compare-values/");
+  await plane.goto(base + "/lessons/compare-same-bits/");
   await expect(plane.locator("#run")).toBeEnabled();
-  await plane.locator("#run").click();
-  await expect(plane.locator("#state-badge")).toHaveText("Finished", {
-    timeout: 60000,
-  });
+  await chooseChapterBreakpoint(plane,"chapter-breakpoint");
+  await startChapterActivity(plane);
+  await expect(plane.locator("#state-badge")).toHaveText("Paused",{timeout:60000});
+  await expect(plane.locator('[data-number-register="t2"] [data-read="unsigned"]')).toHaveText("1");
+  await plane.locator("#continue").click();
+  await expect(plane.locator("#state-badge")).toHaveText("Finished",{timeout:60000});
   await expect(plane.locator("#open-calculator")).toBeEnabled();
   await plane.locator("#open-reference").click();
   await expect(plane.locator("#instruction-reference")).toBeVisible();

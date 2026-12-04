@@ -106,7 +106,7 @@ body > header button {
   line-height: 1.4;
 }
 #runner-summary {
-  font-size: 0.78em;
+  font-size: max(0.78em, 11px);
   color: var(--muted);
 }
 .theme-label {

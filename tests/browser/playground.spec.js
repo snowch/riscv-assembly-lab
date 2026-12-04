@@ -1,13 +1,14 @@
 // Copyright © 2026 Christopher Snow
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { fillSource, loadExercise, openTools } from "./editor-helpers.js";
+import { fillSource, openTools } from "./editor-helpers.js";
 import {
   newProject,
   serialiseProject,
   LIBRARY_KEY,
   PROJECT_KEY_PREFIX,
 } from "../../site/playground/projects.js";
+import {canonical,activity,source,reading,runResult,copyLesson,pauseProjectResult,finish,addProgram} from "./final-clean-break-actions.js";
 const go = async (page) => {
   await page.goto("/playground/");
   await expect(page.locator("#run")).toBeEnabled();
@@ -180,51 +181,24 @@ test("lesson exercise copy uses selected case inputs and restores the lesson dra
   page,
 }) => {
   test.setTimeout(120000);
-  await page.goto("/lessons/compare-values/");
-  await expect(page.locator("#run")).toBeEnabled();
-  await loadExercise(page);
-  await page.locator("#case-picker button").nth(1).click();
-  const selected = await page
-    .locator("#case-picker button[aria-pressed=true]")
-    .textContent();
-  const code = "add t2,t0,t1\n";
-  await fillSource(page, code);
-  await page.locator("#step").click();
-  await expect(page.locator("#state-badge")).toHaveText("Paused", {
-    timeout: 45000,
-  });
-  await expect(page.locator("#open-playground")).toHaveCount(0);
-  await openTools(page, "projects");
-  await actions(page);
-  await page.locator("#copy-project").click();
-  await expect(page.locator("#return-lesson")).toBeVisible();
-  await expect(page.locator("#source")).toHaveValue(code);
-  await expect(page.locator("#state-badge")).toHaveText("Ready");
-  await expect(page.locator("#project-origin")).toContainText(selected);
-  await openTools(page, "setup");
-  const setup = await page.locator("#project-inputs").inputValue();
-  expect(setup).toContain("t0 = 0x0000000000000008");
-  expect(setup).toContain("t1 = 0x0000000000000008");
-  await page.locator("#run").click();
-  await finished(page);
-  await expect(page.locator("#t2-decimal")).toHaveText("16");
-  await fillSource(page, "li t2, 88\n");
-  await page.locator("#run").click();
-  // Wait for this run's result, not the preceding run's Finished badge.
-  await expect(page.locator("#t2-decimal")).toHaveText("88", {
-    timeout: 45000,
-  });
-  await finished(page);
+  await canonical(page);
+  await activity(page,"exercise");
+  const code=await source(page).inputValue();
+  await runResult(page);await expect(reading(page,"t2")).toHaveText("15");
+  await copyLesson(page);
+  await expect(source(page)).toHaveValue(code);
+  await expect(page.locator("#workspace-name")).toContainText("· exercise");
+  await expect(page.locator("#project-origin a")).toHaveAttribute("href","../../lessons/add-subtract/");
+  await openTools(page,"setup");
+  await expect(page.locator("#fragment-setup")).toBeHidden();
+  await expect(page.locator("#setup-summary")).toContainText("Defined in source");
+  await pauseProjectResult(page,"t2",15);await finish(page);
+  await fillSource(page,addProgram(81,7));
+  await pauseProjectResult(page,"t2",88);await finish(page);
   await page.locator("#return-lesson").click();
-  await expect(page.locator("#editor-context")).toHaveText("Exercise");
-  await expect(page.locator("#source")).toHaveValue(code);
-  await expect(
-    page.locator("#case-picker button[aria-pressed=true]"),
-  ).toHaveText(selected);
-  await expect(page.locator("#state-badge")).toHaveText("Ready");
-  await page.locator("#run").click();
-  await finished(page);
-  await expect(page.locator("#t2-decimal")).toHaveText("16");
+  await expect(source(page)).toHaveValue(code);
+  await runResult(page);await expect(reading(page,"t2")).toHaveText("15");
+
 });
 
 test("multiple tabs keep newer saved projects when an untouched editor switches projects", async ({
@@ -395,4 +369,42 @@ test("lesson footers omit the redundant playground link and projects remain acce
   await page.reload();
   await expect(page.locator("#source")).toHaveValue(edited);
   await expect(page.locator("#open-playground")).toHaveCount(0);
+});
+
+test("optional complete record selection and scale keeps original cases and exports current source",async({page})=>{
+ test.setTimeout(150000);
+ const folder=new URL("../../content/final-transfer/",import.meta.url);
+ const starter=await readFile(new URL("record-transfer.s",folder),"utf8");
+ const spec=JSON.parse(await readFile(new URL("record-transfer.json",folder),"utf8"));
+ await page.goto("/playground/#optional-record-transfer");
+ await expect(page.locator("#optional-record-transfer")).toBeVisible();
+ await page.locator("#open-record-transfer").click();
+ await expect(source(page)).toHaveValue(starter);
+ for(const c of spec.cases){
+  let edited=starter;
+  for(const [reg,val] of Object.entries(c.inputs))edited=edited.replace(new RegExp("li "+reg+", [0-9]+"),"li "+reg+", "+val);
+  const records=Array.from({length:4},(_,i)=>"    .byte "+Array.from({length:4},(_,j)=>c.data[i*4+j]??0).join(",")).join("\n");
+  edited=edited.replace(/    \.byte 12,0,1,0[\s\S]*$/,records+"\n");
+  await fillSource(page,edited);
+  if(c.inputs.t0==="0"){
+   // The ordinary zero-count contract must bypass even the first allocated
+   // record. Observe the real initial bounds branch and its actual next line.
+   const lines=edited.split("\n");
+   const bound=lines.findIndex(x=>x.includes("bgeu t4, t0, scale_records"))+1;
+   const scale=lines.findIndex(x=>x.trim()==="mv a1, t2")+1;
+   await openTools(page,"debugger");
+   await page.locator(`[data-breakpoint-line="${bound}"]`).click();
+   await page.locator("#debug").click();
+   await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+   await expect(page.locator("#step-location")).toContainText(`source line ${bound}`);
+   await page.locator("#step").click();
+   await expect(page.locator("#step-location")).toContainText(`source line ${scale}`);
+   await page.locator("#stop").click();
+   await page.locator(`[data-breakpoint-line="${bound}"]`).click();
+  }
+  await pauseProjectResult(page,"a0",c.expect.a0);
+  await finish(page);
+  const pending=page.waitForEvent("download");await page.locator("#download").click();
+  expect((await readFile(await (await pending).path())).toString()).toBe(edited);
+ }
 });

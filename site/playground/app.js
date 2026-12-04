@@ -155,14 +155,12 @@ export function mountProjects(
         summary.dataBytes.replace("{count}", String(project.data.length));
     $("source-help").hidden = true;
     $("entry-copy").textContent =
-      project.target === "bare-metal"
-        ? "Your image sets up the stack and writes directly to the UART."
-        : (type.entryHelp ??
+      type.entryHelp ??
           (project.kind === "program"
             ? "Your complete assembly program defines its entry, initialisation, data and exit."
             : project.kind === "c"
               ? "The supplied caller passes the starting arguments to your function and reports its result."
-              : "The lab supplies entry, reporting and exit code."));
+              : "The lab supplies entry, reporting and exit code.");
     $("complete-description").textContent =
       type.completeSourceDescription ??
       (project.kind === "program"
@@ -177,11 +175,7 @@ export function mountProjects(
       copy.setup.highlightHelp;
     $("source-help").textContent = type.sourceHelp;
     document.querySelector(".editor-panel .tag").textContent =
-      project.kind === "c"
-        ? "TinyCC · RV64"
-        : project.target === "bare-metal"
-          ? "RV64GC · Bare metal"
-          : "RV64GC · xv6";
+      project.kind === "c" ? "TinyCC · RV64" : "RV64GC · xv6";
     $("project-inputs").value = Object.entries(project.inputs)
       .map(([name, value]) => `${name} = ${value}`)
       .join("\n");
@@ -195,7 +189,7 @@ export function mountProjects(
     $("full-program-help").hidden = project.kind !== "program";
     $("setup-error").textContent = "";
     $("project-origin").replaceChildren();
-    if (project.origin && !inLesson) {
+    if (project.origin && !inLesson && config.canonicalIds?.includes(project.origin.id)) {
       const link = document.createElement("a");
       link.href = `${lesson ? "../../" : "../"}lessons/${project.origin.id}/`;
       link.textContent = copy.labels.sourceLesson;
@@ -285,8 +279,9 @@ export function mountProjects(
   for (const [button, id] of [
     ["open-worked-counts", "example-complete-counts"],
     ["open-fresh-counts", "example-fresh-counts"],
+    ["open-record-transfer", "example-record-transfer"],
   ])
-    $(button).addEventListener("click", () =>
+    $(button)?.addEventListener("click", () =>
       safely(() => {
         const example = config.examples.find((project) => project.id === id);
         add(

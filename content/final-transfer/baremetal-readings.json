@@ -1,0 +1,68 @@
+{
+  "id": "optional-baremetal-readings",
+  "mode": "external",
+  "title": "Optional external transfer: filter readings and print a decimal total",
+  "summary": "Use the archived complete ordinary bare-metal calculation and explicit linker in an external QEMU virt workflow; this is not a current browser Run.",
+  "before": [
+    "The archived reference has a visible stack from the linker, a bounded array of 32-bit unsigned readings, a decimal conversion routine that saves and restores ra, and byte-by-byte UART output that waits for transmit-ready and drains before parking. The historical source retains its original output label “Trip total”; here it is just a reading-total example.",
+    "The original complete baseline source and linker below are byte-for-byte archived, and the old source/cases stay in the technical corpus. The optional task asks you to edit your own copy; an edited source or predicted total is not a previously measured result.",
+    "Use the supplied ordinary nonnegative small reading arrays only. The array end marker must follow the data. The threshold is inclusive (at least 10). Compare decimal serial output with your own predicted sum. Physical boards and browser execution are not implied."
+  ],
+  "exercise": "Build the archived baseline and inspect its decimal output. Then make your own threshold-selection edit in the ordinary array loop: include a reading only when it is at least 10, and advance to the next allocated element whether selected or not. Keep the visible stack, decimal helper, UART return and park. Change only the listed ordinary data cases and use the external QEMU workflow; record actual serial output yourself. Export and retain the exact source and linker.",
+  "sourceFile": "baremetal-readings.s",
+  "linkerFile": "baremetal-readings.ld",
+  "commands": [
+    "riscv64-linux-gnu-as -march=rv64gc -mabi=lp64d -o readings.o baremetal-readings.s",
+    "riscv64-linux-gnu-ld --no-relax -T baremetal-readings.ld -o readings.elf readings.o",
+    "qemu-system-riscv64 -machine virt -bios none -nographic -kernel readings.elf"
+  ],
+  "cases": [
+    {
+      "name": "Archived baseline",
+      "inputs": {
+        "readings": [
+          12,
+          7,
+          23
+        ],
+        "rule": "all readings"
+      },
+      "expected": "Trip total: 42 km"
+    },
+    {
+      "name": "Inclusive threshold",
+      "inputs": {
+        "readings": [
+          9,
+          10,
+          11
+        ],
+        "rule": "at least 10"
+      },
+      "expected": "Trip total: 21 km"
+    },
+    {
+      "name": "Four readings",
+      "inputs": {
+        "readings": [
+          25,
+          30,
+          40,
+          50
+        ],
+        "rule": "at least 10"
+      },
+      "expected": "Trip total: 145 km"
+    }
+  ],
+  "provenance": {
+    "originalSource": "site/lessons/boot-trip-computer/lesson.s at 7e31b131030a5adac83f538cc2d2274d05323452",
+    "originalLinker": "site/course/bare-metal.ld at 7e31b131030a5adac83f538cc2d2274d05323452",
+    "originalTechnicalRecord": "content/c-xv6-appendices.json#boot-trip-computer and existing retained tests/playground-execution.test.js",
+    "approvedScope": "https://github.com/snowch/riscv-assembly-lab/issues/76#issuecomment-7406513070",
+    "identity": "Archived complete source and linker unchanged; prior evidence pertains to archived source/ordinary historical cases only. Current edited threshold cases are expected until the learner records actual external results."
+  },
+  "after": [
+    "In QEMU the virtual reset code hands off to the linked image. The program waits in park after output. To leave QEMU, press Ctrl+A then x. This is an external ordinary transfer, not a new browser target."
+  ]
+}

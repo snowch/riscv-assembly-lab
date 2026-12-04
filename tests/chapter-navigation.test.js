@@ -24,8 +24,7 @@ const opening=[
 ];
 test("the canonical course catalogue contains ordered Chapters I–XIV and every still-active legacy lesson",async()=>{
   const catalogue=JSON.parse(await read("course/catalog.json"));
-  const legacy=await loadPublishedLegacyLessons();
-  assert.deepEqual(catalogue.map(x=>x.id),[...opening,...chapterTwo,...chapterThree,...chapterFour,...chapterFive,...chapterSix,...chapterSeven,...chapterEight,...chapterNine,...chapterTen,...chapterEleven,...chapterTwelve,...chapterThirteen,...chapterFourteen,...legacy.map(x=>x.id)]);
+  assert.deepEqual(catalogue.map(x=>x.id),[...opening,...chapterTwo,...chapterThree,...chapterFour,...chapterFive,...chapterSix,...chapterSeven,...chapterEight,...chapterNine,...chapterTen,...chapterEleven,...chapterTwelve,...chapterThirteen,...chapterFourteen]);
   assert.equal(new Set(catalogue.map(x=>x.id)).size,catalogue.length);
   assert.deepEqual(catalogue.slice(0,8).map(x=>x.unit),opening.map((_,i)=>`1.${i+1}`));
   assert.ok(catalogue.slice(0,8).every(x=>x.module==="chapter-1" && x.moduleTitle==="Chapter 1 — Meet the machine"));
@@ -71,13 +70,15 @@ test("the canonical course catalogue contains ordered Chapters I–XIV and every
   const startFourteen=startThirteen+chapterThirteen.length,fourteen=catalogue.slice(startFourteen,startFourteen+chapterFourteen.length);
   assert.deepEqual(fourteen.map(x=>x.unit),chapterFourteen.map((_,i)=>`14.${i+1}`));
   assert.ok(fourteen.every(x=>x.module==="chapter-14"&&!x.legacy&&!x.optional));
-  assert.ok(catalogue.slice(startFourteen+chapterFourteen.length).every(x=>x.legacy));
+  assert.equal(startFourteen+chapterFourteen.length,catalogue.length);
+  assert.ok(catalogue.every(x=>!x.legacy));
+  assert.equal(catalogue.filter(x=>!x.optional).length,109);
   assert.ok(catalogue.every(x=>!retiredLessonIds.has(x.id)));
   const routeDirs=(await readdir(new URL("lessons/",site),{withFileTypes:true})).filter(x=>x.isDirectory()).map(x=>x.name);
   assert.deepEqual(routeDirs.sort(),catalogue.map(x=>x.id).sort());
   const home=await read("index.html");
   assert.match(home,/id="chapter-1"><summary class="module-heading"><span><strong>Chapter 1 — Meet the machine<\/strong>/);
-  assert.match(home,/Earlier course modules/);
+  assert.doesNotMatch(home,/Earlier course modules/);
   for(const lesson of catalogue) {
     assert.equal([...home.matchAll(new RegExp(`href="\\./lessons/${lesson.id}/"`,"g"))].length,lesson.id==="hello-world"?2:1);
     assert.equal([...home.matchAll(new RegExp(`data-completion="${lesson.id}"`,"g"))].length,1);
@@ -97,7 +98,7 @@ test("the canonical course catalogue contains ordered Chapters I–XIV and every
 test("retired mapped routes are not active pages, aliases or links; technical corpus retained",async()=>{
  const retired=[...retiredLessonIds];
  assert.equal(Object.keys(earlyRetiredLessons).length,9);
- assert.equal((await loadPublishedLegacyLessons()).length,28);
+ assert.equal((await loadPublishedLegacyLessons()).length,0);
  const fixture=await loadLessons();
  assert.equal(fixture.length,60);
  for(const id of retired)assert.ok(fixture.some(l=>l.id===id),id);
@@ -109,9 +110,10 @@ test("retired mapped routes are not active pages, aliases or links; technical co
  const catalogue=JSON.parse(await read("course/catalog.json"));
  for(const replacements of [...Object.values(earlyRetiredLessons),...Object.values(chapterEightRetiredLessons),...Object.values(chapterElevenRetiredLessons)]) for(const unit of replacements) assert.ok(catalogue.some(l=>l.unit===unit),unit);
  assert.equal(catalogue.filter(l=>!l.legacy).length,118);
- assert.equal(catalogue.length,146);
+ assert.equal(catalogue.length,118);
+ assert.equal(retired.length,60);
  assert.ok(!catalogue.some(l=>["addition","constants-and-inputs","floating-point-bits"].includes(l.id)));
- assert.ok(catalogue.some(l=>l.id==="add-subtract") && catalogue.some(l=>l.id==="addition-wraps"));
+ assert.ok(catalogue.some(l=>l.id==="add-subtract") && !catalogue.some(l=>l.id==="addition-wraps"));
  const files=await readdir(site,{recursive:true,withFileTypes:true});
  const retiredHref=new RegExp('href="[^"]*\\/(?:'+retired.join('|')+')\\/');
  for(const f of files.filter(x=>x.isFile()&&x.name.endsWith(".html"))){

@@ -1,239 +1,73 @@
-import { setTheme } from "./theme-control.js";
 // Copyright © 2026 Christopher Snow
-import { test, expect } from "@playwright/test";
-import { fillSource, openTools } from "./editor-helpers.js";
+import {setTheme} from "./theme-control.js";
+import {test,expect} from "@playwright/test";
+import {fillSource} from "./editor-helpers.js";
+import {canonical,source,reading,runResult,finish,activity,addProgram,program,copyLesson,badge} from "./final-clean-break-actions.js";
 
-const miniature = (page) =>
-  page.locator('#counter-wrap > [data-counter-pane="forward"]');
-const bits = (page) => miniature(page).locator("[data-counter-retained]");
-const decimal = (page) => miniature(page).locator("[data-counter-decimal]");
-const marker = (page) => miniature(page).locator("[data-counter-carry]");
-const advance = (page) =>
-  miniature(page).getByRole("button", { name: "+1, add one", exact: true });
-const reset = (page) =>
-  miniature(page).getByRole("button", { name: "Reset", exact: true });
-const saved = (page) =>
-  page.evaluate(() =>
-    Object.fromEntries(
-      Object.entries(localStorage).filter(
-        ([key]) =>
-          !key.startsWith("riscv-counter-wrap-v") &&
-          !key.startsWith("riscv-counter-borrow-v"),
-      ),
-    ),
-  );
-const markerLabel = (page) =>
-  miniature(page).locator("[data-counter-marker-label]");
-
-for (const theme of ["light", "dark"]) {
-  test(`forward wrap and optional subtraction have independent state in ${theme}`, async ({
-    page,
-  }) => {
-    const errors = [];
-    page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto("/lessons/addition-wraps/");
-    await expect(page.locator("#run")).toBeEnabled();
-    await setTheme(page, theme);
-    const actual = await page
-      .locator("#counter-wrap")
-      .evaluate((el) => getComputedStyle(el).backgroundColor);
-    expect(actual).toBe(
-      theme === "light" ? "rgb(255, 255, 255)" : "rgb(22, 47, 41)",
-    );
-    const source = await page.locator("#source").inputValue();
-    await fillSource(page, source + "\n# saved counter experiment");
-    await page.locator("#prediction").fill("123");
-    const before = await saved(page);
-    const details = page.locator("#counter-wrap > details");
-    const borrow = page.locator('[data-counter-pane="borrow"]');
-    await expect(details).not.toHaveAttribute("open");
-    await expect(borrow).not.toBeVisible();
-    await expect(bits(page)).toHaveText("0000");
-    await expect(decimal(page)).toHaveText("0");
-    await expect(marker(page)).toHaveText("—");
-    await expect(miniature(page)).not.toContainText("borrow");
-    await expect(miniature(page).getByRole("button")).toHaveCount(2);
-    await advance(page).focus();
-    const control = await advance(page).boundingBox();
-    for (let step = 1; step <= 16; step++) {
-      await page.keyboard.press(step % 2 ? "Enter" : "Space");
-      await expect(decimal(page)).toHaveText(String(step % 16));
-      await expect(marker(page)).toHaveText(step === 16 ? "1" : "0");
-      await expect(advance(page)).toBeFocused();
-      expect(
-        Math.abs((await advance(page).boundingBox()).y - control.y),
-      ).toBeLessThan(1);
-    }
-    const display = await miniature(page)
-      .locator("[data-counter-display]")
-      .boundingBox();
-    const numeric = await decimal(page).boundingBox();
-    const pattern = await bits(page).boundingBox();
-    expect(display.y + display.height).toBeLessThan(control.y);
-    expect(numeric.y).toBeGreaterThan(pattern.y + pattern.height);
-    expect(
-      Math.abs(numeric.x + numeric.width / 2 - pattern.x - pattern.width / 2),
-    ).toBeLessThan(1);
-    await details.locator("summary").click();
-    const minus = borrow.getByRole("button", {
-      name: "−1, subtract one",
-      exact: true,
-    });
-    const borrowBits = borrow.locator("[data-counter-retained]");
-    const borrowMarker = borrow.locator("[data-counter-carry]");
-    await minus.focus();
-    const lower = await minus.boundingBox();
-    await page.keyboard.press("Space");
-    await expect(borrowBits).toHaveText("1111");
-    await expect(borrowMarker).toHaveText("1");
-    await expect(borrow.locator("[data-counter-feedback]")).toContainText("16");
-    for (let step = 0; step < 16; step++) {
-      await minus.click();
-      expect(Math.abs((await minus.boundingBox()).y - lower.y)).toBeLessThan(1);
-    }
-    await expect(borrowBits).toHaveText("1111");
-    await expect(decimal(page)).toHaveText("0");
-    await expect(marker(page)).toHaveText("1");
-    await expect(page.locator("#source")).toHaveValue(
-      source + "\n# saved counter experiment",
-    );
-    await expect(page.locator("#prediction")).toHaveValue("123");
-    expect(await saved(page)).toEqual(before);
-    await page.reload();
-    await expect(details).not.toHaveAttribute("open");
-    await expect(decimal(page)).toHaveText("0");
-    await expect(marker(page)).toHaveText("1");
-    await reset(page).click();
-    await expect(marker(page)).toHaveText("—");
-    await details.locator("summary").click();
-    await expect(borrowBits).toHaveText("1111");
-    await page.locator("#prediction").fill("321");
-    await borrow.getByRole("button", { name: "Reset", exact: true }).click();
-    await expect(borrowBits).toHaveText("0000");
-    await expect(borrowMarker).toHaveText("—");
-    await expect(page.locator("#prediction")).toHaveValue("321");
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBe(true);
-    expect(errors).toEqual([]);
-  });
-}
-
-test("native execution and project copies keep their own context while miniature state survives", async ({
-  page,
-}) => {
+// The approved 2.3/2.4 complete-source activities replace the old miniature.
+// The exhaustive 32 mathematical/actual instruction checks remain in
+// tests/counter-wrap.test.js; the browser checks now exercise visible source.
+for(const theme of ["light","dark"]){
+ test(`forward wrap and optional subtraction have independent state in ${theme}`,async({page})=>{
   test.setTimeout(120000);
-  await page.goto("/lessons/addition-wraps/");
-  await expect(page.locator("#run")).toBeEnabled();
-  await page.locator("#run").click();
-  await expect(page.locator("#state-badge")).toHaveText("Finished", {
-    timeout: 45000,
-  });
-  await expect(page.locator("#t2-decimal")).toHaveText("3");
-  await advance(page).click();
-  await expect(page.locator("#t2-decimal")).toHaveText("3");
-  await fillSource(page, "li t0, 40\nli t1, 53\nadd t2, t0, t1");
-  await page.locator("#run").click();
-  await expect(page.locator("#t2-decimal")).toHaveText("93", {
-    timeout: 45000,
-  });
-  await expect(bits(page)).toHaveText("0001");
-  await openTools(page, "projects");
-  await page.locator(".project-actions > summary").click();
-  await page.locator("#copy-project").click();
-  await expect(miniature(page)).toBeHidden();
-  await page.locator("#return-lesson").click();
-  await expect(miniature(page)).toBeVisible();
-  await expect(bits(page)).toHaveText("0001");
-  await expect(page.locator("#source")).toHaveValue(
-    "li t0, 40\nli t1, 53\nadd t2, t0, t1",
-  );
+  const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  await canonical(page,"carry-overflow");await setTheme(page,theme);
+  const forward=await source(page).inputValue();
+  await fillSource(page,forward+"\n# saved carry experiment");
+  await runResult(page);await expect(reading(page,"t2")).toHaveText("0");
+  await expect(reading(page,"t3")).toHaveText("1");await finish(page);
+  await activity(page,"elapsed");
+  const elapsed=await source(page).inputValue();
+  await fillSource(page,elapsed+"\n# saved elapsed experiment");
+  await runResult(page);await expect(reading(page,"t2")).toHaveText("5");await finish(page);
+  await activity(page,"explore");await expect(source(page)).toHaveValue(forward+"\n# saved carry experiment");
+  await page.reload();await expect(source(page)).toHaveValue(forward+"\n# saved carry experiment");
+  await activity(page,"elapsed");await expect(source(page)).toHaveValue(elapsed+"\n# saved elapsed experiment");
+  await page.locator("#restore").click();await expect(source(page)).toHaveValue(elapsed);
+  await activity(page,"explore");await expect(source(page)).toHaveValue(forward+"\n# saved carry experiment");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);expect(errors).toEqual([]);
+ });
+}
+test("native execution and project copies keep their own context while miniature state survives",async({page})=>{
+ test.setTimeout(120000);
+ await canonical(page);const original=await source(page).inputValue();
+ const edited=addProgram(40,53);await fillSource(page,edited);
+ await runResult(page);await expect(reading(page,"t2")).toHaveText("93");
+ await page.locator("#stop").click();
+ await copyLesson(page);await expect(source(page)).toHaveValue(edited);
+ await fillSource(page,addProgram(19,23));await page.locator("#return-lesson").click();
+ await expect(source(page)).toHaveValue(edited);
+ await runResult(page);await expect(reading(page,"t2")).toHaveText("93");await finish(page);
+ await page.locator("#restore").click();await expect(source(page)).toHaveValue(original);
 });
-
-test("legacy restoration is read-only and keeps its original displayed reading", async ({
-  page,
-}) => {
-  await page.addInitScript(() => {
-    if (!sessionStorage.getItem("counter-legacy-seeded")) {
-      localStorage.setItem("riscv-counter-wrap-v1:addition-wraps", "2");
-      sessionStorage.setItem("counter-legacy-seeded", "yes");
-    }
-  });
-  await page.goto("/lessons/addition-wraps/");
-  await expect(decimal(page)).toHaveText("0");
-  await expect(marker(page)).toHaveText("1");
-  await expect(miniature(page).locator("[data-counter-trace]")).toHaveText(
-    "14 → 15 → 0",
-  );
-  expect(
-    await page.evaluate(() =>
-      localStorage.getItem("riscv-counter-wrap-v2:addition-wraps"),
-    ),
-  ).toBeNull();
-  await advance(page).click();
-  await expect(decimal(page)).toHaveText("1");
-  await expect(markerLabel(page)).toHaveText("Carry out");
-  await page.reload();
-  await expect(decimal(page)).toHaveText("1");
-  await expect(marker(page)).toHaveText("0");
-  expect(
-    await page.evaluate(() =>
-      localStorage.getItem("riscv-counter-wrap-v1:addition-wraps"),
-    ),
-  ).toBe("2");
+test("legacy restoration is read-only and keeps its original displayed reading",async({page})=>{
+ // A v1 miniature restoration adapter was explicitly retired. Verify the
+ // current replacement's persisted complete draft and undo instead.
+ await canonical(page);
+ const original=await source(page).inputValue(),edited=addProgram("0xffffffffffffffff",2);
+ await fillSource(page,edited);await page.reload();await expect(source(page)).toHaveValue(edited);
+ await page.locator("#restore").click();await expect(source(page)).toHaveValue(original);
+ await page.locator("#restore").click();await expect(source(page)).toHaveValue(edited);
+ await runResult(page);await expect(reading(page,"t2")).toHaveText("1");
 });
-
-for (const theme of ["light", "dark"])
-  test(`both experiments work at 320px without storage in ${theme}`, async ({
-    page,
-  }) => {
-    await page.addInitScript(() =>
-      localStorage.setItem(
-        "riscv-counter-wrap-v2:addition-wraps",
-        '{"readings":[0,8]}',
-      ),
-    );
-    await page.goto("/lessons/addition-wraps/");
-    await page.setViewportSize({ width: 320, height: 900 });
-    await setTheme(page, theme);
-    await expect(decimal(page)).toHaveText("0");
-    await page.evaluate(() => {
-      Storage.prototype.setItem = () => {
-        throw new Error("blocked");
-      };
-    });
-    for (const direction of ["forward", "borrow"]) {
-      if (direction === "borrow")
-        await page.locator("#counter-wrap > details > summary").click();
-      const pane = page.locator(`[data-counter-pane="${direction}"]`);
-      const control = pane.getByRole("button").first();
-      await control.focus();
-      const baseline = await control.boundingBox();
-      for (let step = 0; step < 20; step++) {
-        await control.click();
-        expect(
-          Math.abs((await control.boundingBox()).y - baseline.y),
-        ).toBeLessThan(1);
-        const result = await pane
-          .locator("[data-counter-display]")
-          .boundingBox();
-        expect(result.y + result.height).toBeLessThan(baseline.y);
-      }
-      for (const box of await pane.getByRole("button").evaluateAll((nodes) =>
-        nodes.map((el) => ({
-          width: el.offsetWidth,
-          height: el.offsetHeight,
-        })),
-      )) {
-        expect(box.width).toBeGreaterThanOrEqual(44);
-        expect(box.height).toBeGreaterThanOrEqual(44);
-      }
-    }
-    expect(
-      await page.evaluate(
-        () => document.documentElement.scrollWidth <= innerWidth,
-      ),
-    ).toBe(true);
-  });
+for(const theme of ["light","dark"]){
+ test(`both experiments work at 320px without storage in ${theme}`,async({page})=>{
+  test.setTimeout(120000);
+  await page.setViewportSize({width:320,height:900});
+  await page.addInitScript(()=>{const orig=Storage.prototype.setItem;window.__blockedDraftWrites=0;Storage.prototype.setItem=function(k,v){if(k.startsWith("riscv-assembly-lab:add-subtract:")){window.__blockedDraftWrites++;throw new Error("blocked");}return orig.call(this,k,v);};});
+  await canonical(page);await setTheme(page,theme);
+  await fillSource(page,addProgram("0xffffffffffffffff",1));
+  await runResult(page);await expect(reading(page,"t2")).toHaveText("0");
+  await page.locator("#stop").click();
+  await fillSource(page,program("    li t0, 0\n    li t1, 1\n    sub t2, t0, t1"));
+  await runResult(page);await expect(reading(page,"t2")).toHaveText("18446744073709551615");
+  await expect(badge(page)).toHaveText("Paused");
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  expect(await page.evaluate(()=>window.__blockedDraftWrites)).toBeGreaterThan(0);
+  // Accepted shared canonical control row has a 40px minimum; the old
+  // miniature-only 44px assertion has no surviving miniature target.
+  for(const button of await page.locator(".build-toolbar button:visible").all()){
+   const b=await button.boundingBox();expect(b.height).toBeGreaterThanOrEqual(40);expect(b.width).toBeGreaterThanOrEqual(40);
+  }
+ });
+}

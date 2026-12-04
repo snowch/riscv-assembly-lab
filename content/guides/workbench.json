@@ -73,7 +73,7 @@
       "id": "optional-exercise",
       "title": "Try an optional exercise",
       "paragraphs": [
-        "After the experiment in addition, open the Independent exercise. The editor opens your saved exercise draft, or the starter if none exists. Read the task and edit the two visible input instructions for each fresh case. Choose Run to result and compare the actual registers, then Continue to finish. Return to example brings back your separate example draft. Earlier fragment exercises may instead offer Load exercise and Check all cases."
+        "After the experiment in addition, open the Independent exercise. The editor opens your saved exercise draft, or the starter if none exists. Read the task and edit the two visible input instructions for each fresh case. Choose Run to result and compare the actual registers, then Continue to finish. Return to example brings back your separate example draft."
       ]
     },
     {
@@ -106,7 +106,7 @@
       "title": "Keep or restore your work",
       "paragraphs": [
         "The example and optional exercise keep separate drafts. Drafts save in this browser when storage is available; check the save message. Download code keeps a source file.",
-        "Restore starter and Load reference solution replace the active draft. Undo restore recovers the previous draft in that activity. In Tools → Program you can read the complete current program and linked instructions. Earlier fragment activities also show their supplied entry, reporting and exit code.",
+        "Restore starter and Load reference solution replace the active draft. Undo restore recovers the previous draft in that activity. In Tools → Program you can read the complete current program and linked instructions. Independent Playground fragments and C-function projects show the supplied entry, reporting and exit code in Tools → Program; canonical course programs use complete visible sources.",
         "A saved project keeps source and starting setup together. Export project saves both in one JSON file. Saved drafts and projects do not keep a running or paused machine."
       ]
     },

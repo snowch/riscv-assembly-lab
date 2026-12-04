@@ -93,11 +93,8 @@ export function normaliseProject(value, { freshId = false } = {}) {
     throw new Error(
       "Complete programs set their own registers and data in their source.",
     );
-  if (
-    value.target !== undefined &&
-    (value.target !== "bare-metal" || value.kind !== "program")
-  )
-    throw new Error("The bare-metal target requires a complete assembly program.");
+  if (value.target !== undefined)
+    throw new Error("Independent Playground projects use xv6. Use the qualified typed lesson or the documented external workflow for bare-metal source and linker files.");
   const project = {
     format: PROJECT_FORMAT,
     version: 1,
@@ -108,7 +105,6 @@ export function normaliseProject(value, { freshId = false } = {}) {
         : id(),
     name: value.name.trim(),
     kind: value.kind,
-    ...(value.target ? { target: value.target } : {}),
     source: value.source,
     inputs,
     data: [...(value.data ?? [])],

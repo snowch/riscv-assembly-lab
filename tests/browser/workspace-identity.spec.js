@@ -1,7 +1,8 @@
 // Copyright © 2026 Christopher Snow
 import { test, expect } from "@playwright/test";
-import { loadExercise, openTools } from "./editor-helpers.js";
+import { openTools } from "./editor-helpers.js";
 
+import {canonical,activity} from "./final-clean-break-actions.js";
 for (const fallback of [false, true]) {
   test(`lesson and project identity survives ${fallback ? "modal" : "native"} fullscreen`, async ({
     page,
@@ -13,31 +14,27 @@ for (const fallback of [false, true]) {
           value: false,
         }),
       );
-    await page.goto("/lessons/addition-wraps/");
-    await expect(page.locator("#run")).toBeEnabled();
+    await canonical(page);
     await expect(page.locator("#workspace-kind")).toHaveText(
       "Lesson workspace",
     );
     await expect(page.locator("#workspace-name")).toHaveText(
-      "Keep the bits that fit",
+      "Add, subtract and keep the bits that fit",
     );
     await expect(page.locator("#project-origin")).toBeEmpty();
-    await loadExercise(page);
-    await expect(page.locator("#editor-context")).toHaveText("Exercise");
+    await activity(page,"exercise");
+    await expect(page.locator('[data-chapter-draft="exercise"]')).toBeDisabled();
     await expect(page.locator("#workspace-kind")).toHaveText(
       "Lesson workspace",
     );
-    await page.locator(".workspace-identity").scrollIntoViewIfNeeded();
-    await page.evaluate(() => scrollBy(0, 100));
-    await expect(page.locator("h1")).not.toBeInViewport();
-    await expect(page.locator("#workspace-kind")).toBeInViewport();
+    await expect(page.locator(".workspace-identity")).toBeHidden();
+    await openTools(page,"setup");
     await page.locator("#fullscreen-workspace").click();
-    await expect(
-      page.locator(".workbench-dialog #workspace-kind"),
-    ).toBeVisible();
+    await expect(page.locator(".workbench-dialog")).toHaveJSProperty("open",true);
     await expect(page.locator(".workbench-dialog #workspace-name")).toHaveText(
-      "Keep the bits that fit · exercise",
+      "Add, subtract and keep the bits that fit · exercise",
     );
+    await expect(page.locator("#editor-context")).toHaveText("Independent exercise");
     await page.locator("#fullscreen-workspace").click();
     await expect(page.locator("#open-playground")).toHaveCount(0);
     await openTools(page, "projects");

@@ -10,11 +10,9 @@ import {
   diagnosticLocation,
 } from "../site/course/model.js";
 import {
-  fromLesson,
   importProject,
   newProject,
   projectContext,
-  serialiseProject,
 } from "../site/playground/projects.js";
 
 test("complete assembly projects execute their own entry and exit without instrumentation", async () => {
@@ -65,12 +63,14 @@ test("a saved bare-metal project boots edited source directly and prints its tot
     ({ id }) => id === "boot-trip-computer",
   );
   const source = lesson.starter.replace(".word 12, 7, 23", ".word 19, 80, 1, 4");
-  const saved = importProject(serialiseProject(fromLesson(lesson, source)));
-  const built = await build(saved.source, projectContext(saved));
-  assert.equal(saved.target, "bare-metal");
-  assert.equal(built.entry, 0x80000000);
-  assert.ok(built.park > built.entry);
-  assert.equal(built.program, source);
+  // Public Playground no longer exposes arbitrary bare-metal execution.
+  assert.throws(()=>importProject(JSON.stringify({...newProject("program"),source,target:"bare-metal"})),/bare.?metal|external|typed/i);
+  // Preserve the original positive technical calculation on the historical
+  // corpus directly (not an activated Playground target).
+  const built=await build(source,lesson);
+  assert.equal(built.entry,0x80000000);
+  assert.ok(built.park>built.entry);
+  assert.equal(built.program,source);
   assert.equal(bootBareMetal(built), "Trip total: 104 km\n");
 
   await assert.rejects(

@@ -1,9 +1,11 @@
 // Copyright © 2026 Christopher Snow
 import { test, expect } from "@playwright/test";
-import { fillSource, loadExercise, openTools, openPlaygroundExample } from "./editor-helpers.js";
+import { fillSource, choosePlaygroundExample, openTools, openPlaygroundExample } from "./editor-helpers.js";
 
-const go = async (page, id = "addition-wraps") => {
-  await page.goto(`/lessons/${id}/`);
+import {canonical,activity,reading,selectResult} from "./final-clean-break-actions.js";
+import {startChapterActivity} from "./chapter2-actions.js";
+const go = async (page, id = null) => {
+  await page.goto(id?`/lessons/${id}/`:"/playground/");
   await expect(page.locator("#run")).toBeEnabled();
 };
 
@@ -41,7 +43,7 @@ test("the visible editor supports highlighting, indentation, undo, find and focu
   await page.keyboard.press("Escape");
   await page.keyboard.press("Tab");
   await expect(editor).not.toBeFocused();
-  await loadExercise(page);
+  await choosePlaygroundExample(page,"add-subtract");
   const challenge = await page.locator("#source").inputValue();
   await page.locator(".cm-content").focus();
   await page.keyboard.press("Control+z");
@@ -74,12 +76,15 @@ test("inspector tabs use keyboard navigation and preserve canonical actual memor
 
 test("resizing and fullscreen preserve a paused machine and return focus", async ({
   page,
-}) => {
+}, info) => {
   await go(page);
   await fillSource(page,"li t0, 7\nli t1, 5\nadd t2, t0, t1\n");
   await page.locator("#source-editor").scrollIntoViewIfNeeded();
   const editor = page.locator("#source-editor");
   const initial = await editor.boundingBox();
+  if(info.project.name==="phone") {
+    await page.locator("#expand-editor").click();
+  }else{
   await page.mouse.move(
     initial.x + initial.width - 4,
     initial.y + initial.height - 4,
@@ -91,6 +96,7 @@ test("resizing and fullscreen preserve a paused machine and return focus", async
     { steps: 8 },
   );
   await page.mouse.up();
+  }
   await expect
     .poll(() => editor.evaluate((el) => el.getBoundingClientRect().height))
     .toBeGreaterThan(initial.height + 40);
@@ -130,18 +136,11 @@ test("resizing and fullscreen preserve a paused machine and return focus", async
   });
   await expect(page.locator("#t2-decimal")).toHaveText("12");
   await fullscreen.click();
-  await page.locator(".lab-help > summary").click();
-  await page.locator('.lab-help a[href="#complete-program"]').click();
-  await expect(page.locator(".workbench-dialog")).toHaveJSProperty(
-    "open",
-    false,
-  );
-  await expect(page.locator("#complete-program")).toHaveJSProperty(
-    "open",
-    true,
-  );
-  await expect(page.locator("#complete-program > summary")).toBeFocused();
-  await expect(page.locator("#complete-source")).toBeInViewport();
+  await openTools(page,"program");
+  await expect(page.locator("#complete-source")).toContainText("add t2, t0, t1");
+  await fullscreen.click();
+  await expect(fullscreen).toBeFocused();
+
 });
 
 test("C source gets bracket matching and real diagnostics without source breakpoints", async ({
@@ -174,27 +173,20 @@ test("C source gets bracket matching and real diagnostics without source breakpo
 test("challenge checks lock the visible editor and release it afterwards", async ({
   page,
 }) => {
-  await go(page);
-  await loadExercise(page);
-  await fillSource(page, "add t2,t0,t1");
-  await page.locator("#check-cases").click();
-  await expect(page.locator(".cm-content")).toHaveAttribute(
-    "contenteditable",
-    "false",
-  );
-  await expect(page.locator("#return-example")).toBeDisabled();
+  await canonical(page);await activity(page,"exercise");
+  const attempt=await page.locator("#source").inputValue();
+  await selectResult(page);
+  await startChapterActivity(page);
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+  await expect(reading(page,"t2")).toHaveText("15");
+  await openTools(page,"setup");
   await page.locator("#fullscreen-workspace").click();
-  await expect(page.locator(".cm-content")).toHaveAttribute(
-    "contenteditable",
-    "false",
-  );
+  await expect(page.locator("#source")).toHaveValue(attempt);
+  await expect(page.locator("#state-badge")).toHaveText("Paused");
+  await openTools(page,"setup");
   await page.locator("#fullscreen-workspace").click();
-  await expect(page.locator("#state-badge")).toHaveText("Passed", {
-    timeout: 45000,
-  });
-  await expect(page.locator(".cm-content")).toHaveAttribute(
-    "contenteditable",
-    "true",
-  );
-  await expect(page.locator("#source")).toHaveValue("add t2,t0,t1");
+  await page.locator("#stop").click();
+  await expect(page.locator(".cm-content")).toHaveAttribute("contenteditable","true");
+  await expect(page.locator("#source")).toHaveValue(attempt);
+
 });

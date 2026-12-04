@@ -1,0 +1,63 @@
+{
+  "id": "arm-comparison",
+  "mode": "conceptual",
+  "title": "Optional comparison: transferring from AArch64 to RV64",
+  "summary": "The same integer calculation can expose different architectural state. This guide compares concepts; it does not execute Arm code.",
+  "before": [
+    "AArch64 flag-setting addition can update NZCV (negative, zero, carry, overflow). Base RISC-V integer addition writes a register result without NZCV. In the actual RV64 2.4 exercise, SLTU compares the wrapped result with an original unsigned operand and writes a separate 0/1 register value. It is a Boolean, not a status flag. Distinguish unsigned carry from signed overflow.",
+    "An AArch64 write to Wn clears the upper 32 bits of its matching Xn. An RV64 W-suffixed arithmetic instruction instead sign-extends its 32-bit result. Verify the RV64 rule in 2.5 and compare signed/unsigned readings in 2.8.",
+    "For an unsigned relation, choose the matching unsigned predicate; in RISC-V BLTU/BGEU compare two register values as unsigned, rather than inspecting a prior condition flag. The comparison/branch contract is separate from register naming.",
+    "ISA defines instruction and architectural-state effects; ABI defines calling conventions and data conventions; the build/run environment defines available services and device access. AArch64 and RV64 are different ISAs and need their own toolchains, ABIs and environments."
+  ],
+  "exercise": "Using the actual RISC-V canonical examples, explain why a wrapped sum can set a Boolean carry, why a low-word result with bit 31 set differs when extended, and which unsigned predicate corresponds to the relationship you need. No Arm execution is supplied.",
+  "cases": [
+    {
+      "name": "RV64 carry (2.4)",
+      "inputs": {
+        "a": "0xffffffffffffffff",
+        "b": "1"
+      },
+      "expected": "Low sum zero; SLTU Boolean carry = 1"
+    },
+    {
+      "name": "Word extension (2.5)",
+      "inputs": {
+        "low32": "0x80000000"
+      },
+      "expected": "RV64 W result 0xffffffff80000000; AArch64 W write conceptually 0x0000000080000000"
+    }
+  ],
+  "links": [
+    {
+      "label": "2.4 Carry and signed overflow",
+      "href": "../lessons/carry-overflow/"
+    },
+    {
+      "label": "2.5 Word results",
+      "href": "../lessons/word-results/"
+    },
+    {
+      "label": "2.8 Compare the same bits",
+      "href": "../lessons/compare-same-bits/"
+    },
+    {
+      "label": "Open the separate Arm function exercise (external Arm lab)",
+      "href": "https://snowch.github.io/assembly-lab/#/lesson/moving-to-riscv"
+    }
+  ],
+  "provenance": {
+    "originalSource": "content/c-xv6-appendices.json#riscv-and-arm",
+    "approvedScope": "https://github.com/snowch/riscv-assembly-lab/issues/76#issuecomment-7406513070",
+    "identity": "Actual canonical RV64 observations cited; AArch64 comparison is conceptual only."
+  },
+  "references": [
+    {
+      "label": "Arm AAPCS64",
+      "href": "https://github.com/ARM-software/abi-aa/blob/2025Q4/aapcs64/aapcs64.rst"
+    },
+    {
+      "label": "RISC-V procedure calling convention",
+      "href": "https://riscv-non-isa.github.io/riscv-elf-psabi-doc/"
+    }
+  ]
+}
