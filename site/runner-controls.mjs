@@ -105,7 +105,7 @@ function render(state = { phase, ready, busy }) {
     ? "Stop code and free memory"
     : "Free memory";
   if (runnerPanel.opened() && dialog.contains(focusedAction) &&
-      (focusedAction.hidden || focusedAction.disabled))
+      (focusedAction.closest("[hidden]") || focusedAction.disabled))
     dialog.querySelector("[data-close]").focus({ preventScroll: true });
   window.dispatchEvent(new CustomEvent("code-runner-state", { detail: state }));
   if (!ready && phase.startsWith("Stopped") && wasActive && !retiring)
