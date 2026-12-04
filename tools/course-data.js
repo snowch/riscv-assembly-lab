@@ -167,11 +167,19 @@ export const earlyRetiredLessons = Object.freeze({
 export const chapterEightRetiredLessons = Object.freeze({
   "floating-point-bits": ["8.1", "8.3", "2.7", "4.3"],
 });
+// Chapter XI canonical complete activities replace these legacy learner routes;
+// original technical fixtures remain in loadLessons() for the corpus.
+export const chapterElevenRetiredLessons = Object.freeze({
+  "system-calls":["1.4","11.3","11.9"],
+  "elf-entry":["1.3","5.1","5.2","11.2"],
+  "memory-protection":["4.4","4.7","11.7"],
+});
 export const retiredLessonIds = new Set([
   ...Object.keys(earlyRetiredLessons),
   ...Object.keys(chapterFourRetiredLessons),
   ...Object.keys(chapterFiveRetiredLessons),
   ...Object.keys(chapterEightRetiredLessons),
+  ...Object.keys(chapterElevenRetiredLessons),
 ]);
 export async function loadPublishedLegacyLessons() {
   return (await loadLessons()).filter(lesson => !retiredLessonIds.has(lesson.id));

@@ -144,11 +144,11 @@ export default {
       },
       {
         "label": "xv6 system calls",
-        "href": "../lessons/system-calls/"
+        "href": "../lessons/ecall-write/"
       },
       {
         "label": "Executable entry",
-        "href": "../lessons/elf-entry/"
+        "href": "../lessons/elf-load-stack/"
       }
     ],
     "workedTitle": "Own the inputs and exit",

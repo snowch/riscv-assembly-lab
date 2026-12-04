@@ -696,6 +696,78 @@
     "unit": "10.8"
   },
   {
+    "id": "privilege-csr",
+    "title": "11.1 — Privilege levels and CSRs",
+    "summary": "The actual user arithmetic is an ordinary instruction, not a CSR or privilege reading.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.1"
+  },
+  {
+    "id": "elf-load-stack",
+    "title": "11.2 — Real ELF load and initial stack",
+    "summary": "Inspect actual entry register/stack values and linked marker.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.2"
+  },
+  {
+    "id": "ecall-write",
+    "title": "11.3 — ECALL into xv6 and return",
+    "summary": "Observe actual user write arguments, returned count and stdout; intermediate kernel trace unavailable.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.3"
+  },
+  {
+    "id": "exceptions-interrupts",
+    "title": "11.4 — Exceptions and interrupts",
+    "summary": "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.4"
+  },
+  {
+    "id": "timer-context-switch",
+    "title": "11.5 — Timer and context switch",
+    "summary": "Observe ordinary named user checkpoints and current registers; timer and scheduler trace unavailable.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.5"
+  },
+  {
+    "id": "sv39-page-walk",
+    "title": "11.6 — Sv39 address fields and page walk",
+    "summary": "Compute a clearly conceptual translation from three indices and byte offset.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.6"
+  },
+  {
+    "id": "guard-page-fault",
+    "title": "11.7 — Page permissions and protected boundaries",
+    "summary": "This complete ordinary array source is reused from Chapter IV. The actual final a3/a4 registers are the starter's last selected element address and value; they are not a mapped page or PTE.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.7"
+  },
+  {
+    "id": "tlb-sfence",
+    "title": "11.8 — TLB and SFENCE.VMA",
+    "summary": "Step a separate deterministic illustrative translation cache.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.8"
+  },
+  {
+    "id": "ascii-uppercase",
+    "title": "11.9 — Independent output utility — ASCII uppercase",
+    "summary": "Implement and verify exact byte processing and real xv6 output result.",
+    "module": "chapter-11",
+    "moduleTitle": "Chapter 11 — Operating systems",
+    "unit": "11.9"
+  },
+  {
     "id": "addition-wraps",
     "title": "Keep the bits that fit",
     "summary": "Observe a sum that exceeds a 64-bit register’s unsigned range.",
@@ -877,30 +949,6 @@
     "summary": "Turn a defined unsigned carry check into a saturating C addition.",
     "module": "c-edges",
     "moduleTitle": "C at the boundaries",
-    "legacy": true
-  },
-  {
-    "id": "system-calls",
-    "title": "Ask xv6 to write bytes",
-    "summary": "Pass a byte range to xv6 and inspect the system call’s returned count.",
-    "module": "xv6",
-    "moduleTitle": "Working programs in xv6",
-    "legacy": true
-  },
-  {
-    "id": "elf-entry",
-    "title": "Follow the executable’s entry contract",
-    "summary": "Connect a source fragment, a callable function and the complete ELF user program.",
-    "module": "xv6",
-    "moduleTitle": "Working programs in xv6",
-    "legacy": true
-  },
-  {
-    "id": "memory-protection",
-    "title": "Keep an access inside its permitted range",
-    "summary": "Separate an application’s byte bounds from xv6’s process memory protection.",
-    "module": "xv6",
-    "moduleTitle": "Working programs in xv6",
     "legacy": true
   },
   {

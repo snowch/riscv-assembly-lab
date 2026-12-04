@@ -1,0 +1,19 @@
+/* Copyright © 2026 Christopher Snow. Scoped positive conceptual model. */
+.sv39-model .sv39-fields {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.25rem;margin:.25rem 0;}
+.sv39-model .sv39-fields div {border:1px solid var(--border);border-radius:.3rem;padding:.2rem .3rem;min-width:0;}
+.sv39-model .sv39-fields dt {font-weight:600;}
+.sv39-model .sv39-fields dd {margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.sv39-model #sv39-result {border-inline-start:3px solid var(--accent);padding-inline-start:.35rem;margin:.3rem 0;}
+.sv39-model #sv39-status {margin:.25rem 0;font-weight:650;}
+.sv39-model .sv39-table th:first-child {width:15%;}
+.sv39-model .sv39-table th:nth-child(2){width:37%;}
+.sv39-model .sv39-table th:nth-child(3){width:23%;}
+.sv39-model .sv39-table tr[data-current=true] {background:var(--notice);}
+.sv39-model .sv39-prediction-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;margin:.35rem 0;}
+.sv39-model .sv39-prediction-fields label {display:grid;gap:.15rem;}
+.sv39-model .sv39-prediction-fields input {min-width:0;width:100%;min-height:44px;padding:.4rem;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:.3rem;}
+.sv39-model .sv39-prediction-fields input:focus-visible {outline:3px solid var(--accent);outline-offset:2px;}
+@media(max-width:480px){
+ .sv39-model .tlb-table th,.sv39-model .tlb-table td {padding:.18rem .15rem;}
+ .sv39-model .sv39-fields div {padding:.1rem .2rem;}
+}

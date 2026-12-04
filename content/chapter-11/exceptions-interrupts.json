@@ -1,0 +1,88 @@
+{
+  "id": "exceptions-interrupts",
+  "module": "chapter-11",
+  "unit": "11.4",
+  "title": "Exceptions and interrupts",
+  "summary": "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations.",
+  "before": [
+    "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations."
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V Privileged Architecture v1.13",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "RISC-V unprivileged ISA 20240411",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    }
+  ],
+  "experiment": {
+    "task": "Change the ordinary message to A newline and length to 2 while keeping stdout descriptor 1. Compare actual user return and decoded output.",
+    "hint": "Use only the visible ordinary example; conceptual classifications are not actual fault or privilege tests."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": false,
+  "sourceFile": "ecall-write.s",
+  "observe": [
+    "a0",
+    "a1",
+    "a2",
+    "a7",
+    "s0"
+  ],
+  "result": "s0",
+  "firstRun": "Normal ECALL is a synchronous exception even when it returns. Run the ordinary write. Compare the recorded timer example below.",
+  "firstObservation": "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations.",
+  "chapterDrafts": {},
+  "references": [
+    "rv64",
+    "xv6"
+  ],
+  "referenceShell": "result",
+  "referenceStart": "run",
+  "chapterResultLabel": "inspect_result",
+  "numberReadings": "unsigned",
+  "integrationGate": "Positive ordinary current user observations and read-only classification only; final accepted-X/current-main integration and independent exact review pending.",
+  "classification": {
+    "heading": "Conceptual exception and interrupt classification",
+    "intro": [
+      "Sync. means synchronous; async. means asynchronous."
+    ],
+    "caption": "Classification only, not actual fault observations",
+    "heads": [
+      "Event",
+      "Class",
+      "Meaning"
+    ],
+    "rows": [
+      [
+        "Normal ECALL",
+        "Sync. exception",
+        "Instruction requests service"
+      ],
+      [
+        "Illegal instruction",
+        "Sync. exception",
+        "Instruction cannot execute"
+      ],
+      [
+        "Load page fault",
+        "Sync. exception",
+        "Load cannot translate or access"
+      ],
+      [
+        "Timer arrival",
+        "Async. interrupt",
+        "Independent arrival"
+      ]
+    ],
+    "explanation": [
+      "The saved exception PC and fault address are different quantities. A normal service may return; not every exception returns normally."
+    ],
+    "prompt": "Is ordinary ECALL synchronous when it returns? Is timer arrival synchronous?",
+    "answer": "ECALL is synchronous even if service returns; timer arrival is asynchronous. A saved exception PC locates execution, not necessarily a fault address."
+  },
+  "ecallWriteReference": true
+}

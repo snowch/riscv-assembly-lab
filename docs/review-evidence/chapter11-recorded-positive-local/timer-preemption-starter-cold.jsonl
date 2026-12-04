@@ -1,0 +1,14 @@
+{"event":"begin","label":"starter","mode":"cold","sourceSHA256":"d0519ea0277609636079c5ac59d051299e444fbd995f7e08a30c13582e571445","elfSHA256":"e46552475902ea40ea6ed5be58473eb3d1efb11df29f18f06ee45c6a7c089dec","kernelSHA256":"4a0a1555faa8160bf5e445cbb95af73d6cff28f1a45257db98e30417dc4507af","wasmSHA256":"cd7b6dea1a60592e8d50905b72ec791f72730fd7d33de926b8be2981b1db3976","loop":"0x10034","done":"0x10040","result":"0x10054","n":1048576,"mp":3,"mc":7}
+{"event":"machine-timer-vector","label":"starter","mode":"cold","seq":1,"pc":"0x800086f0","timerEntryCount":1}
+{"event":"machine-timer-vector","label":"starter","mode":"cold","seq":2,"pc":"0x800086f0","timerEntryCount":2}
+{"event":"timer-user-trap","label":"starter","mode":"cold","seq":3,"pid":4,"hart":0,"origin":"user","cause":"0x8000000000000001","savedPC":"0x1003c","state":{"s0":"0x3fd66","s1":"0xbf832","s2":"0x5","s3":"0x64","s4":"0x100000","s5":"0x3","s6":"0x0"},"timerEntryCount":2}
+{"event":"timer-yield","label":"starter","mode":"cold","seq":4,"pid":4,"hart":0,"returnPC":"0x800041fc"}
+{"event":"switch-out","label":"starter","mode":"cold","seq":5,"pid":4,"hart":0,"runnable":true,"reason":"observed timer-yield","context":"0x8002ab50"}
+{"event":"switch-in","label":"starter","mode":"cold","seq":6,"from":4,"to":5,"hart":0,"context":"0x8002acb8","previousRunnable":true,"bothWorkNotDone":true}
+{"event":"machine-timer-vector","label":"starter","mode":"cold","seq":7,"pc":"0x800086f0","timerEntryCount":3}
+{"event":"machine-timer-vector","label":"starter","mode":"cold","seq":8,"pc":"0x800086f0","timerEntryCount":4}
+{"event":"timer-user-trap","label":"starter","mode":"cold","seq":9,"pid":5,"hart":0,"origin":"user","cause":"0x8000000000000001","savedPC":"0x1003c","state":{"s0":"0xa1db7","s1":"0x46d001","s2":"0xffffffffffffffff","s3":"0x64","s4":"0x100000","s5":"0x7","s6":"0x1"},"timerEntryCount":4}
+{"event":"timer-yield","label":"starter","mode":"cold","seq":10,"pid":5,"hart":0,"returnPC":"0x800041fc"}
+{"event":"switch-out","label":"starter","mode":"cold","seq":11,"pid":5,"hart":0,"runnable":true,"reason":"observed timer-yield","context":"0x8002acb8"}
+{"event":"switch-in","label":"starter","mode":"cold","seq":12,"from":5,"to":4,"hart":0,"context":"0x8002ab50","previousRunnable":true,"bothWorkNotDone":true}
+{"event":"actual-resume","label":"starter","mode":"cold","seq":13,"pid":4,"role":0,"pc":"0x1003c","state":{"s0":"0x3fd66","s1":"0xbf832","s2":"0x5","s3":"0x64","s4":"0x100000","s5":"0x3","s6":"0x0"},"peer":5}

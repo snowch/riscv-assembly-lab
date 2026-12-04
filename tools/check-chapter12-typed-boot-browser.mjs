@@ -25,7 +25,7 @@ async function run(p,src,expected,tag,geo=false){
  await id(p,"run").click();await wait(p,"Paused");await p.waitForFunction(()=>document.querySelector("#boot-registers").textContent.includes("sp mod 16 0")&&!document.querySelector("#boot-registers").hidden,null,{timeout:60000});
  assert.match(await id(p,"boot-entry").textContent(),/Actual direct ELF entry 0x0000000080000000/);
  const regs=await id(p,"boot-registers").textContent(),m=regs.match(/s0 (0x\w+) · s1 (0x\w+) · sp (0x\w+)/);assert.ok(m);assert.equal(m[1],m[2]);assert.equal(BigInt(m[3])%16n,0n);
- const actual=await id(p,"project-uart").textContent();assert.ok(expected.startsWith(actual));assert.match(await id(p,"baremetal-result").textContent(),new RegExp("Actual UART so far: "+actual.length+" bytes"));
+ const actual=await id(p,"project-uart").textContent();assert.ok(expected.startsWith(actual));assert.match(await id(p,"baremetal-result").textContent(),new RegExp("Actual UART so far: "+actual.length+" "+(actual.length===1?"byte":"bytes")));
  const records=async name=>JSON.parse((await id(p,name).textContent()).split("Full records")[1].trim());
  const elf=await records("project-linked-records"),assembly=await records("project-assembly-records");
  assert.match(await id(p,"boot-identity").textContent(),new RegExp(elf.sha256));assert.deepEqual(assembly.files,[{name:"lesson.s",sha256:sha(src)},{name:"lab.ld",sha256:sha(script)}]);
@@ -34,7 +34,7 @@ async function run(p,src,expected,tag,geo=false){
 }
 async function finish(p,expected,tag,geo=false){
  await id(p,"continue").click();await wait(p,"Finished");await p.waitForFunction(()=>!document.querySelector("#boot-park").hidden,null,{timeout:60000});
- assert.equal(await id(p,"project-uart").textContent(),expected);assert.match(await id(p,"baremetal-result").textContent(),new RegExp("Actual final UART: "+expected.length+" bytes"));assert.equal(await id(p,"boot-registers").isHidden(),true);
+ assert.equal(await id(p,"project-uart").textContent(),expected);assert.match(await id(p,"baremetal-result").textContent(),new RegExp("Actual final UART: "+expected.length+" "+(expected.length===1?"byte":"bytes")));assert.equal(await id(p,"boot-registers").isHidden(),true);
  assert.match(await id(p,"boot-park").textContent(),/Actual park .* bounded 1000 cycles, not physical timing or OS exit/);
  assert.equal(await id(p,"project-assemble").isHidden(),true);assert.equal(await id(p,"project-link").isHidden(),true);
  console.log("FINAL",tag,JSON.stringify(expected),await id(p,"boot-park").textContent());if(geo)await geometry(p,"final-"+tag);

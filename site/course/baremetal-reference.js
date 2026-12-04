@@ -30,7 +30,7 @@ function mountTypedBoot(root,lesson){
   const entry="Actual direct ELF entry "+hex(actual.entryPC);
   set("boot-entry",entry);
   const output=view.output??"",supported=actual.supported===true&&actual.observedBytes===output.length;
-  const count=supported?actual.observedBytes+" bytes":"unsupported text; count unavailable";
+  const count=supported?actual.observedBytes+" "+(actual.observedBytes===1?"byte":"bytes"):"unsupported text; count unavailable";
   const summary=(current?"Actual UART so far: ":"Actual final UART: ")+count+" · "+JSON.stringify(output.length>24?output.slice(0,24)+"…":output);
   set("baremetal-result",summary+(output.length>24?" (preview; complete text below)":""));$("baremetal-result").hidden=false;
   set("project-uart",output);$("project-uart").hidden=false;

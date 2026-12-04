@@ -434,6 +434,7 @@ function pairTick(){
   }
   schedule();
 }
+let asciiRunRevision=null,asciiOutputSampler=null,elfStackSampler=null,elfStackIdentity=null,ecallWriteSampler=null,ecallWriteIdentity=null,processSampler=null,processIdentity=null;
 function snapshot(when, trace = null) {
   if(pair){pairSnapshot(when,trace);return;}
   const registers = Object.fromEntries(
@@ -441,6 +442,10 @@ function snapshot(when, trace = null) {
   );
   if (initialSp === null) initialSp = registers.sp;
   const detail = (staticFenceIdentity||typedBootIdentity||typedTimerIdentity||timerInterruptIdentity||storageIdentity)?{stack:{address:text(vm.read_register(2)),bytes:[]},watches:[]}:inspection.inspectionState(vm, built, watches);
+  const processObservation=processSampler?.({lesson,binding:built.processBinding,registers,pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,identity:processIdentity});
+  const ecallWrite=ecallWriteSampler?.({lesson,binding:built.ecallWriteBinding,registers,pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,identity:ecallWriteIdentity,trace});
+  const elfStack=elfStackSampler?.({lesson,binding:built.elfStackBinding,registers,entry:{pc:initialPc,sp:initialSp},pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,identity:elfStackIdentity,observe:(address,count)=>inspection.observedBytes(vm,address,count)});
+  const asciiOutput=asciiOutputSampler?.({lesson,binding:built.asciiOutputBinding,registers,pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,observe:(address,count)=>inspection.observedBytes(vm,address,count)});
   const address =
     lesson.memory === "stack" ? vm.read_register(2) : BigInt(built.data);
   const bytes = (staticFenceIdentity||typedBootIdentity||typedTimerIdentity||timerInterruptIdentity||storageIdentity)?[]:
@@ -511,6 +516,10 @@ function snapshot(when, trace = null) {
       initial: { sp: initialSp, pc: initialPc },
       ...(lesson.id === "program-structure" && Number.isSafeInteger(built.messageAddress) && Number.isSafeInteger(built.messageLength) && built.messageLength >= 0 ? { message: { address: text(built.messageAddress), length: built.messageLength, bytes: inspection.observedBytes(vm, BigInt(built.messageAddress), Math.min(built.messageLength, 64)) } } : {}),
       ...detail,
+      ...(asciiOutput?{asciiOutput}:{}),
+      ...(elfStack?{elfStack}:{}),
+      ...(ecallWrite?{ecallWrite}:{}),
+      ...(processObservation?{processObservation}:{}),
       ...(fpIdentity ? { fpObservation: currentUserFp(pc) } : {}),
       ...(singleReservation?{singleReservation}:{}),
       ...(staticFence?{staticFence}:{}),
@@ -767,6 +776,10 @@ async function publishBuild(data) {
   storageIdentity=lesson.typedStorageReference===true&&["startup-storage","linker-placement","mmio-poll"].includes(lesson.id)&&built.storageScope&&projectMode(data)==="run"
     ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
   storageCheckpoint=null;storageTrace=storageIdentity?{entry:null,pending:null,events:[],truncated:false}:null;
+  if(elfStackSampler||ecallWriteSampler||processSampler){
+    const identity={source:await sha256(new TextEncoder().encode(data.source)),elf:await sha256(built.elf)};
+    if(elfStackSampler)elfStackIdentity=identity;else if(ecallWriteSampler)ecallWriteIdentity=identity;else processIdentity=identity;
+  }
   send("built", {
     ...(timerInterruptIdentity?{timerInterruptIdentity}:{}),
     ...(storageIdentity?{storageIdentity}:{}),
@@ -783,7 +796,7 @@ async function publishBuild(data) {
     } } : {}),
     ...(projectCapture ? {retainProjectCapture:true} : {}),
     bytes: built.elf.length,
-    ...(projectCapture || runtimeContext.bareMetal || lesson.datapathModel || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
+    ...(projectCapture || runtimeContext.bareMetal || lesson.datapathModel || lesson.elfStackReference || lesson.ecallWriteReference || lesson.processReference || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
     objectBytes: built.objectBytes,
     ...(built.project ? { project: built.project } : {}),
     ...(lesson.inspectObject ? {objectInspection:built.objectInspection,objectInspectionError:built.objectInspectionError,elf:built.elf} : {}),
@@ -802,6 +815,10 @@ async function publishBuild(data) {
     data: built.data,
     hasDataSymbol: built.hasDataSymbol,
     ...(built.dataSymbols?{dataSymbols:built.dataSymbols}:{}),
+    ...(built.asciiOutputBinding?{asciiOutputBinding:built.asciiOutputBinding}:{}),
+    ...(built.elfStackBinding?{elfStackBinding:built.elfStackBinding,elfStackIdentity}:{}),
+    ...(built.ecallWriteBinding?{ecallWriteBinding:built.ecallWriteBinding,ecallWriteIdentity}:{}),
+    ...(built.processBinding?{processBinding:built.processBinding,processIdentity}:{}),
   });
 }
 async function beginBuiltRun(data, context) {
@@ -984,6 +1001,10 @@ onmessage = async ({ data }) => {
   projectOperation = data.project?.buildOptions ? data.projectOperation : null;
   try {
     lesson = { ...data.lesson, debug: !!data.debug };
+    if(lesson.id==="ascii-uppercase"&&lesson.asciiReference){asciiRunRevision=data.asciiRunRevision;asciiOutputSampler=(await import("./ascii-output.js")).sampleAsciiOutput;}
+    if(lesson.id==="elf-load-stack"&&lesson.elfStackReference){asciiRunRevision=data.asciiRunRevision;elfStackSampler=(await import("./elf-stack-observation.js")).sampleElfStack;}
+    if(["ecall-write","exceptions-interrupts"].includes(lesson.id)&&lesson.ecallWriteReference){asciiRunRevision=data.asciiRunRevision;ecallWriteSampler=(await import("./ecall-write-observation.js")).sampleEcallWrite;}
+    if(lesson.id==="timer-context-switch"&&lesson.processReference){asciiRunRevision=data.asciiRunRevision;processSampler=(await import("./process-observation.js")).createProcessSampler();}
     configureRun(data);
     if (data.projectMode && data.projectMode !== "run" && !data.project?.buildOptions)
       throw new Error("Artifact inspection requires a project with explicit build options.");

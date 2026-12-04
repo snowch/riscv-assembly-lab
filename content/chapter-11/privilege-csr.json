@@ -1,0 +1,83 @@
+{
+  "id": "privilege-csr",
+  "module": "chapter-11",
+  "unit": "11.1",
+  "title": "Privilege levels and CSRs",
+  "summary": "The actual user arithmetic is an ordinary instruction, not a CSR or privilege reading.",
+  "before": [
+    "The actual user arithmetic is an ordinary instruction, not a CSR or privilege reading."
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V Privileged Architecture v1.13",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    },
+    {
+      "title": "RISC-V unprivileged ISA 20240411",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    }
+  ],
+  "experiment": {
+    "task": "Change the visible arithmetic immediate 23 to 17, then to -1. Run to result and compare actual t2.",
+    "hint": "Use only the visible ordinary example; conceptual classifications are not actual fault or privilege tests."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": false,
+  "sourceFile": "privilege-csr-repair.s",
+  "observe": [
+    "t2"
+  ],
+  "result": "t2",
+  "firstRun": "CSR = control and status register; U=user, S=supervisor, M=machine. Run ordinary arithmetic and observe t2, not privilege.",
+  "firstObservation": "The actual user arithmetic is an ordinary instruction, not a CSR or privilege reading.",
+  "chapterDrafts": {},
+  "references": [
+    "rv64",
+    "xv6"
+  ],
+  "referenceShell": "result",
+  "referenceStart": "run",
+  "chapterResultLabel": "inspect_result",
+  "numberReadings": "unsigned",
+  "integrationGate": "Positive ordinary current user observations and read-only classification only; final accepted-X/current-main integration and independent exact review pending.",
+  "classification": {
+    "heading": "Conceptual privilege classification",
+    "intro": [
+      "CSR = control and status register. U = user; S = supervisor; M = machine. This is a category table, not an actual privilege or CSR reading."
+    ],
+    "caption": "Privilege category (subject to implemented ISA and state)",
+    "heads": [
+      "Operation",
+      "U",
+      "S",
+      "M"
+    ],
+    "rows": [
+      [
+        "Ordinary ADDI",
+        "Allow",
+        "Allow",
+        "Allow"
+      ],
+      [
+        "Supervisor status CSR",
+        "Deny",
+        "Allow*",
+        "Allow*"
+      ],
+      [
+        "Machine hart identifier CSR",
+        "Deny",
+        "Deny",
+        "Allow*"
+      ]
+    ],
+    "explanation": [
+      "* An allowed privilege category is not a promise of implementation or writable CSR. Read-only restrictions differ from privilege restrictions."
+    ],
+    "prompt": "Classify ordinary ADDI, supervisor status and machine hart identifier by minimum privilege.",
+    "answer": "Ordinary arithmetic: U/S/M. Supervisor category: S/M, subject to implementation. Machine category: M. Read-only restrictions are separate."
+  },
+  "positiveXiReference": true
+}
