@@ -1,0 +1,16 @@
+OFFLINE_INSTALL_ATTEMPT {"attempt":1,"status":"Up to date. Downloaded and ready to use offline.","details":"App status\nClose\nCourse status\n\nUp to date. Downloaded and ready to use offline.\n\nTheme settings\nVersion and download details","action":"Update offline copy"}
+OFFLINE_READY Up to date. Downloaded and ready to use offline.
+OFFLINE_ROUTE privilege-csr
+OFFLINE_ROUTE elf-load-stack
+OFFLINE_ROUTE ecall-write
+ACTUAL_WRITE {"mode":"offline-fresh","s0":"Actual s0 2","a0":"Actual a0 2","stdout":"A\n","identity":{"source":"af405663a9a0da8831a35ae768b45f7e2bd5bc10129f05c576ce3b002c47bad8","elf":"afa485f1e2fdf6c7c5e565cfdd923df09c5a51ff2283269816e7f9949d2a1430"}}
+EXACT_DOWNLOAD {"label":"offline-write","sha256":"af405663a9a0da8831a35ae768b45f7e2bd5bc10129f05c576ce3b002c47bad8","bytes":215}
+OFFLINE_ROUTE exceptions-interrupts
+OFFLINE_ROUTE timer-context-switch
+OFFLINE_ROUTE sv39-page-walk
+OFFLINE_ROUTE guard-page-fault
+OFFLINE_ROUTE tlb-sfence
+OFFLINE_ROUTE ascii-uppercase
+ACTUAL_ASCII {"mode":"offline-fresh","hex":"41 42 43","count":3,"stdout":"ABC","currentSource":"a1d4278dca0b708cb20adcf54d06cec4d3dc0a3412200b752b4102879dcea7c7","result":"Actual s0 3 · a0 3"}
+EXACT_DOWNLOAD {"label":"offline-ascii","sha256":"a1d4278dca0b708cb20adcf54d06cec4d3dc0a3412200b752b4102879dcea7c7","bytes":626}
+PUBLIC_XI_OFFLINE_PASS

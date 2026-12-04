@@ -1,0 +1,47 @@
+{
+  "commit": "d824585a7e49a2efcf8eef60598829d844fdc796",
+  "sourceMatches": [
+    {
+      "path": "content/chapter-11/ascii-uppercase-reference.s",
+      "sha256": "fb96341036b6ee8afb068cb977fd5b66fa81733f4db4c48999163f9a29f56637",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-11/ascii-uppercase.s",
+      "sha256": "b5110219bccb08ae5635377b7890531bd741a3942e709a3b7b9e9172310c55bc",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-11/ecall-write.s",
+      "sha256": "efde1bd011602a2a098518b1f26b6c3cac129ecd59ffafa4005dc1ff33c0ee93",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-11/elf-load-stack.s",
+      "sha256": "82e79291667bc37ccec9fa522060c47385f1686024b1add12e6bf7fdbac93391",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-11/ordinary-array-load.s",
+      "sha256": "e9e796365fc0541a3d934add636d9fadd17794bacf63edbff74ed6a170232e89",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-11/privilege-csr-repair.s",
+      "sha256": "6d6cab5a9b12e16dc98fa0253543404a919b2824a0aa8687165330a193bbf044",
+      "exact": true
+    },
+    {
+      "path": "content/chapter-11/timer-context-switch.s",
+      "sha256": "155ae8ad4e1fc6c59f8c44a4c8d165df8fb3829063b8f6ef1aa5dcda902de6ff",
+      "exact": true
+    }
+  ],
+  "catalogueMatches": true,
+  "catalogueCount": 124,
+  "retiredCatalogueAbsent": [
+    "system-calls",
+    "elf-entry",
+    "memory-protection"
+  ]
+}

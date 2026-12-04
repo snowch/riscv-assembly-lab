@@ -1,0 +1,36 @@
+{
+  "workflow": 47232141433,
+  "commit": "d824585a7e49a2efcf8eef60598829d844fdc796",
+  "rawRelevantLines": [
+    {
+      "id": 144701721765,
+      "lines": [
+        "2026-12-03T23:58:39.7253444Z Built 493 verified files, 63.5 MB.",
+        "2026-12-03T23:58:40.0442403Z Exact checked-out SHA d824585a7e49a2efcf8eef60598829d844fdc796 release 0bf67a67103ceb6fda523f27ed20aa46a5c57ef0279f84b06133ba2adc8f9079 package files 989",
+        "2026-12-03T23:58:46.1307729Z Artifact exact-package-d824585a7e49a2efcf8eef60598829d844fdc796.zip successfully finalized. Artifact ID 15786054364",
+        "2026-12-03T23:58:46.8585543Z Artifact browser-unsharded-d824585a7e49a2efcf8eef60598829d844fdc796.zip successfully finalized. Artifact ID 15787078035"
+      ]
+    },
+    {
+      "id": 144719274960,
+      "lines": [
+        "2026-12-04T00:34:34.6798706Z {\"sha\":\"d824585a7e49a2efcf8eef60598829d844fdc796\",\"listed\":886,\"projects\":{\"desktop\":443,\"phone\":443},\"outcomes\":{\"expected\":760,\"skipped\":126,\"unexpected\":0,\"flaky\":0},\"shards\":[{\"shard\":1,\"status\":\"passed\",\"complete\":true,\"listed\":224,\"desktop\":224,\"phone\":0,\"expected\":224,\"skipped\":0,\"unexpected\":0,\"flaky\":0},{\"shard\":2,\"status\":\"passed\",\"complete\":true,\"listed\":222,\"desktop\":219,\"phone\":3,\"expected\":222,\"skipped\":0,\"unexpected\":0,\"flaky\":0},{\"shard\":3,\"status\":\"passed\",\"complete\":true,\"listed\":221,\"desktop\":0,\"phone\":221,\"expected\":159,\"skipped\":62,\"unexpected\":0,\"flaky\":0},{\"shard\":4,\"status\":\"passed\",\"complete\":true,\"listed\":219,\"desktop\":0,\"phone\":219,\"expected\":155,\"skipped\":64,\"unexpected\":0,\"flaky\":0}]}"
+      ]
+    },
+    {
+      "id": 144719540944,
+      "lines": [
+        "2026-12-04T00:35:14.1378823Z Exact checked-out SHA d824585a7e49a2efcf8eef60598829d844fdc796 release 0bf67a67103ceb6fda523f27ed20aa46a5c57ef0279f84b06133ba2adc8f9079 package files 989",
+        "2026-12-04T00:35:26.0176445Z Artifact github-pages.zip successfully finalized. Artifact ID 15789711454"
+      ]
+    },
+    {
+      "id": 144720538558,
+      "lines": [
+        "2026-12-04T00:37:47.1397212Z Created deployment for d824585a7e49a2efcf8eef60598829d844fdc796, ID: d824585a7e49a2efcf8eef60598829d844fdc796",
+        "2026-12-04T00:37:52.1414314Z Getting Pages deployment status...",
+        "2026-12-04T00:37:57.3150214Z Getting Pages deployment status..."
+      ]
+    }
+  ]
+}

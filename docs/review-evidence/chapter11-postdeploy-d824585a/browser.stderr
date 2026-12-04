@@ -1,0 +1,59 @@
+/workspace/riscv-assembly-lab/node_modules/playwright/lib/matchers/expect.js:221
+        return matcher.call(target, ...args);
+                       ^
+
+Je [Error]: expect(locator).toContainText(expected) failed
+
+Locator: locator('#version-status')
+Expected substring: "Downloaded and ready"
+Received string:    "Download paused"
+Timeout: 180000ms
+
+Call log:
+  - Expect "to.have.text" with timeout 180000ms
+  - waiting for locator('#version-status')
+    25 × locator resolved to <p role="status" id="version-status">Downloading course</p>
+       - unexpected value "Downloading course"
+    3 × locator resolved to <p role="status" id="version-status">Checking download</p>
+      - unexpected value "Checking download"
+    154 × locator resolved to <p role="status" id="version-status">Download paused</p>
+        - unexpected value "Download paused"
+
+    at Proxy.<anonymous> (/workspace/riscv-assembly-lab/node_modules/playwright/lib/matchers/expect.js:221:24)
+    at file:///dev/shm/xi-published-pending108fd49/browser-smoke.mjs:137:37 {
+  matcherResult: {
+    name: 'toContainText',
+    expected: 'Downloaded and ready',
+    message: 'expect(locator).toContainText(expected) failed\n' +
+      '\n' +
+      "Locator: locator('#version-status')\n" +
+      'Expected substring: "Downloaded and ready"\n' +
+      'Received string:    "Download paused"\n' +
+      'Timeout: 180000ms\n' +
+      '\n' +
+      'Call log:\n' +
+      '  - Expect "to.have.text" with timeout 180000ms\n' +
+      "  - waiting for locator('#version-status')\n" +
+      '    25 × locator resolved to <p role="status" id="version-status">Downloading course</p>\n' +
+      '       - unexpected value "Downloading course"\n' +
+      '    3 × locator resolved to <p role="status" id="version-status">Checking download</p>\n' +
+      '      - unexpected value "Checking download"\n' +
+      '    154 × locator resolved to <p role="status" id="version-status">Download paused</p>\n' +
+      '        - unexpected value "Download paused"\n',
+    pass: false,
+    actual: 'Download paused',
+    log: [
+      '  - Expect "to.have.text" with timeout 180000ms',
+      "  - waiting for locator('#version-status')",
+      '    25 × locator resolved to <p role="status" id="version-status">Downloading course</p>',
+      '       - unexpected value "Downloading course"',
+      '    3 × locator resolved to <p role="status" id="version-status">Checking download</p>',
+      '      - unexpected value "Checking download"',
+      '    154 × locator resolved to <p role="status" id="version-status">Download paused</p>',
+      '        - unexpected value "Download paused"'
+    ],
+    timeout: 180000
+  }
+}
+
+Node.js v24.22.3

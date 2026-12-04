@@ -1,0 +1,2 @@
+{"commit": "d824585a7e49a2efcf8eef60598829d844fdc796", "release": "0bf67a67103ceb6fda523f27ed20aa46a5c57ef0279f84b06133ba2adc8f9079", "payloads": 493, "catalogue": 124, "xi": ["privilege-csr", "elf-load-stack", "ecall-write", "exceptions-interrupts", "timer-context-switch", "sv39-page-walk", "guard-page-fault", "tlb-sfence", "ascii-uppercase"]}
+PUBLIC_XI_INTEGRITY_PASS 986

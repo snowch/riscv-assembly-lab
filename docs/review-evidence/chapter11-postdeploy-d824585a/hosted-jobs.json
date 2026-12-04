@@ -1,0 +1,1149 @@
+{
+  "total_count": 11,
+  "jobs": [
+    {
+      "id": 144701721067,
+      "run_id": 47232141433,
+      "workflow_name": "Check and deploy RISC-V Assembly Lab",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/runs/47232141433",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvHgUM8AAAAhsOUJ6w",
+      "head_sha": "d824585a7e49a2efcf8eef60598829d844fdc796",
+      "url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/jobs/144701721067",
+      "html_url": "https://github.com/snowch/riscv-assembly-lab/actions/runs/47232141433/job/144701721067",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T23:58:18Z",
+      "started_at": "2026-12-03T23:58:20Z",
+      "completed_at": "2026-12-04T00:02:11Z",
+      "name": "Complete lesson and challenge corpus",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T23:58:21Z",
+          "completed_at": "2026-12-03T23:58:22Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T23:58:22Z",
+          "completed_at": "2026-12-03T23:58:28Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T23:58:28Z",
+          "completed_at": "2026-12-03T23:58:30Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T23:58:30Z",
+          "completed_at": "2026-12-03T23:58:31Z"
+        },
+        {
+          "name": "Install independent RISC-V execution checker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T23:58:31Z",
+          "completed_at": "2026-12-03T23:58:55Z"
+        },
+        {
+          "name": "Check every lesson and challenge corpus",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T23:58:55Z",
+          "completed_at": "2026-12-04T00:02:08Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T00:02:08Z",
+          "completed_at": "2026-12-04T00:02:09Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-04T00:02:09Z",
+          "completed_at": "2026-12-04T00:02:09Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-04T00:02:09Z",
+          "completed_at": "2026-12-04T00:02:09Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/check-runs/144701721067",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000024548,
+      "runner_name": "GitHub Actions 1000024548",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144701721460,
+      "run_id": 47232141433,
+      "workflow_name": "Check and deploy RISC-V Assembly Lab",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/runs/47232141433",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvHgUM8AAAAhsOULdA",
+      "head_sha": "d824585a7e49a2efcf8eef60598829d844fdc796",
+      "url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/jobs/144701721460",
+      "html_url": "https://github.com/snowch/riscv-assembly-lab/actions/runs/47232141433/job/144701721460",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T23:58:18Z",
+      "started_at": "2026-12-03T23:58:21Z",
+      "completed_at": "2026-12-04T00:11:29Z",
+      "name": "Node and native background protocol",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T23:58:22Z",
+          "completed_at": "2026-12-03T23:58:24Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T23:58:24Z",
+          "completed_at": "2026-12-03T23:58:31Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T23:58:31Z",
+          "completed_at": "2026-12-03T23:58:36Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T23:58:36Z",
+          "completed_at": "2026-12-03T23:58:38Z"
+        },
+        {
+          "name": "Run npm test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T23:58:38Z",
+          "completed_at": "2026-12-04T00:11:25Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T00:11:25Z",
+          "completed_at": "2026-12-04T00:11:25Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T00:11:25Z",
+          "completed_at": "2026-12-04T00:11:25Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T00:11:25Z",
+          "completed_at": "2026-12-04T00:11:25Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/check-runs/144701721460",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000024550,
+      "runner_name": "GitHub Actions 1000024550",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144701721486,
+      "run_id": 47232141433,
+      "workflow_name": "Check and deploy RISC-V Assembly Lab",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/runs/47232141433",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvHgUM8AAAAhsOULjg",
+      "head_sha": "d824585a7e49a2efcf8eef60598829d844fdc796",
+      "url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/jobs/144701721486",
+      "html_url": "https://github.com/snowch/riscv-assembly-lab/actions/runs/47232141433/job/144701721486",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T23:58:18Z",
+      "started_at": "2026-12-03T23:58:20Z",
+      "completed_at": "2026-12-04T00:01:38Z",
+      "name": "Independent QEMU and reference checks",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T23:58:21Z",
+          "completed_at": "2026-12-03T23:58:22Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T23:58:22Z",
+          "completed_at": "2026-12-03T23:58:26Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T23:58:26Z",
+          "completed_at": "2026-12-03T23:58:30Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T23:58:30Z",
+          "completed_at": "2026-12-03T23:58:32Z"
+        },
+        {
+          "name": "Install independent RISC-V execution checker",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T23:58:32Z",
+          "completed_at": "2026-12-03T23:58:55Z"
+        },
+        {
+          "name": "Verify external xv6 reference build and shell return",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T23:58:55Z",
+          "completed_at": "2026-12-03T23:58:55Z"
+        },
+        {
+          "name": "Verify independent instruction-reference recordings",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T23:58:55Z",
+          "completed_at": "2026-12-04T00:01:13Z"
+        },
+        {
+          "name": "Check both counter directions against xv6 and QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T00:01:13Z",
+          "completed_at": "2026-12-04T00:01:16Z"
+        },
+        {
+          "name": "Check JAL/JALR with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T00:01:16Z",
+          "completed_at": "2026-12-04T00:01:17Z"
+        },
+        {
+          "name": "Check multiplication with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T00:01:17Z",
+          "completed_at": "2026-12-04T00:01:18Z"
+        },
+        {
+          "name": "Check division with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T00:01:18Z",
+          "completed_at": "2026-12-04T00:01:19Z"
+        },
+        {
+          "name": "Check digit counter with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-04T00:01:19Z",
+          "completed_at": "2026-12-04T00:01:20Z"
+        },
+        {
+          "name": "Check ADD encoding with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-04T00:01:20Z",
+          "completed_at": "2026-12-04T00:01:21Z"
+        },
+        {
+          "name": "Check I/S encoding with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-04T00:01:21Z",
+          "completed_at": "2026-12-04T00:01:22Z"
+        },
+        {
+          "name": "Check B/J encoding with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-04T00:01:22Z",
+          "completed_at": "2026-12-04T00:01:23Z"
+        },
+        {
+          "name": "Check U-format with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-04T00:01:23Z",
+          "completed_at": "2026-12-04T00:01:25Z"
+        },
+        {
+          "name": "Check pseudo-instruction objects and linked execution with independent tools",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-04T00:01:25Z",
+          "completed_at": "2026-12-04T00:01:28Z"
+        },
+        {
+          "name": "Check fetch and next-PC fixtures with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-04T00:01:28Z",
+          "completed_at": "2026-12-04T00:01:29Z"
+        },
+        {
+          "name": "Check datapath instruction fixtures with independent QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-04T00:01:29Z",
+          "completed_at": "2026-12-04T00:01:30Z"
+        },
+        {
+          "name": "Check independent loop fixtures with QEMU",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-04T00:01:30Z",
+          "completed_at": "2026-12-04T00:01:31Z"
+        },
+        {
+          "name": "Verify independent Chapter V complete bodies and ABI",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-04T00:01:31Z",
+          "completed_at": "2026-12-04T00:01:36Z"
+        },
+        {
+          "name": "Verify independent IV and V objective follow-up fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-04T00:01:36Z",
+          "completed_at": "2026-12-04T00:01:36Z"
+        },
+        {
+          "name": "Verify independent Chapter VII functional trace fixtures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-04T00:01:36Z",
+          "completed_at": "2026-12-04T00:01:37Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 45,
+          "started_at": "2026-12-04T00:01:37Z",
+          "completed_at": "2026-12-04T00:01:37Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 46,
+          "started_at": "2026-12-04T00:01:37Z",
+          "completed_at": "2026-12-04T00:01:37Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 47,
+          "started_at": "2026-12-04T00:01:37Z",
+          "completed_at": "2026-12-04T00:01:37Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/check-runs/144701721486",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000024549,
+      "runner_name": "GitHub Actions 1000024549",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144701721765,
+      "run_id": 47232141433,
+      "workflow_name": "Check and deploy RISC-V Assembly Lab",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/runs/47232141433",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvHgUM8AAAAhsOUMpQ",
+      "head_sha": "d824585a7e49a2efcf8eef60598829d844fdc796",
+      "url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/jobs/144701721765",
+      "html_url": "https://github.com/snowch/riscv-assembly-lab/actions/runs/47232141433/job/144701721765",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T23:58:18Z",
+      "started_at": "2026-12-03T23:58:21Z",
+      "completed_at": "2026-12-03T23:58:48Z",
+      "name": "Deterministic build and full browser inventory",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T23:58:21Z",
+          "completed_at": "2026-12-03T23:58:24Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T23:58:24Z",
+          "completed_at": "2026-12-03T23:58:29Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T23:58:29Z",
+          "completed_at": "2026-12-03T23:58:34Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T23:58:34Z",
+          "completed_at": "2026-12-03T23:58:36Z"
+        },
+        {
+          "name": "Verify bundled editor",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T23:58:36Z",
+          "completed_at": "2026-12-03T23:58:37Z"
+        },
+        {
+          "name": "Run npm run check:assets",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T23:58:37Z",
+          "completed_at": "2026-12-03T23:58:38Z"
+        },
+        {
+          "name": "Verify generated course pages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T23:58:38Z",
+          "completed_at": "2026-12-03T23:58:38Z"
+        },
+        {
+          "name": "Build exact immutable release",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T23:58:38Z",
+          "completed_at": "2026-12-03T23:58:39Z"
+        },
+        {
+          "name": "Verify generated source remains identical",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T23:58:39Z",
+          "completed_at": "2026-12-03T23:58:39Z"
+        },
+        {
+          "name": "Verify current and immutable release identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-03T23:58:39Z",
+          "completed_at": "2026-12-03T23:58:40Z"
+        },
+        {
+          "name": "List complete native Playwright inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-03T23:58:40Z",
+          "completed_at": "2026-12-03T23:58:42Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-03T23:58:42Z",
+          "completed_at": "2026-12-03T23:58:46Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-03T23:58:46Z",
+          "completed_at": "2026-12-03T23:58:46Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-03T23:58:46Z",
+          "completed_at": "2026-12-03T23:58:46Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26,
+          "started_at": "2026-12-03T23:58:46Z",
+          "completed_at": "2026-12-03T23:58:47Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27,
+          "started_at": "2026-12-03T23:58:47Z",
+          "completed_at": "2026-12-03T23:58:47Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/check-runs/144701721765",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000024551,
+      "runner_name": "GitHub Actions 1000024551",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144701979103,
+      "run_id": 47232141433,
+      "workflow_name": "Check and deploy RISC-V Assembly Lab",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/runs/47232141433",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvHgUM8AAAAhsOj53w",
+      "head_sha": "d824585a7e49a2efcf8eef60598829d844fdc796",
+      "url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/jobs/144701979103",
+      "html_url": "https://github.com/snowch/riscv-assembly-lab/actions/runs/47232141433/job/144701979103",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T23:58:48Z",
+      "started_at": "2026-12-03T23:58:50Z",
+      "completed_at": "2026-12-04T00:25:34Z",
+      "name": "Browser shard 2/4",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T23:58:51Z",
+          "completed_at": "2026-12-03T23:58:52Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T23:58:53Z",
+          "completed_at": "2026-12-03T23:58:56Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T23:58:56Z",
+          "completed_at": "2026-12-03T23:59:00Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T23:59:00Z",
+          "completed_at": "2026-12-03T23:59:02Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T23:59:02Z",
+          "completed_at": "2026-12-03T23:59:03Z"
+        },
+        {
+          "name": "Verify exact tested package identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T23:59:03Z",
+          "completed_at": "2026-12-03T23:59:03Z"
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T23:59:03Z",
+          "completed_at": "2026-12-03T23:59:24Z"
+        },
+        {
+          "name": "List native shard inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T23:59:24Z",
+          "completed_at": "2026-12-03T23:59:26Z"
+        },
+        {
+          "name": "Run complete native browser shard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T23:59:26Z",
+          "completed_at": "2026-12-04T00:25:24Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T00:25:24Z",
+          "completed_at": "2026-12-04T00:25:30Z"
+        },
+        {
+          "name": "Record successful completion of this shard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T00:25:30Z",
+          "completed_at": "2026-12-04T00:25:30Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-04T00:25:30Z",
+          "completed_at": "2026-12-04T00:25:31Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-04T00:25:31Z",
+          "completed_at": "2026-12-04T00:25:31Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-04T00:25:31Z",
+          "completed_at": "2026-12-04T00:25:32Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-04T00:25:32Z",
+          "completed_at": "2026-12-04T00:25:32Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/check-runs/144701979103",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000024552,
+      "runner_name": "GitHub Actions 1000024552",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144701979133,
+      "run_id": 47232141433,
+      "workflow_name": "Check and deploy RISC-V Assembly Lab",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/runs/47232141433",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvHgUM8AAAAhsOj5_Q",
+      "head_sha": "d824585a7e49a2efcf8eef60598829d844fdc796",
+      "url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/jobs/144701979133",
+      "html_url": "https://github.com/snowch/riscv-assembly-lab/actions/runs/47232141433/job/144701979133",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T23:58:48Z",
+      "started_at": "2026-12-03T23:58:51Z",
+      "completed_at": "2026-12-04T00:34:16Z",
+      "name": "Browser shard 1/4",
+      "steps": [
+
+      ],
+      "check_run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/check-runs/144701979133",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000024555,
+      "runner_name": "GitHub Actions 1000024555",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144701979140,
+      "run_id": 47232141433,
+      "workflow_name": "Check and deploy RISC-V Assembly Lab",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/runs/47232141433",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvHgUM8AAAAhsOj6BA",
+      "head_sha": "d824585a7e49a2efcf8eef60598829d844fdc796",
+      "url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/jobs/144701979140",
+      "html_url": "https://github.com/snowch/riscv-assembly-lab/actions/runs/47232141433/job/144701979140",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T23:58:48Z",
+      "started_at": "2026-12-03T23:58:51Z",
+      "completed_at": "2026-12-04T00:13:09Z",
+      "name": "Browser shard 4/4",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T23:58:52Z",
+          "completed_at": "2026-12-03T23:58:54Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T23:58:54Z",
+          "completed_at": "2026-12-03T23:59:00Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T23:59:00Z",
+          "completed_at": "2026-12-03T23:59:04Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T23:59:04Z",
+          "completed_at": "2026-12-03T23:59:06Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T23:59:06Z",
+          "completed_at": "2026-12-03T23:59:11Z"
+        },
+        {
+          "name": "Verify exact tested package identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T23:59:11Z",
+          "completed_at": "2026-12-03T23:59:11Z"
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T23:59:11Z",
+          "completed_at": "2026-12-03T23:59:46Z"
+        },
+        {
+          "name": "List native shard inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T23:59:46Z",
+          "completed_at": "2026-12-03T23:59:49Z"
+        },
+        {
+          "name": "Run complete native browser shard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T23:59:49Z",
+          "completed_at": "2026-12-04T00:13:02Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T00:13:02Z",
+          "completed_at": "2026-12-04T00:13:04Z"
+        },
+        {
+          "name": "Record successful completion of this shard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T00:13:04Z",
+          "completed_at": "2026-12-04T00:13:05Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-04T00:13:05Z",
+          "completed_at": "2026-12-04T00:13:06Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-04T00:13:06Z",
+          "completed_at": "2026-12-04T00:13:06Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-04T00:13:06Z",
+          "completed_at": "2026-12-04T00:13:06Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-04T00:13:06Z",
+          "completed_at": "2026-12-04T00:13:06Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/check-runs/144701979140",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000024554,
+      "runner_name": "GitHub Actions 1000024554",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144701979186,
+      "run_id": 47232141433,
+      "workflow_name": "Check and deploy RISC-V Assembly Lab",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/runs/47232141433",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvHgUM8AAAAhsOj6Mg",
+      "head_sha": "d824585a7e49a2efcf8eef60598829d844fdc796",
+      "url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/jobs/144701979186",
+      "html_url": "https://github.com/snowch/riscv-assembly-lab/actions/runs/47232141433/job/144701979186",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-03T23:58:48Z",
+      "started_at": "2026-12-03T23:58:51Z",
+      "completed_at": "2026-12-04T00:14:16Z",
+      "name": "Browser shard 3/4",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-03T23:58:51Z",
+          "completed_at": "2026-12-03T23:58:53Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-03T23:58:53Z",
+          "completed_at": "2026-12-03T23:59:00Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-03T23:59:00Z",
+          "completed_at": "2026-12-03T23:59:04Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-03T23:59:04Z",
+          "completed_at": "2026-12-03T23:59:06Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-03T23:59:06Z",
+          "completed_at": "2026-12-03T23:59:08Z"
+        },
+        {
+          "name": "Verify exact tested package identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-03T23:59:08Z",
+          "completed_at": "2026-12-03T23:59:08Z"
+        },
+        {
+          "name": "Run npx playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-03T23:59:08Z",
+          "completed_at": "2026-12-03T23:59:34Z"
+        },
+        {
+          "name": "List native shard inventory",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-03T23:59:34Z",
+          "completed_at": "2026-12-03T23:59:36Z"
+        },
+        {
+          "name": "Run complete native browser shard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-03T23:59:36Z",
+          "completed_at": "2026-12-04T00:14:11Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-04T00:14:11Z",
+          "completed_at": "2026-12-04T00:14:13Z"
+        },
+        {
+          "name": "Record successful completion of this shard",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-04T00:14:13Z",
+          "completed_at": "2026-12-04T00:14:13Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-04T00:14:13Z",
+          "completed_at": "2026-12-04T00:14:14Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-04T00:14:14Z",
+          "completed_at": "2026-12-04T00:14:14Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24,
+          "started_at": "2026-12-04T00:14:14Z",
+          "completed_at": "2026-12-04T00:14:14Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25,
+          "started_at": "2026-12-04T00:14:14Z",
+          "completed_at": "2026-12-04T00:14:14Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/check-runs/144701979186",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000024553,
+      "runner_name": "GitHub Actions 1000024553",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144719274960,
+      "run_id": 47232141433,
+      "workflow_name": "Check and deploy RISC-V Assembly Lab",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/runs/47232141433",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvHgUM8AAAAhsfDj0A",
+      "head_sha": "d824585a7e49a2efcf8eef60598829d844fdc796",
+      "url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/jobs/144719274960",
+      "html_url": "https://github.com/snowch/riscv-assembly-lab/actions/runs/47232141433/job/144719274960",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T00:34:17Z",
+      "started_at": "2026-12-04T00:34:21Z",
+      "completed_at": "2026-12-04T00:34:59Z",
+      "name": "check",
+      "steps": [
+
+      ],
+      "check_run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/check-runs/144719274960",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000024600,
+      "runner_name": "GitHub Actions 1000024600",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144719540944,
+      "run_id": 47232141433,
+      "workflow_name": "Check and deploy RISC-V Assembly Lab",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/runs/47232141433",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvHgUM8AAAAhsfTy0A",
+      "head_sha": "d824585a7e49a2efcf8eef60598829d844fdc796",
+      "url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/jobs/144719540944",
+      "html_url": "https://github.com/snowch/riscv-assembly-lab/actions/runs/47232141433/job/144719540944",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T00:35:00Z",
+      "started_at": "2026-12-04T00:35:02Z",
+      "completed_at": "2026-12-04T00:37:33Z",
+      "name": "Package exact tested main release",
+      "steps": [
+
+      ],
+      "check_run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/check-runs/144719540944",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000024601,
+      "runner_name": "GitHub Actions 1000024601",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 144720538558,
+      "run_id": 47232141433,
+      "workflow_name": "Check and deploy RISC-V Assembly Lab",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/runs/47232141433",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOVvHgUM8AAAAhsgQrvg",
+      "head_sha": "d824585a7e49a2efcf8eef60598829d844fdc796",
+      "url": "https://api.github.com/repos/snowch/riscv-assembly-lab/actions/jobs/144720538558",
+      "html_url": "https://github.com/snowch/riscv-assembly-lab/actions/runs/47232141433/job/144720538558",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T00:37:33Z",
+      "started_at": "2026-12-04T00:37:38Z",
+      "completed_at": "2026-12-04T00:40:28Z",
+      "name": "deploy",
+      "steps": [
+
+      ],
+      "check_run_url": "https://api.github.com/repos/snowch/riscv-assembly-lab/check-runs/144720538558",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000024602,
+      "runner_name": "GitHub Actions 1000024602",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}
