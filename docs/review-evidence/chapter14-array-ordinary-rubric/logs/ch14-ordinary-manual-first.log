@@ -1,0 +1,20 @@
+MANUAL_ENTRY seeded-starter 10078 {"a0":"0x0000000000011008","a1":"0x0000000000000005","a2":"0x0000000000011040","t0":"0x0000000000000028","sp":"0x0000000000013fe0","ra":"0x0000000000010058","s0":"0x0000000000000010","s1":"0x0000000000000011","s2":"0x0000000000000012","s3":"0x0000000000000013","s4":"0x0000000000000014","s5":"0x0000000000000015","s6":"0x0000000000000016","s7":"0x0000000000000017","s8":"0x0000000000000018","s9":"0x0000000000000019","s10":"0x000000000000001a","s11":"0x000000000000001b"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /ld\s+t[02],?\s*0\(a0\)/i. Input:
+
+'PC:0000000000010088 00053383 LD t2:0,0(a0:11008)'
+
+    at check (file:///dev/shm/ch14-copy-spec/tools/check-chapter14-array-manual-rubric-browser.mjs:51:10)
+    at async file:///dev/shm/ch14-copy-spec/tools/check-chapter14-array-manual-rubric-browser.mjs:78:2 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'PC:0000000000010088 00053383 LD t2:0,0(a0:11008)',
+  expected: /ld\s+t[02],?\s*0\(a0\)/i,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

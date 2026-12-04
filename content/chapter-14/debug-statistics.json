@@ -1,0 +1,210 @@
+{
+  "id": "debug-statistics",
+  "module": "chapter-14",
+  "language": "asm",
+  "kind": "program",
+  "foldSource": true,
+  "title": "Diagnose and repair loop and call contracts",
+  "summary": "Predict two historical contract mistakes conceptually, then complete a correct nested-call routine and verify the actual linked read and return path.",
+  "before": [
+    "First diagnose two historical mistakes without running them. A loop that continues when no elements remain violates the input contract. A nested call must preserve the outer caller’s saved continuation. Explain the first wrong next action and why in each conceptual case.",
+    "Complete the assembly-time placeholders in your own scaffold before running. The explicit aligned stack frame and common epilogue must preserve the outer return address on every path, including null/zero. The visible identity helper is a special case: it immediately returns and leaves the live scratch temporaries alone; ordinary callees may clobber them.",
+    "The two data labels surround the contiguous eight-byte input words. Subtract the actual linked addresses and shift the byte extent right by three to obtain the count. For the null/zero case pass a0=0 and a1=0 explicitly. Use only complete, in-range inputs when running."
+  ],
+  "experiment": {
+    "task": "Write the missing instructions in your own complete scaffold. Assemble and link only first, then use actual linked instruction-address breakpoints to record incoming ra/sp at stats entry. Step the actual frame allocation and return-address save and inspect the saved word at the established frame slot. For ordinary nonempty inputs, compare each actual input load’s effective address with the linked extent. Verify the last remaining count is zero and the actual branch exits the loop without another input read. Zero/null reaches the result path without any input read. Observe the ordinary nested identity call, its linked post-call return, the restored outer ra/sp and the actual caller checkpoint. Compare actual output and saved registers on every fresh case. Record your prediction and chosen correction separately from observed values.",
+    "hint": "The assembler reports each incomplete placeholder. Complete all of them before executing. Use the separate correct reference only after your own attempt; it does not replace your own solution or evidence."
+  },
+  "projects": {
+    "repaired-starter": {
+      "folder": "debug-statistics-repaired-starter",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "repaired-empty": {
+      "folder": "debug-statistics-repaired-empty",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "repaired-one": {
+      "folder": "debug-statistics-repaired-one",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "repaired-negative": {
+      "folder": "debug-statistics-repaired-negative",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "repaired-wrap": {
+      "folder": "debug-statistics-repaired-wrap",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "scaffold": {
+      "folder": "debug-statistics-scaffold",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "target": "xv6"
+    }
+  },
+  "caseTable": [
+    {
+      "id": "starter",
+      "input": [
+        "-3",
+        "7",
+        "2",
+        "-5",
+        "4"
+      ],
+      "expected": [
+        "-5",
+        "7",
+        "5"
+      ],
+      "ownDraftTask": "Edit the current completed own source input data and its arguments to match this case; retain the aligned frame, complete nested call, and common ordinary return."
+    },
+    {
+      "id": "empty",
+      "input": [],
+      "expected": [
+        "0",
+        "0",
+        "0"
+      ],
+      "ownDraftTask": "Use explicit null pointer and zero count on the current completed own source, with zero input words. Verify no input load, correct nested return and result 0/0/0."
+    },
+    {
+      "id": "one",
+      "input": [
+        "9"
+      ],
+      "expected": [
+        "9",
+        "9",
+        "9"
+      ],
+      "ownDraftTask": "Edit the current completed own source input data and its arguments to match this case; retain the aligned frame, complete nested call, and common ordinary return."
+    },
+    {
+      "id": "negative",
+      "input": [
+        "-9",
+        "-2",
+        "-11"
+      ],
+      "expected": [
+        "-11",
+        "-2",
+        "-22"
+      ],
+      "ownDraftTask": "Edit the current completed own source input data and its arguments to match this case; retain the aligned frame, complete nested call, and common ordinary return."
+    },
+    {
+      "id": "wrap",
+      "input": [
+        "9223372036854775807",
+        "1"
+      ],
+      "expected": [
+        "1",
+        "9223372036854775807",
+        "-9223372036854775808"
+      ],
+      "ownDraftTask": "Edit the current completed own source input data and its arguments to match this case; retain the aligned frame, complete nested call, and common ordinary return."
+    }
+  ],
+  "observe": [
+    "s0",
+    "s1",
+    "s2",
+    "ra",
+    "sp"
+  ],
+  "result": "s2",
+  "rubric": [
+    "Explain the conceptual contract mistakes and expected next action without executing either historical faulty variant.",
+    "Complete the genuine assembler-diagnostic scaffold in your own draft and demonstrate actual linked ordinary input/read-bound and correct nested-call ABI path, including explicit zero/no input read.",
+    "Record the own draft actual fresh outputs/guards, caller return, preserved sp and s0–s11; retain source/linker/ELF identity and separate actual observation from expectations."
+  ],
+  "integrationGate": "BLOCKED for publication until current full exact-head CI and independent integrated review/merge. The approved ordinary corrected-path scaffold is integrated; no live historical faulty-variant execution.",
+  "referenceReveal": {
+    "count": "The remaining-element count describes whether another element belongs to the contract. The correct routine leaves the input loop when no elements remain; empty/null does not enter it.",
+    "return": "The correct outer routine saves the incoming continuation in an aligned frame, performs the ordinary nested identity call, and restores the saved continuation and stack pointer before returning. This exact identity preserves the live scratch values; most routines may clobber caller-saved registers."
+  },
+  "conceptualDiagnosis": {
+    "label": "Historical conceptual diagnosis (not executable and not measured)",
+    "questions": [
+      {
+        "title": "Input bound",
+        "model": "The counter represents how many elements are still unprocessed. At zero the next action must be the result path, not another input read.",
+        "prompt": "What contract would be violated by continuing the loop after the count reaches zero?"
+      },
+      {
+        "title": "Nested call",
+        "model": "The outer call has an incoming continuation. The nested identity call has its own continuation. The aligned stack frame preserves the outer continuation until the common return.",
+        "prompt": "Why must the outer return resume its own caller rather than the nested-call continuation?"
+      }
+    ],
+    "scope": "The historical mistaken programs are not active learner drafts. Predict and explain conceptually, then execute only the completed ordinary correct routine. This deliberately replaces live fault reproduction."
+  },
+  "assessmentProject": {
+    "entry": "lesson.s",
+    "linkerFile": "user.ld",
+    "linkerSource": "site/course/user.ld",
+    "buildOptions": {
+      "march": "rv64gc",
+      "mabi": "lp64d",
+      "assemblerRelax": false,
+      "linkerRelax": false,
+      "linkerScript": "user.ld"
+    }
+  },
+  "historicalProvenance": {
+    "commit": "e6683f963ebec57fa5c3016006b7bef60bc61421",
+    "documentation": "docs/course-audit/chapter14-content-integration.md",
+    "scope": "Historical source and recorded evidence only; not active routes, draft choices, or executed tests. Replaced by conceptual diagnosis and actual correct-path evidence."
+  }
+}

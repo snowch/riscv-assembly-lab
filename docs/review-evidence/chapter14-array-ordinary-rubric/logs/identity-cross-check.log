@@ -1,0 +1,19 @@
+prior browser actual exact source/ELF match starter 21d45cd4e988abc282e04214d6bb8210bef5e9ff12f93ad3816daee92e491d17 79986dc91f58b1eaf9817fde82fe771599fea30bc50f379ffa6943d3bd8accf6
+prior browser actual exact source/ELF match empty fadb2aa23622467c5bd5bbabfeae2faeeffac4347ad4fddd43bf3b5cc2b4eff4 9ea58cb45e3cb1911f917bea4147618c2cc5d4a03c0846643dba1094a2faadad
+prior browser actual exact source/ELF match max-wrap 001085678c1b085b29c836e59d550396e61719b257f02c3ac21b3c237b18ca83 db4387e924588880d0aaa66802e696dbacf2f9c35965504c3fc4d4817ccc9b9e
+prior browser actual exact source/ELF match min-wrap 4ad3d4fbe736419c71a724629f68b8e8fb721f59351cf61c5444bbf2d720cffe 1a7791c93d2f2fcafd9f310dd510ec6938d477223b6138edb581d9fec5a83166
+current manual actual download exact source/ELF match starter seeded=True 8b9e93a59e894658a94cdc92279a95d1785c274be6a6318b6a5ba5a7f582a6cd 9ef8c62b6d512a600ccaebe98e44334bd9716378bc1e5bc09361edf5ad224ecc
+current manual actual download exact source/ELF match empty seeded=False fadb2aa23622467c5bd5bbabfeae2faeeffac4347ad4fddd43bf3b5cc2b4eff4 9ea58cb45e3cb1911f917bea4147618c2cc5d4a03c0846643dba1094a2faadad
+IDENTITY_MATCH_PASS
+starter seeded=False actual_distinct=5 actual_loads=5 actual_literal=-5,7,5
+empty seeded=False actual_distinct=0 actual_loads=0 actual_literal=0,0,0
+one seeded=False actual_distinct=1 actual_loads=1 actual_literal=9,9,9
+negative seeded=False actual_distinct=3 actual_loads=3 actual_literal=-11,-2,-22
+positive seeded=False actual_distinct=3 actual_loads=3 actual_literal=3,12,23
+zeros seeded=False actual_distinct=3 actual_loads=3 actual_literal=0,0,0
+extrema seeded=False actual_distinct=3 actual_loads=3 actual_literal=-9223372036854775808,9223372036854775807,0
+max-wrap seeded=False actual_distinct=2 actual_loads=2 actual_literal=1,9223372036854775807,-9223372036854775808
+min-wrap seeded=False actual_distinct=2 actual_loads=2 actual_literal=-9223372036854775808,-1,9223372036854775807
+alternating seeded=False actual_distinct=4 actual_loads=4 actual_literal=-4,4,0
+64-ones seeded=False actual_distinct=64 actual_loads=64 actual_literal=1,1,64
+starter seeded=True actual_distinct=5 actual_loads=5 actual_literal=-5,7,5

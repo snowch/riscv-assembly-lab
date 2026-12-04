@@ -1,0 +1,447 @@
+{
+  "id": "array-statistics",
+  "module": "chapter-14",
+  "language": "asm",
+  "kind": "program",
+  "foldSource": true,
+  "title": "Blank-file array statistics",
+  "summary": "Implement a complete signed RV64 array statistics program and verify its results and memory bounds.",
+  "before": [
+    "Write the complete program yourself. First handle an empty array. Visit all n array elements, without reading outside the array. For n=0, do not read the input pointer. Keep a signed minimum, maximum and wrapping sum. Stop at inspect_result and inspect the three results. Use the cases to find bugs, not just to confirm one successful run.",
+    "Your source starts empty. Write the complete program yourself and define the labels values, end_values, out and inspect_result to enable observations. Use the data-only specification below for the starter data and guards; it is not a prefilled program or an answer.",
+    "The two labels mark the start of the array and the first byte after it. Subtract their addresses to get the array size in bytes. Each element occupies eight bytes, so shifting the byte count right by three gives the number of elements. For the empty case, pass zero elements and a null pointer explicitly.",
+    "A null pointer means address zero. The address difference is nonnegative and a multiple of eight because these labels surround only the contiguous array.",
+    "Contract: stats(a0=input pointer,a1=count,a2=output pointer). The count n is 0..64 and each input element is a signed 64-bit value. For n>0, the input pointer is valid and eight-byte aligned. Use a distinct, aligned 24-byte output: min at byte offset 0, max at 8, and sum at 16 (sum modulo 2^64). For n=0 the API returns min=max=sum=0; this is the API convention, not mathematical extrema. Preserve sp and s0–s11 in stats. The caller may copy the results into s0–s2 after the call.",
+    "Read the three output dwords in both 64-bit hexadecimal and signed decimal."
+  ],
+  "blankTaskContract": {
+    "placement": "before-or-immediately-adjacent-to-editor",
+    "dataSpecification": {
+      "title": "Copyable data-only specification",
+      "language": "asm",
+      "source": ".data\n.balign 8\nbefore: .dword 0x1122334455667788\nvalues: .dword -3,7,2,-5,4\nend_values:\nafter: .dword 0x7766554433221100\nout_before: .dword 0x1122334455667788\nout: .dword 0,0,0\nout_after: .dword 0x7766554433221100\n",
+      "description": "Copy these data declarations into your own complete source if useful. They define the starter values, aligned output and four guard words; they do not supply executable code or the solution. The blank editor stays empty."
+    },
+    "requiredSymbols": [
+      "values",
+      "end_values",
+      "out",
+      "inspect_result"
+    ]
+  },
+  "experiment": {
+    "task": "Write your complete source in the blank draft. Compare actual s0, s1 and s2 with the three output dwords for the current build and inspect the surrounding guards. For every fresh case, edit your own source and its input data and arguments as specified in the case; do not switch to a revealed reference. For the manual rubric, assemble and link only, then use the existing Start debugging and actual linked instruction-address breakpoints on your own ordinary valid case. Record the actual a0/a1/a2 and stack/register values at stats entry and the actual caller return; compare sp and s0–s11 before and after stats, before the caller copies results. Step each input load and compare its actual effective address (from the linked instruction and current base register) with the linked values/end_values extent. Record distinct in-range element addresses, and for the explicit zero/null case verify no input load executes. The result panel and unchanged guards alone do not establish this evidence; if any field is unavailable, do not infer it.",
+    "hint": "Use signed comparisons and modulo 2^64 sum. The complete reference projects are available by explicit reveal."
+  },
+  "projects": {
+    "blank": {
+      "folder": "array-statistics-blank",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "target": "xv6"
+    },
+    "starter": {
+      "folder": "array-statistics-starter",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "empty": {
+      "folder": "array-statistics-empty",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "one": {
+      "folder": "array-statistics-one",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "negative": {
+      "folder": "array-statistics-negative",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "positive": {
+      "folder": "array-statistics-positive",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "zeros": {
+      "folder": "array-statistics-zeros",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "extrema": {
+      "folder": "array-statistics-extrema",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "max-wrap": {
+      "folder": "array-statistics-max-wrap",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "min-wrap": {
+      "folder": "array-statistics-min-wrap",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "alternating": {
+      "folder": "array-statistics-alternating",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    },
+    "64-ones": {
+      "folder": "array-statistics-64-ones",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": true,
+      "target": "xv6"
+    }
+  },
+  "caseTable": [
+    {
+      "id": "starter",
+      "input": [
+        "-3",
+        "7",
+        "2",
+        "-5",
+        "4"
+      ],
+      "expected": [
+        "-5",
+        "7",
+        "5"
+      ],
+      "ownDraftTask": "In your own source, keep the array data with the listed 5 signed values. Keep values/end_values, the guards and the distinct aligned output. Pass a0=values, a1=5 (the element count) and a2=out to stats. Compare your current actual results with the expected case, not a revealed reference."
+    },
+    {
+      "id": "empty",
+      "input": [],
+      "expected": [
+        "0",
+        "0",
+        "0"
+      ],
+      "ownDraftTask": "In your own source, place values immediately before end_values with no elements between them. Pass a0=0, a1=0 and a2=out to stats; retain the separate aligned output and all guards. Compare your current actual results with the expected case, not a revealed reference."
+    },
+    {
+      "id": "one",
+      "input": [
+        "9"
+      ],
+      "expected": [
+        "9",
+        "9",
+        "9"
+      ],
+      "ownDraftTask": "In your own source, replace the array data with the listed 1 signed value. Keep values/end_values, the guards and the distinct aligned output. Pass a0=values, a1=1 (the element count) and a2=out to stats. Compare your current actual results with the expected case, not a revealed reference."
+    },
+    {
+      "id": "negative",
+      "input": [
+        "-9",
+        "-2",
+        "-11"
+      ],
+      "expected": [
+        "-11",
+        "-2",
+        "-22"
+      ],
+      "ownDraftTask": "In your own source, replace the array data with the listed 3 signed values. Keep values/end_values, the guards and the distinct aligned output. Pass a0=values, a1=3 (the element count) and a2=out to stats. Compare your current actual results with the expected case, not a revealed reference."
+    },
+    {
+      "id": "positive",
+      "input": [
+        "8",
+        "3",
+        "12"
+      ],
+      "expected": [
+        "3",
+        "12",
+        "23"
+      ],
+      "ownDraftTask": "In your own source, replace the array data with the listed 3 signed values. Keep values/end_values, the guards and the distinct aligned output. Pass a0=values, a1=3 (the element count) and a2=out to stats. Compare your current actual results with the expected case, not a revealed reference."
+    },
+    {
+      "id": "zeros",
+      "input": [
+        "0",
+        "0",
+        "0"
+      ],
+      "expected": [
+        "0",
+        "0",
+        "0"
+      ],
+      "ownDraftTask": "In your own source, replace the array data with the listed 3 signed values. Keep values/end_values, the guards and the distinct aligned output. Pass a0=values, a1=3 (the element count) and a2=out to stats. Compare your current actual results with the expected case, not a revealed reference."
+    },
+    {
+      "id": "extrema",
+      "input": [
+        "-9223372036854775808",
+        "9223372036854775807",
+        "1"
+      ],
+      "expected": [
+        "-9223372036854775808",
+        "9223372036854775807",
+        "0"
+      ],
+      "ownDraftTask": "In your own source, replace the array data with the listed 3 signed values. Keep values/end_values, the guards and the distinct aligned output. Pass a0=values, a1=3 (the element count) and a2=out to stats. Compare your current actual results with the expected case, not a revealed reference."
+    },
+    {
+      "id": "max-wrap",
+      "input": [
+        "9223372036854775807",
+        "1"
+      ],
+      "expected": [
+        "1",
+        "9223372036854775807",
+        "-9223372036854775808"
+      ],
+      "ownDraftTask": "In your own source, replace the array data with the listed 2 signed values. Keep values/end_values, the guards and the distinct aligned output. Pass a0=values, a1=2 (the element count) and a2=out to stats. Compare your current actual results with the expected case, not a revealed reference."
+    },
+    {
+      "id": "min-wrap",
+      "input": [
+        "-9223372036854775808",
+        "-1"
+      ],
+      "expected": [
+        "-9223372036854775808",
+        "-1",
+        "9223372036854775807"
+      ],
+      "ownDraftTask": "In your own source, replace the array data with the listed 2 signed values. Keep values/end_values, the guards and the distinct aligned output. Pass a0=values, a1=2 (the element count) and a2=out to stats. Compare your current actual results with the expected case, not a revealed reference."
+    },
+    {
+      "id": "alternating",
+      "input": [
+        "4",
+        "-4",
+        "4",
+        "-4"
+      ],
+      "expected": [
+        "-4",
+        "4",
+        "0"
+      ],
+      "ownDraftTask": "In your own source, replace the array data with the listed 4 signed values. Keep values/end_values, the guards and the distinct aligned output. Pass a0=values, a1=4 (the element count) and a2=out to stats. Compare your current actual results with the expected case, not a revealed reference."
+    },
+    {
+      "id": "64-ones",
+      "input": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "expected": [
+        "1",
+        "1",
+        "64"
+      ],
+      "ownDraftTask": "In your own source, replace the array data with the listed 64 signed values. Keep values/end_values, the guards and the distinct aligned output. Pass a0=values, a1=64 (the element count) and a2=out to stats. Compare your current actual results with the expected case, not a revealed reference."
+    }
+  ],
+  "referenceExplanation": {
+    "revealOnly": true,
+    "paragraphs": [
+      "The complete reference initializes extrema from the first element and visits that same element again in its loop. For positive n this means n+1 array load instructions, but all n distinct in-range element addresses are visited and there is no read outside the array. A valid single-load-per-element implementation is also correct; do not grade exact load instruction count.",
+      "For n=0 there is no input-pointer read. Check actual results, distinct in-range addresses and guard preservation. An unchanged sentinel alone does not prove that no out-of-range read occurred."
+    ]
+  },
+  "observe": [
+    "s0",
+    "s1",
+    "s2"
+  ],
+  "observationContract": {
+    "currentOnly": true,
+    "registers": [
+      "s0",
+      "s1",
+      "s2"
+    ],
+    "output": {
+      "symbol": "out",
+      "byteLength": 24,
+      "offsets": {
+        "min": 0,
+        "max": 8,
+        "sum": 16
+      }
+    },
+    "expectedSeparate": true,
+    "missingSymbols": "If a required symbol is absent, report it and allow actual manual debugging; never show stale success.",
+    "copy": "Show actual s0, s1 and s2 and the output bytes for the current build, in signed decimal and 64-bit hexadecimal. Keep expected case results separate."
+  },
+  "result": "s2",
+  "rubric": [
+    "30% actual results",
+    "20% signed and zero-element contract",
+    "20% guard preservation, all n distinct in-range elements visited, no out-of-range reads and no input read when n=0",
+    "15% source and debug clarity",
+    "15% fresh-case explanation"
+  ],
+  "integrationGate": "BLOCKED for publication until current full exact-head CI and independent integrated review/merge; the ordinary shared assessment reference is independently approved.",
+  "assessmentProject": {
+    "entry": "lesson.s",
+    "linkerFile": "user.ld",
+    "linkerSource": "site/course/user.ld",
+    "buildOptions": {
+      "march": "rv64gc",
+      "mabi": "lp64d",
+      "assemblerRelax": false,
+      "linkerRelax": false,
+      "linkerScript": "user.ld"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+✔ 14.1, 14.3 and 14.6 keep complete standalone sources, blanks and repair reveals (23.124293ms)
+{"unit":"14.3","variant":"repaired","case":"starter","byteCount":"40","count":5,"readAddresses":["0x11008","0x11008","0x11010","0x11018","0x11020","0x11028"],"outputPointer":"0x11040","callerReturn":"0x10024","result":["-5","7","5"],"source":"4403fb7fa0822e5c495cd36465e183e20d54cfca783c554d7c3dc67ae1748d87","elf":"c9054c236c4eb2f895e7724c82faa8ecc1613c1d884bec203e733e5cf4e297d0"}
+{"unit":"14.3","variant":"repaired","case":"empty","byteCount":null,"count":0,"readAddresses":[],"outputPointer":"0x11018","callerReturn":"0x10014","result":["0","0","0"],"source":"87f2fdd8a4ef6c1dd9805c45508b7f3c2864ca03f354ce5b9799b07b457278a5","elf":"f926212c626ac6c508027a888b26bc7acd2bcf8c9a7027e93b0e14a5587ceb27"}
+{"unit":"14.3","variant":"repaired","case":"one","byteCount":"8","count":1,"readAddresses":["0x11008","0x11008"],"outputPointer":"0x11020","callerReturn":"0x10024","result":["9","9","9"],"source":"abf5f9190959ccca3e53521fbc2a1a008d698329ab2d7f344c40393a2630a4ac","elf":"3b7620468f754f4a7e25b31fcd0422ff00e48310b874bbd886555a7086d4fbab"}
+{"unit":"14.3","variant":"repaired","case":"negative","byteCount":"24","count":3,"readAddresses":["0x11008","0x11008","0x11010","0x11018"],"outputPointer":"0x11030","callerReturn":"0x10024","result":["-11","-2","-22"],"source":"4594c94f684da0eb47ad7945cca21245b37829f16aaa402267d6cb43b020bc83","elf":"16d11493cff0e3869a2356fcd55b1526773638e3681364d5ede587878239faa2"}
+{"unit":"14.3","variant":"repaired","case":"wrap","byteCount":"16","count":2,"readAddresses":["0x11008","0x11008","0x11010"],"outputPointer":"0x11028","callerReturn":"0x10024","result":["1","9223372036854775807","-9223372036854775808"],"source":"bd098724b27f4b523895395b369a72b2b4d5aa03f997c66fe5843584eb0ae891","elf":"ca6652f9c4655b832321a9d37b95e83e9f066bccae2da5397d77c3a3e02e8f3b"}
+✔ 14.3 ordinary corrected nested-call reference runs; historical fault projects are excluded (12020.012694ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12230.577827

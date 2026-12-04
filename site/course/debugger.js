@@ -10,14 +10,14 @@ const escape = (value) =>
 const option = (value, label = value) =>
   `<option value="${escape(value)}">${escape(label)}</option>`;
 export function debuggerMarkup(lesson, { separateStack = false } = {}) {
-  const c = lesson.language === "c";
+  const c = lesson.language === "c", addressOnly=c||lesson.statsReference||lesson.assessmentWorksheet||lesson.typedPortReference;
   return `<details id="debugger-panel" class="debugger" ${lesson.module === "debugging" ? "open" : ""}>
   <summary>Debugger <span>Breakpoints and watches</span></summary>
   <div class="debugger-body">
     <p>A breakpoint pauses before its machine instruction executes. Choose a breakpoint, then use <strong>Start debugging</strong>. <strong>Continue</strong> runs to the next selected breakpoint or the end of your code. <strong>Step instruction</strong> executes one machine instruction.</p>
     <section aria-labelledby="debug-breakpoint-heading"><h3 id="debug-breakpoint-heading">Breakpoints</h3>
-    <p id="debug-breakpoint-help">${c ? "This compiler does not supply C source-line mappings. Build or start stepping, then select a real instruction address below." : "Click a numbered assembly line beside the editor, or enter its number here. A line breakpoint uses the first machine instruction emitted for that exact line. Editing the source clears breakpoints."}</p>
-    ${c ? "" : '<form id="debug-line-form" class="debug-form"><label>Assembly line<input id="debug-line" type="number" min="1" step="1" inputmode="numeric" value="1" required></label><button id="debug-add-line" type="submit">Toggle breakpoint</button></form>'}
+    <p id="debug-breakpoint-help">${(lesson.statsReference||lesson.assessmentWorksheet||lesson.typedPortReference) ? "This explicit project uses linked instruction addresses, not source-line mappings. Assemble and link only, then select the actual instruction addresses below." : c ? "This compiler does not supply C source-line mappings. Build or start stepping, then select a real instruction address below." : "Click a numbered assembly line beside the editor, or enter its number here. A line breakpoint uses the first machine instruction emitted for that exact line. Editing the source clears breakpoints."}</p>
+    ${addressOnly ? "" : '<form id="debug-line-form" class="debug-form"><label>Assembly line<input id="debug-line" type="number" min="1" step="1" inputmode="numeric" value="1" required></label><button id="debug-add-line" type="submit">Toggle breakpoint</button></form>'}
     <p id="debug-breakpoint-status" class="debug-note" role="status">No breakpoints selected.</p>
     <ul id="debug-breakpoints" class="debug-chip-list"></ul>
     <details id="debug-disassembly"><summary>Choose an instruction address</summary><p class="debug-note">These are instructions in the current build. Selecting an address toggles a breakpoint. A source line can produce several instructions.</p><div id="debug-instructions" class="debug-instructions">Build or start stepping to inspect the actual instructions.</div></details>

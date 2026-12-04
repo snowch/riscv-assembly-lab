@@ -223,3 +223,15 @@ Full exact current CI, independent integrated review, guarded merge,
 published smoke and #129 final reuse ledger remain mandatory.
 
 The Chapter XIII 7402690662 correction fixes task-first cues and selected-example (never current edited source) serial prediction, canonical optional board setup and exact pinned ELF host inspection. Retain historical trip technical archive separately. Ordinary positive 13.5 scope accepted; equivalent return-address repair objective remains mandatory in 14.3. No replay of archived diagnostic or physical claim.
+
+**Final Chapter XIV scope and completion.** #109 SPEC_READY 7405140779
+and 7406491783 bind the ordinary 14.3 conceptual diagnosis/corrected
+execution and the eleven exact qualified 14.6 typed source/linker/ELF
+pairs. No historical faulty path is replayed as a current exercise; no
+other edited port runs in browser. Own complete editable ports retain
+build/export and separate documented external execution. A source,
+linker, tool artifact or selected runtime change requires new independent
+qualification before widening the browser scope. Keep actual current
+identity, separate reveal, genuine manual rubric, current full exact
+CI (all fail-closed component jobs), independent review/merge and actual
+published smoke. Candidate evidence is not publication or issue closure.

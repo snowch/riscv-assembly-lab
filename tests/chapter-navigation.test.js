@@ -17,14 +17,15 @@ const chapterTen=["two-harts-shared-word","reservation-retry","atomic-add","lock
 const chapterEleven=["privilege-csr","elf-load-stack","ecall-write","exceptions-interrupts","timer-context-switch","sv39-page-walk","guard-page-fault","tlb-sfence","ascii-uppercase"];
 const chapterTwelve=["boot-print","startup-storage","linker-placement","mmio-poll","timer-compare","trap-save-restore","uart-timer-counter"];
 const chapterThirteen=["board-led","rv32-sum","gpio-blink","button-polling","peripheral-call","timer-blink","button-irq","combined-events","multicore-counter"];
+const chapterFourteen=["array-statistics","separate-caller","debug-statistics","decode-trace","performance-explanation","port-statistics"];
 const opening=[
   "hello-world","meet-the-machine","source-to-machine","program-structure",
   "add-inside-processor","focus-on-instructions","write-your-own-program","take-program-outside",
 ];
-test("the canonical course catalogue contains ordered Chapters I–XIII and every still-active legacy lesson",async()=>{
+test("the canonical course catalogue contains ordered Chapters I–XIV and every still-active legacy lesson",async()=>{
   const catalogue=JSON.parse(await read("course/catalog.json"));
   const legacy=await loadPublishedLegacyLessons();
-  assert.deepEqual(catalogue.map(x=>x.id),[...opening,...chapterTwo,...chapterThree,...chapterFour,...chapterFive,...chapterSix,...chapterSeven,...chapterEight,...chapterNine,...chapterTen,...chapterEleven,...chapterTwelve,...chapterThirteen,...legacy.map(x=>x.id)]);
+  assert.deepEqual(catalogue.map(x=>x.id),[...opening,...chapterTwo,...chapterThree,...chapterFour,...chapterFive,...chapterSix,...chapterSeven,...chapterEight,...chapterNine,...chapterTen,...chapterEleven,...chapterTwelve,...chapterThirteen,...chapterFourteen,...legacy.map(x=>x.id)]);
   assert.equal(new Set(catalogue.map(x=>x.id)).size,catalogue.length);
   assert.deepEqual(catalogue.slice(0,8).map(x=>x.unit),opening.map((_,i)=>`1.${i+1}`));
   assert.ok(catalogue.slice(0,8).every(x=>x.module==="chapter-1" && x.moduleTitle==="Chapter 1 — Meet the machine"));
@@ -67,7 +68,10 @@ test("the canonical course catalogue contains ordered Chapters I–XIII and ever
   assert.deepEqual(thirteen.map(x=>x.unit),chapterThirteen.map((_,i)=>`13.${i+1}`));
   assert.ok(thirteen.every(x=>x.module==="chapter-13"&&x.optional===true&&!x.legacy));
   assert.equal(catalogue.filter(x=>x.optional).length,9);
-  assert.ok(catalogue.slice(startThirteen+chapterThirteen.length).every(x=>x.legacy));
+  const startFourteen=startThirteen+chapterThirteen.length,fourteen=catalogue.slice(startFourteen,startFourteen+chapterFourteen.length);
+  assert.deepEqual(fourteen.map(x=>x.unit),chapterFourteen.map((_,i)=>`14.${i+1}`));
+  assert.ok(fourteen.every(x=>x.module==="chapter-14"&&!x.legacy&&!x.optional));
+  assert.ok(catalogue.slice(startFourteen+chapterFourteen.length).every(x=>x.legacy));
   assert.ok(catalogue.every(x=>!retiredLessonIds.has(x.id)));
   const routeDirs=(await readdir(new URL("lessons/",site),{withFileTypes:true})).filter(x=>x.isDirectory()).map(x=>x.name);
   assert.deepEqual(routeDirs.sort(),catalogue.map(x=>x.id).sort());
@@ -104,8 +108,8 @@ test("retired mapped routes are not active pages, aliases or links; technical co
  }
  const catalogue=JSON.parse(await read("course/catalog.json"));
  for(const replacements of [...Object.values(earlyRetiredLessons),...Object.values(chapterEightRetiredLessons),...Object.values(chapterElevenRetiredLessons)]) for(const unit of replacements) assert.ok(catalogue.some(l=>l.unit===unit),unit);
- assert.equal(catalogue.filter(l=>!l.legacy).length,112);
- assert.equal(catalogue.length,140);
+ assert.equal(catalogue.filter(l=>!l.legacy).length,118);
+ assert.equal(catalogue.length,146);
  assert.ok(!catalogue.some(l=>["addition","constants-and-inputs","floating-point-bits"].includes(l.id)));
  assert.ok(catalogue.some(l=>l.id==="add-subtract") && catalogue.some(l=>l.id==="addition-wraps"));
  const files=await readdir(site,{recursive:true,withFileTypes:true});

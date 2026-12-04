@@ -60,7 +60,7 @@ export function mountLoopDecode(root,lesson){
    const element=document.createElement("li");element.dataset.traceKind=row.kind;
    const parts=row.kind==="step"
     ? [["Pause",String(row.pauseId)],["PC / word",addr(row.from)+" · "+row.word],["Prediction",row.prediction||"None recorded"],
-       ["Actual register change",row.change],["Actual next PC",addr(row.to)]]
+       ["Actual register change",row.change],...(row.loadAddress!=null?[["Linked LD effective address (from actual t0)",addr(row.loadAddress)],["Actual loaded t3",row.loaded]]:[]),["Actual next PC",addr(row.to)]]
     : [["Pause",String(row.pauseId)],["Previous → current PC",addr(row.from)+" → "+addr(row.to)],["Unobserved","Intermediate instructions were not captured by Step."]];
    for(const [label,value] of parts){
     const cell=document.createElement("div"),heading=document.createElement("strong");heading.textContent=label;
@@ -70,7 +70,7 @@ export function mountLoopDecode(root,lesson){
    return element;
   }));
   set("loop-trace-count",captured+" captured loop-region step"+(captured===1?"":"s")+(gaps?" · "+gaps+" unobserved interval"+(gaps===1?"":"s"):""));
-  get("loop-after-attempt").hidden=captured===0;
+  get("loop-after-attempt").hidden=captured===0||!lesson.afterAttemptEvidence?.length;
   if(!captured)get("loop-after-attempt").open=false;
  }
  function clear(){
@@ -99,7 +99,7 @@ export function mountLoopDecode(root,lesson){
    const trace=view.lastStep,loopRegion=previous&&loop&&end&&previous.pc>=BigInt(loop.address)&&previous.pc<BigInt(end.address);
    if(loopRegion){
     if(view.pauseId===previous.pauseId+1&&trace?.from!=null&&trace?.to!=null&&BigInt(trace.from)===previous.pc&&BigInt(trace.to)===pc){
-     rows.push({kind:"step",pauseId:view.pauseId,from:previous.pc,to:pc,word:previous.evidence?.word==null?"Unavailable":word(previous.evidence.word),prediction:previous.prediction,change:actualChange(previous.registers,registers)});
+     rows.push({kind:"step",pauseId:view.pauseId,from:previous.pc,to:pc,word:previous.evidence?.word==null?"Unavailable":word(previous.evidence.word),prediction:previous.prediction,...(lesson.assessmentWorksheet&&previous.evidence?.word===0x0002be03n&&previous.registers.t0!=null&&registers.t3!=null?{loadAddress:BigInt(previous.registers.t0),loaded:signed(registers.t3)}:{}),change:actualChange(previous.registers,registers)+(lesson.assessmentWorksheet&&previous.registers.t3!=null&&registers.t3!=null&&previous.registers.t3!==registers.t3?" · t3: "+signed(previous.registers.t3)+" → "+signed(registers.t3):"")});
      captured++;
     }else{
      rows.push({kind:"gap",pauseId:view.pauseId,from:previous.pc,to:pc});gaps++;
@@ -111,13 +111,13 @@ export function mountLoopDecode(root,lesson){
   get("loop-prediction").hidden=false;
   set("loop-decode-status","Actual pause "+view.pauseId+" · "+addr(pc));
   set("loop-linked-current",evidence?.word!=null?"PC "+addr(pc)+" · word "+word(evidence.word)+" · bytes "+evidence.bytes.join(" "):"Linked word unavailable at "+addr(pc));
-  set("loop-registers",readings(registers));
+  set("loop-registers",readings(registers)+(lesson.assessmentWorksheet?" · t3 = "+signed(registers.t3):""));
   const last=rows.at(-1),atResult=end&&pc===BigInt(end.address);
   renderLiveStepSummary({
    current:"Next instruction at PC "+addr(pc)+(evidence?.word!=null?" · word "+word(evidence.word):""),
    inputs:readings(registers),
    last:last?.kind==="step"?"Captured Step at "+addr(last.from):last?.kind==="gap"?"Intermediate instructions unobserved":"",
-   destination:atResult?"Actual result · "+readings(registers):last?.kind==="step"?last.change+" · actual next PC "+addr(last.to):"",
+   destination:atResult?(lesson.assessmentWorksheet?"Actual t2 = "+signed(registers.t2):"Actual result · "+readings(registers)):last?.kind==="step"?last.change+" · actual next PC "+addr(last.to):"",
    interpretation:supported?"Predict from the word, then reveal the decoder.":"This independent decoder is unavailable for the current instruction; actual observations remain available.",
   });
  };

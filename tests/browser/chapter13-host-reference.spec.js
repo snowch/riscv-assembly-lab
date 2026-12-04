@@ -36,7 +36,12 @@ async function firstTask(p,copy){
  await expect(p.locator(".host-brief")).toContainText("Host build only; no browser Run.");
 }
 test("canonical optional XIII journey: all nine genuine host source archives and no Run",async({page:p})=>{
- await p.goto("/");await p.locator("#course-contents > summary").click();await p.locator("#chapter-13 > summary").click();
+ await p.goto("/");
+ const catalogue=await p.evaluate(()=>fetch("./course/catalog.json").then(r=>r.json()));
+ expect(catalogue).toHaveLength(146);
+ expect(catalogue.filter(item=>item.optional===true)).toHaveLength(9);
+ expect(catalogue.filter(item=>item.optional!==true)).toHaveLength(137);
+ await p.locator("#course-contents > summary").click();await p.locator("#chapter-13 > summary").click();
  await p.locator('#chapter-13 a[href="./lessons/board-led/"]').click();
  for(const [i,u] of chapter.units.entries()){
   const selected=hostProjectLesson(u).projectDrafts.explore;
@@ -51,7 +56,7 @@ test("canonical optional XIII journey: all nine genuine host source archives and
   if(i+1<chapter.units.length)await p.getByRole("navigation",{name:"Lesson navigation"}).getByRole("link",{name:/Next lesson/}).click();
  }
  await id(p,"lesson-complete").check();await p.locator(".brand").click();
- await expect(id(p,"course-progress")).toHaveText("131 lessons · 0 marked complete in this browser. Optional Chapter XIII: 9 lessons · 1 marked complete.");
+ await expect(id(p,"course-progress")).toHaveText("137 lessons · 0 marked complete in this browser. Optional Chapter XIII: 9 lessons · 1 marked complete.");
 });
 test("host-only current edit, variant isolation, exact ZIP import/undo and separate checker",async({page:p})=>{
  await route(p);await ready(p);

@@ -1,0 +1,41 @@
+14.2 C starter loads 11028,11028,11030,11038,11040,11048 result -5,7,5 ELF 551b98791f87b62e3c0119ee8add9bf17bcf758bd1b0634065b89ae89e428453
+14.2 C empty loads  result 0,0,0 ELF 055eecd9eb0d808c300f61b8b8a1296707494c76432681daa13af7c1f53c522a
+14.2 C one loads 11030,11030 result 9,9,9 ELF dc2520801a5a524e2ab29c792d5f3444146f5667e11ef293fd44e0faf4d85aad
+14.2 C negative loads 11030,11030,11038,11040 result -11,-2,-22 ELF 195102723f14e39dff68c306ca4199804ea81d45ad22ff7b55ae9eb38f547c0c
+14.2 C positive loads 11030,11030,11038,11040 result 3,12,23 ELF 9fc6a484f21c1eb2512be8e2237558f7281d7080e94869332d78783080c8f327
+14.2 C zeros loads 11030,11030,11038,11040 result 0,0,0 ELF 8865e594a96d31cb6ce405c21aa3acc88a7f88d9b461ff4722f38fcedf9e820d
+14.2 C extrema loads 11030,11030,11038,11040 result -9223372036854775808,9223372036854775807,0 ELF cb2834d1b9c7d53beaa1a89b78c154899915a5683226e09a2e6b65dd5c5312cd
+14.2 C max-wrap loads 11030,11030,11038 result 1,9223372036854775807,-9223372036854775808 ELF 1f39ec0c8c1b2301d0cf6710e878a5f660856ff26b978d996d4610d5689c895a
+14.2 C min-wrap loads 11030,11030,11038 result -9223372036854775808,-1,9223372036854775807 ELF 26c8db9718b6495be48aa63642ac787be30bab61a55be804dcf5fc9cb37ca7c0
+14.2 C alternating loads 11030,11030,11038,11040,11048 result -4,4,0 ELF 1d9d0ed2f3061eb9c2c1faaef2bb55a58c547ba3dbef934a63606b58b6b3a770
+14.2 C 64-ones loads 11030,11030,11038,11040,11048,11050,11058,11060,11068,11070,11078,11080,11088,11090,11098,110a0,110a8,110b0,110b8,110c0,110c8,110d0,110d8,110e0,110e8,110f0,110f8,11100,11108,11110,11118,11120,11128,11130,11138,11140,11148,11150,11158,11160,11168,11170,11178,11180,11188,11190,11198,111a0,111a8,111b0,111b8,111c0,111c8,111d0,111d8,111e0,111e8,111f0,111f8,11200,11208,11210,11218,11220,11228 result 1,1,64 ELF 2fb04eb5f772b4081fd00f164a8bff7df8fa249962f3302c55b35af1f3848ba5
+✔ 14.2 actual separate objects, each C caller contract and exact result bytes (35625.086458ms)
+14.2 ABI starter count 5 loads 6 sp 13fe0 ELF 4211a00d7ea9a735fe4466feee6b1024eeb4e1d69eb244270b1848842d12633f
+14.2 ABI empty count 0 loads 0 sp 13fe0 ELF ab6d03d9dcef4f868eed78a8438c8237db2614ffceea012fcae81cfad38b00cb
+14.2 ABI one count 1 loads 2 sp 13fe0 ELF dd3118db4980a58646c20a801136df5f9570fe60a6b6292de85e506634fd9b7e
+14.2 ABI negative count 3 loads 4 sp 13fe0 ELF 324b293399cd7a27c596c72b12062bb346e1f144bd747f6361f2d8f610f36b0f
+14.2 ABI positive count 3 loads 4 sp 13fe0 ELF ad01c2307fa165e27e42f2f8c743d57845501e59411daa465057287959251fe0
+14.2 ABI zeros count 3 loads 4 sp 13fe0 ELF 17a7aa9be034078bdf00663dffcb77b13033aadc766cb53b49b341673667bdc2
+14.2 ABI extrema count 3 loads 4 sp 13fe0 ELF 45bed63b8ed3f2035d24a383cb2676ee0beb2a93c2be9557064cb140956f6dd5
+14.2 ABI max-wrap count 2 loads 3 sp 13fe0 ELF 1eba4abcf8aa56930ac045e7d6bbf4b2d9f6bf4807333ae736b1d8d713d0786d
+14.2 ABI min-wrap count 2 loads 3 sp 13fe0 ELF 63d9fc7ba617048008407695db8886f7e698a951936b38c5f4e04213319101d3
+14.2 ABI alternating count 4 loads 5 sp 13fe0 ELF 1bfca2e488a662846e7cc0f7ff902e0a6cddf87cbc5bbe3eaf590cb1e30a4d4d
+14.2 ABI 64-ones count 64 loads 65 sp 13fe0 ELF 9ac86816b6e73572309dec20d397bd94109d2bd68fd14919df2e46f9831d5dc8
+✔ 14.2 explicit ABI callers preserve all s registers, SP, RA and both guard regions (28522.432521ms)
+✔ 14.2 actual unresolved/blank and unsigned wrong solution fail; repaired complete files pass (5345.548177ms)
+14.4/5 actual starter linked 10010 A 11000 count 15 addresses 11000,11008,11010 sum 7,5,10 remaining 2,1,0 branches TTN
+14.4/5 actual zero linked 10010 A 11000 count 15 addresses 11000,11008,11010 sum 0,1,0 remaining 2,1,0 branches TTN
+14.4/5 actual negative linked 10010 A 11000 count 15 addresses 11000,11008,11010 sum -3,-7,-12 remaining 2,1,0 branches TTN
+14.4/5 actual positive linked 10010 A 11000 count 15 addresses 11000,11008,11010 sum 10,30,60 remaining 2,1,0 branches TTN
+14.4/5 actual one linked 10010 A 11000 count 5 addresses 11000 sum -7 remaining 0 branches N
+14.4/5 actual four linked 10010 A 11000 count 20 addresses 11000,11008,11010,11018 sum -2,3,0,4 remaining 3,2,1,0 branches TTTN
+14.4/5 actual destination linked 10010 A 11000 count 15 addresses 11000,11008,11010 sum 0,0,0 remaining 2,1,0 branches TTN
+✔ 14.4/5 real linked words, field arithmetic, exact per-iteration CPU states and fresh trace lengths (17647.440342ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 87353.065858

@@ -1,0 +1,161 @@
+{
+  "id": "decode-trace",
+  "module": "chapter-14",
+  "title": "Decode actual instructions and trace state",
+  "summary": "Use actual linked instruction state, not a multiple-choice decoder.",
+  "before": [
+    "The source produces an actual instruction stream. Distinguish pseudo aliases from machine instructions, branch decision from conceptual datapath.",
+    "Identify the actual linked PC and LD, ADD and branch bytes; extract opcode, registers and immediate fields and reencode."
+  ],
+  "experiment": {
+    "task": "Decode the three actual linked words yourself before opening the separate reference answer. Step the ordinary LD/ADD/advance/decrement/branch sequence, recording actual sum, remaining count, pointer and next PC/branch selection. For fresh cases edit values only in your own source, retaining the exact three-element count, and compare actual linked .text and new result. The separately authored bounded ADD destination variant is a distinct reference exercise; no arbitrary branch targets or instruction-byte edits.",
+    "hint": "Use the actual linked machine field words and signed offset, not assembler pseudo aliases or conceptual datapath. Starter words and expected trace are separate reveal-only reference answers."
+  },
+  "projects": {
+    "starter": {
+      "folder": "decode-trace",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false
+    },
+    "zero": {
+      "folder": "decode-trace-zero",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false
+    },
+    "negative": {
+      "folder": "decode-trace-negative",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false
+    },
+    "positive": {
+      "folder": "decode-trace-positive",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false
+    },
+    "destination": {
+      "folder": "decode-trace-destination",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s"
+      ],
+      "exportFiles": [
+        "lesson.s"
+      ],
+      "revealOnly": false,
+      "purpose": "Exact separately authored ordinary ADD destination variant; no arbitrary instruction bytes or branch target modifications."
+    }
+  },
+  "referenceReveal": {
+    "LD": "0x0002be03",
+    "ADD": "0x01c383b3",
+    "BNE": "0xfe0318e3",
+    "starterSums": [
+      7,
+      5,
+      10
+    ],
+    "starterRemaining": [
+      2,
+      1,
+      0
+    ],
+    "starterBranches": [
+      "taken",
+      "taken",
+      "not taken"
+    ],
+    "branchOffset": -16
+  },
+  "observe": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "result": "t2",
+  "kind": "program",
+  "language": "asm",
+  "foldSource": false,
+  "rubric": [
+    "decode/reencode actual fields",
+    "real PCs and branch choices",
+    "actual register and data evidence",
+    "fresh edit explanation"
+  ],
+  "integrationGate": "BLOCKED for publication until current full exact-head CI and independent integrated review/merge; ordinary linked-address worksheet and current actual Step trace integrated.",
+  "firstRun": "Read the complete program; predict the result. Build current source and use actual linked LD, ADD and branch words, then Step the ordinary loop and record current PC/registers.",
+  "worksheet": {
+    "currentOnly": true,
+    "referenceRevealOnly": true,
+    "expectedSeparate": true,
+    "decodeRows": [
+      "LD: actual linked PC, four bytes, word; opcode, rd, rs1, funct3, signed immediate; re-encode and compare current linked word.",
+      "ADD: actual linked PC, four bytes, word; opcode, rd, rs1, rs2, funct3, funct7; re-encode and compare.",
+      "Branch: actual linked PC, four bytes, word; opcode, rs1, rs2, funct3, signed branch byte offset and target; re-encode and compare."
+    ],
+    "traceColumns": [
+      "Iteration",
+      "Actual LD PC/address and loaded t3",
+      "Actual sum t2",
+      "Actual remaining t1",
+      "Actual pointer t0 after increment",
+      "Actual branch PC and next PC"
+    ],
+    "identity": "Only current source, actual linked artifact and actual run/step evidence. Separate architectural trace from conceptual datapath; no measured timing or synthetic state.",
+    "freshCases": [
+      {
+        "project": "zero",
+        "input": [
+          0,
+          1,
+          -1
+        ],
+        "expectedSum": 0
+      },
+      {
+        "project": "negative",
+        "input": [
+          -3,
+          -4,
+          -5
+        ],
+        "expectedSum": -12
+      },
+      {
+        "project": "positive",
+        "input": [
+          10,
+          20,
+          30
+        ],
+        "expectedSum": 60
+      }
+    ],
+    "boundedDestinationReference": "destination; separate exact ordinary activity, not the worked decode answer; compare its actual linked word and literal current result only."
+  }
+}

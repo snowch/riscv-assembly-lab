@@ -4,8 +4,8 @@ import {liveStepSummaryMarkup} from "../site/course/live-step-summary.js";
 export function loopTraceLiveMarkup(){
  return liveStepSummaryMarkup("encoding").replace("</section>",'<a href="#loop-actual-trace">Actual trace</a></section>');
 }
-export function loopDecodeMarkup(lesson){
- return `<section id="number-observation" class="number-observation loop-decode-observation" tabindex="-1" aria-labelledby="loop-decode-heading">
+export function loopDecodeMarkup(lesson,insideProject=false){
+ return `<section id="${insideProject?"assessment-loop-observation":"number-observation"}" class="number-observation loop-decode-observation" tabindex="-1" aria-labelledby="loop-decode-heading">
   <h2 id="loop-decode-heading">Independently decode and trace</h2>
   <p id="loop-decode-status" role="status">Start debugging at loop to capture real linked instructions.</p>
   <section id="loop-prediction" hidden aria-labelledby="loop-prediction-heading">

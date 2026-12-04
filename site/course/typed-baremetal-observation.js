@@ -1,6 +1,7 @@
 // Copyright © 2026 Christopher Snow
 // Rendering of the selected ordinary typed project observations only.
 // No runtime reads, device probes or synthesized results.
+import {portMarkup,mountPort} from "./port-statistics-observation.js";
 import {projectReferenceMarkup} from "./project-reference.js";
 import {renderLiveStepSummary} from "./live-step-summary.js";
 import {escape} from "./html.js";
@@ -12,7 +13,7 @@ const decimal=v=>v==null?"unavailable":BigInt(v).toString();
 const short=v=>v==null?"unavailable":"0x"+BigInt.asUintN(64,BigInt(v)).toString(16);
 const cmp=a=>a?.error===0&&a.value!=null?hex(a.value):"unavailable";
 const named=(view,id)=>view.build?.symbols?.find(s=>s.name===id)?.address;
-export const typedBaremetalObservation=l=>Boolean(l.typedStorageReference||l.typedTimerReference||l.typedTimerInterruptReference);
+export const typedBaremetalObservation=l=>Boolean(l.typedStorageReference||l.typedTimerReference||l.typedTimerInterruptReference||l.typedPortReference);
 const mode=l=>l.typedStorageReference?["storageIdentity","storageObservation"]:l.typedTimerReference?["typedTimerIdentity","timerObservation"]:["timerInterruptIdentity","timerInterruptObservation"];
 export function currentTypedBaremetal(view,lesson){
  if(view.context.id!==lesson.id||!typedBaremetalObservation(lesson)||view.stale||view.build?.project?.hartCount!==1||["Error","Stopped"].includes(view.badge))return null;
@@ -24,12 +25,14 @@ export function currentTypedBaremetal(view,lesson){
  return finished?{a:p,phase:"park",park,...(lesson.id==="uart-timer-counter"?{checkpoint:a}:{})}:null;
 }
 export function typedBaremetalMarkup(lesson){
+ if(lesson.typedPortReference)return portMarkup(lesson);
  const frame=lesson.typedTimerInterruptReference&&lesson.conceptualFrame;
  const counter=lesson.id==="uart-timer-counter"&&lesson.counterConcept;
  const conceptual=frame?'<section id="typed-trap-concept" aria-labelledby="typed-trap-concept-heading"><h3 id="typed-trap-concept-heading">'+escape(frame.title)+'</h3><dl class="typed-trap-frame">'+frame.slots.map(([offset,reg])=>'<div><dt><code>'+escape(offset)+'</code></dt><dd><code>'+escape(reg)+'</code></dd></div>').join("")+'</dl><p>'+escape(frame.return)+'</p><p>'+escape(frame.explanation)+'</p></section>':counter?'<section id="typed-counter-concept" aria-labelledby="typed-counter-concept-heading"><h3 id="typed-counter-concept-heading">'+escape(counter.title)+'</h3><p>'+escape(counter.handler)+'</p><p>'+escape(counter.main)+'</p><p>'+escape(counter.omission)+'</p></section>':"";
  return projectReferenceMarkup(lesson,'<section id="typed-current-observation" aria-label="Actual current ordinary observation"><p id="typed-current-result" hidden></p><pre id="typed-current-uart" aria-label="Actual UART text" hidden></pre><details id="typed-current-details" hidden><summary>Detailed actual current observations</summary><ul id="typed-current-rows"></ul><p id="typed-current-identity"></p></details><p>Only the visible supported ordinary parameters qualify for Run. Other source/linker edits may be assembled, linked and exported, but are not executed under this reference. Browser entry is direct ELF entry; no physical time or reset-ROM claim. See the <a href="https://github.com/snowch/riscv-assembly-lab/pull/113">separate historical external QEMU record</a>.</p></section>'+conceptual);
 }
 export function mountTypedBaremetal(root,lesson){
+ if(lesson.typedPortReference)return mountPort(root,lesson);
  const $=id=>root.querySelector("#"+id),set=(id,v="")=>$(id).textContent=v;
  const link=document.querySelector('#chapter-live-step a[href="#number-observation"]');
  if(link){link.href="#typed-current-details";link.textContent="Detailed current observations";link.addEventListener("click",()=>{if(!$("typed-current-details").hidden)$("typed-current-details").open=true;});}

@@ -1,3 +1,4 @@
+import {typedPortScope} from "./port-typed-scope.js";
 import {typedBaremetalObservation} from "./typed-baremetal-observation.js";
 import { trapPlan } from "./trap-reference.js";
 import { callStackStartLine, callStackMissingSave } from "./call-stack-observation.js";
@@ -86,7 +87,7 @@ export function createWorkbench(
   const independentEditorStates = new Map();
   const attemptKey = `riscv-assembly-lab:${initialContext.id}:attempted:v1`;
   let independentAttempted = false, asciiRunRevision=0;
-  const xiObserved=()=>Boolean(lesson.asciiReference||lesson.elfStackReference||lesson.ecallWriteReference||lesson.processReference);
+  const xiObserved=()=>Boolean(lesson.statsReference||lesson.asciiReference||lesson.elfStackReference||lesson.ecallWriteReference||lesson.processReference);
   const xiReveal=()=>xiObserved()||lesson.positiveXiReference;
   if (initialContext.id === independentProgramId || initialContext.chapterFourMemory && initialContext.id === "array-string-library" || initialContext.projectAttemptGatedReference) {
     try { independentAttempted = localStorage.getItem(attemptKey) === "1"; } catch {}
@@ -605,7 +606,7 @@ export function createWorkbench(
     if(hostOnly()){sizeEditor();$("host-source-status").textContent="Current editable source · download these files and build on your computer. Recorded evidence is historical.";return;}
     const program = makeProgram(source.value, lesson, fixture());
     const bareMetal = lesson.target === "bare-metal";
-    $("download-elf").hidden = !bareMetal && !explicitOptions() && !lesson.elfStackReference && !lesson.ecallWriteReference && !lesson.processReference && !["source-to-machine", focusLessonId].includes(lesson.id);
+    $("download-elf").hidden = !bareMetal && !explicitOptions() && !lesson.statsReference && !lesson.elfStackReference && !lesson.ecallWriteReference && !lesson.processReference && !["source-to-machine", focusLessonId].includes(lesson.id);
     const outputLabel = bareMetal ? "UART output" : "Program output";
     $("program-output-label").textContent = outputLabel;
     $("console").setAttribute("aria-label", outputLabel);
@@ -682,7 +683,9 @@ export function createWorkbench(
     }
     const typedBare=explicitOptions()&&projectTarget(readOptions())==="bare-metal";
     const singleReservation=lesson.singleReservationReference&&activity==="single";
-    const executionUnavailable=typedBare&&(readOptions().hartCount===2?(!lesson.hartPairReference||singleReservation):!singleReservation&&!lesson.staticFenceReference&&!typedBaremetalObservation(lesson)&&(lesson.id!=="boot-print"||!lesson.baremetalReference));
+    const portScope=lesson.typedPortReference?typedPortScope(projectSnapshot()):null;
+    if(lesson.typedPortReference)$("port-run-availability").textContent=portScope?"Qualified current "+portScope.id+" pair · Run available.":"Current draft: build/export-only. Run requires an exact qualified pair.";
+    const executionUnavailable=(lesson.typedPortReference&&!portScope)||typedBare&&(readOptions().hartCount===2?(!lesson.hartPairReference||singleReservation):!singleReservation&&!lesson.staticFenceReference&&!typedBaremetalObservation(lesson)&&(lesson.id!=="boot-print"||!lesson.baremetalReference));
     $("run").disabled = busy || batch || executionUnavailable;
     $("debug").disabled = isHelloOutput() || busy || batch || executionUnavailable;
     debuggerPanel.setBusy({ busy, paused, batch });
@@ -1199,6 +1202,7 @@ export function createWorkbench(
       const atResult=Boolean(target&&BigInt(event.pc)===BigInt(target.address)&&(!event.state.pairObservation||event.state.pairObservation.selectedHart===0));
       if(atResult)resultReached=true;
       if(isProjectReference()||lesson.performanceTrace)recordProjectAttempt(event);
+      if(lesson.statsReference&&event.state.statsOutput?.runRevision===asciiRunRevision&&event.state.statsOutput.pauseId===event.pauseId)recordProjectAttempt(event);
       if(lesson.asciiReference&&event.state.asciiOutput?.runRevision===asciiRunRevision&&event.state.asciiOutput.pauseId===event.pauseId)recordProjectAttempt(event);
       if (event.complete) debugFinalState = event.state;
       showState(event.state, event.when);
@@ -1619,7 +1623,7 @@ export function createWorkbench(
     updateRestoreLabel();
     saveDraft();
     completeSource();
-    if(lesson.callStackReference)controls();
+    if(lesson.callStackReference||lesson.typedPortReference)controls();
     if ($("prediction-feedback"))
       $("prediction-feedback").textContent =
         "Run the edited code to check a fresh prediction.";
@@ -1884,6 +1888,7 @@ export function createWorkbench(
     updateRestoreLabel();
     saveDraft();
     completeSource();
+    if(lesson.typedPortReference)controls();
   }
   $("restore").addEventListener("click",restoreSource);
   if (curriculum && lesson.challenge) {

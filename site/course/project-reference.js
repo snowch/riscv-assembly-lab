@@ -44,7 +44,7 @@ const elfType=t=>({ET_REL:"ET_REL (relocatable object)",1:"ET_REL (relocatable o
 const binding=b=>({0:"local",1:"global",2:"weak"}[b]??"binding "+b);
 const sectionType=t=>({1:"PROGBITS",8:"NOBITS"}[t]??"type "+t);
 const namedSections=sections=>sections.filter(s=>s.name&&(BigInt(s.flags)&2n)!==0n);
-const relevantRelocation=(r,cfg)=>r.typeName.startsWith("R_RISCV_CALL")||(cfg.artifactFocus==="pcrel"&&r.typeName.startsWith("R_RISCV_PCREL_"))||(cfg.artifactFocus==="relax"&&r.typeName==="R_RISCV_RELAX");
+const relevantRelocation=(r,cfg)=>r.typeName?.startsWith("R_RISCV_CALL")||(cfg.artifactFocus==="pcrel"&&r.typeName?.startsWith("R_RISCV_PCREL_"))||(cfg.artifactFocus==="relax"&&r.typeName==="R_RISCV_RELAX");
 const namedSymbols=(object,cfg)=>{
  const referenced=new Set(object.relocations.filter(r=>relevantRelocation(r,cfg)).map(r=>r.symbol.name).filter(Boolean));
  return object.symbols.filter(s=>s.name&&s.type!==3&&s.type!==4&&(!/^(?:\$|\.L)/.test(s.name)||referenced.has(s.name))).sort((a,b)=>Number(referenced.has(b.name))-Number(referenced.has(a.name))||Number(b.binding!==0)-Number(a.binding!==0));

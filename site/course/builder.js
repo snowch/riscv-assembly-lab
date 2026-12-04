@@ -8,6 +8,7 @@ import { linkedProcess } from "./process-observation.js";
 import { linkedEcallWrite } from "./ecall-write-observation.js";
 import { linkedElfStack } from "./elf-stack-observation.js";
 import { linkedAsciiOutput } from "./ascii-output.js";
+import { linkedStatsOutput } from "./array-statistics-observation.js";
 import { linkedDataWindows } from "./named-data-window.js";
 import { independentProgramId } from "./independent-program.js";
 export async function buildLesson(
@@ -60,11 +61,13 @@ export async function buildLesson(
   }
   const segments=readSegments(built.elf);
   const asciiOutputBinding=linkedAsciiOutput(lesson,elf,segments);
+  const statsOutputBinding=linkedStatsOutput(lesson,elf,segments);
   const elfStackBinding=linkedElfStack(lesson,elf,segments);
   const ecallWriteBinding=linkedEcallWrite(lesson,elf);
   const processBinding=linkedProcess(lesson,elf);
   return {
     ...(asciiOutputBinding?{asciiOutputBinding}:{}),
+    ...(statsOutputBinding?{statsOutputBinding}:{}),
     ...(elfStackBinding?{elfStackBinding}:{}),
     ...(ecallWriteBinding?{ecallWriteBinding}:{}),
     ...(processBinding?{processBinding}:{}),

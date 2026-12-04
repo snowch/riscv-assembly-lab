@@ -12,6 +12,7 @@ let singleReservationIdentity=null,staticFenceIdentity=null,typedBootIdentity=nu
 let typedTimerIdentity=null,typedTimerCheckpoint=null;
 let timerInterruptIdentity=null,timerInterruptCheckpoint=null,timerInterruptTrace=null;
 let storageIdentity=null,storageCheckpoint=null,storageTrace=null;
+let portIdentity=null,portCheckpoint=null,portTrace=null;
 let pair = null, pairIdentity = null, selectedHart = 0, pairTurn = 0,
   pairSteps = 0, pairEvents = [], pairEventsTruncated = false, pairPastResult = false, pairSkipBreak = null;
 const send = (type, data = {}) => postMessage({ type, ...data,
@@ -192,6 +193,67 @@ function storageParkObservation(pc){
   return {...storageIdentity,phase:"park",pc,checkpointPauseId:storageCheckpoint.pauseId,checkpointPC:storageCheckpoint.pc,
     ...(storageUart()?{observedBytes:outputBytes,supported:uartTextSupported}: {})};
 }
+// Exact, ordinary 14.6 port: internal linked boundary observations only.
+// Input loads are actual instruction steps at the two validated linked PCs.
+const portSaved=[8,9,18,19,20,21,22,23,24,25,26,27];
+function portRegisters(){
+ return {sp:text(vm.read_register(2)),ra:text(vm.read_register(1)),saved:portSaved.map(i=>text(vm.read_register(i)))};
+}
+function portInternalBreakpoints(){
+ if(!portIdentity||portTrace.returned)return [];
+ const s=built.portScope;
+ return [...(!portTrace.entry?[s.stats]:[]),s.returnPC,...s.loads.map(l=>l.pc)].map(BigInt);
+}
+function portArrival(){
+ if(!portIdentity)return;
+ const s=built.portScope,t=portTrace,pc=vm.read_pc();
+ if(pc===BigInt(s.stats)&&!t.entry){
+   const a0=vm.read_register(10),a1=vm.read_register(11),a2=vm.read_register(12);
+   if(a0!==(s.count?BigInt(s.values):0n)||a1!==BigInt(s.count)||a2!==BigInt(s.windows.out.address)||
+      vm.read_register(2)!==BigInt(s.stackTop)||vm.read_register(1)!==BigInt(s.returnPC))
+     throw Error("Current ordinary port call did not match its linked input and stack contract.");
+   t.entry={pc:text(pc),a0:text(a0),a1:text(a1),a2:text(a2),...portRegisters()};
+ }
+ if(pc===BigInt(s.returnPC)&&t.entry&&!t.returned){
+   t.returned={pc:text(pc),...portRegisters()};
+ }
+ if(!t.returned&&!t.pending){
+   const load=s.loads.find(l=>BigInt(l.pc)===pc);
+   if(load){
+     const address=vm.read_register(10);
+     if(!t.entry||s.count===0||address<BigInt(s.values)||address+8n>BigInt(s.end)||address%8n!==0n||t.reads.length>=s.count+1)
+       throw Error("Current ordinary port input-load contract unavailable.");
+     t.pending={pc,address,rd:load.rd};
+   }
+ }
+}
+function portAfterStep(){
+ if(!portIdentity)return;
+ const t=portTrace,p=t.pending;
+ if(p){
+  if(vm.read_pc()!==p.pc+4n)throw Error("Current ordinary port load transition unavailable.");
+  t.reads.push({pc:text(p.pc),address:text(p.address),value:text(vm.read_register(p.rd))});t.pending=null;
+ }
+ portArrival();
+}
+function portResult(registers){
+ const s=built.portScope,t=portTrace;
+ const expected=s.count?s.count+1:0,distinct=new Set(t.reads.map(r=>r.address));
+ if(!t.entry||!t.returned||t.reads.length!==expected||distinct.size!==s.count)
+   throw Error("Current ordinary port ABI/load evidence incomplete; no result claim.");
+ const windows={};
+ for(const [name,binding] of Object.entries(s.windows)){
+  const bytes=inspection.observedBytes(vm,BigInt(binding.address),binding.length);
+  if(bytes.length===binding.length&&bytes.every(v=>Number.isInteger(v)&&v>=0&&v<=255))windows[name]={address:text(binding.address),bytes};
+ }
+ return {case:s.id,count:s.count,entry:t.entry,returned:t.returned,reads:t.reads.slice(),windows,
+   s0:registers.s0,s1:registers.s1,s2:registers.s2,sp:registers.sp,uartBytes:t.uartBytes.slice()};
+}
+function portParkObservation(pc){
+ if(!portCheckpoint)return null;
+ return {...portIdentity,phase:"park",pc,checkpointPauseId:portCheckpoint.pauseId,checkpointPC:portCheckpoint.pc,
+   uartBytes:portTrace.uartBytes.slice()};
+}
 function finishPark() {
   if(typedTimerIdentity&&built.timerScope&&vm.read_pc()===BigInt(built.timerScope.park)){
     const pc=text(vm.read_pc());
@@ -213,7 +275,7 @@ function finishPark() {
   }
   // #108 12.1 explicit project: the final emitted UART byte can be pending
   // at park. Tick only at that actual boundary, bounded; no OS exit claim.
-  if (built.buildOptions && (lesson.id === "boot-print"||irqCounter||storageUart())) {
+  if (built.buildOptions && (lesson.id === "boot-print"||irqCounter||storageUart()||portIdentity)) {
     const arrivalPC = vm.read_pc();
     // The authored 12.1 park is exactly the visible WFI/self-loop. Do not
     // continue running arbitrary edited code beyond a declared park label.
@@ -232,6 +294,7 @@ function finishPark() {
       throw new Error("Execution did not remain in the visible park loop.");
     send("park", { arrivalPC: text(arrivalPC), afterPC: text(afterPC), drainCycles, ...(typedBootIdentity?{bootObservation:{...typedBootIdentity,entryPC:typedBootEntry,observedBytes:outputBytes,supported:uartTextSupported}}:{}),
       ...(storageUart()?{storageObservation:storageParkObservation(text(arrivalPC))}:{}),
+      ...(portIdentity?{portObservation:portParkObservation(text(arrivalPC))}:{}),
       ...(irqCounter?{timerInterruptObservation:irqParkObservation(text(arrivalPC),{observedBytes:outputBytes,supported:uartTextSupported,
         boundedParkHandlerObserved:extraHandler,observationCycles:drainCycles,
         ...(built.timerInterruptScope.count>0?{postDisarmHandlerObserved:extraHandler}:{})})}:{}) });
@@ -242,10 +305,11 @@ function consume() {
   // The approved 12.1 text path counts the actual nonzero bytes returned
   // by the runtime, not a re-encoding of display text. NUL is the API's
   // empty sentinel; this is deliberately not a general raw-byte recorder.
-  if (built.buildOptions && (lesson.id === "boot-print"||timerInterruptIdentity&&built.timerInterruptScope.kind==="counter"||storageUart())) {
+  if (built.buildOptions && (lesson.id === "boot-print"||timerInterruptIdentity&&built.timerInterruptScope.kind==="counter"||storageUart()||portIdentity)) {
     const bytes = drainBytes();
     if (!bytes.length) return;
     outputBytes += bytes.length;
+    if(portIdentity)portTrace.uartBytes.push(...bytes);
     if (outputBytes > 65536) throw new Error("Stopped at the 64 KiB console output limit.");
     uartTextSupported = uartTextSupported && bytes.every(qualifiedUartText);
     const chunk = Array.from(bytes, b => qualifiedUartText(b) ? String.fromCharCode(b)
@@ -434,6 +498,7 @@ function pairTick(){
   }
   schedule();
 }
+let statsOutputSampler=null,statsIdentity=null;
 let asciiRunRevision=null,asciiOutputSampler=null,elfStackSampler=null,elfStackIdentity=null,ecallWriteSampler=null,ecallWriteIdentity=null,processSampler=null,processIdentity=null;
 function snapshot(when, trace = null) {
   if(pair){pairSnapshot(when,trace);return;}
@@ -441,14 +506,15 @@ function snapshot(when, trace = null) {
     lesson.registerNames.map((name, i) => [name, text(vm.read_register(i))]),
   );
   if (initialSp === null) initialSp = registers.sp;
-  const detail = (staticFenceIdentity||typedBootIdentity||typedTimerIdentity||timerInterruptIdentity||storageIdentity)?{stack:{address:text(vm.read_register(2)),bytes:[]},watches:[]}:inspection.inspectionState(vm, built, watches);
+  const detail = (staticFenceIdentity||typedBootIdentity||typedTimerIdentity||timerInterruptIdentity||storageIdentity||portIdentity)?{stack:{address:text(vm.read_register(2)),bytes:[]},watches:[]}:inspection.inspectionState(vm, built, watches);
   const processObservation=processSampler?.({lesson,binding:built.processBinding,registers,pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,identity:processIdentity});
   const ecallWrite=ecallWriteSampler?.({lesson,binding:built.ecallWriteBinding,registers,pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,identity:ecallWriteIdentity,trace});
   const elfStack=elfStackSampler?.({lesson,binding:built.elfStackBinding,registers,entry:{pc:initialPc,sp:initialSp},pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,identity:elfStackIdentity,observe:(address,count)=>inspection.observedBytes(vm,address,count)});
   const asciiOutput=asciiOutputSampler?.({lesson,binding:built.asciiOutputBinding,registers,pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,observe:(address,count)=>inspection.observedBytes(vm,address,count)});
+  const statsOutput=statsOutputSampler?.({lesson,binding:built.statsOutputBinding,identity:statsIdentity,pc:vm.read_pc(),runRevision:asciiRunRevision,pauseId,observe:(address,count)=>inspection.observedBytes(vm,address,count)});
   const address =
     lesson.memory === "stack" ? vm.read_register(2) : BigInt(built.data);
-  const bytes = (staticFenceIdentity||typedBootIdentity||typedTimerIdentity||timerInterruptIdentity||storageIdentity)?[]:
+  const bytes = (staticFenceIdentity||typedBootIdentity||typedTimerIdentity||timerInterruptIdentity||storageIdentity||portIdentity)?[]:
     lesson.memory === "stack"
       ? detail.stack.bytes
       : inspection.observedBytes(vm, address);
@@ -504,6 +570,12 @@ function snapshot(when, trace = null) {
       storageCheckpoint={pauseId,pc};
     }
   }
+  let portObservation=null;
+  if(portIdentity){
+    const atResult=BigInt(pc)===BigInt(built.portScope.result);
+    portObservation={...portIdentity,phase:"pause",pauseId,pc,atResult};
+    if(atResult){Object.assign(portObservation,portResult(registers));portCheckpoint={pauseId,pc};}
+  }
   const bootObservation=typedBootIdentity?{...typedBootIdentity,entryPC:typedBootEntry,pauseId,pc,observedBytes:outputBytes,supported:uartTextSupported}:null;
   const staticFence=staticFenceIdentity&&built.staticFence?{
     ...staticFenceIdentity,pauseId,pc,atResult:BigInt(pc)===BigInt(built.staticFence.result),
@@ -517,6 +589,7 @@ function snapshot(when, trace = null) {
       ...(lesson.id === "program-structure" && Number.isSafeInteger(built.messageAddress) && Number.isSafeInteger(built.messageLength) && built.messageLength >= 0 ? { message: { address: text(built.messageAddress), length: built.messageLength, bytes: inspection.observedBytes(vm, BigInt(built.messageAddress), Math.min(built.messageLength, 64)) } } : {}),
       ...detail,
       ...(asciiOutput?{asciiOutput}:{}),
+      ...(statsOutput?{statsOutput}:{}),
       ...(elfStack?{elfStack}:{}),
       ...(ecallWrite?{ecallWrite}:{}),
       ...(processObservation?{processObservation}:{}),
@@ -527,6 +600,7 @@ function snapshot(when, trace = null) {
       ...(timerObservation?{timerObservation}:{}),
       ...(timerInterruptObservation?{timerInterruptObservation}:{}),
       ...(storageObservation?{storageObservation}:{}),
+      ...(portObservation?{portObservation}:{}),
     },
     pc,
     pauseId,
@@ -563,9 +637,9 @@ function step() {
     // Capture the service number before executing a real ecall. The return
     // observation must not infer the requested service from post-call registers.
     const syscall = /\becall\b/i.test(instruction) ? text(vm.read_register(17)) : null;
-    storageUartArrival();
+    storageUartArrival();portArrival();
     vm.run_cycles(1);
-    storageUartAfterStep();
+    storageUartAfterStep();portAfterStep();
     irqAfterExecution();
     // A user ecall enters xv6. Returning to user text or completing exit can
     // take several chunks; neither is an execution fault or a new user step.
@@ -673,7 +747,9 @@ function tick() {
       const park = BigInt(built.park);
       const breakpoints = mode === "continue" ? selectedBreakpoints : [];
       let found;
-      if(storageUart()&&storageTrace.pending){
+      if(portIdentity&&portTrace.pending){
+        vm.run_cycles(1);portAfterStep();found=breakpoints.includes(vm.read_pc())||vm.read_pc()===park;
+      }else if(storageUart()&&storageTrace.pending){
         vm.run_cycles(1);storageUartAfterStep();
         found=breakpoints.includes(vm.read_pc())||vm.read_pc()===park;
       }else if(timerInterruptIdentity&&timerInterruptTrace.pendingReturn){
@@ -682,8 +758,8 @@ function tick() {
         vm.run_cycles(1);
         found=breakpoints.includes(vm.read_pc())||vm.read_pc()===park;
       }else{
-        found=vm.run_until_breakpoints(new BigUint64Array([park,...breakpoints,...irqInternalBreakpoints(),...storageUartPoints()]),100000);
-        storageUartArrival();
+        found=vm.run_until_breakpoints(new BigUint64Array([park,...breakpoints,...irqInternalBreakpoints(),...storageUartPoints(),...portInternalBreakpoints()]),100000);
+        storageUartArrival();portArrival();
       }
       irqAfterExecution();
       consume();
@@ -695,7 +771,7 @@ function tick() {
         if(staticFenceIdentity||storageHeld())paused("At linked inspect_result; Stop to end the held checkpoint.");else finishPark();
         return;
       }
-      if (found&&(!timerInterruptIdentity&&!storageUart()||breakpoints.includes(vm.read_pc()))) {
+      if (found&&(!timerInterruptIdentity&&!storageUart()&&!portIdentity||breakpoints.includes(vm.read_pc()))) {
         paused("Breakpoint reached, before this instruction");
         return;
       }
@@ -776,6 +852,22 @@ async function publishBuild(data) {
   storageIdentity=lesson.typedStorageReference===true&&["startup-storage","linker-placement","mmio-poll"].includes(lesson.id)&&built.storageScope&&projectMode(data)==="run"
     ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
   storageCheckpoint=null;storageTrace=storageIdentity?{entry:null,pending:null,events:[],truncated:false}:null;
+  portIdentity=lesson.id==="port-statistics"&&lesson.typedPortReference===true&&built.portScope&&projectMode(data)==="run"
+    ?{runId:crypto.randomUUID(),elfSHA256:await sha256(built.elf),projectSHA256:await sha256(new TextEncoder().encode(JSON.stringify(projectModule.validateProject(data.project)))),projectOperation}:null;
+  portCheckpoint=null;portTrace=portIdentity?{entry:null,returned:null,pending:null,reads:[],uartBytes:[]}:null;
+  if(statsOutputSampler){
+    asciiRunRevision=data.asciiRunRevision;
+    const digest=text=>sha256(new TextEncoder().encode(text));
+    statsIdentity={source:await digest(data.source),elf:await sha256(built.elf)};
+    if(data.project){
+      const {readElf}=await import("./elf.js"),{linkedStatsOutput}=await import("./array-statistics-observation.js");
+      const snapshot=projectModule.validateProject(data.project);
+      built.statsOutputBinding=linkedStatsOutput(lesson,readElf(built.elf),built.segments,snapshot.files.map(f=>f.name));
+      statsIdentity={source:await digest(snapshot.files.find(f=>f.name===snapshot.entry).source),elf:await sha256(built.elf),
+        linker:await digest(snapshot.files.find(f=>f.name===snapshot.buildOptions.linkerScript).source),
+        projectSHA256:await digest(JSON.stringify(snapshot)),files:await Promise.all(snapshot.files.map(async f=>({name:f.name,sha256:await digest(f.source)}))),projectOperation};
+    }
+  }
   if(elfStackSampler||ecallWriteSampler||processSampler){
     const identity={source:await sha256(new TextEncoder().encode(data.source)),elf:await sha256(built.elf)};
     if(elfStackSampler)elfStackIdentity=identity;else if(ecallWriteSampler)ecallWriteIdentity=identity;else processIdentity=identity;
@@ -783,6 +875,7 @@ async function publishBuild(data) {
   send("built", {
     ...(timerInterruptIdentity?{timerInterruptIdentity}:{}),
     ...(storageIdentity?{storageIdentity}:{}),
+    ...(portIdentity?{portIdentity}:{}),
     ...(typedTimerIdentity?{typedTimerIdentity}:{}),
     ...(typedBootIdentity?{typedBootIdentity}:{}),
     ...(staticFenceIdentity?{staticFenceIdentity}:{}),
@@ -796,7 +889,7 @@ async function publishBuild(data) {
     } } : {}),
     ...(projectCapture ? {retainProjectCapture:true} : {}),
     bytes: built.elf.length,
-    ...(projectCapture || runtimeContext.bareMetal || lesson.datapathModel || lesson.elfStackReference || lesson.ecallWriteReference || lesson.processReference || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
+    ...(projectCapture || runtimeContext.bareMetal || lesson.datapathModel || lesson.statsReference || lesson.elfStackReference || lesson.ecallWriteReference || lesson.processReference || ["source-to-machine", "focus-on-instructions"].includes(lesson.id) ? { elf: built.elf } : {}),
     objectBytes: built.objectBytes,
     ...(built.project ? { project: built.project } : {}),
     ...(lesson.inspectObject ? {objectInspection:built.objectInspection,objectInspectionError:built.objectInspectionError,elf:built.elf} : {}),
@@ -816,6 +909,7 @@ async function publishBuild(data) {
     hasDataSymbol: built.hasDataSymbol,
     ...(built.dataSymbols?{dataSymbols:built.dataSymbols}:{}),
     ...(built.asciiOutputBinding?{asciiOutputBinding:built.asciiOutputBinding}:{}),
+    ...(built.statsOutputBinding?{statsOutputBinding:built.statsOutputBinding,statsIdentity}:{}),
     ...(built.elfStackBinding?{elfStackBinding:built.elfStackBinding,elfStackIdentity}:{}),
     ...(built.ecallWriteBinding?{ecallWriteBinding:built.ecallWriteBinding,ecallWriteIdentity}:{}),
     ...(built.processBinding?{processBinding:built.processBinding,processIdentity}:{}),
@@ -838,6 +932,7 @@ async function beginBuiltRun(data, context) {
     vm = runtime.WasmRiscv.new();
     vm.setup_program(built.elf);
     if(typedBootIdentity)typedBootEntry=text(vm.read_pc());
+    if(portIdentity&&vm.read_pc()!==BigInt(built.portScope.entry))throw Error("Actual direct port entry does not match the current linked ELF.");
     if(storageIdentity&&built.storageScope.words){
       if(vm.read_pc()!==BigInt(built.storageScope.entry))throw Error("Actual startup entry does not match the current linked ELF.");
       storageTrace.entry={pc:text(vm.read_pc()),words:storageWords()};
@@ -891,6 +986,7 @@ async function completeProjectMode(data) {
     throw new Error("Current timer source has no verified linked result and disarm boundary.");
   if(requested==="run"&&lesson.typedTimerInterruptReference===true&&["trap-save-restore","uart-timer-counter"].includes(lesson.id)&&!built.timerInterruptScope)
     throw new Error("Current ordinary timer source has no verified linked handler, stack and result boundaries.");
+  if(requested==="run"&&lesson.typedPortReference===true&&lesson.id==="port-statistics"&&(!built.portScope||built.project.artifact?.elf?.sha256!==built.portScope.elfSHA256))throw Error("Current exact port source has no verified qualified linked ELF and ordinary boundaries.");
   if(requested==="run"&&lesson.typedStorageReference===true&&["startup-storage","linker-placement","mmio-poll"].includes(lesson.id)&&!built.storageScope)
     throw new Error("Current ordinary source has no verified linked allocation/result boundaries.");
   if (requested === "run" && lesson.staticFenceReference && !built.staticFence) throw new Error("Current static fixture has no verified linked FENCE.I and held result checkpoint.");
@@ -918,6 +1014,7 @@ function resetForRelink(data) {
   typedTimerIdentity=typedTimerCheckpoint=null;
   timerInterruptIdentity=timerInterruptCheckpoint=timerInterruptTrace=null;
   storageIdentity=storageCheckpoint=storageTrace=null;
+  portIdentity=portCheckpoint=portTrace=null;
   uartTextSupported = true;
   initialSp = initialPc = pendingStep = null;
   stopped = false;
@@ -1001,6 +1098,7 @@ onmessage = async ({ data }) => {
   projectOperation = data.project?.buildOptions ? data.projectOperation : null;
   try {
     lesson = { ...data.lesson, debug: !!data.debug };
+    if(["array-statistics","debug-statistics","separate-caller"].includes(lesson.id)&&lesson.statsReference){asciiRunRevision=data.asciiRunRevision;statsOutputSampler=(await import("./array-statistics-observation.js")).sampleStatsOutput;}
     if(lesson.id==="ascii-uppercase"&&lesson.asciiReference){asciiRunRevision=data.asciiRunRevision;asciiOutputSampler=(await import("./ascii-output.js")).sampleAsciiOutput;}
     if(lesson.id==="elf-load-stack"&&lesson.elfStackReference){asciiRunRevision=data.asciiRunRevision;elfStackSampler=(await import("./elf-stack-observation.js")).sampleElfStack;}
     if(["ecall-write","exceptions-interrupts"].includes(lesson.id)&&lesson.ecallWriteReference){asciiRunRevision=data.asciiRunRevision;ecallWriteSampler=(await import("./ecall-write-observation.js")).sampleEcallWrite;}
