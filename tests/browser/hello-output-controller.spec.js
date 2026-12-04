@@ -17,6 +17,7 @@ async function runnerAvailability(page, label, state) {
   await expect(runner(page)).toHaveAccessibleName("Code runner: " + label);
   await expect(runner(page).locator(".lab-header-badge")).toHaveAttribute("data-badge", state);
   await expect(runner(page).locator("#runner-summary")).toBeHidden();
+  await expect(page.locator(".lab-header-status-announcement")).toHaveText("Code runner: " + label);
 }
 const draftKey = "riscv-assembly-lab:hello-world:explore:v2";
 const completionKey = "riscv-assembly-lab:complete:v1";

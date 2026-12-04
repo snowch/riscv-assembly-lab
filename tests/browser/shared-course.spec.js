@@ -67,7 +67,7 @@ test("built header preserves System preference and follows the rendered device t
   await expect(page.locator("html")).toHaveAttribute("data-theme", "system");
   await expect(page.locator("body")).toHaveCSS("background-color", light);
 });
-test("compact global tool badges preserve the common header layout, names and keyboard access", async ({ page }) => {
+test("compact global tool badges preserve the common header layout, names and keyboard access", async ({ page }, info) => {
   await page.goto(base + "/lessons/program-structure/");
   const runner = page.locator("#code-runner-open");
   const offline = page.locator("#app-status-open");
@@ -86,6 +86,7 @@ test("compact global tool badges preserve the common header layout, names and ke
         const controls = [...header.querySelectorAll("nav button")].filter(el => rect(el).width);
         const badges = [...header.querySelectorAll(".lab-header-badge")];
         return {
+          height: rect(header).height,
           overflow: controls.some(el => rect(el).left < 0 || rect(el).right > innerWidth),
           small: controls.some(el => rect(el).width < 44 || rect(el).height < 44),
           overlap: controls.some((el,i) => controls.slice(i+1).some(other =>
@@ -100,6 +101,8 @@ test("compact global tool badges preserve the common header layout, names and ke
         };
       });
       expect(layout).toMatchObject({overflow:false,small:false,overlap:false});
+      // Preserve the accepted composition's editor-visible 360px viewport.
+      if (width===360) expect(layout.height).toBeLessThanOrEqual(113);
       expect(layout.badges.length).toBeGreaterThanOrEqual(1);
       for(const badge of layout.badges)
         expect(badge).toEqual({width:15,height:15,right:5,bottom:3,hidden:"true",focusable:false});
@@ -110,6 +113,15 @@ test("compact global tool badges preserve the common header layout, names and ke
   await expect(page.locator("#code-runner-dialog [data-state]")).toHaveText("Stopped");
   await page.keyboard.press("Escape");
   await expect(runner).toBeFocused();
+  if (info.project.name === "phone") {
+    await page.setViewportSize({width:390,height:844});
+    await runner.tap();
+    await expect(page.locator("#code-runner-dialog [data-state]")).toHaveText("Stopped");
+    await page.locator("#code-runner-dialog [data-close]").tap();
+    await offline.tap();
+    await expect(page.locator("#app-status-dialog")).toBeVisible();
+    await page.locator("#app-status-close").tap();
+  }
 });
 
 test("runner settings close preserves focus already moved to the editor", async ({
@@ -173,6 +185,7 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await page.locator("#open-reference").click();
   await expect(page.locator("#instruction-reference")).toBeVisible();
   await page.keyboard.press("Escape");
+  const headerHeight = (await page.locator("body > header").boundingBox()).height;
   await page.locator("#code-runner-open").click();
   await page.locator("#code-runner-dialog [data-start]").click();
   await expect(page.locator("#runner-summary")).toHaveText("Ready", {
@@ -182,6 +195,7 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await expect(page.locator("#code-runner-open .lab-header-badge")).toHaveAttribute("data-badge","ready");
   await page.locator("#runner-idle").selectOption("60");
   await page.locator("#code-runner-dialog [data-close]").click();
+  expect((await page.locator("body > header").boundingBox()).height).toBe(headerHeight);
   const edited=(await page.locator("#source").inputValue()).replace("Hello, RISC-V!","Edited result 42");
   await fillSource(page,edited);
   await openTools(page,"output");
@@ -221,6 +235,7 @@ test("header tools, explicit runner preparation, saved work and complete fresh-t
   await expect(page.locator("#runner-summary")).toHaveText("Stopped");
   await expect(page.locator("#code-runner-open")).toHaveAccessibleName("Code runner: not initialised");
   await page.locator("#code-runner-dialog [data-close]").click();
+  expect((await page.locator("body > header").boundingBox()).height).toBe(headerHeight);
   await expect(page.locator("#console")).toContainText("Edited result 42");
   await page.locator("#app-status-open").click();
   await expect(page.locator("#download-update")).toHaveText(
