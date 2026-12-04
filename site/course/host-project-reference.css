@@ -1,0 +1,40 @@
+/* Scoped host-only profile: same editable source panel, adjacent transfer action. */
+.host-project-reference {max-width:76rem;min-width:0;overflow-wrap:anywhere;}
+.host-project-reference .intro {margin-bottom:.35rem;}
+.host-brief {max-width:66ch;margin:.35rem 0 .5rem;}
+.host-project-workbench {min-width:0;}
+.host-project-workbench .workspace {display:block;min-width:0;}
+.host-project-workbench .editor-panel {min-width:0;}
+.host-project-workbench .workbench-bar {min-height:auto;}
+.host-project-workbench .host-project-actions {display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.45rem .5rem;}
+.host-project-workbench .host-project-actions button {min-height:44px;}
+.host-project-workbench #host-source-status {margin:.35rem .6rem;font-size:.9rem;}
+.host-project-workbench .editor-footer {flex-wrap:wrap;gap:.35rem;}
+.host-project-workbench .editor-footer > div {flex-wrap:wrap;}
+.host-project-workbench #project-import-status {overflow-wrap:anywhere;}
+.host-activity-control {display:flex;align-items:center;gap:.4rem;margin:.25rem 0;}
+.host-activity-control select {max-width:100%;}
+.host-project-reference .host-section {margin:.6rem 0;}
+.host-project-reference pre {max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;}
+.host-project-reference code {overflow-wrap:anywhere;}
+.host-project-reference .host-case-region {max-width:100%;overflow:auto;}
+.host-project-reference .host-case-table {width:100%;border-collapse:collapse;}
+.host-project-reference .host-case-table th,.host-project-reference .host-case-table td {padding:.35rem;border-bottom:1px solid var(--border);text-align:left;}
+.host-project-reference .host-checker-file {margin:.35rem 0;}
+.host-project-reference [hidden] {display:none!important;}
+@media(max-width:480px){.host-project-workbench .host-project-actions button:first-child {width:100%;}.host-project-workbench .workbench-bar{flex-wrap:wrap;}}
+.host-project-reference .host-brief {line-height:1.4;}
+.host-project-reference .host-project-workbench .workbench-bar {padding:.15rem .5rem;flex-wrap:nowrap;}
+.host-project-reference .host-project-workbench .workbench-context {flex:0 1 auto;min-height:40px;}
+.host-project-reference .host-project-workbench .workspace-tools {flex-wrap:nowrap;}
+.host-project-reference .host-project-workbench .panel-heading {display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;padding:.35rem .5rem;}
+.host-project-reference .host-project-workbench #source-heading {white-space:nowrap;margin:0 auto 0 0;}
+.host-project-reference .host-project-workbench .project-file-control {display:flex;align-items:center;gap:.35rem;}
+.host-project-reference .host-project-workbench .editor:not(.expanded) {height:clamp(220px,var(--editor-content-height,240px),360px);min-height:160px;}
+.host-project-reference .host-project-workbench #source-help {margin:.2rem .5rem;}
+@media(max-width:480px){
+ .host-project-reference .host-project-workbench .workbench-context {display:none;}
+ .host-project-reference .host-project-workbench #project-language {display:none;}
+ .host-project-reference .host-project-workbench .editor:not(.expanded) {height:clamp(160px,var(--editor-content-height,180px),190px);}
+ .host-project-reference .host-project-workbench .host-project-actions button {flex:1 1 0;min-width:0;width:auto;white-space:normal;padding:.45rem .3rem;font-size:.85rem;}
+}

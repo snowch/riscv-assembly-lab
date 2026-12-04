@@ -1,0 +1,159 @@
+{
+  "scope": "Optional pinned non-W Pico 2 RP2350 RISC-V host build. Host build and qualified CPU-only numerical checks do not require a board. No browser RP2350 build/Run, SDK USB execution, physical observation, or new target qualification.",
+  "physicalEvidence": "NOT PERFORMED",
+  "units": [
+    "board-led",
+    "rv32-sum",
+    "gpio-blink",
+    "button-polling",
+    "peripheral-call",
+    "timer-blink",
+    "button-irq",
+    "combined-events",
+    "multicore-counter"
+  ],
+  "decimalVariants": [
+    "starter",
+    "zero",
+    "nine",
+    "ten",
+    "hundred",
+    "high-bit",
+    "max-u32"
+  ],
+  "pins": {
+    "board": "non-W Pico 2 RP2350 RISC-V",
+    "sdk": "2.3.1",
+    "sdkCommit": "079c6f39023649b154152db30f1d781e884879bc",
+    "gcc": "16.1.0",
+    "picotool": "2.3.1",
+    "cmake": "3.31.10",
+    "qemuCpuOnly": "10.0.13"
+  },
+  "hostPrerequisites": "Linux x86_64 host, Bash, CMake 3.31.10, GNU Make, Git, curl, tar, unzip and coreutils. Acquire the pinned SDK/toolchain/picotool into a new empty tools directory. QEMU system RV32 10.0.13 is required only for the separate arithmetic CPU-only check.",
+  "artifactNames": [
+    "lab.elf",
+    "lab.uf2"
+  ],
+  "licensing": "Existing firmware/pico2-led/licenses and the repository license are separate downloads; preserve them with the pinned upstream tools.",
+  "ordinaryCheckers": {
+    "sum": {
+      "files": [
+        "run-rv32-sum.sh",
+        "rv32-sum-cases.c",
+        "rv32-test.S",
+        "rv32-test.ld"
+      ],
+      "command": "bash run-rv32-sum.sh \"$TOOLS/toolchain\" \"$QEMU_SYSTEM_RISCV32\" \"$NEW_CHECK_DIR\" \"$PROJECT_DIR/lab.S\"",
+      "success": "Actual current lab.S: QEMU RV32 CPU-only six numerical/ABI cases PASS"
+    },
+    "decimal": {
+      "files": [
+        "run-rv32-decimal-positive.sh",
+        "rv32-decimal-positive-cases.c",
+        "rv32-test.S",
+        "rv32-test.ld"
+      ],
+      "command": "bash run-rv32-decimal-positive.sh \"$TOOLS/toolchain\" \"$QEMU_SYSTEM_RISCV32\" \"$NEW_CHECK_DIR\" \"$PROJECT_DIR/lab.S\"",
+      "success": "Actual current lab.S: RV32 CPU-only seven decimal values plus both zero paths, pointer/byte/NUL/guard/ABI checks PASS"
+    }
+  },
+  "records": {
+    "starterArtifactTable": {
+      "commit": "58e542c1536762b7364177d96db87b1e36853279",
+      "path": "docs/course-audit/chapter13-content-integration.md",
+      "blob": "d3070b4aca6adf067f3cc06cadd54c5c8fd7011e"
+    },
+    "independentSdkArtifacts": {
+      "commit": "cf1bd7c77ab3a14a613c25f72d5a194c4762acba",
+      "path": "docs/review-evidence/pico2-target-58e542c/artifacts.log",
+      "blob": "d251ce63d242ad1dc347a295b3d4ad3982822777"
+    },
+    "decimalBuilds": {
+      "commit": "77bb51d2996e2665a9f586e26a860f30e85c4380",
+      "path": "review-evidence/chapter13-decimal-correction/logs/b-xiii-new-builds-final.log",
+      "blob": "ce23fba51389b72bf33cca7d86bebb156d7c79a4"
+    },
+    "decimalCpu": {
+      "commit": "77bb51d2996e2665a9f586e26a860f30e85c4380",
+      "path": "review-evidence/chapter13-decimal-correction/logs/b-xiii-new-qemu.log",
+      "blob": "66cf52366ef5ed31fb361a4b5ebdb0cdd000620b"
+    },
+    "sumCpu": {
+      "commit": "e9baed61684e114abc72714430663a1f81e4a805",
+      "path": "docs/review-evidence/chapter13-rv32-host-local/rv32-host-downloaded-result.log",
+      "blob": "af609b3de45c033977eb681006f7afffa9c6701c"
+    },
+    "independentCpu": {
+      "commit": "cf1bd7c77ab3a14a613c25f72d5a194c4762acba",
+      "path": "docs/review-evidence/pico2-target-58e542c/rv32-cpu-only.log",
+      "blob": "54101bfd7e9eb9cd7f2b4998f350c97dfb69d051"
+    }
+  },
+  "recordedArtifacts": {
+    "board-led": {
+      "elf": "f3c9328aec0820bc8e8643454b8c97ec7d724422b92fc03c262f03eacb4c1eab",
+      "uf2": "dea02de3dd6c57d5b050aae4c104131240017db0e35a434205618c6f98bbe564"
+    },
+    "rv32-sum": {
+      "elf": "b62370a6660ca1be5ea58ac5827a49aab443948e99300cd3fed733eb5cb1cec6",
+      "uf2": "ad853a722c5ec653fcab182492a9c16087a8d4cc59229250def3157763f9399e"
+    },
+    "gpio-blink": {
+      "elf": "9d8c27baa6415e87514c52421ec3933a39f065f5bbb787ef76fa8ab577c00f91",
+      "uf2": "aafc8b23d19dd7e99756858baa15427eb9d5e9c93ea2f00e2d88355b33a193c5"
+    },
+    "button-polling": {
+      "elf": "a2bad50047d9b6f1e82484318d253c9dab2745c30920efc6fdc57fe4b8daf857",
+      "uf2": "275b780bec9930cde7816d3c43f694e87817699bedee9f83fb83dc3eec0f6a7e"
+    },
+    "peripheral-call": {
+      "elf": "4e82d9ff6b905bd7866856fc8ce3d5f1ef441dc79314a3550f22b9bb1e5b8a91",
+      "uf2": "a86f5527f18163bfe616bb26b01b8b6ba8fab1e34dcda2619a6af71ccff64345"
+    },
+    "timer-blink": {
+      "elf": "87c0bbcbc6a73cc23f85f1a033089bdf3302baf2344b31050992795cdca4de8a",
+      "uf2": "77716aa70b5e9405b2854b158a63eb32af937170f0e92fa3de31dd18adb519ee"
+    },
+    "button-irq": {
+      "elf": "07755cb2ed2d731587d4c77acd79ccb5d0a75de505c4327a66c0a292d29d2d1f",
+      "uf2": "afdcafd14d414713487352be5287170703fe9f51453a6606ab35e8cd64f5c17f"
+    },
+    "combined-events": {
+      "elf": "6e9ea090faa84a8c85551657b8fd05b8e42204f0595fe31b605dd69c237ab1b7",
+      "uf2": "5888ceb850446dd1b94a3291bbb31fda66d8467570d8f668479e1f66f152cd8d"
+    },
+    "multicore-counter": {
+      "elf": "377d5eeecbff765042db03e3a20d41eab6a256aa76258a3c2e21ef3c9e8c0cf8",
+      "uf2": "57c381a06d3fb57c28d85451c3cf879cebfd278bad33003ae62e8de434eaa097"
+    },
+    "rv32-sum-decimal": {
+      "elf": "48ecb62a72b9a5698719e8d3ed1e7b4191f8b71674a53c2fb3470b9f65cf52d7",
+      "uf2": "2a240f3511d179f76739f323ea160aed81f95b102858835fa284640f32e30c0e"
+    },
+    "rv32-sum-decimal-zero": {
+      "elf": "ce7418ab4cc4c710ea24f49554229d1b0bf21bd072380ddb0a441b3bc5ff1b93",
+      "uf2": "434d32f8d17c65accbc1f498c510aa8a5dee3c554e971d68b22540a09549b86d"
+    },
+    "rv32-sum-decimal-nine": {
+      "elf": "849b663fd8c8a541d35e73809e1ca8fef878fc1b889d2fea430b0dad2b14b9e9",
+      "uf2": "cbf98e760a6d06a09b3e298aa5ed7569acaebb598d56b4751f4e8cb97b5c9fa8"
+    },
+    "rv32-sum-decimal-ten": {
+      "elf": "7e31255a6fb820555a7f997fd501250f004052726ec12d834bd15dd360f08d21",
+      "uf2": "5b41cb5a2e36d3f38f6ec5f6d5c36d7725ba51942df3793db6726025de70091b"
+    },
+    "rv32-sum-decimal-hundred": {
+      "elf": "b052009340b8358ba27c1344b12bbdd0c5d7600d7b89f89cef95b7430a41027e",
+      "uf2": "14a24859846059edc52d090b61a79ed260f6812ddf3e31ed226794491d0566c6"
+    },
+    "rv32-sum-decimal-high-bit": {
+      "elf": "2f92b1395fbd192b22d43aa06a2bc9f9231521c242c5dd8e3f8090b3b5daa86a",
+      "uf2": "acfe40d8445da33174aa0353a6b1714ccd4277ed110029a397b608857dc3d031"
+    },
+    "rv32-sum-decimal-max-u32": {
+      "elf": "4f88186540ca5b1eb2e8e15b1e913e03aa3303cfed5b61e821a070772e3a7edc",
+      "uf2": "2a5afa8ef03484eac892108e7e115942b04e220cf0983cb8e65bc78a78fbf313"
+    }
+  }
+}

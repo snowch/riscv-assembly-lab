@@ -52,15 +52,17 @@ export function setComplete(id, done) {
 }
 export function renderCompletion() {
   const ids = new Set(completion());
-  const catalogue = new Set();
+  const catalogue = new Set(), optional = new Set();
   document.querySelectorAll("[data-completion]").forEach((el) => {
     catalogue.add(el.dataset.completion);
+    if(el.dataset.optional==="true")optional.add(el.dataset.completion);
     el.hidden = !ids.has(el.dataset.completion);
   });
   const progress = document.getElementById("course-progress");
   if (progress) {
-    const count = [...catalogue].filter(id => ids.has(id)).length;
-    progress.textContent = `${catalogue.size} lessons · ${count} marked complete in this browser.`;
+    const count = [...catalogue].filter(id => !optional.has(id)&&ids.has(id)).length;
+    const optionalDone=[...optional].filter(id=>ids.has(id)).length;
+    progress.textContent = `${catalogue.size-optional.size} lessons · ${count} marked complete in this browser.`+(optional.size?` Optional Chapter XIII: ${optional.size} lessons · ${optionalDone} marked complete.`:"");
   }
 }
 window.addEventListener("storage", event => {

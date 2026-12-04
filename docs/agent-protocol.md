@@ -204,3 +204,22 @@ replay archived negative variants as learner tasks. Do not infer time,
 physical timing, arbitrary device/CSR/memory state, or current result from
 recorded/expected values. Preserve exact full integrated CI, independent
 review, guarded merge and published smoke. No self-merge.
+
+Chapter XIII (#110/#114) is optional host-only, using the same common
+editable project source panel/controller and exact selected manifest ZIP.
+Per-file draft/undo/reset/import and actual current source download remain
+available offline; no browser Run/Step/Assemble/Link or execution of host
+scripts. Keep ordinary current source archive profile identity and exact
+four/five authored firmware members distinct from separately downloaded
+ordinary CPU-only checker sources. Use pinned SDK/toolchain host
+instructions; historical ELF/UF2 hashes and independent QEMU arithmetic
+are not current artifact, RP2350/USB/GPIO/IRQ/timing/multicore or physical
+observation. 13.2 decimal is an optional same-unit variant group, not a
+second route/controller. Physical board not tested unless witnessed.
+Optional completion excluded from other course progress. Retain historical
+trip examples and technical provenance pending explicit equivalent
+objective disposition, no fault replay or unofficial target activation.
+Full exact current CI, independent integrated review, guarded merge,
+published smoke and #129 final reuse ledger remain mandatory.
+
+The Chapter XIII 7402690662 correction fixes task-first cues and selected-example (never current edited source) serial prediction, canonical optional board setup and exact pinned ELF host inspection. Retain historical trip technical archive separately. Ordinary positive 13.5 scope accepted; equivalent return-address repair objective remains mandatory in 14.3. No replay of archived diagnostic or physical claim.

@@ -1,0 +1,19 @@
+/* Copyright © 2026 Christopher Snow. Scoped static host transfer reference. */
+.rv32-host-reference {max-width:76rem;}
+.rv32-context {max-width:68ch;margin:.35rem 0;}
+.rv32-primary {display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:.4rem 0;}
+.rv32-primary a:first-child {min-height:44px;padding:.55rem .75rem;border-radius:.45rem;text-decoration:none;display:inline-flex;align-items:center;}
+.rv32-recorded {max-width:66ch;border:1px solid var(--border);border-radius:.45rem;padding:.55rem;margin:.55rem 0;line-height:1.4;}
+.rv32-recorded h2 {font-size:1.08rem;margin:0;}
+.rv32-recorded p {margin:.25rem 0;}
+.rv32-host-reference section {min-width:0;max-width:70rem;}
+.rv32-host-reference pre {min-width:0;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;max-height:none;}
+.rv32-host-reference code {overflow-wrap:anywhere;}
+.rv32-host-reference .rv32-file {min-width:0;margin:.45rem 0;}
+.rv32-host-reference .rv32-cases {width:100%;max-width:42rem;table-layout:fixed;border-collapse:collapse;}
+.rv32-host-reference .rv32-cases th,.rv32-host-reference .rv32-cases td {text-align:left;padding:.3rem;border-bottom:1px solid var(--border);overflow-wrap:anywhere;}
+.rv32-host-reference .rv32-cases th:first-child {width:47%;}
+.rv32-host-reference .rv32-cases th:nth-child(2){width:20%;}
+@media(max-width:480px){.rv32-primary a:first-child{width:100%;justify-content:center;}.rv32-host-reference .rv32-cases th,.rv32-host-reference .rv32-cases td{padding:.2rem .15rem;}}
+
+.rv32-host-reference {overflow-wrap:anywhere;}

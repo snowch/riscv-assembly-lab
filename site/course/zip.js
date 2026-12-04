@@ -8,8 +8,8 @@ function crc32(bytes) {
   }
   return (c ^ 0xffffffff) >>> 0;
 }
-export function sourceZip(files) {
-  return zipBytes(Object.fromEntries(Object.entries(files).map(([name,source])=>[name,encode(source)])));
+export function sourceZip(files, { comment = "" } = {}) {
+  return zipBytes(Object.fromEntries(Object.entries(files).map(([name,source])=>[name,encode(source)])),comment);
 }
 // Separate build-evidence download, not an importable source project archive.
 export function artifactZip(files) {
@@ -19,7 +19,9 @@ export function artifactZip(files) {
     throw new Error("Invalid build evidence entry.");
   })));
 }
-function zipBytes(files) {
+function zipBytes(files,comment="") {
+  const commentBytes=encode(comment);
+  if(commentBytes.length>256)throw new Error("Source archive profile comment is too long.");
   const chunks = [],
     directory = [];
   let position = 0,
@@ -52,29 +54,32 @@ function zipBytes(files) {
     position += local.length + data.length;
     dirSize += central.length;
   }
-  const end = new Uint8Array(22),
+  const end = new Uint8Array(22+commentBytes.length),
     e = new DataView(end.buffer);
   e.setUint32(0, 0x06054b50, true);
   e.setUint16(8, directory.length, true);
   e.setUint16(10, directory.length, true);
   e.setUint32(12, dirSize, true);
   e.setUint32(16, position, true);
+  e.setUint16(20,commentBytes.length,true);
+  end.set(commentBytes,22);
   return new Blob([...chunks, ...directory, end], { type: "application/zip" });
 }
 
 // Read exactly the bounded, uncompressed source archives this writer emits.
 // Never extract to a filesystem; the caller validates the selected project's
 // filename set before replacing any draft.
-export async function readSourceZip(blob, { explicitProject = false } = {}) {
+export async function readSourceZip(blob, { explicitProject = false, hostManifest = null, profileComment = "" } = {}) {
   if (!blob || blob.size < 22 || blob.size > 600000)
     throw new Error("Choose a source ZIP exported by this project (at most 600 KB).");
   const bytes = new Uint8Array(await blob.arrayBuffer()), v = new DataView(bytes.buffer);
   const u16 = p => v.getUint16(p,true), u32 = p => v.getUint32(p,true);
-  const end = bytes.length-22;
-  if (u32(end)!==0x06054b50 || u16(end+4)||u16(end+6)||u16(end+20))
-    throw new Error("Expected a plain exported source ZIP.");
+  const comment=encode(profileComment),end=bytes.length-22-comment.length;
+  if (end<0||u32(end)!==0x06054b50 || u16(end+4)||u16(end+6)||u16(end+20)!==comment.length||
+      comment.some((byte,i)=>bytes[end+22+i]!==byte))
+    throw new Error(hostManifest?"Choose a source ZIP exported by this selected host project.":"Expected a plain exported source ZIP.");
   const count=u16(end+10), directory=u32(end+16);
-  if (count<(explicitProject?3:2)||count>(explicitProject?9:8)||u16(end+8)!==count||directory+u32(end+12)!==end)
+  if ((hostManifest?count!==hostManifest.length:(count<(explicitProject?3:2)||count>(explicitProject?9:8)))||u16(end+8)!==count||directory+u32(end+12)!==end)
     throw new Error("Invalid or unsupported source archive directory.");
   const decode=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}), files=Object.create(null);
   let p=0,d=directory;
@@ -87,9 +92,9 @@ export async function readSourceZip(blob, { explicitProject = false } = {}) {
        d+46+n>end||u16(d+28)!==n||u32(d+20)!==size||u32(d+24)!==size||
        u32(d+16)!==u32(p+14))throw new Error("Invalid source archive entry.");
     const name=decode.decode(bytes.subarray(p+30,start));
-    if(!(explicitProject ? (/^[a-zA-Z0-9_-]+\.(?:s|c|ld)$/.test(name)||name==="project-options.json") : /^[a-zA-Z0-9_-]+\.(?:s|c|ld)$/.test(name))||Object.hasOwn(files,name)||
+    if(!(hostManifest?hostManifest.includes(name):explicitProject ? (/^[a-zA-Z0-9_-]+\.(?:s|c|ld)$/.test(name)||name==="project-options.json") : /^[a-zA-Z0-9_-]+\.(?:s|c|ld)$/.test(name))||Object.hasOwn(files,name)||
        decode.decode(bytes.subarray(d+46,d+46+n))!==name)
-      throw new Error(explicitProject ? "Expected unique simple .s, .c, .ld files and project-options.json." : "Source filenames must be unique simple .s, .c or .ld names.");
+      throw new Error(hostManifest?"Expected exact unique files from this host project manifest.":explicitProject ? "Expected unique simple .s, .c, .ld files and project-options.json." : "Source filenames must be unique simple .s, .c or .ld names.");
     const data=bytes.subarray(start,finish);
     if(crc32(data)!==u32(p+14))throw new Error("Source archive checksum mismatch.");
     files[name]=decode.decode(data);

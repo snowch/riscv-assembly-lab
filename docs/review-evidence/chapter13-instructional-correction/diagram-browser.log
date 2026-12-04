@@ -1,0 +1,15 @@
+[1/2] [desktop] › tests/browser/pico2-diagrams.spec.js:35:1 › illustrated Pico guide is responsive, readable and accessible in both themes
+[desktop] › tests/browser/pico2-diagrams.spec.js:35:1 › illustrated Pico guide is responsive, readable and accessible in both themes
+Pico guide 360 light {"overflow":false,"images":11,"loaded":true,"fit":true,"flowFit":true,"schemes":["light"]}
+Pico guide 360 dark {"overflow":false,"images":11,"loaded":true,"fit":true,"flowFit":true,"schemes":["dark"]}
+Pico guide 768 light {"overflow":false,"images":11,"loaded":true,"fit":true,"flowFit":true,"schemes":["light"]}
+Pico guide 768 dark {"overflow":false,"images":11,"loaded":true,"fit":true,"flowFit":true,"schemes":["dark"]}
+Pico guide 1024 light {"overflow":false,"images":11,"loaded":true,"fit":true,"flowFit":true,"schemes":["light"]}
+Pico guide 1024 dark {"overflow":false,"images":11,"loaded":true,"fit":true,"flowFit":true,"schemes":["dark"]}
+Pico guide 1440 light {"overflow":false,"images":11,"loaded":true,"fit":true,"flowFit":true,"schemes":["light"]}
+Pico guide 1440 dark {"overflow":false,"images":11,"loaded":true,"fit":true,"flowFit":true,"schemes":["dark"]}
+serial-host-android.svg light 5 labels, min text contrast 11.463480107515174
+serial-host-computer.svg light 5 labels, min text contrast 11.463480107515174
+serial-host-android.svg dark 5 labels, min text contrast 10.898102899967906
+serial-host-computer.svg dark 5 labels, min text contrast 10.898102899967906
+  2 passed (9.1s)

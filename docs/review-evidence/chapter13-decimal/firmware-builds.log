@@ -1,0 +1,63 @@
+rv32-sum-decimal
+ee4300810d579e777c120a09a562f28b46ba3ba68f5b05fedb487d9926489311  /workspace/riscv-chapter-xiii/content/chapter-13/rv32-sum-decimal/main.c
+d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f  /workspace/riscv-chapter-xiii/content/chapter-13/rv32-sum-decimal/lab.S
+entry=0x10000034 pages=149 bytes=38136 ELF=48ecb62a72b9a5698719e8d3ed1e7b4191f8b71674a53c2fb3470b9f65cf52d7 UF2=2a240f3511d179f76739f323ea160aed81f95b102858835fa284640f32e30c0e
+10000144:	0272fe33         	remu	t3,t0,t2
+10000148:	0272d2b3         	divu	t0,t0,t2
+100000f0:	2005             	jal	10000110 <sum32>
+100000f4:	2081             	jal	10000134 <u32_decimal>
+10000102:	3ec030ef         	jal	100034ee <__wrap_printf>
+rv32-sum-decimal-zero
+93c36ff75a9861d3c9dc9d22a4c6785afdc6508d247177422e52862f5348029d  /workspace/riscv-chapter-xiii/content/chapter-13/rv32-sum-decimal-zero/main.c
+d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f  /workspace/riscv-chapter-xiii/content/chapter-13/rv32-sum-decimal-zero/lab.S
+entry=0x10000034 pages=149 bytes=38128 ELF=ce7418ab4cc4c710ea24f49554229d1b0bf21bd072380ddb0a441b3bc5ff1b93 UF2=434d32f8d17c65accbc1f498c510aa8a5dee3c554e971d68b22540a09549b86d
+10000144:	0272fe33         	remu	t3,t0,t2
+10000148:	0272d2b3         	divu	t0,t0,t2
+100000f0:	2005             	jal	10000110 <sum32>
+100000f4:	2081             	jal	10000134 <u32_decimal>
+10000102:	3ec030ef         	jal	100034ee <__wrap_printf>
+rv32-sum-decimal-nine
+02f87960a9eabbf326287998ae1c8e9ceb61e573e776ab9eb2f7f66d95f6f09b  /workspace/riscv-chapter-xiii/content/chapter-13/rv32-sum-decimal-nine/main.c
+d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f  /workspace/riscv-chapter-xiii/content/chapter-13/rv32-sum-decimal-nine/lab.S
+entry=0x10000034 pages=149 bytes=38128 ELF=849b663fd8c8a541d35e73809e1ca8fef878fc1b889d2fea430b0dad2b14b9e9 UF2=cbf98e760a6d06a09b3e298aa5ed7569acaebb598d56b4751f4e8cb97b5c9fa8
+10000144:	0272fe33         	remu	t3,t0,t2
+10000148:	0272d2b3         	divu	t0,t0,t2
+100000f0:	2005             	jal	10000110 <sum32>
+100000f4:	2081             	jal	10000134 <u32_decimal>
+10000102:	3ec030ef         	jal	100034ee <__wrap_printf>
+rv32-sum-decimal-ten
+6968f03680bc14af292f54cbe795078d8afcc0029504285b2b6a2e4bb2b53a3a  /workspace/riscv-chapter-xiii/content/chapter-13/rv32-sum-decimal-ten/main.c
+d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f  /workspace/riscv-chapter-xiii/content/chapter-13/rv32-sum-decimal-ten/lab.S
+entry=0x10000034 pages=149 bytes=38128 ELF=7e31255a6fb820555a7f997fd501250f004052726ec12d834bd15dd360f08d21 UF2=5b41cb5a2e36d3f38f6ec5f6d5c36d7725ba51942df3793db6726025de70091b
+10000144:	0272fe33         	remu	t3,t0,t2
+10000148:	0272d2b3         	divu	t0,t0,t2
+100000f0:	2005             	jal	10000110 <sum32>
+100000f4:	2081             	jal	10000134 <u32_decimal>
+10000102:	3ec030ef         	jal	100034ee <__wrap_printf>
+rv32-sum-decimal-hundred
+708627e5582d3cd24afdaeb4f0ea3f85d9ee5ec0c06ec5e111417e3a446a5a1a  /workspace/riscv-chapter-xiii/content/chapter-13/rv32-sum-decimal-hundred/main.c
+d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f  /workspace/riscv-chapter-xiii/content/chapter-13/rv32-sum-decimal-hundred/lab.S
+entry=0x10000034 pages=149 bytes=38128 ELF=b052009340b8358ba27c1344b12bbdd0c5d7600d7b89f89cef95b7430a41027e UF2=14a24859846059edc52d090b61a79ed260f6812ddf3e31ed226794491d0566c6
+10000144:	0272fe33         	remu	t3,t0,t2
+10000148:	0272d2b3         	divu	t0,t0,t2
+100000f0:	2005             	jal	10000110 <sum32>
+100000f4:	2081             	jal	10000134 <u32_decimal>
+10000102:	3ec030ef         	jal	100034ee <__wrap_printf>
+rv32-sum-decimal-high-bit
+23e2291431f36acc7aff9331bc788c4ade756b42e9218098a4b25b15e35c3e8b  /workspace/riscv-chapter-xiii/content/chapter-13/rv32-sum-decimal-high-bit/main.c
+d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f  /workspace/riscv-chapter-xiii/content/chapter-13/rv32-sum-decimal-high-bit/lab.S
+entry=0x10000034 pages=149 bytes=38128 ELF=2f92b1395fbd192b22d43aa06a2bc9f9231521c242c5dd8e3f8090b3b5daa86a UF2=acfe40d8445da33174aa0353a6b1714ccd4277ed110029a397b608857dc3d031
+10000144:	0272fe33         	remu	t3,t0,t2
+10000148:	0272d2b3         	divu	t0,t0,t2
+100000f0:	2005             	jal	10000110 <sum32>
+100000f4:	2081             	jal	10000134 <u32_decimal>
+10000102:	3ec030ef         	jal	100034ee <__wrap_printf>
+rv32-sum-decimal-max-u32
+076e29ae767501001bc04ef43ef5453e4c578a03e37e08c32488c51055d6af77  /workspace/riscv-chapter-xiii/content/chapter-13/rv32-sum-decimal-max-u32/main.c
+d657328e2a0f2e9ed486706445964a5532ea6c4e503139b14b3c171694171e4f  /workspace/riscv-chapter-xiii/content/chapter-13/rv32-sum-decimal-max-u32/lab.S
+entry=0x10000034 pages=149 bytes=38128 ELF=4f88186540ca5b1eb2e8e15b1e913e03aa3303cfed5b61e821a070772e3a7edc UF2=2a5afa8ef03484eac892108e7e115942b04e220cf0983cb8e65bc78a78fbf313
+10000144:	0272fe33         	remu	t3,t0,t2
+10000148:	0272d2b3         	divu	t0,t0,t2
+100000f0:	2005             	jal	10000110 <sum32>
+100000f4:	2081             	jal	10000134 <u32_decimal>
+10000102:	3ec030ef         	jal	100034ee <__wrap_printf>

@@ -1,166 +1,41 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#087e72"><meta name="description" content="Learn RISC-V by writing and running real assembly and C in your browser."><title>Run the trip computer on a Raspberry Pi Pico 2 · RISC-V Assembly Lab</title><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../course/course.css"><link rel="stylesheet" href="../course/debugger.css"><link rel="stylesheet" href="../course/workbench.css"><link rel="stylesheet" href="../course/guide.css"><link rel="stylesheet" href="./build.css"><link rel="stylesheet" href="./setup.css"><link rel="stylesheet" href="../playground/playground.css"><link rel="stylesheet" href="../course/unified-workspace.css"><link rel="stylesheet" href="../course/calculator.css"><link rel="stylesheet" href="../course/instruction-reference.css"><link rel="stylesheet" href="../course-style.css"><link rel="stylesheet" href="../course/navigation.css"><link rel="stylesheet" href="../app-status.css"><link rel="stylesheet" href="../runtime-recovery.css"><script type="module" src="../runner-controls.mjs"></script><script type="module" src="../course/instruction-reference.js"></script><script type="module" src="../course/calculator.js"></script><script type="module" src="./build-page.js"></script></head><body class="course-page"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="../"><span class="logo" aria-hidden="true">≋</span><span class="brand-name">RISC-V Assembly Lab<small class="brand-subtitle">Run assembly and C</small></span></a><nav aria-label="Site"><button id="code-runner-open" type="button" aria-haspopup="dialog">Code runner<span id="runner-summary">Stopped</span></button><!-- app-status-control --><button id="open-calculator" aria-label="Calculator" title="Calculator" type="button" aria-haspopup="dialog" aria-controls="calculator-dialog" aria-expanded="false" disabled><svg class="ui-icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M320-320v50q0 13 8.5 21.5T350-240q13 0 21.5-8.5T380-270v-50h50q13 0 21.5-8.5T460-350q0-13-8.5-21.5T430-380h-50v-50q0-13-8.5-21.5T350-460q-13 0-21.5 8.5T320-430v50h-50q-13 0-21.5 8.5T240-350q0 13 8.5 21.5T270-320h50Zm230 50h140q13 0 21.5-8.5T720-300q0-13-8.5-21.5T690-330H550q-13 0-21.5 8.5T520-300q0 13 8.5 21.5T550-270Zm0-100h140q13 0 21.5-8.5T720-400q0-13-8.5-21.5T690-430H550q-13 0-21.5 8.5T520-400q0 13 8.5 21.5T550-370Zm70-208 35 35q9 9 21 9t21-9q8-8 8.5-20.5T698-585l-36-37 35-35q9-9 9-21t-9-21q-9-9-21-9t-21 9l-35 35-35-35q-9-9-21-9t-21 9q-9 9-9 21t9 21l35 35-36 37q-8 9-8 21t9 21q9 9 21 9t21-9l35-35Zm-340-14h140q13 0 21.5-8.5T450-622q0-13-8.5-21.5T420-652H280q-13 0-21.5 8.5T250-622q0 13 8.5 21.5T280-592Zm-80 472q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Z"/></svg><span class="header-tool-label">Calculator</span></button><button id="open-reference" aria-label="Reference" title="Reference" type="button" aria-haspopup="dialog" aria-controls="instruction-reference" aria-expanded="false" disabled><svg class="ui-icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M260-320q47 0 91.5 10.5T440-278v-394q-41-24-87-36t-93-12q-36 0-71.5 7T120-692v396q35-12 69.5-18t70.5-6Zm260 42q44-21 88.5-31.5T700-320q36 0 70.5 6t69.5 18v-396q-33-14-68.5-21t-71.5-7q-47 0-93 12t-87 36v394Zm-40 97q-14 0-26.5-3.5T430-194q-39-23-82-34.5T260-240q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q46-24 96-36t102-12q58 0 113.5 15T480-740q51-30 106.5-45T700-800q52 0 102 12t96 36q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-45 0-88 11.5T530-194q-11 6-23.5 9.5T480-181ZM280-494Zm280-115q0-9 6.5-18.5T581-640q29-10 58-15t61-5q20 0 39.5 2.5T778-651q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-600q-26 0-51 5t-48 13q-18 7-29.5-1T560-609Zm0 220q0-9 6.5-18.5T581-420q29-10 58-15t61-5q20 0 39.5 2.5T778-431q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-380q-26 0-51 4.5T601-363q-18 7-29.5-.5T560-389Zm0-110q0-9 6.5-18.5T581-530q29-10 58-15t61-5q20 0 39.5 2.5T778-541q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-490q-26 0-51 5t-48 13q-18 7-29.5-1T560-499Z"/></svg><span class="header-tool-label">Reference</span></button><label class="theme-label">Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></nav></header><main id="main" class="workbench-guide pico-guide"><p><a class="guide-back" href="../lessons/boot-trip-computer/#boot-transfer">← Boot a bare-metal trip computer</a></p><article><div class="intro"><h1>Run the trip computer on a Raspberry Pi Pico 2</h1><p>Boot the trip computer on a Raspberry Pi Pico 2, then edit the assembly and build your own RISC-V firmware in the browser.</p></div><nav class="guide-contents" aria-label="On this page"><a href="#setup">What you need and how to connect</a><a href="#download">Download the compiled firmware</a><a href="#flash">Load it and check the output</a><a href="#phone">Test it from a phone</a><a href="#experiment">Change a reading and build in your browser</a><a href="#build">Build with the Pico SDK on a computer</a><a href="#port">Trace what changed on the board</a></nav>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#087e72"><meta name="description" content="Learn RISC-V by writing and running real assembly and C in your browser."><title>Optional Pico 2 board setup · RISC-V Assembly Lab</title><link rel="icon" href="../icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../course/course.css"><link rel="stylesheet" href="../course/debugger.css"><link rel="stylesheet" href="../course/workbench.css"><link rel="stylesheet" href="../course/guide.css"><link rel="stylesheet" href="./setup.css"><link rel="stylesheet" href="../playground/playground.css"><link rel="stylesheet" href="../course/unified-workspace.css"><link rel="stylesheet" href="../course/calculator.css"><link rel="stylesheet" href="../course/instruction-reference.css"><link rel="stylesheet" href="../course-style.css"><link rel="stylesheet" href="../course/navigation.css"><link rel="stylesheet" href="../app-status.css"><link rel="stylesheet" href="../runtime-recovery.css"><script type="module" src="../runner-controls.mjs"></script><script type="module" src="../course/instruction-reference.js"></script><script type="module" src="../course/calculator.js"></script><script type="module" src="../course/home.js"></script></head><body class="course-page"><a class="skip" href="#main">Skip to content</a><header><a class="brand" href="../"><span class="logo" aria-hidden="true">≋</span><span class="brand-name">RISC-V Assembly Lab<small class="brand-subtitle">Run assembly and C</small></span></a><nav aria-label="Site"><button id="code-runner-open" type="button" aria-haspopup="dialog">Code runner<span id="runner-summary">Stopped</span></button><!-- app-status-control --><button id="open-calculator" aria-label="Calculator" title="Calculator" type="button" aria-haspopup="dialog" aria-controls="calculator-dialog" aria-expanded="false" disabled><svg class="ui-icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M320-320v50q0 13 8.5 21.5T350-240q13 0 21.5-8.5T380-270v-50h50q13 0 21.5-8.5T460-350q0-13-8.5-21.5T430-380h-50v-50q0-13-8.5-21.5T350-460q-13 0-21.5 8.5T320-430v50h-50q-13 0-21.5 8.5T240-350q0 13 8.5 21.5T270-320h50Zm230 50h140q13 0 21.5-8.5T720-300q0-13-8.5-21.5T690-330H550q-13 0-21.5 8.5T520-300q0 13 8.5 21.5T550-270Zm0-100h140q13 0 21.5-8.5T720-400q0-13-8.5-21.5T690-430H550q-13 0-21.5 8.5T520-400q0 13 8.5 21.5T550-370Zm70-208 35 35q9 9 21 9t21-9q8-8 8.5-20.5T698-585l-36-37 35-35q9-9 9-21t-9-21q-9-9-21-9t-21 9l-35 35-35-35q-9-9-21-9t-21 9q-9 9-9 21t9 21l35 35-36 37q-8 9-8 21t9 21q9 9 21 9t21-9l35-35Zm-340-14h140q13 0 21.5-8.5T450-622q0-13-8.5-21.5T420-652H280q-13 0-21.5 8.5T250-622q0 13 8.5 21.5T280-592Zm-80 472q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Z"/></svg><span class="header-tool-label">Calculator</span></button><button id="open-reference" aria-label="Reference" title="Reference" type="button" aria-haspopup="dialog" aria-controls="instruction-reference" aria-expanded="false" disabled><svg class="ui-icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M260-320q47 0 91.5 10.5T440-278v-394q-41-24-87-36t-93-12q-36 0-71.5 7T120-692v396q35-12 69.5-18t70.5-6Zm260 42q44-21 88.5-31.5T700-320q36 0 70.5 6t69.5 18v-396q-33-14-68.5-21t-71.5-7q-47 0-93 12t-87 36v394Zm-40 97q-14 0-26.5-3.5T430-194q-39-23-82-34.5T260-240q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q46-24 96-36t102-12q58 0 113.5 15T480-740q51-30 106.5-45T700-800q52 0 102 12t96 36q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-45 0-88 11.5T530-194q-11 6-23.5 9.5T480-181ZM280-494Zm280-115q0-9 6.5-18.5T581-640q29-10 58-15t61-5q20 0 39.5 2.5T778-651q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-600q-26 0-51 5t-48 13q-18 7-29.5-1T560-609Zm0 220q0-9 6.5-18.5T581-420q29-10 58-15t61-5q20 0 39.5 2.5T778-431q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-380q-26 0-51 4.5T601-363q-18 7-29.5-.5T560-389Zm0-110q0-9 6.5-18.5T581-530q29-10 58-15t61-5q20 0 39.5 2.5T778-541q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-490q-26 0-51 5t-48 13q-18 7-29.5-1T560-499Z"/></svg><span class="header-tool-label">Reference</span></button><label class="theme-label">Theme <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></nav></header><main id="main" class="workbench-guide pico-guide"><p><a class="guide-back" href="../lessons/board-led/">← Chapter XIII — Optional Pico 2 projects</a></p><article><div class="intro"><h1>Optional Pico 2 board setup</h1><p>Chapter XIII projects build on your computer with the pinned Pico SDK. You can complete the host activities without a physical board. This optional setup guide explains connections, BOOTSEL, USB serial and disconnected button wiring; no physical testing by the course is claimed.</p></div><nav class="guide-contents" aria-label="On this page"><a href="#setup">What you need and how to connect</a><a href="#build">Build your current project on a computer</a><a href="#flash">Optional physical load using BOOTSEL</a><a href="#serial">Expected LED and USB serial observations</a><a href="#button">Optional button wiring: disconnect USB first</a><a href="#phone">Optional USB connection from a phone</a><a href="#archive">Historical reference and licences</a></nav>
 <section id="setup"><h2>What you need and how to connect</h2>
-<p>For this optional hardware exercise, use the non-wireless Raspberry Pi Pico 2 (RP2350) and a USB data cable. One cable supplies power and transfers data; no breadboard, separate power supply or GPIO wiring is required for this basic USB setup.</p>
+<p>Physical board testing is optional; Chapter XIII host builds and arithmetic checking do not require a board. If you choose physical testing, use the non-wireless Raspberry Pi Pico 2 (RP2350) and a USB data cable. No breadboard, GPIO wiring or separate power supply is needed for the basic USB connection. The original RP2040 and Pico 2 W are not qualified for these projects.</p>
 <div class="pico-split"><figure class="pico-figure"><img src="./diagrams/board.svg" alt="Pico 2 top view: Micro-USB B connector at top, on-board GP25 LED to the left, BOOTSEL beneath the connector toward the left, and RP2350 chip near the middle." width="400" height="255"><figcaption>Original simplified top view of the non-wireless Pico 2.</figcaption></figure><div><h3>Identify the board</h3><p>The Micro-USB B connector carries power and data. Hold the BOOTSEL button to enter programming mode. The RP2350 is the microcontroller that runs the firmware.</p><p>The original Pico (RP2040) is Arm-only and cannot run this RISC-V firmware. This guide does not qualify Pico 2 W compatibility.</p><p>The drawings are original instructional illustrations, not physical test photographs. The board outline and component locations follow these official references.</p><p><a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html#layout_non-wireless">Official non-wireless board layout</a></p><p><a href="https://pip.raspberrypi.com/documents/RP-008299-DS">Pico 2 datasheet</a></p></div></div>
 <h3>Connect to a computer</h3><p>Choose the cable that matches your computer&#39;s USB port (Windows, macOS or Linux). The computer is the USB host; the Pico 2 is the USB device. Use a data-capable cable, not a charge-only cable.</p>
 <div class="pico-pair"><figure class="pico-figure"><img src="./diagrams/computer-a.svg" alt="Computer USB-A port connected by USB-A male to Micro-B male data cable to Pico 2 Micro-B port." width="420" height="170"><figcaption>USB-A port: USB-A-to-Micro-B data cable.</figcaption></figure><figure class="pico-figure"><img src="./diagrams/computer-c.svg" alt="Computer USB-C port connected by USB-C male to Micro-B male data cable to Pico 2 Micro-B port." width="420" height="170"><figcaption>USB-C port: USB-C-to-Micro-B data cable.</figcaption></figure></div>
 <p>The file manager and serial terminal are different software stages on the same USB connection.</p><p><a href="#phone">Mobile connection choices</a></p>
-
-
-
-
-
 </section>
-<section id="download"><h2>Download the compiled firmware</h2>
-<p>This UF2 targets the non-wireless Raspberry Pi Pico 2 in RISC-V mode.</p>
+<section id="build"><h2>Build your current project on a computer</h2>
+<p>Start with the complete editable files in your selected Chapter XIII activity. Download current source ZIP and follow that activity’s pinned host build instructions. The browser does not build or run these firmware projects. Use the actual resulting artifact, not an earlier recorded hash or prebuilt file.</p>
+<p>13.1 produces pico2_led.elf and pico2_led.uf2. The other Chapter XIII projects produce lab.elf and lab.uf2. The ELF is for host inspection; the UF2 is the board firmware file. Building either file is not physical verification.</p>
 
-
-<p><a href="./trip_computer.uf2" download>Download trip_computer.uf2</a></p>
-
-
-
-<ul><li><a href="./THIRD-PARTY-NOTICES.txt">Firmware sources and licences</a></li></ul></section>
-<section id="flash"><h2>Load it and check the output</h2>
-<p>BOOTSEL starts USB mass-storage programming mode. The three drawings show the expected sequence, not a captured hardware test.</p>
-<ol class="pico-steps" role="list"><li><div><h3>Hold BOOTSEL and connect</h3><p>Disconnect USB first. Hold BOOTSEL while connecting the data cable to the Pico 2. Release the button when the host&#39;s file manager shows the <code>RP2350</code> volume.</p></div><figure class="pico-figure"><img src="./diagrams/flash-connect.svg" alt="Hold the labelled BOOTSEL button while connecting the previously disconnected Micro-B USB data cable; release when RP2350 appears." width="400" height="210"><figcaption>BOOTSEL is beneath the USB port, toward the left.</figcaption></figure></li><li><div><h3>Copy the UF2</h3><p>Copy <code>trip_computer.uf2</code> to the <code>RP2350</code> volume in the file manager.</p><p class="pico-warning"><strong>This overwrites the existing firmware.</strong></p></div><figure class="pico-figure"><img src="./diagrams/flash-copy-trip.svg" alt="Illustrative file manager copying trip_computer.uf2 into the RP2350 volume; existing firmware is overwritten." width="400" height="150"><figcaption>File manager illustration; volume presentation varies by operating system.</figcaption></figure></li><li><div><h3>Keep the cable connected</h3><p>The volume normally disappears as the Pico 2 restarts. The installed firmware now runs on the physical RP2350 in RISC-V mode. Keep the same data cable connected for serial output.</p></div><figure class="pico-figure"><img src="./diagrams/flash-reboot.svg" alt="The RP2350 volume disappears from file manager; same cable stays connected as board restarts into firmware." width="400" height="145"><figcaption>Programming mode ends; firmware starts.</figcaption></figure></li></ol>
-<div class="pico-split"><div><h3>See output on your computer</h3><p>Open the new USB CDC serial port in a terminal. Its name may look like <code>/dev/ttyACM0</code> on Linux, <code>/dev/cu.usbmodem…</code> on macOS, or <code>COM</code> followed by a number on Windows. These are examples, not guaranteed port names.</p><p>For this firmware, expect <code>Trip total: 42 km</code> about once a second. Observe the actual result on your own hardware.</p></div><figure class="pico-figure"><img src="./diagrams/serial-computer.svg" alt="Expected output illustration: Pico 2 uses same USB CDC cable to computer terminal, which displays Trip total: 42 km." width="400" height="177"><figcaption>Expected example output, not a captured test.</figcaption></figure></div>
-
-
-
-
-
+<ul><li><a href="../lessons/board-led/#host-build-instructions">13.1 current LED project and host build instructions</a></li><li><a href="../lessons/rv32-sum/#host-build-instructions">13.2 current RV32 sum project and host build instructions</a></li><li><a href="../#chapter-13">All optional Chapter XIII projects</a></li></ul></section>
+<section id="flash"><h2>Optional physical load using BOOTSEL</h2>
+<p>Physical board not tested in this course. If you elect to test your own board, use the UF2 from your successful current host build. BOOTSEL starts USB mass-storage programming mode. The drawings illustrate the expected sequence, not a captured hardware test.</p>
+<ol class="pico-steps" role="list"><li><div><h3>Hold BOOTSEL and connect</h3><p>Disconnect USB first. Hold BOOTSEL while connecting the data cable to the Pico 2. Release the button when the host&#39;s file manager shows the <code>RP2350</code> volume.</p></div><figure class="pico-figure"><img src="./diagrams/flash-connect.svg" alt="Hold the labelled BOOTSEL button while connecting the previously disconnected Micro-B USB data cable; release when RP2350 appears." width="400" height="210"><figcaption>BOOTSEL is beneath the USB port, toward the left.</figcaption></figure></li><li><div><h3>Copy the UF2</h3><p>Copy the UF2 from your current successful host build to the RP2350 volume: pico2_led.uf2 for 13.1 (shown), or lab.uf2 for another Chapter XIII project.</p><p class="pico-warning"><strong>This overwrites the existing firmware.</strong></p></div><figure class="pico-figure"><img src="./diagrams/flash-copy-led.svg" alt="Illustrative file manager copying pico2_led.uf2 into the RP2350 volume; existing firmware is overwritten." width="400" height="150"><figcaption>13.1 LED file example; use the current selected project’s UF2.</figcaption></figure></li><li><div><h3>Keep the cable connected</h3><p>The volume normally disappears as the Pico 2 restarts into the installed firmware. Keep the same USB data cable connected if your selected project uses USB CDC serial. This describes expected behavior, not observed physical output.</p></div><figure class="pico-figure"><img src="./diagrams/flash-reboot.svg" alt="The RP2350 volume disappears from file manager; same cable stays connected as board restarts into firmware." width="400" height="145"><figcaption>Programming mode ends; firmware starts.</figcaption></figure></li></ol>
 </section>
-<section id="phone"><h2>Test it from a phone</h2>
+<section id="serial"><h2>Expected LED and USB serial observations</h2>
+<p>The current LED, GPIO, IRQ, timer, serial or multicore behavior is not physically tested. If you choose to observe it, distinguish your own observed result from expected values and historical host build or CPU-only tests.</p>
+<div class="pico-split"><figure class="pico-figure"><img src="./diagrams/led-result.svg" alt="Illustration of expected steady on-board LED illumination for the 13.1 on example, no USB serial output." width="400" height="180"><figcaption>Expected state, not a captured test.</figcaption></figure><div><h3>13.1 LED expectation</h3><p>Predict the steady LED state from the final gpio_put value: 1 on, 0 off. There is no USB serial output from this project. The picture depicts the expected lit state only.</p></div></div>
+<div class="pico-split"><div><h3>Read serial only for a serial-enabled project</h3><p>Open the new USB CDC serial port in a terminal. Its name may look like <code>/dev/ttyACM0</code> on Linux, <code>/dev/cu.usbmodem…</code> on macOS, or <code>COM</code> followed by a number on Windows. These are examples, not guaranteed port names.</p><p>13.1 expects a steady LED state and no USB serial output. For serial-enabled projects, wait for USB CDC enumeration, open the terminal and calculate the expected line for your current source. That prediction is not a recorded physical observation.</p></div><figure class="pico-figure"><img src="./diagrams/serial-host-computer.svg" alt="Conceptual USB CDC serial connection from a running Pico 2 to a computer terminal using the same data cable." width="400" height="177"><figcaption>Terminal connection illustration; not captured output.</figcaption></figure></div>
+</section>
+<section id="button"><h2>Optional button wiring: disconnect USB first</h2>
+<p>Before adding or changing any wiring, disconnect the USB cable from the Pico 2 so the board is unpowered. Use only the verified non-wireless Pico 2 pinout. GP15 is GPIO 15, physical pin 20; GND physical pin 18 is a ground connection. Confirm these labels against the official pinout before connecting a simple momentary switch between GP15 and GND. The selected activity uses the internal pull-up; do not add a separate power source or connect a different GPIO. Reconnect USB only after checking the wiring.</p>
+<p>For the polling, IRQ and combined-events projects, treat actual physical LED or edge/serial behavior as unknown unless you personally observe it. Host build and recorded CPU-only tests do not measure it.</p>
+
+<ul><li><a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html#layout_non-wireless">Official non-wireless Pico 2 layout and pinout</a></li><li><a href="../lessons/button-polling/">13.4 Button polling and debounce</a></li><li><a href="../lessons/button-irq/">13.7 Button IRQ</a></li><li><a href="../lessons/combined-events/">13.8 Independent combined project</a></li></ul></section>
+<section id="phone"><h2>Optional USB connection from a phone</h2>
 <p>An Android phone or tablet with USB host (OTG) support may supply power and transfer data to the Pico 2. A USB-C-to-C cable cannot connect directly to the board&#39;s Micro-B socket.</p>
+<p>Build firmware on a qualified computer first; a phone connection is optional and is not a browser build or a physical compatibility claim.</p>
 <div class="pico-pair"><figure class="pico-figure"><img src="./diagrams/android-direct.svg" alt="USB-C Android phone or tablet acting as host, with USB-C male to Micro-B male data cable connected to Pico 2." width="420" height="170"><figcaption>Direct cable: USB-C-to-Micro-B data cable.</figcaption></figure><figure class="pico-figure"><img src="./diagrams/android-otg.svg" alt="Android USB-C host accepts the USB-C male plug of an OTG adapter; USB-A female socket accepts USB-A male of a Micro-B data cable; Micro-B male connects to Pico 2." width="420" height="204"><figcaption>OTG adapter: USB-C male to USB-A female adapter, then USB-A male to Micro-B male data cable.</figcaption></figure></div>
 <p>If the file manager mounts the <code>RP2350</code> volume, copy the UF2 using the three steps above. Not every phone or tablet supports this storage mode. After the board restarts, open Serial USB Terminal, grant USB access, select the Pico 2 and connect. Enable DTR in the terminal&#39;s control lines if required.</p>
-<div class="pico-split"><figure class="pico-figure"><img src="./diagrams/serial-android.svg" alt="Expected terminal output on Android via same USB CDC cable: grant USB access, enable DTR if required, expect Trip total: 42 km." width="400" height="177"><figcaption>Expected output for this example; not an Android compatibility test.</figcaption></figure><div><h3>If the board is not detected</h3><p>Check that the cable carries data, the device supports USB host/OTG, and USB permission is granted. If power is insufficient, try a compatible powered USB hub where necessary, or use a computer. Both storage support and a compatible USB CDC serial app are required for the complete workflow.</p><p><a href="https://play.google.com/store/apps/details?id=de.kai_morich.serial_usb_terminal">Serial USB Terminal for Android</a></p></div></div>
+<div class="pico-split"><figure class="pico-figure"><img src="./diagrams/serial-host-android.svg" alt="Conceptual USB CDC terminal connection from Pico 2 to Android using the same data cable, grant USB access and DTR if needed." width="400" height="177"><figcaption>Terminal connection illustration, not an Android compatibility test.</figcaption></figure><div><h3>If the board is not detected</h3><p>Check that the cable carries data, the device supports USB host/OTG, and USB permission is granted. If power is insufficient, try a compatible powered USB hub where necessary, or use a computer. Both storage support and a compatible USB CDC serial app are required for the complete workflow.</p><p><a href="https://play.google.com/store/apps/details?id=de.kai_morich.serial_usb_terminal">Serial USB Terminal for Android</a></p></div></div>
 <div class="pico-split pico-compat"><div><h3>USB-C iPhone or iPad (optional)</h3><p>Use a compatible data cable or host adapter to the Pico 2 Micro-B port. Files may expose the RP2350 volume if the device supports it. USB serial app compatibility is separate and not guaranteed; use a computer for the serial check if unavailable. Lightning support is not assumed.</p><p><a href="https://support.apple.com/en-gb/guide/iphone/iph95baac91f/ios">External drives in iPhone Files</a></p></div><figure class="pico-figure"><img src="./diagrams/ios-direct.svg" alt="Conditional USB-C iPhone or iPad host connection by compatible USB-C to Micro-B data cable to Pico 2." width="420" height="170"><figcaption>Connection example only; storage and serial support depend on host.</figcaption></figure></div>
-
-
-
-
-
 </section>
-<section id="experiment"><h2>Change a reading and build in your browser</h2>
-<p>Find <code>.word 12, 7, 23</code> near the end of the assembly. Change 7 to 17 and predict the new trip total.</p>
-<p>Choose Build UF2, download the result and copy it to the Pico 2 in BOOTSEL mode. Compare the USB serial line with your prediction. Next, add a fourth reading or try an array of zeros.</p>
-<h3>Where the code executes</h3><p>Building in the browser and running on the hardware are different stages. Follow the numbered path:</p><ol class="pico-flow" role="list" aria-label="From browser source to physical firmware"><li><span class="pico-flow-label">Browser · host</span><strong>Edit assembly</strong><span>Computer, phone or tablet.</span><span class="pico-flow-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" focusable="false"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li><span class="pico-flow-label">Browser · local build</span><strong>Assembler → linker → UF2 packager</strong><span>Build for RV32 RISC-V.</span><span class="pico-flow-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" focusable="false"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li><span class="pico-flow-label">Host file</span><strong>Download .uf2</strong><span>The binary file does not run in the browser.</span><span class="pico-flow-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" focusable="false"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li><span class="pico-flow-label">USB programming</span><strong>Hold BOOTSEL and copy</strong><span>Copy to RP2350; firmware replaces the previous image.</span><span class="pico-flow-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" focusable="false"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li><span class="pico-flow-label">Physical board</span><strong>RP2350 executes</strong><span>RV32 bare-metal firmware runs after restart.</span><span class="pico-flow-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" focusable="false"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li><li><span class="pico-flow-label">Physical result</span><strong>Observe output</strong><span>USB serial for this firmware, or a board LED for LED firmware.</span></li></ol><p>Elsewhere in the course the browser executes RV64 programs in an emulated xv6 machine. That binary is not compatible with this RV32 bare-metal target. The browser does not directly execute code on an attached board.</p>
-<label for="pico-source">Trip computer assembly</label>
-<textarea id="pico-source" rows="17" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" disabled># Copyright © 2026 Christopher Snow
-# Pico SDK startup sets sp and calls main. This application keeps running.
-.text
-.globl main
-.type main, @function
-main:
-    call stdio_init_all
-report_again:
-    la a0, heading
-    li a1, 0
-    call write_text
+<section id="archive"><h2>Historical reference and licences</h2>
+<p>The earlier trip-computer firmware and guide are retained as technical archive material, not a task or prerequisite of Chapter XIII. Use your current selected project for the optional workflow above.</p>
 
-    la a0, distances
-    la a1, distances_end
-    call trip_total
-    call print_decimal
-
-    la a0, units
-    li a1, 1
-    call write_text
-
-    # Repeat so a terminal opened after power-on can still see the result.
-    li a0, 1000
-    call sleep_ms
-    j report_again
-.size main, . - main
-
-# a0 and a1 point to the beginning and end of the word array.
-# Returns the unsigned 32-bit total in a0. Keep the sum within 32 bits.
-.type trip_total, @function
-trip_total:
-    li a2, 0
-sum_distances:
-    beq a0, a1, return_total
-    lw t0, 0(a0)
-    add a2, a2, t0
-    addi a0, a0, 4
-    j sum_distances
-return_total:
-    mv a0, a2
-    ret
-.size trip_total, . - trip_total
-
-# Convert an unsigned 32-bit value to at most ten decimal digits.
-.type print_decimal, @function
-print_decimal:
-    addi sp, sp, -16
-    sw ra, 12(sp)
-    addi t0, sp, 10
-    sb zero, 0(t0)
-    li t1, 10
-decimal_digit:
-    remu t2, a0, t1
-    divu a0, a0, t1
-    addi t2, t2, &#39;0&#39;
-    addi t0, t0, -1
-    sb t2, 0(t0)
-    bne a0, zero, decimal_digit
-    mv a0, t0
-    li a1, 0
-    call write_text
-    lw ra, 12(sp)
-    addi sp, sp, 16
-    ret
-.size print_decimal, . - print_decimal
-
-# a0 is a terminated string and a1 says whether to append a newline.
-.type write_text, @function
-write_text:
-    mv a2, a1
-    li a1, -1
-    li a3, 1
-    tail stdio_put_string
-.size write_text, . - write_text
-
-.section .rodata
-heading:
-    .asciz &quot;Trip total: &quot;
-units:
-    .asciz &quot; km&quot;
-.balign 4
-distances:
-    .word 12, 7, 23
-distances_end:
-</textarea>
-<div class="pico-actions"><button class="primary" id="pico-build" disabled>Build UF2</button><button id="pico-restore" disabled>Restore starter</button><a id="pico-download" download="trip_computer.uf2" hidden>Download your UF2</a></div>
-<p id="pico-status" role="status"></p><pre id="pico-diagnostics" hidden></pre>
-<noscript><p>Enable JavaScript to build firmware in the browser.</p></noscript>
-
-
-
-
-</section>
-<section id="build"><h2>Build with the Pico SDK on a computer</h2>
-<p>You need a Raspberry Pi Pico 2 and a Micro USB data cable to run the image on hardware. For the build, use a computer with CMake, a build tool such as Make or Ninja, Pico SDK 2.3.1 with its TinyUSB submodule, and the Raspberry Pi RISC-V toolchain. Install the matching picotool so CMake can package the ELF as UF2.</p>
-<p>Download both files into one directory and open a terminal there. Point the two paths below at the top-level SDK and toolchain directories. If CMake cannot find your picotool installation, add <code>-Dpicotool_DIR=/path/to/picotool</code> pointing to the directory containing <code>picotoolConfig.cmake</code>.</p>
-
-
-<p><a href="./trip.S" download>Download trip.S</a> · <a href="./CMakeLists.txt" download>Download CMakeLists.txt</a></p>
-<pre tabindex="0"><code>cmake -S . -B build -DPICO_SDK_PATH=/path/to/pico-sdk -DPICO_TOOLCHAIN_PATH=/path/to/riscv-toolchain
-cmake --build build</code></pre>
-
-<p>Look for <code>build/trip_computer.uf2</code>. If picotool is on your PATH, use <code>picotool info -a build/trip_computer.uf2</code> to check that the file advertises RP2350, a RISC-V image, and USB stdin/stdout.</p>
-</section>
-<section id="port"><h2>Trace what changed on the board</h2>
-<p>On the Pico 2, the SDK startup sets the stack pointer and calls <code>main</code>. Find where <code>main</code> calls <code>trip_total</code> and passes the two ends of the array. On RV32, <code>lw</code> loads all 32 bits of a distance, and <code>sw</code> and <code>lw</code> save and restore the 32-bit return address. Keep your test sum within the unsigned 32-bit range.</p>
-<p>The assembly still converts the total to digits. It sends the text through <code>stdio_put_string</code>, using the SDK’s USB serial driver. Find where the report repeats so a terminal opened after boot can still receive it.</p>
-<p>Copy your QEMU test distances into the editor and carry over your rule to count only readings of 10 km or more. With 9, 10 and 11, predict the new total, rebuild and copy the new UF2. Check for <code>Trip total: 21 km</code>.</p>
-
-
-
-
-
-
-<ul><li><a href="https://github.com/raspberrypi/pico-sdk/tree/2.3.1">Pico SDK 2.3.1</a></li><li><a href="https://github.com/raspberrypi/pico-sdk-tools/releases/tag/v2.3.1-0">Raspberry Pi RISC-V toolchain and picotool</a></li><li><a href="https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html">Raspberry Pi Pico 2 documentation</a></li></ul></section>
+<ul><li><a href="./trip-archive.html">Historical trip-computer technical archive (optional)</a></li><li><a href="./THIRD-PARTY-NOTICES.txt">Original firmware sources and licences</a></li><li><a href="https://github.com/raspberrypi/pico-sdk/tree/2.3.1">Pinned Pico SDK 2.3.1</a></li></ul></section>
 </article></main><footer><p>Copyright © 2026 Christopher Snow</p><div><a href="https://github.com/snowch/riscv-assembly-lab">Source</a><a href="../NOTICE.md">Sources and licences</a><a href="https://snowch.github.io/assembly-lab/">Arm Assembly Lab</a><a href="https://github.com/snowch/riscv-assembly-lab/issues">Report a problem</a></div></footer></body></html>
