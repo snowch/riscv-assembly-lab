@@ -1,0 +1,37 @@
+✔ the canonical course catalogue contains ordered Chapters I–XI and every still-active legacy lesson (185.065713ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (185.38467ms)
+✔ 11.9 actual linked output symbol and mapped 32-byte extent for ordinary complete inputs (319.736559ms)
+✔ 11.9 bounded sample stays current only at matching actual checkpoint, address and run/pause (0.991553ms)
+✔ privilege-csr authored source, explicit gate and actual assembled complete source (131.813286ms)
+✔ elf-load-stack authored source, explicit gate and actual assembled complete source (122.23968ms)
+✔ ecall-write authored source, explicit gate and actual assembled complete source (49.919856ms)
+✔ exceptions-interrupts authored source, explicit gate and actual assembled complete source (39.375561ms)
+✔ timer-context-switch authored source, explicit gate and actual assembled complete source (39.004053ms)
+✔ sv39-page-walk authored source, explicit gate and actual assembled complete source (1.096659ms)
+✔ guard-page-fault authored source, explicit gate and actual assembled complete source (44.912955ms)
+✔ tlb-sfence authored source, explicit gate and actual assembled complete source (34.800848ms)
+✔ ascii-uppercase authored source, explicit gate and actual assembled complete source (121.396599ms)
+✔ 11.9 authored integration specifies actual byte and count co-primary results (1.124019ms)
+✔ ordinary 11.3 linked actual four-byte ECALL and exact distinct checkpoints (3.009652ms)
+✔ ordinary user write observations distinguish actual pre-call arguments, step return and saved result (0.698862ms)
+✔ 11.2 selected program binds exact linked entry and eight-byte marker (3.290316ms)
+✔ 11.2 current entry and result observations separate linked declarations from actual samples (3.084643ms)
+✔ 11.1/11.4/11.7 classification is static, named, distinct from current user observations (3.135979ms)
+✔ 11.1/11.7 only current linked user checkpoint registers, stale and unavailable suppressed (3.638059ms)
+✔ accepted positive historical projections match retained exact raw records (0.956422ms)
+✔ canonical positive configurations expose only complete ordinary starter and authored classification (1.017833ms)
+✔ recorded display is readable and exact immutable origin archive inventory is retained (1.871192ms)
+✔ ordinary 11.5 distinct actual linked user checkpoints (5.637642ms)
+✔ ordinary parent/child checkpoint history is current and not inferred on normal Run (0.707805ms)
+✔ 11.6 fixed positive page-walk arithmetic agrees with authored mapped examples (4.026183ms)
+✔ 11.6 fixed positive step replay and reset preserve the same three ordinary examples (1.663996ms)
+✔ 11.8 UI scenarios use the accepted mapped timeline, including authored worked positive examples (6.428599ms)
+✔ 11.8 UI fixed selector scenarios and LRU use only authored ordinary mapped pages (1.072483ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 799.808146

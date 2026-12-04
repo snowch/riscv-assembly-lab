@@ -1,0 +1,118 @@
+{
+  "id": "affine",
+  "unit": "5.6",
+  "spec": "https://github.com/snowch/riscv-assembly-lab/issues/81#issuecomment-7336351158",
+  "copy": "Unsigned wrap modulo 2^64 is defined by C on the LP64 target, unlike overflowing signed arithmetic.",
+  "task": "Edit x and multiplier; run to result and inspect unsigned decimal and sixteen-digit hexadecimal returned bits.",
+  "contract": "Inputs/output unsigned RV64 LP64; exact integer bits, not JS Number.",
+  "repairTask": "Restore the constant 3UL, then run all fresh cases.",
+  "files": [
+    {
+      "path": "start.s",
+      "sourceFile": "start.s"
+    },
+    {
+      "path": "affine.c",
+      "sourceFile": "affine.c"
+    }
+  ],
+  "repairFiles": [
+    {
+      "path": "start.s",
+      "sourceFile": "start.s"
+    },
+    {
+      "path": "affine.c",
+      "sourceFile": "affine-exercise.c"
+    }
+  ],
+  "inputs": [
+    "a0",
+    "a1"
+  ],
+  "results": [
+    "s1"
+  ],
+  "worked": [
+    "7",
+    "5",
+    "38"
+  ],
+  "cases": [
+    [
+      "0",
+      "7",
+      "3"
+    ],
+    [
+      "1",
+      "2",
+      "5"
+    ],
+    [
+      "9",
+      "0",
+      "3"
+    ],
+    [
+      "0xffffffffffffffff",
+      "1",
+      "2"
+    ],
+    [
+      "0x8000000000000000",
+      "2",
+      "3"
+    ],
+    [
+      "0xffffffffffffffff",
+      "2",
+      "1"
+    ]
+  ],
+  "target": "rv64 xv6 LP64; exact visible GNU assembly and freestanding C objects linked together before inspect_result; no hidden support file",
+  "sourceEdits": {
+    "start.s": [
+      "li a0,7",
+      "li a1,5"
+    ]
+  },
+  "entry": "start.s",
+  "exportFiles": [
+    "start.s",
+    "affine.c"
+  ],
+  "toolchainCommands": [
+    "Pinned GNU as: -march=rv64gc -mabi=lp64d -mno-relax -g start.s -o hello.o",
+    "Pinned TinyCC compile_program adapter: -c -nostdinc -fno-common affine.c (object named affine.o)",
+    "Pinned GNU ld: --no-relax --require-defined=_start -T user.ld hello.o affine.o -o hello.elf",
+    "xv6 guest: run the linked RV64 ELF; inspect inspect_result before visible xv6 exit ecall (a7=2)."
+  ],
+  "integrationGate": "Complete two-file worked and repair drafts must persist/export exact visible file bytes; actual browser multi-object build/link/observations and project UX remain independently gated. No activation by this authored fixture.",
+  "discriminatingRepairCases": [
+    {
+      "inputs": [
+        "0xffffffffffffffff",
+        "1"
+      ],
+      "wrong": [
+        "1"
+      ],
+      "repaired": [
+        "2"
+      ]
+    },
+    {
+      "inputs": [
+        "0x8000000000000000",
+        "2"
+      ],
+      "wrong": [
+        "2"
+      ],
+      "repaired": [
+        "3"
+      ]
+    }
+  ]
+}

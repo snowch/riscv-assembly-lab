@@ -54,6 +54,11 @@ function passArray64ToWasm0(arg, malloc) {
     return ptr;
 }
 
+function getArrayU64FromWasm0(ptr, len) {
+    ptr = ptr >>> 0;
+    return getBigUint64ArrayMemory0().subarray(ptr / 8, ptr / 8 + len);
+}
+
 const cachedTextEncoder = (typeof TextEncoder !== 'undefined' ? new TextEncoder('utf-8') : { encode: () => { throw Error('TextEncoder not available') } } );
 
 const encodeString = (typeof cachedTextEncoder.encodeInto === 'function'
@@ -106,6 +111,72 @@ function passStringToWasm0(arg, malloc, realloc) {
 
     WASM_VECTOR_LEN = offset;
     return ptr;
+}
+
+const ChapterXHartPairFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_chapterxhartpair_free(ptr >>> 0, 1));
+
+export class ChapterXHartPair {
+
+    static __wrap(ptr) {
+        ptr = ptr >>> 0;
+        const obj = Object.create(ChapterXHartPair.prototype);
+        obj.__wbg_ptr = ptr;
+        ChapterXHartPairFinalization.register(obj, obj.__wbg_ptr, obj);
+        return obj;
+    }
+
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        ChapterXHartPairFinalization.unregister(this);
+        return ptr;
+    }
+
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_chapterxhartpair_free(ptr, 0);
+    }
+    /**
+     * @param {Uint8Array} elf
+     * @returns {ChapterXHartPair}
+     */
+    static load(elf) {
+        const ptr0 = passArray8ToWasm0(elf, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        const ret = wasm.chapterxhartpair_load(ptr0, len0);
+        if (ret[2]) {
+            throw takeFromExternrefTable0(ret[1]);
+        }
+        return ChapterXHartPair.__wrap(ret[0]);
+    }
+    /**
+     * @param {number} hart
+     * @returns {boolean}
+     */
+    step(hart) {
+        const ret = wasm.chapterxhartpair_step(this.__wbg_ptr, hart);
+        return ret !== 0;
+    }
+    /**
+     * @param {number} hart
+     * @returns {BigUint64Array}
+     */
+    snapshot(hart) {
+        const ret = wasm.chapterxhartpair_snapshot(this.__wbg_ptr, hart);
+        var v1 = getArrayU64FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 8, 8);
+        return v1;
+    }
+    /**
+     * @param {bigint} address
+     * @returns {bigint | undefined}
+     */
+    read_ram(address) {
+        const ret = wasm.chapterxhartpair_read_ram(this.__wbg_ptr, address);
+        return ret[0] === 0 ? undefined : BigInt.asUintN(64, ret[1]);
+    }
 }
 
 const WasmRiscvFinalization = (typeof FinalizationRegistry === 'undefined')
@@ -361,6 +432,18 @@ export class WasmRiscv {
     read_register(reg) {
         const ret = wasm.wasmriscv_read_register(this.__wbg_ptr, reg);
         return BigInt.asUintN(64, ret);
+    }
+    /**
+     * Read actual RV64 user FP state without executing any instruction.
+     * Empty when unavailable; otherwise [FS, fcsr, SATP, f0..f31] as raw
+     * u64 values. No floating conversion, memory reporter or write API.
+     * @returns {BigUint64Array}
+     */
+    read_user_fp_state() {
+        const ret = wasm.wasmriscv_read_user_fp_state(this.__wbg_ptr);
+        var v1 = getArrayU64FromWasm0(ret[0], ret[1]).slice();
+        wasm.__wbindgen_free(ret[0], ret[1] * 8, 8);
+        return v1;
     }
     /**
      * Reads Program Counter content.

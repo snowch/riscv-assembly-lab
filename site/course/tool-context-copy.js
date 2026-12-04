@@ -136,19 +136,19 @@ export default {
     "preparation": [
       {
         "label": "Array addresses and memory loads",
-        "href": "../lessons/array-addresses/"
+        "href": "../lessons/array-indexing/"
       },
       {
         "label": "Calls and returns",
-        "href": "../lessons/calls-and-returns/"
+        "href": "../lessons/leaf-call/"
       },
       {
         "label": "xv6 system calls",
-        "href": "../lessons/system-calls/"
+        "href": "../lessons/ecall-write/"
       },
       {
         "label": "Executable entry",
-        "href": "../lessons/elf-entry/"
+        "href": "../lessons/elf-load-stack/"
       }
     ],
     "workedTitle": "Own the inputs and exit",

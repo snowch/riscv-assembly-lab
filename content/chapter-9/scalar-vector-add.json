@@ -1,0 +1,70 @@
+{
+  "id": "scalar-vector-add",
+  "module": "chapter-9",
+  "title": "Scalar and vector array addition independent project",
+  "summary": "Repair the vector loop, compare actual equal outputs and guard under scoped targets.",
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "before": [
+    "Write both algorithms against the same inputs. A shorter vector instruction stream is not by itself a hardware speed measurement; memory traffic, bandwidth, vector implementation and workload matter."
+  ],
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V unprivileged ISA 20240411, C v2.0, Zbb v1.0, V v1.0",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    },
+    {
+      "title": "RISC-V ELF psABI",
+      "url": "https://riscv-non-isa.github.io/riscv-elf-psabi-doc/"
+    }
+  ],
+  "observe": [
+    "a3",
+    "t0",
+    "a0",
+    "a1",
+    "a2"
+  ],
+  "result": "a3",
+  "firstRun": "With the original n=11, run the intentionally safe in-bounds subtraction mismatch externally. Compare the scalar and vector output buffers before repair. Replace vsub.vv with vadd.vv, then download and rebuild.",
+  "firstObservation": "Expected original n=11: scalar output is eleven 12s; the subtraction starter vector output is -10, -8, -6, -4, -2, 0, 2, 4, 6, 8, 10. After repair both outputs are eleven 12s; both guards stay unchanged.",
+  "experiment": {
+    "task": "Run the original n=11 mismatch once, then repair the visible vsub.vv to vadd.vv and rebuild. Exercise the ordinary in-bounds fresh cases below only after repair.",
+    "hint": "Finish check: both output buffers equal element-by-element, both loops use the requested count, a3 is zero at inspect_result, and the original guards 0x13579bdf and 0x2468ace0 are unchanged. Only actual trace supports instruction count."
+  },
+  "chapterDrafts": {
+    "reference": {
+      "title": "Deliberate reference after attempt",
+      "sourceFile": "scalar-vector-add-reference.s",
+      "externalSource": "scalar-vector-add-reference-linux.s",
+      "task": "Compare after repair."
+    },
+    "blank": {
+      "title": "Optional blank draft",
+      "sourceFile": "scalar-vector-add-blank.s",
+      "task": "Independent blank attempt."
+    }
+  },
+  "track": "advanced-external-candidate",
+  "externalSource": "scalar-vector-add-linux.s",
+  "targetFlags": {
+    "assembler": "-march=rv64gc -mabi=lp64d with visible .option arch,+v",
+    "qemu": "-cpu rv64,v=true,vlen=128,elen=64,vext_spec=v1.0 (also tested VLEN256)"
+  },
+  "integrationGate": "No browser Run unless C qualifies exact scoped extension/OS and actual debugger state. Distinct visible Linux source and qualified external tool workflow only after review; never silently substitute exit or fake Run.",
+  "cases": [
+    0,
+    1,
+    5,
+    11,
+    17
+  ],
+  "logicalTraffic": "12*n bytes, two reads and one write; not cache traffic."
+}

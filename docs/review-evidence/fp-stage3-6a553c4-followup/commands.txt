@@ -1,0 +1,10 @@
+Prior strict FP1, FP2, LD smoke commands initiated at prior exact runtime b05d156b, completed after prior run; logs retained without new runtime change.
+RISCV_QEMU=/tmp/riscv-qemu.qvV4FR/usr/bin/qemu-riscv64 node tools/check-fp-representation.js
+RISCV_QEMU=/tmp/riscv-qemu.qvV4FR/usr/bin/qemu-riscv64 node tools/check-fp-division.js
+node tools/check-misaligned-ld.js --guest-only --smoke
+Serial follow-up after A released CPU lane:
+RISCV_QEMU=/tmp/riscv-qemu.qvV4FR/usr/bin/qemu-riscv64 node tools/check-fp-lesson-ops.js
+node tools/check-fp-production-browser.js --stage3-only
+node --test --test-concurrency=1 tests/fp-lesson-ops.test.js
+Exact canonical fixtures compared byte-for-byte against B #100 ec5a355; no B edits.
+Only follow-up changes: test-only static expectation export, stage3-only production browser script option and evidence/docs. Runtime/source/archive/checkpoint unchanged from #102 prior exact.

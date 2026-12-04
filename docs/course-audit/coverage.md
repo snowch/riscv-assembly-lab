@@ -44,3 +44,24 @@ Unit 2.10 adds actual JAL/JALR linked PC and link-register observations in compl
 ### Chapter II M-extension evidence (in draft)
 
 The specified RV64 M-extension multiplication and division catalogue is exercised in units 2.12–2.13. Actual xv6 and independent QEMU tests cover MUL, MULH, MULHU, MULHSU, MULW, DIV, REM, DIVU, REMU, DIVW, REMW, DIVUW and REMUW, including signed overflow, zero divisors and word extension. Unit 2.14 combines DIVU with an independently editable loop and full-range unsigned input. These are finite functional checks on the qualified runtime, with independent chapter acceptance pending. See the [runtime qualification entries](runtime.md#chapter-ii-multiplication-qualification).
+
+### Chapter III 3.5 non-UI technical checkpoint (draft)
+
+The specified single-file RV64 LI/LA/CALL program now has opt-in same-build object/linked ELF evidence and finite actual xv6 fixture checks. The independent native readelf comparison and Linux/QEMU assertion checker are separate from learner execution. Relocations retain symbol-table identity and explicit addends; the object-to-linked mapping does not claim applicability when the specified uncompressed, non-relaxed correspondence is absent. The learner-facing unit remains unimplemented under the #76 UX hold; general ELF/linker, multi-object and compressed/relaxed cases remain outside this qualification.
+
+### Chapter X canonical integrated candidate — A and local fetch scope
+
+The eight-unit #106 candidate retains real ordinary one/two-hart shared
+word, LR/SC and AMOADD, lock and counter repair observations; conceptual
+10.5/10.6 explicitly are not CPU or formal memory-model traces. The
+architect's #103 [SPEC_READY 7388733557](https://github.com/snowch/riscv-assembly-lab/issues/103#issuecomment-7388733557)
+supersedes the former executable instruction-modification exercise with
+a complete **static** one-hart 10.7 program. It retains the local
+instruction-fetch synchronization objective, distinguishes the two
+prelinked functions and fresh linked source/ELF edits, and explicitly
+does not test stale fetch, code mutation, memory protection or
+physical/remote cache coherence. Prior technical records remain
+historical evidence, not current product claims. See
+[Chapter X integration](chapter10-final-integration.md).
+No further legacy routes are retired in this batch. Independent exact
+chapter/runtime/UX acceptance and publication remain required.

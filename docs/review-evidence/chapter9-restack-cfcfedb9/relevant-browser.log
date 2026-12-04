@@ -1,0 +1,94 @@
+
+Running 3 tests using 2 workers
+(node:1614899) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1614898) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1614899) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1614898) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+OFFLINE_JOURNEY downloaded and disconnected
+OFFLINE_JOURNEY opening hello-world
+OFFLINE_JOURNEY opening meet-the-machine
+OFFLINE_JOURNEY opening source-to-machine
+OFFLINE_JOURNEY opening program-structure
+OFFLINE_JOURNEY opening add-inside-processor
+OFFLINE_JOURNEY opening focus-on-instructions
+OFFLINE_JOURNEY opening write-your-own-program
+OFFLINE_JOURNEY opening take-program-outside
+OFFLINE_JOURNEY read-bits
+OFFLINE_JOURNEY one-pattern-two-readings
+OFFLINE_JOURNEY add-subtract
+OFFLINE_JOURNEY selected result breakpoint true
+OFFLINE_JOURNEY clicked start Starting
+INITIAL {"width":1440,"height":1000,"overflow":0,"editor":{"top":287.84375,"bottom":647.84375,"height":360},"toolbar":{"top":647.84375,"bottom":728.734375,"height":80.890625},"action":{"top":656.84375,"bottom":696.84375,"height":40},"reading":{"top":0,"bottom":0,"height":0},"next":{"top":0,"bottom":0,"height":0},"last":{"top":0,"bottom":0,"height":0},"window":{"top":0,"bottom":0,"height":0},"folds":0}
+OFFLINE_JOURNEY carry-overflow
+OFFLINE_JOURNEY selected result breakpoint true
+OFFLINE_JOURNEY clicked start Starting
+ENTRY 65536 [ 2, 4, 2 ]
+ACTUAL_STEP 7 65538
+ACTUAL_STEP 12 65542
+ACTUAL_STEP 10 65544
+RESULT {"width":1440,"height":1000,"overflow":0,"editor":{"top":287.84375,"bottom":647.84375,"height":360},"toolbar":{"top":647.84375,"bottom":728.734375,"height":80.890625},"action":{"top":656.84375,"bottom":696.84375,"height":40},"reading":{"top":858.328125,"bottom":882.171875,"height":23.84375},"next":{"top":774.765625,"bottom":798.609375,"height":23.84375},"last":{"top":831.4375,"bottom":855.28125,"height":23.84375},"window":{"top":310.203125,"bottom":516.9375,"height":206.734375},"folds":0}
+·OFFLINE_JOURNEY word-results
+OFFLINE_JOURNEY change-selected-bits
+OFFLINE_JOURNEY shift-and-sign
+OFFLINE_JOURNEY compare-same-bits
+OFFLINE_JOURNEY branch-next-pc
+OFFLINE_JOURNEY jump-next-pc
+OFFLINE_JOURNEY loop-sum
+OFFLINE_JOURNEY multiply-halves
+OFFLINE_JOURNEY divide-and-remainder
+OFFLINE_JOURNEY decimal-digit-counter
+OFFLINE_JOURNEY addresses-and-values
+OFFLINE_JOURNEY load-store-eight-bytes
+OFFLINE_JOURNEY memory-widths-and-endian
+OFFLINE_JOURNEY alignment-and-target-behavior
+OFFLINE_JOURNEY array-indexing
+OFFLINE_JOURNEY pointer-reversal
+OFFLINE_JOURNEY bounded-strings
+OFFLINE_JOURNEY record-layout
+OFFLINE_JOURNEY array-string-library
+OFFLINE_JOURNEY leaf-call
+OFFLINE_JOURNEY argument-return-convention
+OFFLINE_JOURNEY stack-frame
+OFFLINE_JOURNEY nested-call-repair
+OFFLINE_JOURNEY stack-arguments-recursion
+OFFLINE_JOURNEY c-assembly-interoperability
+OFFLINE_JOURNEY aggregate-layout-abi
+OFFLINE_JOURNEY stats-library
+OFFLINE_JOURNEY directives-sections-symbols
+OFFLINE_JOURNEY object-unresolved-symbols
+OFFLINE_JOURNEY pc-relative-relocations
+OFFLINE_JOURNEY linker-relaxation
+OFFLINE_JOURNEY elf-headers-segments
+OFFLINE_JOURNEY linker-scripts-placement
+OFFLINE_JOURNEY mixed-project-repair
+OFFLINE_JOURNEY rebuild-exported-source
+OFFLINE_JOURNEY clock-latency-throughput
+OFFLINE_JOURNEY five-stage-pipeline
+OFFLINE_JOURNEY data-hazards-forwarding
+OFFLINE_JOURNEY control-hazards-flush
+OFFLINE_JOURNEY branch-prediction-model
+OFFLINE_JOURNEY memory-hierarchy-locality
+OFFLINE_JOURNEY cache-mapping-lru
+OFFLINE_JOURNEY cache-write-policies
+OFFLINE_JOURNEY sequential-strided-arrays
+OFFLINE_JOURNEY superscalar-renaming-ooo
+OFFLINE_JOURNEY integrated-performance-comparison
+OFFLINE_JOURNEY read-binary32
+OFFLINE_JOURNEY precision-binary64-rounding
+OFFLINE_JOURNEY fp-load-store
+OFFLINE_JOURNEY fp-arithmetic-rounding
+OFFLINE_JOURNEY hard-float-call
+OFFLINE_JOURNEY numerical-calibration
+OFFLINE_JOURNEY compressed-mixed-width
+OFFLINE_JOURNEY zbb-bit-operations
+OFFLINE_JOURNEY vector-length
+OFFLINE_JOURNEY vector-load-add-store
+OFFLINE_JOURNEY vector-mask-strip-mining
+OFFLINE_JOURNEY scalar-vector-add
+OFFLINE_JOURNEY addition-wraps
+·
+  3 passed (1.8m)

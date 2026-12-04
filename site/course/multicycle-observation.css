@@ -1,0 +1,26 @@
+/* 3.8 uses the approved single actual action row and conceptual diagram. */
+.multicycle-observation .datapath-stages {
+  grid-template-columns:repeat(auto-fit,minmax(90px,1fr));
+}
+.multicycle-observation .datapath-stages li[hidden] { display:none; }
+.cycle-latches {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);
+  gap:3px 10px;
+  margin:4px 0;
+  font-size:.84rem;
+}
+.cycle-latches dd { margin:0; overflow-wrap:anywhere; }
+#cycle-commit { font-weight:700; }
+.model-timing label {
+  display:inline-flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:4px 12px 4px 0;
+}
+.model-timing input { width:5rem; }
+@container(max-width:420px) {
+  .multicycle-observation .datapath-stages { grid-template-columns:1fr; }
+  .multicycle-observation .datapath-stages button { min-height:44px; text-align:start; }
+}

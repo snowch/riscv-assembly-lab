@@ -6,17 +6,19 @@ import {
   loadExercise,
   returnToExample,
   openTools,
+  openPlaygroundExample,
+  choosePlaygroundExample,
 } from "./editor-helpers.js";
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { loadLessons } from "../../tools/course-data.js";
-const lessons = await loadLessons();
+import { loadPublishedLegacyLessons } from "../../tools/course-data.js";
+const lessons = await loadPublishedLegacyLessons();
 const go = async (page, id) => {
   await page.goto("/lessons/" + id + "/");
   await expect(page.locator("#run")).toBeEnabled();
 };
 
-test("every published lesson has readable, connected course views in both themes", async ({
+test("every still-active legacy lesson has readable, connected course views in both themes", async ({
   page,
 }) => {
   test.setTimeout(180000);
@@ -68,7 +70,7 @@ test("step, continue, challenge feedback and case inspection use actual observat
   page,
 }) => {
   test.setTimeout(90000);
-  await go(page, "addition");
+  await go(page, "addition-wraps");
   await page.locator("#step").click();
   await expect(page.locator("#state-badge")).toHaveText("Paused", {
     timeout: 45000,
@@ -76,12 +78,12 @@ test("step, continue, challenge feedback and case inspection use actual observat
   await expect(page.locator("#t0-decimal")).toHaveText("0");
   await page.locator("#step").click();
   await expect(page.locator("#state-badge")).toHaveText("Paused");
-  await expect(page.locator("#t0-decimal")).toHaveText("7");
+  await expect(page.locator("#t0-decimal")).toHaveText("18446744073709551614");
   await page.locator("#continue").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished", {
     timeout: 45000,
   });
-  await expect(page.locator("#t2-decimal")).toHaveText("12");
+  await expect(page.locator("#t2-decimal")).toHaveText("3");
   await expect(page.locator("#current-instruction")).toContainText(
     "reporting checkpoint",
   );
@@ -101,7 +103,7 @@ test("step, continue, challenge feedback and case inspection use actual observat
     timeout: 45000,
   });
   await expect(page.locator("#case-results .passed")).toHaveCount(
-    lessonBy("addition").challenge.cases.length,
+    lessonBy("addition-wraps").challenge.cases.length,
   );
   await page.getByRole("button", { name: "Inspect this case" }).first().click();
   await expect(page.locator("#register-note")).toContainText(
@@ -111,36 +113,32 @@ test("step, continue, challenge feedback and case inspection use actual observat
   await expect(page.locator("#snapshot-note")).toBeVisible();
 });
 
-test("byte views identify decimal offsets and preserve before/after observations", async ({
-  page,
-}, info) => {
-  await go(page, "loads-and-stores");
-  await openTools(page, "memory");
-  await expect(page.locator(".memory-offset").nth(2)).toHaveText("+16");
-  await expect(page.locator("#memory-note")).toContainText("decimal");
-  await page.locator("#run").click();
-  await expect(page.locator("#state-badge")).toHaveText("Finished", {
-    timeout: 45000,
-  });
-  await expect(page.locator("#memory-note")).toContainText("observed at 0x");
-  await page.locator(".memory-byte").nth(8).click();
-  await expect(page.locator("#byte-inspection")).toContainText("0x");
-  await page.locator("#memory-before").click();
-  await expect(page.locator("#memory-note")).toContainText("before execution");
-  await expect(page.locator("#byte-inspection")).toHaveText(
-    "Choose a byte to inspect this view.",
-  );
-  await page.screenshot({
-    path: ".artifacts/" + info.project.name + "-course-memory.png",
-    fullPage: true,
-    animations: "disabled",
-  });
+test("canonical memory view preserves actual source and addressed byte observations", async ({page},info) => {
+  await page.goto("/lessons/load-store-eight-bytes/");
+  await page.locator("#debug").click();
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
+  await expect(page.locator("#ldst-calc")).toContainText("+ (8)");
+  const values=page.locator("#ldst-bytes .ldst-byte-value");
+  await expect(values.nth(8)).toHaveText("88");
+  await expect(values.nth(16)).toHaveText("00");
+  await page.locator("#step").click();
+  await expect(page.locator("#state-badge")).toHaveText("Paused");
+  await expect(page.locator("#ldst-calc")).toContainText("+ (16)");
+  await page.locator("#step").click();
+  await expect(page.locator("#state-badge")).toHaveText("Paused");
+  await expect(values.nth(8)).toHaveText("88");
+  await expect(values.nth(16)).toHaveText("88");
+  await page.locator("#ldst-last summary").click();
+  await expect(page.locator("#ldst-before")).toContainText("00");
+  await expect(page.locator("#ldst-after")).toContainText("88");
+  await page.screenshot({path:".artifacts/"+info.project.name+"-course-memory.png",fullPage:true,animations:"disabled"});
 });
 
 test("C really compiles, exports complete source and reports source-line errors", async ({
   page,
 }) => {
-  await go(page, "c-return-values");
+  await openPlaygroundExample(page, "c-return-values");
+  const projectId=await page.locator("#project-picker").inputValue();
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished", {
     timeout: 45000,
@@ -151,11 +149,12 @@ test("C really compiles, exports complete source and reports source-line errors"
   await expect(page.locator("#compiled-source")).toHaveText(
     await page.locator("#source").inputValue(),
   );
-  await page.locator("#complete-program > summary").click();
+  await openTools(page,"program");
+  if(!await page.locator("#complete-program").evaluate(el=>el.open))await page.locator("#complete-program > summary").click();
   const pending = page.waitForEvent("download");
   await page.locator("#download-complete").click();
   const download = await pending;
-  expect(download.suggestedFilename()).toBe("c-return-values-complete.zip");
+  expect(download.suggestedFilename()).toBe(projectId+"-complete.zip");
   const bytes = await readFile(await download.path());
   const files = {};
   let offset = 0;
@@ -179,7 +178,7 @@ test("C really compiles, exports complete source and reports source-line errors"
   await expect(page.locator("#state-badge")).toHaveText("Error", {
     timeout: 30000,
   });
-  await expect(page.locator("#diagnostic-lines")).toContainText("lesson.c:2:");
+  await expect(page.locator("#diagnostic-lines")).toContainText("main.c:2:");
   await page.locator(".diagnostic-link").first().click();
   expect(await selectedSource(page)).toContain("missing_name");
   await expect(page.locator("#a0-decimal")).toHaveText("—");
@@ -188,7 +187,7 @@ test("C really compiles, exports complete source and reports source-line errors"
 test("completion and independent drafts survive navigation without forcing progress gates", async ({
   page,
 }) => {
-  await go(page, "addition");
+  await go(page, "addition-wraps");
   const contents = page.locator("#course-navigation");
   await expect(contents).toBeHidden();
   await expect(page.locator("#course-toggle")).toBeEnabled();
@@ -225,7 +224,7 @@ test("completion and independent drafts survive navigation without forcing progr
     "open",
     false,
   );
-  await expect(page.locator("#fundamentals")).toHaveJSProperty("open", false);
+  await expect(page.locator("#arithmetic")).toHaveJSProperty("open", false);
   await expect(page.locator(".home-hero-art img")).toBeVisible();
   await expect
     .poll(() =>
@@ -235,13 +234,15 @@ test("completion and independent drafts survive navigation without forcing progr
     )
     .toBe(true);
   await page.locator("#course-contents > summary").click();
-  await page.locator("#fundamentals > summary").click();
-  await page.locator('.course-module a[href="./lessons/addition/"]').click();
+  await page.locator("#arithmetic > summary").click();
+  await page.locator('.course-module a[href="./lessons/addition-wraps/"]').click();
   await expect(page.locator("#source")).toHaveValue(
     "li t0,8\nli t1,9\nadd t2,t0,t1",
   );
   await expect(page.locator("#lesson-complete")).toBeChecked();
-  await go(page, "signed-readings");
+  // Same still-active general legacy register view; the canonical signed
+  // lesson has its own actual state tests and the retired source/cases stay in the corpus.
+  await go(page, "compare-values");
   await openTools(page, "registers");
   await expect(page.locator("#reading")).toBeVisible();
   await expect(page.locator("#bit-view")).toBeVisible();
@@ -267,7 +268,7 @@ test("prediction accepts the minus sign used in the lesson prose", async ({
 test("fixture controls stay locked while paused and restoring code starts a fresh CPU", async ({
   page,
 }) => {
-  await go(page, "addition");
+  await go(page, "addition-wraps");
   await fillSource(page, "li t0,99\nli t1,5\nadd t2,t0,t1");
   await page.locator("#step").click();
   await expect(page.locator("#state-badge")).toHaveText("Paused", {
@@ -280,7 +281,7 @@ test("fixture controls stay locked while paused and restoring code starts a fres
     timeout: 45000,
   });
   await page.locator("#step").click();
-  await expect(page.locator("#t0-decimal")).toHaveText("7");
+  await expect(page.locator("#t0-decimal")).toHaveText("18446744073709551614");
   await loadExercise(page);
   await page.locator("#step").click();
   await expect(page.locator("#state-badge")).toHaveText("Paused", {
@@ -292,26 +293,20 @@ test("fixture controls stay locked while paused and restoring code starts a fres
   await expect(page.locator("#case-picker button").first()).toBeEnabled();
 });
 
-test("recorded system-call cases restore their own output and state", async ({
-  page,
-}) => {
+test("complete user write cases retain current output and count, clearing old results on edit", async ({page})=>{
   test.setTimeout(90000);
-  await go(page, "system-calls");
-  await loadExercise(page);
-  await page.locator("#reference-solution > summary").click();
-  await page.locator("#use-reference").click();
-  await page.locator("#check-cases").click();
-  await expect(page.locator("#state-badge")).toHaveText("Passed", {
-    timeout: 60000,
-  });
-  await expect(page.locator("#console")).toHaveText("trip\n");
-  await page.getByRole("button", { name: "Inspect this case" }).first().click();
-  await expect(page.locator("#t2-decimal")).toHaveText("0");
-  await expect(page.locator("#console")).toContainText("No console text");
-  await expect(page.locator("#serial")).toContainText("RVLAB_STATE_V2");
-  await page.getByRole("button", { name: "Inspect this case" }).nth(1).click();
-  await expect(page.locator("#t2-decimal")).toHaveText("1");
-  await expect(page.locator("#console")).toHaveText("t");
+  await go(page,"ecall-write");
+  const starter=await page.locator("#source").inputValue();
+  for(const [length,output] of [[3,"Hi\n"],[0,"(empty)"],[1,"H"]]){
+    await fillSource(page,starter.replace("li a2,3","li a2,"+length));
+    await expect(page.locator("#ecall-write-detail")).toBeHidden();
+    await page.locator("#run").click();
+    await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:60000});
+    await expect(page.locator("#ecall-write-saved")).toHaveText("Actual s0 "+length);
+    await expect(page.locator("#ecall-write-output")).toHaveText(output);
+    await page.locator("#continue").click();await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:60000});
+    await expect(page.locator("#ecall-write-detail")).toBeHidden();
+  }
 });
 
 test("compiler warnings and download failures remain visible, tab drafts survive blocked storage", async ({
@@ -325,11 +320,13 @@ test("compiler warnings and download failures remain visible, tab drafts survive
       throw new Error("blocked");
     };
   });
-  await go(page, "c-return-values");
+  await openPlaygroundExample(page, "c-return-values");
   const code = "long lesson(long a,long b){long *p=a;return a+b;}";
   await fillSource(page, code);
-  await loadExercise(page);
-  await returnToExample(page);
+  const projectId=await page.locator("#project-picker").inputValue();
+  await choosePlaygroundExample(page,"add-subtract");
+  await openTools(page,"projects");
+  await page.locator("#project-picker").selectOption(projectId);
   await expect(page.locator("#source")).toHaveValue(code);
   await page.locator("#run").click();
   await page.locator("#runner-intro [data-continue]").click();
@@ -338,7 +335,8 @@ test("compiler warnings and download failures remain visible, tab drafts survive
   });
   await expect(page.locator("#diagnostic-lines")).toContainText("warning:");
   await page.route("**/course/user.ld", (route) => route.abort());
-  await page.locator("#complete-program > summary").click();
+  await openTools(page,"program");
+  if(!await page.locator("#complete-program").evaluate(el=>el.open))await page.locator("#complete-program > summary").click();
   await page.locator("#download-complete").click();
   await expect(page.locator("#run-status")).toContainText("Could not download");
 });

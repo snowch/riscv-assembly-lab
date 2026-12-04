@@ -1,0 +1,90 @@
+{
+  "id": "two-harts-shared-word",
+  "module": "chapter-10",
+  "title": "Two harts, one shared word",
+  "summary": "Compare an intentionally synchronized lost-update case with a conceptual event model.",
+  "before": [
+    "Each hart has its own registers and PC. Both can address the same memory. Each reads the old counter before either writes it. Predict how many increments survive."
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V unprivileged ISA 20240411 (A v2.1, Zifencei v2.0, RVWMO v2.0)",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    },
+    {
+      "title": "RISC-V privileged ISA",
+      "url": "https://docs.riscv.org/reference/isa/priv/priv-index.html"
+    }
+  ],
+  "experiment": {
+    "task": "Use MODE0 COUNT1 only. At qualified real target observe both actual read checkpoints before store, initial0/7/-1 and final1/8/0. Compare separately labelled model serial vs both reads before writes.",
+    "hint": "Fences order readiness, not indivisibility."
+  },
+  "kind": "program",
+  "language": "asm",
+  "foldSource": false,
+  "observe": [
+    "s0",
+    "t2"
+  ],
+  "result": "t2",
+  "firstRun": "At qualified target pause all harts at actual hart0 inspect_result; inspect actual hart IDs/PC/read/store event order and shared bytes.",
+  "firstObservation": "Expected one surviving increment for the deliberate barrier (1,8,0), not a claim every unprotected run loses updates.",
+  "projects": {
+    "a": {
+      "folder": "two-harts-shared-word",
+      "entry": "lesson.s",
+      "files": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "exportFiles": [
+        "lesson.s",
+        "lab.ld"
+      ],
+      "target": {
+        "kind": "bare-metal-qemu-virt-candidate",
+        "smp": 2,
+        "memory": "128M",
+        "bios": "none",
+        "assembler": "-march=rv64ima_zicsr_zifencei -mabi=lp64",
+        "linker": "-T lab.ld --no-relax",
+        "command": "qemu-system-riscv64 -machine virt -smp 2 -m 128M -bios none -kernel lab.elf -nographic -S -gdb tcp::1234"
+      },
+      "gate": "Selected bounded ordinary hart reference; current exact integrated runtime/UX and independent chapter review/publication gates required."
+    }
+  },
+  "integrationGate": "Selected bounded ordinary hart reference; current exact integrated runtime/UX and independent chapter review/publication gates required.",
+  "caseColumns": [
+    "Initial",
+    "Expected counter"
+  ],
+  "cases": [
+    [
+      0,
+      1
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      -1,
+      0
+    ]
+  ],
+  "model": {
+    "title": "Conceptual event order — not real hart trace",
+    "orders": [
+      "H0 read,H0 write,H1 read,H1 write",
+      "H1 read,H1 write,H0 read,H0 write",
+      "H0 read,H1 read,H0 write,H1 write"
+    ],
+    "results": [
+      2,
+      2,
+      1
+    ]
+  },
+  "bounds": "MODE0 COUNT exactly1; reject invalid combinations before running."
+}

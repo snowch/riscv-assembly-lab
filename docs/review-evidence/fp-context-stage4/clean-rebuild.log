@@ -1,0 +1,153 @@
+make: Entering directory '/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest'
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64 -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/entry.o kernel/entry.S
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/start.o kernel/start.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/console.o kernel/console.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/printf.o kernel/printf.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/uart.o kernel/uart.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/kalloc.o kernel/kalloc.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/spinlock.o kernel/spinlock.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/string.o kernel/string.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/main.o kernel/main.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/vm.o kernel/vm.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/proc.o kernel/proc.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64 -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/swtch.o kernel/swtch.S
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64 -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/trampoline.o kernel/trampoline.S
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/trap.o kernel/trap.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64 -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/fpcontext.o kernel/fpcontext.S
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/syscall.o kernel/syscall.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/sysproc.o kernel/sysproc.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/bio.o kernel/bio.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/fs.o kernel/fs.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/log.o kernel/log.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/sleeplock.o kernel/sleeplock.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/file.o kernel/file.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/pipe.o kernel/pipe.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/exec.o kernel/exec.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/sysfile.o kernel/sysfile.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64 -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/kernelvec.o kernel/kernelvec.S
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/plic.o kernel/plic.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -fdebug-prefix-map=/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest=/guest -march=rv64imac_zicsr_zifencei -mabi=lp64   -c -o kernel/virtio_disk.o kernel/virtio_disk.c
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-gcc -std=gnu17 -Wall -Wno-infinite-recursion -O3 -fno-omit-frame-pointer -g -march=rv64gc -mabi=lp64d -MD -mcmodel=medany -ffreestanding -fno-common -nostdlib -mno-relax -I. -fno-stack-protector -fno-pie -no-pie -march=rv64g -nostdinc -I. -Ikernel -c user/initcode.S -o user/initcode.o
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-ld -melf64lriscv -z max-page-size=4096 -N -e start -Ttext 0 -o user/initcode.out user/initcode.o
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-ld: warning: user/initcode.out has a LOAD segment with RWX permissions
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-objcopy -S -O binary user/initcode.out user/initcode
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-objdump -S user/initcode.o > user/initcode.asm
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-ld -melf64lriscv -z max-page-size=4096 -T kernel/kernel.ld -o kernel/kernel kernel/entry.o kernel/start.o kernel/console.o kernel/printf.o kernel/uart.o kernel/kalloc.o kernel/spinlock.o kernel/string.o kernel/main.o kernel/vm.o kernel/proc.o kernel/swtch.o kernel/trampoline.o kernel/trap.o kernel/fpcontext.o kernel/syscall.o kernel/sysproc.o kernel/bio.o kernel/fs.o kernel/log.o kernel/sleeplock.o kernel/file.o kernel/pipe.o kernel/exec.o kernel/sysfile.o kernel/kernelvec.o kernel/plic.o kernel/virtio_disk.o
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-ld: warning: cannot find entry symbol _entry; defaulting to 0000000080000000
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-ld: warning: kernel/kernel has a LOAD segment with RWX permissions
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-objdump -S kernel/kernel > kernel/kernel.asm
+/workspace/scratch/pico64/toolchain/bin/riscv32-pico-elf-objdump -t kernel/kernel | sed '1,/SYMBOL TABLE/d; s/ .* / /; /^$/d' > kernel/kernel.sym
+make: Leaving directory '/workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest'
+9b9e5becd8bb83a2a0946fb1596cbe6b13183c227e3a54c04f52f80900de05e4  /workspace/scratch/riscv-fp-context-clean-rebuild/guest/guest/kernel/kernel
+9b9e5becd8bb83a2a0946fb1596cbe6b13183c227e3a54c04f52f80900de05e4  site/images/kernel
+CLEAN_KERNEL_BYTE_IDENTICAL
+warning: /workspace/scratch/riscv-fp-context-clean-rebuild/runtime/wasm/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+warning: /workspace/scratch/riscv-fp-context-clean-rebuild/runtime/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+warning: /workspace/scratch/riscv-fp-context-clean-rebuild/runtime/cli/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde v1.0.219
+   Compiling rustc_apfloat v0.2.3+llvm-462a31f5a5ab
+   Compiling bitflags v2.13.2
+   Compiling smallvec v1.16.6
+   Compiling fnv v1.0.7
+   Compiling syn v2.0.119
+   Compiling serde_derive v1.0.219
+   Compiling bincode v1.3.3
+   Compiling serde-big-array v0.5.1
+   Compiling riscv_emu_rust v0.2.0 (/workspace/scratch/riscv-fp-context-clean-rebuild/runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.39s
+     Running unittests src/lib.rs (/workspace/scratch/riscv-fp-context-clean-rebuild/target/debug/deps/riscv_emu_rust-291823bc13238133)
+
+running 52 tests
+test cpu::test_cpu::disassemble_next_instruction ... ok
+test cpu::test_cpu::exception ... ok
+test cpu::test_cpu::decode ... ok
+test cpu::test_cpu::fetch ... ok
+test cpu::test_cpu::fp_add_single_results_and_flags ... ok
+test cpu::test_cpu::fp_add_double_all_round_modes_and_sticky_flags ... ok
+test cpu::test_cpu::fp_div_overflow_directed_and_tininess ... ok
+test cpu::test_cpu::fp_fs_disabled_traps_and_enabled_marks_dirty ... ok
+test cpu::test_cpu::fp_lesson_compare_convert_class ... ok
+test cpu::test_cpu::fp_lesson_mul_fused_and_flags ... ok
+test cpu::test_cpu::hardocded_zero ... ok
+test cpu::test_cpu::initialize ... ok
+test cpu::test_cpu::interrupt ... ok
+test cpu::test_cpu::fp_raw_moves_keep_payload_and_box_single ... ok
+test cpu::test_cpu::fp_div_special_cases_and_boxing ... ok
+test cpu::test_cpu::jalr_clears_bit_zero_and_preserves_link ... ok
+test cpu::test_cpu::read_register ... ok
+test cpu::test_cpu::fp_div_all_modes_flags_and_underflow ... ok
+test cpu::test_cpu::tick_operate ... ok
+test cpu::test_cpu::uncompress ... ok
+test cpu::test_cpu::tick ... ok
+test cpu::test_cpu::update_pc ... ok
+test cpu::test_cpu::update_xlen ... ok
+test cpu::test_decode_cache::get ... ok
+test cpu::test_cpu::wfi ... ok
+test memory::tests::doubleword_reads_match_little_endian_bytes_at_all_offsets ... ok
+test cpu::test_decode_cache::initialize ... ok
+test cpu::test_decode_cache::insert ... ok
+test memory::tests::doubleword_writes_preserve_neighbor_bytes_at_all_offsets ... ok
+test mmu::permission_tests::denied_access_does_not_set_accessed_or_dirty_bits ... ok
+test mmu::permission_tests::explicit_translation_flush_rechecks_changed_pte_permissions ... ok
+test mmu::permission_tests::mprv_uses_current_mpp_bits_and_does_not_affect_instruction_fetch ... ok
+test mmu::permission_tests::privilege_transition_discards_supervisor_cached_access ... ok
+test mmu::permission_tests::mxr_allows_execute_only_reads_without_granting_writes ... ok
+test mmu::permission_tests::sfence_instruction_flushes_a_cached_translation ... ok
+test mmu::permission_tests::supervisor_sum_allows_user_data_but_never_user_execution ... ok
+test mmu::permission_tests::sum_and_mxr_do_not_let_user_mode_access_a_guard_page ... ok
+test test_emulator::enable_page_cache ... ignored
+test test_emulator::get_addredd_of_symbol ... ignored
+test mmu::permission_tests::user_page_permissions_allow_valid_user_accesses ... ok
+test test_emulator::load_program_for_symbols ... ignored
+test test_emulator::run ... ignored
+test test_emulator::run_program ... ignored
+test test_emulator::initialize ... ok
+test test_emulator::run_test ... ignored
+test test_emulator::setup_dtb ... ignored
+test test_emulator::setup_filesystem ... ignored
+test test_emulator::setup_program ... ignored
+test test_emulator::tick ... ignored
+test test_emulator::update_xlen ... ignored
+test mmu::permission_tests::user_cannot_read_write_or_execute_supervisor_pages ... ok
+test cpu::test_decode_cache::lru ... ok
+
+test result: ok. 41 passed; 0 failed; 11 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+warning: /workspace/scratch/riscv-fp-context-clean-rebuild/runtime/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+warning: /workspace/scratch/riscv-fp-context-clean-rebuild/runtime/cli/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+warning: /workspace/scratch/riscv-fp-context-clean-rebuild/runtime/wasm/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling wasm-bindgen-shared v0.2.100
+   Compiling serde v1.0.219
+   Compiling log v0.4.35
+   Compiling bumpalo v3.20.4
+   Compiling rustc_apfloat v0.2.3+llvm-462a31f5a5ab
+   Compiling rustversion v1.0.23
+   Compiling wasm-bindgen v0.2.100
+   Compiling bitflags v2.13.2
+   Compiling smallvec v1.16.6
+   Compiling cfg-if v1.0.5
+   Compiling once_cell v1.21.4
+   Compiling syn v2.0.119
+   Compiling fnv v1.0.7
+   Compiling wasm-bindgen-backend v0.2.100
+   Compiling serde_derive v1.0.219
+   Compiling wasm-bindgen-macro-support v0.2.100
+   Compiling wasm-bindgen-macro v0.2.100
+   Compiling serde-big-array v0.5.1
+   Compiling bincode v1.3.3
+   Compiling riscv_emu_rust v0.2.0 (/workspace/scratch/riscv-fp-context-clean-rebuild/runtime)
+   Compiling riscv_emu_rust_wasm v0.1.0 (/workspace/scratch/riscv-fp-context-clean-rebuild/runtime/wasm)
+    Finished `release` profile [optimized] target(s) in 11.25s
+CLEAN_RUNTIME_JS_WASM_BYTE_IDENTICAL
+
+> riscv-assembly-lab@0.1.0 check:assets
+> node tools/check-assets.js && node tools/generate-boot-checkpoint.mjs --check
+
+Verified 52 pinned assets.
+Verified reproducible xv6 boot checkpoint

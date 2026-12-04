@@ -1,0 +1,111 @@
+{
+  "id": "clock-latency-throughput",
+  "module": "chapter-7",
+  "title": "Clock, latency, throughput and CPI",
+  "summary": "Compare instruction count with a transparent assumed timing calculation.",
+  "kind": "program",
+  "before": [
+    "Instruction count is how many machine instructions execute. Latency is the time for one operation; throughput is how many operations finish per unit time. CPI is cycles divided by retired instructions. A clock frequency of 1 GHz means one billion cycles per second. The model time is cycles / frequency. Our browser CPU executes instructions functionally, so these model cycles are not measured hardware cycles."
+  ],
+  "model": {
+    "title": "Conceptual model — not measured CPU timing",
+    "type": "clock",
+    "assumptions": [
+      "Assumed count, CPI and clock, not a measured cycle counter.",
+      "Latency is distinct from throughput: independent operations may overlap.",
+      "Assumed CPI 0.5 represents a multiple-issue scenario, not single issue."
+    ],
+    "worked": {
+      "count": 4,
+      "cpi": 2,
+      "ghz": 1,
+      "cycles": 8,
+      "ns": 8,
+      "ipc": 0.5,
+      "ginstPerSecond": 0.5
+    },
+    "caseColumns": [
+      "Count",
+      "CPI",
+      "GHz",
+      "Cycles",
+      "ns",
+      "Ginst/s"
+    ],
+    "cases": [
+      [
+        12,
+        1,
+        2,
+        12,
+        6,
+        2
+      ],
+      [
+        20,
+        1.5,
+        2,
+        30,
+        15,
+        "4/3"
+      ],
+      [
+        100,
+        2,
+        4,
+        200,
+        50,
+        2
+      ],
+      [
+        8,
+        0.5,
+        1,
+        4,
+        4,
+        2
+      ]
+    ],
+    "boundary": "Zero count model time 0; CPI and throughput from observed count undefined. Reject nonpositive CPI or frequency.",
+    "prerequisites": "CPI = cycles per instruction; IPC = instructions per cycle. GHz = billions of cycles/s; Ginst/s = billions of instructions/s. Latency is time for one operation; throughput is operations completed per unit time. Model cycles = count × CPI; ns = cycles/GHz."
+  },
+  "experiment": {
+    "task": "Measure no hardware time. Change final addi immediate to -2, observe t2=10 and four real body instructions. Explicitly supply instruction count to model and vary CPI and frequency separately.",
+    "hint": "Model cycles = assumed CPI × instruction count."
+  },
+  "integrationGate": "Actual trace/checkpoint and separate explicit model input; local 7.2/7.7 novel reference approval before reuse.",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "t1",
+    "t2"
+  ],
+  "result": "t2",
+  "foldSource": true,
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "t1",
+    "t2"
+  ],
+  "firstRun": "Start debugging at entry; step four body instructions to inspect_result, excluding exit.",
+  "firstObservation": "t2=13; four actual instructions execute. No emulator time claim.",
+  "actualExecution": {
+    "title": "Actual execution",
+    "observe": [
+      "t0",
+      "t1",
+      "t2"
+    ],
+    "result": "t2",
+    "firstRun": "Start debugging at entry; step four body instructions to inspect_result, excluding exit.",
+    "firstObservation": "t2=13; four actual instructions execute. No emulator time claim."
+  }
+}

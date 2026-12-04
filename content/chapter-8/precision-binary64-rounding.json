@@ -1,0 +1,84 @@
+{
+  "id": "precision-binary64-rounding",
+  "module": "chapter-8",
+  "title": "Precision, binary64 and rounding",
+  "summary": "Compare representable neighbors and exact midpoint rounding.",
+  "before": [
+    "Binary64 has 11 exponent bits, 52 explicit fraction bits and a bias of 1023. Normal numbers have 53 bits of precision including the implicit leading 1. Adjacent representable values get farther apart as magnitude increases. Rounding maps an exact mathematical result onto a representable value."
+  ],
+  "referenceVersions": [
+    {
+      "title": "IEEE 754-2019",
+      "url": "https://standards.ieee.org/standard/754-2019.html"
+    },
+    {
+      "title": "RISC-V unprivileged ISA 20240411, F/D v2.2",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/f-st-ext.html"
+    },
+    {
+      "title": "RISC-V D v2.2",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/d-st-ext.html"
+    },
+    {
+      "title": "RISC-V ELF psABI (LP64D)",
+      "url": "https://riscv-non-isa.github.io/riscv-elf-psabi-doc/"
+    }
+  ],
+  "kind": "conceptual-model",
+  "model": {
+    "title": "Conceptual rounding — no CPU execution",
+    "fieldWidths": [
+      1,
+      11,
+      52
+    ],
+    "modes": [
+      "RNE",
+      "RTZ",
+      "RDN",
+      "RUP",
+      "RMM"
+    ],
+    "midpoints": [
+      [
+        "S +1+2^-24",
+        "3f800000",
+        "3f800000",
+        "3f800000",
+        "3f800001",
+        "3f800001"
+      ],
+      [
+        "D +1+2^-53",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000000",
+        "3ff0000000000001",
+        "3ff0000000000001"
+      ],
+      [
+        "S -1-2^-24",
+        "bf800000",
+        "bf800000",
+        "bf800001",
+        "bf800000",
+        "bf800001"
+      ]
+    ],
+    "spacing": [
+      "2^-23",
+      "2^-52"
+    ],
+    "fresh": [
+      "S halfway 3f800001/3f800002 → RNE 3f800002",
+      "D halfway ...001/...002 → RNE ...002",
+      "2^24+1 RNE → 2^24 in S",
+      "2^53+1 RNE → 2^53 in D"
+    ]
+  },
+  "experiment": {
+    "task": "Compare exact neighbors at 1.0, predict halfway rounding and ties-even low bit. Use exact rational arithmetic, not host JavaScript Number for input.",
+    "hint": "RMM ties away from zero; RNE ties to even."
+  },
+  "integrationGate": "No Run button; exact rational/hex fields and accessible neighbor marker, local review."
+}

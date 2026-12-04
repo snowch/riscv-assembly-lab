@@ -1,0 +1,32 @@
+✔ the canonical course catalogue contains ordered Chapters I, II, III, IV, V, VI and every still-active legacy lesson (119.929159ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (53.506566ms)
+✔ 8.1 production decoder agrees with independent authored fixture for every worked/fresh pattern (6.62118ms)
+✔ 8.2 production binary64 decoder keeps all bits and decimal approximation uses exact dyadic arithmetic (0.516463ms)
+✔ 8.2 production exact midpoint arithmetic matches every independent mode and authored midpoint/fresh case (3.791911ms)
+✔ only the current direct pause with matching build identity supplies FP data (1.449421ms)
+✔ actual raw format has exact derived readings and requires valid boxing (0.692183ms)
+✔ actual bytes require current named, linked and present observed range (0.978585ms)
+✔ compact teaching feedback preserves distinct actual FP and accrued flag readings (0.332411ms)
+✔ compact transfer feedback uses the actual current named memory windows and a traced ordinary store (0.671241ms)
+✔ ADD model latches the sum at period 3 and commits only at period 4 (1.801391ms)
+✔ LD model has separate address, data-read and writeback periods; absent or mismatched declarations stay unknown (0.386691ms)
+✔ BEQ/BNE model commits only on period 3, with the same cycle count for either path (0.499247ms)
+✔ fixed three-instruction timing comparison uses only supplied model periods (0.246715ms)
+✔ local pipeline model agrees with independent per-instruction schedule at every cycle (2.827867ms)
+✔ cache snapshots agree with independent LRU fixture at every prefix, both configurations (6.117746ms)
+✔ 7.1 production clock input arithmetic matches all independent fresh values (1.364025ms)
+✔ 7.3 production RAW stage cycles, buffered IF holds and stall cause agree with independent schedule (2.533042ms)
+✔ 7.4 production static penalty is two model cycles per supplied genuine branch mismatch (0.385279ms)
+✔ 7.5 production predictors compare every cold prefix including actual prediction-before-outcome (2.311575ms)
+✔ 7.6 production locality compares all independent fresh and byte-boundary prefixes (1.527757ms)
+✔ 7.8 production write policy exact prefix fills, dirty state, eviction and bypass, no final flush (1.752819ms)
+✔ 7.9 and 7.11 production model consumes explicit supported captured offsets and trace shape only (2.339736ms)
+✔ 7.10 production issue model independent latency/width sequences and old/new rename mapping (1.560635ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 242.730701

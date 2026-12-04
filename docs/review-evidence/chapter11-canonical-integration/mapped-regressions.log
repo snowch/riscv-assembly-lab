@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:1724451) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1724451) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/browser/clarity-feedback.spec.js:44:1 › build errors and stopped execution do not leave predictions checking; conceptual permissions remain distinct (18.3s)
+  ✓  2 tests/browser/course.spec.js:296:1 › complete user write cases retain current output and count, clearing old results on edit (16.4s)
+
+  2 passed (36.0s)

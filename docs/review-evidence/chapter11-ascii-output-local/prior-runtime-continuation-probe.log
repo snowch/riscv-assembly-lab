@@ -1,0 +1,4 @@
+PAUSED ref 41 5a 30 39 21 0a 6 "AZ09!\n" Actual decoded terminal text (not a raw-byte stream):
+CONTINUE ref Finished Finished · console output available in Tools. Live register readings cleared.
+PAUSED todo 00 00 00 00 00 00 6 "" Raw terminal stream unverified; the hex above is actual output memory.
+CONTINUE todo Error Inspect Diagnostics for the error.

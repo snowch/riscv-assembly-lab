@@ -1,0 +1,25 @@
+✔ exact Chapter X visible assembly/linker typed build, artifact and source ZIP (404.357027ms)
+✔ unsupported typed profile, target, missing script and C rejected before tools (8.384216ms)
+✔ selected positive one-hart UART source is accepted only for existing qualified reference (98.32895ms)
+✔ 6.1/6.2 shared project build-only captures actual ET_REL identity and named references (3301.737221ms)
+✔ 6.4 shared relink uses one exact object capture, explicit options, real widths and return PC (5318.783284ms)
+✔ 6.6 shared visible linker script, exact two-file input and actual segments/memory (4934.31606ms)
+✔ 6.7 shared actual mixed C and assembly objects with explicit script (3388.53015ms)
+✔ 6.3 actual relocation records, linked pair and byte-identical explicit replay (2853.30785ms)
+✔ project snapshot validation refuses absent entry, duplicate object names and unknown path (1.230783ms)
+✔ actual explicit separate object build and linked result interop-asm-calls-c (3289.513617ms)
+✔ actual explicit separate object build and linked result interop-c-calls-asm (2756.356967ms)
+✔ explicit fresh C edit changes actual result, absent named symbol fails linking (2805.857447ms)
+✔ exact source ZIP roundtrip and invalid archive rejection (3.613095ms)
+✔ explicit source/linker/options archive round trip preserves every byte and typed setting (8.005999ms)
+✔ fixed V archives retain exact original source-only contract (0.817064ms)
+✔ archive options must match visible project identity and exact supported profile (1.172389ms)
+✔ only real named tool file/line diagnostics provide editor focus (0.55945ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20018.018896

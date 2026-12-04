@@ -118,6 +118,72 @@ export async function loadLessons() {
     groups.flat().filter((lesson) => lesson.module === module.id),
   );
 }
+// #73/#79 owner-approved objective mapping. The superseded source/case
+// records remain in loadLessons() for independent technical regression only;
+// the published course and Playground examples use the canonical replacements.
+export const chapterFourRetiredLessons = Object.freeze({
+  "memory-bytes": ["4.1", "4.3", "4.7"],
+  "loads-and-stores": ["4.2"],
+  "load-widths": ["4.3"],
+  "narrowing-stores": ["4.3"],
+  "array-addresses": ["4.5"],
+  "debug-load-width": ["4.3", "2.12"],
+  "zero-terminated-strings": ["4.7", "4.9"],
+  "sum-array": ["4.5"],
+  "stopping-sentinel": ["2.11"],
+  "debug-memory-boundary": ["4.4", "11.7"],
+});
+// #81/7336351158 explicit objective mappings. The saved-return-address
+// investigation remains until the independent required XIV outcome is accepted.
+// Counted loops and saturated additions remain until canonical VI.
+export const chapterFiveRetiredLessons = Object.freeze({
+  "calls-and-returns": ["5.1","5.2"],
+  "preserving-return-address": ["5.4"],
+  "stack-frames": ["5.3"],
+  "recursive-progress": ["5.5"],
+  "c-return-values": ["5.6"],
+  "c-decisions": ["5.6"],
+  "c-memory": ["5.7"],
+  "c-integer-widths": ["5.7"],
+  "c-overflow-contracts": ["5.6"],
+});
+// #76/7354415948: published I–III replacement scope. Preserve the complete
+// historical source and challenge records in the independent technical corpus.
+// Current shared-workbench regression cases have been moved to real canonical
+// activities or still-current workbenches; retain the original technical corpus.
+export const earlyRetiredLessons = Object.freeze({
+  "addition": ["1.5", "2.3"],
+  "constants-and-inputs": ["2.3"],
+  "register-reuse": ["2.3"],
+  "instruction-order": ["1.2", "2.3", "3.6"],
+  "zero-register": ["1.2", "2.3"],
+  "hexadecimal": ["2.1"],
+  "signed-readings": ["2.2", "2.8"],
+  "building-constants": ["3.4", "3.5"],
+  "word-arithmetic": ["2.5"],
+});
+// Chapter VIII canonical representation and real transfer replacement. Retain
+// the integer-only extraction program and cases in the technical corpus.
+export const chapterEightRetiredLessons = Object.freeze({
+  "floating-point-bits": ["8.1", "8.3", "2.7", "4.3"],
+});
+// Chapter XI canonical complete activities replace these legacy learner routes;
+// original technical fixtures remain in loadLessons() for the corpus.
+export const chapterElevenRetiredLessons = Object.freeze({
+  "system-calls":["1.4","11.3","11.9"],
+  "elf-entry":["1.3","5.1","5.2","11.2"],
+  "memory-protection":["4.4","4.7","11.7"],
+});
+export const retiredLessonIds = new Set([
+  ...Object.keys(earlyRetiredLessons),
+  ...Object.keys(chapterFourRetiredLessons),
+  ...Object.keys(chapterFiveRetiredLessons),
+  ...Object.keys(chapterEightRetiredLessons),
+  ...Object.keys(chapterElevenRetiredLessons),
+]);
+export async function loadPublishedLegacyLessons() {
+  return (await loadLessons()).filter(lesson => !retiredLessonIds.has(lesson.id));
+}
 export const REFERENCES = {
   integer: [
     "Base integer instructions",

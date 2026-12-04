@@ -1,0 +1,22 @@
+✔ the canonical course catalogue contains ordered Chapters I, II, III, IV, V, VI and every still-active legacy lesson (94.056701ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (80.597215ms)
+✔ 8.1 exact binary32 sign/class/coefficients including negative subnormal (2.110947ms)
+✔ 8.2 binary64 exact fields and halfway policies, ties-even and representability (0.619465ms)
+✔ 8.1 production decoder agrees with independent authored fixture for every worked/fresh pattern (9.481618ms)
+✔ 8.2 production binary64 decoder keeps all bits and decimal approximation uses exact dyadic arithmetic (0.73842ms)
+✔ 8.2 production exact midpoint arithmetic matches every independent mode and authored midpoint/fresh case (5.020412ms)
+✔ only the current direct pause with matching build identity supplies FP data (1.647802ms)
+✔ actual raw format has exact derived readings and requires valid boxing (2.472911ms)
+✔ actual bytes require current named, linked and present observed range (1.260411ms)
+✔ compact teaching feedback preserves distinct actual FP and accrued flag readings (0.591854ms)
+✔ compact transfer feedback uses the actual current named memory windows and a traced ordinary store (0.766912ms)
+✔ distinct activity-local reading slots use actual current FPR or integer register snapshots (0.504675ms)
+✔ ABI result shows current direct fa0 and fs0 with actual entry/current stack relation (0.28462ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 247.622273

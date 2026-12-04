@@ -183,7 +183,7 @@
       "title": "Know the execution environment",
       "paragraphs": [
         "Programs target 64-bit RISC-V and run in xv6. Its system calls differ from Linux and teaching simulators. In this guest, write is system call 16 and exit is system call 2.",
-        "The playground supplies console output, but no console input. The guest does not provide floating-point process state. Stepping shows functional execution, not physical hardware timing."
+        "The playground supplies console output, but no console input. The Playground does not present the dedicated per-process floating-point observations used in Chapter VIII. See Chapter VIII for the scoped floating-point context experiment. Stepping shows functional execution, not physical hardware timing."
       ]
     }
   ],

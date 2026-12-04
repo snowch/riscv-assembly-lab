@@ -1,0 +1,90 @@
+{
+  "id": "pc-relative-relocations",
+  "module": "chapter-6",
+  "title": "Relocations and PC-relative addresses",
+  "summary": "Read real high/low relocations then decode and execute the linked pair.",
+  "kind": "program",
+  "language": "asm",
+  "observe": [
+    "t0",
+    "s1"
+  ],
+  "result": "s1",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "numberReadings": "arithmetic",
+  "arithmeticMode": "encoding",
+  "arithmeticResults": [
+    "t0",
+    "s1"
+  ],
+  "foldSource": true,
+  "before": [
+    "The assembler emits an instruction and a relocation when it cannot know a final address. A paired AUIPC/ADDI computes an address relative to the AUIPC PC. The low relocation refers to the label at the high instruction; the linker chooses the rounded high part and signed low part."
+  ],
+  "firstRun": "Inspect actual start.o R_RISCV_PCREL_HI20 and R_RISCV_PCREL_LO12_I records, then linked instruction words and actual P=anchor, A=item. Predict t0, step AUIPC and ADDI, then LD.",
+  "firstObservation": "Expected LD s1=37. Read actual t0=A after the linked ADDI and actual s1 after LD. For the representable PC-relative displacement D=A−P, H=floor((D+2048)/4096), L=D−4096H within [-2048,2047]; calculated high/low are distinct from actual linked instruction fields. This is not a formula for arbitrary 64-bit addresses.",
+  "explanation": [
+    "The high part includes rounding for the signed low part. It is not arbitrary truncation.",
+    "A local low relocation can be represented by a symbol or section+offset. Resolve the real record; never guess a linked address."
+  ],
+  "experiment": {
+    "task": "In data.s, insert .space 8 immediately before item: .dword 37, then replace 37 with -1. Build both files. Read P (linked anchor) and A (linked item), calculate D=A−P, then step the actual AUIPC and ADDI. Verify t0=A before LD, then actual s1=−1. Try the fresh padding/value cases; padding is not the linked displacement. Repair the separate wrong low-reference draft: report the actual linker diagnostic and do not show a prior executable as current.",
+    "hint": "The low relocation refers to the anchor of AUIPC."
+  },
+  "projects": {
+    "a": {
+      "folder": "pc-relative-relocations",
+      "entry": "start.s",
+      "files": [
+        "start.s",
+        "data.s"
+      ],
+      "drafts": {
+        "exercise": {
+          "start.s": "start-exercise.s"
+        }
+      },
+      "options": {
+        "march": "rv64gc",
+        "mabi": "lp64d",
+        "assemblerRelax": false,
+        "linkerRelax": false,
+        "linkerScript": "user.ld (current explicit build support file, expose exact text and export)"
+      }
+    }
+  },
+  "projectCases": {
+    "columns": [
+      "Padding bytes",
+      "Expected s1"
+    ],
+    "rows": [
+      [
+        "0",
+        "0"
+      ],
+      [
+        "8",
+        "-1"
+      ],
+      [
+        "2040",
+        "99"
+      ],
+      [
+        "2048",
+        "7"
+      ],
+      [
+        "4096",
+        "-23"
+      ]
+    ]
+  },
+  "integrationGate": "Technical fixtures only; explicit real project/artifact inspector and browser multi-file worker/edit/import/export/cancel qualification required; no route activation before local reference acceptance."
+}

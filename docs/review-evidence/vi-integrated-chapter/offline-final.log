@@ -1,0 +1,18 @@
+[1A[2K[2m[WebServer] [22m127.0.0.1 - - [02/Dec/2026 22:14:46] "GET / HTTP/1.1" 200 -
+
+
+Running 1 test using 1 worker
+
+[1A[2K(node:1367564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:1367564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/1] [desktop] › tests/browser/chapter6-offline-reference.spec.js:70:1 › VI explicit project persists files/options, builds and runs from saved immutable release offline
+[1A[2K[desktop] › tests/browser/chapter6-offline-reference.spec.js:70:1 › VI explicit project persists files/options, builds and runs from saved immutable release offline
+VI_PACKAGED_OFFLINE {"commit":"32a61e08854e632991fa1688ecb726de03fe2447","release":"3edd8aef110a410b7a60fec0eee2fa43ede1cae2e2c8bafd482085265a8314ed","files":379,"sourceNames":["start.s","double.s","user.ld"],"capture":[{"name":"start.o","sha256":"30e0e68722e38381293e253d3cf492fa6ae625ac9313c3b3973821c1aab96b30"},{"name":"double.o","sha256":"d654e870f295bc546d790ef66c91a737c39334e4f0d0c3c111bf31f48f34ad5b"}],"linked":"51e859783c74d5c0473bb21a968db69069aeb33ae882e168bc40a5ba456967aa","relinked":"51e859783c74d5c0473bb21a968db69069aeb33ae882e168bc40a5ba456967aa","restoredOptions":{"march":"rv64gc","mabi":"lp64d","assemblerRelax":false,"linkerRelax":true,"linkerScript":"user.ld"},"result":"Actual s1 = 14 · sp matches actual entry","networkOffline":true,"serviceWorker":true}
+
+[1A[2K  1 passed (18.9s)

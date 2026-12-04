@@ -1,0 +1,11 @@
+
+> riscv-assembly-lab@0.1.0 build
+> npm run build:course && node tools/build-site.mjs
+
+
+> riscv-assembly-lab@0.1.0 build:course
+> node tools/build-course.js
+
+Built 88 lessons in 17 modules.
+Wrote 13 Pico 2 original instructional SVGs.
+Built 387 verified files, 57.3 MB.

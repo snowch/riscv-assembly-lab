@@ -55,8 +55,8 @@ test("project roundtrip retains exact source, kind and 64-bit starting setup", (
 });
 test("lesson transfer contains current code and selected fixture inputs/data without answer material", () => {
   const lesson = {
-    id: "addition",
-    title: "Add registers",
+    id: "compare-values",
+    title: "Compare registers",
     starter: "initial",
     language: "asm",
     inputs: { t0: "1", t1: "2" },

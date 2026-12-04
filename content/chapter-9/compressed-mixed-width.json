@@ -1,0 +1,81 @@
+{
+  "id": "compressed-mixed-width",
+  "module": "chapter-9",
+  "title": "Mixed-width compressed instructions",
+  "summary": "Follow actual mixed-length PC and instruction boundaries.",
+  "kind": "program",
+  "language": "asm",
+  "foldSource": true,
+  "before": [
+    "With C enabled an instruction may occupy two or four bytes. For these sequential instructions, the PC advances by the actual linked length; a four-byte instruction can begin at a two-byte boundary.",
+    "`.option rvc` permits compressed encodings; `.option norvc` disables them. They are assembler controls, not instructions executed by the CPU. `c.li` loads a small signed immediate into a register; `c.addi` adds a small signed immediate to its register.",
+    "The linked sequential boundary is calculated from instruction width. It is not a prediction of taken control flow."
+  ],
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "referenceVersions": [
+    {
+      "title": "RISC-V unprivileged ISA 20240411, C v2.0, Zbb v1.0, V v1.0",
+      "url": "https://docs.riscv.org/reference/isa/v20240411/unpriv/unpriv-index.html"
+    },
+    {
+      "title": "RISC-V ELF psABI",
+      "url": "https://riscv-non-isa.github.io/riscv-elf-psabi-doc/"
+    }
+  ],
+  "observe": [
+    "t0"
+  ],
+  "result": "t0",
+  "firstRun": "Predict how far the PC advances in each of the three steps; compare the actual NEXT and LAST rows, linked bytes and t0.",
+  "firstObservation": "A\u2192A+2\u2192A+6\u2192A+8; t0 7\u219212\u219210.",
+  "experiment": {
+    "task": "Edit the three inputs, then repair the c.li immediate 32 with a normal full-width ADDI. Compare actual linked 4/4/2-byte widths and t0 = 35.",
+    "hint": "The address check is listing-only: inspect a current linked instruction start. It does not set a breakpoint or execute an address."
+  },
+  "chapterDrafts": {
+    "exercise": {
+      "title": "Repair the immediate",
+      "sourceFile": "compressed-mixed-width-exercise.s",
+      "task": "Replace c.li t0,32 with a full-width ADDI using .option norvc, then Start debugging and compare actual linked widths 4/4/2 and t0 = 35. Use the listing-only address check; it does not set a breakpoint.",
+      "hint": "Use the listing-only address check to confirm the current instruction starts. It does not set a breakpoint."
+    },
+    "repair": {
+      "title": "Deliberate repaired reference",
+      "sourceFile": "compressed-mixed-width-repair.s",
+      "task": "Compare the deliberate full-width repaired reference with your own current edits. The listing-only check does not change CPU state."
+    }
+  },
+  "track": "required-browser",
+  "caseColumns": [
+    "c.li",
+    "addi",
+    "c.addi",
+    "Expected"
+  ],
+  "cases": [
+    [
+      3,
+      4,
+      -1,
+      6
+    ],
+    [
+      -5,
+      7,
+      2,
+      4
+    ],
+    [
+      31,
+      -16,
+      -32,
+      -17
+    ]
+  ],
+  "integrationGate": "Required genuine compressed C browser execution/stepping and current linked source mapping must requalify final combined runtime; local 9.1 mixed-width UX gate."
+}

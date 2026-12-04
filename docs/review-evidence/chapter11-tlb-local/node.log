@@ -1,0 +1,24 @@
+TLB selectors {"asidOnly":["flush","hit","miss"],"vpnBoth":["flush","miss","miss"],"vpnOther":["flush","hit","miss"],"combinedGlobal":["flush","hit","miss","flush","miss"]}
+TLB LRU hit refreshes ASID 0; third mapping evicts ASID 1; Back restores previous order and Reset empties state
+✔ 11.8 authored timeline has actual conceptual stale mapping, selected invalidation and Back/Reset (2.527172ms)
+✔ 11.8 selector-only, combined and global flushes match every supplied selector (0.835204ms)
+✔ 11.8 two-entry LRU eviction, Back reconstructs pre-eviction order and Reset starts empty (0.460911ms)
+✔ 11.8 UI scenarios use the accepted mapped timeline, including authored worked positive examples (4.772238ms)
+✔ 11.8 UI fixed selector scenarios and LRU use only authored ordinary mapped pages (2.598307ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.420749
+✔ the canonical course catalogue contains all eight ordered opening routes and every legacy lesson (68.919641ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 122.125146

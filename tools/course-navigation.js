@@ -2,7 +2,7 @@
 import { escape, icon } from "../site/course/html.js";
 
 export const chapterOneId = "chapter-1";
-export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = []) {
+export function createCourseNavigation(opening, lessons, legacyModules, chapterTwo = [], chapterThree = [], chapterFour = [], chapterFive = [], chapterSix = [], chapterSeven = [], localChapterTwelve = [], chapterEight = [], chapterNine = [], localChapterTen = [], chapterEleven = []) {
   const groups = [
     {
       id: chapterOneId,
@@ -11,7 +11,17 @@ export function createCourseNavigation(opening, lessons, legacyModules, chapterT
       lessons: opening.map((lesson,index) => ({ ...lesson, module: chapterOneId, unit: `1.${index+1}` })),
     },
     ...(chapterTwo.length ? [{ id: "chapter-2", title: "Chapter 2 — Integer assembly", summary: "Read register bits, then work with integer instructions.", lessons: chapterTwo.map((lesson,index)=>({...lesson,module:"chapter-2",unit:`2.${index+1}`})) }] : []),
-    ...legacyModules.map(module => ({
+    ...(chapterThree.length ? [{ id: "chapter-3", title: "Chapter 3 — Instruction encoding and processor", summary: "Read linked instruction encodings and connect them to processor state.", lessons: chapterThree.map((lesson,index)=>({...lesson,module:"chapter-3",unit:`3.${index+1}`})) }] : []),
+    ...(chapterFour.length ? [{id:"chapter-4", title:"Chapter 4 — Memory", summary:"Follow addresses, data widths, arrays, strings and records in complete programs.", lessons:chapterFour.map(lesson=>({...lesson,unit:lesson.unit??"4.2"}))}] : []),
+    ...(chapterFive.length ? [{id:"chapter-5",title:"Chapter 5 — Calls, stack and ABI",summary:"Call functions and link complete assembly and C projects.",lessons:chapterFive.map((lesson,index)=>({...lesson,unit:"5."+(index+1)}))}] : []),
+    ...(chapterSix.length ? [{id:"chapter-6",title:"Chapter 6 — Assembly, linking and executable files",summary:"Build explicit projects and inspect actual objects and executables.",lessons:chapterSix.map((lesson,index)=>({...lesson,unit:"6."+(index+1)}))}] : []),
+    ...(chapterSeven.length ? [{id:"chapter-7",title:"Chapter 7 — Processor performance",summary:"Compare genuine instruction traces with explicit conceptual timing, scheduling and cache models.",lessons:chapterSeven.map((lesson,index)=>({...lesson,unit:"7."+(index+1)}))}] : []),
+    ...(chapterEight.length ? [{id:"chapter-8",title:"Chapter 8 — Floating-point arithmetic",summary:"Interpret floating bits, observe real FP arithmetic, ABI calls and per-process state, and compare numerical calibration.",lessons:chapterEight.map(lesson=>({...lesson,module:"chapter-8"}))}] : []),
+    ...(chapterNine.length ? [{id:"chapter-9",title:"Chapter 9 — ISA extensions",summary:"Step mixed-width instructions and investigate selected Zbb and vector instructions on explicitly qualified external Linux targets.",lessons:chapterNine.map(lesson=>({...lesson,unit:lesson.unit??"9.1"}))}] : []),
+    ...(localChapterTen.length ? [{id:"chapter-10",title:"Chapter 10 — Harts and atomics",summary:"Observe actual shared-word operations, reservations, locks, static instruction fetch, and distinguish conceptual memory-order models.",lessons:[...localChapterTen].sort((a,b)=>Number(a.unit.split(".")[1])-Number(b.unit.split(".")[1])).map(l=>({...l,module:"chapter-10"}))}] : []),
+    ...(chapterEleven.length ? [{id:"chapter-11",title:"Chapter 11 — Operating systems",summary:"Observe ordinary user processes and compare clearly labelled recorded kernel examples and conceptual translation models.",lessons:[...chapterEleven].sort((a,b)=>Number(a.unit.split(".")[1])-Number(b.unit.split(".")[1]))}] : []),
+    ...(localChapterTwelve.length ? [{id:"chapter-12",title:"Chapter 12 — Bare-metal boot and I/O (local reference)",summary:"Local approved-reference review only.",lessons:localChapterTwelve.map(lesson=>({...lesson,module:"chapter-12",unit:lesson.unit??"12.1"}))}] : []),
+    ...legacyModules.filter(module => lessons.some(lesson => lesson.module === module.id)).map(module => ({
       ...module,
       legacy: true,
       lessons: lessons.filter(lesson => lesson.module === module.id),

@@ -1,0 +1,10 @@
+
+Running 1 test using 1 worker
+
+(node:1723323) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1723323) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/review/xi-classification.spec.js:71:1 › fresh ordinary edits preserve current observation and historical provenance (25.6s)
+
+  1 passed (26.7s)

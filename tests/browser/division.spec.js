@@ -1,4 +1,5 @@
 // Copyright © 2026 Christopher Snow
+import {startChapterActivity,chooseChapterBreakpoint} from "./chapter2-actions.js";
 import { expect, test } from "@playwright/test";
 import { fillSource } from "./editor-helpers.js";
 import { setTheme } from "./theme-control.js";
@@ -14,7 +15,7 @@ const inputs = (source,a,b) => source.replace(/li t0,[^\n]+/,"li t0,"+a).replace
 const timeout = {timeout:45000};
 
 async function start(page) {
-  await el(page,"debug").press("Enter");
+  await startChapterActivity(page);
   await expect(el(page,"state-badge")).toHaveText("Paused",timeout);
 }
 async function step(page) {
@@ -35,7 +36,7 @@ async function capture(page,info,stage) {
       await setTheme(page,theme);
       const geometry=await page.evaluate(()=>{
         const box=selector=>document.querySelector(selector).getBoundingClientRect();
-        const toolbar=box(".build-toolbar"), live=box("#chapter-live-step-heading"), detail=box("#division-evidence-heading"), result=box("#arithmetic-result-heading");
+        const toolbar=box(".build-toolbar"), live=box("#chapter-live-step"), detail=box("#division-evidence-heading"), result=box("#arithmetic-result-heading");
         const values=[...document.querySelectorAll("[data-quotient-hex],[data-remainder-hex],.division-cases td code")];
         const unreadable=values.filter(value=>{
           const rects=value.getClientRects();
@@ -51,7 +52,7 @@ async function capture(page,info,stage) {
       if(width<=768) {
         expect(geometry.liveGap).not.toBeNull();
         expect(geometry.liveGap).toBeGreaterThanOrEqual(0);
-        expect(geometry.liveGap).toBeLessThan(180);
+        expect(geometry.liveGap).toBeLessThanOrEqual(16);
       }
       await page.screenshot({path:`.artifacts/chapter2-division-${stage}-${width}-${theme}.png`,fullPage:true});
     }
@@ -89,7 +90,7 @@ test("2.13 actual quotient/remainder pairs, exceptional vectors and current obse
   }
   await finish(page);
 
-  await el(page,"chapter-breakpoint").check();
+  await chooseChapterBreakpoint(page,"chapter-breakpoint");
   await fillSource(page,inputs(starter,"7","0"));
   await start(page);
   for(let i=0;i<4;i++) {
@@ -110,7 +111,7 @@ test("2.13 actual quotient/remainder pairs, exceptional vectors and current obse
   await capture(page,info,"word-minimum");
   await finish(page);
 
-  await el(page,"chapter-start-breakpoint").check();
+  await chooseChapterBreakpoint(page,"chapter-start-breakpoint");
   await fillSource(page,starter);
   await start(page);
   await step(page);

@@ -1,0 +1,107 @@
+add-before 360 light toolbar Y=828, result gap=n/a
+live summary 360 light gap=0
+add-before 360 dark toolbar Y=828, result gap=n/a
+live summary 360 dark gap=0
+live summary 768 light gap=0
+live summary 768 dark gap=0
+live summary 1024 light gap=0
+live summary 1024 dark gap=0
+live summary 1440 light gap=0
+live summary 1440 dark gap=0
+add-after 360 light toolbar Y=828, result gap=n/a
+live summary 360 light gap=0
+add-after 360 dark toolbar Y=828, result gap=n/a
+live summary 360 dark gap=0
+live summary 768 light gap=0
+live summary 768 dark gap=0
+live summary 1024 light gap=0
+live summary 1024 dark gap=0
+live summary 1440 light gap=0
+live summary 1440 dark gap=0
+add-result 360 light toolbar Y=828, result gap=0
+live summary 360 light gap=0
+add-result 360 dark toolbar Y=828, result gap=0
+live summary 360 dark gap=0
+add-result 768 light toolbar Y=764, result gap=0
+live summary 768 light gap=0
+add-result 768 dark toolbar Y=764, result gap=0
+live summary 768 dark gap=0
+add-result 1024 light toolbar Y=691, result gap=0
+live summary 1024 light gap=0
+add-result 1024 dark toolbar Y=691, result gap=0
+live summary 1024 dark gap=0
+add-result 1440 light toolbar Y=697, result gap=0
+live summary 1440 light gap=0
+add-result 1440 dark toolbar Y=697, result gap=0
+live summary 1440 dark gap=0
+add-wrap 360 light toolbar Y=828, result gap=0
+live summary 360 light gap=0
+add-wrap 360 dark toolbar Y=828, result gap=0
+live summary 360 dark gap=0
+add-wrap 768 light toolbar Y=764, result gap=0
+live summary 768 light gap=0
+add-wrap 768 dark toolbar Y=764, result gap=0
+live summary 768 dark gap=0
+add-wrap 1024 light toolbar Y=691, result gap=0
+live summary 1024 light gap=0
+add-wrap 1024 dark toolbar Y=691, result gap=0
+live summary 1024 dark gap=0
+add-wrap 1440 light toolbar Y=697, result gap=0
+live summary 1440 light gap=0
+add-wrap 1440 dark toolbar Y=697, result gap=0
+live summary 1440 dark gap=0
+immediate-error 360 light toolbar Y=828, result gap=n/a
+immediate-error 360 dark toolbar Y=828, result gap=n/a
+carry-before 360 light toolbar Y=828, result gap=n/a
+live summary 360 light gap=0
+carry-before 360 dark toolbar Y=828, result gap=n/a
+live summary 360 dark gap=0
+live summary 768 light gap=0
+live summary 768 dark gap=0
+live summary 1024 light gap=0
+live summary 1024 dark gap=0
+live summary 1440 light gap=0
+live summary 1440 dark gap=0
+carry-after 360 light toolbar Y=828, result gap=n/a
+live summary 360 light gap=0
+carry-after 360 dark toolbar Y=828, result gap=n/a
+live summary 360 dark gap=0
+live summary 768 light gap=0
+live summary 768 dark gap=0
+live summary 1024 light gap=0
+live summary 1024 dark gap=0
+live summary 1440 light gap=0
+live summary 1440 dark gap=0
+overflow-result 360 light toolbar Y=828, result gap=0
+live summary 360 light gap=0
+overflow-result 360 dark toolbar Y=828, result gap=0
+live summary 360 dark gap=0
+overflow-result 768 light toolbar Y=764, result gap=0
+live summary 768 light gap=0
+overflow-result 768 dark toolbar Y=764, result gap=0
+live summary 768 dark gap=0
+overflow-result 1024 light toolbar Y=691, result gap=0
+live summary 1024 light gap=0
+overflow-result 1024 dark toolbar Y=691, result gap=0
+live summary 1024 dark gap=0
+overflow-result 1440 light toolbar Y=697, result gap=0
+live summary 1440 light gap=0
+overflow-result 1440 dark toolbar Y=697, result gap=0
+live summary 1440 dark gap=0
+both 360 light toolbar Y=828, result gap=0
+live summary 360 light gap=0
+both 360 dark toolbar Y=828, result gap=0
+live summary 360 dark gap=0
+both 768 light toolbar Y=764, result gap=0
+live summary 768 light gap=0
+both 768 dark toolbar Y=764, result gap=0
+live summary 768 dark gap=0
+both 1024 light toolbar Y=691, result gap=0
+live summary 1024 light gap=0
+both 1024 dark toolbar Y=691, result gap=0
+live summary 1024 dark gap=0
+both 1440 light toolbar Y=697, result gap=0
+live summary 1440 light gap=0
+both 1440 dark toolbar Y=697, result gap=0
+live summary 1440 dark gap=0
+  8 passed (1.2m)
