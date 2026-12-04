@@ -1,0 +1,18 @@
+✔ the canonical course catalogue contains ordered Chapters I–XII and every still-active legacy lesson (152.543368ms)
+✔ retired mapped routes are not active pages, aliases or links; technical corpus retained (71.634ms)
+✔ 12.1–12.7 canonical expanded ordinary-only manifest (historical fixtures not learner projects) (14.718322ms)
+✔ 12.6 exact nine positive pairs and DELTA; conceptual frame never represented as current values (5.795941ms)
+✔ 12.7 ordinary counter scope after scoped reference approval (3.646266ms)
+✔ all seven generated current candidate definitions equal the canonical learner manifest (28.695929ms)
+✔ startup-storage only displays current exact project operation, actual result or matched park (2.517509ms)
+✔ timer-compare only displays current exact project operation, actual result or matched park (0.234977ms)
+✔ trap-save-restore only displays current exact project operation, actual result or matched park (0.16947ms)
+✔ uart-timer-counter only displays current exact project operation, actual result or matched park (0.18297ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 297.351054
