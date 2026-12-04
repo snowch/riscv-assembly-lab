@@ -1,4 +1,5 @@
 typedef long i64;
+typedef char require_lp64[sizeof(long)==8?1:-1];
 extern void stats(const i64*, unsigned long, i64*);
 struct guarded_output { unsigned long left; i64 result[3]; unsigned long right; };
 static const i64 input[] = {-3,7,2,-5,4};

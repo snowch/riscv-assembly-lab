@@ -8,8 +8,8 @@
     "Identify the actual linked PC and LD, ADD and branch bytes; extract opcode, registers and immediate fields and reencode."
   ],
   "experiment": {
-    "task": "Decode the three real words yourself, then step actual LD/ADD/advance/decrement/branch. Record sum, remaining count, pointer and actual branch selection; edit data and compare new result and unchanged linked instructions; change ADD destination and observe the changed word and effect.",
-    "hint": "Use actual PC, actual linked bytes, signed offsets and observed state; expected reference answers reveal separately. Keep the branch path bounded."
+    "task": "Decode the three actual linked words yourself before opening the separate reference answer. Step the ordinary LD/ADD/advance/decrement/branch sequence, recording actual sum, remaining count, pointer and next PC/branch selection. For fresh cases edit values only in your own source, retaining the exact three-element count, and compare actual linked .text and new result. The separately authored bounded ADD destination variant is a distinct reference exercise; no arbitrary branch targets or instruction-byte edits.",
+    "hint": "Use the actual linked machine field words and signed offset, not assembler pseudo aliases or conceptual datapath. Starter words and expected trace are separate reveal-only reference answers."
   },
   "projects": {
     "starter": {
@@ -65,7 +65,8 @@
       "exportFiles": [
         "lesson.s"
       ],
-      "revealOnly": false
+      "revealOnly": false,
+      "purpose": "Exact separately authored ordinary ADD destination variant; no arbitrary instruction bytes or branch target modifications."
     }
   },
   "referenceReveal": {
@@ -99,12 +100,62 @@
   "result": "t2",
   "kind": "program",
   "language": "asm",
-  "foldSource": true,
+  "foldSource": false,
   "rubric": [
     "decode/reencode actual fields",
     "real PCs and branch choices",
     "actual register and data evidence",
     "fresh edit explanation"
   ],
-  "integrationGate": "BLOCKED local assessment worksheet/reveal and actual source/linked identity/Step/observation UX gate. No activation."
+  "integrationGate": "BLOCKED local assessment worksheet/reveal and actual source/linked identity/Step/observation UX gate. No activation.",
+  "firstRun": "Read the complete program; predict the result. Build current source and use actual linked LD, ADD and branch words, then Step the ordinary loop and record current PC/registers.",
+  "worksheet": {
+    "currentOnly": true,
+    "referenceRevealOnly": true,
+    "expectedSeparate": true,
+    "decodeRows": [
+      "LD: actual linked PC, four bytes, word; opcode, rd, rs1, funct3, signed immediate; re-encode and compare current linked word.",
+      "ADD: actual linked PC, four bytes, word; opcode, rd, rs1, rs2, funct3, funct7; re-encode and compare.",
+      "Branch: actual linked PC, four bytes, word; opcode, rs1, rs2, funct3, signed branch byte offset and target; re-encode and compare."
+    ],
+    "traceColumns": [
+      "Iteration",
+      "Actual LD PC/address and loaded t3",
+      "Actual sum t2",
+      "Actual remaining t1",
+      "Actual pointer t0 after increment",
+      "Actual branch PC and next PC"
+    ],
+    "identity": "Only current source, actual linked artifact and actual run/step evidence. Separate architectural trace from conceptual datapath; no measured timing or synthetic state.",
+    "freshCases": [
+      {
+        "project": "zero",
+        "input": [
+          0,
+          1,
+          -1
+        ],
+        "expectedSum": 0
+      },
+      {
+        "project": "negative",
+        "input": [
+          -3,
+          -4,
+          -5
+        ],
+        "expectedSum": -12
+      },
+      {
+        "project": "positive",
+        "input": [
+          10,
+          20,
+          30
+        ],
+        "expectedSum": 60
+      }
+    ],
+    "boundedDestinationReference": "destination; separate exact ordinary activity, not the worked decode answer; compare its actual linked word and literal current result only."
+  }
 }

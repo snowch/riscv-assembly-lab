@@ -4,12 +4,13 @@
   "title": "Explain performance without false measurements",
   "summary": "Use the exact actual 14.4 loop path as input to a separately labelled conceptual model.",
   "before": [
-    "The actual loop body executes 5 instructions per iteration. Count actual retired loop instructions, not emulator cycles. Exclude setup/exit. Actual linked data addresses are distinct from the aligned model base A.",
-    "Use Chapter VII canonical five-stage, single issue, no structural hazards model with predict-not-taken and prior approved taken flush penalty. Keep dependency stalls, fill/drain, branch penalties separate; no numeric hardware timing."
+    "Use the actual linked loop path from your current complete source. The authored ordinary loop has five instructions in its body; count the actual executed loop instructions and branches, excluding setup and exit. Actual linked addresses are separate from a normalized conceptual model base A.",
+    "Conceptual pipeline assumptions: Chapter VII canonical five stages, single issue, no structural hazards; compare forwarding off/on. Predict not taken; add a separate model two-cycle penalty per actually taken branch, without overlap or cache cost in this additive worksheet. Include fill/drain and dependency stalls separately. No measured hardware timing.",
+    "Conceptual cache assumptions: cold, read-only, 32-byte lines, four sets, normalized A aligned to 32 bytes, direct-mapped unless explicitly selecting the given two-way LRU comparison. A is a model assumption, not an assertion about the actual linked address or physical memory."
   ],
   "experiment": {
-    "task": "Explain actual result 10, the forwarding dependencies, how cache assumptions affect misses, why results do not change. Hand-derive a schedule for all three iterations, compare off/on and taken branches, then try one/four iterations with negative values.",
-    "hint": "A 32-byte-aligned conceptual base and four direct-mapped sets are stated assumptions; do not present cache hit/miss or cycle counts as observed hardware. Use separate reference reveal."
+    "task": "Predict the result from your own current visible data and inspect the actual result and executed loop path. Use that actual trace as input to a separate conceptual Chapter VII model; hand-derive each stage row and compare forwarding off/on, fill/drain and taken-branch model penalties. Explain why conceptual timing/cache assumptions do not change the actual architectural result. Try the provided ordinary one/four-iteration and negative cases. Starter result and model totals are reveal-only examples, never a current claim after edits.",
+    "hint": "The normalized aligned cache base and policy are explicit model assumptions. Model cycles/cache hits are not observed hardware; reveal only the matching separate unmodified reference, then derive your own edited case."
   },
   "projects": {
     "starter": {
@@ -430,12 +431,98 @@
   "result": "t2",
   "kind": "program",
   "language": "asm",
-  "foldSource": true,
+  "foldSource": false,
   "rubric": [
     "actual loop count/path/ranges",
     "precise model assumptions and correct schedule arithmetic",
     "cache model explanation",
     "distinguish model vs observed hardware"
   ],
-  "integrationGate": "BLOCKED integrated actual trace and Chapter VII model/reveal/assessment UX gates. No new model UI or measured timing."
+  "integrationGate": "BLOCKED integrated actual trace and Chapter VII model/reveal/assessment UX gates. No new model UI or measured timing.",
+  "firstRun": "Run the current exact ordinary loop from 14.4 and record its actual architectural trace. Predict the result and use that actual instruction/branch/address input for the separately labelled Chapter VII model.",
+  "worksheet": {
+    "currentTraceRequired": true,
+    "selectedModelOnly": "Chapter VII canonical",
+    "referenceRevealOnly": true,
+    "expectedSeparate": true,
+    "actualTrace": [
+      "Record current actual input data, result, linked loop instruction path, taken/not-taken branches and actual load addresses.",
+      "Count actual loop instructions only; exclude setup and exit. Do not assume starter trace or actual address alignment after edits."
+    ],
+    "conceptualPipeline": [
+      "Hand fill IF/ID/EX/MEM/WB rows for the actual loop trace; record separate RAW stalls with forwarding off/on.",
+      "Use actual taken branch outcomes as inputs to the stated additive two-cycle penalty; no overlap/cache latency. Label totals conceptual model cycles, never measured emulator/hardware cycles."
+    ],
+    "conceptualCache": [
+      {
+        "offsets": [
+          0,
+          8,
+          16
+        ],
+        "ways": 1
+      },
+      {
+        "offsets": [
+          0,
+          32,
+          64
+        ],
+        "ways": 1
+      },
+      {
+        "offsets": [
+          0,
+          128,
+          0
+        ],
+        "ways": 1
+      },
+      {
+        "offsets": [
+          0,
+          128,
+          0
+        ],
+        "ways": 2,
+        "replacement": "LRU"
+      }
+    ],
+    "freshCases": [
+      {
+        "project": "one",
+        "input": [
+          -7
+        ],
+        "count": 1
+      },
+      {
+        "project": "four",
+        "input": [
+          -2,
+          5,
+          -3,
+          4
+        ],
+        "count": 4
+      },
+      {
+        "project": "negative",
+        "input": [
+          -3,
+          -4,
+          -5
+        ],
+        "count": 3
+      }
+    ],
+    "starterReferenceScope": "conceptualModel.pipeline.referenceReveal and conceptualModel.cache.referenceReveal apply only to the unmodified stated example(s), not the current edited actual trace; keep starter actual result reference separate."
+  },
+  "referenceReveal": {
+    "unmodifiedStarter": {
+      "expectedSignedResult": 10,
+      "scope": "Separate unmodified authored 14.4 starter only; expected value, not current observed state. For an edited case derive expected values separately and observe the current actual result."
+    },
+    "modelAnswers": "The existing conceptualModel referenceReveal records apply only to the stated unmodified conceptual examples; do not assert them as current observations."
+  }
 }

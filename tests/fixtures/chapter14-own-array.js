@@ -49,3 +49,10 @@ store:
 // learner wrapper or automatically injected solution.
 export const withSavedRegisterSentinels=source=>source.replace("_start:\n","_start:\n"+
  Array.from({length:12},(_,i)=>"    li s"+i+","+(16+i)+"\n").join(""));
+
+// The same independently written ordinary routine as a complete separate
+// library file, for the explicit three-file C or two-file ABI caller tests.
+export function ownStatsLibrary(dataSpec){
+ const source=ownStatsSource(["9"],dataSpec);
+ return ".option norvc\n.text\n"+source.slice(source.indexOf(".globl stats\n"));
+}

@@ -4,12 +4,14 @@
   "title": "Separate C caller and assembly library",
   "summary": "Implement and link the signed array statistics routine through an independent C caller.",
   "before": [
-    "Use a separate C file and assembly library. A distinct aligned output pointer receives three dwords: signed min, signed max, wrapping sum. For n=0 the API returns 0,0,0 without reading input. Input is valid and aligned for n>0; n is 0..64.",
-    "The caller uses LP64 i64, initializes visible output guards, and tests actual results. Preserve sp and s0\u2013s11; independent ABI caller uses visible sentinel registers and saved sp. No hidden test code."
+    "The practice project contains complete visible start.s and caller.c, plus genuinely blank stats.s. Implement the library yourself: stats(a0=input pointer,a1=count,a2=output pointer), using the signed RV64 LP64 integer ABI. Export the stats symbol from stats.s; no _start or ecall in the library.",
+    "The count n is 0..64. For n>0 the input is valid, contiguous and eight-byte aligned. The distinct aligned output receives signed minimum at +0, maximum at +8, and sum modulo 2^64 at +16. For n=0 pass null and zero; the API convention is 0/0/0 with no input read. Preserve sp and s0–s11 in stats.",
+    "The complete visible C caller uses typedef long i64 and a compile-time sizeof(long)==8 assertion. Use the pinned freestanding LP64 integer toolchain, no libc or hidden helper. The externally visible observed struct has a left guard, three result dwords, then a right guard. The independent assembly ABI caller seeds s0–s11 and stores the initial sp in a visible slot.",
+    "Expected C values are explicit signed constants for the selected case; never compute a signed-overflow C expression. Use (-9223372036854775807L-1L) for the minimum and 9223372036854775807L for the maximum. The initial exact starter input is a static array; fresh nonempty C cases use explicitly guarded input.values."
   ],
   "experiment": {
-    "task": "In the three-file scaffold write stats.s yourself. Link, inspect actual output and both guards at inspect_result, then try fresh visible callers. Explain signed comparisons, wrap, pointer/count contract. Rename stats export to reproduce genuine unresolved symbol; repair. Compare actual file/object/symbol/linked call and result bytes. Open the explicitly separate fresh scaffolds, transfer your own stats library, and use the distinct reference reveal only by choice. The independent ABI scaffold is similarly blank; no solution injection into the current draft.",
-    "hint": "A0=0 return means caller tests pass, not proof beyond the named cases; verify actual bytes and guard values. Blank library is expected to fail link until implemented."
+    "task": "Fill only your own blank stats.s in the three-file scaffold, Link the current three objects, then Run to the actual named inspect_result. Compare literal a0, actual observed result words and guard bytes with expected separately. Open each explicitly separate fresh practice scaffold and transfer your own library, not a revealed answer; inspect the current caller and its explicit input and expected C constants. Use the distinct independent ABI practice caller to record actual registers and stack. For the separate approved Link-only symbol-resolution check, the unresolved export diagnostic is build/link only; no CPU result. Repair the export in your own source, then run a normal supported case. A separately revealed complete answer never overwrites your own draft.",
+    "hint": "C a0=0 means this visible caller returned zero after its explicit tests; not proof of all inputs, ABI preservation or every input read. Compare actual bytes and current linked identity. Blank library cannot link until stats is supplied. The separate assembly ABI caller has no C test return convention: at its actual inspect_result a0 is a literal register, not a C pass flag."
   },
   "projects": {
     "reference": {
@@ -55,7 +57,8 @@
         "caller.c",
         "stats.s"
       ],
-      "revealOnly": true
+      "revealOnly": true,
+      "purpose": "Separate historical/approved Link-only unresolved export diagnostic; no CPU execution or current result."
     },
     "empty": {
       "folder": "separate-caller-empty",
@@ -678,19 +681,19 @@
         "stats.s"
       ],
       "revealOnly": true,
-      "purpose": "explicit wrong-solution negative control; signed values compared unsigned, actual return must fail"
+      "purpose": "Historical separate wrong-comparator numerical evidence; not part of the ordinary positive practice scope in this run."
     }
   },
   "kind": "program",
   "language": "asm",
-  "foldSource": true,
+  "foldSource": false,
   "observe": [
     "a0",
     "sp"
   ],
   "result": "a0",
-  "firstRun": "Independent scaffold; show source/project, linked objects and actual checkpoint.",
-  "firstObservation": "At inspect_result actual a0=0 for correct C case; actual three dwords and guards; independent ABI caller checks all s registers and sp. Fault unresolved linker must not show stale result.",
+  "firstRun": "Open your three-file practice project. Read start.s and caller.c; write your own blank stats.s library. Link, then Run to result; compare actual a0, output bytes and guards.",
+  "firstObservation": "For the C caller at actual inspect_result, literal a0 is the returned check status (0 if its exact checks pass, 1 if not); verify actual observed bytes independently. For ABI practice, inspect actual s0–s11/SP/ra and output/guards at the actual caller return before exit. Do not infer success from a0, expected values or unchanged guards alone.",
   "caseColumns": [
     "Input",
     "Signed min",
@@ -868,8 +871,291 @@
   "rubric": [
     "all actual fresh results and no out-of-contract reads",
     "actual unresolved/repaired symbol resolution and return",
-    "actual ABI SP/s0\u2013s11 and guards",
+    "actual ABI SP/s0–s11 and guards",
     "complete exact source/export; independent explanation"
   ],
-  "integrationGate": "BLOCKED product integration: separate project/draft/reveal, true linker errors, result and actual memory/ABI observation, source/object identity, local UX/accessibility/offline and final independent review. This is not a learner activation."
+  "integrationGate": "BLOCKED product integration: separate project/draft/reveal, true linker errors, result and actual memory/ABI observation, source/object identity, local UX/accessibility/offline and final independent review. This is not a learner activation.",
+  "blankTaskContract": {
+    "placement": "before-or-immediately-adjacent-to-editor",
+    "startProject": "scaffold",
+    "completeVisibleFiles": [
+      "start.s",
+      "caller.c"
+    ],
+    "blankLibrary": "stats.s",
+    "referenceProject": "reference",
+    "referenceRevealOnly": true,
+    "abiStartProject": "abi-starter-practice",
+    "abiCompleteVisibleFiles": [
+      "start.s"
+    ],
+    "abiBlankLibrary": "stats.s",
+    "abiReferenceProject": "abi-starter",
+    "learnerCopy": "Open the complete visible caller file(s), implement or transfer only your own stats.s. The separate reference stays gated and never overwrites your current project. Export the actual current file set and options, not the reference or an earlier artifact."
+  },
+  "caseTable": [
+    {
+      "id": "starter",
+      "input": [
+        "-3",
+        "7",
+        "2",
+        "-5",
+        "4"
+      ],
+      "expected": [
+        "-5",
+        "7",
+        "5"
+      ],
+      "practiceProject": "scaffold",
+      "referenceProject": "reference",
+      "abiPracticeProject": "abi-starter-practice",
+      "abiReferenceProject": "abi-starter",
+      "ownDraftTask": "Use your own library in the visible three-file starter scaffold. Check the caller’s static input array and its three explicit expected result constants. Transfer your unchanged own stats.s; compare the actual current output and C status with the expected case. Separately open the corresponding ABI practice with your own library and verify actual registers, return and guards."
+    },
+    {
+      "id": "empty",
+      "input": [],
+      "expected": [
+        "0",
+        "0",
+        "0"
+      ],
+      "practiceProject": "empty-practice",
+      "referenceProject": "empty",
+      "abiPracticeProject": "abi-empty-practice",
+      "abiReferenceProject": "abi-empty",
+      "ownDraftTask": "Open the empty practice caller; it passes stats((const i64*)0, 0, observed.result) and compares three explicit zero constants. Do not declare a zero-length C array. For another case open its own nonempty practice caller again. Transfer your unchanged own stats.s; compare the actual current output and C status with the expected case. Separately open the corresponding ABI practice with your own library and verify actual registers, return and guards."
+    },
+    {
+      "id": "one",
+      "input": [
+        "9"
+      ],
+      "expected": [
+        "9",
+        "9",
+        "9"
+      ],
+      "practiceProject": "one-practice",
+      "referenceProject": "one",
+      "abiPracticeProject": "abi-one-practice",
+      "abiReferenceProject": "abi-one",
+      "ownDraftTask": "Open the one practice caller; inspect its explicit guarded input.values initializer with 1 elements and three expected result checks. If editing your own caller rather than opening that practice, edit both the data initializer and expected C constants; keep valid aligned distinct output and both guard regions. Transfer your unchanged own stats.s; compare the actual current output and C status with the expected case. Separately open the corresponding ABI practice with your own library and verify actual registers, return and guards."
+    },
+    {
+      "id": "negative",
+      "input": [
+        "-9",
+        "-2",
+        "-11"
+      ],
+      "expected": [
+        "-11",
+        "-2",
+        "-22"
+      ],
+      "practiceProject": "negative-practice",
+      "referenceProject": "negative",
+      "abiPracticeProject": "abi-negative-practice",
+      "abiReferenceProject": "abi-negative",
+      "ownDraftTask": "Open the negative practice caller; inspect its explicit guarded input.values initializer with 3 elements and three expected result checks. If editing your own caller rather than opening that practice, edit both the data initializer and expected C constants; keep valid aligned distinct output and both guard regions. Transfer your unchanged own stats.s; compare the actual current output and C status with the expected case. Separately open the corresponding ABI practice with your own library and verify actual registers, return and guards."
+    },
+    {
+      "id": "positive",
+      "input": [
+        "8",
+        "3",
+        "12"
+      ],
+      "expected": [
+        "3",
+        "12",
+        "23"
+      ],
+      "practiceProject": "positive-practice",
+      "referenceProject": "positive",
+      "abiPracticeProject": "abi-positive-practice",
+      "abiReferenceProject": "abi-positive",
+      "ownDraftTask": "Open the positive practice caller; inspect its explicit guarded input.values initializer with 3 elements and three expected result checks. If editing your own caller rather than opening that practice, edit both the data initializer and expected C constants; keep valid aligned distinct output and both guard regions. Transfer your unchanged own stats.s; compare the actual current output and C status with the expected case. Separately open the corresponding ABI practice with your own library and verify actual registers, return and guards."
+    },
+    {
+      "id": "zeros",
+      "input": [
+        "0",
+        "0",
+        "0"
+      ],
+      "expected": [
+        "0",
+        "0",
+        "0"
+      ],
+      "practiceProject": "zeros-practice",
+      "referenceProject": "zeros",
+      "abiPracticeProject": "abi-zeros-practice",
+      "abiReferenceProject": "abi-zeros",
+      "ownDraftTask": "Open the zeros practice caller; inspect its explicit guarded input.values initializer with 3 elements and three expected result checks. If editing your own caller rather than opening that practice, edit both the data initializer and expected C constants; keep valid aligned distinct output and both guard regions. Transfer your unchanged own stats.s; compare the actual current output and C status with the expected case. Separately open the corresponding ABI practice with your own library and verify actual registers, return and guards."
+    },
+    {
+      "id": "extrema",
+      "input": [
+        "-9223372036854775808",
+        "9223372036854775807",
+        "1"
+      ],
+      "expected": [
+        "-9223372036854775808",
+        "9223372036854775807",
+        "0"
+      ],
+      "practiceProject": "extrema-practice",
+      "referenceProject": "extrema",
+      "abiPracticeProject": "abi-extrema-practice",
+      "abiReferenceProject": "abi-extrema",
+      "ownDraftTask": "Open the extrema practice caller; inspect its explicit guarded input.values initializer with 3 elements and three expected result checks. If editing your own caller rather than opening that practice, edit both the data initializer and expected C constants; keep valid aligned distinct output and both guard regions. Use (-9223372036854775807L-1L) and 9223372036854775807L for signed extrema; the expected sum is a constant signed representation of wrapping 64-bit assembly output, never signed-overflow C arithmetic. Transfer your unchanged own stats.s; compare the actual current output and C status with the expected case. Separately open the corresponding ABI practice with your own library and verify actual registers, return and guards."
+    },
+    {
+      "id": "max-wrap",
+      "input": [
+        "9223372036854775807",
+        "1"
+      ],
+      "expected": [
+        "1",
+        "9223372036854775807",
+        "-9223372036854775808"
+      ],
+      "practiceProject": "max-wrap-practice",
+      "referenceProject": "max-wrap",
+      "abiPracticeProject": "abi-max-wrap-practice",
+      "abiReferenceProject": "abi-max-wrap",
+      "ownDraftTask": "Open the max-wrap practice caller; inspect its explicit guarded input.values initializer with 2 elements and three expected result checks. If editing your own caller rather than opening that practice, edit both the data initializer and expected C constants; keep valid aligned distinct output and both guard regions. Use (-9223372036854775807L-1L) and 9223372036854775807L for signed extrema; the expected sum is a constant signed representation of wrapping 64-bit assembly output, never signed-overflow C arithmetic. Transfer your unchanged own stats.s; compare the actual current output and C status with the expected case. Separately open the corresponding ABI practice with your own library and verify actual registers, return and guards."
+    },
+    {
+      "id": "min-wrap",
+      "input": [
+        "-9223372036854775808",
+        "-1"
+      ],
+      "expected": [
+        "-9223372036854775808",
+        "-1",
+        "9223372036854775807"
+      ],
+      "practiceProject": "min-wrap-practice",
+      "referenceProject": "min-wrap",
+      "abiPracticeProject": "abi-min-wrap-practice",
+      "abiReferenceProject": "abi-min-wrap",
+      "ownDraftTask": "Open the min-wrap practice caller; inspect its explicit guarded input.values initializer with 2 elements and three expected result checks. If editing your own caller rather than opening that practice, edit both the data initializer and expected C constants; keep valid aligned distinct output and both guard regions. Use (-9223372036854775807L-1L) and 9223372036854775807L for signed extrema; the expected sum is a constant signed representation of wrapping 64-bit assembly output, never signed-overflow C arithmetic. Transfer your unchanged own stats.s; compare the actual current output and C status with the expected case. Separately open the corresponding ABI practice with your own library and verify actual registers, return and guards."
+    },
+    {
+      "id": "alternating",
+      "input": [
+        "4",
+        "-4",
+        "4",
+        "-4"
+      ],
+      "expected": [
+        "-4",
+        "4",
+        "0"
+      ],
+      "practiceProject": "alternating-practice",
+      "referenceProject": "alternating",
+      "abiPracticeProject": "abi-alternating-practice",
+      "abiReferenceProject": "abi-alternating",
+      "ownDraftTask": "Open the alternating practice caller; inspect its explicit guarded input.values initializer with 4 elements and three expected result checks. If editing your own caller rather than opening that practice, edit both the data initializer and expected C constants; keep valid aligned distinct output and both guard regions. Transfer your unchanged own stats.s; compare the actual current output and C status with the expected case. Separately open the corresponding ABI practice with your own library and verify actual registers, return and guards."
+    },
+    {
+      "id": "64-ones",
+      "input": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "expected": [
+        "1",
+        "1",
+        "64"
+      ],
+      "practiceProject": "64-ones-practice",
+      "referenceProject": "64-ones",
+      "abiPracticeProject": "abi-64-ones-practice",
+      "abiReferenceProject": "abi-64-ones",
+      "ownDraftTask": "Open the 64-ones practice caller; inspect its explicit guarded input.values initializer with 64 elements and three expected result checks. If editing your own caller rather than opening that practice, edit both the data initializer and expected C constants; keep valid aligned distinct output and both guard regions. Transfer your unchanged own stats.s; compare the actual current output and C status with the expected case. Separately open the corresponding ABI practice with your own library and verify actual registers, return and guards."
+    }
+  ],
+  "manualRubric": {
+    "currentOnly": true,
+    "noAutomaticGrade": true,
+    "expectedSeparate": true,
+    "objects": "Compile/assemble each visible file separately. Inspect actual start.o and caller.o, the undefined stats symbol in caller.o before linking, defined exported stats in stats.o, then the actual linked stats call and inspect_result in the current ELF. An undefined symbol in a relocatable object is normal until linking; a failed link has no current executable result.",
+    "cCaller": "At the actual stats entry record a0,a1,a2 and aligned SP, then use existing linked debugger pauses/steps to inspect the actual distinct in-range input addresses. In the null/zero case no input load executes. At the actual C inspect_result read literal a0 plus the named observed allocated 40-byte struct separately: left at +0, min/max/sum at +8/+16/+24, right at +32; output dwords are signed and wrapping. Fresh C guard regions must remain unchanged. If current linked symbol/extent or actual pause is unavailable, report unavailable and use existing manual tools; do not infer from expected or previous output.",
+    "abiCaller": "The independent two-file assembly caller defines call_stats, inspect_result, sp_before, values/end_values, out and explicit guards. With your own library, record actual a0/a1/a2 and s0–s11/sp/sp_before at call_stats; verify actual linked return to inspect_result, ra, SP, all twelve literal s registers (0x10–0x1b), actual out +0/+8/+16 and four guard words. Expected ABI values are separate. Compare actual distinct in-range addresses, not an exact instruction count; at zero the input must not be read.",
+    "identity": "Current source files, actual object/linked ELF identity, current run and pause must agree. Preserve exact current export and separate reveal; no stale success after edits, Link-only, Stop or missing observations."
+  }
 }
