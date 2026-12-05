@@ -63,7 +63,7 @@ for(const viewport of viewports){
   await expect(page.locator(".reference-introduction-copy")).toHaveText("This loop should add t1 to t2 exactly t0 times, starting at zero. One arithmetic instruction is wrong.");
   await expect(page.getByText("Start debugging at loop. Predict the next instruction’s effect, step, then compare the actual registers and PC. Trace one iteration and the final branch; repair and repeat.",{exact:true})).toBeVisible();
   const explanation=page.locator('[aria-labelledby="explanation-heading"] > p');
-  await expect(explanation.nth(0)).toHaveText("Use counts from 0 to 20 and signed increments from −2048 to 2047. The loop may consume t0 but must preserve t1. At inspect_result, t0 must be zero and t2 must hold the low 64 bits of count × increment. Repair only the arithmetic instruction; do not replace the loop with multiplication.");
+  await expect(explanation.nth(0)).toHaveText("Use counts from 0 to 20 and signed increments from −2048 to 2047. The loop may consume t0 but must preserve t1. At inspect_result, t0 must be zero and t2 must hold the low 64 bits of count × increment in the browser. With these bounded inputs the value also fits on Pico. Repair only the arithmetic instruction; do not replace the loop with multiplication.");
   await expect(explanation.nth(1)).toHaveText("Before consulting the decoder, predict each actual linked instruction’s operation, format, register fields, signed immediate (if any), destination (if any) and next PC. Record the actual register transitions and PCs in chronological order. Rebuild after your repair and repeat the trace.");
   await expect(explanation.nth(2)).toContainText("expected loop-region count is calculated as 4N+1");
   await expect(id(page,"loop-after-attempt")).toBeHidden();
