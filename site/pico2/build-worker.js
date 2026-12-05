@@ -19,7 +19,7 @@ self.onmessage = async ({ data }) => {
       load("../vendor/binutils/as-new.wasm", "arrayBuffer"),
       load("../vendor/binutils/ld-new.wasm", "arrayBuffer"),
       load("./runtime.ld", "text"),
-      load("./runtime.o", "arrayBuffer"),
+      load(data.multicore===true?"./runtime-multicore.o":"./runtime.o", "arrayBuffer"),
     ]);
     const { elf, diagnostics } = await buildProgram(
       source,

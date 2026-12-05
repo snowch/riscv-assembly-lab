@@ -161,7 +161,7 @@ if (group) {
       active.onerror = event => {
         if (worker === active) fail(event.message || "Could not start the firmware builder.");
       };
-      active.postMessage(source.project ? picoProjectSource(source.project,outputs,memory) : {source:sharedPicoSource(source.source, outputs, memory),filename:id+"-pico2.s"});
+      active.postMessage(source.project ? {...picoProjectSource(source.project,outputs,memory),multicore:group.dataset.multicore==="true"} : {source:sharedPicoSource(source.source, outputs, memory),filename:id+"-pico2.s"});
     } catch(error) { fail(error.message); }
   });
   window.addEventListener("pagehide", () => { stop(); clearDownload(); });

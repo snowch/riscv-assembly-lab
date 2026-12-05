@@ -1,6 +1,7 @@
 .option norvc
 .equ DELTA,10000
 .equ COUNT,3
+.ifndef LAB_PICO2
 .text
 .globl _start
 _start:
@@ -70,3 +71,75 @@ poll_tx:
 park:
     wfi
     j park
+.else
+# Pico schedules bounded SDK hardware alarm callbacks; foreground prints.
+.bss
+.balign 4
+irq_count: .zero 4
+.text
+.globl _start
+_start:
+    li s0,0
+    li s1,0
+    li s2,COUNT
+    li s3,0
+    beqz s2,inspect_result
+    li s3,1
+    li t0,9
+    bgtu s2,t0,inspect_result
+    li a0,0
+    call hardware_alarm_claim_unused
+    bltz a0,inspect_result
+    mv s4,a0
+    la a1,handler
+    call hardware_alarm_set_callback
+    li s5,DELTA
+    li t0,1000
+    bltu s5,t0,cleanup
+    li t0,1000000
+    bgtu s5,t0,cleanup
+    la s6,irq_count
+next_alarm:
+    # RV32 ABI: time_us_64 returns low/high in a0/a1.
+    call time_us_64
+    mv a2,a1
+    add a1,a0,s5
+    sltu t0,a1,a0
+    add a2,a2,t0
+    mv a0,s4
+    call hardware_alarm_set_target
+    bnez a0,cleanup
+    li s7,100000000
+wait_irq:
+    lw s0,0(s6)
+    bgtu s0,s1,seen
+    addi s7,s7,-1
+    bnez s7,wait_irq
+    j cleanup
+seen:
+    addi s1,s1,1
+    addi a0,s1,48
+    call stdio_putchar
+    li a0,10
+    call stdio_putchar
+    bltu s1,s2,next_alarm
+    li s3,0
+cleanup:
+    mv a0,s4
+    call hardware_alarm_cancel
+    mv a0,s4
+    li a1,0
+    call hardware_alarm_set_callback
+    mv a0,s4
+    call hardware_alarm_unclaim
+inspect_result:
+    li a0,0
+    li a7,2
+    ecall
+handler:
+    la t0,irq_count
+    lw t1,0(t0)
+    addi t1,t1,1
+    sw t1,0(t0)
+    ret
+.endif

@@ -19,9 +19,10 @@ const firmwareAssets = {
 };
 const factories = { as: await tool("as"), ld: await tool("ld") };
 const build = (id, source, outputs, memory) => buildProgram(sharedPicoSource(source, outputs, memory), firmwareAssets, factories, id + "-pico2.s");
-const buildProject = (project, outputs, memory) => {
+const multicoreRuntime=new Uint8Array(await read("pico2/runtime-multicore.o"));
+const buildProject = (project, outputs, memory, multicore=false) => {
   const {filename,source,...options}=picoProjectSource(project,outputs,memory);
-  return buildProgram(source,{...firmwareAssets,...options},factories,filename);
+  return buildProgram(source,{...firmwareAssets,...options,...(multicore?{objects:{"runtime.o":multicoreRuntime}}:{})},factories,filename);
 };
 function verify(elf) {
   assert.equal(elf[4], 1, "ELF32");
@@ -36,7 +37,7 @@ function dataFrom(html) {
   return JSON.parse(html.match(/id="lesson-data">([\s\S]*?)<\/script>/)[1]);
 }
 test("each enabled Pico target compiles the actual single editor source unchanged", async () => {
-  for (const [id, {outputs,memory,project,drafts,standalone,external}] of Object.entries(companions)) {
+  for (const [id, {outputs,memory,project,drafts,standalone,external,multicore}] of Object.entries(companions)) {
     assert.ok(catalogue.some(x=>x.id===id),id);
     const html = (await read(standalone?"playground/index.html":"lessons/" + id + "/index.html")).toString();
     if(standalone){
@@ -85,7 +86,7 @@ test("each enabled Pico target compiles the actual single editor source unchange
           const folder="separate-caller-"+draft.replace(/-practice$/,"");
           submitted.files.find(f=>f.name==="stats.s").source=await readFile(new URL("../content/chapter-14/"+folder+"/stats.s",import.meta.url),"utf8");
         }
-        const {elf,diagnostics}=await buildProject(submitted,outputs,memory);
+        const {elf,diagnostics}=await buildProject(submitted,outputs,memory,multicore);
         assert.equal(verify(elf).length%512,0,id+":"+draft);
         assert.doesNotMatch(diagnostics,/end of file not at end of a line/i,id+":"+draft);
       }

@@ -85,20 +85,6 @@
     "next": "Pico 2 cannot execute RVV masks or active lengths; a scalar bounded-loop analogy is not a vector implementation.",
     "patterns": []
   },
-  "two-harts-shared-word": {
-    "mode": "planned",
-    "next": "Requires a qualified RP2350 second-core launch and shared-word protocol.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
-  "lock-acquire-release": {
-    "mode": "planned",
-    "next": "Requires board-specific dual-core start, synchronization and bounded tests.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
   "rvwmo-message-passing": {
     "mode": "planned",
     "next": "Design a bounded two-hart observation; finite board runs cannot prove the memory model.",
@@ -110,20 +96,6 @@
     "mode": "target-limited",
     "next": "A model coherence result is not a measured board policy; plan a qualified shared-memory comparison.",
     "patterns": []
-  },
-  "shared-counter-repair": {
-    "mode": "planned",
-    "next": "Port both safe reference counter routines with qualified board dual-core setup and bounded evidence.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
-  "exceptions-interrupts": {
-    "mode": "planned",
-    "next": "Needs a safe board trap/interrupt handler and verified restoration protocol.",
-    "patterns": [
-      "register-report"
-    ]
   },
   "timer-context-switch": {
     "mode": "target-limited",
@@ -144,21 +116,6 @@
     "mode": "target-limited",
     "next": "The board does not implement the lesson\u2019s Sv39/TLB translation profile.",
     "patterns": []
-  },
-  "trap-save-restore": {
-    "mode": "planned",
-    "next": "Needs an independently qualified board-specific trap handler and actual state checks.",
-    "patterns": [
-      "register-report"
-    ]
-  },
-  "uart-timer-counter": {
-    "mode": "planned",
-    "next": "Port to the RP2350 output and timer mechanisms with a safe bounded board project.",
-    "patterns": [
-      "program-output",
-      "physical-behaviour"
-    ]
   },
   "board-led": {
     "mode": "host-build",
@@ -238,12 +195,5 @@
     "mode": "target-limited",
     "next": "Separate board timing measurements from conceptual model counts; only after a qualified measurement method.",
     "patterns": []
-  },
-  "atomic-add": {
-    "mode": "planned",
-    "next": "Current program uses target-specific hart startup and memory width; a shared board build requires qualified RP2350 dual-core support.",
-    "patterns": [
-      "memory-report"
-    ]
   }
 }

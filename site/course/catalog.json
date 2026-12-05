@@ -722,7 +722,7 @@
   {
     "id": "exceptions-interrupts",
     "title": "11.4 — Exceptions and interrupts",
-    "summary": "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations.",
+    "summary": "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations. Pico adds one bounded actual SDK timer callback; its write adapter is not an OS trap.",
     "module": "chapter-11",
     "moduleTitle": "Chapter 11 — Operating systems",
     "unit": "11.4"
@@ -810,7 +810,7 @@
   {
     "id": "trap-save-restore",
     "title": "12.6 — Trap setup and save/restore",
-    "summary": "Configure mtvec, timer compare and individual/global machine interrupt enables explicitly. The timer handler disarms its source and saves/restores scratch registers.",
+    "summary": "In the browser, configure mtvec, timer compare and individual/global machine interrupt enables explicitly. The timer handler disarms its source and saves/restores scratch registers.",
     "module": "chapter-12",
     "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
     "unit": "12.6"
@@ -818,7 +818,7 @@
   {
     "id": "uart-timer-counter",
     "title": "12.7 — Independent UART timer event counter",
-    "summary": "The handler counts actual timer interrupts; main catches up printing each count. The handler modifies shared s0, restores scratch registers, does not touch ra or a0, and acknowledges by reprogramming compare or disarming.",
+    "summary": "In the browser, the handler counts actual timer interrupts; main catches up printing each count. The handler modifies shared s0, restores scratch registers, does not touch ra or a0, and acknowledges by reprogramming compare or disarming.",
     "module": "chapter-12",
     "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
     "unit": "12.7"

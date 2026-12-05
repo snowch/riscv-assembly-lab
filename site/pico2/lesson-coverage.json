@@ -1151,11 +1151,13 @@
     "module": "chapter-10",
     "moduleTitle": "Chapter 10 — Harts and atomics",
     "unit": "10.1",
-    "mode": "planned",
-    "next": "Requires a qualified RP2350 second-core launch and shared-word protocol.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "observation": "USB serial: t2; hex bytes at counter (4 bytes), done (8 bytes), lock (4 bytes)",
+    "next": "SDK launches peer core; RV32 word counter. Keep MODE 0, COUNT 1: both cores read before writing; one update survives. done words: 1 success, 2 lesson timeout, 0 incomplete. Compare counter/lock only if both complete. SDK launch/reset may block; no physical timing or per-hart debugger."
   },
   {
     "id": "reservation-retry",
@@ -1182,11 +1184,13 @@
     "module": "chapter-10",
     "moduleTitle": "Chapter 10 — Harts and atomics",
     "unit": "10.3",
-    "mode": "planned",
-    "next": "Current program uses target-specific hart startup and memory width; a shared board build requires qualified RP2350 dual-core support.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "observation": "USB serial: t2; hex bytes at counter (4 bytes), done (8 bytes), lock (4 bytes)",
+    "next": "SDK launches peer core; RV32 word counter. Keep MODE 1, COUNT 0–1000: both cores execute AMOADD.W. done words: 1 success, 2 lesson timeout, 0 incomplete. Compare counter/lock only if both complete. SDK launch/reset may block; no physical timing or per-hart debugger."
   },
   {
     "id": "lock-acquire-release",
@@ -1195,11 +1199,13 @@
     "module": "chapter-10",
     "moduleTitle": "Chapter 10 — Harts and atomics",
     "unit": "10.4",
-    "mode": "planned",
-    "next": "Requires board-specific dual-core start, synchronization and bounded tests.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "observation": "USB serial: t2; hex bytes at counter (4 bytes), done (8 bytes), lock (4 bytes)",
+    "next": "SDK launches peer core; RV32 word counter. Keep MODE 2, COUNT 0–1000: both cores increment under the word lock. done words: 1 success, 2 lesson timeout, 0 incomplete. Compare counter/lock only if both complete. SDK launch/reset may block; no physical timing or per-hart debugger."
   },
   {
     "id": "rvwmo-message-passing",
@@ -1246,11 +1252,18 @@
     "module": "chapter-10",
     "moduleTitle": "Chapter 10 — Harts and atomics",
     "unit": "10.8",
-    "mode": "planned",
-    "next": "Port both safe reference counter routines with qualified board dual-core setup and bounded evidence.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "drafts": [
+      "explore",
+      "atomic-reference",
+      "lr-reference"
+    ],
+    "observation": "USB serial: t2; hex bytes at counter (4 bytes), done (8 bytes), lock (4 bytes)",
+    "next": "SDK launches peer core; RV32 word counter. Faulty example and two reference drafts only; keep their MODE and use COUNT 0–1000 for repaired refs (COUNT 1 for lost update). done words: 1 success, 2 lesson timeout, 0 incomplete. Compare counter/lock only if both complete. SDK launch/reset may block; no physical timing or per-hart debugger."
   },
   {
     "id": "privilege-csr",
@@ -1299,15 +1312,16 @@
   {
     "id": "exceptions-interrupts",
     "title": "11.4 — Exceptions and interrupts",
-    "summary": "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations.",
+    "summary": "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations. Pico adds one bounded actual SDK timer callback; its write adapter is not an OS trap.",
     "module": "chapter-11",
     "moduleTitle": "Chapter 11 — Operating systems",
     "unit": "11.4",
-    "mode": "planned",
-    "next": "Needs a safe board trap/interrupt handler and verified restoration protocol.",
+    "mode": "browser-build",
     "patterns": [
       "register-report"
-    ]
+    ],
+    "observation": "USB serial: s0, s1, s2",
+    "next": "Pico write adapter is not an OS trap. Board also schedules one real SDK hardware alarm callback: s0 write adapter return, s1 callbacks observed, s2 failure flag. No physical test or trap-vector observation."
   },
   {
     "id": "timer-context-switch",
@@ -1442,29 +1456,30 @@
   {
     "id": "trap-save-restore",
     "title": "12.6 — Trap setup and save/restore",
-    "summary": "Configure mtvec, timer compare and individual/global machine interrupt enables explicitly. The timer handler disarms its source and saves/restores scratch registers.",
+    "summary": "In the browser, configure mtvec, timer compare and individual/global machine interrupt enables explicitly. The timer handler disarms its source and saves/restores scratch registers.",
     "module": "chapter-12",
     "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
     "unit": "12.6",
-    "mode": "planned",
-    "next": "Needs an independently qualified board-specific trap handler and actual state checks.",
+    "mode": "browser-build",
     "patterns": [
       "register-report"
-    ]
+    ],
+    "observation": "USB serial: s0, s1, s2, s3",
+    "next": "Pico SDK handles interrupt entry/return. Actual callback clobbers its own temporaries; s0=1 and s1=0 means callback after sentinels armed; s2/s3 captured t0/t1. Other statuses incomplete/early. DELTA 1000–1000000 microseconds. Raw mtvec/mret experiment remains browser-only."
   },
   {
     "id": "uart-timer-counter",
     "title": "12.7 — Independent UART timer event counter",
-    "summary": "The handler counts actual timer interrupts; main catches up printing each count. The handler modifies shared s0, restores scratch registers, does not touch ra or a0, and acknowledges by reprogramming compare or disarming.",
+    "summary": "In the browser, the handler counts actual timer interrupts; main catches up printing each count. The handler modifies shared s0, restores scratch registers, does not touch ra or a0, and acknowledges by reprogramming compare or disarming.",
     "module": "chapter-12",
     "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
     "unit": "12.7",
-    "mode": "planned",
-    "next": "Port to the RP2350 output and timer mechanisms with a safe bounded board project.",
+    "mode": "browser-build",
     "patterns": [
-      "program-output",
-      "physical-behaviour"
-    ]
+      "register-report"
+    ],
+    "observation": "USB serial: s0, s1, s2, s3",
+    "next": "Pico schedules SDK hardware alarm callbacks, prints from foreground, then reports actual callback count, foreground print attempts, requested count and failure flag. COUNT 0–9, DELTA 1000–1000000 us. No physical timing or raw trap claim."
   },
   {
     "id": "board-led",

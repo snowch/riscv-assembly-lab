@@ -2,10 +2,11 @@
   "id": "uart-timer-counter",
   "module": "chapter-12",
   "title": "Independent UART timer event counter",
-  "summary": "The handler counts actual timer interrupts; main catches up printing each count. The handler modifies shared s0, restores scratch registers, does not touch ra or a0, and acknowledges by reprogramming compare or disarming.",
+  "summary": "In the browser, the handler counts actual timer interrupts; main catches up printing each count. The handler modifies shared s0, restores scratch registers, does not touch ra or a0, and acknowledges by reprogramming compare or disarming.",
   "before": [
-    "The handler counts actual timer interrupts; main catches up printing each count. The handler modifies shared s0, restores scratch registers, does not touch ra or a0, and acknowledges by reprogramming compare or disarming.",
-    "Compare is scheduled from current mtime, not phase-locked. No hard real-time guarantee. No UART inside the interrupt."
+    "In the browser, the handler counts actual timer interrupts; main catches up printing each count. The handler modifies shared s0, restores scratch registers, does not touch ra or a0, and acknowledges by reprogramming compare or disarming.",
+    "Browser: Compare is scheduled from current mtime, not phase-locked. No hard real-time guarantee. No UART inside the interrupt.",
+    "On Pico the SDK handles each alarm callback; it increments a memory counter and the foreground rearms and prints using USB. COUNT and DELTA are shared."
   ],
   "experiment": {
     "task": "Choose COUNT 0, 1, 3, 5 or 9 and supported positive DELTA 1000, 10000 or 100000. Predict output and the expected handler count, compare actual observations only on the qualified target, and explain rearm/disarm and which work the handler does versus main.",
@@ -100,7 +101,7 @@
   ],
   "unit": "12.7",
   "counterConcept": {
-    "title": "Conceptual roles (not the current trace)",
+    "title": "Conceptual browser roles (not the current trace)",
     "handler": "Handler: count an actual interrupt, rearm from the current mtime until the count is reached, then disarm. Save and restore scratch registers.",
     "main": "Main: compare the produced count (s0) with its printed count (s1), catch up one line at a time, and park after reaching COUNT (s2). No UART printing inside the handler.",
     "omission": "Conceptually, if an increment were omitted, main would not see that count advance. This activity runs only ordinary positive parameter cases; no missing-increment or non-progress variant runs. The actual observed values and serial appear separately."

@@ -43,7 +43,7 @@ test("accepted positive historical projections match retained exact raw records"
 });
 
 test("canonical positive configurations expose only complete ordinary starter and authored classification",()=>{
- const files={"privilege-csr":"privilege-csr-repair.s","exceptions-interrupts":"ecall-write.s","guard-page-fault":"ordinary-array-load.s"};
+ const files={"privilege-csr":"privilege-csr-repair.s","exceptions-interrupts":"exceptions-interrupts-shared.s","guard-page-fault":"ordinary-array-load.s"};
  for(const [id,file] of Object.entries(files)){
   const lesson=JSON.parse(readFileSync(new URL("../content/chapter-11/"+id+".json",import.meta.url)));
   assert.equal(lesson.sourceFile,file);

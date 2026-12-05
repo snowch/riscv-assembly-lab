@@ -24,6 +24,9 @@ test("ordinary approved timer handler and counter profiles bind actual linked st
    assert.equal(s.stackTop-s.stackBottom,4096);assert.equal(s.stackTop%16,0);assert.equal(built.project.hartCount,1);
   }
  }
+ const both=t.replaceAll("li t0,0x1234","li t0,7").replaceAll("li t1,0x5678","li t1,9");
+ assert.deepEqual(typedTimerInterruptScope(profile(both,l)),{kind:"trap",delta:10000,sentinels:["7","9"]});
+ assert.equal(typedTimerInterruptScope(profile(both.replace("li t1,9","li t1,8"),l)),null);
  // Benign out-of-scope input, never executed; editing/build/export remain possible.
  const unqualified=profile(c.replace("COUNT,3","COUNT,2"),l);
  assert.equal(typedTimerInterruptScope(unqualified),null);

@@ -199,3 +199,33 @@ test("fixed-point calibration uses literal integer results without unlocking the
   await expect(build).toBeHidden();
   await expect(page.locator("#fp-result")).toBeHidden();
 });
+
+test("multicore firmware builds the current visible peer entry and invalidates stale downloads",async({page})=>{
+  test.setTimeout(90000);
+  await page.goto("/lessons/two-harts-shared-word/");
+  const build=page.locator("#pico-companion-build"), download=page.locator("#pico-companion-download");
+  await expect(page.locator(".source-code-editor .cm-content")).toHaveCount(1);
+  const starter=await page.locator("#source").inputValue();
+  expect(starter).toContain("multicore_launch_core1");
+  await build.click();
+  await expect(download).toBeVisible({timeout:35000});
+  await fillSource(page,starter.replaceAll("multicore_launch_core1","missing_peer_launch"));
+  await expect(download).toBeHidden();
+  await build.click();
+  await expect(page.locator("#pico-companion-diagnostics")).toContainText(/undefined reference/i,{timeout:35000});
+});
+
+test("timer callback firmware uses the current visible SDK alarm source",async({page})=>{
+  test.setTimeout(90000);
+  await page.goto("/lessons/trap-save-restore/");
+  const build=page.locator("#pico-companion-build"), download=page.locator("#pico-companion-download");
+  await expect(page.locator(".source-code-editor .cm-content")).toHaveCount(1);
+  const starter=await page.locator("#source").inputValue();
+  expect(starter).toContain("hardware_alarm_set_callback");
+  await build.click();
+  await expect(download).toBeVisible({timeout:35000});
+  await fillSource(page,starter.replaceAll("hardware_alarm_set_callback","missing_alarm_callback"));
+  await expect(download).toBeHidden();
+  await build.click();
+  await expect(page.locator("#pico-companion-diagnostics")).toContainText(/undefined reference/i,{timeout:35000});
+});

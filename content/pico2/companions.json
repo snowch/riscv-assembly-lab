@@ -1753,5 +1753,198 @@
     "drafts": [
       "fixed"
     ]
+  },
+  "two-harts-shared-word": {
+    "outputs": [
+      {
+        "register": "t2",
+        "label": "t2",
+        "format": "signed"
+      }
+    ],
+    "scope": "SDK launches peer core; RV32 word counter. Keep MODE 0, COUNT 1: both cores read before writing; one update survives. done words: 1 success, 2 lesson timeout, 0 incomplete. Compare counter/lock only if both complete. SDK launch/reset may block; no physical timing or per-hart debugger.",
+    "project": true,
+    "multicore": true,
+    "memory": [
+      {
+        "symbol": "counter",
+        "label": "counter",
+        "bytes": 4
+      },
+      {
+        "symbol": "done",
+        "label": "done",
+        "bytes": 8
+      },
+      {
+        "symbol": "lock",
+        "label": "lock",
+        "bytes": 4
+      }
+    ]
+  },
+  "atomic-add": {
+    "outputs": [
+      {
+        "register": "t2",
+        "label": "t2",
+        "format": "signed"
+      }
+    ],
+    "scope": "SDK launches peer core; RV32 word counter. Keep MODE 1, COUNT 0\u20131000: both cores execute AMOADD.W. done words: 1 success, 2 lesson timeout, 0 incomplete. Compare counter/lock only if both complete. SDK launch/reset may block; no physical timing or per-hart debugger.",
+    "project": true,
+    "multicore": true,
+    "memory": [
+      {
+        "symbol": "counter",
+        "label": "counter",
+        "bytes": 4
+      },
+      {
+        "symbol": "done",
+        "label": "done",
+        "bytes": 8
+      },
+      {
+        "symbol": "lock",
+        "label": "lock",
+        "bytes": 4
+      }
+    ]
+  },
+  "lock-acquire-release": {
+    "outputs": [
+      {
+        "register": "t2",
+        "label": "t2",
+        "format": "signed"
+      }
+    ],
+    "scope": "SDK launches peer core; RV32 word counter. Keep MODE 2, COUNT 0\u20131000: both cores increment under the word lock. done words: 1 success, 2 lesson timeout, 0 incomplete. Compare counter/lock only if both complete. SDK launch/reset may block; no physical timing or per-hart debugger.",
+    "project": true,
+    "multicore": true,
+    "memory": [
+      {
+        "symbol": "counter",
+        "label": "counter",
+        "bytes": 4
+      },
+      {
+        "symbol": "done",
+        "label": "done",
+        "bytes": 8
+      },
+      {
+        "symbol": "lock",
+        "label": "lock",
+        "bytes": 4
+      }
+    ]
+  },
+  "shared-counter-repair": {
+    "outputs": [
+      {
+        "register": "t2",
+        "label": "t2",
+        "format": "signed"
+      }
+    ],
+    "scope": "SDK launches peer core; RV32 word counter. Faulty example and two reference drafts only; keep their MODE and use COUNT 0\u20131000 for repaired refs (COUNT 1 for lost update). done words: 1 success, 2 lesson timeout, 0 incomplete. Compare counter/lock only if both complete. SDK launch/reset may block; no physical timing or per-hart debugger.",
+    "project": true,
+    "multicore": true,
+    "memory": [
+      {
+        "symbol": "counter",
+        "label": "counter",
+        "bytes": 4
+      },
+      {
+        "symbol": "done",
+        "label": "done",
+        "bytes": 8
+      },
+      {
+        "symbol": "lock",
+        "label": "lock",
+        "bytes": 4
+      }
+    ],
+    "drafts": [
+      "explore",
+      "atomic-reference",
+      "lr-reference"
+    ]
+  },
+  "exceptions-interrupts": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "signed",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "signed",
+        "label": "s2"
+      }
+    ],
+    "scope": "Pico write adapter is not an OS trap. Board also schedules one real SDK hardware alarm callback: s0 write adapter return, s1 callbacks observed, s2 failure flag. No physical test or trap-vector observation."
+  },
+  "trap-save-restore": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "signed",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "hex",
+        "label": "s2"
+      },
+      {
+        "register": "s3",
+        "format": "hex",
+        "label": "s3"
+      }
+    ],
+    "scope": "Pico SDK handles interrupt entry/return. Actual callback clobbers its own temporaries; s0=1 and s1=0 means callback after sentinels armed; s2/s3 captured t0/t1. Other statuses incomplete/early. DELTA 1000\u20131000000 microseconds. Raw mtvec/mret experiment remains browser-only.",
+    "project": true
+  },
+  "uart-timer-counter": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "signed",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "signed",
+        "label": "s2"
+      },
+      {
+        "register": "s3",
+        "format": "signed",
+        "label": "s3"
+      }
+    ],
+    "scope": "Pico schedules SDK hardware alarm callbacks, prints from foreground, then reports actual callback count, foreground print attempts, requested count and failure flag. COUNT 0\u20139, DELTA 1000\u20131000000 us. No physical timing or raw trap claim.",
+    "project": true
   }
 }
