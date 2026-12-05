@@ -68,6 +68,7 @@ if (group) {
     clearDownload();
     status.textContent = "Pico 2 build failed.";
     diagnostics.textContent = message;
+    if (/\.s:\d+:/.test(message)) diagnostics.textContent += "\nAssembler line numbers refer to generated source, including the supplied support prefix.";
     if (/unrecognized opcode|illegal operands/i.test(message) && group.dataset.scope) diagnostics.textContent += "\nOlder saved drafts may lack current target branches. Keep your edits and compare with the current starter.";
     diagnostics.hidden = false;
     feedback.hidden = false;
@@ -136,10 +137,10 @@ if (group) {
           : registers[0];
         const memoryLabels = memory.map(m=>m.label).join(", ");
         status.textContent = memory.length
-          ? `Firmware ready. USB serial shows ${registers.length ? list + " and " : ""}the bytes at ${memoryLabels} at exit.`
+          ? `Firmware ready. After flashing, expected USB serial report: ${registers.length ? list + " and " : ""}the bytes at ${memoryLabels} at exit.`
           : registers.length
-          ? `Firmware ready. USB serial shows the final value${registers.length===1?"":"s"} of ${list}.`
-          : "Firmware ready. Program output appears over USB serial.";
+          ? `Firmware ready. After flashing, expected USB serial report: the final value${registers.length===1?"":"s"} of ${list}.`
+          : "Firmware ready. After flashing, expect program output over USB serial.";
 
         build.disabled = false;
       };

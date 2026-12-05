@@ -135,3 +135,13 @@ test("reservation Pico build is explicitly single-hart and invalidates on draft 
   await expect(download).toBeHidden();
   await expect(build).toBeHidden();
 });
+
+test("Pico report scope follows the selected leaf-call draft",async({page})=>{
+  await page.goto("/lessons/leaf-call/");
+  const build=page.locator("#pico-companion-build");
+  await expect(build).toBeEnabled();
+  await expect(page.locator(".pico-scope").first()).toContainText("Run and inspect in the browser");
+  await page.locator('[data-chapter-draft="helper-stdout"]').first().click();
+  await expect(build).toBeHidden();
+  await expect(page.locator("#pico-draft-unavailable")).toBeVisible();
+});

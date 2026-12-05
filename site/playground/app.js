@@ -176,7 +176,7 @@ export function mountProjects(
       copy.setup.highlightHelp;
     $("source-help").textContent = type.sourceHelp;
     document.querySelector(".editor-panel .tag").textContent =
-      project.kind === "c" ? "TinyCC · RV64" : "RV64GC · xv6";
+      project.kind === "c" ? "Browser: TinyCC · RV64" : "Browser: RV64GC · xv6";
     $("project-inputs").value = Object.entries(project.inputs)
       .map(([name, value]) => `${name} = ${value}`)
       .join("\n");

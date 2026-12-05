@@ -37,13 +37,13 @@
     "label": "Before SLL"
   },
   "before": [
-    "A shift moves the bits of a 64-bit register. Bits that leave its width are discarded."
+    "A shift moves the bits of a register (64 bits in the browser, 32 on Pico). Bits that leave its width are discarded."
   ],
   "firstRun": "Leave Before SLL selected. Choose Start debugging. Predict t2, step SLL, then compare the right shifts.",
-  "stepTeaching": "Logical right fills with zeros. Arithmetic right copies the original sign bit. Left shifts fill with zeros and discard bits that leave the 64-bit register. The register shift count uses only the low six bits of rs2; an immediate shift count must be 0–63.",
+  "stepTeaching": "Logical right fills with zeros. Arithmetic right copies the original sign bit. Left shifts fill with zeros and discard bits that leave the register. In the browser, the register shift count uses the low six bits of rs2 and an immediate count must be 0–63. On Pico, the low five bits select the count, and immediates must be 0–31.",
   "firstObservation": "Step SRL and SRA and compare t3 and t4; then step SRLI and SRAI. Read the actual high and low bit windows with the middle omitted, and the derived fill and discard explanation. Continue at inspect_result; stdout is normally empty.",
   "explanation": [
-    "Default t2=0xffffffffffffffe0, t3=t5=0x3ffffffffffffffe, t4=t6=0xfffffffffffffffe. Register counts 0 and 64 both give effective zero, 65 gives 1. The immediate examples still use 2.",
+    "In the browser, default t2=0xffffffffffffffe0, t3=t5=0x3ffffffffffffffe, t4=t6=0xfffffffffffffffe. Register counts 0 and 64 both give effective zero, 65 gives 1. The immediate examples still use 2.",
     "For −9 shifted right arithmetically by 2, the result is −3. Arithmetic right shift rounds negative division by powers of two toward minus infinity; DIV rounds toward zero. They are not universally equivalent."
   ],
   "experiment": {

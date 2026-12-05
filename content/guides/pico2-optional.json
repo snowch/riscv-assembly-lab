@@ -81,8 +81,9 @@
     },
     {
       "id": "build",
-      "title": "Build your current project on a computer",
+      "title": "Build your current firmware",
       "paragraphs": [
+        "For a supported ordinary lesson, edit the same source, choose Build for Pico 2, then Download UF2. This builds firmware but does not run it. The browser Run and Step controls are separate.",
         "Start with the complete editable files in your selected Chapter XIII activity. Download current source ZIP and follow that activity’s pinned host build instructions. The browser does not build or run these firmware projects. Use the actual resulting artifact, not an earlier recorded hash or prebuilt file.",
         "13.1 produces pico2_led.elf and pico2_led.uf2. The other Chapter XIII projects produce lab.elf and lab.uf2. The ELF is for host inspection; the UF2 is the board firmware file. Building either file is not physical verification."
       ],

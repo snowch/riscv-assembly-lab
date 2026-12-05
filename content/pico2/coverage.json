@@ -67,17 +67,17 @@
   },
   "precision-binary64-rounding": {
     "mode": "target-limited",
-    "next": "Software bit/rounding examples can transfer, but the RV32 board lacks the lesson\u2019s F/D execution profile.",
+    "next": "This is a browser representation model, not an F/D execution program. No equivalent firmware is available.",
     "patterns": []
   },
   "fp-load-store": {
     "mode": "target-limited",
-    "next": "Hazard3 lacks native F/D register execution; offer an integer-field/software representation comparison instead.",
+    "next": "Pico 2 Hazard3 lacks native F/D register instructions. A software representation comparison is not yet available.",
     "patterns": []
   },
   "fp-arithmetic-rounding": {
     "mode": "target-limited",
-    "next": "Native floating arithmetic and control/status registers require the lesson\u2019s RV64 F/D target; software arithmetic is a distinct activity.",
+    "next": "The browser F/D activity uses floating-point instructions and status registers absent from Pico 2 Hazard3.",
     "patterns": []
   },
   "hard-float-call": {
@@ -87,7 +87,7 @@
   },
   "numerical-calibration": {
     "mode": "planned",
-    "next": "Adapt the numerical question to software arithmetic or fixed-point with independently checked bounds, not native F/D claims.",
+    "next": "A software or fixed-point comparison with independently checked bounds is planned; native F/D instructions are not available on Pico 2.",
     "patterns": [
       "register-report"
     ]
@@ -303,7 +303,7 @@
   },
   "read-binary32": {
     "mode": "planned",
-    "next": "The browser lesson is a representation model, not an assembly editor. A portable integer-field activity must have its own shared browser-and-board source.",
+    "next": "This is a browser representation model, not an assembly editor. A shared integer-field activity is planned.",
     "patterns": [
       "register-report"
     ]

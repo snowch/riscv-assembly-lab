@@ -30,17 +30,17 @@
   ],
   "foldSource": true,
   "before": [
-    "A nested call overwrites ra. The outer function needs its original return address. Subtract 16 from the actual sp to reserve an aligned stack frame and save ra at 8(sp)."
+    "A nested call overwrites ra. The outer function needs its original return address. Subtract 16 from the actual sp to reserve an aligned stack frame and save ra at 8(sp). The browser saves eight bytes with SD; Pico saves four with SW in the same 16-byte frame."
   ],
   "firstRun": "Run to result to observe t2 and actual stack balance. Start debugging before the outer JAL; Step allocation, save, inner call/return and restore.",
-  "firstObservation": "If S is the actual initial aligned sp and R the linked after_call address, frame allocation gives S-16. The eight bytes at S-8 encode R in little-endian. Inner JAL sets ra=after_inner. After doubling a0=24; LD restores R; sp returns to S; t2=24.",
+  "firstObservation": "For the browser, if S is the actual initial aligned sp and R the linked after_call address, frame allocation gives S-16. The eight bytes at S-8 encode R in little-endian. Inner JAL sets ra=after_inner. After doubling a0=24; LD restores R; sp returns to S; t2=24.",
   "explanation": [
-    "RV64 integer ABI keeps sp 16-byte aligned at the call boundary. The eight unused/padding bytes are unspecified, not promised zeros.",
+    "Both standard integer ABIs keep sp 16-byte aligned at calls. The unused frame bytes (eight on RV64, twelve on Pico) are unspecified.",
     "After deallocation a prior frame can be shown only as an earlier labeled snapshot, not a current live frame. A frame diagram is an annotation of actual paused addresses, not a discovered call stack."
   ],
   "experiment": {
     "task": "Predict which return address should remain stored while add_pair executes; compare actual ra and saved bytes at the inner entry.",
-    "hint": "ra now names after_inner while the saved eight bytes still encode after_call."
+    "hint": "ra now names after_inner while the saved eight bytes in the browser (four on Pico) still encode after_call."
   },
   "chapterDrafts": {},
   "chapterStartBreakpoint": {

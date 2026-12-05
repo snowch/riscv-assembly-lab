@@ -431,7 +431,7 @@ export function createWorkbench(
       return;
     }
     const typedBare=explicitOptions()&&projectTarget(readOptions())==="bare-metal";
-    $("project-language").textContent=currentLanguage()==="linker"?(lesson.baremetalReference?"GNU linker · lab.ld":"Linker script"):typedBare?"RV64IMA/Zicsr/Zifencei · LP64":lesson.baremetalReference?"RV64IMA · LP64":currentLanguage()==="c"?"TinyCC · RV64":"RV64GC · xv6";
+    $("project-language").textContent=currentLanguage()==="linker"?(lesson.baremetalReference?"GNU linker · lab.ld":"Linker script"):typedBare?"Browser: RV64IMA/Zicsr/Zifencei · LP64":lesson.baremetalReference?"Browser: RV64IMA · LP64":currentLanguage()==="c"?"Browser: TinyCC · RV64":"Browser: RV64GC · xv6";
     if(explicitOptions())$("source-help").textContent=currentLanguage()==="linker"?"Editable linker script (GNU ld input)":currentLanguage()==="c"?"Editable C source":"Editable assembly source";
     if(lesson.baremetalReference) $("source-help").textContent=currentLanguage()==="linker"?"Editable complete linker script":"Editable complete assembly source";
     refreshProjectOptions();
@@ -2172,10 +2172,10 @@ export function createWorkbench(
       next.prediction?.reading === "unsigned" ? "unsigned" : "signed";
     document.querySelector(".editor-panel .tag").textContent =
       next.language === "c"
-        ? "TinyCC · RV64"
+        ? "Browser: TinyCC · RV64"
         : next.target === "bare-metal"
           ? "RV64GC · Bare metal"
-          : "RV64GC · xv6";
+          : "Browser: RV64GC · xv6";
   }
   function readingSnapshot() {
     return {

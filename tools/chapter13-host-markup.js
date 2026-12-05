@@ -60,12 +60,12 @@ export function chapter13HostMarkup(unit,chapter,navigation,adjacent,picoObserva
   '<div class="intro"><h1>'+e(lesson.title)+'</h1></div>'+
   '<p class="host-brief" aria-live="polite"><span data-host-activity="explore">'+e(unit.firstTask)+'</span>'+
   (d?d.variants.map(v=>'<span data-host-activity="'+e(activityKey(v))+'" hidden>'+e(d.firstTask)+'</span>').join(""):"")+
-  ' <span>Host build only; no browser Run.</span></p>'+
+  ' <span>Host build only; no browser Run. Download the source ZIP and build UF2 on a computer.</span></p>'+
   selector+workbenchMarkup(lesson,{identity:toolCopy.identity,feedback:toolCopy.lessonFeedback})+
   '<details id="host-build-instructions" class="host-section"><summary>Host build instructions</summary><p>'+e(chapter.scope)+'</p><p>Pinned '+e(chapter.pins.board)+' · SDK '+e(chapter.pins.sdk)+' ('+e(chapter.pins.sdkCommit)+') · GCC '+e(chapter.pins.gcc)+' · picotool '+e(chapter.pins.picotool)+' · CMake '+e(chapter.pins.cmake)+'.</p><p>Import expects the ZIP exported from this selected activity; the ZIP profile comment identifies it. Unpacking does not require that comment for a host build.</p>'+
   instructions(unit.project,"explore",records)+(d?d.variants.map(v=>instructions(v,activityKey(v),records)).join(""):"")+
   '<p><a href="./license-notices.zip" download>Download license notices</a> · '+e(chapter.licensing)+'</p></details>'+
-  (picoObservation?'<p><strong>On Pico 2:</strong> '+e(picoObservation)+'</p>':"")+
+  (picoObservation?'<p><strong>Expected on Pico 2:</strong> '+e(picoObservation)+'</p>':"")+
   '<p class="host-physical"><strong>Not tested on a physical board.</strong> No board is required for the host build or separate arithmetic checker. A successful host build is not physical GPIO, USB, IRQ, timing or multicore evidence.</p>'+
   (unit.id==="board-led"?'<p><a href="../../pico2/#setup">Optional board setup: Pico 2, USB and BOOTSEL illustrations</a>.</p>':["button-polling","button-irq","combined-events"].includes(unit.id)?'<p><a href="../../pico2/#button">Optional button wiring and board setup</a>: disconnect USB before GP15-to-GND wiring.</p>':'')+
   '<section><h2>Activity</h2>'+paragraphs(unit.before)+'<p>'+e(unit.task)+'</p><p>'+e(unit.hint)+'</p>'+table(unit.caseColumns,unit.cases)+'</section>'+

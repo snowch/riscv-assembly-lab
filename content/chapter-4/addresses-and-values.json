@@ -30,13 +30,13 @@
   ],
   "foldSource": true,
   "before": [
-    "A label is a name for an address. The assembler and linker resolve first and second to locations in the executable. The .dword directive places an eight-byte value at each location; it is not an instruction the CPU executes. la loads the address into a register. LD reads eight bytes from the location whose address is in that register. The 0 in 0(t0) means zero additional bytes."
+    "A label is a name for an address. The assembler and linker resolve first and second to locations in the executable. The .dword directive places an eight-byte value at each location; it is not an instruction the CPU executes. la loads the address into a register. In RV64 browser execution, LD reads eight bytes from that address. On Pico, LW reads the low four bytes of the same eight-byte slot. The 0 in 0(t0) means zero additional bytes."
   ],
   "firstRun": "Leave Pause at before_load selected. Choose Start debugging. Compare the actual linked addresses with t0 and t1. Read t4: the two locations are eight bytes apart. Predict which registers change. Choose Step instruction twice, checking t2 after the first step and t3 after the second. Choose Continue to finish.",
   "firstObservation": "At before_load, t0 and t1 are the actual addresses A and B; t4=8. After the first LD, t2=42; after the second, t3=-7. The addresses do not change. Before each load the destination is simply its actual prior register content, not a promised zero.",
   "explanation": [
     "The two data items occupy separate locations even if their values match.",
-    "la resolves an address, not the data at that address. No console output is expected."
+    "la resolves an address, not the data at that address. Browser Output is empty; the Pico report shows the selected loaded values and named bytes."
   ],
   "experiment": {
     "task": "Change .dword 42 to 99; observe t2=99. Set both declarations to 42; addresses remain eight bytes apart. Restore and change the second la to name first: both addresses are now A and t4=0, both loaded values 42.",

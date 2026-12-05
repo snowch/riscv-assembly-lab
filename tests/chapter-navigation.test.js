@@ -121,7 +121,18 @@ test("every visible lesson label has its canonical number exactly once",async()=
   assert.ok(hello.includes("Pico 2 does not run xv6"));
   assert.ok(hello.includes("supplied board support code"));
   assert.ok(hello.includes("writes to USB serial and repeats the program"));
-  assert.ok(hello.includes("The browser path from source to output."));
+  assert.ok(hello.includes("Follow either labelled path from the same source to its output."));
+  assert.ok(hello.includes("Browser: executable"));
+  assert.ok(hello.includes("Pico 2: UF2 firmware"));
+  assert.ok(hello.includes("Browser: emulated RISC-V, xv6"));
+  assert.ok(hello.includes("Pico 2: physical RISC-V, board support"));
+  assert.ok(hello.includes("Pico 2: USB serial"));
+  const coverage=JSON.parse(await read("pico2/lesson-coverage.json"));
+  for(const row of coverage){
+    const page=await read("lessons/"+row.id+"/index.html");
+    if(["planned","target-limited"].includes(row.mode))assert.equal((page.match(/Pico 2 availability — no browser build/g)||[]).length,1,row.id);
+    if(row.mode==="browser-build")assert.ok(page.includes("Run and inspect in the browser. Build for Pico 2 makes separate RV32 firmware from the same source."),row.id);
+  }
   assert.ok(!hello.includes("the last three instructions ask xv6 to end the program"));
   assert.ok((await read("pico2/trip-archive.html")).includes('id="pico-build"'));
   assert.ok((await read("pico2/trip-archive.html")).includes('href="./trip_computer.uf2" download'));

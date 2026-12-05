@@ -38,7 +38,7 @@
   "firstObservation": "t2=A+16, t3=2, t4=42, t5=210; totals [100,210,300]. Tags, readings and padding are unchanged.",
   "explanation": [
     "Index 0..2 addresses a record at base+16*index. The selected fields begin at offsets 0, 4 and 8.",
-    "A 64-bit add wraps modulo 2^64; this is not a claim about signed C overflow."
+    "The RV64 browser add wraps modulo 2^64. Pico updates the bounded nonnegative 32-bit total within its eight-byte slot; this is not a claim about signed C overflow."
   ],
   "experiment": {
     "task": "Select index 2 and predict the selected address and total 310 before running.",

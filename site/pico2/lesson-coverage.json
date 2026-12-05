@@ -25,7 +25,7 @@
       "register-report"
     ],
     "observation": "USB serial: t0, t1, t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Compare t0, t1 and t2 at exit using small signed 32-bit values; step and inspect PC in the browser."
   },
   {
     "id": "source-to-machine",
@@ -39,7 +39,7 @@
       "register-report"
     ],
     "observation": "USB serial: t0, t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico reports final t0 and t2. Use the browser to inspect RV64 instruction expansions."
   },
   {
     "id": "program-structure",
@@ -53,7 +53,7 @@
       "program-output"
     ],
     "observation": "USB serial: program output",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico uses its supplied write/exit support and repeats the message. Step and inspect the real xv6 calls in the browser."
   },
   {
     "id": "add-inside-processor",
@@ -81,12 +81,12 @@
       "register-report"
     ],
     "observation": "USB serial: t0, t1, t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico reports t0, t1 and t2 at exit. Use browser stepping to inspect linked instructions; signed 32-bit inputs and result."
   },
   {
     "id": "write-your-own-program",
     "title": "Write and debug your own program",
-    "summary": "Write a complete xv6 program and check its register result.",
+    "summary": "Write a complete assembly program and check its register result.",
     "module": "chapter-1",
     "moduleTitle": "Chapter 1 — Meet the machine",
     "unit": "1.7",
@@ -95,7 +95,7 @@
       "register-report"
     ],
     "observation": "USB serial: t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Complete the starter, use signed 32-bit inputs and leave the result in t2. The board reports t2 at exit; browser case checks are separate."
   },
   {
     "id": "take-program-outside",
@@ -122,7 +122,7 @@
       "register-report"
     ],
     "observation": "USB serial: t0, t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "The model uses eight bits; the Pico report uses 32-bit registers. The browser debugger uses 64-bit registers."
   },
   {
     "id": "one-pattern-two-readings",
@@ -136,7 +136,7 @@
       "register-report"
     ],
     "observation": "USB serial: t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico prints signed and unsigned readings of the same 32-bit t2 pattern; compare the browser’s 64-bit readings separately."
   },
   {
     "id": "add-subtract",
@@ -150,7 +150,7 @@
       "register-report"
     ],
     "observation": "USB serial: t2, t3, t4",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico uses 32-bit wraparound; try -1 + 1 or 0x7fffffff + 1. RV64 boundary literals are browser-only."
   },
   {
     "id": "carry-overflow",
@@ -162,6 +162,10 @@
     "mode": "browser-build",
     "patterns": [
       "register-report"
+    ],
+    "drafts": [
+      "explore",
+      "exercise"
     ],
     "observation": "USB serial: t2, t3, t4",
     "next": "Pico uses 32-bit inputs. Try -1 + 1, then 0x7fffffff + 1. Compare result, carry and overflow. The elapsed-ticks draft is browser-only."
@@ -189,7 +193,7 @@
       "register-report"
     ],
     "observation": "USB serial: t1, t2, t4",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Use 32-bit words on Pico; try 0x123400b4 instead of the 64-bit high-guard example. Inspect the named report."
   },
   {
     "id": "shift-and-sign",
@@ -203,7 +207,7 @@
       "register-report"
     ],
     "observation": "USB serial: t2, t3, t4",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico register shifts use the low five count bits; try counts 32 and 33. Immediate counts 0–31 only; RV64 examples remain browser-only."
   },
   {
     "id": "compare-same-bits",
@@ -217,7 +221,7 @@
       "register-report"
     ],
     "observation": "USB serial: t2, t3",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico reports final SLT/SLTU results for 32-bit patterns. 0x80000000 has a different signed interpretation on RV64 and RV32."
   },
   {
     "id": "branch-next-pc",
@@ -231,7 +235,7 @@
       "register-report"
     ],
     "observation": "USB serial: t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico reports the selected final register values at exit; inspect PC, instruction bytes and steps in the browser."
   },
   {
     "id": "jump-next-pc",
@@ -245,7 +249,7 @@
       "register-report"
     ],
     "observation": "USB serial: t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico reports the selected final register values at exit; inspect PC, instruction bytes and steps in the browser."
   },
   {
     "id": "loop-sum",
@@ -259,7 +263,7 @@
       "register-report"
     ],
     "observation": "USB serial: t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico reports the selected final register values at exit; inspect PC, instruction bytes and steps in the browser."
   },
   {
     "id": "multiply-halves",
@@ -271,6 +275,10 @@
     "mode": "browser-build",
     "patterns": [
       "register-report"
+    ],
+    "drafts": [
+      "explore",
+      "exercise"
     ],
     "observation": "USB serial: t2, t3, t4, t5",
     "next": "Compare four 32-bit low/high halves: try -2 × 3, then -2 × 0x80000000. MULW exists only on RV64. Example and main exercise only."
@@ -285,6 +293,10 @@
     "mode": "browser-build",
     "patterns": [
       "register-report"
+    ],
+    "drafts": [
+      "explore",
+      "exercise"
     ],
     "observation": "USB serial: t2, t3, t4, t5",
     "next": "Compare 32-bit quotient/remainder pairs: try -7 ÷ 3, then 7 ÷ 0. RV64-only W instructions are skipped. Example and main exercise only."
@@ -301,7 +313,7 @@
       "register-report"
     ],
     "observation": "USB serial: t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Complete the program first; use unsigned inputs 0–4294967295 on Pico. Browser cases above this range are RV64-only."
   },
   {
     "id": "read-add-bits",
@@ -315,7 +327,7 @@
       "register-report"
     ],
     "observation": "USB serial: t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico reports t2 at exit; use browser for the alternate-destination exercise and actual encoding inspection."
   },
   {
     "id": "read-immediate-offsets",
@@ -328,6 +340,9 @@
     "patterns": [
       "register-report",
       "memory-report"
+    ],
+    "drafts": [
+      "explore"
     ],
     "observation": "USB serial: t1, t2, a3; hex bytes at words (32 bytes)",
     "next": "Pico copies eight bytes with two aligned word loads and stores. Decode LD/SD in the browser; the Pico result shows the same byte-offset effect, not the same instruction encoding. Example only."
@@ -344,7 +359,7 @@
       "register-report"
     ],
     "observation": "USB serial: t1, t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico reports final registers at its own linked addresses. Use the browser for the PC trace and linked words."
   },
   {
     "id": "read-upper-immediates",
@@ -358,7 +373,7 @@
       "register-report"
     ],
     "observation": "USB serial: t0, t1",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico reports selected RV32 values. Inspect RV64 sign extension and actual linked instructions in the browser."
   },
   {
     "id": "pseudo-instructions-and-linking",
@@ -372,7 +387,7 @@
       "register-report"
     ],
     "observation": "USB serial: t0, t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico reports t0 and t2 at exit. Inspect the actual browser object, relocations and linked instructions separately."
   },
   {
     "id": "fetch-to-next-pc",
@@ -386,7 +401,7 @@
       "register-report"
     ],
     "observation": "USB serial: t4",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico reports the selected final register values at exit; inspect PC, instruction bytes and steps in the browser."
   },
   {
     "id": "single-cycle-datapath",
@@ -422,7 +437,7 @@
       "register-report"
     ],
     "observation": "USB serial: t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico reports the selected final register values at exit; inspect PC, instruction bytes and steps in the browser."
   },
   {
     "id": "addresses-and-values",
@@ -450,6 +465,9 @@
     "patterns": [
       "register-report",
       "memory-report"
+    ],
+    "drafts": [
+      "explore"
     ],
     "observation": "USB serial: t1, t2; hex bytes at lesson_data (24 bytes)",
     "next": "Example only: change a source data value and compare the three slots. Pico copies eight bytes using two LW and two SW instructions. If changing offsets, change both target branches and stay within the three eight-byte slots."
@@ -488,6 +506,10 @@
       "register-report",
       "memory-report"
     ],
+    "drafts": [
+      "explore",
+      "exercise"
+    ],
     "observation": "USB serial: t2, t4, t5, t6; hex bytes at array (40 bytes), count (8 bytes)",
     "next": "Keep five allocated elements, count 0–5, signed 32-bit data and a sum that fits. Change one element and predict sum/min/max. Extrema are absent for count zero. Example and main exercise only."
   },
@@ -519,7 +541,7 @@
       "memory-report"
     ],
     "observation": "USB serial: t4, t6; hex bytes at source (8 bytes), dest (8 bytes), guard (1 bytes)",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico reports the named ranges as hexadecimal bytes and selected final registers. Use the browser for step-by-step buffer inspection."
   },
   {
     "id": "record-layout",
@@ -548,6 +570,10 @@
       "register-report",
       "memory-report"
     ],
+    "drafts": [
+      "explore",
+      "reference"
+    ],
     "observation": "USB serial: s1, s2, s3; hex bytes at array (32 bytes), src (4 bytes), dst (4 bytes), guard (1 bytes)",
     "next": "Complete both TODO routines first. Keep the four allocated elements and four-byte buffers. For signed 32-bit elements and sums, use LW on Pico in the eight-byte slots; the reference shows the target branch."
   },
@@ -562,8 +588,11 @@
     "patterns": [
       "register-report"
     ],
+    "drafts": [
+      "explore"
+    ],
     "observation": "USB serial: t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Calculation example only: Pico reports t2 at exit, not PC or stack history."
   },
   {
     "id": "argument-return-convention",
@@ -577,7 +606,7 @@
       "register-report"
     ],
     "observation": "USB serial: t2",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico reports t2 at exit; use the browser to inspect argument registers, saved-register sentinels, PC and stack."
   },
   {
     "id": "stack-frame",
@@ -603,6 +632,10 @@
     "mode": "browser-build",
     "patterns": [
       "register-report"
+    ],
+    "drafts": [
+      "explore",
+      "reference"
     ],
     "observation": "USB serial: t2, ra",
     "next": "Repair both nops: SD ra,8(sp) for RV64 and SW ra,8(sp) for Pico. Run in the browser first; a broken return may hang the board. Other follow-up drafts are browser-only."
@@ -782,7 +815,7 @@
       "register-report"
     ],
     "observation": "USB serial: t2",
-    "next": "Compare the arithmetic result, not clock latency or throughput."
+    "next": "Use signed 32-bit inputs and results. Compare arithmetic, not clock latency or throughput."
   },
   {
     "id": "five-stage-pipeline",
@@ -796,7 +829,7 @@
       "register-report"
     ],
     "observation": "USB serial: t0, t1, t2, t3",
-    "next": "Compare the final register values, not the teaching pipeline stages."
+    "next": "Keep each ADDI input between 0 and 2047. Compare final unsigned register values, not the teaching pipeline stages."
   },
   {
     "id": "data-hazards-forwarding",
@@ -810,7 +843,7 @@
       "register-report"
     ],
     "observation": "USB serial: t1, t2, t3, t4",
-    "next": "Compare the final dependency results with signed 32-bit inputs and sums. Pico does not measure pipeline stalls or forwarding."
+    "next": "Pico LW reads the low four bytes of the eight-byte data slot. Signed 32-bit inputs and sums only; compare final results, not forwarding or stalls."
   },
   {
     "id": "control-hazards-flush",
@@ -824,7 +857,7 @@
       "register-report"
     ],
     "observation": "USB serial: t0, t1",
-    "next": "Compare the loop result, not pipeline flush counts."
+    "next": "Keep loop count 1–8; compare final register values, not pipeline flush counts."
   },
   {
     "id": "branch-prediction-model",
@@ -882,7 +915,7 @@
       "register-report"
     ],
     "observation": "USB serial: t1, t2, t3, t4",
-    "next": "Compare the sum using positive counts and strides of 8, 16 or 32 within the 16-element array. Signed 32-bit values and sums; no board timing or cache counts."
+    "next": "Keep count 4 and stride 8, 16 or 32 within the 16-element array. Pico LW reads the low four bytes of each eight-byte slot; signed 32-bit values/sums only. No timing or cache counts."
   },
   {
     "id": "superscalar-renaming-ooo",
@@ -896,7 +929,7 @@
       "register-report"
     ],
     "observation": "USB serial: t4, t5, t6, a1",
-    "next": "Compare the computation results, not superscalar execution or instruction renaming."
+    "next": "Use signed 32-bit inputs and results. Compare computation results, not superscalar execution or instruction renaming."
   },
   {
     "id": "integrated-performance-comparison",
@@ -909,8 +942,12 @@
     "patterns": [
       "register-report"
     ],
+    "drafts": [
+      "explore",
+      "reference"
+    ],
     "observation": "USB serial: t1, t2, t3, t4",
-    "next": "Compare the sum using positive counts and strides of 8, 16 or 32 within the 16-element array. Signed 32-bit values and sums; no board timing or cache counts."
+    "next": "Keep count 4 and stride 8, 16 or 32. Pico LW reads the low four bytes of each eight-byte slot; signed 32-bit values/sums only. Compare final (faulty or repaired) sum, not timing or cache counts."
   },
   {
     "id": "read-binary32",
@@ -920,7 +957,7 @@
     "moduleTitle": "Chapter 8 — Floating-point arithmetic",
     "unit": "8.1",
     "mode": "planned",
-    "next": "The browser lesson is a representation model, not an assembly editor. A portable integer-field activity must have its own shared browser-and-board source.",
+    "next": "This is a browser representation model, not an assembly editor. A shared integer-field activity is planned.",
     "patterns": [
       "register-report"
     ]
@@ -933,7 +970,7 @@
     "moduleTitle": "Chapter 8 — Floating-point arithmetic",
     "unit": "8.2",
     "mode": "target-limited",
-    "next": "Software bit/rounding examples can transfer, but the RV32 board lacks the lesson’s F/D execution profile.",
+    "next": "This is a browser representation model, not an F/D execution program. No equivalent firmware is available.",
     "patterns": []
   },
   {
@@ -944,7 +981,7 @@
     "moduleTitle": "Chapter 8 — Floating-point arithmetic",
     "unit": "8.3",
     "mode": "target-limited",
-    "next": "Hazard3 lacks native F/D register execution; offer an integer-field/software representation comparison instead.",
+    "next": "Pico 2 Hazard3 lacks native F/D register instructions. A software representation comparison is not yet available.",
     "patterns": []
   },
   {
@@ -955,7 +992,7 @@
     "moduleTitle": "Chapter 8 — Floating-point arithmetic",
     "unit": "8.4",
     "mode": "target-limited",
-    "next": "Native floating arithmetic and control/status registers require the lesson’s RV64 F/D target; software arithmetic is a distinct activity.",
+    "next": "The browser F/D activity uses floating-point instructions and status registers absent from Pico 2 Hazard3.",
     "patterns": []
   },
   {
@@ -977,7 +1014,7 @@
     "moduleTitle": "Chapter 8 — Floating-point arithmetic",
     "unit": "8.6",
     "mode": "planned",
-    "next": "Adapt the numerical question to software arithmetic or fixed-point with independently checked bounds, not native F/D claims.",
+    "next": "A software or fixed-point comparison with independently checked bounds is planned; native F/D instructions are not available on Pico 2.",
     "patterns": [
       "register-report"
     ]
@@ -994,7 +1031,7 @@
       "register-report"
     ],
     "observation": "USB serial: t0",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico reports final t0 only. Step the browser to observe instruction lengths and the PC."
   },
   {
     "id": "zbb-bit-operations",
@@ -1080,6 +1117,9 @@
     "patterns": [
       "register-report",
       "memory-report"
+    ],
+    "drafts": [
+      "single"
     ],
     "observation": "USB serial: t2, t3, t4, t5; hex bytes at counter (4 bytes)",
     "next": "Single-core draft only: observe the actual LR.W/SC.W result and final counter. No second-core interference or guaranteed retry."
@@ -1202,7 +1242,7 @@
       "memory-report"
     ],
     "observation": "USB serial: s0; hex bytes at msg (3 bytes)",
-    "next": "Pico adapter write returns a byte count; inspect s0 and the three msg bytes. Keep msg at least three bytes. To see original text, connect USB serial before reset; only the captured report repeats. No OS privilege transition."
+    "next": "Pico write support returns a byte count; inspect s0 and all three msg bytes. Keep msg at least three bytes. Connect USB serial before reset to see original text; only the captured report repeats. No OS privilege transition."
   },
   {
     "id": "exceptions-interrupts",
@@ -1273,12 +1313,12 @@
       "program-output"
     ],
     "observation": "USB serial: program output",
-    "next": "Build the current lesson editor source for Pico 2."
+    "next": "Pico repeats printable converted text over USB. Use browser for exact bytes, returned count and nonprinting or invalid-length cases; keep input within 32 bytes."
   },
   {
     "id": "boot-print",
     "title": "12.1 — Boot and print",
-    "summary": "An OS normally sets up a process and provides services. This program writes directly to a UART without an OS. Here the browser loads the ELF and starts at its entry; on the QEMU virt reference, a boot ROM transfers control to that entry. The entry is not the CPU’s reset address.",
+    "summary": "An OS normally sets up a process and provides services. The browser’s QEMU-virt branch writes directly to a UART without an OS. On Pico, SDK startup and USB serial support handle the loop’s output. Here the browser loads the ELF and starts at its entry; on the QEMU virt reference, a boot ROM transfers control to that entry. The entry is not the CPU’s reset address.",
     "module": "chapter-12",
     "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
     "unit": "12.1",
@@ -1322,7 +1362,7 @@
   {
     "id": "mmio-poll",
     "title": "12.4 — MMIO and polling",
-    "summary": "Memory-mapped device registers have device semantics rather than ordinary RAM semantics. UART register offset 5 is the line status; mask 0x20 tests transmit holding register empty.",
+    "summary": "Memory-mapped device registers have device semantics rather than ordinary RAM semantics. In the browser’s QEMU-virt UART, offset 5 is line status; mask 0x20 tests transmit holding register empty. Pico polls UART0 offset 0x18; bit 5 clear means the transmit FIFO is not full.",
     "module": "chapter-12",
     "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
     "unit": "12.4",
@@ -1336,7 +1376,7 @@
   {
     "id": "timer-compare",
     "title": "12.5 — Timer compare (polling, no interrupt yet)",
-    "summary": "Sample mtime, set mtimecmp, and poll until sampled ticks reach the target. Timer pending does not mean the CPU takes an interrupt; the individual/global enables are not set.",
+    "summary": "In the browser, sample mtime, set mtimecmp, and poll until sampled ticks reach the target. Timer pending does not mean the CPU takes an interrupt; the individual/global enables are not set. Pico polls elapsed microseconds with the SDK timer instead; it does not program mtimecmp or take a compare interrupt.",
     "module": "chapter-12",
     "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
     "unit": "12.5",
@@ -1537,6 +1577,16 @@
     "patterns": [
       "register-report",
       "memory-report"
+    ],
+    "drafts": [
+      "abi-starter-practice",
+      "abi-empty-practice",
+      "abi-one-practice",
+      "abi-negative-practice",
+      "abi-positive-practice",
+      "abi-zeros-practice",
+      "abi-alternating-practice",
+      "abi-64-ones-practice"
     ],
     "observation": "USB serial: s0, s1, s2, sp; hex bytes at before (8 bytes), after (8 bytes), out_before (40 bytes), sp_before (8 bytes)",
     "next": "Assembly-only ABI practice: implement stats.s first. Use LW on Pico and LD on RV64; SW each low and sign-extension high word of each 8-byte output. Signed 32-bit inputs/sums. Partial ABI evidence: s0–s2, sp before/after and guards; check all registers in browser."

@@ -45,11 +45,11 @@
   "firstRun": "Open the two complete project sources; implement TODO in stats.s, then link both. Verify actual distinct return addresses, sums, output cells, unchanged guards, preserved sp and s registers.",
   "firstObservation": "Reference starter result after attempt: s2=16,s3=7,s4=0,s1=99; out1[-3,12,1], out2[7,7,1]. The untouched TODO draft does not compute these values.",
   "explanation": [
-    "Use modulo-2^64 sum; preserve sp and all s registers. Inputs count within the declared four-element array; no writes outside the three output cells for each call.",
+    "Use modulo-2^64 sum in the RV64 browser; on Pico compare signed 32-bit inputs and sums; preserve sp and all s registers. Inputs count within the declared four-element array; no writes outside the three output cells for each call.",
     "The explicit caller has two actual call sites and output objects. The test-only independent ABI caller initializes s0–s11 sentinels; it is not a hidden part of the learner project."
   ],
   "experiment": {
-    "task": "Implement from contract, then test diverse case rows including empty inputs and modulo wraparound. Confirm all outputs and guards via actual observations.",
+    "task": "Implement from contract, then test diverse case rows including empty inputs and, in the browser, modulo wraparound. Confirm all outputs and guards via actual observations.",
     "hint": "Use the signed comparisons from 4.5, bounds and leaf call convention already introduced."
   },
   "chapterDrafts": {},

@@ -18,7 +18,7 @@
   ],
   "experiment": {
     "task": "Complete the TODO loop. Edit only the visible input bytes within the allocated 32-byte output; compare actual output memory and returned count. For z{a@ compare the separate wrong draft and repair its upper bound. Reveal the reference deliberately only after your own actual attempt.",
-    "hint": "The approved explicit la/sub length fallback is used because assembler rejected li label difference."
+    "hint": "The approved explicit la/sub length fallback is used because assembler rejected li label difference. The board prints the converted text; inspect exact bytes, returned count and nonprinting cases in the browser."
   },
   "kind": "program",
   "language": "asm",
@@ -30,8 +30,8 @@
     "s0"
   ],
   "result": "s0",
-  "firstRun": "Run the TODO utility. Compare actual output bytes and returned count; complete the conversion. Count alone is not correctness.",
-  "firstObservation": "Compare the actual bytes at output with the expected bytes and actual s0/a0. In the starter, write returns its count in a0 and copies it to s0: the unfinished starter can return 6 while its six output bytes are 00 00 00 00 00 00. After repair expect 41 5a 30 39 21 0a with count 6. An empty terminal alone does not establish whether any bytes were written.",
+  "firstRun": "In the browser, run the TODO utility. Compare actual output bytes and returned count; complete the conversion. Count alone is not correctness.",
+  "firstObservation": "In the browser, compare the actual bytes at output with the expected bytes and actual s0/a0. In the starter, write returns its count in a0 and copies it to s0: the unfinished starter can return 6 while its six output bytes are 00 00 00 00 00 00. After repair expect 41 5a 30 39 21 0a with count 6. An empty terminal alone does not establish whether any bytes were written.",
   "chapterDrafts": {
     "reference": {
       "sourceFile": "ascii-uppercase-reference.s",

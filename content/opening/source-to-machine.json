@@ -9,12 +9,12 @@
   "result": "t2",
   "references": ["integer", "rv64", "assembler", "xv6"],
   "before": [
-    "The processor does not execute the text you type. The assembler translates it into encoded machine instructions and produces an object file. The linker lays out the code and data and resolves references to produce an executable. xv6 loads that executable into a process. The processor executes the instructions at their loaded addresses.",
+    "The processor does not execute the text you type. The assembler translates it into encoded machine instructions and produces an object file. The linker lays out the code and data and resolves references to produce an executable. In the browser, xv6 loads that executable into a process. The Pico 2 build instead makes RV32 board firmware. The processor executes the instructions at their loaded addresses.",
     "The `li` pseudo-instruction is a convenience provided by the assembler. It can produce more than one instruction."
   ],
   "firstRun": "Choose Start stepping. The course assembles and links the entire program, then pauses before the first machine instruction. Look at the source line `li t0, 4097` and its corresponding machine instructions. Count the machine instructions for this line. Step one machine instruction at a time and observe t0 and the PC. The `mv` line copies the value to t1. Step until the `addi` line has executed. Inspect t2.",
   "explanation": [
-    "With the starting code, the assembler emits two machine instructions for `li t0, 4097`: `lui` loads 4096 into t0 and `addiw` adds 1. The PC points to the next instruction, not the next line of source. After the first machine instruction, the same `li` source line is still highlighted. After the second, the PC points to the next source instruction.",
+    "For the browser’s RV64 build, with the starting code, the assembler emits two machine instructions for `li t0, 4097`: `lui` loads 4096 into t0 and `addiw` adds 1. The PC points to the next instruction, not the next line of source. After the first machine instruction, the same `li` source line is still highlighted. After the second, the PC points to the next source instruction. The Pico 2 assembler may expand li differently; use the browser for the instruction trace.",
     "The disassembly uses GNU objdump with aliases disabled. `mv t1, t0` is encoded here as `addi t1,t0,0`; adding zero copies the value. After the next `addi`, t2 holds 4098.",
     "The `.option norvc` line disables compressed encodings for this example. Other RISC-V programs can contain instructions of different lengths."
   ],

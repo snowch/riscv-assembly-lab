@@ -50,7 +50,7 @@
   {
     "id": "write-your-own-program",
     "title": "Write and debug your own program",
-    "summary": "Write a complete xv6 program and check its register result.",
+    "summary": "Write a complete assembly program and check its register result.",
     "module": "chapter-1",
     "moduleTitle": "Chapter 1 — Meet the machine",
     "unit": "1.7"
@@ -770,7 +770,7 @@
   {
     "id": "boot-print",
     "title": "12.1 — Boot and print",
-    "summary": "An OS normally sets up a process and provides services. This program writes directly to a UART without an OS. Here the browser loads the ELF and starts at its entry; on the QEMU virt reference, a boot ROM transfers control to that entry. The entry is not the CPU’s reset address.",
+    "summary": "An OS normally sets up a process and provides services. The browser’s QEMU-virt branch writes directly to a UART without an OS. On Pico, SDK startup and USB serial support handle the loop’s output. Here the browser loads the ELF and starts at its entry; on the QEMU virt reference, a boot ROM transfers control to that entry. The entry is not the CPU’s reset address.",
     "module": "chapter-12",
     "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
     "unit": "12.1"
@@ -794,7 +794,7 @@
   {
     "id": "mmio-poll",
     "title": "12.4 — MMIO and polling",
-    "summary": "Memory-mapped device registers have device semantics rather than ordinary RAM semantics. UART register offset 5 is the line status; mask 0x20 tests transmit holding register empty.",
+    "summary": "Memory-mapped device registers have device semantics rather than ordinary RAM semantics. In the browser’s QEMU-virt UART, offset 5 is line status; mask 0x20 tests transmit holding register empty. Pico polls UART0 offset 0x18; bit 5 clear means the transmit FIFO is not full.",
     "module": "chapter-12",
     "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
     "unit": "12.4"
@@ -802,7 +802,7 @@
   {
     "id": "timer-compare",
     "title": "12.5 — Timer compare (polling, no interrupt yet)",
-    "summary": "Sample mtime, set mtimecmp, and poll until sampled ticks reach the target. Timer pending does not mean the CPU takes an interrupt; the individual/global enables are not set.",
+    "summary": "In the browser, sample mtime, set mtimecmp, and poll until sampled ticks reach the target. Timer pending does not mean the CPU takes an interrupt; the individual/global enables are not set. Pico polls elapsed microseconds with the SDK timer instead; it does not program mtimecmp or take a compare interrupt.",
     "module": "chapter-12",
     "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
     "unit": "12.5"

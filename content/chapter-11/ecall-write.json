@@ -17,7 +17,7 @@
     }
   ],
   "experiment": {
-    "task": "Edit the ordinary message to A newline and set length 2; compare returned count and stdout. Try length 0 and length 1 with the original message. Keep the ordinary stdout descriptor 1.",
+    "task": "In the browser, edit the ordinary message to A newline and set length 2; compare returned count and stdout. For Pico keep at least three allocated message bytes, set length 2 and compare s0 with the first two bytes of its three-byte message report. Try length 0 and length 1 with the original message. Keep the ordinary stdout descriptor 1.",
     "hint": "User instruction stepping can skip intermediate kernel events. Only actual user observations are shown here."
   },
   "kind": "program",
@@ -32,8 +32,8 @@
     "s0"
   ],
   "result": "s0",
-  "firstRun": "Predict the returned count and stdout. Run to result, or Start debugging at call_write and Step to observe actual user return.",
-  "firstObservation": "Expected Hi newline and returned count 3; observe actual user PC and registers. Intermediate kernel state is unavailable.",
+  "firstRun": "In the browser, predict the returned count and stdout. Run to result, or Start debugging at call_write and Step to observe actual user return.",
+  "firstObservation": "In the browser, expected Hi newline and returned count 3; observe actual user PC and registers. Intermediate kernel state is unavailable.",
   "chapterDrafts": {},
   "integrationGate": "Approved ordinary current user activity with separately labelled historical evidence where applicable; independent exact-head integrated review and publication required.",
   "cases": [

@@ -57,7 +57,7 @@
 .execution-path ol {
   --connector-space: 2.65rem;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 2fr) minmax(0, .85fr);
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 2fr) minmax(0, 1.55fr);
   gap: var(--connector-space);
   list-style: none;
   padding: 0;
@@ -112,6 +112,8 @@
   border: 1px solid var(--border);
   border-radius: .5rem;
   padding: .35rem;
+  font-size: .85rem;
+  overflow-wrap: anywhere;
 }
 
 .execution-os span {

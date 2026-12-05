@@ -4,7 +4,7 @@
   "title": "Real ELF load and initial stack",
   "summary": "Inspect actual entry register/stack values and linked marker.",
   "before": [
-    "The linker gives the executable an entry address. The operating system maps loadable segments, prepares a user stack and starts at the entry. These instructions copy the values already supplied at entry; they do not set up the stack."
+    "The linker gives the executable an entry address. In the browser, xv6 maps loadable segments, prepares a user stack and starts at the entry. The Pico adapter calls the lesson on the SDK stack. These instructions copy the values already supplied at entry; they do not set up the stack."
   ],
   "referenceVersions": [
     {
@@ -17,7 +17,7 @@
     }
   ],
   "experiment": {
-    "task": "Edit marker 0,-1,0x0102030405060708. Add visible sp allocation−16 after s0 copy and restore before exit; inspect actual checkpoint and aligned sp.",
+    "task": "In the browser, edit marker 0,-1,0x0102030405060708. Add visible sp allocation−16 after s0 copy and restore before exit; inspect actual checkpoint and aligned sp.",
     "hint": "Actual current entry and stack registers are distinct from the recorded historical arguments and page flags."
   },
   "kind": "program",
@@ -33,8 +33,8 @@
     "sp"
   ],
   "result": "t2",
-  "firstRun": "Start debugging to observe entry before the first instruction, then Continue to the marker. Or Run to result. Predict the alignment and marker before editing.",
-  "firstObservation": "Expected actual initial sp=s0, alignment0, t2 marker. Current mapped boundaries and arguments are not exposed.",
+  "firstRun": "In the browser, start debugging to observe entry before the first instruction, then Continue to the marker. Or Run to result. Predict the alignment and marker before editing.",
+  "firstObservation": "In the browser, expected actual initial sp=s0, alignment0, t2 marker. Current mapped boundaries and arguments are not exposed.",
   "chapterDrafts": {},
   "integrationGate": "Approved ordinary current user activity with separately labelled historical evidence where applicable; independent exact-head integrated review and publication required.",
   "cases": [
@@ -49,7 +49,7 @@
   "chapterResultLabel": "inspect_result",
   "numberReadings": "unsigned",
   "explanation": [
-    "The linker gives the executable an entry address. The operating system maps loadable segments, prepares a user stack and starts at the entry. These instructions copy the values already supplied at entry; they do not set up the stack.",
+    "The linker gives the executable an entry address. In the browser, xv6 maps loadable segments, prepares a user stack and starts at the entry. The Pico adapter calls the lesson on the SDK stack. These instructions copy the values already supplied at entry; they do not set up the stack.",
     "The actual entry pointer and stack register come from the selected run; declared ELF segment flags do not demonstrate mapped permissions. The current browser does not expose mapped boundaries or arguments."
   ],
   "references": [
