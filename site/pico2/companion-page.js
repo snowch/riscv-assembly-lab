@@ -1,5 +1,5 @@
 // Copyright © 2026 Christopher Snow
-import { sharedPicoSource } from "./shared-source.js";
+import { sharedPicoSource, picoTargetSupport } from "./shared-source.js";
 
 // Both targets use the single current workbench source. Never maintain a second
 // draft, or silently select an unrelated board example.
@@ -14,6 +14,16 @@ if (group) {
   const status = document.getElementById("pico-companion-status");
   const diagnostics = document.getElementById("pico-companion-diagnostics");
   const guide = document.getElementById("pico-companion-guide");
+  const support = document.getElementById("pico-support-details");
+  const supportCode = document.getElementById("pico-support-code");
+  // Show the actual target adapter only when the learner asks to inspect it;
+  // the lesson source and the browser executable never include this code.
+  support.addEventListener("toggle", () => {
+    if (support.open && !supportCode.textContent) {
+      const {prefix,suffix} = picoTargetSupport(outputs, memory);
+      supportCode.textContent = prefix + "\n# The current editor source is inserted here, unchanged.\n" + suffix + "\n";
+    }
+  });
   let worker, timer, url, captured;
   function snapshot() {
     const value = window.riscvWorkbench?.snapshot();

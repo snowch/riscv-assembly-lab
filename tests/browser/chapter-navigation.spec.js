@@ -146,7 +146,10 @@ test("tab-only completion marks remain visible in the same menu when persistence
 });
 test("the saved release keeps the canonical chapter, navigation, and catalogue available offline",async({page,context},info)=>{
   test.skip(info.project.name!=="desktop","One portable release covers these static routes.");
-  test.setTimeout(240000);
+  // This single offline journey visits every canonical chapter and runs
+  // actual guest programs. CI runners can take over four minutes for the
+  // full tour; keep the individual action/assertion timeouts unchanged.
+  test.setTimeout(480000);
   page.setDefaultTimeout(15000);
   const root=path.resolve(".build/site");
   const mime={".html":"text/html",".js":"text/javascript",".mjs":"text/javascript",".json":"application/json",".css":"text/css",".wasm":"application/wasm"};

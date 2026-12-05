@@ -268,7 +268,8 @@ for (const theme of ["light", "dark"]) test(`Hello learner feedback and historic
   await setTheme(page,theme);
   await expect(page.locator('#run')).toBeEnabled();
   await expect(page.locator('.reference-first-action')).toContainText('With the starter');
-  await expect(page.getByRole('link',{name:'Restore starter / Undo restore'})).toHaveAttribute('href','#restore');
+  await expect(page.locator('#restore')).toHaveText('Restore starter');
+  await expect(page.getByRole('link',{name:'Restore starter / Undo restore'})).toHaveCount(0);
   await expect(page.locator('#hello-next-edit')).toBeHidden();
   await run(page,'Hello, RISC-V!\n');
   await expect(page.locator('#hello-next-edit')).toBeInViewport();
@@ -298,7 +299,7 @@ for (const theme of ["light", "dark"]) test(`Hello learner feedback and historic
   await page.screenshot({path:`.artifacts/hello-feedback-${theme}-${test.info().project.name}-recovered.png`});
   await page.reload();
   await expect(status(page)).toHaveText('Previously completed · saved in this browser');
-  await page.getByRole('link',{name:'Restore starter / Undo restore'}).click();
+  await page.locator('#restore').scrollIntoViewIfNeeded();
   await expect(page.locator('#restore')).toBeInViewport();
   await page.locator('#restore').click();
   await expect(page.locator('#source')).toHaveValue(starter);

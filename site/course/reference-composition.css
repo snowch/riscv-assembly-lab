@@ -85,3 +85,14 @@ body.reference-composition .unified-workbench { margin-top: 0; }
   .reference-introduction-copy p { margin-block-end: 4px; }
   .reference-first-action { line-height: 1.4; }
 }
+
+
+/* Keep numbered headings compact at phone widths without removing the
+   lesson number, or pushing the editor and the primary action offscreen. */
+@media(max-width:520px) {
+  body.reference-composition main .intro h1 { font-size: 25px; margin-block-end: 6px; line-height: 1.15; }
+  .reference-first-action { margin-block: 6px; }
+}
+@media(max-width:400px) {
+  body.reference-composition main .intro h1 { font-size: 23px; }
+}
