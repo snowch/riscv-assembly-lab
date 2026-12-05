@@ -1,0 +1,552 @@
+{
+  "word-results": {
+    "mode": "target-limited",
+    "next": "RV64 W instructions and 64-bit sign-extension do not exist on RV32; design a width-comparison exercise instead.",
+    "patterns": []
+  },
+  "single-cycle-datapath": {
+    "mode": "target-limited",
+    "next": "The illustrative single-cycle datapath is not the physical Hazard3 implementation; compare a transferable ADD/load/branch result, not model timing.",
+    "patterns": []
+  },
+  "multi-cycle-execution": {
+    "mode": "target-limited",
+    "next": "The model clock periods are not measured board cycles; use a separately qualified board experiment if useful.",
+    "patterns": []
+  },
+  "array-string-library": {
+    "mode": "planned",
+    "next": "Port both leaf routines and their bounded caller to the RV32 ABI with fresh array and string cases.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "nested-call-repair": {
+    "mode": "planned",
+    "next": "Provide a safe RV32 repair draft with a bounded caller; do not flash an unbounded broken return path.",
+    "patterns": [
+      "register-report"
+    ]
+  },
+  "stack-arguments-recursion": {
+    "mode": "planned",
+    "next": "Port the ninth argument and bounded recursion with RV32 stack slots and verified stack restoration.",
+    "patterns": [
+      "register-report"
+    ]
+  },
+  "c-assembly-interoperability": {
+    "mode": "planned",
+    "next": "Needs a multi-object RV32 C/assembly build pipeline and ABI checks.",
+    "patterns": [
+      "register-report"
+    ]
+  },
+  "aggregate-layout-abi": {
+    "mode": "planned",
+    "next": "Needs the actual RV32 compiler and aggregate ABI, not reused RV64 byte offsets.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "stats-library": {
+    "mode": "planned",
+    "next": "Needs separate RV32 caller and library objects, bounded outputs and guard cases.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "directives-sections-symbols": {
+    "mode": "planned",
+    "next": "Build separate RV32 source objects and inspect symbol definitions before linking.",
+    "patterns": []
+  },
+  "object-unresolved-symbols": {
+    "mode": "planned",
+    "next": "Expose actual RV32 object diagnostics and a successful linked firmware.",
+    "patterns": []
+  },
+  "pc-relative-relocations": {
+    "mode": "planned",
+    "next": "Inspect actual RV32 object relocations and resolved flash addresses.",
+    "patterns": []
+  },
+  "linker-relaxation": {
+    "mode": "planned",
+    "next": "Provide the qualified board linker choices and compare emitted instructions and firmware.",
+    "patterns": []
+  },
+  "elf-headers-segments": {
+    "mode": "planned",
+    "next": "Inspect ELF32 headers and flash load addresses, then package the verified UF2.",
+    "patterns": []
+  },
+  "linker-scripts-placement": {
+    "mode": "planned",
+    "next": "Show the supported RP2350 flash/RAM linker map; preserve boot metadata.",
+    "patterns": []
+  },
+  "mixed-project-repair": {
+    "mode": "planned",
+    "next": "Needs a multi-object RV32 C/assembly build pipeline and independent repair cases.",
+    "patterns": [
+      "program-output"
+    ]
+  },
+  "rebuild-exported-source": {
+    "mode": "planned",
+    "next": "Export the exact board project, linker settings and build artifacts, then reimport.",
+    "patterns": []
+  },
+  "data-hazards-forwarding": {
+    "mode": "target-limited",
+    "next": "Compare instruction dependencies on board only with an independently qualified observation method; do not claim model forwarding timings.",
+    "patterns": []
+  },
+  "branch-prediction-model": {
+    "mode": "target-limited",
+    "next": "Conceptual predictor states cannot be read as the board\u2019s hardware predictor state.",
+    "patterns": []
+  },
+  "memory-hierarchy-locality": {
+    "mode": "target-limited",
+    "next": "Use a separately qualified flash/SRAM locality experiment; do not reproduce conceptual cache counts as hardware data.",
+    "patterns": []
+  },
+  "cache-mapping-lru": {
+    "mode": "target-limited",
+    "next": "The model cache mapping and LRU policy are not assumed to match RP2350 hardware.",
+    "patterns": []
+  },
+  "cache-write-policies": {
+    "mode": "target-limited",
+    "next": "The selected model policies are conceptual; use qualified physical cache evidence only.",
+    "patterns": []
+  },
+  "integrated-performance-comparison": {
+    "mode": "planned",
+    "next": "Port the algorithmic comparison; a timing claim requires a separate verified measurement method.",
+    "patterns": []
+  },
+  "precision-binary64-rounding": {
+    "mode": "target-limited",
+    "next": "Software bit/rounding examples can transfer, but the RV32 board lacks the lesson\u2019s F/D execution profile.",
+    "patterns": []
+  },
+  "fp-load-store": {
+    "mode": "target-limited",
+    "next": "Hazard3 lacks native F/D register execution; offer an integer-field/software representation comparison instead.",
+    "patterns": []
+  },
+  "fp-arithmetic-rounding": {
+    "mode": "target-limited",
+    "next": "Native floating arithmetic and control/status registers require the lesson\u2019s RV64 F/D target; software arithmetic is a distinct activity.",
+    "patterns": []
+  },
+  "hard-float-call": {
+    "mode": "target-limited",
+    "next": "The board has no native hard-float F/D register ABI; a soft-float comparison requires its own explicit contract.",
+    "patterns": []
+  },
+  "numerical-calibration": {
+    "mode": "planned",
+    "next": "Adapt the numerical question to software arithmetic or fixed-point with independently checked bounds, not native F/D claims.",
+    "patterns": [
+      "register-report"
+    ]
+  },
+  "vector-length": {
+    "mode": "target-limited",
+    "next": "Pico 2 has no RVV vector registers; a scalar chunking comparison can be a separate exercise.",
+    "patterns": []
+  },
+  "vector-load-add-store": {
+    "mode": "target-limited",
+    "next": "Pico 2 cannot execute RVV; provide scalar equivalent addressing as comparison only.",
+    "patterns": []
+  },
+  "vector-mask-strip-mining": {
+    "mode": "target-limited",
+    "next": "Pico 2 cannot execute RVV masks or active lengths; a scalar bounded-loop analogy is not a vector implementation.",
+    "patterns": []
+  },
+  "scalar-vector-add": {
+    "mode": "planned",
+    "next": "Port the scalar reference to RV32 and clearly exclude native vector execution.",
+    "patterns": [
+      "register-report",
+      "memory-report"
+    ]
+  },
+  "two-harts-shared-word": {
+    "mode": "planned",
+    "next": "Requires a qualified RP2350 second-core launch and shared-word protocol.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "reservation-retry": {
+    "mode": "planned",
+    "next": "Compare real RV32 LR/SC using a qualified dual-core interference test.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "lock-acquire-release": {
+    "mode": "planned",
+    "next": "Requires board-specific dual-core start, synchronization and bounded tests.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "rvwmo-message-passing": {
+    "mode": "planned",
+    "next": "Design a bounded two-hart observation; finite board runs cannot prove the memory model.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "coherence-consistency": {
+    "mode": "target-limited",
+    "next": "A model coherence result is not a measured board policy; plan a qualified shared-memory comparison.",
+    "patterns": []
+  },
+  "fence-i-local": {
+    "mode": "planned",
+    "next": "Needs a separately qualified instruction-fetch activity with writable executable RAM and board-specific cache/fence scope.",
+    "patterns": []
+  },
+  "shared-counter-repair": {
+    "mode": "planned",
+    "next": "Port both safe reference counter routines with qualified board dual-core setup and bounded evidence.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "privilege-csr": {
+    "mode": "planned",
+    "next": "Teach the actual board\u2019s machine-mode CSRs and accessible privilege features, not the xv6 kernel setup.",
+    "patterns": [
+      "register-report"
+    ]
+  },
+  "elf-load-stack": {
+    "mode": "target-limited",
+    "next": "The board has SDK/boot ROM startup instead of an xv6 process loader; compare ELF32 entry and initial stack.",
+    "patterns": []
+  },
+  "ecall-write": {
+    "mode": "target-limited",
+    "next": "The board does not supply xv6 system calls; compare the board\u2019s serial output routine without treating it as ECALL.",
+    "patterns": []
+  },
+  "exceptions-interrupts": {
+    "mode": "planned",
+    "next": "Needs a safe board trap/interrupt handler and verified restoration protocol.",
+    "patterns": [
+      "register-report"
+    ]
+  },
+  "timer-context-switch": {
+    "mode": "target-limited",
+    "next": "The board does not run the lesson\u2019s xv6 scheduler; use a separately scoped timer IRQ comparison.",
+    "patterns": []
+  },
+  "sv39-page-walk": {
+    "mode": "target-limited",
+    "next": "RV32 Hazard3 does not implement the lesson\u2019s RV64 Sv39 virtual-memory mechanism.",
+    "patterns": []
+  },
+  "guard-page-fault": {
+    "mode": "target-limited",
+    "next": "The xv6 guard-page mechanism does not transfer to a bare board; teach bounded memory or board-specific protection separately.",
+    "patterns": []
+  },
+  "tlb-sfence": {
+    "mode": "target-limited",
+    "next": "The board does not implement the lesson\u2019s Sv39/TLB translation profile.",
+    "patterns": []
+  },
+  "boot-print": {
+    "mode": "planned",
+    "next": "Use board-qualified startup/serial output; do not reuse another machine\u2019s memory-mapped UART addresses.",
+    "patterns": [
+      "program-output"
+    ]
+  },
+  "startup-storage": {
+    "mode": "planned",
+    "next": "Expose actual board SDK initialised-data and zeroed-storage behaviour with a qualified linker/startup activity.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "linker-placement": {
+    "mode": "planned",
+    "next": "Compare real RP2350 flash and RAM placement while preserving the bootable image.",
+    "patterns": []
+  },
+  "mmio-poll": {
+    "mode": "planned",
+    "next": "Use the board\u2019s own documented register map and a safe polling task.",
+    "patterns": [
+      "physical-behaviour"
+    ]
+  },
+  "timer-compare": {
+    "mode": "planned",
+    "next": "Use the RP2350 timer peripheral and verified bounded polling, not the emulator timer addresses.",
+    "patterns": [
+      "physical-behaviour"
+    ]
+  },
+  "trap-save-restore": {
+    "mode": "planned",
+    "next": "Needs an independently qualified board-specific trap handler and actual state checks.",
+    "patterns": [
+      "register-report"
+    ]
+  },
+  "uart-timer-counter": {
+    "mode": "planned",
+    "next": "Port to the RP2350 output and timer mechanisms with a safe bounded board project.",
+    "patterns": [
+      "program-output",
+      "physical-behaviour"
+    ]
+  },
+  "board-led": {
+    "mode": "host-build",
+    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "patterns": [
+      "physical-behaviour"
+    ],
+    "observation": "Onboard LED on/off."
+  },
+  "rv32-sum": {
+    "mode": "host-build",
+    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "patterns": [
+      "program-output"
+    ],
+    "observation": "USB serial: the sum as an eight-digit hexadecimal word."
+  },
+  "gpio-blink": {
+    "mode": "host-build",
+    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "patterns": [
+      "physical-behaviour"
+    ],
+    "observation": "Onboard LED: on/off cadence."
+  },
+  "button-polling": {
+    "mode": "host-build",
+    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "patterns": [
+      "physical-behaviour"
+    ],
+    "observation": "Button input and the resulting onboard LED state."
+  },
+  "peripheral-call": {
+    "mode": "host-build",
+    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "patterns": [
+      "physical-behaviour"
+    ],
+    "observation": "Onboard LED pulse duration."
+  },
+  "timer-blink": {
+    "mode": "host-build",
+    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "patterns": [
+      "physical-behaviour"
+    ],
+    "observation": "Onboard LED toggles in response to timer events."
+  },
+  "button-irq": {
+    "mode": "host-build",
+    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "patterns": [
+      "program-output",
+      "physical-behaviour"
+    ],
+    "observation": "Press the button; USB serial reports the interrupt edge count."
+  },
+  "combined-events": {
+    "mode": "host-build",
+    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "patterns": [
+      "program-output",
+      "physical-behaviour"
+    ],
+    "observation": "USB serial event count and onboard LED state."
+  },
+  "multicore-counter": {
+    "mode": "host-build",
+    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "patterns": [
+      "program-output"
+    ],
+    "observation": "USB serial: the final shared counter."
+  },
+  "array-statistics": {
+    "mode": "planned",
+    "next": "Design an RV32 assessment with explicit word width, bounded cases and guard evidence.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "separate-caller": {
+    "mode": "planned",
+    "next": "Needs an actual RV32 C/assembly multi-object firmware build.",
+    "patterns": [
+      "program-output"
+    ]
+  },
+  "debug-statistics": {
+    "mode": "planned",
+    "next": "Provide safe, bounded board-independent repair cases and a way to inspect actual results.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "decode-trace": {
+    "mode": "planned",
+    "next": "Port the computation but retain linked instruction decode and trace as a distinct tool observation.",
+    "patterns": [
+      "register-report"
+    ]
+  },
+  "performance-explanation": {
+    "mode": "target-limited",
+    "next": "Separate board timing measurements from conceptual model counts; only after a qualified measurement method.",
+    "patterns": []
+  },
+  "port-statistics": {
+    "mode": "planned",
+    "next": "Port stats to the board\u2019s RV32 ABI and serial output; preserve bounded test and guard results.",
+    "patterns": [
+      "memory-report",
+      "program-output"
+    ]
+  },
+  "take-program-outside": {
+    "mode": "planned",
+    "next": "Enable a shared-source Pico target in the independent Playground so the imported editor source is built, not a separate example.",
+    "patterns": [
+      "program-output"
+    ]
+  },
+  "carry-overflow": {
+    "mode": "planned",
+    "next": "Introduce a common word-width-aware source that can show carry and signed overflow on RV32 and RV64; the current starter uses an RV64-only literal.",
+    "patterns": [
+      "register-report"
+    ]
+  },
+  "multiply-halves": {
+    "mode": "planned",
+    "next": "Provide a common portable multiplication activity and explicitly identify each target\u2019s register width; do not translate RV64 W instructions.",
+    "patterns": [
+      "register-report"
+    ]
+  },
+  "divide-and-remainder": {
+    "mode": "planned",
+    "next": "The current program contains RV64 W division instructions; keep the RV32 equivalent in the same source only when the lesson can teach both widths.",
+    "patterns": [
+      "register-report"
+    ]
+  },
+  "read-immediate-offsets": {
+    "mode": "planned",
+    "next": "The current LD/SD instructions are RV64-only; design a portable word-width abstraction or distinct target activity without a separate editor.",
+    "patterns": [
+      "register-report"
+    ]
+  },
+  "addresses-and-values": {
+    "mode": "planned",
+    "next": "Replace RV64-specific data loads with a shared width-aware example and report the actual target address and values.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "load-store-eight-bytes": {
+    "mode": "planned",
+    "next": "Pico requires two word loads/stores for eight bytes; adapt the lesson\u2019s same source to make the size difference explicit.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "memory-widths-and-endian": {
+    "mode": "planned",
+    "next": "Retain the common byte/halfword/word operations and explicitly scope the RV64 doubleword portion.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "alignment-and-target-behavior": {
+    "mode": "planned",
+    "next": "Design shared source that checks the correct alignment and bounds for each target.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "array-indexing": {
+    "mode": "planned",
+    "next": "Adapt element widths and addressing within one portable shared array program.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "pointer-reversal": {
+    "mode": "planned",
+    "next": "Adapt the shared bounded swap program to both word widths and requalify its guards.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "record-layout": {
+    "mode": "planned",
+    "next": "Use a portable record layout with explicit offsets and qualify the same edited source on both targets.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "stack-frame": {
+    "mode": "planned",
+    "next": "Use target-width-aware stack save slots in the same source and verify both ABI paths.",
+    "patterns": [
+      "register-report"
+    ]
+  },
+  "sequential-strided-arrays": {
+    "mode": "planned",
+    "next": "Port the underlying shared array traversal; do not claim physical cache/timing observations.",
+    "patterns": [
+      "memory-report"
+    ]
+  },
+  "read-binary32": {
+    "mode": "planned",
+    "next": "The browser lesson is a representation model, not an assembly editor. A portable integer-field activity must have its own shared browser-and-board source.",
+    "patterns": [
+      "register-report"
+    ]
+  },
+  "zbb-bit-operations": {
+    "mode": "planned",
+    "next": "The current external tool workflow does not yet share the normal browser editor; qualify a common RV32/RV64 scalar source.",
+    "patterns": [
+      "register-report"
+    ]
+  },
+  "atomic-add": {
+    "mode": "planned",
+    "next": "Current program uses target-specific hart startup and memory width; a shared board build requires qualified RP2350 dual-core support.",
+    "patterns": [
+      "memory-report"
+    ]
+  }
+}

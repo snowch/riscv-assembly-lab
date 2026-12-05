@@ -49,6 +49,7 @@ add t2, t0, t1
   </div></details><section id="step-observations" class="step-observations" hidden><h3>Instruction path</h3><p>The program counter (PC) holds the address of the next machine instruction. Arrows record addresses observed during execution.</p><p id="current-instruction"></p><ol id="trace-list"></ol></section></section>
  </section><div id="workspace-divider" role="separator" tabindex="0" aria-label="Editor width" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="75" aria-valuenow="55"></div></div>
  </section>
+
  <details class="explanation" id="bit-view"><summary>Inspect the register bits</summary><div class="bit-controls"><label>Register <select id="bit-register"></select></label><button id="bits-high">High bits</button><button id="bits-low">Low bits</button></div><p id="bit-reading"></p><div id="bits-scroller" tabindex="0" aria-label="Register bits, highest on the left"><div id="bits"></div></div></details>
 
 <div id="project-resources"> <details id="compiled-listing" class="explanation" hidden><summary>Inspect the real compiler output</summary><p>TinyCC builds the C locally. GNU objdump disassembles the resulting executable. This TinyCC build does not emit source-line mappings, so the page does not guess which C line produced each instruction.</p><div class="paired-listing"><div><h3>C used in this build</h3><pre id="compiled-source">Not compiled yet.</pre></div><div><h3>Machine instructions</h3><pre id="compiled-assembly">Not compiled yet.</pre></div></div></details>

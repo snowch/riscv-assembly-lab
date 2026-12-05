@@ -1,0 +1,62 @@
+// Copyright © 2026 Christopher Snow
+import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
+import { fillSource } from "./editor-helpers.js";
+
+test("one editor supplies the same current code to real browser execution and Pico 2 download", async ({page})=>{
+  test.setTimeout(120000);
+  await page.goto("/lessons/hello-world/");
+  await expect(page.locator(".source-code-editor .cm-content")).toHaveCount(1);
+  await expect(page.locator("#pico-companion-source")).toHaveCount(0);
+  const starter=await page.locator("#source").inputValue();
+  const edited=starter.replace("Hello, RISC-V!","One editor, two targets!");
+  await fillSource(page,edited);
+  await page.locator("#run").click();
+  await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:60000});
+  await expect(page.locator("#console")).toHaveJSProperty("textContent","One editor, two targets!\n");
+  await page.locator("#pico-companion-build").click();
+  const link=page.locator("#pico-companion-download");
+  await expect(link).toBeVisible({timeout:35000});
+  const saved=page.waitForEvent("download");
+  await link.click();
+  const downloaded=await saved;
+  expect(downloaded.suggestedFilename()).toBe("hello-world-pico2.uf2");
+  const bytes=await readFile(await downloaded.path());
+  expect(bytes.readUInt32LE(0)).toBe(0x0a324655);
+  expect(bytes.readUInt32LE(512+28)).toBe(0xe48bff5a);
+  const flash=Buffer.concat(Array.from({length:bytes.length/512-1},(_,i)=>bytes.subarray((i+1)*512+32,(i+1)*512+288)));
+  expect(flash.includes(Buffer.from("One editor, two targets!\n"))).toBe(true);
+  await expect(page.locator("#source")).toHaveValue(edited);
+  await fillSource(page,"not_an_instruction");
+  await expect(link).toBeHidden();
+  await page.locator("#pico-companion-build").click();
+  await expect(page.locator("#pico-companion-diagnostics")).toContainText(/unrecognized opcode/i,{timeout:35000});
+  await expect(link).toBeHidden();
+});
+
+test("memory-report firmware builds from one editor and names the fixed ranges", async ({page})=>{
+  test.setTimeout(120000);
+  await page.goto("/lessons/bounded-strings/");
+  await expect(page.locator(".source-code-editor .cm-content")).toHaveCount(1);
+  const starter=await page.locator("#source").inputValue();
+  const edited=starter.replace("72,105,0","65,66,0");
+  await fillSource(page,edited);
+  await page.locator("#pico-companion-build").click();
+  const link=page.locator("#pico-companion-download");
+  await expect(link).toBeVisible({timeout:35000});
+  await expect(page.locator("#pico-companion-status")).toContainText("the bytes at source, dest, guard at exit");
+  const saved=page.waitForEvent("download");
+  await link.click();
+  const d=await saved;
+  const bytes=await readFile(await d.path());
+  expect(bytes.readUInt32LE(512+28)).toBe(0xe48bff5a);
+  const flash=Buffer.concat(Array.from({length:bytes.length/512-1},(_,i)=>bytes.subarray((i+1)*512+32,(i+1)*512+288)));
+  expect(flash.includes(Buffer.from([65,66,0,81,82,83,84,85]))).toBe(true);
+  for (const label of ["source","dest","guard"]) expect(flash.includes(Buffer.from(label+": \0"))).toBe(true);
+  await expect(page.locator("#source")).toHaveValue(edited);
+  await fillSource(page,edited.replaceAll("guard","other_guard"));
+  await expect(link).toBeHidden();
+  await page.locator("#pico-companion-build").click();
+  await expect(page.locator("#pico-companion-diagnostics")).toContainText(/undefined reference/i,{timeout:35000});
+  await expect(link).toBeHidden();
+});

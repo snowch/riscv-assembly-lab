@@ -10,7 +10,9 @@ async function load(path, format) {
   return response[format]();
 }
 
-self.onmessage = async ({ data: source }) => {
+self.onmessage = async ({ data }) => {
+  const source = typeof data === "string" ? data : data.source;
+  const filename = typeof data === "string" ? "trip.s" : data.filename;
   try {
     const [{ buildProgram }, { pico2Uf2 }, assembler, linker, script, runtime] = await Promise.all([
       import("../build.js"), import("./uf2.js"),
@@ -23,7 +25,7 @@ self.onmessage = async ({ data: source }) => {
       source,
       { as: assembler, ld: linker, script, target: "pico2", objects: { "runtime.o": new Uint8Array(runtime) } },
       { as, ld },
-      "trip.s",
+      filename,
     );
     const firmware = pico2Uf2(elf);
     postMessage({ firmware, diagnostics }, [firmware.buffer]);

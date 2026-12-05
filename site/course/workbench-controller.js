@@ -646,6 +646,7 @@ export function createWorkbench(
       fixture: fixture(),
       activity: activity === "challenge" || activity === "exercise" ? "exercise" : "example",
     });
+    window.dispatchEvent(new Event("riscv-workbench-source-changed"));
   }
   function controls() {
     if(hostOnly())return;

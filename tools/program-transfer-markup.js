@@ -55,7 +55,7 @@ qemu-system-riscv64 -machine virt -cpu rv64,pmp=false -bios none -kernel kernel 
     </details>
     <details class="transfer-optional"><summary>Optional — meet the physical hardware</summary>
       <p>Pico 2 is a physical microcontroller with RV32 RISC-V cores when booted in RISC-V mode. Your current program targets 64-bit RISC-V and xv6. A Pico 2 needs a board-specific firmware image, startup and peripheral code. In the optional hardware track you will build one.</p>
-      <p>The original Pico (RP2040) is Arm-only. The optional Pico 2 firmware example is not yet build-qualified. You do not need a board for this chapter.</p>
+      <p>The original Pico (RP2040) is Arm-only. The separate <a href="../../pico2/">optional Pico 2 projects in Chapter 13</a> use pinned host builds to produce UF2 firmware. The course does not claim physical board testing. You do not need a board for this chapter.</p>
     </details>
     ${adjacent}
   </main></div>`;

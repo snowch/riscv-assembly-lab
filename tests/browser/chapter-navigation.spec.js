@@ -33,6 +33,9 @@ async function menu(page,id) {
   await expect(panel.locator('.chapter-menu-group[data-course-module="chapter-1"]')).toHaveJSProperty("open",true);
   await expect(panel.locator(".course-menu-legacy")).toHaveCount(0);
   await expect(panel.locator('.chapter-menu-group[data-course-module="chapter-1"] a')).toHaveCount(8);
+  const labels=await panel.locator('.chapter-menu-group[data-course-module="chapter-1"] a').allTextContents();
+  expect(labels.map(text=>text.split(" — ")[0])).toEqual(sequence.map((_,index)=>`1.${index+1}`));
+  await expect(page.locator("h1")).toHaveText(labels[sequence.indexOf(id)]);
   await expect(panel.locator('a[aria-current="page"]')).toHaveAttribute("href",`../${id}/`);
   await expect(marks(page)).toHaveCount(118);
   return toggle;

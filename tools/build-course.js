@@ -41,7 +41,7 @@ import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { retiredLessonIds, loadLessons, REFERENCES } from "./course-data.js";
 import { writeReference } from "./reference-data.js";
 import {
-  workbenchMarkup,
+  workbenchMarkup as baseWorkbenchMarkup,
   programResourcesMarkup,
 } from "../site/course/workbench-markup.js";
 import { REGISTERS, registerIndex } from "../site/course/model.js";
@@ -49,6 +49,7 @@ import { independentProgramHelp, independentProgramPractice, independentSourceCo
 import { programTransferMarkup } from "./program-transfer-markup.js";
 import { sourceZip } from "../site/course/zip.js";
 import { chapterOneId, createCourseNavigation } from "./course-navigation.js";
+import { loadPicoCompanions, loadPicoCoverage, picoCompanionMarkup, picoCoverageMarkup } from "./pico2-companion-markup.js";
 const root = new URL("../site/", import.meta.url),
   historicalLessons = await loadLessons();
 if(historicalLessons.length!==60||historicalLessons.some(lesson=>!retiredLessonIds.has(lesson.id))||retiredLessonIds.size!==60)
@@ -756,6 +757,11 @@ for(const [key,unit] of xivUnits){
 const hostChapter=await loadChapter13HostContent();
 for(const unit of hostChapter.units)await mkdir(new URL("lessons/"+unit.id+"/",root),{recursive:true});
 const courseNavigation = createCourseNavigation(openingSequence, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, chapterTwelve, chapterEight, chapterNine, [...localChapterTen,...localOrdering], [...localAscii,...localSv39,...localTlb],hostChapter.units.map(l=>({...l,title:l.unit+" — "+l.title})),chapterFourteen);
+const picoCompanions = await loadPicoCompanions(courseNavigation.catalogue);
+const picoCoverage = await loadPicoCoverage(courseNavigation.catalogue, picoCompanions);
+const adjacent = courseNavigation.adjacent;
+const workbenchMarkup = (lesson, options = {}) =>
+  baseWorkbenchMarkup(lesson, {...options, picoControls:picoCompanionMarkup(lesson.id,picoCompanions[lesson.id])});
 const finalTransfers=await loadFinalTransfers(root);
 await writeFile(
   new URL("course/tool-context-copy.js", root),
@@ -907,7 +913,7 @@ for (const lesson of [...openingSequence.slice(1, -1), ...chapterTwo, ...chapter
     signed: numberReadings,
     hex: numberReadings,
   };
-  const body = `<div class="course-layout"><main id="main"${opening ? ' class="machine-lesson"' : ""}>${courseNavigation.navigation(lesson.id)}<div class="intro"><h1>${escape(lesson.title)}</h1>${composition?"":`<p>${inline(lesson.summary)}</p>`}</div>
+  const body = `<div class="course-layout"><main id="main"${opening ? ' class="machine-lesson"' : ""}>${courseNavigation.navigation(lesson.id)}<div class="intro"><h1>${escape(courseNavigation.label(lesson.id))}</h1>${composition?"":`<p>${inline(lesson.summary)}</p>`}</div>
  ${composition?compactIntro:`<section class="lesson-guide" aria-label="Before you run">${programStructure ? paragraphs(lesson.before.slice(0, 1)) : paragraphs(lesson.before.slice(0, 2)) + paragraphs(lesson.before.slice(2))}</section>
  ${numberReadings && !lesson.arithmeticMode ? scratchMarkup(lesson) : ""}`}
  ${lesson.prediction ? `<section id="prediction-block" class="prediction-block" aria-labelledby="prediction-heading"><h2 id="prediction-heading">Predict the result</h2><p>For your first comparison, run the starting code unchanged. If the editor holds a draft, choose Restore starter. Undo restore brings back your draft.</p><p>${inline(lesson.prediction.prompt)}</p><div class="prediction-entry"><label for="prediction">Your prediction <span>(optional, ${escape(lesson.ui.signed || lesson.prediction.reading === "hex" ? (lesson.prediction.reading ?? "signed") : "decimal")} reading)</span></label><input id="prediction" inputmode="text" autocomplete="off"><button id="prediction-hint-button" type="button" aria-expanded="false" aria-controls="prediction-hint">Hint</button></div><p id="prediction-hint" hidden>${inline(lesson.prediction.hint)}</p><p id="prediction-feedback" role="status">Choose Build &amp; Run to see the CPU’s result and check your prediction.</p></section>` : ""}
@@ -1016,14 +1022,14 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
  ${lesson.id==="loop-sum"?'<p class="optional-guide">Compare the ordinary zero-count path in <a href="../debug-statistics/">14.3</a>.</p>':""}
  ${programResourcesMarkup(lesson)}
  <details id="lesson-references" class="explanation resource-row">${resourceSummary("References", "book", escape([...new Set([...lesson.references, "assembler"])].map((key) => REFERENCES[key][0]).join(" · ")))}<ul>${sourceReferences(lesson)}<li><a href="../../NOTICE.md">Runtime, source and licensing record</a></li></ul></details><a class="resource-link" href="../../using-the-workbench/">${icon("guide")}<span class="resource-label">Using the workbench</span><span class="resource-chevron" aria-hidden="true">${icon("chevron_right")}</span></a></section>
- <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${courseNavigation.adjacent(lesson.id)}
+ <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${adjacent(lesson.id)}
  </main></div>`;
   const dir = new URL(`lessons/${lesson.id}/`, root);
   await mkdir(dir, { recursive: true });
   const payload = JSON.stringify(lesson).replaceAll("<", "\\u003c");
   await writeFile(
     new URL("index.html", dir),
-    document(lesson.title, body, {
+    document(courseNavigation.label(lesson.id), body, {
       composition, asciiComposition:xiProgram(lesson),
       ...(lesson.id==="two-harts-shared-word"?{script:"../../course/shared-counter-reference-page.js"}:{}),
       styles:
@@ -1038,8 +1044,8 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
 }
 const transferDir = new URL(`lessons/${transferLesson.id}/`, root);
 await mkdir(transferDir, { recursive: true });
-await writeFile(new URL("index.html", transferDir), document(transferLesson.title,
-  programTransferMarkup(transferLesson, courseNavigation.neighbors(transferLesson.id).previous, courseNavigation.navigation(transferLesson.id), courseNavigation.adjacent(transferLesson.id)), {
+await writeFile(new URL("index.html", transferDir), document(courseNavigation.label(transferLesson.id),
+  programTransferMarkup({...transferLesson,title:courseNavigation.label(transferLesson.id)}, courseNavigation.neighbors(transferLesson.id).previous, courseNavigation.navigation(transferLesson.id), adjacent(transferLesson.id)), {
     script: "../../course/program-transfer.js",
     styles: ["../../course/program-transfer.css"],
     composition: true,
@@ -1065,12 +1071,13 @@ const helloWorkbench = workbenchMarkup(helloContext, { identity:toolCopy.identit
 // The authored opening page supplies teaching copy; the one common controller
 // supplies its actual editable, output-only code workbench.
 const helloCommonPage = helloTemplate
+  .replaceAll(escape(openingLesson.title), escape(courseNavigation.label(openingLesson.id)))
   .replace('<!-- hello-workbench -->', helloWorkbench)
   .replace('    <!-- lesson-navigation -->', `    ${programResourcesMarkup(helloContext)}<div id="lesson-references"></div></section>\n    <!-- lesson-navigation -->`)
   .replace('</body>', `<script type="application/json" id="lesson-data">${JSON.stringify(helloContext).replaceAll("<", "\\u003c")}</script></body>`);
 await writeFile(new URL("lessons/hello-world/index.html", root),
   helloCommonPage.replace("<!-- course-navigation -->", courseNavigation.navigation(openingLesson.id))
-    .replace("<!-- lesson-navigation -->", courseNavigation.adjacent(openingLesson.id)));
+    .replace("<!-- lesson-navigation -->", adjacent(openingLesson.id)));
 for(const lesson of chapterSeven){
  const program=lesson.kind==="program", pipeline=lesson.model.type==="pipeline";
  const actual=program?workbenchMarkup(lesson,{
@@ -1095,7 +1102,7 @@ for(const lesson of chapterSeven){
  const task=pipeline?"Run to result and inspect actual t0–t3 (3, 4, 5, 6). The model below is separate.":tasks[lesson.id];
  const manualChoices=program&&!pipeline?(lesson.chapterDrafts.reference?chapterSourceControls(lesson):`<details class="explanation performance-manual"><summary>Manual breakpoint choices</summary>${chapterSourceControls(lesson)}</details>`):"";
  const body=`<div class="course-layout"><main id="main" class="machine-lesson ${program?"performance-pipeline":"performance-cache"}${program&&!pipeline?" performance-trace-lesson":""}">${courseNavigation.navigation(lesson.id)}
-  <div class="intro"><h1>${escape(lesson.title)}</h1></div>${["integrated-performance-comparison","cache-write-policies"].includes(lesson.id)?"":`<section class="reference-introduction" aria-label="Context"><div class="reference-introduction-copy"><p>${escape(context)}</p></div></section>`}
+  <div class="intro"><h1>${escape(courseNavigation.label(lesson.id))}</h1></div>${["integrated-performance-comparison","cache-write-policies"].includes(lesson.id)?"":`<section class="reference-introduction" aria-label="Context"><div class="reference-introduction-copy"><p>${escape(context)}</p></div></section>`}
   ${program?`<p class="reference-first-action">${inline(task)}</p>`:""}${actual}
   ${manualChoices}
   ${program?traceCaptureMarkup(lesson):""}
@@ -1106,10 +1113,10 @@ for(const lesson of chapterSeven){
   ${lesson.actualExecution?.caseColumns?`<div class="performance-case-region" role="region" aria-label="Expected actual register readings" tabindex="0">${caseTable(lesson.actualExecution.caseColumns,lesson.actualExecution.cases,"Expected actual register readings")}</div>`:""}
   ${Object.keys(lesson.chapterDrafts??{}).length?numberPracticeMarkup(lesson):""}
   ${program?'<a href="#workbench">Return to the actual program</a>':""}</div></section>${sourceResources}
-  <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${courseNavigation.adjacent(lesson.id)}</main></div>`;
+  <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${adjacent(lesson.id)}</main></div>`;
  const dir=new URL(`lessons/${lesson.id}/`,root);
  await mkdir(dir,{recursive:true});
- await writeFile(new URL("index.html",dir),document(lesson.title,body,{
+ await writeFile(new URL("index.html",dir),document(courseNavigation.label(lesson.id),body,{
   composition:true,script:program?"../../course/pipeline-reference-page.js":"../../course/cache-reference-page.js",
   styles:["../../course/performance-reference.css",...(program?["../../course/number-readings.css","../../course/reference-workbench.css"]:[])],
   data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`
@@ -1121,33 +1128,33 @@ for(const lesson of localOrdering){
   ?"Conceptual model, not a CPU run. H0 writes data then flag. H1 reads data only if flag=1."
   :"Conceptual model, not a CPU run. Coherence orders each address, not all addresses.";
  const body=`<div class="course-layout"><main id="main" class="machine-lesson performance-cache ordering-lesson">${courseNavigation.navigation(lesson.id)}
-  <div class="intro"><h1>${escape(lesson.title)}</h1></div>
+  <div class="intro"><h1>${escape(courseNavigation.label(lesson.id))}</h1></div>
   <p class="ordering-limit">${escape(context)}</p>
   ${orderingMarkup(lesson)}
   <details class="explanation"><summary>Change it and compare</summary><p>${inline(lesson.experiment.task)}</p><p>${inline(lesson.experiment.hint)}</p><ul>${lesson.referenceVersions.map(ref=>`<li><a href="${escape(ref.url)}">${escape(ref.title)}</a></li>`).join("")}</ul></details>
   <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>
-  ${courseNavigation.adjacent(lesson.id)}</main></div>`;
- await writeFile(new URL("lessons/"+lesson.id+"/index.html",root),document(lesson.title,body,{
+  ${adjacent(lesson.id)}</main></div>`;
+ await writeFile(new URL("lessons/"+lesson.id+"/index.html",root),document(courseNavigation.label(lesson.id),body,{
   composition:true,script:"../../course/ordering-reference-page.js",styles:["../../course/performance-reference.css","../../course/ordering-reference.css"],
   data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`
  }));
 }
 for(const lesson of chapterEight.filter(l=>!l.fpReference)){
  const body=`<div class="course-layout"><main id="main" class="machine-lesson">${courseNavigation.navigation(lesson.id)}
- <div class="intro"><h1>${escape(lesson.title)}</h1></div>
+ <div class="intro"><h1>${escape(courseNavigation.label(lesson.id))}</h1></div>
  <section class="reference-introduction" aria-label="Conceptual model"><div class="reference-introduction-copy"><p>${escape(lesson.summary)} — no CPU execution.</p></div></section>
  ${floatingReferenceMarkup(lesson)}
  <details class="explanation"><summary>Read the representation explanation</summary>${paragraphs(lesson.before)}</details>
  <section class="next-step"><div><h2>Try it</h2><p>${escape(lesson.experiment.task)}</p><details><summary>Hint</summary><p>${escape(lesson.experiment.hint)}</p></details></div></section>
  <details class="explanation resource-row"><summary>References</summary><ul>${lesson.referenceVersions.map(r=>"<li><a href=\""+escape(r.url)+"\">"+escape(r.title)+"</a></li>").join("")}</ul></details>
- <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${courseNavigation.adjacent(lesson.id)}</main></div>`;
- await writeFile(new URL("lessons/"+lesson.id+"/index.html",root),document(lesson.title,body,{composition:true,script:"../../course/floating-reference-page.js",styles:["../../course/floating-reference.css"],data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`}));
+ <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${adjacent(lesson.id)}</main></div>`;
+ await writeFile(new URL("lessons/"+lesson.id+"/index.html",root),document(courseNavigation.label(lesson.id),body,{composition:true,script:"../../course/floating-reference-page.js",styles:["../../course/floating-reference.css"],data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`}));
 }
 for(const lesson of chapterNine.filter(lesson=>!lesson.externalOnly)){
  const actual=workbenchMarkup(lesson,{identity:toolCopy.identity,feedback:toolCopy.lessonFeedback,
   liveSummary:liveStepSummaryMarkup("mixed-width"),overview:mixedWidthMarkup()});
  const body=`<div class="course-layout"><main id="main" class="machine-lesson">${courseNavigation.navigation(lesson.id)}
- <div class="intro"><h1>${escape(lesson.title)}</h1></div>
+ <div class="intro"><h1>${escape(courseNavigation.label(lesson.id))}</h1></div>
  ${mixedWidthIntroMarkup()}
  ${actual}${chapterSourceControls(lesson)}
  <section class="next-step"><div><h2>Edit and compare</h2>${paragraphs(lesson.before.slice(1))}<p>${inline(lesson.firstObservation)}</p>
@@ -1156,8 +1163,8 @@ for(const lesson of chapterNine.filter(lesson=>!lesson.externalOnly)){
  ${numberPracticeMarkup(lesson)}<p><a href="#workbench">Return to the workbench</a></p></div></section>
  <details class="explanation"><summary>Instruction boundaries</summary>${paragraphs(lesson.before.slice(0,1))}<p>${inline(lesson.experiment.hint)}</p></details>
  ${programResourcesMarkup(lesson)}<details id="lesson-references" class="explanation resource-row"><summary>References</summary><ul>${lesson.referenceVersions.map(r=>`<li><a href="${escape(r.url)}">${escape(r.title)}</a></li>`).join("")}</ul></details></section>
- <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${courseNavigation.adjacent(lesson.id)}</main></div>`;
- await writeFile(new URL("index.html",mixedDir),document(lesson.title,body,{composition:true,script:"../../course/lesson.js",
+ <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${adjacent(lesson.id)}</main></div>`;
+ await writeFile(new URL("index.html",mixedDir),document(courseNavigation.label(lesson.id),body,{composition:true,script:"../../course/lesson.js",
  styles:["../../course/machine-state.css","../../course/number-readings.css","../../course/reference-workbench.css","../../course/mixed-width-observation.css"],
  data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`}));
  await writeFile(new URL("lesson.s",mixedDir),lesson.starter);
@@ -1165,12 +1172,12 @@ for(const lesson of chapterNine.filter(lesson=>!lesson.externalOnly)){
 for(const lesson of chapterNine.filter(lesson=>lesson.externalOnly)){
  const dir=new URL("lessons/"+lesson.id+"/",root);
  const body=`<div class="course-layout"><main id="main" class="machine-lesson external-isa-lesson">${courseNavigation.navigation(lesson.id)}
- <div class="intro"><h1>${escape(lesson.title)}</h1></div>
+ <div class="intro"><h1>${escape(courseNavigation.label(lesson.id))}</h1></div>
  ${externalLessonMarkup(lesson,externalIXObservations)}
  <section class="next-step" aria-label="Explanation"><div><h2>How it works</h2>${paragraphs(lesson.before)}</div></section>
  <details id="lesson-references" class="explanation resource-row"><summary>References</summary><ul>${lesson.referenceVersions.map(r=>`<li><a href="${escape(r.url)}">${escape(r.title)}</a></li>`).join("")}</ul></details>
- <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${courseNavigation.adjacent(lesson.id)}</main></div>`;
- await writeFile(new URL("index.html",dir),document(lesson.title,body,{composition:true,script:"../../course/external-isa-reference.js",
+ <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${adjacent(lesson.id)}</main></div>`;
+ await writeFile(new URL("index.html",dir),document(courseNavigation.label(lesson.id),body,{composition:true,script:"../../course/external-isa-reference.js",
  styles:["../../course/external-isa-reference.css"],
  data:`<script type="application/json" id="external-lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`}));
  // Expose the same canonical complete Linux starter as the default source.
@@ -1178,26 +1185,26 @@ for(const lesson of chapterNine.filter(lesson=>lesson.externalOnly)){
 }
 for(const lesson of localTlb){
  const body=`<div class="course-layout"><main id="main" class="machine-lesson tlb-lesson">${courseNavigation.navigation(lesson.id)}
- <div class="intro"><h1>${escape(lesson.title)}</h1></div>
+ <div class="intro"><h1>${escape(courseNavigation.label(lesson.id))}</h1></div>
  <p class="tlb-context">A TLB caches page translations. Two entries for 4 KiB pages, least-recently-used (LRU). Model counters, not hardware measurements.</p>
  ${tlbMarkup(lesson)}
  <details class="explanation"><summary>What the model means</summary><p>TLB means translation lookaside buffer. This fully associative model can hold any two of its fixed translations. A hit becomes newest; a full miss replaces the oldest.</p>${paragraphs(lesson.before)}<p>${inline(lesson.experiment.task)}</p><p>${inline(lesson.experiment.hint)}</p><ul>${lesson.referenceVersions.map(ref=>`<li><a href="${escape(ref.url)}">${escape(ref.title)}</a></li>`).join("")}</ul></details>
  <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>
- ${courseNavigation.adjacent(lesson.id)}</main></div>`;
- await writeFile(new URL("index.html",tlbDir),document(lesson.title,body,{
+ ${adjacent(lesson.id)}</main></div>`;
+ await writeFile(new URL("index.html",tlbDir),document(courseNavigation.label(lesson.id),body,{
   composition:true,script:"./model-page.js",styles:["../../course/tlb-reference.css"],
   data:`<script type="application/json" id="lesson-data">${JSON.stringify({id:lesson.id,model:lesson.model}).replaceAll("<","\\u003c")}</script>`
  }));
 }
 for(const lesson of localSv39){
  const body=`<div class="course-layout"><main id="main" class="machine-lesson tlb-lesson">${courseNavigation.navigation(lesson.id)}
- <div class="intro"><h1>${escape(lesson.title)}</h1></div>
+ <div class="intro"><h1>${escape(courseNavigation.label(lesson.id))}</h1></div>
  <p class="tlb-context">Conceptual page table, not actual guest. Three 9-bit indices and a 12-bit byte offset.</p>
  ${positiveWalkMarkup(lesson.model)}
  <details class="explanation"><summary>What the model means</summary>${paragraphs(lesson.before)}<p>The model uses a fixed 4 KiB leaf; Sv39 also supports larger pages, not modelled here. The authored table entries contain V, and the leaf has these illustrative flags: ${escape(lesson.model.leafFlags.join(", "))}. This is not a memory-access or permission test.</p><ul>${lesson.referenceVersions.map(ref=>`<li><a href="${escape(ref.url)}">${escape(ref.title)}</a></li>`).join("")}</ul></details>
  <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>
- ${courseNavigation.adjacent(lesson.id)}</main></div>`;
- await writeFile(new URL("index.html",walkDir),document(lesson.title,body,{
+ ${adjacent(lesson.id)}</main></div>`;
+ await writeFile(new URL("index.html",walkDir),document(courseNavigation.label(lesson.id),body,{
   composition:true,script:"../../course/sv39-positive-page.js",styles:["../../course/tlb-reference.css","../../course/sv39-positive-reference.css"],
   data:`<script type="application/json" id="lesson-data">${JSON.stringify({id:lesson.id,model:lesson.model}).replaceAll("<","\\u003c")}</script>`
  }));
@@ -1213,13 +1220,13 @@ if(hostChapter){
    const contents=Object.fromEntries(checker.files.map(f=>[f.name,f.source]));
    await writeFile(new URL(name+"-checker.zip",dir),new Uint8Array(await sourceZip(contents).arrayBuffer()));
   }
-  const body=chapter13HostMarkup(unit,hostChapter,courseNavigation.navigation(unit.id),courseNavigation.adjacent(unit.id));
-  await writeFile(new URL("index.html",dir),document(lesson.title,body,{script:"../../course/host-project-page.js",styles:["../../course/host-project-reference.css"],composition:true,
+  const body=chapter13HostMarkup(unit,hostChapter,courseNavigation.navigation(unit.id),adjacent(unit.id),picoCoverage.find(row=>row.id===unit.id)?.observation);
+  await writeFile(new URL("index.html",dir),document(courseNavigation.label(lesson.id),body,{script:"../../course/host-project-page.js",styles:["../../course/host-project-reference.css"],composition:true,
    data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`}));
  }
 }
 const courseContents = courseNavigation.contents();
-const home = `<main id="main" class="course-home"><section class="intro home-hero"><div class="home-hero-copy"><h1>Learn <span class="architecture-name">RISC-V</span> assembly by running it.</h1><p>Run a complete RISC-V assembly program in xv6.</p><h2>Before you start</h2><p>You should know basic C, including variables, if statements, loops, functions and arrays. You can read small binary numbers using place values. No assembly, hexadecimal, two’s complement or pointers are assumed. <a href="https://snowch.github.io/bit-lab/">Bit Lab</a> offers an optional binary refresher.</p><a class="primary home-start" href="./lessons/${courseNavigation.catalogue[0].id}/">Start the course →</a></div><div class="home-hero-art"><img src="./assets/riscv-hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></div></section>${courseContents}<section class="course-introduction"><p><a href="./playground/">${escape(playgroundCopy.links.homeLabel)}</a> · ${escape(playgroundCopy.links.homeDescription)}</p><p>Optional guide: <a href="./using-the-workbench/">Using the workbench</a> · <a href="./using-the-workbench/#arm-comparison">Compare Arm and RISC-V</a>.</p><h2>Registers hold bits. Instructions decide what they mean.</h2><p>Start with a complete program in Chapter 1. Predict a result, run or step the code, and inspect actual observations. Follow the fourteen canonical chapters through complete editable source, actual scoped observations, and explicitly labelled conceptual or external activities.</p><p>The core programs run as real RV64GC xv6 user processes with the standard calling convention. Later chapters distinguish scoped bare-metal and external host targets from conceptual models. The optional Pico 2 host projects do not require a physical board. RISC-V has no Arm condition flags; the arithmetic and branch lessons teach its own mechanisms.</p><p>An assembler turns assembly text into machine-code bytes. A linker joins those pieces and resolves their addresses to make an executable file. The GNU assembler and linker do that locally here. The C lessons add the pinned TinyCC compiler. Source drafts and completion marks stay in this browser; guest files are disposable. <a href="./NOTICE.md">Sources and runtime details</a>.</p></section></main>`;
+const home = `<main id="main" class="course-home"><section class="intro home-hero"><div class="home-hero-copy"><h1>Learn <span class="architecture-name">RISC-V</span> assembly by running it.</h1><p>Run a complete RISC-V assembly program in xv6.</p><h2>Before you start</h2><p>You should know basic C, including variables, if statements, loops, functions and arrays. You can read small binary numbers using place values. No assembly, hexadecimal, two’s complement or pointers are assumed. <a href="https://snowch.github.io/bit-lab/">Bit Lab</a> offers an optional binary refresher.</p><a class="primary home-start" href="./lessons/${courseNavigation.catalogue[0].id}/">Start the course →</a></div><div class="home-hero-art"><img src="./assets/riscv-hero.webp" alt="" width="1536" height="1024" fetchpriority="high" decoding="async"></div></section>${courseContents}<section class="course-introduction"><p><a href="./playground/">${escape(playgroundCopy.links.homeLabel)}</a> · ${escape(playgroundCopy.links.homeDescription)}</p><p>Optional guide: <a href="./using-the-workbench/">Using the workbench</a> · <a href="./using-the-workbench/#arm-comparison">Compare Arm and RISC-V</a>.</p><h2>Registers hold bits. Instructions decide what they mean.</h2><p>Start with a complete program in Chapter 1. Predict a result, run or step the code, and inspect actual observations. Follow the fourteen canonical chapters through complete editable source, actual scoped observations, and explicitly labelled conceptual or external activities.</p><p>The core programs run as real RV64GC xv6 user processes with the standard calling convention. Later chapters distinguish scoped bare-metal and external host targets from conceptual models. Core lesson source downloads are not Pico firmware. Where available, <a href="./pico2/lesson-firmware.html">Build for Pico 2</a> packages the same editable code as RV32 UF2 firmware. Chapter 13 also offers optional host-built board projects. RISC-V has no Arm condition flags; the arithmetic and branch lessons teach its own mechanisms.</p><p>An assembler turns assembly text into machine-code bytes. A linker joins those pieces and resolves their addresses to make an executable file. The GNU assembler and linker do that locally here. The C lessons add the pinned TinyCC compiler. Source drafts and completion marks stay in this browser; guest files are disposable. <a href="./NOTICE.md">Sources and runtime details</a>.</p></section></main>`;
 await writeFile(
   new URL("index.html", root),
   document("Course", home, { prefix: "./", script: "./course/home.js" }),
@@ -1285,13 +1292,18 @@ await writeFile(
 );
 
 const optionalPicoGuide=JSON.parse(await readFile(new URL("../content/guides/pico2-optional.json",import.meta.url),"utf8"));
-const optionalPicoGuideBody=`<main id="main" class="workbench-guide pico-guide"><p><a class="guide-back" href="../lessons/board-led/">← Chapter XIII — Optional Pico 2 projects</a></p><article><div class="intro"><h1>${escape(optionalPicoGuide.title)}</h1><p>${inline(optionalPicoGuide.intro)}</p></div><nav class="guide-contents" aria-label="On this page">${optionalPicoGuide.sections.map(({id,title})=>`<a href="#${escape(id)}">${escape(title)}</a>`).join("")}</nav>
+const optionalPicoGuideBody=`<main id="main" class="workbench-guide pico-guide"><p><a class="guide-back" href="../lessons/board-led/">← Chapter XIII — Optional Pico 2 projects</a></p><article><div class="intro"><h1>${escape(optionalPicoGuide.title)}</h1><p>${inline(optionalPicoGuide.intro)}</p><p><a href="./lesson-firmware.html">Pico 2 lesson firmware: build and download</a></p></div><nav class="guide-contents" aria-label="On this page">${optionalPicoGuide.sections.map(({id,title})=>`<a href="#${escape(id)}">${escape(title)}</a>`).join("")}</nav>
 ${optionalPicoGuide.sections.map(section=>`<section id="${escape(section.id)}"><h2>${escape(section.title)}</h2>
 ${paragraphs(section.paragraphs)}
 ${picoIllustrations(section.illustrations)}
 ${section.links?`<ul>${section.links.map(({href,label})=>`<li><a href="${escape(href)}">${escape(label)}</a></li>`).join("")}</ul>`:""}</section>`).join("\n")}
 </article></main>`;
 await writeFile(new URL("pico2/index.html",root),document(optionalPicoGuide.title,optionalPicoGuideBody,{
+ prefix:"../",script:"../course/home.js",styles:["../course/guide.css","./setup.css"]
+}));
+
+await writeFile(new URL("pico2/lesson-coverage.json",root),JSON.stringify(picoCoverage,null,2)+"\n");
+await writeFile(new URL("pico2/lesson-firmware.html",root),document("Pico 2 lesson firmware",picoCoverageMarkup(picoCoverage),{
  prefix:"../",script:"../course/home.js",styles:["../course/guide.css","./setup.css"]
 }));
 

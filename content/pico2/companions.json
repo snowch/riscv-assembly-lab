@@ -1,0 +1,428 @@
+{
+  "hello-world": {
+    "outputs": []
+  },
+  "meet-the-machine": {
+    "outputs": [
+      {
+        "register": "t0",
+        "format": "signed",
+        "label": "t0"
+      },
+      {
+        "register": "t1",
+        "format": "signed",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ]
+  },
+  "source-to-machine": {
+    "outputs": [
+      {
+        "register": "t0",
+        "format": "signed",
+        "label": "t0"
+      },
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ]
+  },
+  "program-structure": {
+    "outputs": []
+  },
+  "add-inside-processor": {
+    "outputs": [
+      {
+        "register": "t0",
+        "format": "signed",
+        "label": "t0"
+      },
+      {
+        "register": "t1",
+        "format": "signed",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ]
+  },
+  "focus-on-instructions": {
+    "outputs": [
+      {
+        "register": "t0",
+        "format": "signed",
+        "label": "t0"
+      },
+      {
+        "register": "t1",
+        "format": "signed",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ]
+  },
+  "write-your-own-program": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ]
+  },
+  "read-bits": {
+    "outputs": [
+      {
+        "register": "t0",
+        "format": "hex",
+        "label": "t0"
+      },
+      {
+        "register": "t2",
+        "format": "hex",
+        "label": "t2"
+      }
+    ]
+  },
+  "one-pattern-two-readings": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2 signed"
+      },
+      {
+        "register": "t2",
+        "format": "unsigned",
+        "label": "t2 unsigned"
+      }
+    ]
+  },
+  "add-subtract": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "signed",
+        "label": "t4"
+      }
+    ]
+  },
+  "change-selected-bits": {
+    "outputs": [
+      {
+        "register": "t1",
+        "format": "hex",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "hex",
+        "label": "t2"
+      },
+      {
+        "register": "t4",
+        "format": "hex",
+        "label": "t4"
+      }
+    ]
+  },
+  "shift-and-sign": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "hex",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "hex",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "hex",
+        "label": "t4"
+      }
+    ]
+  },
+  "compare-same-bits": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "unsigned",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "unsigned",
+        "label": "t3"
+      }
+    ]
+  },
+  "branch-next-pc": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ]
+  },
+  "jump-next-pc": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ]
+  },
+  "loop-sum": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ]
+  },
+  "decimal-digit-counter": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ]
+  },
+  "read-add-bits": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ]
+  },
+  "read-pc-relative-offsets": {
+    "outputs": [
+      {
+        "register": "t1",
+        "format": "signed",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "hex",
+        "label": "t2 link address"
+      }
+    ]
+  },
+  "read-upper-immediates": {
+    "outputs": [
+      {
+        "register": "t0",
+        "format": "hex",
+        "label": "t0"
+      },
+      {
+        "register": "t1",
+        "format": "hex",
+        "label": "t1"
+      }
+    ]
+  },
+  "pseudo-instructions-and-linking": {
+    "outputs": [
+      {
+        "register": "t0",
+        "format": "signed",
+        "label": "t0"
+      },
+      {
+        "register": "t2",
+        "format": "hex",
+        "label": "t2"
+      }
+    ]
+  },
+  "fetch-to-next-pc": {
+    "outputs": [
+      {
+        "register": "t4",
+        "format": "signed",
+        "label": "t4"
+      }
+    ]
+  },
+  "independent-loop-decode": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ]
+  },
+  "bounded-strings": {
+    "outputs": [
+      {
+        "register": "t4",
+        "format": "unsigned",
+        "label": "t4"
+      },
+      {
+        "register": "t6",
+        "format": "unsigned",
+        "label": "t6"
+      }
+    ],
+    "memory": [
+      {
+        "symbol": "source",
+        "label": "source",
+        "bytes": 8
+      },
+      {
+        "symbol": "dest",
+        "label": "dest",
+        "bytes": 8
+      },
+      {
+        "symbol": "guard",
+        "label": "guard",
+        "bytes": 1
+      }
+    ]
+  },
+  "leaf-call": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ]
+  },
+  "argument-return-convention": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ]
+  },
+  "compressed-mixed-width": {
+    "outputs": [
+      {
+        "register": "t0",
+        "format": "signed",
+        "label": "t0"
+      }
+    ]
+  },
+  "ascii-uppercase": {
+    "outputs": []
+  },
+  "clock-latency-throughput": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ],
+    "scope": "Compare the arithmetic result, not clock latency or throughput."
+  },
+  "five-stage-pipeline": {
+    "outputs": [
+      {
+        "register": "t0",
+        "format": "signed",
+        "label": "t0"
+      },
+      {
+        "register": "t1",
+        "format": "signed",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3"
+      }
+    ],
+    "scope": "Compare the final register values, not the teaching pipeline stages."
+  },
+  "control-hazards-flush": {
+    "outputs": [
+      {
+        "register": "t0",
+        "format": "signed",
+        "label": "t0"
+      },
+      {
+        "register": "t1",
+        "format": "signed",
+        "label": "t1"
+      }
+    ],
+    "scope": "Compare the loop result, not pipeline flush counts."
+  },
+  "superscalar-renaming-ooo": {
+    "outputs": [
+      {
+        "register": "t4",
+        "format": "signed",
+        "label": "t4"
+      },
+      {
+        "register": "t5",
+        "format": "signed",
+        "label": "t5"
+      },
+      {
+        "register": "t6",
+        "format": "signed",
+        "label": "t6"
+      },
+      {
+        "register": "a1",
+        "format": "signed",
+        "label": "a1"
+      }
+    ],
+    "scope": "Compare the computation results, not superscalar execution or instruction renaming."
+  }
+}

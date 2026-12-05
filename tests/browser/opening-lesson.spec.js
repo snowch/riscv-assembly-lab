@@ -15,8 +15,11 @@ test("the course starts with a complete xv6 program and checks actual finished o
   await page.getByRole("link", { name: "Start the course" }).press("Enter");
   await expect(page).toHaveURL(/\/lessons\/hello-world\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Run your first RISC-V program",
+    "1.1 — Run your first RISC-V program",
   );
+  await expect(page.locator(".intro p strong").first()).toHaveText("Your goal:");
+  await expect(page.getByRole("heading", { name: "Before moving on" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Build for Pico 2" })).toBeVisible();
   await expect(page.locator("#source")).toHaveValue(starter);
   await expect(page.locator("#run")).toBeEnabled();
   const editor = page.getByRole("textbox", { name: "Assembly source: hello.s" });

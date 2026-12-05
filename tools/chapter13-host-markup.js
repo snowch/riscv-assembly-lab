@@ -46,7 +46,7 @@ function checkerMarkup(c,type,record){
   '<p><a href="'+e(record.link)+'">Historical actual CPU-only record</a> — not a result for current edits.</p>'+
   c.files.map(f=>'<details class="host-checker-file" open><summary>'+e(f.name)+'</summary><pre><code>'+e(f.source)+'</code></pre></details>').join("")+'</section>';
 }
-export function chapter13HostMarkup(unit,chapter,navigation,adjacent){
+export function chapter13HostMarkup(unit,chapter,navigation,adjacent,picoObservation){
  const lesson=hostProjectLesson(unit),d=unit.decimalFollowUp,records=chapter.records;
  const selector=d?'<label class="host-activity-control">Project <select id="host-project-activity">'+Object.entries(lesson.hostActivityLabels).map(([key,label])=>'<option value="'+e(key)+'">'+e(label)+'</option>').join("")+'</select></label>':"";
  const decimal=d?'<details class="host-section"><summary>13.2 optional decimal follow-up</summary>'+paragraphs(d.before)+
@@ -65,6 +65,7 @@ export function chapter13HostMarkup(unit,chapter,navigation,adjacent){
   '<details id="host-build-instructions" class="host-section"><summary>Host build instructions</summary><p>'+e(chapter.scope)+'</p><p>Pinned '+e(chapter.pins.board)+' · SDK '+e(chapter.pins.sdk)+' ('+e(chapter.pins.sdkCommit)+') · GCC '+e(chapter.pins.gcc)+' · picotool '+e(chapter.pins.picotool)+' · CMake '+e(chapter.pins.cmake)+'.</p><p>Import expects the ZIP exported from this selected activity; the ZIP profile comment identifies it. Unpacking does not require that comment for a host build.</p>'+
   instructions(unit.project,"explore",records)+(d?d.variants.map(v=>instructions(v,activityKey(v),records)).join(""):"")+
   '<p><a href="./license-notices.zip" download>Download license notices</a> · '+e(chapter.licensing)+'</p></details>'+
+  (picoObservation?'<p><strong>On Pico 2:</strong> '+e(picoObservation)+'</p>':"")+
   '<p class="host-physical"><strong>Not tested on a physical board.</strong> No board is required for the host build or separate arithmetic checker. A successful host build is not physical GPIO, USB, IRQ, timing or multicore evidence.</p>'+
   (unit.id==="board-led"?'<p><a href="../../pico2/#setup">Optional board setup: Pico 2, USB and BOOTSEL illustrations</a>.</p>':["button-polling","button-irq","combined-events"].includes(unit.id)?'<p><a href="../../pico2/#button">Optional button wiring and board setup</a>: disconnect USB before GP15-to-GND wiring.</p>':'')+
   '<section><h2>Activity</h2>'+paragraphs(unit.before)+'<p>'+e(unit.task)+'</p><p>'+e(unit.hint)+'</p>'+table(unit.caseColumns,unit.cases)+'</section>'+

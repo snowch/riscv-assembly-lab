@@ -271,8 +271,9 @@ test("optional Pico 2 scope is truthful, accessible and fits every review width"
   await expect(hardware).toHaveJSProperty("open",false);
   await disclosure.press("Enter");
   await expect(hardware).toHaveJSProperty("open",true);
-  await expect(hardware).toContainText("The optional Pico 2 firmware example is not yet build-qualified. You do not need a board for this chapter.");
-  await expect(hardware.getByRole("link")).toHaveCount(0);
+  await expect(hardware).toContainText("The course does not claim physical board testing. You do not need a board for this chapter.");
+  await expect(hardware.getByRole("link", {name:"optional Pico 2 projects in Chapter 13"})).toHaveAttribute("href","../../pico2/");
+  await expect(hardware.locator("a[download],a[href$='.uf2']")).toHaveCount(0);
   await capture(page,"hardware-scope","details.transfer-optional:last-of-type");
   await disclosure.press("Enter");
   await expect(hardware).toHaveJSProperty("open",false);

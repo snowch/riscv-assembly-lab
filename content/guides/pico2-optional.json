@@ -1,6 +1,6 @@
 {
   "title": "Optional Pico 2 board setup",
-  "intro": "Chapter XIII projects build on your computer with the pinned Pico SDK. You can complete the host activities without a physical board. This optional setup guide explains connections, BOOTSEL, USB serial and disconnected button wiring; no physical testing by the course is claimed.",
+  "intro": "Supported lessons build Pico 2 firmware from the same code editor used for browser execution. Chapter XIII projects instead build on your computer with the pinned Pico SDK. This guide explains connections, BOOTSEL and USB serial. No physical testing by the course is claimed.",
   "sections": [
     {
       "id": "setup",
@@ -105,7 +105,7 @@
       "id": "flash",
       "title": "Optional physical load using BOOTSEL",
       "paragraphs": [
-        "Physical board not tested in this course. If you elect to test your own board, use the UF2 from your successful current host build. BOOTSEL starts USB mass-storage programming mode. The drawings illustrate the expected sequence, not a captured hardware test."
+        "Physical board not tested in this course. Use the UF2 from your current successful browser companion build or Chapter XIII host build. BOOTSEL starts USB mass-storage programming mode. The drawings illustrate the expected sequence, not a captured hardware test."
       ],
       "illustrations": [
         {
@@ -127,7 +127,7 @@
             {
               "heading": "Copy the UF2",
               "paragraphs": [
-                "Copy the UF2 from your current successful host build to the RP2350 volume: pico2_led.uf2 for 13.1 (shown), or lab.uf2 for another Chapter XIII project."
+                "Copy the downloaded UF2 to the RP2350 volume. Browser companions use the lesson name followed by -pico2.uf2. Host builds produce pico2_led.uf2 for 13.1 (shown), or lab.uf2 for another Chapter XIII project."
               ],
               "warning": "This overwrites the existing firmware.",
               "figure": {
@@ -183,7 +183,8 @@
           "heading": "Read serial only for a serial-enabled project",
           "paragraphs": [
             "Open the new USB CDC serial port in a terminal. Its name may look like `/dev/ttyACM0` on Linux, `/dev/cu.usbmodem…` on macOS, or `COM` followed by a number on Windows. These are examples, not guaranteed port names.",
-            "13.1 expects a steady LED state and no USB serial output. For serial-enabled projects, wait for USB CDC enumeration, open the terminal and calculate the expected line for your current source. That prediction is not a recorded physical observation."
+            "13.1 expects a steady LED state and no USB serial output. For serial-enabled projects, wait for USB CDC enumeration, open the terminal and calculate the expected line for your current source. That prediction is not a recorded physical observation.",
+            "Browser lesson companions print their result repeatedly, approximately once per second, so you can open the terminal after flashing."
           ],
           "figure": {
             "file": "serial-host-computer.svg",
@@ -229,7 +230,7 @@
       "title": "Optional USB connection from a phone",
       "paragraphs": [
         "An Android phone or tablet with USB host (OTG) support may supply power and transfer data to the Pico 2. A USB-C-to-C cable cannot connect directly to the board's Micro-B socket.",
-        "Build firmware on a qualified computer first; a phone connection is optional and is not a browser build or a physical compatibility claim."
+        "Download the UF2 from a browser companion, or build a Chapter XIII project on a qualified computer first. A phone connection is optional and is not a physical compatibility claim."
       ],
       "illustrations": [
         {

@@ -62,11 +62,12 @@ test("actual imported complete projects reach the same result checkpoint and fin
 });
 
 
-test("the unqualified optional Pico 2 firmware has no Chapter I download", async () => {
+test("the separate optional Pico 2 host projects have no Chapter 1 program firmware download", async () => {
   const html = await text("site/lessons/take-program-outside/index.html");
   const hardware = html.match(/<details class="transfer-optional"><summary>Optional — meet the physical hardware<\/summary>([\s\S]*?)<\/details>/)?.[1];
   assert.ok(hardware);
-  assert.match(hardware, /The optional Pico 2 firmware example is not yet build-qualified\. You do not need a board for this chapter\./);
+  assert.match(hardware, /use pinned host builds to produce UF2 firmware\. The course does not claim physical board testing\. You do not need a board for this chapter\./);
+  assert.match(hardware, /href="..\/..\/pico2\/">optional Pico 2 projects in Chapter 13/);
   assert.match(hardware, /RV32 RISC-V/);
   assert.match(hardware, /RP2040.*Arm-only/);
   assert.doesNotMatch(hardware, /<a\b[^>]*download|href="[^"]*\.uf2/);

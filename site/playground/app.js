@@ -23,6 +23,20 @@ export function mountProjects(
   const $ = (id) => document.getElementById(id);
   const copy = config.copy;
   let inLesson = Boolean(lesson);
+  // Preserve the generated lesson heading and authored introduction. The
+  // project view has its own description; returning must not replace the
+  // lesson's teaching copy with a catalogue summary or remove its markup.
+  const lessonIntro = lesson ? document.querySelector(".intro") : null;
+  const lessonHeading = lessonIntro?.querySelector("h1");
+  const lessonHeadingText = lessonHeading?.textContent;
+  const lessonParagraphs = [...(lessonIntro?.querySelectorAll(":scope > p") ?? [])]
+    .map(node => ({ node, hidden: node.hidden }));
+  const projectDescription = lessonIntro ? document.createElement("p") : null;
+  if (projectDescription) {
+    projectDescription.className = "project-intro-description";
+    projectDescription.hidden = true;
+    lessonIntro.append(projectDescription);
+  }
   let storage = null;
   try {
     storage = localStorage;
@@ -101,25 +115,12 @@ export function mountProjects(
       type = typeFor(project);
     projectList();
     showSaveState();
-    if (lesson) {
-      document.querySelector(".intro h1").textContent = inLesson
-        ? lesson.title
-        : project.name;
-      const intro = document.querySelector(".intro");
-      let description = intro.querySelector(":scope > p:not(.optional-guide)");
-      const optionalGuide = intro.querySelector(":scope > .optional-guide");
-      if (optionalGuide) optionalGuide.hidden = !inLesson;
-      // Composed reference lessons explain the task beside the editor rather
-      // than duplicating the lesson summary under its title. Project mode
-      // still needs its own description; preserve both views on return.
-      if (!description) {
-        description = document.createElement("p");
-        description.className = "project-intro-description";
-        intro.append(description);
-      }
-      description.textContent = inLesson ? lesson.summary : type.description;
-      if (description.classList.contains("project-intro-description"))
-        description.hidden = inLesson;
+    if (lessonHeading) {
+      lessonHeading.textContent = inLesson ? lessonHeadingText : project.name;
+      for (const { node, hidden } of lessonParagraphs)
+        node.hidden = inLesson ? hidden : true;
+      projectDescription.textContent = inLesson ? "" : type.description;
+      projectDescription.hidden = inLesson;
     }
     $("lesson-setup-note").hidden = !inLesson;
     $("delete-project").disabled = inLesson;
