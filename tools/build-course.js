@@ -763,7 +763,7 @@ const adjacent = courseNavigation.adjacent;
 const workbenchMarkup = (lesson, options = {}) => {
   const row=picoCoverage.find(r=>r.id===lesson.id);
   const picoControls=picoCompanionMarkup(lesson.id,picoCompanions[lesson.id]);
-  if(!picoCompanions[lesson.id] && /^[2-6]\./.test(row?.unit??"")){
+  if(!picoCompanions[lesson.id] && /^(?:[2-9]|1[0-4])\./.test(row?.unit??"")){
     picoControls.resources=`<details class="explanation"><summary>Pico 2 availability</summary><p>${escape(row.next)}</p><p><a href="../../pico2/lesson-firmware.html">Pico 2 lesson coverage</a></p></details>`;
   }
   return baseWorkbenchMarkup(lesson,{...options,picoControls});

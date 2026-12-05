@@ -45,11 +45,6 @@
     "next": "Export the exact board project, linker settings and build artifacts, then reimport. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
     "patterns": []
   },
-  "data-hazards-forwarding": {
-    "mode": "target-limited",
-    "next": "Compare instruction dependencies on board only with an independently qualified observation method; do not claim model forwarding timings.",
-    "patterns": []
-  },
   "branch-prediction-model": {
     "mode": "target-limited",
     "next": "Conceptual predictor states cannot be read as the board\u2019s hardware predictor state.",
@@ -68,11 +63,6 @@
   "cache-write-policies": {
     "mode": "target-limited",
     "next": "The selected model policies are conceptual; use qualified physical cache evidence only.",
-    "patterns": []
-  },
-  "integrated-performance-comparison": {
-    "mode": "planned",
-    "next": "Port the algorithmic comparison; a timing claim requires a separate verified measurement method.",
     "patterns": []
   },
   "precision-binary64-rounding": {
@@ -132,13 +122,6 @@
       "memory-report"
     ]
   },
-  "reservation-retry": {
-    "mode": "planned",
-    "next": "Compare real RV32 LR/SC using a qualified dual-core interference test.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
   "lock-acquire-release": {
     "mode": "planned",
     "next": "Requires board-specific dual-core start, synchronization and bounded tests.",
@@ -158,11 +141,6 @@
     "next": "A model coherence result is not a measured board policy; plan a qualified shared-memory comparison.",
     "patterns": []
   },
-  "fence-i-local": {
-    "mode": "planned",
-    "next": "Needs a separately qualified instruction-fetch activity with writable executable RAM and board-specific cache/fence scope.",
-    "patterns": []
-  },
   "shared-counter-repair": {
     "mode": "planned",
     "next": "Port both safe reference counter routines with qualified board dual-core setup and bounded evidence.",
@@ -176,16 +154,6 @@
     "patterns": [
       "register-report"
     ]
-  },
-  "elf-load-stack": {
-    "mode": "target-limited",
-    "next": "The board has SDK/boot ROM startup instead of an xv6 process loader; compare ELF32 entry and initial stack.",
-    "patterns": []
-  },
-  "ecall-write": {
-    "mode": "target-limited",
-    "next": "The board does not supply xv6 system calls; compare the board\u2019s serial output routine without treating it as ECALL.",
-    "patterns": []
   },
   "exceptions-interrupts": {
     "mode": "planned",
@@ -213,39 +181,6 @@
     "mode": "target-limited",
     "next": "The board does not implement the lesson\u2019s Sv39/TLB translation profile.",
     "patterns": []
-  },
-  "boot-print": {
-    "mode": "planned",
-    "next": "Use board-qualified startup/serial output; do not reuse another machine\u2019s memory-mapped UART addresses.",
-    "patterns": [
-      "program-output"
-    ]
-  },
-  "startup-storage": {
-    "mode": "planned",
-    "next": "Expose actual board SDK initialised-data and zeroed-storage behaviour with a qualified linker/startup activity.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
-  "linker-placement": {
-    "mode": "planned",
-    "next": "Compare real RP2350 flash and RAM placement while preserving the bootable image.",
-    "patterns": []
-  },
-  "mmio-poll": {
-    "mode": "planned",
-    "next": "Use the board\u2019s own documented register map and a safe polling task.",
-    "patterns": [
-      "physical-behaviour"
-    ]
-  },
-  "timer-compare": {
-    "mode": "planned",
-    "next": "Use the RP2350 timer peripheral and verified bounded polling, not the emulator timer addresses.",
-    "patterns": [
-      "physical-behaviour"
-    ]
   },
   "trap-save-restore": {
     "mode": "planned",
@@ -336,34 +271,6 @@
     ],
     "observation": "USB serial: the final shared counter."
   },
-  "array-statistics": {
-    "mode": "planned",
-    "next": "Design an RV32 assessment with explicit word width, bounded cases and guard evidence.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
-  "separate-caller": {
-    "mode": "planned",
-    "next": "Needs an actual RV32 C/assembly multi-object firmware build.",
-    "patterns": [
-      "program-output"
-    ]
-  },
-  "debug-statistics": {
-    "mode": "planned",
-    "next": "Provide safe, bounded board-independent repair cases and a way to inspect actual results.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
-  "decode-trace": {
-    "mode": "planned",
-    "next": "Port the computation but retain linked instruction decode and trace as a distinct tool observation.",
-    "patterns": [
-      "register-report"
-    ]
-  },
   "performance-explanation": {
     "mode": "target-limited",
     "next": "Separate board timing measurements from conceptual model counts; only after a qualified measurement method.",
@@ -393,13 +300,6 @@
     "mode": "target-limited",
     "next": "The deliberate misaligned doubleword cases and fault behavior are target-specific; qualify a safe bounded four-byte comparison on the board before offering firmware.",
     "patterns": []
-  },
-  "sequential-strided-arrays": {
-    "mode": "planned",
-    "next": "Port the underlying shared array traversal; do not claim physical cache/timing observations.",
-    "patterns": [
-      "memory-report"
-    ]
   },
   "read-binary32": {
     "mode": "planned",

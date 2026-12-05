@@ -2,6 +2,7 @@
 // 12.5 technical-only ordinary positive timer polling scope. These exact
 // comparison strings validate the visible submitted files; never substitute
 // source, linker, or runtime bytes. Only newline normalization is permitted.
+const canonicalDual=".option norvc\n.equ DELTA,10000\n.text\n.globl _start\n_start:\n.ifdef LAB_PICO2\n    # Poll elapsed microseconds, not a hardware interrupt.\n    li s3,DELTA\n    li t0,1000000\n    bgtu s3,t0,invalid_delta\n    call time_us_64\n    mv s0,a0\nwait_tick:\n    call time_us_64\n    sub s2,a0,s0\n    bltu s2,s3,wait_tick\n    li s1,0\n    j inspect_result\ninvalid_delta:\n    li s1,1\n    li s2,0\ninspect_result:\n    li a0,0\n    li a7,2\n    ecall\n.else\n    li t0,0x0200bff8\n    li t1,0x02004000\n    ld s0,0(t0)\n    li t2,DELTA\n    add s1,s0,t2\n    sd s1,0(t1)\nwait_tick:\n    ld s2,0(t0)\n    bltu s2,s1,wait_tick\ninspect_result:\n    li t2,-1\n    sd t2,0(t1)\npark:\n    wfi\n    j park\n.endif\n";
 const canonicalSource=".option norvc\n.equ DELTA,10000\n.text\n.globl _start\n_start:\n    li t0,0x0200bff8\n    li t1,0x02004000\n    ld s0,0(t0)\n    li t2,DELTA\n    add s1,s0,t2\n    sd s1,0(t1)\nwait_tick:\n    ld s2,0(t0)\n    bltu s2,s1,wait_tick\ninspect_result:\n    li t2,-1\n    sd t2,0(t1)\npark:\n    wfi\n    j park\n";
 const canonicalLinker="ENTRY(_start)\nMEMORY { RAM (rwx) : ORIGIN = 0x80000000, LENGTH = 128M }\nSECTIONS {\n  .text : { *(.text*) } > RAM\n  .rodata : { *(.rodata*) } > RAM\n  .data : { *(.data*) } > RAM\n  . = ALIGN(8);\n  .bss (NOLOAD) : { *(.bss*) *(COMMON) } > RAM\n  .stack (NOLOAD) : { . = ALIGN(16); stack_bottom = .; . += 4096; stack_top = .; } > RAM\n}\n";
 const canonicalTrap=".option norvc\n.equ DELTA,10000\n.text\n.globl _start\n_start:\n    la sp,stack_top\n    li s0,0\n    csrci mstatus,8\n    csrw mie,zero\n    la t0,handler\n    csrw mtvec,t0\n    li t0,0x0200bff8\n    ld t1,0(t0)\n    li t2,DELTA\n    add t1,t1,t2\n    li t0,0x02004000\n    sd t1,0(t0)\n    li t0,0x80\n    csrs mie,t0\n    li t0,0x1234\n    li t1,0x5678\n    li t2,8\n    csrs mstatus,t2\nwait_irq:\n    beqz s0,wait_irq\ninspect_result:\n    j park\n.balign 4\nhandler:\n    addi sp,sp,-32\n    sd t0,0(sp)\n    sd t1,8(sp)\n    sd t2,16(sp)\n    sd t3,24(sp)\n    csrr s1,mcause\n    csrr s2,mepc\n    li t3,0x02004000\n    li t2,-1\n    sd t2,0(t3)\n    li s0,1\n    ld t0,0(sp)\n    ld t1,8(sp)\n    ld t2,16(sp)\n    ld t3,24(sp)\n    addi sp,sp,32\n    mret\npark:\n    wfi\n    j park\n";
@@ -20,7 +21,7 @@ function scopedFiles(project){
 }
 export function typedTimerScope(project){
  const files=scopedFiles(project);if(!files)return null;
- const delta=deltas.find(d=>files.source===normalized(canonicalSource.replace("DELTA,10000","DELTA,"+d)));
+ const delta=deltas.find(d=>[canonicalSource,canonicalDual].some(source=>files.source===normalized(source.replace("DELTA,10000","DELTA,"+d))));
  return delta===undefined?null:{delta};
 }
 // Bind only the actual unique linked result and park instructions of the

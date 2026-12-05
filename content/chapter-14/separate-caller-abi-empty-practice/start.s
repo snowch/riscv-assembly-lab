@@ -25,7 +25,12 @@ _start:
     li s10,0x1a
     li s11,0x1b
     la t0,sp_before
+.ifndef LAB_PICO2
     sd sp,0(t0)
+.else
+    sw sp,0(t0)
+    sw zero,4(t0)
+.endif
     li a0,0
     li a1,0
     la a2,out

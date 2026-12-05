@@ -1,8 +1,11 @@
 // Copyright © 2026 Christopher Snow
 // Ordinary 12.2–12.4 exact complete typed source guards. These comparison
 // strings validate submitted files; they never replace source or artifacts.
+const startupDual=".option norvc\n.section .rodata\n.balign 8\ninit_image: .dword 0x1122334455667788\n.bss\n.balign 8\nrun_data: .skip 8\nzero_data: .skip 8\n.text\n.globl _start\n_start:\n.ifndef LAB_PICO2\n    la sp,stack_top\n.else\n    # Use the aligned SDK stack.\n.endif\n    la t0,init_image\n.ifndef LAB_PICO2\n    ld t1,0(t0)\n    la t2,run_data\n    sd t1,0(t2)\n.else\n    lw t1,0(t0)\n    lw t4,4(t0)\n    la t2,run_data\n    sw t1,0(t2)\n    sw t4,4(t2)\n.endif\n    la t3,zero_data\n.ifndef LAB_PICO2\n    sd zero,0(t3)\n.else\n    sw zero,0(t3)\n    sw zero,4(t3)\n.endif\n.ifndef LAB_PICO2\n    ld s0,0(t2)\n    ld s1,0(t3)\n.else\n    lw s0,0(t2)\n    lw s1,0(t3)\n.endif\n    andi s2,sp,15\ninspect_result:\n.ifndef LAB_PICO2\n    j park\n.else\n    li a0,0\n    li a7,2\n    ecall\n.endif\npark:\n    wfi\n    j park\n";
 const startup=".option norvc\n.section .rodata\n.balign 8\ninit_image: .dword 0x1122334455667788\n.bss\n.balign 8\nrun_data: .skip 8\nzero_data: .skip 8\n.text\n.globl _start\n_start:\n    la sp,stack_top\n    la t0,init_image\n    ld t1,0(t0)\n    la t2,run_data\n    sd t1,0(t2)\n    la t3,zero_data\n    sd zero,0(t3)\n    ld s0,0(t2)\n    ld s1,0(t3)\n    andi s2,sp,15\ninspect_result:\n    j park\npark:\n    wfi\n    j park\n";
+const placementDual=".option norvc\n.data\n.balign 8\nmarker: .dword 0x123456789abcdef0\n.bss\n.balign 8\nscratch: .skip 8\n.text\n.globl _start\n_start:\n.ifndef LAB_PICO2\n    la sp,stack_top\n.else\n    # Use the aligned SDK stack.\n.endif\n    la t0,marker\n    la t1,scratch\n.ifndef LAB_PICO2\n    ld t2,0(t0)\n    sd t2,0(t1)\n    ld t3,0(t1)\n.else\n    lw t2,0(t0)\n    lw t4,4(t0)\n    sw t2,0(t1)\n    sw t4,4(t1)\n    lw t3,0(t1)\n.endif\ninspect_result:\n.ifndef LAB_PICO2\n    j inspect_result\n.else\n    li a0,0\n    li a7,2\n    ecall\n.endif\n";
 const placement=".option norvc\n.data\n.balign 8\nmarker: .dword 0x123456789abcdef0\n.bss\n.balign 8\nscratch: .skip 8\n.text\n.globl _start\n_start:\n    la sp,stack_top\n    la t0,marker\n    la t1,scratch\n    ld t2,0(t0)\n    sd t2,0(t1)\n    ld t3,0(t1)\ninspect_result:\n    j inspect_result\n";
+const uartDual=".option norvc\n.text\n.globl _start\n_start:\n.ifndef LAB_PICO2\n    la sp,stack_top\n.else\n    li a0,0x40070000\n    li a1,115200\n    call uart_init\n    mv s1,a0\n    li a0,0\n    li a1,2\n    call gpio_set_function\n    li s0,0\n    li s2,0\n    li s3,-1\n.endif\n    li a0,65\n    jal ra,putc\n    li a0,10\n    jal ra,putc\ninspect_result:\n.ifndef LAB_PICO2\n    j park\n.else\n    li a0,0\n    li a7,2\n    ecall\n.endif\nputc:\n.ifdef LAB_PICO2\n    li t0,0x40070000\n    li t2,1000000\npoll_tx:\n    lw t1,0x18(t0)\n    andi t1,t1,0x20\n    beqz t1,send\n    addi t2,t2,-1\n    bnez t2,poll_tx\n    li s2,1\n    ret\nsend:\n    sw a0,0(t0)\n    bnez s0,count_write\n    mv s3,a0\ncount_write:\n    addi s0,s0,1\n    ret\n.else\n    li t0,0x10000000\npoll_tx:\n    lbu t1,5(t0)\n    andi t1,t1,0x20\n    beqz t1,poll_tx\n    sb a0,0(t0)\n    ret\n.endif\npark:\n    wfi\n    j park\n";
 const uart=".option norvc\n.text\n.globl _start\n_start:\n    la sp,stack_top\n    li a0,65\n    jal ra,putc\n    li a0,10\n    jal ra,putc\ninspect_result:\n    j park\nputc:\n    li t0,0x10000000\npoll_tx:\n    lbu t1,5(t0)\n    andi t1,t1,0x20\n    beqz t1,poll_tx\n    sb a0,0(t0)\n    ret\npark:\n    wfi\n    j park\n";
 const linker="ENTRY(_start)\nMEMORY { RAM (rwx) : ORIGIN = 0x80000000, LENGTH = 128M }\nSECTIONS {\n  .text : { *(.text*) } > RAM\n  .rodata : { *(.rodata*) } > RAM\n  .data : { *(.data*) } > RAM\n  . = ALIGN(8);\n  .bss (NOLOAD) : { *(.bss*) *(COMMON) } > RAM\n  .stack (NOLOAD) : { . = ALIGN(16); stack_bottom = .; . += 4096; stack_top = .; } > RAM\n}\n";
 const normal=s=>typeof s==="string"?s.replace(/\r\n/g,"\n").trimEnd():null;
@@ -27,11 +30,11 @@ function placementLinker(data,bss){
 export function typedStorageScope(project){
  const files=scopedFiles(project);if(!files)return null;
  if(files.linker===linkNormal(linker)){
-  const image=imageValues.find(v=>files.source===normal(startup.replace("0x1122334455667788",v)));
+  const image=imageValues.find(v=>[startup,startupDual].some(source=>files.source===normal(source.replace("0x1122334455667788",v))));
   if(image!==undefined)return {kind:"startup",image};
-  if([65,66,48,90,32].some(byte=>files.source===normal(uart.replace("li a0,65","li a0,"+byte))))return {kind:"uart"};
+  if([65,66,48,90,32].some(byte=>[uart,uartDual].some(source=>files.source===normal(source.replace("li a0,65","li a0,"+byte)))))return {kind:"uart"};
  }
- const marker=markerValues.find(v=>files.source===normal(placement.replace("0x123456789abcdef0",v)));
+ const marker=markerValues.find(v=>[placement,placementDual].some(source=>files.source===normal(source.replace("0x123456789abcdef0",v))));
  if(marker!==undefined)for(const [dataAlignment,bssAlignment] of alignmentPairs)
   if(files.linker===placementLinker(dataAlignment,bssAlignment))return {kind:"placement",marker,dataAlignment,bssAlignment};
  return null;

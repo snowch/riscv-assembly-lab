@@ -94,7 +94,7 @@ inspect_result:
 
   <h3>Actual integer cross-checks</h3><p>Integer registers are separate observations, not the source of the FPR display.</p><table><thead><tr><th scope="col">GPR</th><th scope="col">Raw RV64</th></tr></thead><tbody id="fp-integers"></tbody></table></details></section></div>
  </section>
-
+ <details class="explanation"><summary>Pico 2 availability</summary><p>Hazard3 lacks native F/D register execution; offer an integer-field/software representation comparison instead.</p><p><a href="../../pico2/lesson-firmware.html">Pico 2 lesson coverage</a></p></details>
  <details class="explanation" id="bit-view"><summary>Inspect the register bits</summary><div class="bit-controls"><label>Register <select id="bit-register"></select></label><button id="bits-high">High bits</button><button id="bits-low">Low bits</button></div><p id="bit-reading"></p><div id="bits-scroller" tabindex="0" aria-label="Register bits, highest on the left"><div id="bits"></div></div></details>
 
 <section class="reference-followup" aria-label="Explore the program"><h2>Explore the program</h2><p>FLW loads four bytes into a floating-point register. On this 64-bit floating register architecture the upper 32 bits must be ones (NaN boxing); FSW stores only the low four bytes. FLD/FSD transfer all eight bytes. They move bit patterns, not numeric integer-to-float conversions.</p>

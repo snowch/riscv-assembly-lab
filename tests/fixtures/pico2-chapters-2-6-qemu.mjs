@@ -60,6 +60,17 @@ stdio_put_string:
     lw a0,4(sp)
     addi sp,sp,16
     ret
+.globl stdio_putchar
+stdio_putchar:
+    addi sp,sp,-16
+    sb a0,0(sp)
+    li a0,1
+    mv a1,sp
+    li a2,1
+    li a7,64
+    ecall
+    addi sp,sp,16
+    ret
 .globl sleep_ms
 sleep_ms:
     li a0,0
@@ -97,7 +108,7 @@ async function execute(id,{draft="explore",edit=s=>s,editProject=p=>p}={}){
  const elf=join(temp,"test.elf");await writeFile(elf,linker.FS.readFile("test.elf"),{mode:0o700});
  const report=execFileSync(qemu,[elf],{encoding:"utf8",timeout:5000});
  console.log(id,draft,JSON.stringify(report));
- return Object.fromEntries(report.trim().split("\n").map(line=>line.split(": ")));
+ return Object.assign(Object.fromEntries(report.trim().split("\n").map(line=>line.split(": "))),{raw:report});
 }
 const bytes=values=>values.flatMap(v=>{const n=BigInt.asUintN(64,BigInt(v));return Array.from({length:8},(_,i)=>Number((n>>BigInt(i*8))&255n));});
 const hex=values=>values.map(v=>v.toString(16).padStart(2,"0")).join(" ");
@@ -136,5 +147,29 @@ try{
  check(await execute("linker-relaxation"),{s1:8});
  check(await execute("linker-relaxation",{editProject:p=>{p.files.find(f=>f.name==="increment.s").source=p.files.find(f=>f.name==="increment.s").source.replace("addi a0,a0,1","addi a0,a0,9");return p;}}),{s1:16});
  check(await execute("elf-headers-segments"),{s1:42,input:dwords([21])});
+ // Chapters 7, 10–12 and 14: actual same-source RV32 CPU reports.
+ check(await execute("data-hazards-forwarding"),{t1:5,t2:7,t3:12,t4:17});
+ check(await execute("data-hazards-forwarding",{edit:s=>s.replace(".dword 7",".dword -7")}),{t2:-7,t3:-2,t4:3});
+ check(await execute("sequential-strided-arrays"),{t1:0,t2:10,t3:4,t4:8});
+ check(await execute("sequential-strided-arrays",{edit:s=>s.replace("li t4,8","li t4,32")}),{t1:0,t2:28,t3:13,t4:32});
+ check(await execute("integrated-performance-comparison"),{t2:-10});
+ check(await execute("integrated-performance-comparison",{draft:"reference"}),{t2:10});
+ check(await execute("reservation-retry",{draft:"single"}),{t2:0,t3:1,t4:0,t5:1,counter:"01 00 00 00"});
+ check(await execute("fence-i-local"),{s0:7,s1:9});
+ const stack=await execute("elf-load-stack");check(stack,{s3:0,t2:"0x55667788",t3:"0x11223344",marker:dwords([0x1122334455667788n])});
+ check(await execute("ecall-write"),{s0:3,msg:"48 69 0a"});
+ assert.equal((await execute("boot-print")).raw,"Hello, UART!\n");
+ const storage=await execute("startup-storage");check(storage,{s0:"0x55667788",s1:"0x00000000",s2:0,init_image:dwords([0x1122334455667788n]),run_data:dwords([0x1122334455667788n]),zero_data:dwords([0])});
+ check(await execute("startup-storage",{editProject:p=>{p.files[0].source=p.files[0].source.replace("0x1122334455667788","-1");return p;}}),{run_data:dwords([-1]),zero_data:dwords([0])});
+ check(await execute("linker-placement"),{marker:dwords([0x123456789abcdef0n]),scratch:dwords([0x123456789abcdef0n])});
+ const guards={before:dwords([0x1122334455667788n]),after:dwords([0x7766554433221100n]),out_before:dwords([0x1122334455667788n,-5,7,5,0x7766554433221100n])};
+ check(await execute("array-statistics",{draft:"reference"}),{s0:-5,s1:7,s2:5,...guards});
+ check(await execute("debug-statistics",{draft:"reference"}),{s0:-5,s1:7,s2:5,...guards});
+ const stats=await read("content/chapter-14/separate-caller-abi-starter/stats.s");
+ const abi=await execute("separate-caller",{draft:"abi-starter-practice",editProject:p=>{p.files.find(f=>f.name==="stats.s").source=stats;return p;}});check(abi,{s0:"0x00000010",s1:"0x00000011",s2:"0x00000012",...guards});
+ assert.equal(abi.sp_before,dwords([BigInt(abi.sp)]));
+ check(await execute("decode-trace"),{t1:0,t2:10,t3:5,t4:0});
+ check(await execute("decode-trace",{draft:"destination"}),{t1:0,t2:0,t3:5,t4:5});
+ check(await execute("decode-trace",{draft:"negative"}),{t1:0,t2:-12,t3:-5});
  console.log("Independent RV32 CPU report cases passed; no physical board or USB operation claimed.");
 }finally{await rm(temp,{recursive:true,force:true});}

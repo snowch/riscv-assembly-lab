@@ -42,7 +42,8 @@ if (group) {
       const scriptsUnchanged = value.project.files.filter(f=>f.name.endsWith(".ld"))
         .every(f=>authored?.files.some(a=>a.name===f.name && a.source===f.source));
       const scriptUnchanged = scriptsUnchanged &&
-        value.project.buildOptions?.linkerScript === authored?.buildOptions?.linkerScript;
+        value.project.buildOptions?.linkerScript === authored?.buildOptions?.linkerScript &&
+        value.project.buildOptions?.hartCount === authored?.buildOptions?.hartCount;
       return {key:JSON.stringify(value.project), project:value.project, scriptUnchanged};
     }
     return {key:value.source, source:value.source, unchangedBroken:group.dataset.requireEdit==="true" && value.draft==="explore" && (value.source===value.lesson.starter || value.source.includes(".else\n    nop\n.endif"))};
@@ -102,7 +103,7 @@ if (group) {
     const source = snapshot();
     if (source === null) return;
     if (source.unchangedBroken) return fail("Repair both target branches of the broken return first, then verify your program in the browser.");
-    if (source.project && !source.scriptUnchanged) return fail("Pico 2 uses its supplied board linker script, not the edited browser linker script. Restore the browser script before building for Pico 2.");
+    if (source.project && !source.scriptUnchanged) return fail("Pico 2 uses its supplied board linker script, not edited browser linker or hart settings. Restore the browser script and hart settings before building for Pico 2.");
     if (!source.project && !source.source.trim()) return fail("Enter code in the lesson editor first.");
     stop();
     clearDownload();

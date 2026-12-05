@@ -94,7 +94,7 @@ inspect_result:
 
   <h3>Actual integer cross-checks</h3><p>Integer registers are separate observations, not the source of the FPR display.</p><table><thead><tr><th scope="col">GPR</th><th scope="col">Raw RV64</th></tr></thead><tbody id="fp-integers"></tbody></table></details></section></div>
  </section>
-
+ <details class="explanation"><summary>Pico 2 availability</summary><p>Native floating arithmetic and control/status registers require the lesson’s RV64 F/D target; software arithmetic is a distinct activity.</p><p><a href="../../pico2/lesson-firmware.html">Pico 2 lesson coverage</a></p></details>
  <details class="explanation" id="bit-view"><summary>Inspect the register bits</summary><div class="bit-controls"><label>Register <select id="bit-register"></select></label><button id="bits-high">High bits</button><button id="bits-low">Low bits</button></div><p id="bit-reading"></p><div id="bits-scroller" tabindex="0" aria-label="Register bits, highest on the left"><div id="bits"></div></div></details>
 
 <section class="reference-followup" aria-label="Explore the program"><h2>Explore the program</h2><p>FP instructions operate on floating registers, with an explicit or dynamic rounding mode. fflags records accrued exception flags: NV=16, DZ=8, OF=4, UF=2, NX=1. Clear flags before an experiment; they are sticky until software clears them. A comparison writes an integer result. FMA rounds once rather than rounding a product and sum separately.</p>

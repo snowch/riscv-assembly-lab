@@ -938,5 +938,473 @@
     "drafts": [
       "explore"
     ]
+  },
+  "data-hazards-forwarding": {
+    "outputs": [
+      {
+        "register": "t1",
+        "format": "signed",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "signed",
+        "label": "t4"
+      }
+    ],
+    "scope": "Compare the final dependency results with signed 32-bit inputs and sums. Pico does not measure pipeline stalls or forwarding."
+  },
+  "sequential-strided-arrays": {
+    "outputs": [
+      {
+        "register": "t1",
+        "format": "signed",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "signed",
+        "label": "t4"
+      }
+    ],
+    "scope": "Compare the sum using positive counts and strides of 8, 16 or 32 within the 16-element array. Signed 32-bit values and sums; no board timing or cache counts."
+  },
+  "integrated-performance-comparison": {
+    "outputs": [
+      {
+        "register": "t1",
+        "format": "signed",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "signed",
+        "label": "t4"
+      }
+    ],
+    "scope": "Compare the sum using positive counts and strides of 8, 16 or 32 within the 16-element array. Signed 32-bit values and sums; no board timing or cache counts.",
+    "drafts": [
+      "explore",
+      "reference"
+    ]
+  },
+  "reservation-retry": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "signed",
+        "label": "t4"
+      },
+      {
+        "register": "t5",
+        "format": "signed",
+        "label": "t5"
+      }
+    ],
+    "scope": "Single-core draft only: observe the actual LR.W/SC.W result and final counter. No second-core interference or guaranteed retry.",
+    "memory": [
+      {
+        "symbol": "counter",
+        "label": "counter",
+        "bytes": 4
+      }
+    ],
+    "project": true,
+    "drafts": [
+      "single"
+    ]
+  },
+  "fence-i-local": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "signed",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      }
+    ],
+    "scope": "Run both static functions and the real local FENCE.I. This does not test instruction modification or another core.",
+    "project": true
+  },
+  "elf-load-stack": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "hex",
+        "label": "s0"
+      },
+      {
+        "register": "s3",
+        "format": "signed",
+        "label": "s3"
+      },
+      {
+        "register": "t2",
+        "format": "hex",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "hex",
+        "label": "t3"
+      }
+    ],
+    "scope": "Pico reports the supplied adapter\u2019s aligned stack at lesson entry and marker words, not xv6 argc, argv or loader behaviour. t2 and t3 are the low and high words.",
+    "memory": [
+      {
+        "symbol": "marker",
+        "label": "marker",
+        "bytes": 8
+      }
+    ]
+  },
+  "ecall-write": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "signed",
+        "label": "s0"
+      }
+    ],
+    "scope": "Pico adapter write returns a byte count; inspect s0 and the three msg bytes. Keep msg at least three bytes. To see original text, connect USB serial before reset; only the captured report repeats. No OS privilege transition.",
+    "memory": [
+      {
+        "symbol": "msg",
+        "label": "msg",
+        "bytes": 3
+      }
+    ]
+  },
+  "boot-print": {
+    "outputs": [],
+    "scope": "Change the message and compare USB serial output. Pico uses SDK startup and USB output, not QEMU UART registers.",
+    "project": true
+  },
+  "startup-storage": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "hex",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "hex",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "signed",
+        "label": "s2"
+      }
+    ],
+    "scope": "Pico starts on the SDK stack and explicitly copies and clears both 32-bit words. Compare complete eight-byte regions and stack alignment; SDK startup already ran. s0 and s1 are low words.",
+    "memory": [
+      {
+        "symbol": "init_image",
+        "label": "init_image",
+        "bytes": 8
+      },
+      {
+        "symbol": "run_data",
+        "label": "run_data",
+        "bytes": 8
+      },
+      {
+        "symbol": "zero_data",
+        "label": "zero_data",
+        "bytes": 8
+      }
+    ],
+    "project": true
+  },
+  "linker-placement": {
+    "outputs": [
+      {
+        "register": "t0",
+        "format": "hex",
+        "label": "t0"
+      },
+      {
+        "register": "t1",
+        "format": "hex",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "hex",
+        "label": "t2"
+      },
+      {
+        "register": "t4",
+        "format": "hex",
+        "label": "t4"
+      }
+    ],
+    "scope": "Compare actual RAM addresses of marker and scratch, and copied bytes. Inspect the flash load image in downloaded ELF32; board uses its own fixed linker script. t2 and t4 are the low/high words.",
+    "memory": [
+      {
+        "symbol": "marker",
+        "label": "marker",
+        "bytes": 8
+      },
+      {
+        "symbol": "scratch",
+        "label": "scratch",
+        "bytes": 8
+      }
+    ],
+    "project": true
+  },
+  "mmio-poll": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "signed",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "signed",
+        "label": "s2"
+      },
+      {
+        "register": "s3",
+        "label": "s3",
+        "format": "signed"
+      }
+    ],
+    "scope": "Pico polls real UART0 TXFF and writes once on reset. USB: s0 accepted writes, s1 baud, s2 timeout, s3 first byte written (-1 if none). Not wire-output evidence. Optional 3.3 V UART receiver: power off, connect RX to GP0 and GND to GND only; open before reset.",
+    "project": true
+  },
+  "timer-compare": {
+    "outputs": [
+      {
+        "register": "s2",
+        "format": "signed",
+        "label": "s2"
+      },
+      {
+        "register": "s3",
+        "format": "signed",
+        "label": "s3"
+      },
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      }
+    ],
+    "scope": "Pico polls real elapsed microseconds using the SDK timer; s2 elapsed, s3 DELTA, s1 error. DELTA 0\u20131000000 only. No hardware compare interrupt.",
+    "project": true
+  },
+  "array-statistics": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "signed",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "signed",
+        "label": "s2"
+      }
+    ],
+    "scope": "Complete the editor program or use its reference. Signed 32-bit inputs and sums only; preserve eight-byte slots and guards. Compare min, max, sum and guard bytes.",
+    "memory": [
+      {
+        "symbol": "before",
+        "label": "before",
+        "bytes": 8
+      },
+      {
+        "symbol": "after",
+        "label": "after",
+        "bytes": 8
+      },
+      {
+        "symbol": "out_before",
+        "label": "out_before",
+        "bytes": 40
+      }
+    ],
+    "project": true
+  },
+  "separate-caller": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "hex",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "hex",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "hex",
+        "label": "s2"
+      },
+      {
+        "register": "sp",
+        "label": "sp",
+        "format": "hex"
+      }
+    ],
+    "scope": "Assembly-only ABI practice: implement stats.s first. Use LW on Pico and LD on RV64; SW each low and sign-extension high word of each 8-byte output. Signed 32-bit inputs/sums. Partial ABI evidence: s0\u2013s2, sp before/after and guards; check all registers in browser.",
+    "memory": [
+      {
+        "symbol": "before",
+        "label": "before",
+        "bytes": 8
+      },
+      {
+        "symbol": "after",
+        "label": "after",
+        "bytes": 8
+      },
+      {
+        "symbol": "out_before",
+        "label": "out_before",
+        "bytes": 40
+      },
+      {
+        "symbol": "sp_before",
+        "label": "sp_before",
+        "bytes": 8
+      }
+    ],
+    "project": true,
+    "drafts": [
+      "abi-starter-practice",
+      "abi-empty-practice",
+      "abi-one-practice",
+      "abi-negative-practice",
+      "abi-positive-practice",
+      "abi-zeros-practice",
+      "abi-alternating-practice",
+      "abi-64-ones-practice"
+    ]
+  },
+  "debug-statistics": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "signed",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "signed",
+        "label": "s2"
+      }
+    ],
+    "scope": "Repair the TODOs for both targets: save/restore ra with SD/LD on RV64 and SW/LW on Pico. Signed 32-bit inputs and sums; keep eight-byte slots and guards.",
+    "memory": [
+      {
+        "symbol": "before",
+        "label": "before",
+        "bytes": 8
+      },
+      {
+        "symbol": "after",
+        "label": "after",
+        "bytes": 8
+      },
+      {
+        "symbol": "out_before",
+        "label": "out_before",
+        "bytes": 40
+      }
+    ],
+    "project": true
+  },
+  "decode-trace": {
+    "outputs": [
+      {
+        "register": "t1",
+        "format": "signed",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "signed",
+        "label": "t4"
+      }
+    ],
+    "scope": "Compare final t1, t2 and t3; Pico starts t4 at zero for the destination exercise. Positive in-bounds counts; signed 32-bit inputs/sums. Decode and trace RV64 in the browser, not on Pico.",
+    "project": true
   }
 }
