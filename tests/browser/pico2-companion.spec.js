@@ -38,7 +38,15 @@ test("memory-report firmware builds from one editor and names the fixed ranges",
   test.setTimeout(120000);
   await page.goto("/lessons/bounded-strings/");
   await expect(page.locator(".source-code-editor .cm-content")).toHaveCount(1);
+  await expect(page.locator(".build-toolbar #pico-companion-build")).toHaveCount(0);
+  await expect(page.locator("#pico-support-code")).toHaveText("");
   const starter=await page.locator("#source").inputValue();
+  await page.locator(".pico-target-details > summary").click();
+  await page.locator("#pico-support-details > summary").click();
+  await expect(page.locator("#pico-support-code")).toContainText(".Lboard_copy_0:");
+  await expect(page.locator("#pico-support-code")).toContainText("The current editor source is inserted here, unchanged.");
+  await expect(page.locator("#source")).toHaveValue(starter);
+  await page.locator(".pico-target-details > summary").click();
   const edited=starter.replace("72,105,0","65,66,0");
   await fillSource(page,edited);
   await page.locator("#pico-companion-build").click();

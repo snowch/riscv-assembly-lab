@@ -31,7 +31,8 @@ test("every still-active legacy lesson has readable, connected course views in b
     const lesson=catalogue.find(l=>l.id===id);expect(lesson,id).toBeTruthy();
     await page.goto("/lessons/"+id+"/");
     await expect(page.locator("h1")).toContainText(lesson.title);
-    await expect(page.locator('a[aria-current="page"]')).toHaveText(lesson.title);
+    const label=lesson.title.startsWith(lesson.unit+" — ")?lesson.title:lesson.unit+" — "+lesson.title;
+    await expect(page.locator('a[aria-current="page"]')).toHaveText(label);
     await expect(page.locator("#course-toggle")).toBeEnabled();
     await expect(page.locator(".lesson-navigation")).toBeVisible();
     for (const theme of ["light", "dark"]) {
