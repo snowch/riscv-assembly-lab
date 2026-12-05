@@ -18,6 +18,8 @@ test("linked binary width, direction, and signed offset only",()=>{
   assert.equal(decodeLoadStore({text:"ld t1,8(t0)"}),null);
   assert.equal(loadStoreStartLine("foo:\n ld t1,-8(t0) # real\n sd t1,0(t0)"),2);
   assert.equal(loadStoreStartLine(" ld t1,0(t0)\n lw t2,0(t0)"),null);
+  assert.equal(loadStoreStartLine(".ifndef LAB_PICO2\n ld t1,8(t0)\n sd t1,16(t0)\n.else\n lw t1,8(t0)\n lw t2,12(t0)\n.endif"),2);
+  assert.equal(loadStoreStartLine(".ifndef LAB_PICO2\n lw t1,8(t0)\n lw t2,12(t0)\n.else\n ld t1,8(t0)\n.endif"),null);
 });
 test("symbol presence, exact address, and full verified range; unknown is never zero",()=>{
   const b=built();

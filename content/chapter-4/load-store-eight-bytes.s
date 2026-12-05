@@ -1,5 +1,5 @@
 .option norvc
-# RV64 inside .ifndef LAB_PICO2; RV32 after .else.
+# .else = Pico 2 (RV32)
 .data
 .balign 8
 lesson_data:
