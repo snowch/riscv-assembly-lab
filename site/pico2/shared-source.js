@@ -15,6 +15,7 @@ export function picoTargetSupport(outputs, memory = []) {
     throw new Error("Unknown Pico 2 output register: "+o.register);
   const reporter=companionSupport(outputs, memory);
   const prefix=`# Supplied Pico 2 target adapter: implement only write/exit.
+.equ LAB_PICO2, 1
 .macro ecall
     .option push
     .option norelax
@@ -24,7 +25,7 @@ ${callFrame.map(i=>`    sw x${i}, ${4*i}(sp)`).join("\n")}
     addi t0, sp, 128
     sw t0, 8(sp)
     mv a0, sp
-    call .Lboard_service
+    call __rvlab_pico_service
 ${callFrame.map(i=>`    lw x${i}, ${4*i}(sp)`).join("\n")}
     addi sp, sp, 128
     .option pop
@@ -49,7 +50,8 @@ ${parentSaved.map((reg,i)=>`    sw ${reg}, ${4*i}(sp)`).join("\n")}
     j .Lboard_return
 
 # a0 points to the saved register frame at the call. x17 holds the service.
-.Lboard_service:
+.globl __rvlab_pico_service
+__rvlab_pico_service:
     lw t0, 68(a0)
     li t1, 2
     beq t0, t1, .Lboard_exit

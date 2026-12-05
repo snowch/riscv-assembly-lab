@@ -23,12 +23,12 @@ self.onmessage = async ({ data }) => {
     ]);
     const { elf, diagnostics } = await buildProgram(
       source,
-      { as: assembler, ld: linker, script, target: "pico2", objects: { "runtime.o": new Uint8Array(runtime) } },
+      { as: assembler, ld: linker, script, target: "pico2", objects: { "runtime.o": new Uint8Array(runtime) }, asmSources: data.asmSources, assemblerRelax: data.assemblerRelax, linkerRelax: data.linkerRelax },
       { as, ld },
       filename,
     );
     const firmware = pico2Uf2(elf);
-    postMessage({ firmware, diagnostics }, [firmware.buffer]);
+    postMessage({ firmware, diagnostics, ...(data.asmSources ? {elf} : {}) }, [firmware.buffer, ...(data.asmSources ? [elf.buffer] : [])]);
   } catch (error) {
     postMessage({ error: error.message || String(error) });
   }

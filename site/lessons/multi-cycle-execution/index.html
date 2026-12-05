@@ -123,7 +123,7 @@ inspect_result:
  <p id="fetch-unavailable"></p><details><summary>Actual register readings at this pause</summary><p class="fetch-last" id="fetch-last"></p><p id="fetch-registers"></p></details>
  </div></section></div>
  </section>
-
+ <details class="explanation"><summary>Pico 2 availability</summary><p>The model clock periods are not measured board cycles; use a separately qualified board experiment if useful.</p><p><a href="../../pico2/lesson-firmware.html">Pico 2 lesson coverage</a></p></details>
  <details class="explanation" id="bit-view"><summary>Inspect the register bits</summary><div class="bit-controls"><label>Register <select id="bit-register"></select></label><button id="bits-high">High bits</button><button id="bits-low">Low bits</button></div><p id="bit-reading"></p><div id="bits-scroller" tabindex="0" aria-label="Register bits, highest on the left"><div id="bits"></div></div></details>
 
 <section class="reference-followup" aria-label="Explore the program"><h2>Explore the program</h2><p>Step the actual ADD and LD to observe t3 = 12 and t4 = 12. Step BEQ: the actual PC selects the taken target P + 20 and no integer register changes. Step the selected assignment to observe t5 = 1, then Continue to exit. The model&#39;s four, five and three periods are separate calculations; an actual debugger Step reports no intermediate latches.</p></section>

@@ -159,11 +159,12 @@
     "module": "chapter-2",
     "moduleTitle": "Chapter 2 — Integer assembly",
     "unit": "2.4",
-    "mode": "planned",
-    "next": "Introduce a common word-width-aware source that can show carry and signed overflow on RV32 and RV64; the current starter uses an RV64-only literal.",
+    "mode": "browser-build",
     "patterns": [
       "register-report"
-    ]
+    ],
+    "observation": "USB serial: t2, t3, t4",
+    "next": "Pico uses 32-bit inputs. Try -1 + 1, then 0x7fffffff + 1. Compare result, carry and overflow. The elapsed-ticks draft is browser-only."
   },
   {
     "id": "word-results",
@@ -267,11 +268,12 @@
     "module": "chapter-2",
     "moduleTitle": "Chapter 2 — Integer assembly",
     "unit": "2.12",
-    "mode": "planned",
-    "next": "Provide a common portable multiplication activity and explicitly identify each target’s register width; do not translate RV64 W instructions.",
+    "mode": "browser-build",
     "patterns": [
       "register-report"
-    ]
+    ],
+    "observation": "USB serial: t2, t3, t4, t5",
+    "next": "Compare four 32-bit low/high halves: try -2 × 3, then -2 × 0x80000000. MULW exists only on RV64. Example and main exercise only."
   },
   {
     "id": "divide-and-remainder",
@@ -280,11 +282,12 @@
     "module": "chapter-2",
     "moduleTitle": "Chapter 2 — Integer assembly",
     "unit": "2.13",
-    "mode": "planned",
-    "next": "The current program contains RV64 W division instructions; keep the RV32 equivalent in the same source only when the lesson can teach both widths.",
+    "mode": "browser-build",
     "patterns": [
       "register-report"
-    ]
+    ],
+    "observation": "USB serial: t2, t3, t4, t5",
+    "next": "Compare 32-bit quotient/remainder pairs: try -7 ÷ 3, then 7 ÷ 0. RV64-only W instructions are skipped. Example and main exercise only."
   },
   {
     "id": "decimal-digit-counter",
@@ -321,11 +324,13 @@
     "module": "chapter-3",
     "moduleTitle": "Chapter 3 — Instruction encoding and processor",
     "unit": "3.2",
-    "mode": "planned",
-    "next": "The current LD/SD instructions are RV64-only; design a portable word-width abstraction or distinct target activity without a separate editor.",
+    "mode": "browser-build",
     "patterns": [
-      "register-report"
-    ]
+      "register-report",
+      "memory-report"
+    ],
+    "observation": "USB serial: t1, t2, a3; hex bytes at words (32 bytes)",
+    "next": "Pico copies eight bytes with two aligned word loads and stores. Decode LD/SD in the browser; the Pico result shows the same byte-offset effect, not the same instruction encoding. Example only."
   },
   {
     "id": "read-pc-relative-offsets",
@@ -426,11 +431,13 @@
     "module": "chapter-4",
     "moduleTitle": "Chapter 4 — Memory",
     "unit": "4.1",
-    "mode": "planned",
-    "next": "Replace RV64-specific data loads with a shared width-aware example and report the actual target address and values.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "observation": "USB serial: t0, t1, t2, t3; hex bytes at first (8 bytes), second (8 bytes)",
+    "next": "Use signed 32-bit values. Change the second value and predict which register changes. LW reads the low word of the same eight-byte slot; compare actual addresses and values."
   },
   {
     "id": "load-store-eight-bytes",
@@ -439,11 +446,13 @@
     "module": "chapter-4",
     "moduleTitle": "Chapter 4 — Memory",
     "unit": "4.2",
-    "mode": "planned",
-    "next": "Pico requires two word loads/stores for eight bytes; adapt the lesson’s same source to make the size difference explicit.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "observation": "USB serial: t1, t2; hex bytes at lesson_data (24 bytes)",
+    "next": "Example only: change a source data value and compare the three slots. Pico copies eight bytes using two LW and two SW instructions. If changing offsets, change both target branches and stay within the three eight-byte slots."
   },
   {
     "id": "memory-widths-and-endian",
@@ -452,11 +461,9 @@
     "module": "chapter-4",
     "moduleTitle": "Chapter 4 — Memory",
     "unit": "4.3",
-    "mode": "planned",
-    "next": "Retain the common byte/halfword/word operations and explicitly scope the RV64 doubleword portion.",
-    "patterns": [
-      "memory-report"
-    ]
+    "mode": "target-limited",
+    "next": "The RV64 lesson compares LW/LWU and LD/SD. Pico has no distinct LWU or LD/SD; design a scoped word-width contrast rather than pretending all register observations transfer.",
+    "patterns": []
   },
   {
     "id": "alignment-and-target-behavior",
@@ -465,11 +472,9 @@
     "module": "chapter-4",
     "moduleTitle": "Chapter 4 — Memory",
     "unit": "4.4",
-    "mode": "planned",
-    "next": "Design shared source that checks the correct alignment and bounds for each target.",
-    "patterns": [
-      "memory-report"
-    ]
+    "mode": "target-limited",
+    "next": "The deliberate misaligned doubleword cases and fault behavior are target-specific; qualify a safe bounded four-byte comparison on the board before offering firmware.",
+    "patterns": []
   },
   {
     "id": "array-indexing",
@@ -478,11 +483,13 @@
     "module": "chapter-4",
     "moduleTitle": "Chapter 4 — Memory",
     "unit": "4.5",
-    "mode": "planned",
-    "next": "Adapt element widths and addressing within one portable shared array program.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "observation": "USB serial: t2, t4, t5, t6; hex bytes at array (40 bytes), count (8 bytes)",
+    "next": "Keep five allocated elements, count 0–5, signed 32-bit data and a sum that fits. Change one element and predict sum/min/max. Extrema are absent for count zero. Example and main exercise only."
   },
   {
     "id": "pointer-reversal",
@@ -491,11 +498,13 @@
     "module": "chapter-4",
     "moduleTitle": "Chapter 4 — Memory",
     "unit": "4.6",
-    "mode": "planned",
-    "next": "Adapt the shared bounded swap program to both word widths and requalify its guards.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "observation": "USB serial: t6; hex bytes at guard_left (8 bytes), array (40 bytes), guard_right (8 bytes)",
+    "next": "Keep five allocated elements and count 0–5. Try count 4 and predict the array and guards. In the fault draft, repair the two right-hand SW stores for Pico as well as SD for RV64."
   },
   {
     "id": "bounded-strings",
@@ -519,11 +528,13 @@
     "module": "chapter-4",
     "moduleTitle": "Chapter 4 — Memory",
     "unit": "4.8",
-    "mode": "planned",
-    "next": "Use a portable record layout with explicit offsets and qualify the same edited source on both targets.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "observation": "USB serial: t2, t3, t4, t5; hex bytes at records (48 bytes)",
+    "next": "Keep three allocated 16-byte records, index 0–2, and nonnegative totals fitting 32 bits before and after the update. Try another record index; only its low word should change."
   },
   {
     "id": "array-string-library",
@@ -532,11 +543,13 @@
     "module": "chapter-4",
     "moduleTitle": "Chapter 4 — Memory",
     "unit": "4.9",
-    "mode": "planned",
-    "next": "Port both leaf routines and their bounded caller to the RV32 ABI with fresh array and string cases.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "observation": "USB serial: s1, s2, s3; hex bytes at array (32 bytes), src (4 bytes), dst (4 bytes), guard (1 bytes)",
+    "next": "Complete both TODO routines first. Keep the four allocated elements and four-byte buffers. For signed 32-bit elements and sums, use LW on Pico in the eight-byte slots; the reference shows the target branch."
   },
   {
     "id": "leaf-call",
@@ -573,11 +586,12 @@
     "module": "chapter-5",
     "moduleTitle": "Chapter 5 — Calls, stack and ABI",
     "unit": "5.3",
-    "mode": "planned",
-    "next": "Use target-width-aware stack save slots in the same source and verify both ABI paths.",
+    "mode": "browser-build",
     "patterns": [
       "register-report"
-    ]
+    ],
+    "observation": "USB serial: t2, ra",
+    "next": "Pico saves a four-byte return address in the same 16-byte frame. Change the two inputs and predict t2; use browser stepping for the stack history."
   },
   {
     "id": "nested-call-repair",
@@ -586,11 +600,12 @@
     "module": "chapter-5",
     "moduleTitle": "Chapter 5 — Calls, stack and ABI",
     "unit": "5.4",
-    "mode": "planned",
-    "next": "Provide a safe RV32 repair draft with a bounded caller; do not flash an unbounded broken return path.",
+    "mode": "browser-build",
     "patterns": [
       "register-report"
-    ]
+    ],
+    "observation": "USB serial: t2, ra",
+    "next": "Repair both nops: SD ra,8(sp) for RV64 and SW ra,8(sp) for Pico. Run in the browser first; a broken return may hang the board. Other follow-up drafts are browser-only."
   },
   {
     "id": "stack-arguments-recursion",
@@ -599,11 +614,12 @@
     "module": "chapter-5",
     "moduleTitle": "Chapter 5 — Calls, stack and ABI",
     "unit": "5.5",
-    "mode": "planned",
-    "next": "Port the ninth argument and bounded recursion with RV32 stack slots and verified stack restoration.",
+    "mode": "browser-build",
     "patterns": [
       "register-report"
-    ]
+    ],
+    "observation": "USB serial: s1, s2, s3",
+    "next": "Use factorial inputs 0–12 on Pico. Try 0 and compare the ninth-argument sum, factorial and final stack-pointer change. The browser shows individual frames."
   },
   {
     "id": "c-assembly-interoperability",
@@ -613,7 +629,7 @@
     "moduleTitle": "Chapter 5 — Calls, stack and ABI",
     "unit": "5.6",
     "mode": "planned",
-    "next": "Needs a multi-object RV32 C/assembly build pipeline and ABI checks.",
+    "next": "Needs a multi-object RV32 C/assembly build pipeline and ABI checks. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
     "patterns": [
       "register-report"
     ]
@@ -626,7 +642,7 @@
     "moduleTitle": "Chapter 5 — Calls, stack and ABI",
     "unit": "5.7",
     "mode": "planned",
-    "next": "Needs the actual RV32 compiler and aggregate ABI, not reused RV64 byte offsets.",
+    "next": "Needs the actual RV32 compiler and aggregate ABI, not reused RV64 byte offsets. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
     "patterns": [
       "memory-report"
     ]
@@ -638,11 +654,13 @@
     "module": "chapter-5",
     "moduleTitle": "Chapter 5 — Calls, stack and ABI",
     "unit": "5.8",
-    "mode": "planned",
-    "next": "Needs separate RV32 caller and library objects, bounded outputs and guard cases.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "observation": "USB serial: s1, s2, s3, s4; hex bytes at guard_left (8 bytes), out1 (24 bytes), out2 (24 bytes), guard_right (8 bytes)",
+    "next": "Complete the assembly routine first. Keep the allocated arrays/outputs and use signed 32-bit elements and sums. The reference stores both words of each eight-byte output slot. Compare results, guards and stack change."
   },
   {
     "id": "directives-sections-symbols",
@@ -651,9 +669,13 @@
     "module": "chapter-6",
     "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
     "unit": "6.1",
-    "mode": "planned",
-    "next": "Build separate RV32 source objects and inspect symbol definitions before linking.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report",
+      "memory-report"
+    ],
+    "observation": "USB serial: s1; hex bytes at input (8 bytes), scratch (8 bytes)",
+    "next": "Pico assembles both current assembly files separately. Change input to a small signed value and predict s1 and scratch (32-bit result). Inspect browser objects separately."
   },
   {
     "id": "object-unresolved-symbols",
@@ -662,9 +684,13 @@
     "module": "chapter-6",
     "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
     "unit": "6.2",
-    "mode": "planned",
-    "next": "Expose actual RV32 object diagnostics and a successful linked firmware.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report",
+      "memory-report"
+    ],
+    "observation": "USB serial: s1; hex bytes at input (8 bytes), scratch (8 bytes)",
+    "next": "Pico assembles each current assembly file, then links. Missing or local-only symbols must fail the build. Use signed 32-bit inputs and results."
   },
   {
     "id": "pc-relative-relocations",
@@ -673,9 +699,12 @@
     "module": "chapter-6",
     "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
     "unit": "6.3",
-    "mode": "planned",
-    "next": "Inspect actual RV32 object relocations and resolved flash addresses.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "observation": "USB serial: t0, s1",
+    "next": "Pico links the actual AUIPC/ADDI pair at its own addresses. Change item to a signed 32-bit value; compare t0 and s1. Inspect the browser relocations separately."
   },
   {
     "id": "linker-relaxation",
@@ -684,9 +713,12 @@
     "module": "chapter-6",
     "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
     "unit": "6.4",
-    "mode": "planned",
-    "next": "Provide the qualified board linker choices and compare emitted instructions and firmware.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "observation": "USB serial: s1",
+    "next": "Both assembly files and current relaxation choices are used. Try both linker settings; compare s1 and inspect the actual downloaded ELF32 separately. The browser instruction view is RV64."
   },
   {
     "id": "elf-headers-segments",
@@ -695,9 +727,13 @@
     "module": "chapter-6",
     "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
     "unit": "6.5",
-    "mode": "planned",
-    "next": "Inspect ELF32 headers and flash load addresses, then package the verified UF2.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report",
+      "memory-report"
+    ],
+    "observation": "USB serial: s1; hex bytes at input (8 bytes)",
+    "next": "Both assembly files build to the actual board ELF32 and UF2. Pico reports s1 and input, not scratch or zero-fill. For a changed scratch offset, update both target branches within the allocated storage. Signed 32-bit inputs/results only."
   },
   {
     "id": "linker-scripts-placement",
@@ -706,8 +742,8 @@
     "module": "chapter-6",
     "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
     "unit": "6.6",
-    "mode": "planned",
-    "next": "Show the supported RP2350 flash/RAM linker map; preserve boot metadata.",
+    "mode": "target-limited",
+    "next": "The learner edits an xv6 linker script. The Pico SDK linker script must preserve flash boot metadata, startup and RAM ranges; needs a separate explicit board placement workflow.",
     "patterns": []
   },
   {
@@ -718,7 +754,7 @@
     "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
     "unit": "6.7",
     "mode": "planned",
-    "next": "Needs a multi-object RV32 C/assembly build pipeline and independent repair cases.",
+    "next": "Needs a multi-object RV32 C/assembly build pipeline and independent repair cases. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
     "patterns": [
       "program-output"
     ]
@@ -731,7 +767,7 @@
     "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
     "unit": "6.8",
     "mode": "planned",
-    "next": "Export the exact board project, linker settings and build artifacts, then reimport.",
+    "next": "Export the exact board project, linker settings and build artifacts, then reimport. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
     "patterns": []
   },
   {

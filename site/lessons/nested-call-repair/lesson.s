@@ -1,4 +1,5 @@
 .option norvc
+# RV64 inside .ifndef LAB_PICO2; RV32 after .else.
 .text
 .globl _start
 _start:
@@ -16,10 +17,18 @@ add_pair:
     jalr x0, 0(ra)
 add_then_double:
     addi sp, sp, -16
+.ifndef LAB_PICO2
     nop
+.else
+    nop
+.endif
     jal ra, add_pair
 after_inner:
     add a0, a0, a0
+.ifndef LAB_PICO2
     ld ra, 8(sp)
+.else
+    lw ra, 8(sp)
+.endif
     addi sp, sp, 16
     jalr x0, 0(ra)

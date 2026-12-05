@@ -1,4 +1,5 @@
 .option norvc
+# RV64 inside .ifndef LAB_PICO2; RV32 after .else.
 .data
 .balign 8
 array: .dword 4,-1,8,0
@@ -27,7 +28,11 @@ sum_array:
     li t0,0
 sum_loop:
     beqz a1,sum_done
+.ifndef LAB_PICO2
     ld t1,0(a0)
+.else
+    lw t1,0(a0)
+.endif
     add t0,t0,t1
     addi a0,a0,8
     addi a1,a1,-1

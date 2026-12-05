@@ -11,15 +11,15 @@ export function companionSupport(outputs, memory = []) {
   if (!Array.isArray(memory) || memory.length > 4 ||
       memory.some(m => !/^[A-Za-z_][A-Za-z0-9_]*$/.test(m.symbol) ||
         !/^[A-Za-z0-9 ()_/+-]{1,50}$/.test(m.label) ||
-        !Number.isInteger(m.bytes) || m.bytes < 1 || m.bytes > 32))
+        !Number.isInteger(m.bytes) || m.bytes < 1 || m.bytes > 64))
     throw new Error("Invalid Pico 2 memory report contract.");
   const text = outputs[0]?.format === "text";
+  const captured = !text && (outputs.length || memory.length);
+  const executeOnce = captured ? ["    call pico_lesson", ...outputs.map((_,i)=>`    mv s${i}, a${i}`)].join("\n") : "";
   const calls = text
     ? "    call pico_lesson\n    li a1, 1\n    call .Lpico_write"
     : [
-        "    call pico_lesson",
-        ...(outputs.length || memory.length ? ["    la t0, .Lboard_report_ready", "    lw t0, 0(t0)", "    beqz t0, .Lpico_wait"] : []),
-        ...outputs.map((_,i)=>`    mv s${i}, a${i}`),
+        ...(captured ? ["    la t0, .Lboard_report_ready", "    lw t0, 0(t0)", "    beqz t0, .Lpico_wait"] : ["    call pico_lesson"]),
         ...outputs.flatMap((o,i)=>[
           `    la a0, .Lpico_label${i}`, "    li a1, 0", "    call .Lpico_write",
           `    mv a0, s${i}`,
@@ -38,6 +38,7 @@ export function companionSupport(outputs, memory = []) {
 .type main, @function
 main:
     call stdio_init_all
+${executeOnce}
 .Lpico_repeat:
 ${calls}
 .Lpico_wait:
@@ -119,8 +120,8 @@ ${calls}
 
 ${memory.length ? `# Print the captured bytes in address order, two hex digits each.
 .Lpico_bytes:
-    addi sp, sp, -112
-    sw ra, 108(sp)
+    addi sp, sp, -208
+    sw ra, 204(sp)
     mv t0, sp
     la t1, .Lpico_hex_digits
 .Lpico_byte:
@@ -146,8 +147,8 @@ ${memory.length ? `# Print the captured bytes in address order, two hex digits e
     mv a0, sp
     li a1, 1
     call .Lpico_write
-    lw ra, 108(sp)
-    addi sp, sp, 112
+    lw ra, 204(sp)
+    addi sp, sp, 208
     ret
 ` : ""}
 .section .rodata

@@ -68,3 +68,53 @@ test("memory-report firmware builds from one editor and names the fixed ranges",
   await expect(page.locator("#pico-companion-diagnostics")).toContainText(/undefined reference/i,{timeout:35000});
   await expect(link).toBeHidden();
 });
+
+test("Pico assembly project includes current non-entry file edits and rejects the wrong linker script",async({page})=>{
+  test.setTimeout(120000);
+  await page.goto("/lessons/object-unresolved-symbols/");
+  const picker=page.locator("#project-file-picker"), build=page.locator("#pico-companion-build");
+  const uf2=page.locator("#pico-companion-download"), elf=page.locator("#pico-companion-elf");
+  await expect(page.locator(".source-code-editor .cm-content")).toHaveCount(1);
+  await build.click();
+  await expect(uf2).toBeVisible({timeout:35000});
+  await expect(elf).toBeVisible();
+  const saved=page.waitForEvent("download");await elf.click();const original=await readFile(await (await saved).path());
+  expect(original.subarray(0,5)).toEqual(Buffer.from([0x7f,0x45,0x4c,0x46,1]));
+  await picker.selectOption("double.s");
+  const helper=await page.locator("#source").inputValue();
+  await fillSource(page,helper.replace(".globl double_value",".globl wrong_name").replace("double_value:","wrong_name:"));
+  await picker.selectOption("start.s");
+  await expect(uf2).toBeHidden();await expect(elf).toBeHidden();
+  await build.click();
+  await expect(page.locator("#pico-companion-diagnostics")).toContainText(/undefined reference/i,{timeout:35000});
+  await picker.selectOption("double.s");
+  await fillSource(page,helper.replace("add a0,a0,a0","addi a0,a0,9"));
+  await picker.selectOption("start.s");
+  await build.click();await expect(elf).toBeVisible({timeout:35000});
+  const changedFile=page.waitForEvent("download");await elf.click();const changed=await readFile(await (await changedFile).path());
+  expect(changed.equals(original)).toBe(false);
+  await picker.selectOption("user.ld");
+  await fillSource(page,(await page.locator("#source").inputValue())+"\n/* edited browser linker */\n");
+  await expect(uf2).toBeHidden();await expect(elf).toBeHidden();
+  await build.click();
+  await expect(page.locator("#pico-companion-diagnostics")).toContainText("Restore the browser script");
+  await expect(uf2).toBeHidden();await expect(elf).toBeHidden();
+});
+
+test("known broken return is not offered as a successful firmware build",async({page})=>{
+  await page.goto("/lessons/nested-call-repair/");
+  const build=page.locator("#pico-companion-build");
+  await build.click();
+  await expect(page.locator("#pico-companion-diagnostics")).toContainText("Repair both target branches");
+  await expect(page.locator("#pico-companion-download")).toBeHidden();
+  let code=await page.locator("#source").inputValue();
+  code=code.replace(".ifndef LAB_PICO2\n    nop",".ifndef LAB_PICO2\n    sd ra, 8(sp)");
+  await fillSource(page,code);
+  await build.click();
+  await expect(page.locator("#pico-companion-diagnostics")).toContainText("Repair both target branches");
+  await expect(page.locator("#pico-companion-download")).toBeHidden();
+  code=code.replace(".else\n    nop\n.endif",".else\n    sw ra, 8(sp)\n.endif");
+  await fillSource(page,code);
+  await build.click();
+  await expect(page.locator("#pico-companion-download")).toBeVisible({timeout:35000});
+});

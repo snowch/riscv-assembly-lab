@@ -11,7 +11,13 @@ async function observe(source, a, b, registers = destinations) {
   assert.equal(built.program, withInputs(source, a, b));
   const line = built.program.split("\n").findIndex(text => /^divu? t2,t0,t1$/.test(text.trim())) + 1;
   const [entry] = resolveBreakpoints(built, {lines: [line]});
-  const instructions = built.program.split("\n").slice(line-1,line-1+registers.length).map(text=>text.trim());
+  // The RV64 build does not execute the visible .else branch or assembler
+  // directives. Compare all actual linked DIV/REM instructions with the
+  // native branch, not source lines that aren't machine instructions.
+  const body=built.program.slice(built.program.indexOf("_start:"),built.program.indexOf("inspect_result:"));
+  const native=body.replace(/\.ifndef LAB_PICO2\n([\s\S]*?)(?:\n\.else\n[\s\S]*?)?\n\.endif/g,"$1");
+  const instructions=native.split("\n").map(text=>text.trim()).filter(text=>/^(div|rem)(u|w|uw)?\s/.test(text));
+  assert.equal(instructions.length,registers.length);
   const result = BigInt(linkedInstruction(built, "inspect_result").address);
   const {vm, output} = execute(built.elf, {debugEntry: entry});
   const read = reg => vm.read_register(registerIndex(reg));

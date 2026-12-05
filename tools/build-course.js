@@ -760,8 +760,14 @@ const courseNavigation = createCourseNavigation(openingSequence, chapterTwo, cha
 const picoCompanions = await loadPicoCompanions(courseNavigation.catalogue);
 const picoCoverage = await loadPicoCoverage(courseNavigation.catalogue, picoCompanions);
 const adjacent = courseNavigation.adjacent;
-const workbenchMarkup = (lesson, options = {}) =>
-  baseWorkbenchMarkup(lesson, {...options, picoControls:picoCompanionMarkup(lesson.id,picoCompanions[lesson.id])});
+const workbenchMarkup = (lesson, options = {}) => {
+  const row=picoCoverage.find(r=>r.id===lesson.id);
+  const picoControls=picoCompanionMarkup(lesson.id,picoCompanions[lesson.id]);
+  if(!picoCompanions[lesson.id] && /^[2-6]\./.test(row?.unit??"")){
+    picoControls.resources=`<details class="explanation"><summary>Pico 2 availability</summary><p>${escape(row.next)}</p><p><a href="../../pico2/lesson-firmware.html">Pico 2 lesson coverage</a></p></details>`;
+  }
+  return baseWorkbenchMarkup(lesson,{...options,picoControls});
+};
 const finalTransfers=await loadFinalTransfers(root);
 await writeFile(
   new URL("course/tool-context-copy.js", root),

@@ -35,7 +35,7 @@ test("all declared fresh case rows match technical fixture inputs and expected r
 test("preserve #45 approved leaf and nested source and #81 explicit project/repair boundaries",async()=>{
  assert.equal(await content("leaf-call.s"),await content("argument-return-convention.s"));
  const nested=await content("stack-frame.s");assert.equal(await content("nested-call-repair-reference.s"),nested);
- assert.equal(await content("nested-call-repair.s"),nested.replace("    sd ra, 8(sp)","    nop"));
+ assert.equal(await content("nested-call-repair.s"),nested.replace("    sd ra, 8(sp)","    nop").replace("    sw ra, 8(sp)","    nop"));
  const rec=await content("stack-arguments-recursion.s");assert.match(rec,/sub s3,sp,s0\ninspect_result:/);
  const todo=await content("stats-library/stats.s"),refer=await content("stats-library/stats-reference.s");
  assert.match(todo,/# TODO/);assert.doesNotMatch(todo,/loop:/);assert.match(refer,/loop:/);

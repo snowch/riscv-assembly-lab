@@ -121,6 +121,8 @@ jobs:
         run: python3 tests/fixtures/iv-v-objective-followups-qemu.py
       - name: Verify independent Chapter VII functional trace fixtures
         run: node tests/fixtures/chapter7-qemu.mjs
+      - name: Verify shared Pico 2 RV32 register and memory reports independently
+        run: node tests/fixtures/pico2-chapters-2-6-qemu.mjs
   corpus:
     name: Complete lesson and challenge corpus
     runs-on: ubuntu-24.04
