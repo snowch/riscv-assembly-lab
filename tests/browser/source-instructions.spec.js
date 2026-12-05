@@ -40,7 +40,7 @@ test("source-to-machine follows real mapped instructions, exports and rebuilds",
   await expect(page.locator("#machine-memory").locator("..")).toContainText("two names for the same instruction here");
   await expect(page.getByText("If you have edited the program before", { exact: false })).toBeVisible();
   await page.getByRole("link", { name: /From assembly source to machine instructions/ }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("From assembly source to machine instructions");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("1.3 — From assembly source to machine instructions");
   await expect(page.locator("#source")).toHaveValue(starter);
   await start(page);
   const entry = BigInt(await field(page,"pc").textContent());

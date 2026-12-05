@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { test } from "node:test";
+import { escape } from "../site/course/html.js";
 import { loadLessons, loadPublishedLegacyLessons, earlyRetiredLessons, chapterEightRetiredLessons, chapterElevenRetiredLessons, retiredLessonIds } from "../tools/course-data.js";
 const site=new URL("../site/",import.meta.url);
 const read=path => readFile(new URL(path,site),"utf8");
@@ -93,6 +94,31 @@ test("the canonical course catalogue contains ordered Chapters I–XIV and every
     assert.match(footer,index===0?/href="..\/..\/"/:new RegExp(`href="../${catalogue[index-1].id}/"`));
     assert.match(footer,index===catalogue.length-1?/href="..\/..\/"/:new RegExp(`href="../${catalogue[index+1].id}/"`));
   }
+});
+
+test("every visible lesson label has its canonical number exactly once",async()=>{
+  const catalogue=JSON.parse(await read("course/catalog.json"));
+  const home=await read("index.html");
+  const label=item=>escape(item.title.startsWith(item.unit+" — ") ? item.title : item.unit+" — "+item.title);
+  for(const [index,item] of catalogue.entries()){
+    const html=await read(`lessons/${item.id}/index.html`);
+    const expected=label(item);
+    assert.ok(home.includes(`href="./lessons/${item.id}/"><strong>${expected}</strong>`),item.id+" home");
+    assert.ok(html.includes(`<h1>${expected}</h1>`),item.id+" heading");
+    assert.ok(html.includes(`<span aria-current="page">${expected}</span>`),item.id+" breadcrumb");
+    assert.ok(html.includes(`href="../${item.id}/" aria-current="page">${expected}</a>`),item.id+" menu");
+    const footer=html.match(/<nav class="lesson-navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    if(index>0)assert.ok(footer.includes(`</span>${label(catalogue[index-1])}</a>`),item.id+" previous");
+    if(index<catalogue.length-1)assert.ok(footer.includes(`</span>${label(catalogue[index+1])}</a>`),item.id+" next");
+  }
+  const hello=await read("lessons/hello-world/index.html");
+  for(const text of ["Your goal:","Understand the program in three parts","Before moving on","Build for Pico 2"])
+    assert.ok(hello.includes(text),text);
+  assert.ok(hello.includes('data-companion="hello-world"'));
+  assert.ok((await read("pico2/trip-archive.html")).includes('id="pico-build"'));
+  assert.ok((await read("pico2/trip-archive.html")).includes('href="./trip_computer.uf2" download'));
+  const uf2=await readFile(new URL("pico2/trip_computer.uf2",site));
+  assert.equal(uf2.readUInt32LE(0),0x0a324655);
 });
 
 test("retired mapped routes are not active pages, aliases or links; technical corpus retained",async()=>{

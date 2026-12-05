@@ -1095,3 +1095,13 @@ input:not([type="checkbox"]) {
     font-size: 0.95rem;
   }
 }
+
+/* A second build target, not a second editor. */
+.pico-shared-actions { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.pico-shared-actions[hidden], .pico-shared-actions [hidden] { display: none !important; }
+.pico-shared-actions a { padding: .45rem .7rem; font-weight: 600; }
+.pico-shared-feedback { min-width: 0; width: 100%; }
+.pico-shared-feedback p { margin: .2rem 0; }
+.pico-shared-feedback pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.pico-target-details pre { max-width: 100%; min-width: 0; overflow: auto; }

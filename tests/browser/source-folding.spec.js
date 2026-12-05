@@ -120,7 +120,7 @@ test("folding keeps the complete source, ELF, breakpoints and actual paused chec
   test.setTimeout(150000);
   await page.goto("/lessons/add-inside-processor/");
   await page.getByRole("link", { name: /Focus on instructions without hiding the program/ }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Focus on instructions without hiding the program");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("1.6 — Focus on instructions without hiding the program");
   const source = page.locator("#source");
   await expect(source).toHaveValue(starter);
   expect(await page.locator("#complete-source").textContent()).toBe(starter);

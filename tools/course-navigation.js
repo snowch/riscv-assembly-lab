@@ -32,6 +32,15 @@ export function createCourseNavigation(opening, chapterTwo = [], chapterThree = 
     throw new Error("Canonical course inventory must be 118 units in fourteen chapters, nine optional XIII units.");
   const positions = new Map(catalogue.map((lesson,index) => [lesson.id,index]));
   if(positions.size!==catalogue.length) throw new Error("Duplicate course navigation route.");
+  // Some later chapters already include their unit in the authored title.
+  // Use the canonical unit exactly once, without changing routes or catalogue data.
+  const numberedTitle = lesson => lesson.title.startsWith(lesson.unit + " — ")
+    ? lesson.title : lesson.unit + " — " + lesson.title;
+  function label(id) {
+    const item=catalogue[positions.get(id)];
+    if(!item) throw new Error("Unknown course lesson "+id);
+    return numberedTitle(item);
+  }
   function neighbors(id) {
     const index=positions.get(id);
     if(index===undefined) throw new Error("Unknown course lesson "+id);
@@ -41,22 +50,22 @@ export function createCourseNavigation(opening, chapterTwo = [], chapterThree = 
   const homeMark = (id,optional=false) => `<span class="completion-mark" data-completion="${escape(id)}"${optional?' data-optional="true"':""} hidden>✓ Complete</span>`;
   function menuGroup(group,current) {
     const open=group.lessons.some(lesson=>lesson.id===current);
-    return `<details class="course-menu-group chapter-menu-group" data-course-module="${group.id}"${open ? " open" : ""}><summary>${escape(group.title)}</summary><ol>${group.lessons.map(lesson=>`<li><a href="../${lesson.id}/"${lesson.id===current?' aria-current="page"':""}>${escape(lesson.title)}</a>${menuMark(lesson.id)}</li>`).join("")}</ol></details>`;
+    return `<details class="course-menu-group chapter-menu-group" data-course-module="${group.id}"${open ? " open" : ""}><summary>${escape(group.title)}</summary><ol>${group.lessons.map(lesson=>`<li><a href="../${lesson.id}/"${lesson.id===current?' aria-current="page"':""}>${escape(numberedTitle(lesson))}</a>${menuMark(lesson.id)}</li>`).join("")}</ol></details>`;
   }
   function navigation(current) {
     const item=catalogue[positions.get(current)];
     if(!item) throw new Error("Unknown course lesson "+current);
-    return `<section class="course-navigation"><div class="course-row"><button id="course-toggle" type="button" disabled aria-expanded="false" aria-controls="course-navigation">Course lessons <span class="course-chevron" aria-hidden="true">${icon("expand_more")}</span></button><nav class="lesson-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../#${item.module}">${escape(item.moduleTitle)}</a></li><li><span aria-current="page">${escape(item.title)}</span></li></ol></nav></div><nav id="course-navigation" class="course-menu" aria-label="Course lessons" hidden><a class="course-overview" href="../../">Course overview</a>${groups.map(group=>menuGroup(group,current)).join("")}</nav></section>`;
+    return `<section class="course-navigation"><div class="course-row"><button id="course-toggle" type="button" disabled aria-expanded="false" aria-controls="course-navigation">Course lessons <span class="course-chevron" aria-hidden="true">${icon("expand_more")}</span></button><nav class="lesson-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../#${item.module}">${escape(item.moduleTitle)}</a></li><li><span aria-current="page">${escape(numberedTitle(item))}</span></li></ol></nav></div><nav id="course-navigation" class="course-menu" aria-label="Course lessons" hidden><a class="course-overview" href="../../">Course overview</a>${groups.map(group=>menuGroup(group,current)).join("")}</nav></section>`;
   }
   function adjacent(current) {
     const {previous,next}=neighbors(current);
-    return `<nav class="lesson-navigation" aria-label="Lesson navigation">${previous?`<a href="../${previous.id}/"><span>← Previous lesson</span>${escape(previous.title)}</a>`:'<a href="../../"><span>Course overview</span>Choose a lesson</a>'}${next?`<a href="../${next.id}/"><span>Next lesson →</span>${escape(next.title)}</a>`:'<a href="../../"><span>Course overview</span>Choose another topic</a>'}</nav>`;
+    return `<nav class="lesson-navigation" aria-label="Lesson navigation">${previous?`<a href="../${previous.id}/"><span>← Previous lesson</span>${escape(numberedTitle(previous))}</a>`:'<a href="../../"><span>Course overview</span>Choose a lesson</a>'}${next?`<a href="../${next.id}/"><span>Next lesson →</span>${escape(numberedTitle(next))}</a>`:'<a href="../../"><span>Course overview</span>Choose another topic</a>'}</nav>`;
   }
   function homeGroup(group) {
-    return `<details class="course-module" id="${group.id}"><summary class="module-heading"><span><strong>${escape(group.title)}</strong><span class="module-summary">${escape(group.summary)}</span></span></summary><ol>${group.lessons.map(lesson=>`<li><a href="./lessons/${lesson.id}/"><strong>${escape(lesson.title)}</strong>${lesson.summary?`<span>${escape(lesson.summary)}</span>`:""}</a>${homeMark(lesson.id,lesson.optional)}</li>`).join("")}</ol></details>`;
+    return `<details class="course-module" id="${group.id}"><summary class="module-heading"><span><strong>${escape(group.title)}</strong><span class="module-summary">${escape(group.summary)}</span></span></summary><ol>${group.lessons.map(lesson=>`<li><a href="./lessons/${lesson.id}/"><strong>${escape(numberedTitle(lesson))}</strong>${lesson.summary?`<span>${escape(lesson.summary)}</span>`:""}</a>${homeMark(lesson.id,lesson.optional)}</li>`).join("")}</ol></details>`;
   }
   function contents() {
     return `<p id="course-progress" role="status"></p><details id="course-contents" class="course-contents"><summary>Course contents <span>${catalogue.length} lessons</span></summary><div class="course-contents-body">${groups.map(homeGroup).join("")}</div></details>`;
   }
-  return {groups,catalogue,neighbors,navigation,adjacent,contents};
+  return {groups,catalogue,label,neighbors,navigation,adjacent,contents};
 }

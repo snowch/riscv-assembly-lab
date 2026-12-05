@@ -225,7 +225,7 @@ test("first-time Chapter I journey runs complete programs, repairs source and tr
     await loadNext(page,7);
     const hardware=page.getByText("Optional — meet the physical hardware",{exact:true});
     await hardware.press("Enter");
-    await expect(page.getByText("The optional Pico 2 firmware example is not yet build-qualified. You do not need a board for this chapter.",{exact:false})).toBeVisible();
+    await expect(page.getByText("The course does not claim physical board testing. You do not need a board for this chapter.",{exact:false})).toBeVisible();
     await capture("1.8-hardware-scope");
     await hardware.press("Enter");
     const pending=context.waitForEvent("page");
