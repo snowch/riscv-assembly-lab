@@ -1,5 +1,6 @@
 // Copyright © 2026 Christopher Snow
 import { hex } from "./model.js";
+import { rv64ActiveSourceLines } from "./source-target-lines.js";
 import { openingDestination, renderLiveStepSummary } from "./live-step-summary.js";
 const u=value=>BigInt.asUintN(64,BigInt(value));
 const signed=value=>BigInt.asIntN(64,BigInt(value)).toString();
@@ -37,7 +38,7 @@ export function decodeCallStack(instruction) {
 // labels. In the faulty nested starter only the NOP within the outer body
 // is detected; caller NOPs cannot accidentally select the wrong pause.
 // After the repair, use the unique outer call so allocation/save is traced.
-const sourceLines=source=>source.split("\n").map(x=>x.split("#")[0].trim().replace(/\s*,\s*/g,",").replace(/\s+/g," "));
+const sourceLines=source=>rv64ActiveSourceLines(source).map(x=>x.split("#")[0].trim().replace(/\s*,\s*/g,",").replace(/\s+/g," "));
 export function callStackMissingSave(source,lesson) {
   if(lesson.id!=="nested-call-repair")return null;
   const lines=sourceLines(source),outer=lines.indexOf("add_then_double:"),inner=lines.indexOf("after_inner:");

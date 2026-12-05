@@ -424,5 +424,519 @@
       }
     ],
     "scope": "Compare the computation results, not superscalar execution or instruction renaming."
+  },
+  "carry-overflow": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "hex",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "unsigned",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "unsigned",
+        "label": "t4"
+      }
+    ],
+    "scope": "Pico uses 32-bit inputs. Try -1 + 1, then 0x7fffffff + 1. Compare result, carry and overflow. The elapsed-ticks draft is browser-only.",
+    "drafts": [
+      "explore",
+      "exercise"
+    ]
+  },
+  "multiply-halves": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "hex",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "hex",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "hex",
+        "label": "t4"
+      },
+      {
+        "register": "t5",
+        "format": "hex",
+        "label": "t5"
+      }
+    ],
+    "scope": "Compare four 32-bit low/high halves: try -2 \u00d7 3, then -2 \u00d7 0x80000000. MULW exists only on RV64. Example and main exercise only.",
+    "drafts": [
+      "explore",
+      "exercise"
+    ]
+  },
+  "divide-and-remainder": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "unsigned",
+        "label": "t4"
+      },
+      {
+        "register": "t5",
+        "format": "unsigned",
+        "label": "t5"
+      }
+    ],
+    "scope": "Compare 32-bit quotient/remainder pairs: try -7 \u00f7 3, then 7 \u00f7 0. RV64-only W instructions are skipped. Example and main exercise only.",
+    "drafts": [
+      "explore",
+      "exercise"
+    ]
+  },
+  "addresses-and-values": {
+    "outputs": [
+      {
+        "register": "t0",
+        "format": "hex",
+        "label": "t0"
+      },
+      {
+        "register": "t1",
+        "format": "hex",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3"
+      }
+    ],
+    "scope": "Use signed 32-bit values. Change the second value and predict which register changes. LW reads the low word of the same eight-byte slot; compare actual addresses and values.",
+    "memory": [
+      {
+        "symbol": "first",
+        "label": "first",
+        "bytes": 8
+      },
+      {
+        "symbol": "second",
+        "label": "second",
+        "bytes": 8
+      }
+    ]
+  },
+  "load-store-eight-bytes": {
+    "outputs": [
+      {
+        "register": "t1",
+        "format": "hex",
+        "label": "low word"
+      },
+      {
+        "register": "t2",
+        "format": "hex",
+        "label": "high word"
+      }
+    ],
+    "scope": "Example only: change a source data value and compare the three slots. Pico copies eight bytes using two LW and two SW instructions. If changing offsets, change both target branches and stay within the three eight-byte slots.",
+    "memory": [
+      {
+        "symbol": "lesson_data",
+        "label": "lesson_data",
+        "bytes": 24
+      }
+    ],
+    "drafts": [
+      "explore"
+    ]
+  },
+  "array-indexing": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "unsigned",
+        "label": "t2"
+      },
+      {
+        "register": "t4",
+        "format": "signed",
+        "label": "t4"
+      },
+      {
+        "register": "t5",
+        "format": "signed",
+        "label": "t5"
+      },
+      {
+        "register": "t6",
+        "format": "signed",
+        "label": "t6"
+      }
+    ],
+    "scope": "Keep five allocated elements, count 0\u20135, signed 32-bit data and a sum that fits. Change one element and predict sum/min/max. Extrema are absent for count zero. Example and main exercise only.",
+    "memory": [
+      {
+        "symbol": "array",
+        "label": "array",
+        "bytes": 40
+      },
+      {
+        "symbol": "count",
+        "label": "count",
+        "bytes": 8
+      }
+    ],
+    "drafts": [
+      "explore",
+      "exercise"
+    ]
+  },
+  "pointer-reversal": {
+    "outputs": [
+      {
+        "register": "t6",
+        "format": "unsigned",
+        "label": "t6"
+      }
+    ],
+    "scope": "Keep five allocated elements and count 0\u20135. Try count 4 and predict the array and guards. In the fault draft, repair the two right-hand SW stores for Pico as well as SD for RV64.",
+    "memory": [
+      {
+        "symbol": "guard_left",
+        "label": "guard_left",
+        "bytes": 8
+      },
+      {
+        "symbol": "array",
+        "label": "array",
+        "bytes": 40
+      },
+      {
+        "symbol": "guard_right",
+        "label": "guard_right",
+        "bytes": 8
+      }
+    ]
+  },
+  "record-layout": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "hex",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "unsigned",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "signed",
+        "label": "t4"
+      },
+      {
+        "register": "t5",
+        "format": "unsigned",
+        "label": "t5"
+      }
+    ],
+    "scope": "Keep three allocated 16-byte records, index 0\u20132, and nonnegative totals fitting 32 bits before and after the update. Try another record index; only its low word should change.",
+    "memory": [
+      {
+        "symbol": "records",
+        "label": "records",
+        "bytes": 48
+      }
+    ]
+  },
+  "array-string-library": {
+    "outputs": [
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "unsigned",
+        "label": "s2"
+      },
+      {
+        "register": "s3",
+        "format": "unsigned",
+        "label": "s3"
+      }
+    ],
+    "scope": "Complete both TODO routines first. Keep the four allocated elements and four-byte buffers. For signed 32-bit elements and sums, use LW on Pico in the eight-byte slots; the reference shows the target branch.",
+    "memory": [
+      {
+        "symbol": "array",
+        "label": "array",
+        "bytes": 32
+      },
+      {
+        "symbol": "src",
+        "label": "src",
+        "bytes": 4
+      },
+      {
+        "symbol": "dst",
+        "label": "dst",
+        "bytes": 4
+      },
+      {
+        "symbol": "guard",
+        "label": "guard",
+        "bytes": 1
+      }
+    ],
+    "drafts": [
+      "explore",
+      "reference"
+    ]
+  },
+  "stack-frame": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      },
+      {
+        "register": "ra",
+        "format": "hex",
+        "label": "ra"
+      }
+    ],
+    "scope": "Pico saves a four-byte return address in the same 16-byte frame. Change the two inputs and predict t2; use browser stepping for the stack history."
+  },
+  "nested-call-repair": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      },
+      {
+        "register": "ra",
+        "format": "hex",
+        "label": "ra"
+      }
+    ],
+    "scope": "Repair both nops: SD ra,8(sp) for RV64 and SW ra,8(sp) for Pico. Run in the browser first; a broken return may hang the board. Other follow-up drafts are browser-only.",
+    "drafts": [
+      "explore",
+      "reference"
+    ],
+    "requireEdit": true
+  },
+  "stack-arguments-recursion": {
+    "outputs": [
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "unsigned",
+        "label": "s2"
+      },
+      {
+        "register": "s3",
+        "format": "signed",
+        "label": "s3"
+      }
+    ],
+    "scope": "Use factorial inputs 0\u201312 on Pico. Try 0 and compare the ninth-argument sum, factorial and final stack-pointer change. The browser shows individual frames."
+  },
+  "stats-library": {
+    "outputs": [
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "signed",
+        "label": "s2"
+      },
+      {
+        "register": "s3",
+        "format": "signed",
+        "label": "s3"
+      },
+      {
+        "register": "s4",
+        "format": "signed",
+        "label": "s4"
+      }
+    ],
+    "scope": "Complete the assembly routine first. Keep the allocated arrays/outputs and use signed 32-bit elements and sums. The reference stores both words of each eight-byte output slot. Compare results, guards and stack change.",
+    "memory": [
+      {
+        "symbol": "guard_left",
+        "label": "guard_left",
+        "bytes": 8
+      },
+      {
+        "symbol": "out1",
+        "label": "out1",
+        "bytes": 24
+      },
+      {
+        "symbol": "out2",
+        "label": "out2",
+        "bytes": 24
+      },
+      {
+        "symbol": "guard_right",
+        "label": "guard_right",
+        "bytes": 8
+      }
+    ],
+    "project": true
+  },
+  "directives-sections-symbols": {
+    "outputs": [
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      }
+    ],
+    "scope": "Pico assembles both current assembly files separately. Change input to a small signed value and predict s1 and scratch (32-bit result). Inspect browser objects separately.",
+    "memory": [
+      {
+        "symbol": "input",
+        "label": "input",
+        "bytes": 8
+      },
+      {
+        "symbol": "scratch",
+        "label": "scratch",
+        "bytes": 8
+      }
+    ],
+    "project": true
+  },
+  "object-unresolved-symbols": {
+    "outputs": [
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      }
+    ],
+    "scope": "Pico assembles each current assembly file, then links. Missing or local-only symbols must fail the build. Use signed 32-bit inputs and results.",
+    "memory": [
+      {
+        "symbol": "input",
+        "label": "input",
+        "bytes": 8
+      },
+      {
+        "symbol": "scratch",
+        "label": "scratch",
+        "bytes": 8
+      }
+    ],
+    "project": true
+  },
+  "pc-relative-relocations": {
+    "outputs": [
+      {
+        "register": "t0",
+        "format": "hex",
+        "label": "t0"
+      },
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      }
+    ],
+    "scope": "Pico links the actual AUIPC/ADDI pair at its own addresses. Change item to a signed 32-bit value; compare t0 and s1. Inspect the browser relocations separately.",
+    "project": true
+  },
+  "linker-relaxation": {
+    "outputs": [
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      }
+    ],
+    "scope": "Both assembly files and current relaxation choices are used. Try both linker settings; compare s1 and inspect the actual downloaded ELF32 separately. The browser instruction view is RV64.",
+    "project": true
+  },
+  "elf-headers-segments": {
+    "outputs": [
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      }
+    ],
+    "scope": "Both assembly files build to the actual board ELF32 and UF2. Pico reports s1 and input, not scratch or zero-fill. For a changed scratch offset, update both target branches within the allocated storage. Signed 32-bit inputs/results only.",
+    "memory": [
+      {
+        "symbol": "input",
+        "label": "input",
+        "bytes": 8
+      }
+    ],
+    "project": true
+  },
+  "read-immediate-offsets": {
+    "outputs": [
+      {
+        "register": "t1",
+        "format": "signed",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "hex",
+        "label": "low word"
+      },
+      {
+        "register": "a3",
+        "format": "hex",
+        "label": "high word"
+      }
+    ],
+    "memory": [
+      {
+        "symbol": "words",
+        "label": "words",
+        "bytes": 32
+      }
+    ],
+    "scope": "Pico copies eight bytes with two aligned word loads and stores. Decode LD/SD in the browser; the Pico result shows the same byte-offset effect, not the same instruction encoding. Example only.",
+    "drafts": [
+      "explore"
+    ]
   }
 }

@@ -1,4 +1,5 @@
 .option norvc
+# RV64 inside .ifndef LAB_PICO2; RV32 after .else.
 .data
 .balign 8
 records:
@@ -23,9 +24,17 @@ _start:
     add t2,t0,t2
     lbu t3,0(t2)
     lw t4,4(t2)
+.ifndef LAB_PICO2
     ld t5,8(t2)
+.else
+    lw t5,8(t2)
+.endif
     addi t5,t5,10
+.ifndef LAB_PICO2
     sd t5,8(t2)
+.else
+    sw t5,8(t2)
+.endif
 inspect_result:
     li a0,0
     li a7,2

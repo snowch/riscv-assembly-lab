@@ -1,4 +1,5 @@
 .option norvc
+# The Pico 2 build sets LAB_PICO2; .ifndef selects RV64.
 .text
 .globl _start
 _start:
@@ -8,7 +9,9 @@ _start:
     mulh t3,t0,t1
     mulh t4,t0,t1
     mulhsu t5,t0,t1
+.ifndef LAB_PICO2
     mul t6,t0,t1
+.endif
 inspect_result:
     addi a0,x0,0
     addi a7,x0,2

@@ -2307,6 +2307,8 @@ export function createWorkbench(
     snapshot() {
       return {
         curriculum,
+        draft: activity,
+        project: isProjectReference() ? projectSnapshot() : undefined,
         source: source.value,
         pins: [...debuggerPanel.pins],
         lesson,

@@ -123,7 +123,7 @@ inspect_result:
  <p id="fetch-unavailable"></p><details><summary>Actual register readings at this pause</summary><p class="fetch-last" id="fetch-last"></p><p id="fetch-registers"></p></details>
  </div></section></div>
  </section>
-
+ <details class="explanation"><summary>Pico 2 availability</summary><p>The illustrative single-cycle datapath is not the physical Hazard3 implementation; compare a transferable ADD/load/branch result, not model timing.</p><p><a href="../../pico2/lesson-firmware.html">Pico 2 lesson coverage</a></p></details>
  <details class="explanation" id="bit-view"><summary>Inspect the register bits</summary><div class="bit-controls"><label>Register <select id="bit-register"></select></label><button id="bits-high">High bits</button><button id="bits-low">Low bits</button></div><p id="bit-reading"></p><div id="bits-scroller" tabindex="0" aria-label="Register bits, highest on the left"><div id="bits"></div></div></details>
 
 <section class="reference-followup" aria-label="Explore the program"><h2>Explore the program</h2><p>Step ADD. The actual result is t3 = 12; the next PC is P + 4. Step LD. The actual result is t4 = 12; compare this with the linked initial word at A + 8. Step BEQ. The two values are equal, so the next PC is P + 20 rather than P + 12. No integer register is written by BEQ. Step the selected assignment to observe t5 = 1.</p></section>

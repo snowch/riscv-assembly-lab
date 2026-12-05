@@ -1,5 +1,6 @@
 // Copyright © 2026 Christopher Snow
 import { sharedPicoSource, picoTargetSupport } from "./shared-source.js";
+import { picoProjectSource } from "./project-source.js";
 
 // Both targets use the single current workbench source. Never maintain a second
 // draft, or silently select an unrelated board example.
@@ -7,9 +8,14 @@ const group = document.getElementById("pico-companion");
 if (group) {
   const id = group.dataset.companion;
   const outputs = JSON.parse(group.dataset.outputs);
+  const drafts = JSON.parse(group.dataset.drafts || "null");
+  const isProject = group.dataset.project === "true";
   const memory = JSON.parse(group.dataset.memory);
   const build = document.getElementById("pico-companion-build");
   const download = document.getElementById("pico-companion-download");
+  const elfDownload = document.getElementById("pico-companion-elf");
+  const targetDetails = document.querySelector(".pico-target-details");
+  const unavailable = document.getElementById("pico-draft-unavailable");
   const feedback = document.getElementById("pico-companion-feedback");
   const status = document.getElementById("pico-companion-status");
   const diagnostics = document.getElementById("pico-companion-diagnostics");
@@ -24,18 +30,31 @@ if (group) {
       supportCode.textContent = prefix + "\n# The current editor source is inserted here, unchanged.\n" + suffix + "\n";
     }
   });
-  let worker, timer, url, captured;
+  let worker, timer, url, elfUrl, captured;
   function snapshot() {
     const value = window.riscvWorkbench?.snapshot();
     if (!value?.curriculum || value.lesson.id !== id ||
         value.lesson.language !== "asm" || value.lesson.kind !== "program") return null;
-    return value.source;
+    if (drafts && !drafts.includes(value.draft)) return null;
+    if (isProject) {
+      if (!value.project) return null;
+      const authored = value.lesson.projectDrafts?.[value.draft];
+      const scriptsUnchanged = value.project.files.filter(f=>f.name.endsWith(".ld"))
+        .every(f=>authored?.files.some(a=>a.name===f.name && a.source===f.source));
+      const scriptUnchanged = scriptsUnchanged &&
+        value.project.buildOptions?.linkerScript === authored?.buildOptions?.linkerScript;
+      return {key:JSON.stringify(value.project), project:value.project, scriptUnchanged};
+    }
+    return {key:value.source, source:value.source, unchangedBroken:group.dataset.requireEdit==="true" && value.draft==="explore" && (value.source===value.lesson.starter || value.source.includes(".else\n    nop\n.endif"))};
   }
   function clearDownload() {
     if (url) URL.revokeObjectURL(url);
     url = undefined;
     download.hidden = true;
     download.removeAttribute("href");
+    if(elfUrl) URL.revokeObjectURL(elfUrl);
+    elfUrl=undefined;
+    if(elfDownload){elfDownload.hidden=true;elfDownload.removeAttribute("href");}
     guide.hidden = true;
   }
   function stop() {
@@ -48,6 +67,7 @@ if (group) {
     clearDownload();
     status.textContent = "Pico 2 build failed.";
     diagnostics.textContent = message;
+    if (/unrecognized opcode|illegal operands/i.test(message) && group.dataset.scope) diagnostics.textContent += "\nOlder saved drafts may lack current target branches. Keep your edits and compare with the current starter.";
     diagnostics.hidden = false;
     feedback.hidden = false;
     build.disabled = snapshot() === null;
@@ -55,7 +75,10 @@ if (group) {
   function refresh() {
     const source = snapshot();
     group.hidden = source === null;
-    if (source === null || (captured !== undefined && captured !== source)) {
+    targetDetails.hidden = source === null;
+    const view=window.riscvWorkbench?.snapshot();
+    unavailable.hidden=!(view?.curriculum && view.lesson.id===id && drafts && !drafts.includes(view.draft));
+    if (source === null || (captured !== undefined && captured !== source.key)) {
       stop();
       clearDownload();
       captured = undefined;
@@ -67,20 +90,24 @@ if (group) {
   }
   window.addEventListener("riscv-workbench-ready", refresh);
   window.addEventListener("riscv-workbench-source-changed", refresh);
-  download.addEventListener("click", event => {
-    if (captured === undefined || snapshot() !== captured) {
+  const guardDownload = event => {
+    if (captured === undefined || snapshot()?.key !== captured) {
       event.preventDefault();
       refresh();
     }
-  });
+  };
+  download.addEventListener("click", guardDownload);
+  elfDownload?.addEventListener("click",guardDownload);
   build.addEventListener("click", () => {
     const source = snapshot();
     if (source === null) return;
-    if (!source.trim()) return fail("Enter code in the lesson editor first.");
+    if (source.unchangedBroken) return fail("Repair both target branches of the broken return first, then verify your program in the browser.");
+    if (source.project && !source.scriptUnchanged) return fail("Pico 2 uses its supplied board linker script, not the edited browser linker script. Restore the browser script before building for Pico 2.");
+    if (!source.project && !source.source.trim()) return fail("Enter code in the lesson editor first.");
     stop();
     clearDownload();
     diagnostics.hidden = true;
-    captured = source;
+    captured = source.key;
     feedback.hidden = false;
     build.disabled = true;
     status.textContent = "Building current code for Pico 2…";
@@ -89,12 +116,16 @@ if (group) {
       worker = active;
       timer = setTimeout(() => fail("The firmware build timed out."), 30000);
       active.onmessage = ({data}) => {
-        if (worker !== active || snapshot() !== captured) { refresh(); return; }
+        if (worker !== active || snapshot()?.key !== captured) { refresh(); return; }
         if (data.error) return fail(data.error);
         stop();
         url = URL.createObjectURL(new Blob([data.firmware],{type:"application/octet-stream"}));
         download.href = url;
         download.hidden = false;
+        if(elfDownload && data.elf){
+          elfUrl=URL.createObjectURL(new Blob([data.elf],{type:"application/octet-stream"}));
+          elfDownload.href=elfUrl;elfDownload.hidden=false;
+        }
         guide.hidden = false;
         diagnostics.textContent = data.diagnostics;
         diagnostics.hidden = !data.diagnostics;
@@ -108,13 +139,13 @@ if (group) {
           : registers.length
           ? `Firmware ready. USB serial shows the final value${registers.length===1?"":"s"} of ${list}.`
           : "Firmware ready. Program output appears over USB serial.";
-        if (group.dataset.scope) status.textContent += " " + group.dataset.scope;
+
         build.disabled = false;
       };
       active.onerror = event => {
         if (worker === active) fail(event.message || "Could not start the firmware builder.");
       };
-      active.postMessage({source:sharedPicoSource(captured, outputs, memory),filename:id+"-pico2.s"});
+      active.postMessage(source.project ? picoProjectSource(source.project,outputs,memory) : {source:sharedPicoSource(source.source, outputs, memory),filename:id+"-pico2.s"});
     } catch(error) { fail(error.message); }
   });
   window.addEventListener("pagehide", () => { stop(); clearDownload(); });

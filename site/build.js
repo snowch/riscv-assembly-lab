@@ -22,7 +22,7 @@ export async function buildProgram(
   const assemblerArgs = [
     pico2 ? "-march=rv32imac" : explicitBareMetal ? "-march=rv64ima_zicsr_zifencei" : "-march=rv64gc",
     pico2 ? "-mabi=ilp32" : explicitBareMetal ? "-mabi=lp64" : "-mabi=lp64d",
-    "-mno-relax", ...(assets.debug ? ["-g"] : []), filename, "-o", "hello.o",
+    pico2 && assets.assemblerRelax ? "-mrelax" : "-mno-relax", ...(assets.debug ? ["-g"] : []), filename, "-o", "hello.o",
   ];
   const linkerFilename = explicitBareMetal ? "lab.ld" : "user.ld";
   let diagnostics = "";
@@ -47,10 +47,34 @@ export async function buildProgram(
   linker.FS.writeFile("hello.o", object);
   linker.FS.writeFile(linkerFilename, assets.script);
   const objects = Object.entries(assets.objects ?? {});
+  // Pico assembly projects are real, independently assembled input objects.
+  // No files are concatenated, and a failed input never yields a UF2.
+  if (pico2 && assets.asmSources !== undefined) {
+    if (!Array.isArray(assets.asmSources) || assets.asmSources.length > 8)
+      throw new Error("At most eight additional Pico 2 assembly files are supported.");
+    const names = new Set([filename]);
+    for (const [i, file] of assets.asmSources.entries()) {
+      if (!/^[a-zA-Z0-9_-]+\.s$/.test(file.name) || names.has(file.name) ||
+          typeof file.source !== "string" || !file.source.trim() ||
+          new TextEncoder().encode(file.source).length > MAX_SOURCE_BYTES)
+        throw new Error("Invalid Pico 2 assembly input: " + file.name);
+      names.add(file.name);
+      const output = "pico-input-" + i + ".o";
+      const instance = await factories.as({ ...options, wasmBinary: assets.as });
+      instance.FS.writeFile(file.name, file.source);
+      try {
+        if (instance.callMain([...assemblerArgs.slice(0, -3), file.name, "-o", output]))
+          throw new Error("Assembly failed.");
+      } catch (error) {
+        throw new Error(file.name + ": " + (diagnostics.trim() || String(error)));
+      }
+      objects.push([output, instance.FS.readFile(output).slice()]);
+    }
+  }
   for (const [name, bytes] of objects) linker.FS.writeFile(name, bytes);
   const linkerArgs = [
     ...(pico2
-      ? ["-melf32lriscv", "--gc-sections", "-z", "max-page-size=4096", "--no-warn-rwx-segments", "--require-defined=main"]
+      ? ["-melf32lriscv", "--gc-sections", "-z", "max-page-size=4096", "--no-warn-rwx-segments", "--require-defined=main", ...(assets.linkerRelax === false ? ["--no-relax"] : [])]
       : ["--no-relax", "--require-defined=_start"]),
     "-T", linkerFilename, "hello.o", ...objects.map(([name]) => name), "-o", "hello.elf",
   ];

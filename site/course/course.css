@@ -1099,6 +1099,7 @@ input:not([type="checkbox"]) {
 /* A second build target, not a second editor. */
 .pico-shared-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-block: .6rem .35rem; }
 .pico-shared-actions[hidden], .pico-shared-actions [hidden] { display: none !important; }
+.pico-shared-actions .pico-scope { flex-basis: 100%; font-size: .85rem; }
 .pico-shared-actions a { padding: .45rem .7rem; font-weight: 600; }
 .pico-shared-feedback { min-width: 0; width: 100%; }
 .pico-shared-feedback p { margin: .2rem 0; }

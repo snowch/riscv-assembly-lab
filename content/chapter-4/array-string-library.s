@@ -1,4 +1,5 @@
 .option norvc
+# RV64 inside .ifndef LAB_PICO2; RV32 after .else.
 .data
 .balign 8
 array: .dword 4,-1,8,0

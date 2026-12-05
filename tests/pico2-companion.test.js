@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 import { buildProgram } from "../site/build.js";
 import { pico2Uf2 } from "../site/pico2/uf2.js";
 import { sharedPicoSource, picoTargetSupport } from "../site/pico2/shared-source.js";
+import { picoProjectSource } from "../site/pico2/project-source.js";
 import { tool } from "../tools/node-toolchain.js";
 
 const root = new URL("../site/", import.meta.url), read = path => readFile(new URL(path, root));
@@ -18,6 +19,10 @@ const firmwareAssets = {
 };
 const factories = { as: await tool("as"), ld: await tool("ld") };
 const build = (id, source, outputs, memory) => buildProgram(sharedPicoSource(source, outputs, memory), firmwareAssets, factories, id + "-pico2.s");
+const buildProject = (project, outputs, memory) => {
+  const {filename,source,...options}=picoProjectSource(project,outputs,memory);
+  return buildProgram(source,{...firmwareAssets,...options},factories,filename);
+};
 function verify(elf) {
   assert.equal(elf[4], 1, "ELF32");
   const bytes = pico2Uf2(elf);
@@ -31,7 +36,7 @@ function dataFrom(html) {
   return JSON.parse(html.match(/id="lesson-data">([\s\S]*?)<\/script>/)[1]);
 }
 test("each enabled Pico target compiles the actual single editor source unchanged", async () => {
-  for (const [id, {outputs,memory}] of Object.entries(companions)) {
+  for (const [id, {outputs,memory,project,drafts}] of Object.entries(companions)) {
     assert.ok(catalogue.some(x=>x.id===id),id);
     const html = (await read("lessons/" + id + "/index.html")).toString();
     assert.ok(html.includes('data-companion="' + id + '"'), id);
@@ -39,12 +44,33 @@ test("each enabled Pico target compiles the actual single editor source unchange
     assert.ok(!html.includes('pico-companion-source'),id);
     const context=dataFrom(html);
     assert.equal(context.kind,"program",id);
+    if(project){
+      for(const [draft,files] of Object.entries(context.projectDrafts)){
+        if(drafts && !drafts.includes(draft))continue;
+        if(id==="object-unresolved-symbols"&&["missing","local","exercise"].includes(draft)){
+          await assert.rejects(buildProject(files,outputs,memory),/undefined reference|linking failed/i,id+":"+draft);continue;
+        }
+        if(id==="pc-relative-relocations"&&draft==="exercise"){
+          await assert.rejects(buildProject(files,outputs,memory),/dangerous relocation|linking failed/i);continue;
+        }
+        const {elf,diagnostics}=await buildProject(files,outputs,memory);
+        assert.equal(verify(elf).length%512,0,id+":"+draft);
+        assert.doesNotMatch(diagnostics,/end of file not at end of a line/i,id+":"+draft);
+      }
+      continue;
+    }
     const source=id==="write-your-own-program" ? (await read("lessons/take-program-outside/sum.s")).toString() : context.starter;
     const {prefix,suffix}=picoTargetSupport(outputs,memory);
     assert.equal(sharedPicoSource(source,outputs,memory),prefix+source+"\n"+suffix+"\n");
     const {elf,diagnostics}=await build(id,source,outputs,memory);
     assert.doesNotMatch(diagnostics,/end of file not at end of a line/i,id);
     assert.equal(verify(elf).length%512,0,id);
+    if(drafts || ["addresses-and-values","load-store-eight-bytes","pointer-reversal","record-layout","stack-arguments-recursion"].includes(id)){
+      for(const [draft,entry] of Object.entries(context.chapterDrafts??{})){
+        if(drafts && !drafts.includes(draft))continue;
+        verify((await build(id,entry.starter,outputs,memory)).elf);
+      }
+    }
   }
 });
 test("single message edit is included in linked Pico firmware; invalid code fails", async () => {
@@ -104,5 +130,30 @@ test("bounded strings captures only its named byte ranges at exit, with the same
   for (const m of memory) assert.ok(flash.includes(Buffer.from(m.label+": \0")),m.label);
   assert.ok(flash.includes(Buffer.from([65,66,0,81,82,83,84,85])));
   await assert.rejects(build(id,edited.replaceAll("guard","other_guard"),outputs,memory),/undefined reference|link failed/i);
-  assert.throws(()=>picoTargetSupport(outputs,[{symbol:"guard",label:"guard",bytes:33}]),/Invalid Pico 2 memory/);
+  assert.throws(()=>picoTargetSupport(outputs,[{symbol:"guard",label:"guard",bytes:65}]),/Invalid Pico 2 memory/);
+});
+
+
+test("Pico project builds assemble separate current files, including edits outside the active file", async () => {
+  const entry=companions["linker-relaxation"];
+  const data=dataFrom((await read("lessons/linker-relaxation/index.html")).toString());
+  const project=structuredClone(data.projectDrafts.explore);
+  const original=await buildProject(project,entry.outputs,entry.memory);
+  const helper=project.files.find(f=>f.name==="increment.s");
+  helper.source=helper.source.replace("addi a0,a0,1","addi a0,a0,9");
+  const changed=await buildProject(project,entry.outputs,entry.memory);
+  assert.notDeepEqual(original.elf,changed.elf);
+  verify(changed.elf);
+  helper.source=helper.source.replaceAll("increment","renamed");
+  await assert.rejects(buildProject(project,entry.outputs,entry.memory),/undefined reference|linking failed/i);
+});
+
+test("mutable-memory reports execute the editor once and repeat only the captured report",()=>{
+  const {outputs,memory}=companions["pointer-reversal"];
+  const {prefix,suffix}=picoTargetSupport(outputs,memory);
+  assert.match(prefix,/\.equ LAB_PICO2, 1/);
+  const main=suffix.slice(suffix.indexOf("main:"),suffix.indexOf(".size main"));
+  assert.match(main,/call pico_lesson[\s\S]*\.Lpico_repeat:/);
+  assert.equal((main.match(/call pico_lesson/g)||[]).length,1);
+  assert.doesNotMatch(main.slice(main.indexOf(".Lpico_repeat:")),/call pico_lesson/);
 });

@@ -1,5 +1,6 @@
 // Copyright © 2026 Christopher Snow
 import { hex, REGISTERS } from "./model.js";
+import { rv64ActiveSourceLines } from "./source-target-lines.js";
 import { boundedDataWindow } from "./named-data-window.js";
 import { renderLiveStepSummary } from "./live-step-summary.js";
 
@@ -25,7 +26,7 @@ export function decodeLoadStore(instruction) {
 // Source selection only locates a unique breakpoint line; semantic evidence
 // always comes from the actual linked instruction and real worker snapshots.
 export function loadStoreStartLine(source) {
-  const candidates = source.split("\n").flatMap((line,index) =>
+  const candidates = rv64ActiveSourceLines(source).flatMap((line,index) =>
     /^\s*l(?:d|w|wu|h|hu|b|bu)\s+[^#]+(?:#.*)?$/i.test(line) ? [index+1] : []);
   return candidates.length === 1 ? candidates[0] : null;
 }

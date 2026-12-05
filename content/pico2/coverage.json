@@ -14,88 +14,35 @@
     "next": "The model clock periods are not measured board cycles; use a separately qualified board experiment if useful.",
     "patterns": []
   },
-  "array-string-library": {
-    "mode": "planned",
-    "next": "Port both leaf routines and their bounded caller to the RV32 ABI with fresh array and string cases.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
-  "nested-call-repair": {
-    "mode": "planned",
-    "next": "Provide a safe RV32 repair draft with a bounded caller; do not flash an unbounded broken return path.",
-    "patterns": [
-      "register-report"
-    ]
-  },
-  "stack-arguments-recursion": {
-    "mode": "planned",
-    "next": "Port the ninth argument and bounded recursion with RV32 stack slots and verified stack restoration.",
-    "patterns": [
-      "register-report"
-    ]
-  },
   "c-assembly-interoperability": {
     "mode": "planned",
-    "next": "Needs a multi-object RV32 C/assembly build pipeline and ABI checks.",
+    "next": "Needs a multi-object RV32 C/assembly build pipeline and ABI checks. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
     "patterns": [
       "register-report"
     ]
   },
   "aggregate-layout-abi": {
     "mode": "planned",
-    "next": "Needs the actual RV32 compiler and aggregate ABI, not reused RV64 byte offsets.",
+    "next": "Needs the actual RV32 compiler and aggregate ABI, not reused RV64 byte offsets. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
     "patterns": [
       "memory-report"
     ]
-  },
-  "stats-library": {
-    "mode": "planned",
-    "next": "Needs separate RV32 caller and library objects, bounded outputs and guard cases.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
-  "directives-sections-symbols": {
-    "mode": "planned",
-    "next": "Build separate RV32 source objects and inspect symbol definitions before linking.",
-    "patterns": []
-  },
-  "object-unresolved-symbols": {
-    "mode": "planned",
-    "next": "Expose actual RV32 object diagnostics and a successful linked firmware.",
-    "patterns": []
-  },
-  "pc-relative-relocations": {
-    "mode": "planned",
-    "next": "Inspect actual RV32 object relocations and resolved flash addresses.",
-    "patterns": []
-  },
-  "linker-relaxation": {
-    "mode": "planned",
-    "next": "Provide the qualified board linker choices and compare emitted instructions and firmware.",
-    "patterns": []
-  },
-  "elf-headers-segments": {
-    "mode": "planned",
-    "next": "Inspect ELF32 headers and flash load addresses, then package the verified UF2.",
-    "patterns": []
   },
   "linker-scripts-placement": {
-    "mode": "planned",
-    "next": "Show the supported RP2350 flash/RAM linker map; preserve boot metadata.",
+    "mode": "target-limited",
+    "next": "The learner edits an xv6 linker script. The Pico SDK linker script must preserve flash boot metadata, startup and RAM ranges; needs a separate explicit board placement workflow.",
     "patterns": []
   },
   "mixed-project-repair": {
     "mode": "planned",
-    "next": "Needs a multi-object RV32 C/assembly build pipeline and independent repair cases.",
+    "next": "Needs a multi-object RV32 C/assembly build pipeline and independent repair cases. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
     "patterns": [
       "program-output"
     ]
   },
   "rebuild-exported-source": {
     "mode": "planned",
-    "next": "Export the exact board project, linker settings and build artifacts, then reimport.",
+    "next": "Export the exact board project, linker settings and build artifacts, then reimport. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
     "patterns": []
   },
   "data-hazards-forwarding": {
@@ -437,89 +384,15 @@
       "program-output"
     ]
   },
-  "carry-overflow": {
-    "mode": "planned",
-    "next": "Introduce a common word-width-aware source that can show carry and signed overflow on RV32 and RV64; the current starter uses an RV64-only literal.",
-    "patterns": [
-      "register-report"
-    ]
-  },
-  "multiply-halves": {
-    "mode": "planned",
-    "next": "Provide a common portable multiplication activity and explicitly identify each target\u2019s register width; do not translate RV64 W instructions.",
-    "patterns": [
-      "register-report"
-    ]
-  },
-  "divide-and-remainder": {
-    "mode": "planned",
-    "next": "The current program contains RV64 W division instructions; keep the RV32 equivalent in the same source only when the lesson can teach both widths.",
-    "patterns": [
-      "register-report"
-    ]
-  },
-  "read-immediate-offsets": {
-    "mode": "planned",
-    "next": "The current LD/SD instructions are RV64-only; design a portable word-width abstraction or distinct target activity without a separate editor.",
-    "patterns": [
-      "register-report"
-    ]
-  },
-  "addresses-and-values": {
-    "mode": "planned",
-    "next": "Replace RV64-specific data loads with a shared width-aware example and report the actual target address and values.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
-  "load-store-eight-bytes": {
-    "mode": "planned",
-    "next": "Pico requires two word loads/stores for eight bytes; adapt the lesson\u2019s same source to make the size difference explicit.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
   "memory-widths-and-endian": {
-    "mode": "planned",
-    "next": "Retain the common byte/halfword/word operations and explicitly scope the RV64 doubleword portion.",
-    "patterns": [
-      "memory-report"
-    ]
+    "mode": "target-limited",
+    "next": "The RV64 lesson compares LW/LWU and LD/SD. Pico has no distinct LWU or LD/SD; design a scoped word-width contrast rather than pretending all register observations transfer.",
+    "patterns": []
   },
   "alignment-and-target-behavior": {
-    "mode": "planned",
-    "next": "Design shared source that checks the correct alignment and bounds for each target.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
-  "array-indexing": {
-    "mode": "planned",
-    "next": "Adapt element widths and addressing within one portable shared array program.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
-  "pointer-reversal": {
-    "mode": "planned",
-    "next": "Adapt the shared bounded swap program to both word widths and requalify its guards.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
-  "record-layout": {
-    "mode": "planned",
-    "next": "Use a portable record layout with explicit offsets and qualify the same edited source on both targets.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
-  "stack-frame": {
-    "mode": "planned",
-    "next": "Use target-width-aware stack save slots in the same source and verify both ABI paths.",
-    "patterns": [
-      "register-report"
-    ]
+    "mode": "target-limited",
+    "next": "The deliberate misaligned doubleword cases and fault behavior are target-specific; qualify a safe bounded four-byte comparison on the board before offering firmware.",
+    "patterns": []
   },
   "sequential-strided-arrays": {
     "mode": "planned",
