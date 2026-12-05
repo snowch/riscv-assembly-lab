@@ -115,6 +115,14 @@ test("every visible lesson label has its canonical number exactly once",async()=
   for(const text of ["Your goal:","Understand the program in three parts","Before moving on","Build for Pico 2"])
     assert.ok(hello.includes(text),text);
   assert.ok(hello.includes('data-companion="hello-world"'));
+  // The first lesson must explain the same-source targets, not imply that
+  // the Pico firmware runs the browser's operating system.
+  assert.ok(hello.includes("Same source, two targets."));
+  assert.ok(hello.includes("Pico 2 does not run xv6"));
+  assert.ok(hello.includes("supplied board support code"));
+  assert.ok(hello.includes("writes to USB serial and repeats the program"));
+  assert.ok(hello.includes("The browser path from source to output."));
+  assert.ok(!hello.includes("the last three instructions ask xv6 to end the program"));
   assert.ok((await read("pico2/trip-archive.html")).includes('id="pico-build"'));
   assert.ok((await read("pico2/trip-archive.html")).includes('href="./trip_computer.uf2" download'));
   const uf2=await readFile(new URL("pico2/trip_computer.uf2",site));

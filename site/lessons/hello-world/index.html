@@ -107,9 +107,10 @@ _start:
       <h2 id="what-ran">Understand the program in three parts</h2>
       <ol>
         <li><strong>Data:</strong> <code>.ascii "Hello, RISC-V!\n"</code> stores the bytes of the message. This is the only line you need to edit today. The <code>\n</code> starts a new line in the output.</li>
-        <li><strong>Display:</strong> the instructions after <code>_start</code> prepare a request to xv6 to write those bytes. The first <code>ecall</code> makes the request.</li>
-        <li><strong>Finish:</strong> the last three instructions ask xv6 to end the program.</li>
+        <li><strong>Display:</strong> the instructions after <code>_start</code> prepare a request to write those bytes. The first <code>ecall</code> makes the request.</li>
+        <li><strong>Finish:</strong> the last three instructions request the end of this run.</li>
       </ol>
+      <p><strong>Same source, two targets.</strong> In the browser, xv6 (an operating system) handles these requests. Pico 2 does not run xv6: its build expands <code>ecall</code> into instructions that call the supplied board support code. That code writes to USB serial and repeats the program after it finishes. You can inspect that code under Pico 2 target details; you do not need to edit it.</p>
       <p>For now, recognise these three jobs; don't memorise the registers, system call numbers or assembler directives. The next lessons teach the instructions and program structure in smaller steps.</p>
       <h3>From your edit to the output</h3>
       <dl>
@@ -122,7 +123,7 @@ _start:
       <p>The assembler calculates <code>message_length</code> from the message data, so it updates when the message changes. Keep the rest of the program unchanged.</p>
     </section>
     <figure class="execution-path">
-      <figcaption>A conceptual path from source to output. The arrows show the order of the steps.</figcaption>
+      <figcaption>The browser path from source to output. The arrows show the order of the steps.</figcaption>
       <ol role="list">
         <li><span>Source text</span><svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
         <li><span>Assembler and linker</span><svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
@@ -141,7 +142,7 @@ _start:
       <ul>
         <li>Run the starter and identify its output.</li>
         <li>Choose a new message of your own. Predict the output, edit the <code>.ascii</code> line and run again. Explain why you did not need to change the other lines.</li>
-        <li>Explain in your own words that assembly is readable source, the build creates machine instructions and data, and the program asks an operating system to display the message.</li>
+        <li>Explain in your own words that assembly is readable source, the build creates machine instructions and data, and the same source can request output on either target.</li>
       </ul>
       <p>That is enough for today. You are not expected to write this program from memory. The next lesson follows individual instructions inside the processor.</p>
     </section>
