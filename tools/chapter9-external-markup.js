@@ -74,25 +74,26 @@ b: .word 0,-2,-4,-6,-8,-10,-12,-14,-16,-18,-20,-22,-24,-26,-28,-30,-32</pre>
  <p>For the n=2 modulo boundary case, retain the original eleven-word input and output allocations; replace the first two a values by 2147483647 and -1, the first two b values by 1 and 1, and set both counts to 2. Expect -2147483648 (raw 0x80000000) and 0 in both outputs followed by nine zeros; both original guards stay unchanged.</p>
  </div>`;
 }
-export function externalLessonMarkup(lesson, observations){
+export function externalLessonMarkup(lesson, observations, pico={}){
  const rows=recordsFor(lesson,observations.records);
  const source=lesson.externalDrafts.explore.source;
  const evidence=lesson.unit==="9.5"?safe95Records(observations):recorded(lesson,rows);
  const model=lesson.unit==="9.3"?`${vectorLengthModelMarkup()}<details class="explanation"><summary>Scoped ELEN64 configuration proof</summary><p>Configured ELEN64 supports a legal e64,m1 setting in the recorded external profiles (actual vtype 0xd8). This does not establish broad e64 operation support.</p></details>`:"";
  const adjacent=["9.3","9.5"].includes(lesson.unit);
  const drafts=Object.entries(lesson.externalDrafts).map(([key,d])=>`<option value="${e(key)}"${key===lesson.externalReferenceAttempt?' disabled':''}>${e(d.title)}</option>`).join("");
- return `<section class="reference-first-action external-target"><strong>External Linux RV64 only.</strong> Edit and download; use local QEMU. There is no browser Run for this extension.</section>
+ return `<section class="reference-first-action external-target"><strong>${pico.buttons?"External Linux RV64 execution; Pico 2 firmware build.":"External Linux RV64 only."}</strong> Edit and download; use local QEMU. There is no browser Run for this extension.</section>
  <section class="external-workbench" aria-labelledby="external-source-title">
- <div class="external-editor-header"><h2 id="external-source-title">Complete Linux source</h2><label${Object.keys(lesson.externalDrafts).length===1?" hidden":""}>Activity <select id="external-draft">${drafts}</select></label></div>
+ <div class="external-editor-header"><h2 id="external-source-title">${pico.buttons?"Complete shared assembly source":"Complete Linux source"}</h2><label${Object.keys(lesson.externalDrafts).length===1?" hidden":""}>Activity <select id="external-draft">${drafts}</select></label></div>
  ${lesson.externalReferenceAttempt?'<p id="external-reference-note">The deliberate reference becomes available after you edit your own attempt. An edit is not a correctness check.</p>':""}
  <p id="external-task" class="external-task"></p><div class="external-source-frame"><textarea id="external-source" spellcheck="false" aria-label="Complete external Linux assembly source" wrap="off">${e(source)}</textarea></div>
  <div class="external-actions"><button type="button" id="external-download" class="primary">Download current source</button><button type="button" id="external-restore">Restore starter</button><button type="button" id="external-import">Import source</button><input id="external-file" type="file" accept=".s,.asm,text/plain" hidden></div>
+ ${pico.buttons??""}${pico.feedback??""}${pico.resources??""}
  <p id="external-save" role="status">Source is editable; use Download for the current file.</p>
  </section>
  ${adjacent?evidence+model:""}
  <section class="external-command-region" aria-labelledby="external-command-heading"><h2 id="external-command-heading">Build and observe externally</h2>
  <p>Tested: ${e(observations.gnu)}, ${e(observations.qemu)}, ${e(observations.gdb)}. Use an RV64-capable GNU GDB (the tested executable accepts <code>riscv:rv64</code>; use the name installed on your machine). These commands require local tools, not this browser.</p>
- <h3>Terminal one — build and start the local process</h3><p>Save the downloaded file as <code>lesson.s</code>. The complete source uses Linux exit 93; it is not an xv6 source or hidden wrapper.</p>
+ <h3>Terminal one — build and start the local process</h3><p>Save the downloaded file as <code>lesson.s</code>. The RV64 path uses Linux exit 93; it is not an xv6 source or hidden wrapper. ${pico.buttons?"The supplied Pico build uses the visible exit branch and board support. Previously recorded results refer to the earlier RV64 source, not current edits or Pico.":""}</p>
  <pre id="external-build-command" tabindex="0"></pre><p>Use a private temporary Unix socket for your own local QEMU process. Keep this terminal open; copy its printed socket path to the next terminal. Rebuild and use a fresh socket after each edit.</p>
  <h3>Terminal two — read the actual named result</h3><pre id="external-debug-command" tabindex="0"></pre>${lesson.unit==="9.5"?'<p>For strip-mining and safe repair use the linked <code>advance</code> breakpoint. For preservation read actual vl/vtype at the configured source steps, then named out and guard at inspect_result. Use only the specified allocated buffers and profiles.</p>':""}
  ${["9.5","9.6"].includes(lesson.unit)?'<p>For an explicitly extended valid array, adjust the named GDB word count to the actual allocated array length; never read past that named buffer.</p>':""}

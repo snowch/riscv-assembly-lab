@@ -104,11 +104,13 @@
     "module": "chapter-1",
     "moduleTitle": "Chapter 1 — Meet the machine",
     "unit": "1.8",
-    "mode": "planned",
-    "next": "Enable a shared-source Pico target in the independent Playground so the imported editor source is built, not a separate example.",
+    "mode": "browser-build",
     "patterns": [
-      "program-output"
-    ]
+      "register-report"
+    ],
+    "standalone": true,
+    "observation": "USB serial: t2",
+    "next": "Complete assembly program in Playground: fixed t2 report for the sum exercise. Use signed 32-bit inputs and result. Other registers are not reported automatically."
   },
   {
     "id": "read-bits",
@@ -177,9 +179,15 @@
     "module": "chapter-2",
     "moduleTitle": "Chapter 2 — Integer assembly",
     "unit": "2.5",
-    "mode": "target-limited",
-    "next": "RV64 W instructions and 64-bit sign-extension do not exist on RV32; design a width-comparison exercise instead.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "drafts": [
+      "explore"
+    ],
+    "observation": "USB serial: t3",
+    "next": "Compare the common ADD, not RV64 W instructions (skipped on Pico). Try 0x7fffffff+1: Pico wraps at 32 bits; browser ADD keeps 64 bits. Example only."
   },
   {
     "id": "change-selected-bits",
@@ -410,9 +418,16 @@
     "module": "chapter-3",
     "moduleTitle": "Chapter 3 — Instruction encoding and processor",
     "unit": "3.7",
-    "mode": "target-limited",
-    "next": "The illustrative single-cycle datapath is not the physical Hazard3 implementation; compare a transferable ADD/load/branch result, not model timing.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "drafts": [
+      "explore",
+      "exercise"
+    ],
+    "observation": "USB serial: t3, t4, t5",
+    "next": "Compare actual final ADD/LW/branch values only. The teaching datapath and model clock periods are not Hazard3 observations. Signed 32-bit inputs/results; same eight-byte slots."
   },
   {
     "id": "multi-cycle-execution",
@@ -421,9 +436,16 @@
     "module": "chapter-3",
     "moduleTitle": "Chapter 3 — Instruction encoding and processor",
     "unit": "3.8",
-    "mode": "target-limited",
-    "next": "The model clock periods are not measured board cycles; use a separately qualified board experiment if useful.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "drafts": [
+      "explore",
+      "exercise"
+    ],
+    "observation": "USB serial: t3, t4, t5",
+    "next": "Compare actual final ADD/LW/branch values only. The teaching datapath and model clock periods are not Hazard3 observations. Signed 32-bit inputs/results; same eight-byte slots."
   },
   {
     "id": "independent-loop-decode",
@@ -479,9 +501,16 @@
     "module": "chapter-4",
     "moduleTitle": "Chapter 4 — Memory",
     "unit": "4.3",
-    "mode": "target-limited",
-    "next": "The RV64 lesson compares LW/LWU and LD/SD. Pico has no distinct LWU or LD/SD; design a scoped word-width contrast rather than pretending all register observations transfer.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report",
+      "memory-report"
+    ],
+    "drafts": [
+      "explore"
+    ],
+    "observation": "USB serial: t1, t2, t3, t4; hex bytes at block (8 bytes), scratch (8 bytes), whole (8 bytes), guard (8 bytes)",
+    "next": "Example only. Edit STORE_VALUE for both builds; Pico uses two SW instructions to copy all eight bytes. Compare narrow loads and final bytes, not LD/LWU/SD or single-step stores."
   },
   {
     "id": "alignment-and-target-behavior",
@@ -490,9 +519,15 @@
     "module": "chapter-4",
     "moduleTitle": "Chapter 4 — Memory",
     "unit": "4.4",
-    "mode": "target-limited",
-    "next": "The deliberate misaligned doubleword cases and fault behavior are target-specific; qualify a safe bounded four-byte comparison on the board before offering firmware.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "drafts": [
+      "explore"
+    ],
+    "observation": "USB serial: t3, t2, t6",
+    "next": "Example only. Pico checks four-byte alignment and bounds before LW; t6=1 means load performed. Try offsets 0,4,8,20,1,24. Rejected cases do not execute a misaligned or out-of-range access; no board fault test."
   },
   {
     "id": "array-indexing",
@@ -956,11 +991,12 @@
     "module": "chapter-8",
     "moduleTitle": "Chapter 8 — Floating-point arithmetic",
     "unit": "8.1",
-    "mode": "planned",
-    "next": "This is a browser representation model, not an assembly editor. A shared integer-field activity is planned.",
+    "mode": "browser-build",
     "patterns": [
       "register-report"
-    ]
+    ],
+    "observation": "USB serial: t1, t2, t3",
+    "next": "Integer bit-field extraction only. Edit the raw 8-digit hex literal, compare sign, exponent and fraction with the model. No floating-point instructions/registers on Pico."
   },
   {
     "id": "precision-binary64-rounding",
@@ -1013,11 +1049,15 @@
     "module": "chapter-8",
     "moduleTitle": "Chapter 8 — Floating-point arithmetic",
     "unit": "8.6",
-    "mode": "planned",
-    "next": "A software or fixed-point comparison with independently checked bounds is planned; native F/D instructions are not available on Pico 2.",
+    "mode": "browser-build",
     "patterns": [
       "register-report"
-    ]
+    ],
+    "drafts": [
+      "fixed"
+    ],
+    "observation": "USB serial: t1, t2, a1, a2",
+    "next": "Fixed-point draft only. Inputs represent raw / 16; raw values -1024..1024. Compare quantization after sum vs product first and integer remainders. No native floating-point or flags on Pico."
   },
   {
     "id": "compressed-mixed-width",
@@ -1040,11 +1080,16 @@
     "module": "chapter-9",
     "moduleTitle": "Chapter 9 — ISA extensions",
     "unit": "9.2",
-    "mode": "planned",
-    "next": "The current external tool workflow does not yet share the normal browser editor; qualify a common RV32/RV64 scalar source.",
+    "mode": "browser-build",
     "patterns": [
       "register-report"
-    ]
+    ],
+    "drafts": [
+      "explore"
+    ],
+    "external": true,
+    "observation": "USB serial: s0, s1, s2, s3",
+    "next": "Native Zbb draft only. Edit the RV32 input branch; CLZ/CTZ of zero return 32, rotate uses the low five count bits. External Linux uses RV64 and exit 93; Pico uses exit 2."
   },
   {
     "id": "vector-length",
@@ -1086,12 +1131,18 @@
     "module": "chapter-9",
     "moduleTitle": "Chapter 9 — ISA extensions",
     "unit": "9.6",
-    "mode": "planned",
-    "next": "Port the scalar reference to RV32 and clearly exclude native vector execution.",
+    "mode": "browser-build",
     "patterns": [
       "register-report",
       "memory-report"
-    ]
+    ],
+    "drafts": [
+      "explore",
+      "reference"
+    ],
+    "external": true,
+    "observation": "USB serial: a3; hex bytes at scalar_out (44 bytes), guard_scalar (4 bytes)",
+    "next": "Pico runs only the scalar loop: keep 11 allocated words, count 0–11, compare a3 and the scalar bytes/guard. Vector execution, 17-word cases and repair evidence are external RV64 only."
   },
   {
     "id": "two-harts-shared-word",
@@ -1204,15 +1255,16 @@
   {
     "id": "privilege-csr",
     "title": "11.1 — Privilege levels and CSRs",
-    "summary": "The actual user arithmetic is an ordinary instruction, not a CSR or privilege reading.",
+    "summary": "The browser user arithmetic is an ordinary instruction, not a CSR or privilege reading. Pico additionally reads its read-only machine hart ID into t3; this is not a privilege transition or fault test.",
     "module": "chapter-11",
     "moduleTitle": "Chapter 11 — Operating systems",
     "unit": "11.1",
-    "mode": "planned",
-    "next": "Teach the actual board’s machine-mode CSRs and accessible privilege features, not the xv6 kernel setup.",
+    "mode": "browser-build",
     "patterns": [
       "register-report"
-    ]
+    ],
+    "observation": "USB serial: t2, t3",
+    "next": "Compare t2 arithmetic and the read-only mhartid in t3 on Pico (expected core 0). This is a machine-mode board read, not browser privilege testing or a physical observation."
   },
   {
     "id": "elf-load-stack",
@@ -1638,11 +1690,22 @@
     "module": "chapter-14",
     "moduleTitle": "Chapter 14 — Mastery assessments",
     "unit": "14.6",
-    "mode": "planned",
-    "next": "Port stats to the board’s RV32 ABI and serial output; preserve bounded test and guard results.",
+    "mode": "browser-build",
     "patterns": [
-      "memory-report",
-      "program-output"
-    ]
+      "register-report",
+      "memory-report"
+    ],
+    "drafts": [
+      "reference",
+      "ref-empty",
+      "ref-one",
+      "ref-negative",
+      "ref-positive",
+      "ref-zeros",
+      "ref-alternating",
+      "ref-64-ones"
+    ],
+    "observation": "USB serial: s0, s1, s2; hex bytes at before (8 bytes), after (8 bytes), out_before (40 bytes)",
+    "next": "Signed32 reference drafts only; same eight-byte slots and guards. Pico uses SDK stack and USB output, not virt UART or raw boot. Keep every input and mathematical sum within signed 32 bits. Browser RV64 extrema/wrap and fixed linker are separate."
   }
 ]

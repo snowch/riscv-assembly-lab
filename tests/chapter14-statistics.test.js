@@ -207,7 +207,7 @@ test("14.6 eleven complete visible ports build with pinned bare-metal GNU flags 
     // the exact RV64-active routine, rather than the inactive board branch.
     const routine = text => rv64ActiveSourceLines(text.split("stats:\n")[1].split("putc:\n")[0]).filter(line=>line!=="").join("\n");
     assert.equal(routine(source),routine(original));
-    assert.doesNotMatch(source,/\becall\b/);
+    assert.doesNotMatch(rv64ActiveSourceLines(source).join("\n"),/\becall\b/);
     assert.doesNotMatch(source,/RVLAB_STATE|__COURSE_(?:DONE|STATE)__|\.include|\.incbin/);
     const bytes = await assemblePort(source,script);
     const elf = readElf(bytes);

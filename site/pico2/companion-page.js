@@ -7,6 +7,8 @@ import { picoProjectSource } from "./project-source.js";
 const group = document.getElementById("pico-companion");
 if (group) {
   const id = group.dataset.companion;
+  const mode = group.dataset.mode || "lesson";
+  const current = () => mode==="external" ? window.riscvExternalEditor?.snapshot() : window.riscvWorkbench?.snapshot();
   const outputs = JSON.parse(group.dataset.outputs);
   const drafts = JSON.parse(group.dataset.drafts || "null");
   const isProject = group.dataset.project === "true";
@@ -32,9 +34,9 @@ if (group) {
   });
   let worker, timer, url, elfUrl, captured;
   function snapshot() {
-    const value = window.riscvWorkbench?.snapshot();
-    if (!value?.curriculum || value.lesson.id !== id ||
-        value.lesson.language !== "asm" || value.lesson.kind !== "program") return null;
+    const value = current();
+    if (!value || value.lesson.language !== "asm" || value.lesson.kind !== "program") return null;
+    if(mode==="standalone" ? value.curriculum : (!value.curriculum || value.lesson.id !== id)) return null;
     if (drafts && !drafts.includes(value.draft)) return null;
     if (isProject) {
       if (!value.project) return null;
@@ -46,7 +48,7 @@ if (group) {
         value.project.buildOptions?.hartCount === authored?.buildOptions?.hartCount;
       return {key:JSON.stringify(value.project), project:value.project, scriptUnchanged};
     }
-    return {key:value.source, source:value.source, unchangedBroken:group.dataset.requireEdit==="true" && value.draft==="explore" && (value.source===value.lesson.starter || value.source.includes(".else\n    nop\n.endif"))};
+    return {key:mode==="standalone"?JSON.stringify([value.lesson.id,value.source]):mode==="external"?JSON.stringify([value.draft,value.source]):value.source, source:value.source, unchangedBroken:group.dataset.requireEdit==="true" && value.draft==="explore" && (value.source===value.lesson.starter || value.source.includes(".else\n    nop\n.endif"))};
   }
   function clearDownload() {
     if (url) URL.revokeObjectURL(url);
@@ -78,8 +80,8 @@ if (group) {
     const source = snapshot();
     group.hidden = source === null;
     targetDetails.hidden = source === null;
-    const view=window.riscvWorkbench?.snapshot();
-    unavailable.hidden=!(view?.curriculum && view.lesson.id===id && drafts && !drafts.includes(view.draft));
+    const view=current();
+    unavailable.hidden=mode==="standalone" ? !(view && !view.curriculum && view.lesson.kind!=="program") : !(view?.curriculum && view.lesson.id===id && drafts && !drafts.includes(view.draft));
     if (source === null || (captured !== undefined && captured !== source.key)) {
       stop();
       clearDownload();
@@ -103,6 +105,18 @@ if (group) {
   build.addEventListener("click", () => {
     const source = snapshot();
     if (source === null) return;
+    if (mode==="external") {
+      // Preserve historical saved sources and edits. They still download for
+      // Linux; don't silently package a Linux exit as a board request.
+      if (!/\.ifn?def LAB_PICO2/.test(source.source) || !/\.else\s+li a7,2\s+\.endif/.test(source.source))
+        return fail("This source lacks the visible Pico target exit branch. Keep your edits and compare with the current shared starter.");
+      if(id==="scalar-vector-add"){
+        const countWords=name=>source.source.match(new RegExp("^"+name+": \\.word (.+)$","m"))?.[1].split(",").length;
+        const counts=[...source.source.matchAll(/^\s*li a3,(\d+)\s*$/gm)].map(m=>Number(m[1]));
+        if(countWords("a")!==11||countWords("b")!==11||!/^scalar_out: \.zero 44$/m.test(source.source)||!/^guard_scalar: \.word /m.test(source.source)||counts.length!==2||counts.some(n=>n>11))
+          return fail("Pico comparison uses the original eleven-word allocations and counts 0–11. The extended array remains an external Linux exercise.");
+      }
+    }
     if (source.unchangedBroken) return fail("Repair both target branches of the broken return first, then verify your program in the browser.");
     if (source.project && !source.scriptUnchanged) return fail("Pico 2 uses its supplied board linker script, not edited browser linker or hart settings. Restore the browser script and hart settings before building for Pico 2.");
     if (!source.project && !source.source.trim()) return fail("Enter code in the lesson editor first.");

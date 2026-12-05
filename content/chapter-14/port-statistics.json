@@ -10,7 +10,7 @@
     "The two labels mark the start of the array and the first byte after it. Subtract their addresses to get the array size in bytes. Each element occupies eight bytes, so shifting the byte count right by three gives the number of elements. For the empty case, pass zero elements and a null pointer explicitly.",
     "A null pointer means address zero. The address difference is nonnegative and a multiple of eight because these labels surround only the contiguous array.",
     "The routine receives the same pointers and count. Bare-metal startup initializes sp from the visible linker file. The exit path parks the hart. UART sends 0 followed by newline as a progress marker. Inspect s0, s1, s2 and the guards to verify the result.",
-    "A future Pico 2 adaptation would need its own RV32 signed-word, LW/SW, four-byte-element contract. This lesson has no Pico firmware build yet.",
+    "The supported Pico 2 references retain eight-byte slots and use LW/SW for signed 32-bit values and sums. Use the browser for RV64 extrema and wraparound cases.",
     "Read the three output dwords in both 64-bit hexadecimal and signed decimal."
   ],
   "experiment": {

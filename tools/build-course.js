@@ -769,7 +769,7 @@ const adjacent = id => {
   return availability+courseNavigation.adjacent(id);
 };
 const workbenchMarkup = (lesson, options = {}) => baseWorkbenchMarkup(lesson,{
-  ...options,picoControls:picoCompanionMarkup(lesson.id,picoCompanions[lesson.id])
+  ...options,picoControls:options.picoControls??picoCompanionMarkup(lesson.id,picoCompanions[lesson.id])
 });
 const finalTransfers=await loadFinalTransfers(root);
 await writeFile(
@@ -1149,15 +1149,18 @@ for(const lesson of localOrdering){
  }));
 }
 for(const lesson of chapterEight.filter(l=>!l.fpReference)){
+ const fields=lesson.id==="read-binary32" ? {...lesson,kind:"program",language:"asm",starter:await fpRead("read-binary32-fields.s"),observe:["t1","t2","t3"],result:"t3",referenceShell:"result",referenceComposition:true,fpConceptual:true,chapterResultLabel:"inspect_result",numberReadings:"arithmetic",ui:{stack:false,signed:true,hex:true},data:[],references:["integer","rv64"]} : null;
+ const fieldActivity=fields? `<section class="next-step"><div><h2>Optional: extract the fields with integer instructions</h2><p>Change the raw hexadecimal literal. Predict sign (t1), exponent (t2) and fraction bits (t3), then Run to result or build for Pico 2. Enter the same pattern in the model above to interpret it. This does not execute floating-point instructions.</p></div></section>${workbenchMarkup(fields,{identity:toolCopy.identity,feedback:toolCopy.lessonFeedback})}${programResourcesMarkup(fields)}<details id="lesson-references" class="explanation resource-row"><summary>Program references</summary><ul>${sourceReferences(fields)}</ul></details></section>`:"";
  const body=`<div class="course-layout"><main id="main" class="machine-lesson">${courseNavigation.navigation(lesson.id)}
  <div class="intro"><h1>${escape(courseNavigation.label(lesson.id))}</h1></div>
  <section class="reference-introduction" aria-label="Conceptual model"><div class="reference-introduction-copy"><p>${escape(lesson.summary)} — no CPU execution.</p></div></section>
  ${floatingReferenceMarkup(lesson)}
  <details class="explanation"><summary>Read the representation explanation</summary>${paragraphs(lesson.before)}</details>
  <section class="next-step"><div><h2>Try it</h2><p>${escape(lesson.experiment.task)}</p><details><summary>Hint</summary><p>${escape(lesson.experiment.hint)}</p></details></div></section>
+ ${fieldActivity}
  <details class="explanation resource-row"><summary>References</summary><ul>${lesson.referenceVersions.map(r=>"<li><a href=\""+escape(r.url)+"\">"+escape(r.title)+"</a></li>").join("")}</ul></details>
  <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${adjacent(lesson.id)}</main></div>`;
- await writeFile(new URL("lessons/"+lesson.id+"/index.html",root),document(courseNavigation.label(lesson.id),body,{composition:true,script:"../../course/floating-reference-page.js",styles:["../../course/floating-reference.css"],data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`}));
+ await writeFile(new URL("lessons/"+lesson.id+"/index.html",root),document(courseNavigation.label(lesson.id),body,{composition:true,script:fields?"../../course/lesson.js":"../../course/floating-reference-page.js",styles:["../../course/floating-reference.css",...(fields?["../../course/reference-workbench.css","../../course/number-readings.css"]:[])],data:`<script type="application/json" id="lesson-data">${JSON.stringify(fields??lesson).replaceAll("<","\\u003c")}</script>`}));
 }
 for(const lesson of chapterNine.filter(lesson=>!lesson.externalOnly)){
  const actual=workbenchMarkup(lesson,{identity:toolCopy.identity,feedback:toolCopy.lessonFeedback,
@@ -1182,7 +1185,7 @@ for(const lesson of chapterNine.filter(lesson=>lesson.externalOnly)){
  const dir=new URL("lessons/"+lesson.id+"/",root);
  const body=`<div class="course-layout"><main id="main" class="machine-lesson external-isa-lesson">${courseNavigation.navigation(lesson.id)}
  <div class="intro"><h1>${escape(courseNavigation.label(lesson.id))}</h1></div>
- ${externalLessonMarkup(lesson,externalIXObservations)}
+ ${externalLessonMarkup(lesson,externalIXObservations,picoCompanionMarkup(lesson.id,picoCompanions[lesson.id]))}
  <section class="next-step" aria-label="Explanation"><div><h2>How it works</h2>${paragraphs(lesson.before)}</div></section>
  <details id="lesson-references" class="explanation resource-row"><summary>References</summary><ul>${lesson.referenceVersions.map(r=>`<li><a href="${escape(r.url)}">${escape(r.title)}</a></li>`).join("")}</ul></details>
  <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${adjacent(lesson.id)}</main></div>`;
@@ -1371,7 +1374,7 @@ const playgroundBody = `<main id="main" class="playground-shell"><div class="pla
 <div class="project-origin-row"><button id="undo-delete" class="text-button" hidden>${escape(labels.undoDelete)}</button></div><p id="project-message" role="status"></p>
 <details class="project-setup" id="project-setup"><summary>${escape(labels.setup)} <span id="setup-summary"></span></summary><div><p>${escape(copy.setup.intro)}</p><p id="lesson-setup-note" hidden>${escape(copy.setup.lessonHelp)}</p><form id="setup-form"><fieldset id="fragment-setup"><div class="setup-fields"><label>${escape(labels.registers)}<textarea id="project-inputs" rows="3" aria-describedby="project-input-help" placeholder="${escape(copy.setup.registerPlaceholder)}" spellcheck="false"></textarea></label><label>${escape(labels.data)}<textarea id="project-bytes" rows="3" aria-describedby="project-data-help" placeholder="${escape(copy.setup.dataPlaceholder)}" spellcheck="false"></textarea></label></div><p id="project-input-help">${escape(copy.setup.registerHelp)} ${escape(copy.setup.reservedHelp)}</p><p id="project-data-help">${escape(copy.setup.dataHelp)}</p></fieldset><p id="full-program-help" hidden>${escape(copy.setup.fullProgramHelp)}</p><div class="setup-choices"><label>${escape(labels.memoryView)}<select id="project-memory"><option value="data">${escape(labels.dataView)}</option><option value="stack">${escape(labels.stackView)}</option></select></label><label>${escape(labels.highlight)}<select id="project-result">${registerOptions}</select></label><button type="submit">${escape(labels.applySetup)}</button></div><p id="setup-memory-help">${escape(copy.setup.memoryHelp)} ${escape(copy.setup.highlightHelp)}</p><p id="setup-error" class="project-error" role="status"></p></form></div></details>
 <noscript><p>JavaScript and WebAssembly are required to build and run code. <a href="../lessons/add-subtract/lesson.s">Read the addition source</a>.</p></noscript>
-${workbenchMarkup(project, { prefix: "../", standalone: true, identity: toolCopy.identity, feedback: toolCopy.lessonFeedback })}
+${workbenchMarkup(project, { prefix: "../", standalone: true, identity: toolCopy.identity, feedback: toolCopy.lessonFeedback, picoControls:picoCompanionMarkup("take-program-outside",picoCompanions["take-program-outside"],"../") })}
 <div id="project-resources">${programResourcesMarkup(project, { standalone: true })}</section></div>
 <details id="complete-program-guide" class="playground-help complete-program-guide"><summary>${escape(toolCopy.bridge.title)}</summary><div><p>${inline(toolCopy.bridge.intro)}</p><p><strong>${escape(toolCopy.bridge.preparationLabel)}.</strong> ${inline(toolCopy.bridge.preparationIntro)}</p><ul>${toolCopy.bridge.preparation.map((link) => `<li><a href="${escape(link.href)}">${escape(link.label)}</a></li>`).join("")}</ul><h2>${escape(toolCopy.bridge.workedTitle)}</h2><p>${inline(toolCopy.bridge.workedIntro)}</p>${paragraphs(toolCopy.bridge.workedDetails)}<button id="open-worked-counts">${escape(toolCopy.bridge.workedAction)}</button><ol>${toolCopy.bridge.workedSteps.map((step) => `<li>${inline(step)}</li>`).join("")}</ol><h2>${escape(toolCopy.bridge.freshTitle)}</h2><p>${inline(toolCopy.bridge.freshTask)}</p><p>${inline(toolCopy.bridge.freshPrediction)}</p><button id="open-fresh-counts">${escape(toolCopy.bridge.freshAction)}</button><ul>${toolCopy.bridge.freshQuestions.map((question) => `<li>${inline(question)}</li>`).join("")}</ul><p>${inline(toolCopy.bridge.success)}</p></div></details>
 <details id="playground-help" class="playground-help"><summary>${escape(labels.help)}</summary><div>${copy.help.map((section) => `<section><h2>${escape(section.title)}</h2>${paragraphs(section.paragraphs)}</section>`).join("")}<p><a href="../NOTICE.md">Sources and licences</a> · <a href="../using-the-workbench/">Using the workbench</a></p></div></details>

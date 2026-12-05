@@ -145,3 +145,57 @@ test("Pico report scope follows the selected leaf-call draft",async({page})=>{
   await expect(build).toBeHidden();
   await expect(page.locator("#pico-draft-unavailable")).toBeVisible();
 });
+
+test("external Zbb editor builds current board branch, not the old Linux-only source",async({page})=>{
+  await page.goto("/lessons/zbb-bit-operations/");
+  const build=page.locator("#pico-companion-build"), uf2=page.locator("#pico-companion-download");
+  await expect(page.locator("#run")).toHaveCount(0);
+  const code=await page.locator("#external-source").inputValue();
+  await expect(build).toBeEnabled();
+  await page.locator(".cm-content").fill(code.replace("0x80000001","0x10"));
+  await build.click();
+  await expect(uf2).toBeVisible({timeout:35000});
+  await page.locator("#external-draft").selectOption("scalar");
+  await expect(build).toBeHidden();await expect(uf2).toBeHidden();
+  await page.locator("#external-draft").selectOption("explore");
+  await page.locator(".cm-content").fill(code.replace(/\.ifndef LAB_PICO2\n([\s\S]*?)\n\.else\n[\s\S]*?\n\.endif/g,"$1"));
+  await build.click();
+  await expect(page.locator("#pico-companion-diagnostics")).toContainText("lacks the visible Pico target");
+  await expect(uf2).toBeHidden();
+});
+
+test("scalar/vector board build preserves the external exercise and bounded scalar allocation",async({page})=>{
+  await page.goto("/lessons/scalar-vector-add/");
+  const build=page.locator("#pico-companion-build"),uf2=page.locator("#pico-companion-download");
+  await build.click();await expect(uf2).toBeVisible({timeout:35000});
+  const code=await page.locator("#external-source").inputValue();
+  await page.locator(".cm-content").fill(code.replaceAll("li a3,11","li a3,17"));
+  await expect(uf2).toBeHidden();await build.click();
+  await expect(page.locator("#pico-companion-diagnostics")).toContainText("counts 0–11");
+  await expect(uf2).toBeHidden();
+});
+
+test("binary32 field extraction keeps the conceptual model and runs one shared source",async({page})=>{
+  await page.goto("/lessons/read-binary32/");
+  await expect(page.locator('[data-float-bits="32"]')).toBeVisible();
+  await expect(page.locator(".source-code-editor .cm-content")).toHaveCount(1);
+  await page.locator("#run").click();
+  await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:60000});
+  await page.locator("#pico-companion-build").click();
+  await expect(page.locator("#pico-companion-download")).toBeVisible({timeout:35000});
+});
+
+test("fixed-point calibration uses literal integer results without unlocking the floating reference",async({page})=>{
+  await page.goto("/lessons/numerical-calibration/");
+  const build=page.locator("#pico-companion-build");
+  await expect(build).toBeHidden();
+  await page.locator('[data-chapter-draft="fixed"]').first().click();
+  await expect(build).toBeEnabled();
+  await page.locator("#run").click();
+  await expect(page.locator("#fp-result")).toContainText("t1 52 · t2 52 · a1 0 · a2 0",{timeout:60000});
+  await expect(page.locator("#fp-heading")).toHaveText("Actual integer fixed-point observations");
+  await build.click();await expect(page.locator("#pico-companion-download")).toBeVisible({timeout:35000});
+  await page.locator('[data-chapter-draft="explore"]').first().click();
+  await expect(build).toBeHidden();
+  await expect(page.locator("#fp-result")).toBeHidden();
+});

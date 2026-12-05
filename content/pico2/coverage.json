@@ -1,19 +1,4 @@
 {
-  "word-results": {
-    "mode": "target-limited",
-    "next": "RV64 W instructions and 64-bit sign-extension do not exist on RV32; design a width-comparison exercise instead.",
-    "patterns": []
-  },
-  "single-cycle-datapath": {
-    "mode": "target-limited",
-    "next": "The illustrative single-cycle datapath is not the physical Hazard3 implementation; compare a transferable ADD/load/branch result, not model timing.",
-    "patterns": []
-  },
-  "multi-cycle-execution": {
-    "mode": "target-limited",
-    "next": "The model clock periods are not measured board cycles; use a separately qualified board experiment if useful.",
-    "patterns": []
-  },
   "c-assembly-interoperability": {
     "mode": "planned",
     "next": "Needs a multi-object RV32 C/assembly build pipeline and ABI checks. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
@@ -85,13 +70,6 @@
     "next": "The board has no native hard-float F/D register ABI; a soft-float comparison requires its own explicit contract.",
     "patterns": []
   },
-  "numerical-calibration": {
-    "mode": "planned",
-    "next": "A software or fixed-point comparison with independently checked bounds is planned; native F/D instructions are not available on Pico 2.",
-    "patterns": [
-      "register-report"
-    ]
-  },
   "vector-length": {
     "mode": "target-limited",
     "next": "Pico 2 has no RVV vector registers; a scalar chunking comparison can be a separate exercise.",
@@ -106,14 +84,6 @@
     "mode": "target-limited",
     "next": "Pico 2 cannot execute RVV masks or active lengths; a scalar bounded-loop analogy is not a vector implementation.",
     "patterns": []
-  },
-  "scalar-vector-add": {
-    "mode": "planned",
-    "next": "Port the scalar reference to RV32 and clearly exclude native vector execution.",
-    "patterns": [
-      "register-report",
-      "memory-report"
-    ]
   },
   "two-harts-shared-word": {
     "mode": "planned",
@@ -146,13 +116,6 @@
     "next": "Port both safe reference counter routines with qualified board dual-core setup and bounded evidence.",
     "patterns": [
       "memory-report"
-    ]
-  },
-  "privilege-csr": {
-    "mode": "planned",
-    "next": "Teach the actual board\u2019s machine-mode CSRs and accessible privilege features, not the xv6 kernel setup.",
-    "patterns": [
-      "register-report"
     ]
   },
   "exceptions-interrupts": {
@@ -275,45 +238,6 @@
     "mode": "target-limited",
     "next": "Separate board timing measurements from conceptual model counts; only after a qualified measurement method.",
     "patterns": []
-  },
-  "port-statistics": {
-    "mode": "planned",
-    "next": "Port stats to the board\u2019s RV32 ABI and serial output; preserve bounded test and guard results.",
-    "patterns": [
-      "memory-report",
-      "program-output"
-    ]
-  },
-  "take-program-outside": {
-    "mode": "planned",
-    "next": "Enable a shared-source Pico target in the independent Playground so the imported editor source is built, not a separate example.",
-    "patterns": [
-      "program-output"
-    ]
-  },
-  "memory-widths-and-endian": {
-    "mode": "target-limited",
-    "next": "The RV64 lesson compares LW/LWU and LD/SD. Pico has no distinct LWU or LD/SD; design a scoped word-width contrast rather than pretending all register observations transfer.",
-    "patterns": []
-  },
-  "alignment-and-target-behavior": {
-    "mode": "target-limited",
-    "next": "The deliberate misaligned doubleword cases and fault behavior are target-specific; qualify a safe bounded four-byte comparison on the board before offering firmware.",
-    "patterns": []
-  },
-  "read-binary32": {
-    "mode": "planned",
-    "next": "This is a browser representation model, not an assembly editor. A shared integer-field activity is planned.",
-    "patterns": [
-      "register-report"
-    ]
-  },
-  "zbb-bit-operations": {
-    "mode": "planned",
-    "next": "The current external tool workflow does not yet share the normal browser editor; qualify a common RV32/RV64 scalar source.",
-    "patterns": [
-      "register-report"
-    ]
   },
   "atomic-add": {
     "mode": "planned",

@@ -36,9 +36,26 @@ function dataFrom(html) {
   return JSON.parse(html.match(/id="lesson-data">([\s\S]*?)<\/script>/)[1]);
 }
 test("each enabled Pico target compiles the actual single editor source unchanged", async () => {
-  for (const [id, {outputs,memory,project,drafts}] of Object.entries(companions)) {
+  for (const [id, {outputs,memory,project,drafts,standalone,external}] of Object.entries(companions)) {
     assert.ok(catalogue.some(x=>x.id===id),id);
-    const html = (await read("lessons/" + id + "/index.html")).toString();
+    const html = (await read(standalone?"playground/index.html":"lessons/" + id + "/index.html")).toString();
+    if(standalone){
+      assert.ok(html.includes('data-companion="'+id+'"'));
+      assert.equal((html.match(/<textarea id="source"/g)||[]).length,1);
+      verify((await build(id,(await read("lessons/take-program-outside/sum.s")).toString(),outputs,memory)).elf);
+      continue;
+    }
+    if(external){
+      assert.equal((html.match(/<textarea id="external-source"/g)||[]).length,1,id);
+      assert.ok(!html.includes('id="run"'),id);
+      assert.ok(html.includes('data-companion="'+id+'"'),id);
+      const context=JSON.parse(html.match(/id="external-lesson-data">([\s\S]*?)<\/script>/)[1]);
+      for(const [draft,entry] of Object.entries(context.externalDrafts)){
+        if(drafts&&!drafts.includes(draft))continue;
+        verify((await build(id,entry.source,outputs,memory)).elf);
+      }
+      continue;
+    }
     assert.ok(html.includes('data-companion="' + id + '"'), id);
     assert.equal((html.match(/<textarea id="source"/g)||[]).length,1,id);
     assert.ok(!html.includes('pico-companion-source'),id);

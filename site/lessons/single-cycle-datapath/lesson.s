@@ -13,7 +13,11 @@ _start:
     addi t5,x0,77
     la t0,lesson_data
     add t3,t1,t2
+.ifndef LAB_PICO2
     ld t4,8(t0)
+.else
+    lw t4,8(t0)
+.endif
     beq t3,t4,matched
     addi t5,x0,0
     jal x0,inspect_result

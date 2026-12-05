@@ -44,6 +44,7 @@ function save(){
   attempted=true;try{localStorage.setItem(attemptKey,"yes");}catch{}
  }
  announceReference();renderCommands();
+ window.dispatchEvent(new Event("riscv-workbench-source-changed"));
  $("external-save").textContent=persisted?"Current external source saved in this browser. Download and rebuild externally after changes.":"Current source kept in this tab only. Download before leaving.";
 }
 function undoValue(){
@@ -131,6 +132,7 @@ function showDraft(){
  $("external-restore").textContent=undoValue()!==null?"Undo restore":"Restore starter";
  $("external-save").textContent="Current complete Linux source. Download for external execution.";
  renderCommands();announceReference();
+ window.dispatchEvent(new Event("riscv-workbench-source-changed"));
 }
 $("external-draft").addEventListener("change",()=>{
  const next=$("external-draft").value;
@@ -161,7 +163,9 @@ $("external-file").addEventListener("change",async()=>{
  setUndo(editor.value);editor.value=text;save();
  $("external-save").textContent="Imported source into this external draft; nothing was executed. Download and rebuild externally.";
 });
+window.riscvExternalEditor={snapshot:()=>({curriculum:true,lesson,draft:activity,source:editor.value})};
 announceReference();showDraft();
+window.dispatchEvent(new Event("riscv-workbench-ready"));
 
 // Only 9.3 has this bounded, explicitly conceptual novel reference.
 // Actual recorded rows are in a separate fixed evidence table.

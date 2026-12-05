@@ -698,7 +698,7 @@
   {
     "id": "privilege-csr",
     "title": "11.1 — Privilege levels and CSRs",
-    "summary": "The actual user arithmetic is an ordinary instruction, not a CSR or privilege reading.",
+    "summary": "The browser user arithmetic is an ordinary instruction, not a CSR or privilege reading. Pico additionally reads its read-only machine hart ID into t3; this is not a privilege transition or fault test.",
     "module": "chapter-11",
     "moduleTitle": "Chapter 11 — Operating systems",
     "unit": "11.1"

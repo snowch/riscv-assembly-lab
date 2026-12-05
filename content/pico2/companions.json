@@ -1435,5 +1435,323 @@
     ],
     "scope": "Compare final t1, t2 and t3; Pico starts t4 at zero for the destination exercise. Positive in-bounds counts; signed 32-bit inputs/sums. Decode and trace RV64 in the browser, not on Pico.",
     "project": true
+  },
+  "take-program-outside": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ],
+    "scope": "Complete assembly program in Playground: fixed t2 report for the sum exercise. Use signed 32-bit inputs and result. Other registers are not reported automatically.",
+    "standalone": true
+  },
+  "zbb-bit-operations": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "unsigned",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "unsigned",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "unsigned",
+        "label": "s2"
+      },
+      {
+        "register": "s3",
+        "format": "hex",
+        "label": "s3"
+      }
+    ],
+    "scope": "Native Zbb draft only. Edit the RV32 input branch; CLZ/CTZ of zero return 32, rotate uses the low five count bits. External Linux uses RV64 and exit 93; Pico uses exit 2.",
+    "external": true,
+    "drafts": [
+      "explore"
+    ]
+  },
+  "scalar-vector-add": {
+    "outputs": [
+      {
+        "register": "a3",
+        "format": "unsigned",
+        "label": "a3"
+      }
+    ],
+    "scope": "Pico runs only the scalar loop: keep 11 allocated words, count 0\u201311, compare a3 and the scalar bytes/guard. Vector execution, 17-word cases and repair evidence are external RV64 only.",
+    "external": true,
+    "drafts": [
+      "explore",
+      "reference"
+    ],
+    "memory": [
+      {
+        "symbol": "scalar_out",
+        "label": "scalar_out",
+        "bytes": 44
+      },
+      {
+        "symbol": "guard_scalar",
+        "label": "guard_scalar",
+        "bytes": 4
+      }
+    ]
+  },
+  "privilege-csr": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "unsigned",
+        "label": "t3"
+      }
+    ],
+    "scope": "Compare t2 arithmetic and the read-only mhartid in t3 on Pico (expected core 0). This is a machine-mode board read, not browser privilege testing or a physical observation."
+  },
+  "word-results": {
+    "outputs": [
+      {
+        "register": "t3",
+        "format": "hex",
+        "label": "t3 hex"
+      },
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3 signed"
+      }
+    ],
+    "scope": "Compare the common ADD, not RV64 W instructions (skipped on Pico). Try 0x7fffffff+1: Pico wraps at 32 bits; browser ADD keeps 64 bits. Example only.",
+    "drafts": [
+      "explore"
+    ]
+  },
+  "single-cycle-datapath": {
+    "outputs": [
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "signed",
+        "label": "t4"
+      },
+      {
+        "register": "t5",
+        "format": "signed",
+        "label": "t5"
+      }
+    ],
+    "scope": "Compare actual final ADD/LW/branch values only. The teaching datapath and model clock periods are not Hazard3 observations. Signed 32-bit inputs/results; same eight-byte slots.",
+    "drafts": [
+      "explore",
+      "exercise"
+    ]
+  },
+  "multi-cycle-execution": {
+    "outputs": [
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "signed",
+        "label": "t4"
+      },
+      {
+        "register": "t5",
+        "format": "signed",
+        "label": "t5"
+      }
+    ],
+    "scope": "Compare actual final ADD/LW/branch values only. The teaching datapath and model clock periods are not Hazard3 observations. Signed 32-bit inputs/results; same eight-byte slots.",
+    "drafts": [
+      "explore",
+      "exercise"
+    ]
+  },
+  "memory-widths-and-endian": {
+    "outputs": [
+      {
+        "register": "t1",
+        "format": "signed",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "unsigned",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "unsigned",
+        "label": "t4"
+      }
+    ],
+    "scope": "Example only. Edit STORE_VALUE for both builds; Pico uses two SW instructions to copy all eight bytes. Compare narrow loads and final bytes, not LD/LWU/SD or single-step stores.",
+    "drafts": [
+      "explore"
+    ],
+    "memory": [
+      {
+        "symbol": "block",
+        "label": "block",
+        "bytes": 8
+      },
+      {
+        "symbol": "scratch",
+        "label": "scratch",
+        "bytes": 8
+      },
+      {
+        "symbol": "whole",
+        "label": "whole",
+        "bytes": 8
+      },
+      {
+        "symbol": "guard",
+        "label": "guard",
+        "bytes": 8
+      }
+    ]
+  },
+  "alignment-and-target-behavior": {
+    "outputs": [
+      {
+        "register": "t3",
+        "format": "unsigned",
+        "label": "t3"
+      },
+      {
+        "register": "t2",
+        "format": "hex",
+        "label": "t2"
+      },
+      {
+        "register": "t6",
+        "format": "unsigned",
+        "label": "t6"
+      }
+    ],
+    "scope": "Example only. Pico checks four-byte alignment and bounds before LW; t6=1 means load performed. Try offsets 0,4,8,20,1,24. Rejected cases do not execute a misaligned or out-of-range access; no board fault test.",
+    "drafts": [
+      "explore"
+    ]
+  },
+  "read-binary32": {
+    "outputs": [
+      {
+        "register": "t1",
+        "format": "unsigned",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "unsigned",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "hex",
+        "label": "t3"
+      }
+    ],
+    "scope": "Integer bit-field extraction only. Edit the raw 8-digit hex literal, compare sign, exponent and fraction with the model. No floating-point instructions/registers on Pico."
+  },
+  "port-statistics": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "signed",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "signed",
+        "label": "s2"
+      }
+    ],
+    "scope": "Signed32 reference drafts only; same eight-byte slots and guards. Pico uses SDK stack and USB output, not virt UART or raw boot. Keep every input and mathematical sum within signed 32 bits. Browser RV64 extrema/wrap and fixed linker are separate.",
+    "project": true,
+    "drafts": [
+      "reference",
+      "ref-empty",
+      "ref-one",
+      "ref-negative",
+      "ref-positive",
+      "ref-zeros",
+      "ref-alternating",
+      "ref-64-ones"
+    ],
+    "memory": [
+      {
+        "symbol": "before",
+        "label": "before",
+        "bytes": 8
+      },
+      {
+        "symbol": "after",
+        "label": "after",
+        "bytes": 8
+      },
+      {
+        "symbol": "out_before",
+        "label": "out_before",
+        "bytes": 40
+      }
+    ]
+  },
+  "numerical-calibration": {
+    "outputs": [
+      {
+        "register": "t1",
+        "format": "signed",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      },
+      {
+        "register": "a1",
+        "format": "signed",
+        "label": "a1"
+      },
+      {
+        "register": "a2",
+        "format": "signed",
+        "label": "a2"
+      }
+    ],
+    "scope": "Fixed-point draft only. Inputs represent raw / 16; raw values -1024..1024. Compare quantization after sum vs product first and integer remainders. No native floating-point or flags on Pico.",
+    "project": true,
+    "drafts": [
+      "fixed"
+    ]
   }
 }

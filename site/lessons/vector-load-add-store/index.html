@@ -32,12 +32,13 @@ inspect_result:
     ecall
 </textarea></div>
  <div class="external-actions"><button type="button" id="external-download" class="primary">Download current source</button><button type="button" id="external-restore">Restore starter</button><button type="button" id="external-import">Import source</button><input id="external-file" type="file" accept=".s,.asm,text/plain" hidden></div>
+
  <p id="external-save" role="status">Source is editable; use Download for the current file.</p>
  </section>
 
  <section class="external-command-region" aria-labelledby="external-command-heading"><h2 id="external-command-heading">Build and observe externally</h2>
  <p>Tested: GNU Binutils 2.44, QEMU 10.0.13 Linux user mode, GNU GDB 17.2 (RV64-capable). Use an RV64-capable GNU GDB (the tested executable accepts <code>riscv:rv64</code>; use the name installed on your machine). These commands require local tools, not this browser.</p>
- <h3>Terminal one — build and start the local process</h3><p>Save the downloaded file as <code>lesson.s</code>. The complete source uses Linux exit 93; it is not an xv6 source or hidden wrapper.</p>
+ <h3>Terminal one — build and start the local process</h3><p>Save the downloaded file as <code>lesson.s</code>. The RV64 path uses Linux exit 93; it is not an xv6 source or hidden wrapper. </p>
  <pre id="external-build-command" tabindex="0"></pre><p>Use a private temporary Unix socket for your own local QEMU process. Keep this terminal open; copy its printed socket path to the next terminal. Rebuild and use a fresh socket after each edit.</p>
  <h3>Terminal two — read the actual named result</h3><pre id="external-debug-command" tabindex="0"></pre>
 

@@ -73,7 +73,7 @@ test("Chapter VIII actual fresh role edits, cancellation and ordinary diagnostic
 test("Chapter VIII canonical conceptual routes and genuine scalar/ABI/calibration result routes",async({page})=>{
  test.setTimeout(120000);
  for(const [route,bits] of [["read-binary32","32"],["precision-binary64-rounding","64"]]){
-  await page.goto("/lessons/"+route+"/");await expect(id(page,"run")).toHaveCount(0);await expect(id(page,"source")).toHaveCount(0);
+  await page.goto("/lessons/"+route+"/");await expect(id(page,"run")).toHaveCount(route==="read-binary32"?1:0);await expect(id(page,"source")).toHaveCount(route==="read-binary32"?1:0);
   await expect(page.locator('[data-float-bits="'+bits+'"]').locator("[data-float-hex]")).toBeVisible();
  }
  for(const [route,expected] of [["fp-load-store","ft0 0xffffffff3fc00000"],["fp-arithmetic-rounding","ft2 0xffffffff3f800000"],["hard-float-call","fa0 0x4014000000000000"],["numerical-calibration","ft3 0x0000000000000000"]]){

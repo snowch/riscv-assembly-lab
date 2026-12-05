@@ -43,7 +43,7 @@
     "reference": {
       "title": "Deliberate reference after attempt",
       "sourceFile": "scalar-vector-add-reference.s",
-      "externalSource": "scalar-vector-add-reference-linux.s",
+      "externalSource": "scalar-vector-add-reference-shared.s",
       "task": "Compare after repair."
     },
     "blank": {
@@ -53,7 +53,7 @@
     }
   },
   "track": "advanced-external-candidate",
-  "externalSource": "scalar-vector-add-linux.s",
+  "externalSource": "scalar-vector-add-shared.s",
   "targetFlags": {
     "assembler": "-march=rv64gc -mabi=lp64d with visible .option arch,+v",
     "qemu": "-cpu rv64,v=true,vlen=128,elen=64,vext_spec=v1.0 (also tested VLEN256)"

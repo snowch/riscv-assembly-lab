@@ -1,5 +1,7 @@
 .option norvc
+.ifndef LAB_PICO2
 .option arch,+v
+.endif
 .data
 .balign 4
 a: .word 1,2,3,4,5,6,7,8,9,10,11
@@ -19,7 +21,11 @@ _start:
 scalar_loop:
     lw t0,0(a0)
     lw t1,0(a1)
+.ifndef LAB_PICO2
     addw t2,t0,t1
+.else
+    add t2,t0,t1
+.endif
     sw t2,0(a2)
     addi a0,a0,4
     addi a1,a1,4
@@ -27,6 +33,7 @@ scalar_loop:
     addi a3,a3,-1
     bnez a3,scalar_loop
 vector_begin:
+.ifndef LAB_PICO2
     la a0,a
     la a1,b
     la a2,vector_out
@@ -44,7 +51,12 @@ vector_loop:
     add a2,a2,t1
     sub a3,a3,t0
     bnez a3,vector_loop
+.endif
 inspect_result:
     li a0,0
+.ifndef LAB_PICO2
     li a7,93
+.else
+    li a7,2
+.endif
     ecall
