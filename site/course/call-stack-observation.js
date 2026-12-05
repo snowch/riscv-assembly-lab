@@ -37,7 +37,26 @@ export function decodeCallStack(instruction) {
 // labels. In the faulty nested starter only the NOP within the outer body
 // is detected; caller NOPs cannot accidentally select the wrong pause.
 // After the repair, use the unique outer call so allocation/save is traced.
-const sourceLines=source=>source.split("\n").map(x=>x.split("#")[0].trim().replace(/\s*,\s*/g,",").replace(/\s+/g," "));
+// The browser assembles the RV64 path. Keep original source line numbers
+// while excluding only the inactive, explicitly named Pico branch from
+// the breakpoint/readiness heuristic. This does not change assembled code.
+const sourceLines=source=>{
+  const lines=source.split("\n").map(x=>x.split("#")[0].trim().replace(/\s*,\s*/g,",").replace(/\s+/g," "));
+  const branches=[];
+  return lines.map(line=>{
+    if(/^\.if(?:ndef|def) LAB_PICO2$/.test(line)){
+      branches.push({target:true,active:line.startsWith(".ifndef")});return "";
+    }
+    if(/^\.if(?:\s|def|ndef|eq|ne|lt|gt|le|ge|b|nb|c|nc)/.test(line)){
+      branches.push({target:false,active:true});return line;
+    }
+    if(line===".else"&&branches.length){
+      const top=branches.at(-1);if(top.target)top.active=!top.active;return "";
+    }
+    if(line===".endif"&&branches.length){branches.pop();return "";}
+    return branches.every(b=>b.active)?line:"";
+  });
+};
 export function callStackMissingSave(source,lesson) {
   if(lesson.id!=="nested-call-repair")return null;
   const lines=sourceLines(source),outer=lines.indexOf("add_then_double:"),inner=lines.indexOf("after_inner:");

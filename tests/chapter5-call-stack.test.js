@@ -86,3 +86,15 @@ test("5.5 ninth argument and actual recursive frame bytes, depths, returns and b
  const f=await src("stack-arguments-recursion-exercise");
  await observe(f,"inspect_result",vm=>regs(vm,{s1:9,s2:0,s3:0}));
 });
+
+test("RV64 call-stack readiness and breakpoints ignore the inactive Pico branch without changing line numbers",async()=>{
+ const {callStackMissingSave,callStackStartLine}=await import("../site/course/call-stack-observation.js");
+ const lesson={id:"nested-call-repair"};
+ const fault=await src("nested-call-repair");
+ const lines=fault.split("\n"),first=lines.findIndex(line=>line.trim()==="nop")+1;
+ assert.equal(callStackMissingSave(fault,lesson),first);
+ assert.equal(callStackStartLine(fault,lesson,"explore"),first);
+ const repaired=fault.replace("    nop\n","    sd ra, 8(sp)\n");
+ assert.equal(callStackMissingSave(repaired,lesson),null);
+ assert.equal(callStackStartLine(repaired,lesson,"explore"),repaired.split("\n").findIndex(l=>l.trim()==="jal ra, add_then_double")+1);
+});
