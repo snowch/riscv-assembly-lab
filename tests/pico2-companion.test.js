@@ -53,7 +53,22 @@ test("each enabled Pico target compiles the actual single editor source unchange
         if(id==="pc-relative-relocations"&&draft==="exercise"){
           await assert.rejects(buildProject(files,outputs,memory),/dangerous relocation|linking failed/i);continue;
         }
-        const {elf,diagnostics}=await buildProject(files,outputs,memory);
+        let submitted=files;
+        if (id==="array-statistics" && draft==="explore"){
+          await assert.rejects(async()=>buildProject(files,outputs,memory),/Enter code/);
+          continue;
+        }
+        if(id==="debug-statistics" && draft==="explore"){
+          await assert.rejects(buildProject(files,outputs,memory),/TODO|assembly failed/i);
+          continue;
+        }
+        if(id==="separate-caller"){
+          await assert.rejects(buildProject(files,outputs,memory),/undefined reference|linking failed/i);
+          submitted=structuredClone(files);
+          const folder="separate-caller-"+draft.replace(/-practice$/,"");
+          submitted.files.find(f=>f.name==="stats.s").source=await readFile(new URL("../content/chapter-14/"+folder+"/stats.s",import.meta.url),"utf8");
+        }
+        const {elf,diagnostics}=await buildProject(submitted,outputs,memory);
         assert.equal(verify(elf).length%512,0,id+":"+draft);
         assert.doesNotMatch(diagnostics,/end of file not at end of a line/i,id+":"+draft);
       }

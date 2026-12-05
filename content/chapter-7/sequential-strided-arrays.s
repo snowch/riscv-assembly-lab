@@ -10,7 +10,11 @@ _start:
     li t4,8
     li t2,0
 loop:
+.ifndef LAB_PICO2
     ld t3,0(t0)
+.else
+    lw t3,0(t0)
+.endif
     add t2,t2,t3
     add t0,t0,t4
     addi t1,t1,-1

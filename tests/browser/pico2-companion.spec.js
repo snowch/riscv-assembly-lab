@@ -118,3 +118,20 @@ test("known broken return is not offered as a successful firmware build",async({
   await build.click();
   await expect(page.locator("#pico-companion-download")).toBeVisible({timeout:35000});
 });
+
+test("reservation Pico build is explicitly single-hart and invalidates on draft switch",async({page})=>{
+  test.setTimeout(90000);
+  await page.goto("/lessons/reservation-retry/");
+  const build=page.locator("#pico-companion-build"), download=page.locator("#pico-companion-download");
+  await expect(build).toBeHidden();
+  await expect(page.locator("#pico-draft-unavailable")).toBeVisible();
+  await page.locator('[data-chapter-draft="single"]').first().click();
+  await expect(page.locator(".source-code-editor .cm-content")).toHaveCount(1);
+  expect(await page.locator("#source").inputValue()).toContain("lr.w.aq");
+  await build.click();
+  await expect(download).toBeVisible({timeout:35000});
+  await expect(page.locator("#pico-companion-elf")).toBeVisible();
+  await page.locator('[data-chapter-draft="explore"]').first().click();
+  await expect(download).toBeHidden();
+  await expect(build).toBeHidden();
+});

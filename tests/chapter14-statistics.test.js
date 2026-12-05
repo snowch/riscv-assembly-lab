@@ -1,3 +1,4 @@
+import {rv64ActiveSourceLines} from "../site/course/source-target-lines.js";
 // Copyright © 2026 Christopher Snow
 import assert from "node:assert/strict";
 import {test} from "node:test";
@@ -202,7 +203,9 @@ test("14.6 eleven complete visible ports build with pinned bare-metal GNU flags 
     const source = await projectSource(p);
     const script = await file(p.folder+"/lab.ld");
     const original = await projectSource(reference.projects[row.id]);
-    const routine = text => text.split("stats:\n")[1].split("putc:\n")[0];
+    // The 14.1 source now includes explicit RV32 alternatives. Compare
+    // the exact RV64-active routine, rather than the inactive board branch.
+    const routine = text => rv64ActiveSourceLines(text.split("stats:\n")[1].split("putc:\n")[0]).filter(line=>line!=="").join("\n");
     assert.equal(routine(source),routine(original));
     assert.doesNotMatch(source,/\becall\b/);
     assert.doesNotMatch(source,/RVLAB_STATE|__COURSE_(?:DONE|STATE)__|\.include|\.incbin/);

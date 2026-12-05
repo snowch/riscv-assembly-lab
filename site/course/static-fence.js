@@ -2,9 +2,9 @@
 // #103 ordinary static one-hart teaching scope. No code-memory stores,
 // mutation, protection experiments, or runtime instruction-byte reads.
 const normal=s=>s.split("\n").map(l=>l.split("#")[0].replace(/\s+/g,"")).filter(Boolean).join("\n");
-const approved=immediate=>normal(`.option norvc
+const approved=(immediate,dual=false)=>normal(`.option norvc
 .option norelax
-.text
+${dual?".ifdef LAB_PICO2\n.option arch,+zifencei\n.endif\n":""}.text
 .globl _start
 _start:
  jal ra,first
@@ -13,8 +13,8 @@ _start:
  jal ra,second
  mv s1,a0
 inspect_result:
- j inspect_result
-first:
+${dual?".ifndef LAB_PICO2\n":""} j inspect_result
+${dual?".else\n li a0,0\n li a7,2\n ecall\n.endif\n":""}first:
  addi a0,x0,7
  ret
 second:
@@ -30,7 +30,7 @@ SECTIONS {
 }`);
 export function staticFenceProject(project){
  return project?.entry==="lesson.s"&&project.files.length===2&&project.buildOptions?.target==="bare-metal"&&project.buildOptions?.hartCount===1&&
- project.buildOptions.linkerScript==="lab.ld"&&[9,5,-1].some(v=>normal(project.files.find(f=>f.name==="lesson.s")?.source??"")===approved(v))&&
+ project.buildOptions.linkerScript==="lab.ld"&&[9,5,-1].some(v=>normal(project.files.find(f=>f.name==="lesson.s")?.source??"")===approved(v)||normal(project.files.find(f=>f.name==="lesson.s")?.source??"")===approved(v,true))&&
  normal(project.files.find(f=>f.name==="lab.ld")?.source??"")===approvedLinker;
 }
 export function linkedStaticFence(project,elf,linked){

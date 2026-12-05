@@ -805,9 +805,12 @@
     "module": "chapter-7",
     "moduleTitle": "Chapter 7 — Processor performance",
     "unit": "7.3",
-    "mode": "target-limited",
-    "next": "Compare instruction dependencies on board only with an independently qualified observation method; do not claim model forwarding timings.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "observation": "USB serial: t1, t2, t3, t4",
+    "next": "Compare the final dependency results with signed 32-bit inputs and sums. Pico does not measure pipeline stalls or forwarding."
   },
   {
     "id": "control-hazards-flush",
@@ -874,11 +877,12 @@
     "module": "chapter-7",
     "moduleTitle": "Chapter 7 — Processor performance",
     "unit": "7.9",
-    "mode": "planned",
-    "next": "Port the underlying shared array traversal; do not claim physical cache/timing observations.",
+    "mode": "browser-build",
     "patterns": [
-      "memory-report"
-    ]
+      "register-report"
+    ],
+    "observation": "USB serial: t1, t2, t3, t4",
+    "next": "Compare the sum using positive counts and strides of 8, 16 or 32 within the 16-element array. Signed 32-bit values and sums; no board timing or cache counts."
   },
   {
     "id": "superscalar-renaming-ooo",
@@ -901,9 +905,12 @@
     "module": "chapter-7",
     "moduleTitle": "Chapter 7 — Processor performance",
     "unit": "7.11",
-    "mode": "planned",
-    "next": "Port the algorithmic comparison; a timing claim requires a separate verified measurement method.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "observation": "USB serial: t1, t2, t3, t4",
+    "next": "Compare the sum using positive counts and strides of 8, 16 or 32 within the 16-element array. Signed 32-bit values and sums; no board timing or cache counts."
   },
   {
     "id": "read-binary32",
@@ -1069,11 +1076,13 @@
     "module": "chapter-10",
     "moduleTitle": "Chapter 10 — Harts and atomics",
     "unit": "10.2",
-    "mode": "planned",
-    "next": "Compare real RV32 LR/SC using a qualified dual-core interference test.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "observation": "USB serial: t2, t3, t4, t5; hex bytes at counter (4 bytes)",
+    "next": "Single-core draft only: observe the actual LR.W/SC.W result and final counter. No second-core interference or guaranteed retry."
   },
   {
     "id": "atomic-add",
@@ -1132,9 +1141,12 @@
     "module": "chapter-10",
     "moduleTitle": "Chapter 10 — Harts and atomics",
     "unit": "10.7",
-    "mode": "planned",
-    "next": "Needs a separately qualified instruction-fetch activity with writable executable RAM and board-specific cache/fence scope.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "observation": "USB serial: s0, s1",
+    "next": "Run both static functions and the real local FENCE.I. This does not test instruction modification or another core."
   },
   {
     "id": "shared-counter-repair",
@@ -1169,9 +1181,13 @@
     "module": "chapter-11",
     "moduleTitle": "Chapter 11 — Operating systems",
     "unit": "11.2",
-    "mode": "target-limited",
-    "next": "The board has SDK/boot ROM startup instead of an xv6 process loader; compare ELF32 entry and initial stack.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report",
+      "memory-report"
+    ],
+    "observation": "USB serial: s0, s3, t2, t3; hex bytes at marker (8 bytes)",
+    "next": "Pico reports the supplied adapter’s aligned stack at lesson entry and marker words, not xv6 argc, argv or loader behaviour. t2 and t3 are the low and high words."
   },
   {
     "id": "ecall-write",
@@ -1180,9 +1196,13 @@
     "module": "chapter-11",
     "moduleTitle": "Chapter 11 — Operating systems",
     "unit": "11.3",
-    "mode": "target-limited",
-    "next": "The board does not supply xv6 system calls; compare the board’s serial output routine without treating it as ECALL.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report",
+      "memory-report"
+    ],
+    "observation": "USB serial: s0; hex bytes at msg (3 bytes)",
+    "next": "Pico adapter write returns a byte count; inspect s0 and the three msg bytes. Keep msg at least three bytes. To see original text, connect USB serial before reset; only the captured report repeats. No OS privilege transition."
   },
   {
     "id": "exceptions-interrupts",
@@ -1262,11 +1282,12 @@
     "module": "chapter-12",
     "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
     "unit": "12.1",
-    "mode": "planned",
-    "next": "Use board-qualified startup/serial output; do not reuse another machine’s memory-mapped UART addresses.",
+    "mode": "browser-build",
     "patterns": [
       "program-output"
-    ]
+    ],
+    "observation": "USB serial: program output",
+    "next": "Change the message and compare USB serial output. Pico uses SDK startup and USB output, not QEMU UART registers."
   },
   {
     "id": "startup-storage",
@@ -1275,11 +1296,13 @@
     "module": "chapter-12",
     "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
     "unit": "12.2",
-    "mode": "planned",
-    "next": "Expose actual board SDK initialised-data and zeroed-storage behaviour with a qualified linker/startup activity.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "observation": "USB serial: s0, s1, s2; hex bytes at init_image (8 bytes), run_data (8 bytes), zero_data (8 bytes)",
+    "next": "Pico starts on the SDK stack and explicitly copies and clears both 32-bit words. Compare complete eight-byte regions and stack alignment; SDK startup already ran. s0 and s1 are low words."
   },
   {
     "id": "linker-placement",
@@ -1288,9 +1311,13 @@
     "module": "chapter-12",
     "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
     "unit": "12.3",
-    "mode": "planned",
-    "next": "Compare real RP2350 flash and RAM placement while preserving the bootable image.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report",
+      "memory-report"
+    ],
+    "observation": "USB serial: t0, t1, t2, t4; hex bytes at marker (8 bytes), scratch (8 bytes)",
+    "next": "Compare actual RAM addresses of marker and scratch, and copied bytes. Inspect the flash load image in downloaded ELF32; board uses its own fixed linker script. t2 and t4 are the low/high words."
   },
   {
     "id": "mmio-poll",
@@ -1299,11 +1326,12 @@
     "module": "chapter-12",
     "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
     "unit": "12.4",
-    "mode": "planned",
-    "next": "Use the board’s own documented register map and a safe polling task.",
+    "mode": "browser-build",
     "patterns": [
-      "physical-behaviour"
-    ]
+      "register-report"
+    ],
+    "observation": "USB serial: s0, s1, s2, s3",
+    "next": "Pico polls real UART0 TXFF and writes once on reset. USB: s0 accepted writes, s1 baud, s2 timeout, s3 first byte written (-1 if none). Not wire-output evidence. Optional 3.3 V UART receiver: power off, connect RX to GP0 and GND to GND only; open before reset."
   },
   {
     "id": "timer-compare",
@@ -1312,11 +1340,12 @@
     "module": "chapter-12",
     "moduleTitle": "Chapter 12 — Bare-metal boot and I/O",
     "unit": "12.5",
-    "mode": "planned",
-    "next": "Use the RP2350 timer peripheral and verified bounded polling, not the emulator timer addresses.",
+    "mode": "browser-build",
     "patterns": [
-      "physical-behaviour"
-    ]
+      "register-report"
+    ],
+    "observation": "USB serial: s2, s3, s1",
+    "next": "Pico polls real elapsed microseconds using the SDK timer; s2 elapsed, s3 DELTA, s1 error. DELTA 0–1000000 only. No hardware compare interrupt."
   },
   {
     "id": "trap-save-restore",
@@ -1489,11 +1518,13 @@
     "module": "chapter-14",
     "moduleTitle": "Chapter 14 — Mastery assessments",
     "unit": "14.1",
-    "mode": "planned",
-    "next": "Design an RV32 assessment with explicit word width, bounded cases and guard evidence.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "observation": "USB serial: s0, s1, s2; hex bytes at before (8 bytes), after (8 bytes), out_before (40 bytes)",
+    "next": "Complete the editor program or use its reference. Signed 32-bit inputs and sums only; preserve eight-byte slots and guards. Compare min, max, sum and guard bytes."
   },
   {
     "id": "separate-caller",
@@ -1502,11 +1533,13 @@
     "module": "chapter-14",
     "moduleTitle": "Chapter 14 — Mastery assessments",
     "unit": "14.2",
-    "mode": "planned",
-    "next": "Needs an actual RV32 C/assembly multi-object firmware build.",
+    "mode": "browser-build",
     "patterns": [
-      "program-output"
-    ]
+      "register-report",
+      "memory-report"
+    ],
+    "observation": "USB serial: s0, s1, s2, sp; hex bytes at before (8 bytes), after (8 bytes), out_before (40 bytes), sp_before (8 bytes)",
+    "next": "Assembly-only ABI practice: implement stats.s first. Use LW on Pico and LD on RV64; SW each low and sign-extension high word of each 8-byte output. Signed 32-bit inputs/sums. Partial ABI evidence: s0–s2, sp before/after and guards; check all registers in browser."
   },
   {
     "id": "debug-statistics",
@@ -1515,11 +1548,13 @@
     "module": "chapter-14",
     "moduleTitle": "Chapter 14 — Mastery assessments",
     "unit": "14.3",
-    "mode": "planned",
-    "next": "Provide safe, bounded board-independent repair cases and a way to inspect actual results.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "observation": "USB serial: s0, s1, s2; hex bytes at before (8 bytes), after (8 bytes), out_before (40 bytes)",
+    "next": "Repair the TODOs for both targets: save/restore ra with SD/LD on RV64 and SW/LW on Pico. Signed 32-bit inputs and sums; keep eight-byte slots and guards."
   },
   {
     "id": "decode-trace",
@@ -1528,11 +1563,12 @@
     "module": "chapter-14",
     "moduleTitle": "Chapter 14 — Mastery assessments",
     "unit": "14.4",
-    "mode": "planned",
-    "next": "Port the computation but retain linked instruction decode and trace as a distinct tool observation.",
+    "mode": "browser-build",
     "patterns": [
       "register-report"
-    ]
+    ],
+    "observation": "USB serial: t1, t2, t3, t4",
+    "next": "Compare final t1, t2 and t3; Pico starts t4 at zero for the destination exercise. Positive in-bounds counts; signed 32-bit inputs/sums. Decode and trace RV64 in the browser, not on Pico."
   },
   {
     "id": "performance-explanation",
