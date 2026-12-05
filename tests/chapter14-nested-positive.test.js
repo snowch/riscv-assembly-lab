@@ -16,7 +16,7 @@ const cfg=JSON.parse(await readFile(new URL("debug-statistics.json",base),"utf8"
 const script=await readFile(new URL("../site/course/user.ld",import.meta.url),"utf8");
 const source=key=>readFile(new URL(cfg.projects[key].folder+"/lesson.s",base),"utf8");
 const build=program=>buildProject({entry:"lesson.s",files:[{name:"lesson.s",source:program},{name:"user.ld",source:script}],buildOptions:cfg.assessmentProject.buildOptions},assets,factories);
-const complete=program=>program.replace('.error "TODO: allocate aligned frame"','addi sp,sp,-16').replace('.error "TODO: save outer return address"','sd ra,8(sp)').replace('.error "TODO: complete remaining-count loop branch"','bnez a1,loop').replace('.error "TODO: restore outer return address"','ld ra,8(sp)').replace('.error "TODO: restore incoming stack pointer"','addi sp,sp,16');
+const complete=program=>program.replace('.error "TODO: allocate aligned frame"','addi sp,sp,-16').replace('    .error "TODO: save outer return address"','.ifndef LAB_PICO2\n    sd ra,8(sp)\n.else\n    sw ra,8(sp)\n.endif').replace('.error "TODO: complete remaining-count loop branch"','bnez a1,loop').replace('    .error "TODO: restore outer return address"','.ifndef LAB_PICO2\n    ld ra,8(sp)\n.else\n    lw ra,8(sp)\n.endif').replace('.error "TODO: restore incoming stack pointer"','addi sp,sp,16');
 const hex=n=>"0x"+n.toString(16),u=n=>BigInt.asUintN(64,n);
 const sha=value=>createHash("sha256").update(value).digest("hex");
 const bytes=xs=>xs.flatMap(x=>{const w=new Uint8Array(8);new DataView(w.buffer).setBigUint64(0,u(x),true);return [...w];});
