@@ -141,7 +141,7 @@ test("guide entry links work and help opens a new tab without disturbing a pause
   });
   await page.goto("/lessons/hello-world/");
   await page
-    .getByText("How the browser builds and runs it", { exact: true })
+    .getByText("Browser build, limits and debugging tools", { exact: true })
     .click();
   await expect(
     page.locator('details.explanation[open] a[href="../../using-the-workbench/"]'),
