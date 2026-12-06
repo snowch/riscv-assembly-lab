@@ -13,7 +13,7 @@
   "foldSource":true,
   "chapterStartBreakpoint":{"instruction":"sltu t3,t2,t0","label":"After ADD (before SLTU)"},
   "before":[
-    "In the browser, the program adds two values, keeping the low 64 bits. On Pico the corresponding branch keeps the low 32. It calculates carry in t3 and signed overflow in t4, not processor flags."
+    "ADD keeps the low 64 bits in the browser (32 on Pico). t3 is carry; t4 is signed overflow. No flags."
   ],
   "stepTeaching": "Inspect t0, t1 and the sum t2. Browser ADD keeps the low 64 bits. An unsigned sum that wraps is smaller than the first input. SLTU writes 1 if the first source is smaller than the second when read unsigned, otherwise 0. The result in t3 is a register value, not a flag.",
   "firstRun":"Leave After ADD (before SLTU) selected. Choose Start debugging. Predict carry, step SLTU and inspect t3.",
