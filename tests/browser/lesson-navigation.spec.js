@@ -13,7 +13,7 @@ test("opening the lesson resource guide keeps the paused execution and draft", a
   await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:45000});
   const position=await page.locator("#step-location").textContent();
   const resources=page.getByRole("region",{name:"Lesson resources"});
-  const guide=resources.locator("#playground-help");
+  const guide=resources.locator("details").filter({has:page.getByText("Executable layout",{exact:true})});
   await guide.locator("summary").press("Space");
   await expect(guide).toHaveJSProperty("open",true);
   await guide.locator("summary").press("Space");
@@ -69,8 +69,10 @@ test("breadcrumbs provide a compact accessible course menu and reveal the linked
       await expect(page.locator("#add-before-t2")).toHaveText("—");
       await expect(page.locator("#add-after-t2")).toHaveText("—");
       const resources = page.getByRole("region", { name: "Lesson resources" });
-      await expect(resources.locator("summary")).toHaveCount(6);
-      await expect(resources.locator("#pico-build-help > summary")).toHaveText("Build and install on Pico 2");
+      await expect(resources.locator("summary")).toHaveCount(4);
+      await expect(resources.locator("#pico-build-help")).toHaveCount(0);
+      await expect(page.locator("#open-lesson-playground")).toBeEnabled();
+      await expect(resources.locator("#playground-help")).toHaveCount(0);
       const reference = resources.locator("#lesson-references");
       await expect(reference.locator("summary > .ui-icon")).toBeVisible();
       await expect(reference.locator(".resource-description")).toContainText(
@@ -79,7 +81,7 @@ test("breadcrumbs provide a compact accessible course menu and reveal the linked
       // Complete-source reference intentionally has no second visible listing.
       await expect(resources.locator("#complete-program")).toBeHidden();
       await expect(resources.locator("#complete-program-guide")).toBeHidden();
-      await expect(resources.locator("summary:visible")).toHaveCount(4);
+      await expect(resources.locator("summary:visible")).toHaveCount(2);
       for (const summary of await resources.locator("summary:visible").all()) {
         await expect(summary.locator(".resource-chevron svg")).toBeVisible();
         expect(
@@ -89,8 +91,8 @@ test("breadcrumbs provide a compact accessible course menu and reveal the linked
         ).toBe(20);
       }
       const completion = await page.locator(".lesson-completion").boundingBox();
-      for (const id of ["playground-help"]) {
-        const guide = resources.locator("#" + id);
+      {
+        const guide = resources.locator("details").filter({has:page.getByText("Executable layout",{exact:true})});
         await guide.locator("summary").focus();
         await page.keyboard.press("Space");
         await expect(guide).toHaveJSProperty("open", true);

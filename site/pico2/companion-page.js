@@ -23,6 +23,7 @@ if (group) {
   const build = document.getElementById("pico-companion-build");
   const download = document.getElementById("pico-companion-download");
   const elfDownload = document.getElementById("pico-companion-elf");
+  const inlineScope = document.getElementById("pico-inline-scope");
   const targetDetails = document.querySelector(".pico-target-details");
   const unavailable = document.getElementById("pico-draft-unavailable");
   const feedback = document.getElementById("pico-companion-feedback");
@@ -119,6 +120,7 @@ if (group) {
   function refresh() {
     const source = snapshot();
     group.hidden = source === null;
+    if (inlineScope) inlineScope.hidden = source === null;
     if (targetDetails) targetDetails.hidden = source === null;
     const view=current();
     if (mode === "standalone") {

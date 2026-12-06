@@ -165,8 +165,11 @@
         "label": "t4"
       }
     ],
-    "scope": "Use 32-bit words on Pico; try 0x123400b4 instead of the 64-bit high-guard example. Inspect the named report.",
-    "boardTask": "Start with 0x123400b4 and check which bits survive the masks on the board."
+    "scope": "Use 32-bit words on Pico; try 0x123400b4 instead of the 64-bit high-guard example. Inspect the named report. This report applies to the main example; the separate exercises use different result registers.",
+    "boardTask": "Start with 0x123400b4 and check which bits survive the masks on the board.",
+    "drafts": [
+      "explore"
+    ]
   },
   "shift-and-sign": {
     "outputs": [
@@ -186,8 +189,11 @@
         "label": "t4"
       }
     ],
-    "scope": "Pico register shifts use the low five count bits; try counts 32 and 33. Immediate counts 0\u201331 only; RV64 examples remain browser-only.",
-    "boardTask": "Compare register shift counts 32 and 33 on the board."
+    "scope": "Pico register shifts use the low five count bits; try counts 32 and 33. Immediate counts 0\u201331 only; RV64 examples remain browser-only. This report applies to the main example; the separate exercises use different result registers.",
+    "boardTask": "Compare register shift counts 32 and 33 on the board.",
+    "drafts": [
+      "explore"
+    ]
   },
   "compare-same-bits": {
     "outputs": [
@@ -800,7 +806,7 @@
         "label": "ra"
       }
     ],
-    "scope": "Repair both nops: SD ra,8(sp) for RV64 and SW ra,8(sp) for Pico. Run in the browser first; a broken return may hang the board. Other follow-up drafts are browser-only.",
+    "scope": "Repair the missing save in both target branches and verify the browser return first; a broken return may hang the board. Other follow-up drafts are browser-only.",
     "drafts": [
       "explore",
       "reference"

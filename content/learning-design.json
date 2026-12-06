@@ -1,0 +1,908 @@
+{
+  "hello-world": {
+    "prepare": "",
+    "check": "Choose your own message of a different length. Predict the output before building, then explain why the assembler updates the byte count without an instruction edit.",
+    "prerequisites": []
+  },
+  "meet-the-machine": {
+    "prepare": "",
+    "check": "Change the second input from 4 to a new small number. Before each step, name the destination and predict its value. Explain why ADD does not use the old destination value.",
+    "prerequisites": [
+      "hello-world"
+    ]
+  },
+  "source-to-machine": {
+    "prepare": "",
+    "check": "Compare 2047 and 2048 as the first LI constant. Predict how many machine instructions each needs, then step through the current linked rows. Explain why one source line can require more than one step.",
+    "prerequisites": [
+      "meet-the-machine"
+    ]
+  },
+  "program-structure": {
+    "prepare": "Find the first `ecall` (environment call). Register `a7` selects write (16) or exit (2). For write, `a0` selects output stream 1, `a1` holds the message address and `a2` its byte count. After write, a0 holds the returned count. For exit, a0 carries the status.",
+    "check": "Choose a new message of your own. Before stepping the write request, predict the byte count including the newline. Explain why the exit request does not need a message address or length.",
+    "prerequisites": [
+      "hello-world",
+      "source-to-machine"
+    ]
+  },
+  "add-inside-processor": {
+    "prepare": "",
+    "check": "Change only the ADD destination to t3. Predict the result and step the actual current program. Explain which register receives the sum and which inputs stay unchanged; use Tools → Registers to inspect t3.",
+    "prerequisites": [
+      "meet-the-machine",
+      "source-to-machine"
+    ]
+  },
+  "focus-on-instructions": {
+    "prepare": "The label `inspect_result` marks the first instruction after the calculation.",
+    "check": "With your own two small inputs, compare the result in expanded and folded views. Explain why the number of machine instructions and the result stay the same for the same source.",
+    "prerequisites": [
+      "source-to-machine",
+      "program-structure"
+    ]
+  },
+  "write-your-own-program": {
+    "prepare": "Start with `.text`, `.global _start` and the label `_start:`, each on its own line. Put your calculation next. After `inspect_result:`, finish with `li a0,0`, `li a7,2` and `ecall`, using the exit request from lesson 1.4.",
+    "check": "Make your own input triple with a negative number and a zero. Predict the sum, check t2 at inspect_result and explain which instruction in your program uses the first partial sum.",
+    "prerequisites": [
+      "program-structure",
+      "focus-on-instructions"
+    ]
+  },
+  "take-program-outside": {
+    "prepare": "An assembly source file (.s) is editable text. A linked executable (ELF, Executable and Linkable Format) is the file the browser machine can load. Playground can build your own complete program from the source without the original lesson.",
+    "check": "Import a copy of your own program, change an input and debug it in Playground. Explain how the changed register proves that the newly edited source was built.",
+    "prerequisites": [
+      "write-your-own-program"
+    ]
+  },
+  "read-bits": {
+    "prepare": "",
+    "check": "Predict whether replacing 0x2a with 0b00101010 changes the result; then try a genuinely different literal such as 0x1f. Explain what changes in t0 and t2 and why.",
+    "prerequisites": [
+      "meet-the-machine"
+    ]
+  },
+  "one-pattern-two-readings": {
+    "prepare": "",
+    "check": "If you negate 7, why do the signed and unsigned readings of the result differ even though they describe one unchanged bit pattern? Predict both readings at the width you are using before comparing.",
+    "prerequisites": [
+      "read-bits"
+    ]
+  },
+  "add-subtract": {
+    "prepare": "SUB t4,t3,t1 (subtract) reads t3 and subtracts t1, its second source operand, writing t4. In ADDI t3,t2,-3, add immediate subtracts three; an operation keeps only the bits that fit the register.",
+    "check": "Change the initial constants to 2 and 6. Predict t2, t3 and t4, then explain why reversing SUB's two source operands changes the result even though reversing ADD's operands does not.",
+    "prerequisites": [
+      "meet-the-machine",
+      "one-pattern-two-readings"
+    ]
+  },
+  "carry-overflow": {
+    "prepare": "Carry means the unsigned sum does not fit; signed overflow means the signed sum falls outside its signed range. SLTU t3,t2,t0 (set if less than unsigned) tests the wrapped sum; SLT finds each sign by comparing with x0, XOR (exclusive OR) flags differing signs, and AND requires both input-sign mismatches.",
+    "check": "Use t0=-3 and t1=-4. Can an unsigned carry occur even though their signed sum still fits? Predict t3 and t4 separately and explain their values after the final AND.",
+    "prerequisites": [
+      "one-pattern-two-readings",
+      "add-subtract"
+    ]
+  },
+  "word-results": {
+    "prepare": "The W suffix means a 32-bit word here: ADDW (add word), SUBW (subtract word) and ADDIW (add immediate word) write a full register by repeating the low result's sign bit into its upper 32 bits on RV64. In Pico builds those instructions are skipped; the common ADD remains.",
+    "check": "If t0 is 0x0000000080000000 and t1 is 0, why can browser t2 and t3 have identical low halves but different full signed readings? Compare the actual results and predict the Pico's common ADD reading separately.",
+    "prerequisites": [
+      "one-pattern-two-readings",
+      "carry-overflow"
+    ]
+  },
+  "change-selected-bits": {
+    "prepare": "A mask is a pattern that selects bit positions: ANDI t1,t0,0x20 (AND immediate) keeps positions where both input and mask have 1s. ORI (OR immediate) sets positions with mask 1, XORI (exclusive OR immediate) toggles them, and the first operand receives each result.",
+    "check": "Change t0 to 0x10000025. Predict what setting, clearing and toggling do to bits 0, 5 and 2 and whether the high bit stays unchanged; explain why the clear mask must include the other high bits.",
+    "prerequisites": [
+      "read-bits",
+      "word-results"
+    ]
+  },
+  "shift-and-sign": {
+    "prepare": "SLL t2,t0,t1 means shift left logical: t0 supplies the bits and t1 supplies the shift count. SRL (shift right logical) fills with zeroes; SRA (shift right arithmetic) copies the sign bit, and the I suffix on SRLI/SRAI means the count is an immediate constant.",
+    "check": "Use t0=-11 and t1=2; predict the sign and fill bits of both right-shift destinations. Explain why the results differ despite an identical count; on Pico, predict what changes when that count is 32.",
+    "prerequisites": [
+      "change-selected-bits"
+    ]
+  },
+  "compare-same-bits": {
+    "prepare": "SLT t2,t0,t1 means set if less than signed; SLTU t3,t0,t1 uses unsigned readings of the same registers. In SLTI/SLTIU (set if less than immediate), the second input is a signed encoded constant extended to register width, even when the comparison is unsigned.",
+    "check": "Try t0=0x80000000 and t1=2. Before running, explain how the signed reading of t0 differs on the browser and on Pico, then predict their signed and unsigned comparison indicators.",
+    "prerequisites": [
+      "one-pattern-two-readings",
+      "shift-and-sign"
+    ]
+  },
+  "branch-next-pc": {
+    "prepare": "BLT t0,t1,choose_first means branch if less than: jump to that label only when the first signed value is smaller, otherwise proceed to the next instruction (fall through). JAL x0,done unconditionally jumps past the other assignment and discards the saved address.",
+    "check": "Try equal inputs and then a case where the first input is smaller, different from the starter. Predict both the path and t2; why does the branch itself not write the minimum?",
+    "prerequisites": [
+      "compare-same-bits"
+    ]
+  },
+  "jump-next-pc": {
+    "prepare": "JAL (jump and link) jumps to its label and writes the following instruction's address to its destination; JALR (jump and link register) instead computes its target from a register plus an offset. In JALR x0,0(t0), that expression means the saved address in t0 plus zero, not a memory read.",
+    "check": "In the starter, identify the address stored in t0 and the distinct first jump target. Change the two addition constants to different small numbers, predict which order they execute in, then check the link, PC and final result.",
+    "prerequisites": [
+      "branch-next-pc"
+    ]
+  },
+  "loop-sum": {
+    "prepare": "The stop check is before the body: BLT t0,t1,done ends the loop if N is smaller than the next number; ADD accumulates that number, ADDI increments the counter, and JAL x0,loop jumps back. This means a zero input can skip the whole body.",
+    "check": "For N=2, predict t1 and t2 at the last loop pause before exit. Explain why the check must allow the final number when t1 equals N, not stop at equality.",
+    "prerequisites": [
+      "jump-next-pc"
+    ]
+  },
+  "multiply-halves": {
+    "prepare": "MUL t2,t0,t1 (multiply) writes the low register-width half of the product. MULH, MULHU and MULHSU (multiply high, high unsigned, high signed–unsigned) each read two operands and write the high half under the indicated signed/unsigned interpretation; MULW is the RV64-only word product.",
+    "check": "Try -3 × 5; before stepping, predict whether the low half depends on interpreting the operands as signed or unsigned. Explain why the high-half registers can disagree while the low half is shared.",
+    "prerequisites": [
+      "word-results",
+      "one-pattern-two-readings"
+    ]
+  },
+  "divide-and-remainder": {
+    "prepare": "DIV t2,t0,t1 means divide: t0 is divided by t1 and t2 receives the signed quotient; REM t3,t0,t1 writes the signed remainder. DIVU/REMU interpret the inputs as unsigned; the RV64 W forms operate on the low words and sign-extend their results.",
+    "check": "Predict the signed quotient and remainder for -13 ÷ 5, then check whether quotient × divisor + remainder equals the original dividend. Explain why the result is not the same reasoning as rounding down.",
+    "prerequisites": [
+      "one-pattern-two-readings",
+      "word-results"
+    ]
+  },
+  "decimal-digit-counter": {
+    "prepare": "DIVU (unsigned divide) reads two input registers and puts the nonnegative integer quotient in its destination; BNE (branch if not equal) compares two registers and selects a loop label. Reuse the earlier loop invariant and zero-input reasoning; the blank calculation is deliberately yours to design.",
+    "check": "Try 199 and 2000, then 0. Explain why one pass through your loop accounts for one digit and why the algorithm finishes, including the zero case, while t0 remains unchanged.",
+    "prerequisites": [
+      "loop-sum",
+      "divide-and-remainder"
+    ]
+  },
+  "read-add-bits": {
+    "prepare": "A linked ADD word contains a code for the operation (opcode and function fields) and three register numbers: in ADD t2,t0,t1, rd is t2 and rs1/rs2 are t0/t1. The four bytes appear in ascending address order, least-significant byte first; the 32-bit word is not a register value.",
+    "check": "Change only the input constants, leaving the ADD source text alone: predict whether its linked word changes and which register value changes. Explain the difference between a register number encoded in an instruction and the value held there.",
+    "prerequisites": [
+      "add-inside-processor",
+      "read-bits"
+    ]
+  },
+  "read-immediate-offsets": {
+    "prepare": "An address names a byte in memory; LA t0,words loads the address of the data, not the data itself. LD t2,-8(t0) (load doubleword) reads eight bytes at t0−8, whereas SD t2,8(t0) (store doubleword) writes eight bytes at t0+8 from t2; the instruction encodes a signed offset, not the whole address.",
+    "check": "Change the browser LD offset to 0 and leave the store offset unchanged. Predict which eight-byte value will be copied, then step to check. The Pico branch uses separate LW/SW offsets.",
+    "prerequisites": [
+      "read-add-bits",
+      "add-subtract"
+    ]
+  },
+  "read-pc-relative-offsets": {
+    "prepare": "BEQ (branch if equal), BNE (branch if not equal) and JAL have a signed byte displacement relative to the address of that very instruction. Reassemble its split immediate fields in bit order, adding the implicit low zero for even offsets; the saved JAL link is the following instruction address, not that displacement.",
+    "check": "Predict why the backwards jump's signed offset and encoded word do not change when N changes, then step a different N. Which two candidate PCs does the conditional branch select between?",
+    "prerequisites": [
+      "branch-next-pc",
+      "jump-next-pc"
+    ]
+  },
+  "read-upper-immediates": {
+    "prepare": "LUI t0,0x12345 (load upper immediate) appends 12 zero bits to the 20-bit field; AUIPC t1,0x1 (add upper immediate to PC) adds that shifted value to the AUIPC instruction's own address. The browser sign-extends bit 31 into a 64-bit register; Pico results stay 32 bits.",
+    "check": "If an extra instruction moves both U instructions to different addresses without changing their operands, which destination must change and why? Use the actual linked PCs to check your explanation.",
+    "prerequisites": [
+      "read-immediate-offsets"
+    ]
+  },
+  "pseudo-instructions-and-linking": {
+    "prepare": "LI loads an integer, LA loads an address, and CALL jumps to a routine while saving the return address in ra; RET uses that saved address to return. An object file is assembler output before final addresses are chosen; relocation records tell the linker which instruction fields need adjustment.",
+    "check": "Change the first LI constant to 2048 and compare the mapped rows with the starter; then change LA to another named datum. Explain why one edit can alter instruction count while the other requires resolving a symbol's address.",
+    "prerequisites": [
+      "source-to-machine",
+      "read-upper-immediates"
+    ]
+  },
+  "fetch-to-next-pc": {
+    "prepare": "Fetch reads the linked instruction at the PC; decode identifies its operation and operands; execute calculates the intended result; commit writes the destination or selects the next PC. The stage controls illustrate these tasks, while Step instruction observes an actual completed instruction.",
+    "check": "Predict the next PC when the compared values are unequal. Advance the teaching model before pressing Step: can any model stage change a real register or PC, and how does the subsequent observed step differ?",
+    "prerequisites": [
+      "read-add-bits",
+      "branch-next-pc"
+    ]
+  },
+  "single-cycle-datapath": {
+    "prepare": "A datapath is the route values take: a register file supplies operands, an arithmetic/logic unit computes, and a multiplexer (mux) chooses between inputs; writeback selects data to put into a register. The single-cycle picture treats one instruction as one model clock period, not a board timing result.",
+    "check": "For the load and the ADD, identify which input of the writeback choice supplies the destination value. Then explain why a conditional branch selects the next PC but writes no destination register?",
+    "prerequisites": [
+      "fetch-to-next-pc",
+      "read-immediate-offsets"
+    ]
+  },
+  "multi-cycle-execution": {
+    "prepare": "A clock period is one model time interval; a latch temporarily holds a value for the next interval (IR is the instruction register). The model separates intermediate calculations from writing the architectural destination or PC; advancing its periods does not advance the real machine.",
+    "check": "At the period that computes the ADD sum, predict whether the actual destination register has changed. Compare model and actual Step, then explain why matching final states on another processor cannot establish its cycle count or elapsed time.",
+    "prerequisites": [
+      "single-cycle-datapath"
+    ]
+  },
+  "independent-loop-decode": {
+    "prepare": "Use counts 0–20 and signed increments −2048 to 2047: BEQ t0,x0,inspect_result checks whether the count is zero and JAL x0,loop repeats the body. The earlier instruction formats let you decode the actual word and predict register changes; trace only real steps, not skipped intervals or assumed clock cycles.",
+    "check": "Trace one fresh nonzero case with a negative increment, then a count of zero. Explain why a zero result alone cannot establish that the loop's arithmetic is repaired; record which branch/instruction changed t0 and t2 before checking the final result.",
+    "prerequisites": [
+      "loop-sum",
+      "read-pc-relative-offsets"
+    ]
+  },
+  "addresses-and-values": {
+    "prepare": ".balign 8 makes the next location begin at a multiple of eight; .dword allocates eight initialized bytes. SUB t4,t1,t0 measures the distance between the two linked addresses in bytes; it does not read their contents.",
+    "check": "Set both .dword values to 17. Before stepping, predict whether t0 and t1 become equal, and whether t2 and t3 become equal; verify the address and value pairs separately.",
+    "prerequisites": [
+      "read-immediate-offsets"
+    ]
+  },
+  "load-store-eight-bytes": {
+    "prepare": "In LD t1,8(t0), the CPU adds eight bytes to the base address in t0 and reads from that location into t1; SD t1,16(t0) uses the same addressing rule but writes from t1. The least-significant byte goes at the lowest address on these little-endian targets.",
+    "check": "Change the source .dword to 0x0102030405060709. Which exact eight destination bytes will change after the store, and will either the source or guard change? Verify the actual memory.",
+    "prerequisites": [
+      "addresses-and-values"
+    ]
+  },
+  "memory-widths-and-endian": {
+    "prepare": "LB/LBU read one byte, LH/LHU two, LW/LWU four and LD eight in RV64; the U form fills unused high bits with zero, while the signed form extends the sign bit. SB/SH/SW/SD write only the low one/two/four/eight bytes of the register named first; the second operand identifies the byte address.",
+    "check": "Change the low byte of block to 0x81, leaving its other bytes fixed. Predict the two readings in t1 and t2 and explain why they differ even though both instructions read exactly one identical byte.",
+    "prerequisites": [
+      "load-store-eight-bytes"
+    ]
+  },
+  "alignment-and-target-behavior": {
+    "prepare": "ANDI t3,t4,7 keeps the low three address bits: zero means an eight-byte-aligned address; the Pico four-byte load uses mask 3 and checks both space and alignment before LW. An aligned address does not guarantee that the whole access is inside the allocated object.",
+    "check": "For offsets 4 and 16 from the aligned bytes label, classify natural alignment for a four-byte and an eight-byte load before running either qualified target; explain why an aligned address beyond the allocation would still be invalid.",
+    "prerequisites": [
+      "memory-widths-and-endian"
+    ]
+  },
+  "array-indexing": {
+    "prepare": "Follow t0 as the array base, t1 as count, t2 as index, t4 as sum and t5/t6 as the minimum/maximum; SLLI a3,t2,3 calculates the byte displacement. BGEU t2,t1,inspect_result compares the nonnegative index and count before any read; the first loaded value initializes both extrema.",
+    "check": "Use five negative values and count 3. Predict which third element address is read and whether zero can be the maximum; verify the sum, extrema and count without reading the last two elements.",
+    "prerequisites": [
+      "loop-sum",
+      "load-store-eight-bytes"
+    ]
+  },
+  "pointer-reversal": {
+    "prepare": "Before each swap, t0 and t2 point to the two elements and the loads preserve both original values in registers; BGEU t0,t2,inspect_result stops when the left pointer reaches or passes the right one. The two guard values sit outside the array to detect unintended writes.",
+    "check": "Use count 4 with five unequal values. Predict which two pointer pairs are swapped, which element outside the selected prefix remains unchanged and whether either guard may change; inspect the resulting bytes.",
+    "prerequisites": [
+      "array-indexing"
+    ]
+  },
+  "bounded-strings": {
+    "prepare": "t2/t3 are source/destination capacities in bytes, t4 the number scanned, and t6 the status: 0 copied, 1 no terminator in bounds, 2 destination too small. LBU a4,0(a3) reads one unsigned byte for BEQZ a4,found; SB a4,0(a3) writes one byte during the later copy.",
+    "check": "Give source bytes a NUL in the first position, and try destination capacities 0 then 1. Explain why both runs count zero characters but only one can copy the terminator, and compare actual status, destination and guard.",
+    "prerequisites": [
+      "array-indexing",
+      "memory-widths-and-endian"
+    ]
+  },
+  "record-layout": {
+    "prepare": ".zero 3 reserves three zero bytes; .word places four bytes and .dword eight, so a record starts every 16 bytes. SLLI t2,t1,4 forms the selected record displacement; offsets 0,4,8 then select its tag, signed reading and total.",
+    "check": "Choose index 2 and change that record's reading to -9. Predict which record address is selected and which field can change after the run; verify both the reading and the untouched neighboring records.",
+    "prerequisites": [
+      "memory-widths-and-endian",
+      "alignment-and-target-behavior",
+      "array-indexing"
+    ]
+  },
+  "array-string-library": {
+    "prepare": "For sum_array, a0 is the base and a1 the count, with sum returned in a0; for copy_bounded, a0/a1 are the two pointers and a2/a3 capacities, with status and length/count returned in a0/a1. JAL ra,label saves the following address, JALR x0,0(ra) returns; write within bounds and leave s registers and sp untouched in these leaf routines.",
+    "check": "Choose an empty array and a string without any NUL inside the source capacity. Explain separately how each routine finishes and which outputs, destination bytes and guard should remain unchanged; then test your implementations.",
+    "prerequisites": [
+      "array-indexing",
+      "bounded-strings",
+      "jump-next-pc"
+    ]
+  },
+  "leaf-call": {
+    "prepare": "A leaf function calls no other function. In JAL ra,add_pair, ra receives the address after this call, not a0's arithmetic result; JALR x0,0(ra) uses that link without replacing it.",
+    "check": "If the caller's two input values change but the instructions and their addresses stay the same, which of a0, t2, ra and the final sp can differ? Verify the actual result and return address.",
+    "prerequisites": [
+      "jump-next-pc"
+    ]
+  },
+  "argument-return-convention": {
+    "prepare": "ABI means Application Binary Interface: a shared calling convention. A caller must not rely on temporary t registers surviving another function, while an s register such as the sentinel (known test value) in s0 and the stack pointer must be preserved.",
+    "check": "Set both input arguments to different values in the sentinel draft. Which result register should change, which known saved value must remain unchanged and why? Check before and after the call.",
+    "prerequisites": [
+      "leaf-call"
+    ]
+  },
+  "stack-frame": {
+    "prepare": "sp holds the current stack address; ADDI sp,sp,-16 reserves a 16-byte frame, so 8(sp) is eight byte addresses above the new sp. Saving ra with SD/SW before the inner call, then loading it with LD/LW, preserves the original outer link.",
+    "check": "Change the two input values but hold the call structure fixed. Before the inner call and after it returns, explain which return address is held in ra and which is in the saved stack slot; check that final sp equals entry sp.",
+    "prerequisites": [
+      "leaf-call",
+      "alignment-and-target-behavior"
+    ]
+  },
+  "nested-call-repair": {
+    "prepare": "NOP performs no work; the missing instruction in each target branch occurs after reserving the stack frame but before the inner call. Compare the actual outer link in ra before the call with the slot at 8(sp) before trusting the later LD/LW restore.",
+    "check": "Before attempting the final return, identify the first observation that shows why the old address cannot be restored. After repairing, vary the input and verify both the return PC and sp, not only the arithmetic result.",
+    "prerequisites": [
+      "stack-frame"
+    ]
+  },
+  "stack-arguments-recursion": {
+    "prepare": "Factorial means n × (n−1) × … × 1, with 0! = 1; the function calls itself with a0−1 until BEQZ a0,base branches to that final case. Each active positive n gets its own 16-byte frame and saved n/ra; the caller separately reserves the ninth argument at 0(sp).",
+    "check": "With ninth argument 4 and first argument 7, then factorial input 2, predict the two separate results and the number of recursive frames; inspect individual n values, returns and initial/final sp.",
+    "prerequisites": [
+      "stack-frame",
+      "multiply-halves"
+    ]
+  },
+  "c-assembly-interoperability": {
+    "prepare": "In calculate.c, extern long asm_add(long a,long b) declares a function implemented in another file; the name and signature agree with the assembly's a0/a1 inputs and a0 return. In the File selector both C and assembly are editable project files; long is 64-bit on browser LP64 and 32-bit on Pico ILP32.",
+    "check": "Change the caller inputs to -2 and 7 in each project direction. Predict the return of asm_add or c_add and then the final s1 separately. Explain why both projects can agree despite different generated assembly.",
+    "prerequisites": [
+      "argument-return-convention",
+      "pseudo-instructions-and-linking"
+    ]
+  },
+  "aggregate-layout-abi": {
+    "prepare": "In record.c, struct groups fields, r->tag reads a field through the pointer r, and sizeof(r) counts the bytes of the local Record including padding; the two-long Pair is passed by value. LP64 means long/pointer are 64 bits in the browser; ILP32 means int/long/pointer are 32 bits on Pico.",
+    "check": "In start.s change only the record's .word -12 to .word -9; what changes? Which offsets, structure size, pair results and score change? Verify the actual browser layout and optionally compare the separately qualified 12-byte Pico layout, not the same total byte width.",
+    "prerequisites": [
+      "record-layout",
+      "c-assembly-interoperability"
+    ]
+  },
+  "stats-library": {
+    "prepare": "Each a2 points to a separate output object: offsets 0,8,16 hold min, max and validity; return sum in a0 rather than overwriting an input. The known s1=99 and the two surrounding guards test that the leaf preserved caller state and wrote only the intended slots; the second caller tests reuse.",
+    "check": "Try a different all-negative array with first count zero and second count three. Predict which out1/out2 fields are meaningful and what the guards must show; explain why an empty result's zero extrema are placeholders rather than real minimum/maximum.",
+    "prerequisites": [
+      "array-indexing",
+      "argument-return-convention",
+      "c-assembly-interoperability"
+    ]
+  },
+  "directives-sections-symbols": {
+    "prepare": "Assembler directives describe where bytes go: `.text` holds code, `.data` initialized data and `.bss` zero-initialized storage. `.globl name` exports a symbol, and `.zero 8` reserves eight zero bytes. Each object file records instructions, data and symbols. The linker resolves names and assigns final addresses.",
+    "check": "In start.s change only the input declaration to -8. Before assembling, predict which object contains the changed initialized bytes and where double_value is defined; after linking verify the new result without claiming object-file addresses were final.",
+    "prerequisites": [
+      "program-structure",
+      "c-assembly-interoperability"
+    ]
+  },
+  "object-unresolved-symbols": {
+    "prepare": "ET_REL means a relocatable object file; binding describes whether a symbol is local to one object or global, and Undefined means a reference still needs a definition. The object can exist before the linker patches the call relocation, but a link failure means no new executable to run.",
+    "check": "If double.s defines the correct label but no longer exports it, can Assemble objects only succeed and can the project link? Use the relevant symbol rows and actual diagnostic to justify the distinction.",
+    "prerequisites": [
+      "directives-sections-symbols"
+    ]
+  },
+  "pc-relative-relocations": {
+    "prepare": "AUIPC t0,%pcrel_hi(item) adds a rounded high displacement in 4096-byte units to its own PC; ADDI t0,t0,%pcrel_lo(anchor) adds the signed remaining bytes. The low relocation names the high instruction's anchor, not another load of item; the final address must come from actual linked instruction fields.",
+    "check": "Insert .zero 16 immediately before item: in data.s, leaving the stored value fixed. Predict which linked address and displacement must change, then compare actual t0 after ADDI and s1 after LD; explain why data value and address are separate.",
+    "prerequisites": [
+      "read-upper-immediates",
+      "object-unresolved-symbols"
+    ]
+  },
+  "linker-relaxation": {
+    "prepare": ".option relax permits the assembler to record a relaxable call; --relax/--no-relax are the linker settings that allow/prohibit shortening an eligible sequence. The object hash is a fingerprint of its bytes: keep the identical input objects and compare actual linked instruction lengths and the address immediately after each call.",
+    "check": "Change li a0,7 in start.s to li a0,3 without changing the call, assemble once, then link with both settings. Explain how the two saved return addresses may differ while the result is the same, using return_here and actual byte lengths rather than timing.",
+    "prerequisites": [
+      "pc-relative-relocations"
+    ]
+  },
+  "elf-headers-segments": {
+    "prepare": "ELF means Executable and Linkable Format: the header gives entry, section headers organize content and PT_LOAD rows tell the loader where file bytes map into memory. NOBITS storage has a runtime extent but no initialized file bytes of its own; compare filesz (file-backed length) and memsz (mapped length), not file offset and runtime address.",
+    "check": "In start.s increase scratch's .zero allocation and keep the computation unchanged. Predict which memory extent can grow without extra initialized contents; verify actual section/segment sizes and final s1 rather than assuming exactly how the linker pads.",
+    "prerequisites": [
+      "program-structure",
+      "directives-sections-symbols"
+    ]
+  },
+  "linker-scripts-placement": {
+    "prepare": "In layout.ld, ENTRY(_start) sets the browser executable entry, PHDRS defines load segments, SECTIONS places input sections, and . = 0x12000 moves the location counter to the data base; NOLOAD reserves storage rather than storing initialized bytes. The Pico comparison uses a separate fixed SDK layout and only the starter source's data edits.",
+    "check": "Before moving the browser data base to a fresh valid nonoverlapping value, predict the relationship of value and buffer addresses to that base and whether the loaded value changes; verify t0/t1 and both slots. Why must Pico use its own script?",
+    "prerequisites": [
+      "elf-headers-segments"
+    ]
+  },
+  "mixed-project-repair": {
+    "prepare": "Assemble objects only compiles calculate.c and assembles start.s/add.s separately, while linking matches the extern add_pair() declaration to the symbol actually defined in add.s. A source can assemble and link yet compute the wrong arithmetic; inspect the first failing stage rather than the previous successful artifact.",
+    "check": "Compare the missing-name draft with the wrong-arithmetic draft using the same fresh inputs. Which can produce a new ELF, and which can produce the wrong s1? Explain from actual diagnostics and runtime results rather than guessing.",
+    "prerequisites": [
+      "c-assembly-interoperability",
+      "object-unresolved-symbols"
+    ]
+  },
+  "rebuild-exported-source": {
+    "prepare": "Download project ZIP saves the editable files for Import project ZIP. Download build evidence ZIP saves the build options and generated artifacts, for independent inspection. The optional native commands use objdump to display instructions and readelf to inspect ELF structures.",
+    "check": "Edit the C constant and inputs, export and reimport the exact project, rebuild and compare s1 plus saved source and option identity. Which evidence demonstrates matching behavior, and why would different compiler output bytes not by themselves prove a different result?",
+    "prerequisites": [
+      "mixed-project-repair",
+      "elf-headers-segments"
+    ]
+  },
+  "clock-latency-throughput": {
+    "prepare": "The four body instructions execute once each before inspect_result; only Step instruction from the entry captures them individually, not Continue. Each model cycle lasts one clock period, so with the same instruction count a higher assumed CPI (cycles per instruction) means more cycles while a higher assumed clock frequency means shorter cycles.",
+    "check": "For the same captured count, predict whether doubling the model frequency changes cycles, elapsed model time or t2; explain why the actual arithmetic result does not change.",
+    "prerequisites": [
+      "fetch-to-next-pc",
+      "loop-sum"
+    ]
+  },
+  "five-stage-pipeline": {
+    "prepare": "IF fetches an instruction, ID decodes it and reads registers, EX calculates, MEM accesses memory if needed, and WB writes its result; in the teaching model independent instructions occupy different stages at the same time. Run to result checks t0–t3, not this schedule.",
+    "check": "In a fresh five-instruction sequence, explain why the time until the first WB and the rate of later completions describe different things.",
+    "prerequisites": [
+      "clock-latency-throughput"
+    ]
+  },
+  "data-hazards-forwarding": {
+    "prepare": "A read-after-write dependency means an instruction needs a value that an earlier instruction produces: LD t2,0(t0) produces the value used by ADD t3,t2,t1. Forwarding passes a ready value directly to its consumer instead of waiting for register writeback; the load's data becomes ready after MEM, so its immediately dependent ADD still waits in this model.",
+    "check": "With forwarding on, predict whether a dependent arithmetic instruction after an ALU operation or after a load needs the same wait; explain which stage supplies the operand.",
+    "prerequisites": [
+      "five-stage-pipeline",
+      "load-store-eight-bytes"
+    ]
+  },
+  "control-hazards-flush": {
+    "prepare": "BNEZ t0,loop branches back while the counter is nonzero; taken means the next PC is the branch target, not taken means the next instruction. The model guesses this direction before EX; a wrong guess discards (flushes) two younger modeled slots, never extra actual architectural instructions.",
+    "check": "For one fresh positive loop count, use the observed branch directions to explain why changing the fixed guess changes modeled wrong-path cost but not the final counter.",
+    "prerequisites": [
+      "branch-next-pc",
+      "five-stage-pipeline"
+    ]
+  },
+  "branch-prediction-model": {
+    "prepare": "The one-bit predictor uses the last direction; the two-bit predictor starts at 0, predicts N at 0/1 and T at 2/3, then increments on T or decrements on N, staying at either limit. Predict before the outcome updates the state; the optional assembly program counts software misses, not hardware predictions.",
+    "check": "What is the next prediction after an unexpected outcome when the two-bit counter was strongly taken? Explain why the one-bit predictor can change direction sooner.",
+    "prerequisites": [
+      "control-hazards-flush"
+    ]
+  },
+  "memory-hierarchy-locality": {
+    "prepare": "A cache line holds a whole block of nearby bytes; a hit means that block is already present, not necessarily that the exact address was used before. In the initially empty unlimited model there are no evictions: an address belongs to the line starting at its whole-number multiple of the line size.",
+    "check": "Choose a fresh pair of offsets on opposite sides of a line boundary plus a repeated offset; predict which accesses need a line and explain the difference between nearby and repeated-address reuse.",
+    "prerequisites": [
+      "addresses-and-values"
+    ]
+  },
+  "cache-mapping-lru": {
+    "prepare": "A set is the group of slots in which a block may reside, and a tag distinguishes blocks that map to the same set. Two ways permit two blocks per set; when that set is full, LRU evicts the least recently used resident, even if a different set has space.",
+    "check": "With two full slots in a selected set, predict which resident a third conflicting block displaces after you access the older of the two residents; explain what changed its recency.",
+    "prerequisites": [
+      "memory-hierarchy-locality"
+    ]
+  },
+  "cache-write-policies": {
+    "prepare": "A dirty line contains a modification not yet written to memory; write-back writes it on eviction, while write-through writes every store. Write-allocate fills a missing line before writing it, whereas no-write-allocate bypasses the cache on a write miss; fills and writes are separate counts, not byte counts.",
+    "check": "For a fresh write miss followed by an access to the same line, explain how write-through with and without allocation differs, including whether each produces a fill and a memory write.",
+    "prerequisites": [
+      "cache-mapping-lru"
+    ]
+  },
+  "sequential-strided-arrays": {
+    "prepare": "The stride is the byte distance between consecutive loads: t4 holds it and ADD t0,t0,t4 advances the pointer through eight-byte array slots. Subtract the linked array base from each captured address to get offsets for the model; these are not hardware cache tags.",
+    "check": "Before stepping with a different supported stride, predict which four elements contribute and whether more or fewer cache lines are needed; explain why four loads do not guarantee the same sum or modeled miss count.",
+    "prerequisites": [
+      "array-indexing",
+      "cache-mapping-lru"
+    ]
+  },
+  "superscalar-renaming-ooo": {
+    "prepare": "Issue means beginning an operation when its operands are ready; completion means its result is ready, not necessarily that it has retired in program order. The oldest-ready model may issue a ready independent ADD while an older dependent operation waits; renaming separates old and new versions of a register name but cannot remove a true read-after-write dependency.",
+    "check": "If the model MUL becomes slower, predict which independent operation can still issue during the wait and which consumer must wait for its result; explain why the actual final arithmetic and the modeled schedule are separate.",
+    "prerequisites": [
+      "data-hazards-forwarding",
+      "five-stage-pipeline"
+    ]
+  },
+  "integrated-performance-comparison": {
+    "prepare": "The actual four-load loop and its normalized byte offsets supply inputs to a separate estimate: ideal pipeline cycles plus chosen dependency, branch and serialized cache penalties. This additive model assumes those costs do not overlap; inspect_result lets you check whether the loop computed the intended sum before using the model.",
+    "check": "For a fresh set of array values and a fixed stride, explain how you diagnosed the incorrect sum and which observed trace evidence you would use to estimate each cost; why might two correct sums have different modeled costs?",
+    "prerequisites": [
+      "sequential-strided-arrays",
+      "data-hazards-forwarding",
+      "superscalar-renaming-ooo"
+    ]
+  },
+  "read-binary32": {
+    "prepare": "Binary32 uses one sign bit, eight exponent bits and 23 fraction bits. For normal numbers the leading significand bit is implicit 1 and the exponent bias is 127. Exponent 0 uses no implicit 1; exponent 255 represents infinity for a zero fraction, otherwise NaN (not a number).",
+    "check": "Without revealing a fresh pattern, identify its sign/exponent/fraction, predict its class, and explain why an exponent of zero does not by itself tell you that the value is zero.",
+    "prerequisites": [
+      "read-bits",
+      "one-pattern-two-readings"
+    ]
+  },
+  "precision-binary64-rounding": {
+    "prepare": "Binary64 retains 53 significant bits for normal numbers (52 stored fraction bits plus an implicit 1); rounding selects a representable neighbor when the exact value falls between two. At an exact midpoint, RNE selects the neighbor with an even retained low bit, while directed rounding depends on sign and RMM selects the tied neighbor with greater magnitude.",
+    "check": "Select a fresh negative or odd-low-bit midpoint in the model, predict the neighbor for two rounding modes, and explain why ties-to-even is about the retained binary bit rather than decimal parity.",
+    "prerequisites": [
+      "read-binary32"
+    ]
+  },
+  "fp-load-store": {
+    "prepare": "A floating-point register (FPR) stores bits distinct from an integer register: FLW ft0,offset(t0) and FSW ft0,offset(t0) move four bytes; FLD/FSD move eight. FLW fills the upper 32 bits of this 64-bit FPR with ones (NaN boxing), while FMV.X.D t1,ft0 copies all register bits to integer t1 without numerical conversion.",
+    "check": "In the separate repair activity, predict which four bytes a changed FSW address affects and which guard should be unchanged; compare the direct FPR and captured memory to establish transfer width rather than inference from an integer copy.",
+    "prerequisites": [
+      "memory-widths-and-endian",
+      "read-binary32"
+    ]
+  },
+  "fp-arithmetic-rounding": {
+    "prepare": "FMV copies floating-point bit patterns between registers. FADD.S (floating add, single precision) adds two values using RNE (round to nearest, ties to even) or RUP (round toward +∞). CSRR reads fflags (floating exception flags); CSRW writes them. NX means inexact. FLT.S compares values; FCVT.W.S converts to a signed 32-bit integer.",
+    "check": "For a fresh midpoint, predict whether changing the rounding mode changes the actual result bits and whether NX is still set; explain why clearing flags between operations changes the evidence but not the rounded arithmetic itself.",
+    "prerequisites": [
+      "fp-load-store"
+    ]
+  },
+  "hard-float-call": {
+    "prepare": "LP64D is the browser's calling convention for 64-bit integer/pointer values and double-precision hardware floating arguments: fa0/fa1 hold this call's arguments, fa0 the result, and fs0 must be preserved. FMV.D.X fa0,t0 copies raw double bits into a floating register, FMUL.D/FADD.D compute double results, and FSD/FLD save and restore fs0 in the stack frame.",
+    "check": "In a fresh call, predict the returned fa0 and compare the caller's original fs0 and stack pointer after return; explain why a correct return value alone is insufficient to show the ABI has been followed.",
+    "prerequisites": [
+      "argument-return-convention",
+      "stack-frame",
+      "fp-arithmetic-rounding"
+    ]
+  },
+  "numerical-calibration": {
+    "prepare": "The intended result is y=m×x+b; the TODO currently copies zero into ft3 instead of calculating it. FMADD.D fd,fs1,fs2,fs3,rm computes the product plus addend with one rounding in mode rm, unlike separate FMUL.D and FADD.D operations that round the intermediate product.",
+    "check": "After your own repair, use an unseen input for which the product needs rounding; compare the separate and fused results and explain why the difference arises, or why a special class is not a usable calibration.",
+    "prerequisites": [
+      "fp-arithmetic-rounding",
+      "precision-binary64-rounding"
+    ]
+  },
+  "compressed-mixed-width": {
+    "prepare": "A compressed immediate instruction has an implicit register operand: `c.li rd,imm` loads the immediate into rd; `c.addi rd,imm` adds imm to rd itself. The signed six-bit immediate range is −32 to 31; assembler `.option` controls encodings rather than executing a PC step.",
+    "check": "In a fresh valid edit, which change would alter the PC's sequential step size without changing the number of source instruction lines? Check NEXT/LAST and actual linked bytes.",
+    "prerequisites": [
+      "source-to-machine",
+      "fetch-to-next-pc"
+    ]
+  },
+  "zbb-bit-operations": {
+    "prepare": "CPop (population count) counts one bits. CLZ and CTZ count leading and trailing zero bits. `ror rd,rs,amountReg` rotates right by the low bits of amountReg, writing rd. XLEN is register width. GNU as assembles, ld links and QEMU runs the external executable.",
+    "check": "For a positive one-bit pattern, predict which count changes between 32-bit and 64-bit register widths. Explain why using the bit pattern and the meaning of CLZ, even if you have no board or external toolchain.",
+    "prerequisites": [
+      "change-selected-bits",
+      "shift-and-sign"
+    ]
+  },
+  "vector-length": {
+    "prepare": "`vsetvli rd,rs,e32,m1,ta,ma` uses rs as requested element count and writes the selected active count to rd; e32 selects 32-bit elements and m1 one register group. `csrr rd,vlenb` reads vector-register size in bytes, `csrr rd,vl` reads active elements, and `csrr rd,vtype` reads the encoded configuration.",
+    "check": "With the same request but a larger element width, which quantity bounds the number of active elements? Why use the returned vl rather than the requested count?",
+    "prerequisites": [
+      "array-indexing"
+    ]
+  },
+  "vector-load-add-store": {
+    "prepare": "`vle32.v vd,(base)` loads active 32-bit memory elements; `vadd.vv vd,vs1,vs2` adds corresponding lanes into vd; `vse32.v vs,(base)` stores active elements. Parentheses identify the base address, not the register number; vsub.vv has the same operands but subtracts.",
+    "check": "Predict what changes if a vector request covers fewer elements than the allocated arrays. Which words should be written, and which left alone? Compare actual bytes and guard only on a qualified external vector target, if available.",
+    "prerequisites": [
+      "vector-length"
+    ]
+  },
+  "vector-mask-strip-mining": {
+    "prepare": "`vmslt.vx v0,vs,scalar` creates a mask bit for each signed less-than comparison; trailing `v0.t` on `vadd.vx vd,vs,scalar,v0.t` enables only matching elements. `slli rd,vl,2` converts a count of four-byte elements into a byte distance; apply the returned count to each pointer and the remaining count.",
+    "check": "If the final iteration has fewer active elements than an earlier one, which values in a fresh mixed-sign input must stay unchanged, and why does its pointer advance differ?",
+    "prerequisites": [
+      "vector-length",
+      "vector-load-add-store"
+    ]
+  },
+  "scalar-vector-add": {
+    "prepare": "The scalar loop's `addw rd,rs1,rs2` on RV64 adds the low 32 bits and sign-extends the result; the vector loop's e32 addition operates on 32-bit elements. Counts are elements, not bytes; keeping both loops and buffers aligned means processing the same requested data, with Pico available as a scalar comparison only.",
+    "check": "Can two equally long output buffers and intact guards still conceal a wrong algorithm? Use a fresh input and compare corresponding words, then explain what the guards and count separately establish.",
+    "prerequisites": [
+      "vector-mask-strip-mining"
+    ]
+  },
+  "two-harts-shared-word": {
+    "prepare": "A hart is an independent instruction-execution context; its PC and temporary registers are private even when both harts use the same address. The load/add/store increment is three separate actions; the shared synchronization checks coordinate readiness but are not the increment itself.",
+    "check": "Why could both harts finish successfully while one increment is lost? Which observation would establish actual interleaving, rather than merely the final shared value?",
+    "prerequisites": [
+      "add-subtract",
+      "load-store-eight-bytes"
+    ]
+  },
+  "reservation-retry": {
+    "prepare": "`lr.d.aq rd,(base)` reads the value and establishes a reservation; `sc.d.rl status,value,(base)` attempts to store value and writes zero/nonzero into status. The reservation is not a lock. The aq (acquire) and rl (release) suffixes order surrounding accesses; `.w` is the 32-bit board form and `.d` the 64-bit qualified-source form.",
+    "check": "After a failed store-conditional, why must the retry reload rather than reuse its old value? Does a correct final counter alone establish any retry happened?",
+    "prerequisites": [
+      "two-harts-shared-word"
+    ]
+  },
+  "atomic-add": {
+    "prepare": "`amoadd.d.aqrl old,increment,(base)` atomically reads the old memory value, adds increment, and writes the sum to that location; old receives the previous value. `.w` selects the board's 32-bit operation, while aq/rl order surrounding accesses rather than choosing the sum.",
+    "check": "Choose a fresh supported nonzero initial counter from the current cases. Distinguish returned old values from the final stored counter. Explain how order can differ yet the final count agree, using the qualified current run.",
+    "prerequisites": [
+      "reservation-retry"
+    ]
+  },
+  "lock-acquire-release": {
+    "prepare": "`amoswap.w.aq old,one,(lock)` swaps in 1 and returns the preceding 32-bit lock value; only the successful zero-to-one transition permits entry. `amoswap.w.rl zero,zero,(lock)` releases it by writing zero and discarding the returned old value.",
+    "check": "Why does observing a final zero lock not establish that the protected updates never overlapped? What other evidence would support that claim?",
+    "prerequisites": [
+      "atomic-add"
+    ]
+  },
+  "rvwmo-message-passing": {
+    "prepare": "RVWMO names RISC-V's weak memory ordering rules. In the model, `fence rw,w` orders earlier reads/writes before later writes; `fence r,rw` orders earlier reads before later reads/writes, with placement relative to flag/payload accesses essential.",
+    "check": "Would leaving both fences enabled make the reversed producer writes safe? Explain via the model, then distinguish that reasoning from a single correctly ordered actual run.",
+    "prerequisites": [
+      "two-harts-shared-word"
+    ]
+  },
+  "coherence-consistency": {
+    "prepare": "Coherence constrains observations of writes to one address; consistency also constrains how observations of different addresses may be ordered. The software board ORDER setting selects a reader position in a sequential interleaving, not a physical cache protocol or concurrent hardware observation.",
+    "check": "Compare two observer histories: is a different cross-address observation equivalent to reading an older value of the same address after a newer one? Explain from the model timelines.",
+    "prerequisites": [
+      "rvwmo-message-passing"
+    ]
+  },
+  "fence-i-local": {
+    "prepare": "`fence.i` takes no operands and synchronizes instruction fetch locally; the surrounding `jal ra,label` calls already-linked functions and the following copies retain their results. Editing a source immediate and rebuilding changes linked bytes before execution, not code while running.",
+    "check": "Change just one function's immediate before a fresh build. Which register should reflect the change, and why cannot this result establish cache invalidation or behavior on another hart?",
+    "prerequisites": [
+      "fetch-to-next-pc",
+      "pseudo-instructions-and-linking"
+    ]
+  },
+  "shared-counter-repair": {
+    "prepare": "Reuse the load/add/store counter sequence as the failure baseline; an AMO returns the old value while an SC returns a success/failure status, not the counter. Keep the count and synchronization checks bounded as you repair only the update; Pico's supplied variants are references, not a run of an arbitrary learner multicore repair.",
+    "check": "For a fresh count and increment, what predicted final value and observed successful update evidence distinguish a real repair from a coincidentally correct final counter?",
+    "prerequisites": [
+      "two-harts-shared-word",
+      "atomic-add",
+      "lock-acquire-release"
+    ]
+  },
+  "privilege-csr": {
+    "prepare": "A CSR is a separate architectural control/status register, not a normal integer register; U, S and M name user, supervisor and machine privilege levels. The board's `csrr t3,mhartid` copies the read-only machine hart identifier into t3; ordinary arithmetic does not read privilege.",
+    "check": "If the same arithmetic result is observed in browser user code and on the board, can that alone identify privilege level? Explain what additional meaning the board hart-ID observation actually provides.",
+    "prerequisites": [
+      "program-structure"
+    ]
+  },
+  "elf-load-stack": {
+    "prepare": "An ELF executable contains an entry address and loadable segments; the loader supplies the stack before the first user instruction. `andi s3,sp,15` keeps the low four address bits to check 16-byte alignment, while `ld rd,offset(base)` reads a memory marker on RV64 (Pico uses word pieces on RV32).",
+    "check": "If you edit only the marker, why should the loaded value change independently of stack alignment? Which browser observation belongs to an actual ELF entry, and which board observation belongs to the SDK caller?",
+    "prerequisites": [
+      "elf-headers-segments",
+      "stack-frame"
+    ]
+  },
+  "ecall-write": {
+    "prepare": "For xv6 write, a0 is stdout descriptor 1, a1 the byte-buffer address, a2 the byte count and a7 service number 16. `ecall` has no operands; on ordinary user return a0 carries the result, which `mv s0,a0` saves before exit.",
+    "check": "Keep three allocated source bytes but request only one: what should stdout and the returned byte count show? Why is the board report of three source bytes not a three-byte write?",
+    "prerequisites": [
+      "program-structure"
+    ]
+  },
+  "exceptions-interrupts": {
+    "prepare": "An exception caused by the executing instruction is synchronous; an independent timer arrival is asynchronous. On Pico, SDK `hardware_alarm_set_callback` takes an alarm ID and handler address, and the bounded callback counter s1 is distinct from write-return count s0 and setup/completion status s2.",
+    "check": "Which current observation follows directly from the write instruction, and which Pico observation would support callback execution? Neither shows the actual trap-entry sequence; what remains a classification?",
+    "prerequisites": [
+      "ecall-write"
+    ]
+  },
+  "timer-context-switch": {
+    "prepare": "The browser uses xv6 ECALL service 1 to fork (a0 is child ID in parent, zero in child), 3 to wait (a0=0 here means no status destination), 13 to sleep (a0=ticks), and 2 to exit; `beqz a0,child` selects child execution. The board `sw`/`lw` pair is a cooperative RAM save/restore example, not scheduling.",
+    "check": "Choose fresh distinct parent and child saved-register values: which values should remain at the parent's post-wait checkpoint? Why doesn't that determine whether a timer interrupt caused a switch?",
+    "prerequisites": [
+      "exceptions-interrupts",
+      "stack-frame"
+    ]
+  },
+  "sv39-page-walk": {
+    "prepare": "A virtual page number (VPN) index chooses an entry in a page table; a page table entry (PTE) is that entry (a physical-page reference plus permission bits), and a leaf ends the walk. A 4-KiB page's low 12 address bits are its byte offset rather than another index.",
+    "check": "For a hypothetical offset of 0x234 in the same worked page, predict which page-table indices change and how the byte address changes. Compare your reasoning with the available same-page model endpoints. Is Pico bit extraction a translation measurement?",
+    "prerequisites": [
+      "read-bits",
+      "addresses-and-values"
+    ]
+  },
+  "guard-page-fault": {
+    "prepare": "Page permissions concern the mapped memory page: V=valid, R/W/X=read/write/execute and U=user access. An allocated array's selected element and its address in a3/a4 are data observations; source-level array bounds and architectural page permissions are different constraints.",
+    "check": "Change only the final allocated element, as instructed. Which observation changes and why does that not establish the permissions of its page? Explain using the conceptual classification separately.",
+    "prerequisites": [
+      "sv39-page-walk",
+      "alignment-and-target-behavior"
+    ]
+  },
+  "tlb-sfence": {
+    "prepare": "A translation lookaside buffer (TLB) caches recent virtual page number (VPN) and address space identifier (ASID) mappings to physical page numbers; least-recently-used (LRU) means eviction of the oldest accessed entry in this model. `sfence.vma addressReg,asidReg` orders local translation accesses; zero register operands select broader architectural scope, not a data-cache flush.",
+    "check": "After editing a mapping but before model invalidation, why can a stale hit still disagree with the backing PTE? Compare the model's invalidation scopes with the single-hart software board comparison.",
+    "prerequisites": [
+      "sv39-page-walk",
+      "memory-hierarchy-locality"
+    ]
+  },
+  "ascii-uppercase": {
+    "prepare": "`lbu rd,offset(base)` reads one byte without sign extension and `sb rs,offset(base)` stores only its low byte. ASCII a–z is the closed interval 0x61..0x7a, and the corresponding capital differs by 0x20; the write count is the number of bytes, not their correctness.",
+    "check": "Choose a fresh printable input containing both boundary letters and neighbouring nonletters: which bytes should change? Explain why identical returned counts can conceal a wrong conversion.",
+    "prerequisites": [
+      "bounded-strings",
+      "ecall-write"
+    ]
+  },
+  "boot-print": {
+    "prepare": "UART (universal asynchronous receiver-transmitter) is a serial device. In the browser branch, the load reads its status and SB sends a byte after the ready test. WFI (wait for interrupt) and the jump to park keep firmware running after printing. Pico uses SDK USB serial.",
+    "check": "Change to a different-length supported message. Which code visits its bytes and which sends them, and why might the actual UART output after Continue contain more bytes than the paused observation?",
+    "prerequisites": [
+      "program-structure",
+      "ecall-write"
+    ]
+  },
+  "startup-storage": {
+    "prepare": "Recall .rodata and .bss (6.1): init_image is the source word, run_data is a separate writable destination, and zero_data is a separate region to clear; .skip 8 reserves eight bytes. The ld/sd pair (or two lw/sw pairs on Pico) explicitly transfers the image, independent of what the ELF loader already initialized.",
+    "check": "Predict which named memory range should change after editing only init_image and which should remain zero; use actual entry/result readings to justify the distinction.",
+    "prerequisites": [
+      "directives-sections-symbols",
+      "boot-print"
+    ]
+  },
+  "linker-placement": {
+    "prepare": "In lab.ld, . is the linker's current placement address, and . = ALIGN(32); rounds it UP to the next address divisible by 32 (or leaves it unchanged if already aligned). NOLOAD reserves memory with no corresponding file contents; edit the browser linker script, not the separate Pico script.",
+    "check": "Choose a permitted new alignment and predict from the current linked address whether the label must move; after linking, can you explain any address change without treating it as a change in the marker's value?",
+    "prerequisites": [
+      "linker-scripts-placement",
+      "startup-storage"
+    ]
+  },
+  "mmio-poll": {
+    "prepare": "Memory-mapped I/O (MMIO) means loads and stores access device registers, not ordinary RAM. Here lbu t1,5(t0) reads the browser UART line-status register and andi t1,t1,0x20 isolates transmit-ready bit 5; Pico's UART0 uses a different status register and sense (bit clear means FIFO space).",
+    "check": "With a fresh supported character, explain why unrelated set bits in the status read should not affect the ready decision; identify the masked value and executed write, then compare final serial text or Pico register report with the actual hardware evidence available.",
+    "prerequisites": [
+      "change-selected-bits",
+      "boot-print"
+    ]
+  },
+  "timer-compare": {
+    "prepare": ".equ DELTA,10000 gives a named constant: the browser adds this many timer ticks to mtime (current counter) and writes mtimecmp (deadline); bltu s2,s1,wait_tick loops while the unsigned sample is below the deadline. Pico instead repeatedly calls time_us_64 (microseconds returned low/high in a0/a1) and polls elapsed time.",
+    "check": "Compare permitted DELTA=0 with a positive interval: what inequality must hold on leaving the loop, and why does reaching the compare not prove an interrupt was taken or an exact wall-clock duration?",
+    "prerequisites": [
+      "mmio-poll"
+    ]
+  },
+  "trap-save-restore": {
+    "prepare": "A sentinel is a value deliberately left in a register to test whether it survives interruption; csrci mstatus,8 clears the global interrupt-enable bit, csrw mtvec,t0 sets the handler address, and mret returns to the interrupted context. Recall the stack save/restore contract (5.3–5.4); Pico's SDK alarm callback owns the interrupt entry/return instead of this raw trap vector.",
+    "check": "Choose a fresh allowed sentinel pair and predict the before/after match. Which actual frame, resumed registers and SP evidence establish preservation in the browser, and which different report would support that claim on Pico?",
+    "prerequisites": [
+      "timer-compare",
+      "stack-frame",
+      "exceptions-interrupts"
+    ]
+  },
+  "uart-timer-counter": {
+    "prepare": "Recall timer compare from 12.5 and save/restore from 12.6: COUNT limits the events while DELTA is the interval, and bgeu s0,s2,disarm tests whether produced events have reached the requested count. In Pico the callback updates a memory counter, while foreground code requests additional alarms and USB output.",
+    "check": "Choose a fresh supported COUNT (including zero). Predict events and foreground output requests, then use actual counts and serial observations to explain why handler and printing roles are separate rather than assuming one print per interrupt from a single number.",
+    "prerequisites": [
+      "timer-compare",
+      "trap-save-restore"
+    ]
+  },
+  "board-led": {
+    "prepare": "GPIO means a general-purpose input/output pin; gpio_init(pin) prepares the pin, gpio_set_dir(pin,GPIO_OUT) makes it an output and gpio_put(pin,1) requests high. PICO_DEFAULT_LED_PIN names GP25 on the qualified non-W Pico 2; the SDK supplies startup and the firmware file is UF2, not a browser-executable program.",
+    "check": "What change would request the opposite LED state, and which evidence could you obtain from a successful build without a board versus after physically flashing it?",
+    "prerequisites": [
+      "take-program-outside"
+    ]
+  },
+  "rv32-sum": {
+    "prepare": "Recall pointer/count from 4.5 and 5.1: sum32 receives an int32_t pointer and element count, with sizeof(values)/sizeof(values[0]) calculating the count rather than bytes. uint32_t and PRIx32 mean a 32-bit unsigned bit pattern printed in hexadecimal; lw and a four-byte pointer step access its elements on RV32.",
+    "check": "Before building the changed array, predict its 32-bit hexadecimal sum and explain why a negative signed intermediate need not mean the unsigned displayed bit pattern is an error; compare available independent CPU checker or board serial evidence.",
+    "prerequisites": [
+      "array-indexing",
+      "argument-return-convention"
+    ]
+  },
+  "gpio-blink": {
+    "prepare": "A bit mask selects particular pins: slli a0,a0,25 moves a set bit to GP25, and gpio_put_masked(mask,value) changes only the selected pins to the corresponding bits of value. The two named C adapters use the assembly calling convention; sleep_ms(ms) delays in milliseconds.",
+    "check": "Which bits would change if the value passed to board_write_mask were zero while the mask stayed the same? Use the observed or predicted argument pairs to explain why setting a mask alone does not turn the LED on.",
+    "prerequisites": [
+      "board-led",
+      "shift-and-sign"
+    ]
+  },
+  "button-polling": {
+    "prepare": "gpio_pull_up(15) keeps the input high when the switch is open, while board_pressed returns !gpio_get(15), making a low input mean pressed. stable_press(&prior) receives the address of saved state; led ^= 1 flips its low bit, but two matching samples do not establish the entire 20 ms between them.",
+    "check": "Predict separately what a held press, a mismatching pair and a later release/repress do to saved prior and LED state; what information is missing if only the endpoint samples are known?",
+    "prerequisites": [
+      "gpio-blink"
+    ]
+  },
+  "peripheral-call": {
+    "prepare": "Recall nested call frames (5.3–5.4): pulse receives on-time in a0 and saves its own incoming ra and s0 before calling adapters. The delay after pulse in main is the off-time; duty cycle is on-time divided by the total requested on/off interval, not a measured waveform.",
+    "check": "If you increase on-time but keep the total requested period unchanged, what other argument must change, and why should the saved return path still be the same?",
+    "prerequisites": [
+      "stack-frame",
+      "gpio-blink"
+    ]
+  },
+  "timer-blink": {
+    "prepare": "add_repeating_timer_ms(delay_ms,callback,user_data,&timer) registers a function called in interrupt context, passes a timer-object pointer and reports allocation success; the callback returns true to keep repeating. next_led takes the current bit in a0 and toggles it with xori a0,a0,1; a positive delay schedules relative to callback completion, so do not equate it to an exact waveform period.",
+    "check": "Predict how a shorter permitted positive delay affects intended LED transitions while leaving the assembly transformation unchanged; what evidence separates a successful build, a successful timer registration and a physical timing measurement?",
+    "prerequisites": [
+      "timer-compare",
+      "gpio-blink"
+    ]
+  },
+  "button-irq": {
+    "prepare": "gpio_set_irq_enabled_with_callback(pin,event_mask,enable,callback) enables a selected edge and calls the callback with pin and event mask; a falling edge is high-to-low. volatile tells C to perform accesses to the shared object, not to synchronize cores; save_and_disable_interrupts() returns prior state for restore_interrupts(saved) after the foreground snapshot.",
+    "check": "Explain why one physical press could increase the count more than once, and why restoring the saved interrupt state rather than always enabling interrupts matters; what should a board-free build leave unverified?",
+    "prerequisites": [
+      "button-polling",
+      "timer-blink"
+    ]
+  },
+  "combined-events": {
+    "prepare": "time_us_64() returns microseconds since boot; have_last separates the first accepted edge from later time-difference tests. Recall 13.6 and 13.7: the GPIO callback updates event/enabled state, while the timer callback chooses LED state; the interrupt-state snapshot protects the grouped foreground values.",
+    "check": "Given separate pairs of candidate edges closer together and farther apart than the stated gate, predict which state updates would be accepted and when the LED could next change; explain why this is not proof of debounce.",
+    "prerequisites": [
+      "timer-blink",
+      "button-irq"
+    ]
+  },
+  "multicore-counter": {
+    "prepare": "multicore_launch_core1(core1) starts the second core at that function; mutex_enter_blocking(&lock) waits for exclusive update access and mutex_exit(&lock) releases it. sem_init(&done,0,1) starts an empty completion semaphore with capacity one; sem_release signals completion and sem_acquire_blocking waits for that signal.",
+    "check": "If you choose a fresh supported COUNT, predict the final total modulo 2^32 and explain why the mutex alone would not establish that both cores had completed their increments.",
+    "prerequisites": [
+      "lock-acquire-release",
+      "board-led"
+    ]
+  },
+  "array-statistics": {
+    "prepare": "Retrieve 4.5 bounds, 5.1 arguments and 5.8 library contract: a0/a1/a2 carry input pointer/count/output pointer, distinct output slots each occupy eight bytes. The guard words surround allocated regions to reveal unintended writes; unchanged guards alone cannot prove that no out-of-bounds read occurred.",
+    "check": "For a fresh nonempty case and the null/zero case, predict the contract outputs before testing; distinguish evidence for correct signed extrema and wrapping sum from evidence that no invalid input load occurred.",
+    "prerequisites": [
+      "array-indexing",
+      "stats-library"
+    ]
+  },
+  "separate-caller": {
+    "prepare": "Recall 6.2 separate objects: .globl stats exports one library symbol that the visible caller refers to via extern; typedef long i64 defines a C alias and sizeof(long)==8 is checked for the browser LP64 target before it runs. Use the separate ABI caller to observe preserved registers rather than inferring them from the C return status.",
+    "check": "Why can a missing stats definition produce a link diagnostic even though the caller assembled? On a fresh case, explain what the C status actually checks and which guards and literal ABI values provide independent evidence.",
+    "prerequisites": [
+      "array-statistics",
+      "c-assembly-interoperability"
+    ]
+  },
+  "debug-statistics": {
+    "prepare": ".error \"TODO: ...\" is an assembler directive that deliberately stops an incomplete scaffold; replace each placeholder before Build. Recall 5.3–5.4: a nested jal ra,identity replaces ra with its own continuation, while the incoming stack-aligned frame must preserve the outer continuation even on the empty path.",
+    "check": "For a fresh supported single-element case and the zero case, predict where an extra input read or incorrect return would first become visible; use the completed current trace (not execution of historical broken snippets) to support your reasoning.",
+    "prerequisites": [
+      "nested-call-repair",
+      "separate-caller"
+    ]
+  },
+  "decode-trace": {
+    "prepare": "Retrieve 3.1–3.6 and 4.3: linked instruction bytes are little-endian; the assembler alias bnez t1,loop is a branch comparison with x0, while the machine word and its actual PC determine the encoded offset. Record only actual Step transitions, not presumed instructions between Continue pauses.",
+    "check": "Change only a permitted input data word. Which instruction encodings should stay the same, which register readings could change, and why does the branch decision follow the actual count rather than the arithmetic result?",
+    "prerequisites": [
+      "independent-loop-decode",
+      "read-immediate-offsets"
+    ]
+  },
+  "performance-explanation": {
+    "prepare": "Retrieve Chapter VII's IF, ID, EX, MEM, WB stages, the RAW read-after-write hazard and the distinction between forwarding and stalls. The worksheet's cold cache base A, line size, set count and timing penalties are explicitly stipulated model assumptions, separate from actual linked addresses and the actual count of executed instructions.",
+    "check": "Use a fresh supported loop case to derive the separate architectural trace and model comparison; explain how changing one model assumption could change the estimated cycles or cache hits without changing the actual arithmetic result.",
+    "prerequisites": [
+      "decode-trace",
+      "integrated-performance-comparison"
+    ]
+  },
+  "port-statistics": {
+    "prepare": "Retrieve 12.1–12.3 startup, linker placement and device output: la sp,stack_top selects the linked stack address, and the UART progress marker/park replace OS exit. Run observes only exact qualified browser source pairs; your own exported ELF needs the separate external workflow, while the supported Pico references retain eight-byte slots but use RV32 signed-width values.",
+    "check": "For a fresh ordinary case, identify which routine contract can remain unchanged and which startup/output part must be target-specific; distinguish the evidence from your own linked build, an actual qualified result or external own-ELF run, and any optional Pico report.",
+    "prerequisites": [
+      "array-statistics",
+      "boot-print",
+      "linker-placement"
+    ]
+  }
+}

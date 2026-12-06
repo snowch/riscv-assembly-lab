@@ -204,8 +204,11 @@
     "patterns": [
       "register-report"
     ],
+    "drafts": [
+      "explore"
+    ],
     "observation": "USB serial: t1, t2, t4",
-    "next": "Use 32-bit words on Pico; try 0x123400b4 instead of the 64-bit high-guard example. Inspect the named report."
+    "next": "Use 32-bit words on Pico; try 0x123400b4 instead of the 64-bit high-guard example. Inspect the named report. This report applies to the main example; the separate exercises use different result registers."
   },
   {
     "id": "shift-and-sign",
@@ -218,8 +221,11 @@
     "patterns": [
       "register-report"
     ],
+    "drafts": [
+      "explore"
+    ],
     "observation": "USB serial: t2, t3, t4",
-    "next": "Pico register shifts use the low five count bits; try counts 32 and 33. Immediate counts 0–31 only; RV64 examples remain browser-only."
+    "next": "Pico register shifts use the low five count bits; try counts 32 and 33. Immediate counts 0–31 only; RV64 examples remain browser-only. This report applies to the main example; the separate exercises use different result registers."
   },
   {
     "id": "compare-same-bits",
@@ -689,7 +695,7 @@
       "reference"
     ],
     "observation": "USB serial: t2, ra",
-    "next": "Repair both nops: SD ra,8(sp) for RV64 and SW ra,8(sp) for Pico. Run in the browser first; a broken return may hang the board. Other follow-up drafts are browser-only."
+    "next": "Repair the missing save in both target branches and verify the browser return first; a broken return may hang the board. Other follow-up drafts are browser-only."
   },
   {
     "id": "stack-arguments-recursion",

@@ -10,13 +10,13 @@
   "references": ["integer", "rv64", "assembler", "xv6"],
   "before": [
     "The full editable program starts at `_start`. Three calculation lines load the inputs and add them. The label `inspect_result` marks the next instruction, before the exit sequence.",
-    "The exit sequence sets the status and requests the end of the run. Your sum is in t2 at the browser result checkpoint. The program does not print it; Pico support reports the selected registers."
+    "The exit sequence sets the status and requests the end of the run. Your sum is in t2 at the browser result checkpoint. The program does not print it."
   ],
-  "firstRun": "Read the expanded program. Try Focus on instructions to fold entry and exit, or leave both expanded. Choose Start stepping to pause before the first machine instruction. Choose Step instruction for each real instruction, following the linked bytes and PC. Compare t0 after the first two steps: 4096, then 4097. Step the next two instructions and inspect t2 at inspect_result, the first exit instruction. This checkpoint shows the register result before exit. Browser Output is empty; the board support reports t0, t1 and t2 at exit. Try changing a fold while paused, then choose Continue to finish.",
+  "firstRun": "Read the expanded program. Try Focus on instructions to fold entry and exit, or leave both expanded. Choose Start stepping to pause before the first machine instruction. Choose Step instruction for each real instruction, following the linked bytes and PC. Compare t0 after the first two steps: 4096, then 4097. Step the next two instructions and inspect t2 at inspect_result, the first exit instruction. This checkpoint shows the register result before exit. Browser Output is empty because this program does not print the sum. Try changing a fold while paused, then choose Continue to finish.",
   "explanation": [
     "The fold controls change what you see. The assembler receives the exact complete source in either view. Expand a region to edit those same lines. A region containing the next instruction expands so you can see the current location.",
     "In the browser build, the starter’s li pseudo-instruction emits two machine instructions with the pinned GNU tools. Observe t0 become 4096 and then 4097. The next instruction sets t1 to 5. ADD stores 4102 in t2. At inspect_result the PC is at the first exit instruction and the result is already available.",
-    "Download code saves the complete assembly even with folded regions. Download ELF saves the linked browser executable; Download UF2 saves the separately built Pico firmware. An edit changes the source used by the next build. Folding alone leaves the draft, breakpoints and current observation in place."
+    "Download code saves the complete assembly even with folded regions. Download ELF saves the linked browser executable; Firmware can be built separately in Playground. An edit changes the source used by the next build. Folding alone leaves the draft, breakpoints and current observation in place."
   ],
   "experiment": {
     "task": "Change 4097 to 31. Predict t2, then start stepping again. Count the instructions produced by li and check t2 at inspect_result. Expand exit and inspect its editable source. Try changing the exit status and build again.",

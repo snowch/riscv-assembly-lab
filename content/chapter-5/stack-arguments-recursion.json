@@ -36,7 +36,7 @@
   "before": [
     "The integer ABI uses a0–a7 for the first eight simple integer arguments. Additional register-width (XLEN: 64 bits in the browser, 32 on Pico) arguments start at the caller's stack pointer at the call boundary. Keep sp 16-byte aligned. Each recursive invocation needs its own saved return address and local state. The base case returns without another call."
   ],
-  "firstRun": "Run to result to observe the ninth-argument sum, factorial and restored stack pointer. Start debugging before the caller’s reservation to trace the ninth argument, recursive allocations, actual n/ra stores, base case and unwind.",
+  "firstRun": "Run to result to observe the ninth-argument sum, factorial and restored stack pointer. Start debugging before the call to ninth_plus_first. The ninth argument is already stored at the caller’s sp. Trace its read, recursive allocations, actual n/ra stores, base case and unwind.",
   "firstObservation": "The starter gives s1=16, s2=120, s3=0 at inspect_result after subtraction. n=5 gives five allocated frames, deepest sp=S-80; the base case allocates none. Observe actual returns and restore sp=S.",
   "explanation": [
     "The ninth argument occupies the first eight bytes of the browser’s 16-byte area; on Pico it occupies the first four. The unused bytes are unspecified.",
@@ -118,7 +118,7 @@
   },
   "chapterStartBreakpoint": {
     "instruction": "jal ra,ninth_plus_first",
-    "label": "Before caller’s 16-byte reservation",
+    "label": "Before ninth_plus_first call",
     "includeResult": true
   },
   "callStackReference": true,

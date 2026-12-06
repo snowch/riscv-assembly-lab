@@ -127,20 +127,27 @@ test("every visible lesson label has its canonical number exactly once",async()=
   const coverage=JSON.parse(await read("pico2/lesson-coverage.json"));
   for(const row of coverage){
     const page=await read("lessons/"+row.id+"/index.html");
-    assert.equal((page.match(/id="pico-build-help"/g) || []).length, 1, row.id);
+    assert.equal((page.match(/id="pico-build-help"/g) || []).length, row.mode === "browser-build" && row.buildLocation !== "playground" ? 1 : 0, row.id);
     if(["planned","target-limited"].includes(row.mode))assert.equal((page.match(/Pico 2 availability — no browser build/g)||[]).length,1,row.id);
     if(row.mode==="browser-build"){
       const buildPage=row.standalone?await read("playground/index.html"):page;
       if(row.hostProject){assert.ok(buildPage.includes("No browser Run."),row.id);assert.ok(buildPage.includes("Build the current main.c and any lab.S"),row.id);}
       else if(row.buildLocation==="playground") {
         assert.ok(buildPage.includes('id="open-lesson-playground"'),row.id);
+        assert.ok(buildPage.includes("Open a copy in Playground"),row.id);
         assert.ok(!buildPage.includes('id="pico-companion-build"'),row.id);
       } else if(row.id==="hello-world") assert.ok(buildPage.includes("Compile for Pico 2"));
-      else if(buildPage.includes('data-reference-shell="step"')) assert.ok(buildPage.includes("Optional board activity."),row.id);
-      else assert.ok(buildPage.includes("Build for Pico 2 makes separate RV32 firmware from the same source."),row.id);
+      else if(buildPage.includes('data-reference-shell="step"')) assert.ok(buildPage.includes("pico-board-activity"),row.id);
+      else {
+        assert.ok(buildPage.includes("Compile for Pico 2"),row.id);
+        if (!row.external && !row.standalone) {
+          assert.match(buildPage, /id="run"[^>]*>[^<]*<\/button><div id="pico-companion"/, row.id);
+        }
+      }
       if(row.external)assert.ok(buildPage.includes("Run and inspect externally using Linux tools."),row.id);
     }
   }
+  assert.ok((await read("playground/index.html")).includes('id="pico-build-help"'));
   assert.ok(!hello.includes("the last three instructions ask xv6 to end the program"));
   assert.ok((await read("pico2/trip-archive.html")).includes('id="pico-build"'));
   assert.ok((await read("pico2/trip-archive.html")).includes('href="./trip_computer.uf2" download'));
@@ -181,4 +188,36 @@ test("retired mapped routes are not active pages, aliases or links; technical co
  const guard=await read("lessons/alignment-and-target-behavior/index.html");
  assert.doesNotMatch(guard,/data-chapter-draft="guard"|Inaccessible guest guard experiment/);
  assert.match(guard,/In Chapter XI, lesson 11.7/);
+});
+
+test("each canonical lesson has reviewed preparation, earlier prerequisites and a reasoning check", async () => {
+  const catalogue = JSON.parse(await read("course/catalog.json"));
+  const review = JSON.parse(await read("../content/learning-design.json"));
+  const positions = new Map(catalogue.map((lesson, index) => [lesson.id, index]));
+  assert.deepEqual(Object.keys(review), catalogue.map(lesson => lesson.id));
+  const board = JSON.parse(await read("pico2/lesson-coverage.json"));
+  for (const lesson of catalogue) {
+    const entry = review[lesson.id];
+    const html = await read(`lessons/${lesson.id}/index.html`);
+    const inline = value => escape(value).replace(/`([^`]+)`/g, "<code>$1</code>");
+    assert.ok(entry.check.trim(), lesson.id);
+    assert.ok(entry.prerequisites.every(id => positions.has(id) && positions.get(id) < positions.get(lesson.id)), lesson.id);
+    if (lesson.id === "hello-world") {
+      assert.ok(html.includes(inline(entry.check)), lesson.id);
+    } else {
+      const check = html.indexOf('class="learning-check"');
+      assert.ok(check > 0 && check < html.indexOf('id="lesson-complete"'), lesson.id);
+      assert.ok(html.includes(inline(entry.check)), lesson.id);
+      if (entry.prepare) {
+        const prep = html.indexOf('class="learning-preparation"');
+        const firstAction = html.indexOf('class="reference-first-action"');
+        assert.ok(prep > 0 && prep < check, lesson.id);
+        if (firstAction !== -1) assert.ok(prep < firstAction, lesson.id);
+        assert.ok(html.includes(inline(entry.prepare)), lesson.id);
+      }
+    }
+    const target = board.find(row => row.id === lesson.id);
+    assert.ok(target?.observation, lesson.id);
+    if (target.buildLocation === "playground") assert.ok(html.includes('id="open-lesson-playground"'), lesson.id);
+  }
 });

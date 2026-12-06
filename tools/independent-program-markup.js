@@ -19,7 +19,7 @@ export function independentProgramPractice(lesson, part) {
       ${lesson.cases.map(([left, middle, right, sum]) => `<li><code>t0=${left}, t1=${middle}, t3=${right}</code> → <code>t2=${sum}</code></li>`).join("")}
     </ul>
     <p>Check those three input registers and t2 at the breakpoint, then choose Continue and confirm that the program finishes. Record completion after you have checked your own program. These cases help catch mistakes in your code.</p>
-    <p><a href="#workbench">Return to the code workbench</a></p>
+    <p><a href="#workbench">Back to the editor</a></p>
   </details>`;
   const debug = `<section id="independent-debug" class="lesson-explanation">
     <h2>Debug a broken sum</h2>

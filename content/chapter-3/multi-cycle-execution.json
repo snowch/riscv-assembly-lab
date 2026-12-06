@@ -41,7 +41,7 @@
   "before": [
     "This is a simplified teaching design for ADD, LD and BEQ/BNE, not a trace of physical wires. A denotes the actual linked address of lesson_data; P denotes the actual linked ADD PC. The visible second data word is 12 in this starter."
   ],
-  "firstRun": "Pause before ADD. Advance only the model clock periods; the actual PC and registers do not move. At model period 3 the ADD result is calculated but not yet written. Finish the model instruction, then choose Step instruction to compare the actual destination and PC. Repeat for LD and BEQ.",
+  "firstRun": "Choose Start debugging to pause before ADD. Advance only the model clock periods; the actual PC and registers do not move. At model period 3 the ADD result is calculated but not yet written. Finish the model instruction, then choose Step instruction to compare the actual destination and PC. Repeat for LD and BEQ.",
   "firstObservation": "Step the actual ADD and LD to observe t3 = 12 and t4 = 12. Step BEQ: the actual PC selects the taken target P + 20 and no integer register changes. Step the selected assignment to observe t5 = 1, then Continue to exit. The model's four, five and three periods are separate calculations; an actual debugger Step reports no intermediate latches.",
   "explanation": [
     "Our deliberately simplified design handles one instruction at a time with no overlap, no pipeline and no wait states. Instruction and data accesses each take one model period. Internal conceptual latches hold IR, source operands A/B, the ALU result and memory data. Each listed model action completes at the end of its model period. Architectural PC stays unchanged until final commit in this design; other hardware may update an internal PC earlier.",

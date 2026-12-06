@@ -41,22 +41,20 @@ export async function loadPicoCoverage(catalogue, companions) {
   return rows;
 }
 
-export function picoBuildHelp(row) {
-  let action = "Choose Build for Pico 2, then Download UF2.";
-  if (row.buildLocation === "playground") {
-    action = "This lesson uses browser stepping to show each instruction. For a board build, choose Open current code in Playground, then Build for Pico 2 and Download UF2.";
-  } else if (row.standalone) {
-    action = "Open your complete program in Playground, then choose Build for Pico 2 and Download UF2.";
+export function picoBuildHelp(row, {prefix = "../../", inPlayground = false} = {}) {
+  let action = "Choose Compile for Pico 2, then Download UF2.";
+  if (row.standalone && !inPlayground) {
+    action = "Open your complete program in Playground, then choose Compile for Pico 2 and Download UF2.";
   } else if (row.id === "hello-world") {
     action = "Choose Compile for Pico 2 beside Build &amp; Run. When the build finishes, choose Download UF2 to save the firmware.";
   } else if (row.hostProject) {
     action = "Choose Build Pico 2, then Download UF2.";
   } else if (row.drafts && !row.drafts.includes("explore")) {
-    action = "Choose a board-supported activity in this lesson, then Build for Pico 2 and Download UF2.";
+    action = "Choose a board-supported activity in this lesson, then Compile for Pico 2 and Download UF2.";
   }
   const appendix = ["hello-world", "meet-the-machine", "source-to-machine"].includes(row.id)
-    ? `<p class="pico-appendix-link"><a href="../../pico2/how-code-runs.html#${escape(row.id)}">Technical appendix: How code runs on Pico 2</a></p>` : "";
-  return `<details id="pico-build-help" class="explanation resource-row">${resourceSummary("Build and install on Pico 2","guide")}<div class="explanation-body"><p>Lessons offer a board download when the Pico 2 can show a result the exercise asks you to check.</p><p>${action}</p><p>Hold BOOTSEL while connecting your Pico 2 by USB. When the RP2350 drive appears, release BOOTSEL and copy the UF2 file onto the drive. The board restarts and runs your program.</p><p><a href="../../pico2/#flash">Illustrated board setup</a> · <a href="../../pico2/#serial">Read USB serial output</a></p>${appendix}</div></details>`;
+    ? `<p class="pico-appendix-link"><a href="${prefix}pico2/how-code-runs.html#${escape(row.id)}">Technical appendix: How code runs on Pico 2</a></p>` : "";
+  return `<details id="pico-build-help" class="explanation resource-row">${resourceSummary("Build and install on Pico 2","guide")}<div class="explanation-body"><p>Lessons offer a board download when the Pico 2 can show a result the exercise asks you to check.</p><p>${action}</p><p>Hold BOOTSEL while connecting your Pico 2 by USB. When the RP2350 drive appears, release BOOTSEL and copy the UF2 file onto the drive. The board restarts and runs your program.</p><p><a href="${prefix}pico2/#flash">Illustrated board setup</a> · <a href="${prefix}pico2/#serial">Read USB serial output</a></p>${appendix}</div></details>`;
 }
 
 export function picoCoverageMarkup(rows) {
@@ -68,15 +66,19 @@ export function picoCoverageMarkup(rows) {
     <p><strong>${count("browser-build")} single-editor browser builds</strong>${count("host-build")?` · ${count("host-build")} host-only builds`:""}. ${rows.filter(row=>row.comparison).length} routes are marked as alternative comparisons, not native executions of unsupported mechanisms. Other routes can also have target-specific drafts. Firmware builds are not physical board tests.</p>
     <p>Four ways to observe a result: program output, selected registers, named memory bytes (all over USB serial), or physical behaviour such as an LED or button. Each lesson uses only the observations relevant to its goal.</p>
     <p><a href="./#flash">Load firmware on a Pico 2</a> · <a href="../">Course overview</a></p>
-  </div><section><h2>Available to build</h2><ul>${rows.filter(row=>row.mode==="browser-build"||row.mode==="host-build").map(row=>`<li><a href="../lessons/${escape(row.id)}/${row.buildLocation==="playground"?"#open-lesson-playground":row.mode==="browser-build"&&!row.standalone&&(!row.drafts||row.drafts.includes("explore"))?"#pico-companion":""}">${escape(row.title.startsWith(row.unit+" — ")?row.title:row.unit+" — "+row.title)}</a> · ${row.buildLocation==="playground"?"Open current code in Playground to build":row.hostProject?"Build in browser; run on board":row.comparison?"Build in browser — scoped comparison":labels[row.mode]} · ${escape(patternText(row))}<br>${escape(row.observation)}${row.mode==="browser-build"?" — "+escape(row.next):""}</li>`).join("")}</ul></section>
+  </div><section><h2>Available to build</h2><ul>${rows.filter(row=>row.mode==="browser-build"||row.mode==="host-build").map(row=>`<li><a href="../lessons/${escape(row.id)}/${row.buildLocation==="playground"?"#open-lesson-playground":row.mode==="browser-build"&&!row.standalone&&(!row.drafts||row.drafts.includes("explore"))?"#pico-companion":""}">${escape(row.title.startsWith(row.unit+" — ")?row.title:row.unit+" — "+row.title)}</a> · ${row.buildLocation==="playground"?"Open a copy in Playground to build":row.hostProject?"Build in browser; run on board":row.comparison?"Build in browser — scoped comparison":labels[row.mode]} · ${escape(patternText(row))}<br>${escape(row.observation)}${row.mode==="browser-build"?" — "+escape(row.next):""}</li>`).join("")}</ul></section>
   ${count("planned")+count("target-limited")?`<details class="explanation"><summary>Remaining target limits</summary><ul>${rows.filter(row=>row.mode==="planned"||row.mode==="target-limited").map(row=>`<li><strong>${escape(row.title.startsWith(row.unit+" — ")?row.title:row.unit+" — "+row.title)}</strong> · ${labels[row.mode]}<br>${escape(row.next)}<br>Observation plan: ${escape(patternText(row))}</li>`).join("")}</ul></details>`:""}</main>`;
 }
 
-export function picoCompanionMarkup(id, entry, prefix="../../", {opening=false}={}) {
+export function picoCompanionMarkup(id, entry, prefix="../../", {opening=false, inline=false}={}) {
   if (!entry) return {};
   const outputs = escape(JSON.stringify(entry.outputs));
   const memory = entry.memory ?? [];
-  const buttons = `<div id="pico-companion" class="pico-shared-actions" data-companion="${escape(id)}"${opening?' data-opening="true"':""} data-mode="${entry.standalone?"standalone":entry.external?"external":"lesson"}" data-outputs="${outputs}" data-memory="${escape(JSON.stringify(memory))}" data-scope="${escape(entry.scope || "")}" data-project="${entry.project===true}" data-multicore="${entry.multicore===true}" data-c-compiler="${entry.cCompiler===true}" data-require-edit="${entry.requireEdit===true}" data-drafts="${escape(JSON.stringify(entry.drafts??null))}" hidden>${opening?"":entry.boardTask?`<small class="pico-scope"><strong>Optional board activity.</strong> ${escape(entry.boardTask)}</small>`:`<small class="pico-scope">${entry.external?"Run and inspect externally using Linux tools.":"Run and inspect in the browser."} Build for Pico 2 makes separate RV32 firmware from the same source.</small>`}<button id="pico-companion-build" type="button" disabled title="${opening?"Create a UF2 file from your current code (does not run the board)":"Build current editor code for RV32 Pico 2 (does not run the board)"}">${opening?"Compile for Pico 2":"Build for Pico 2"}</button><a id="pico-companion-download" download="${escape(id)}-pico2.uf2" hidden>Download UF2</a>${entry.project?`<a id="pico-companion-elf" download="${escape(id)}-pico2.elf" hidden>Download ELF32</a>`:""}${opening?"":entry.scope?`<small class="pico-scope">${escape(entry.scope)}</small>`:""}</div>`;
+  const scope = entry.boardTask
+    ? `<small class="pico-scope">${escape(entry.boardTask)}</small>`
+    : `<small class="pico-scope">${entry.external?"Run and inspect externally using Linux tools.":"Run and inspect in the browser."} Compile for Pico 2 creates separate firmware from the same source.</small>`;
+  const scopeDetail = entry.scope ? `<small class="pico-scope">${escape(entry.scope)}</small>` : "";
+  const buttons = `<div id="pico-companion" class="pico-shared-actions" data-companion="${escape(id)}"${opening?' data-opening="true"':""} data-mode="${entry.standalone?"standalone":entry.external?"external":"lesson"}" data-outputs="${outputs}" data-memory="${escape(JSON.stringify(memory))}" data-scope="${escape(entry.scope || "")}" data-project="${entry.project===true}" data-multicore="${entry.multicore===true}" data-c-compiler="${entry.cCompiler===true}" data-require-edit="${entry.requireEdit===true}" data-drafts="${escape(JSON.stringify(entry.drafts??null))}" hidden>${opening||inline?"":scope}<button id="pico-companion-build" type="button" disabled title="${opening?"Create a UF2 file from your current code (does not run the board)":"Build current editor code for RV32 Pico 2 (does not run the board)"}">Compile for Pico 2</button><a id="pico-companion-download" download="${escape(id)}-pico2.uf2" hidden>Download UF2</a>${entry.project?`<a id="pico-companion-elf" download="${escape(id)}-pico2.elf" hidden>Download ELF32</a>`:""}${opening||inline?"":scopeDetail}</div>`;
   const feedback = `<div id="pico-companion-feedback" class="pico-shared-feedback" hidden><p id="pico-companion-status" role="status"></p><a id="pico-companion-guide" href="${prefix}pico2/#flash" hidden>${opening?"Load the UF2 and view output":"Flash and view output"}</a><pre id="pico-companion-diagnostics" hidden></pre></div>`;
   const registers = [...new Set(entry.outputs.map(output=>output.register))];
   const fields = [...registers, ...memory.map(m=>m.symbol)];
@@ -89,6 +91,7 @@ export function picoCompanionMarkup(id, entry, prefix="../../", {opening=false}=
   if(opening){
     return {buttons,feedback,resources:`<p id="pico-draft-unavailable" hidden></p><script type="module" src="${prefix}pico2/companion-page.js"></script>`};
   }
+  if (inline) return {inline:buttons, inlineFeedback:feedback, resources:`<div id="pico-inline-scope" hidden>${scope}${scopeDetail}</div>`+resources};
   return {buttons,feedback,resources};
 }
 
