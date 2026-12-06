@@ -19,7 +19,7 @@ test("the course starts with a complete xv6 program and checks actual finished o
   );
   await expect(page.locator(".intro p strong").first()).toHaveText("Your goal:");
   await expect(page.getByRole("heading", { name: "Before moving on" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Download for Pico 2" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Compile for Pico 2" })).toBeVisible();
   await expect(page.locator("#source")).toHaveValue(starter);
   await expect(page.locator("#run")).toBeEnabled();
   const editor = page.getByRole("textbox", { name: "Assembly source: hello.s" });
@@ -203,7 +203,7 @@ test("opening resource rows and optional hardware purpose stay consistent", asyn
     await page.goto("/lessons/" + route + "/");
     const resources = page.locator(".lesson-resources");
     if (route === "hello-world")
-      await expect(page.locator(".run-actions").getByRole("button", {name: "Download for Pico 2"})).toBeEnabled();
+      await expect(page.locator(".run-actions").getByRole("button", {name: "Compile for Pico 2"})).toBeEnabled();
     else
       await expect(resources.getByRole("button", {name: "Open current code in Playground"})).toBeEnabled();
     const rows = resources.locator(":scope > details:visible");

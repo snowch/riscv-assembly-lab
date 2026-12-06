@@ -205,7 +205,6 @@ if (group) {
           : "Firmware ready. After flashing, expect program output over USB serial.";
 
         build.disabled = false;
-        if (opening) download.click();
       };
       active.onerror = event => {
         if (worker === active) fail(event.message || "Could not start the firmware builder.");

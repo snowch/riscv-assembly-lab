@@ -228,7 +228,7 @@ test("opening lessons explain only their current board observation and link to e
   for(const id of ["hello-world","meet-the-machine","source-to-machine"]){
     const html=(await read("lessons/"+id+"/index.html")).toString();
     if (id === "hello-world") {
-      assert.ok(html.includes("Download for Pico 2"));
+      assert.ok(html.includes("Compile for Pico 2"));
       assert.ok(html.includes("pico2/how-code-runs.html#"+id));
     } else {
       assert.ok(html.includes('id="open-lesson-playground"'));

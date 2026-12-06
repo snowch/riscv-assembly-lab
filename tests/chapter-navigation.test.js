@@ -112,7 +112,7 @@ test("every visible lesson label has its canonical number exactly once",async()=
     if(index<catalogue.length-1)assert.ok(footer.includes(`</span>${label(catalogue[index+1])}</a>`),item.id+" next");
   }
   const hello=await read("lessons/hello-world/index.html");
-  for(const text of ["Your goal:","Understand the program in three parts","Before moving on","Download for Pico 2"])
+  for(const text of ["Your goal:","Understand the program in three parts","Before moving on","Compile for Pico 2"])
     assert.ok(hello.includes(text),text);
   assert.ok(hello.includes('data-companion="hello-world"'));
   // The first lesson must explain the same-source targets, not imply that
@@ -135,7 +135,7 @@ test("every visible lesson label has its canonical number exactly once",async()=
       else if(row.buildLocation==="playground") {
         assert.ok(buildPage.includes('id="open-lesson-playground"'),row.id);
         assert.ok(!buildPage.includes('id="pico-companion-build"'),row.id);
-      } else if(row.id==="hello-world") assert.ok(buildPage.includes("Download for Pico 2"));
+      } else if(row.id==="hello-world") assert.ok(buildPage.includes("Compile for Pico 2"));
       else if(buildPage.includes('data-reference-shell="step"')) assert.ok(buildPage.includes("Optional board activity."),row.id);
       else assert.ok(buildPage.includes("Build for Pico 2 makes separate RV32 firmware from the same source."),row.id);
       if(row.external)assert.ok(buildPage.includes("Run and inspect externally using Linux tools."),row.id);

@@ -14,11 +14,15 @@ test("one editor supplies the same current code to real browser execution and Pi
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:60000});
   await expect(page.locator("#console")).toHaveJSProperty("textContent","One editor, two targets!\n");
-  const saved=page.waitForEvent("download");
-  await page.locator(".run-actions #pico-companion-build").click();
+  const downloads = [];
+  page.on("download", file => downloads.push(file));
+  await page.getByRole("button", { name: "Compile for Pico 2" }).click();
   const link=page.locator("#pico-companion-download");
   await expect(link).toBeVisible({timeout:35000});
 
+  expect(downloads).toHaveLength(0);
+  const saved = page.waitForEvent("download");
+  await link.click();
   const downloaded=await saved;
   expect(downloaded.suggestedFilename()).toBe("hello-world-pico2.uf2");
   const bytes=await readFile(await downloaded.path());

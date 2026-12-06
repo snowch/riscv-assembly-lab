@@ -85,8 +85,8 @@ placed a plain disclosure outside the resource-row group. Restore shared
 icons, labels, chevrons and spacing, with resources before lesson
 navigation.
 
-In 1.1 the secondary Download for Pico 2 action compiles the current edit
-and downloads its UF2. The Run action still displays the browser output.
+In 1.1 the secondary Compile for Pico 2 action compiles the current edit
+and makes its UF2 available through the Download UF2 link. The Run action still displays the browser output.
 In 1.2 and 1.3 the learner needs the intermediate register or instruction
 observations. The resource row opens a copy of the current edit in
 Playground for independent work, including firmware builds.
