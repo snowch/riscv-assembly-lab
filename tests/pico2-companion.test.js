@@ -116,9 +116,11 @@ test("each enabled Pico target compiles the actual single editor source unchange
     const source=id==="write-your-own-program" ? (await read("lessons/take-program-outside/sum.s")).toString() : context.starter;
     const {prefix,suffix}=picoTargetSupport(outputs,memory);
     assert.equal(sharedPicoSource(source,outputs,memory),prefix+source+"\n"+suffix+"\n");
-    const {elf,diagnostics}=await build(id,source,outputs,memory);
-    assert.doesNotMatch(diagnostics,/end of file not at end of a line/i,id);
-    assert.equal(verify(elf).length%512,0,id);
+    if(!drafts || drafts.includes("explore")){
+      const {elf,diagnostics}=await build(id,source,outputs,memory);
+      assert.doesNotMatch(diagnostics,/end of file not at end of a line/i,id);
+      assert.equal(verify(elf).length%512,0,id);
+    }
     if(drafts || ["addresses-and-values","load-store-eight-bytes","pointer-reversal","record-layout","stack-arguments-recursion"].includes(id)){
       for(const [draft,entry] of Object.entries(context.chapterDrafts??{})){
         if(drafts && !drafts.includes(draft))continue;
@@ -141,7 +143,9 @@ test("every canonical lesson has exactly one declared board coverage status", as
   const rows=JSON.parse(await read("pico2/lesson-coverage.json"));
   assert.deepEqual(rows.map(row=>row.id),catalogue.map(row=>row.id));
   assert.equal(new Set(rows.map(row=>row.id)).size,catalogue.length);
-  assert.equal(rows.filter(row=>row.mode==="browser-build").length,Object.keys(companions).length);
+  assert.equal(rows.filter(row=>row.mode==="browser-build").length,catalogue.length);
+  assert.equal(rows.filter(row=>row.comparison).length,16);
+  for(const row of rows.filter(row=>row.comparison))assert.equal(companions[row.id].comparison,true);
   assert.equal(rows.filter(row=>row.mode==="host-build").length,0);
   assert.equal(Object.values(companions).filter(x=>x.host).length,9);
   for(const row of rows){

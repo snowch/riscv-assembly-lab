@@ -930,9 +930,13 @@
     "module": "chapter-7",
     "moduleTitle": "Chapter 7 — Processor performance",
     "unit": "7.5",
-    "mode": "target-limited",
-    "next": "Conceptual predictor state is not an observed Hazard3 hardware predictor. Use 3.8 for a real functional branch comparison; no actual prediction or cycle claim.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "comparison": true,
+    "observation": "USB serial: s2, s3",
+    "next": "Software predictors: change the twelve T=1/N=0 outcomes. Count misses, not hardware branch prediction."
   },
   {
     "id": "memory-hierarchy-locality",
@@ -941,9 +945,13 @@
     "module": "chapter-7",
     "moduleTitle": "Chapter 7 — Processor performance",
     "unit": "7.6",
-    "mode": "target-limited",
-    "next": "Model hierarchy/locality counts are not board measurements. RP2350 flash/XIP and SRAM differ; a future physical locality measurement must be independently qualified.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "comparison": true,
+    "observation": "USB serial: s1, s2",
+    "next": "Software line model: edit five byte offsets (0–63) and choose line shift 3, 4 or 5. Count distinct lines and reuse, not physical cache hits."
   },
   {
     "id": "cache-mapping-lru",
@@ -952,9 +960,13 @@
     "module": "chapter-7",
     "moduleTitle": "Chapter 7 — Processor performance",
     "unit": "7.7",
-    "mode": "target-limited",
-    "next": "This conceptual cache mapping and LRU policy is not an observed RP2350 cache implementation. No direct same-mechanism Pico run.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "comparison": true,
+    "observation": "USB serial: s2, s3",
+    "next": "Software cache: change seven byte offsets (0–127); compare four direct slots with two sets of two LRU slots. Counts are software-model misses."
   },
   {
     "id": "cache-write-policies",
@@ -963,9 +975,13 @@
     "module": "chapter-7",
     "moduleTitle": "Chapter 7 — Processor performance",
     "unit": "7.8",
-    "mode": "target-limited",
-    "next": "Conceptual write policy model is not a measured RP2350 cache policy. Keep the model separate from physical cache evidence.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "comparison": true,
+    "observation": "USB serial: s3, s4",
+    "next": "Software write policy: change POLICY 0=WB/WA, 1=WT/WA, 2=WT/NWA; edit four operations (high bit=write, lower seven bits=offset). Count fills and writes, not physical bus traffic."
   },
   {
     "id": "sequential-strided-arrays",
@@ -1048,9 +1064,17 @@
     "module": "chapter-8",
     "moduleTitle": "Chapter 8 — Floating-point arithmetic",
     "unit": "8.3",
-    "mode": "target-limited",
-    "next": "Hazard3 does not implement native F/D registers/instructions. 8.1/8.2 use actual integer representation exercises; they do not replace native floating-register load/store.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report",
+      "memory-report"
+    ],
+    "comparison": true,
+    "drafts": [
+      "integer"
+    ],
+    "observation": "USB serial: t2, t3, t4; hex bytes at destination (12 bytes), guard (4 bytes)",
+    "next": "Integer bit transfer: edit the binary32 word and two binary64 words. Copy their raw bits into a separate buffer; no FPR or NaN-boxing."
   },
   {
     "id": "fp-arithmetic-rounding",
@@ -1059,9 +1083,16 @@
     "module": "chapter-8",
     "moduleTitle": "Chapter 8 — Floating-point arithmetic",
     "unit": "8.4",
-    "mode": "target-limited",
-    "next": "Hazard3 does not implement native F/D rounding instructions or flags. The integer midpoint and fixed-point comparisons in 8.2/8.6 are not native F/D arithmetic.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "comparison": true,
+    "drafts": [
+      "integer"
+    ],
+    "observation": "USB serial: s0, s1, s2",
+    "next": "Software rounding of an exact positive fraction: change numerator 0–100 and denominator 1–10. Divide, compare twice the remainder with denominator, round ties to even. No floating-point flags or CSR."
   },
   {
     "id": "hard-float-call",
@@ -1070,9 +1101,16 @@
     "module": "chapter-8",
     "moduleTitle": "Chapter 8 — Floating-point arithmetic",
     "unit": "8.5",
-    "mode": "target-limited",
-    "next": "Hazard3 uses soft-float ABI, not RV64 LP64D hard-float argument/return registers. Keep the actual native hard-float calling convention lesson on its qualified target.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "comparison": true,
+    "drafts": [
+      "integer"
+    ],
+    "observation": "USB serial: s0, s1",
+    "next": "Integer call ABI comparison: change two small integer arguments. The callee computes a*b+b using a0/a1, preserves s0 on the stack, and returns a0; no hard-float registers."
   },
   {
     "id": "numerical-calibration",
@@ -1130,9 +1168,17 @@
     "module": "chapter-9",
     "moduleTitle": "Chapter 9 — ISA extensions",
     "unit": "9.3",
-    "mode": "target-limited",
-    "next": "Hazard3 has no RVV vector length/register state. The 9.6 scalar activity is a different comparison, not vector execution.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "comparison": true,
+    "drafts": [
+      "scalar"
+    ],
+    "external": true,
+    "observation": "USB serial: t3, t4",
+    "next": "Scalar chunk calculation: change AVL (0–11) and capacity (1–4). Compute a software chunk length and remaining elements; not architectural vl/vtype."
   },
   {
     "id": "vector-load-add-store",
@@ -1141,9 +1187,17 @@
     "module": "chapter-9",
     "moduleTitle": "Chapter 9 — ISA extensions",
     "unit": "9.4",
-    "mode": "target-limited",
-    "next": "Hazard3 cannot execute RVV vector load/add/store. 9.6 offers actual scalar-addressing comparison; no fabricated vector state.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "memory-report"
+    ],
+    "comparison": true,
+    "drafts": [
+      "scalar"
+    ],
+    "external": true,
+    "observation": "hex bytes at out (16 bytes), guard (4 bytes)",
+    "next": "Scalar equivalent for four 32-bit array lanes: edit the two four-element input lists. Actual individual loads, additions, and stores; no vector registers."
   },
   {
     "id": "vector-mask-strip-mining",
@@ -1152,9 +1206,17 @@
     "module": "chapter-9",
     "moduleTitle": "Chapter 9 — ISA extensions",
     "unit": "9.5",
-    "mode": "target-limited",
-    "next": "Hazard3 has no RVV masks or active lengths. Scalar loops are not a vector mask/strip-mining implementation; see the 9.6 scalar activity.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "memory-report"
+    ],
+    "comparison": true,
+    "drafts": [
+      "scalar"
+    ],
+    "external": true,
+    "observation": "hex bytes at values (20 bytes), guard (4 bytes)",
+    "next": "Scalar bounded chunk and mask: edit five values. Process two elements per chunk, replace only negative active values with zero, preserve other values and guard. No RVV mask/tail state."
   },
   {
     "id": "scalar-vector-add",
@@ -1261,9 +1323,13 @@
     "module": "chapter-10",
     "moduleTitle": "Chapter 10 — Harts and atomics",
     "unit": "10.6",
-    "mode": "target-limited",
-    "next": "The model describes possible per-address and cross-address observations, not a measured board policy. 10.5 executes an actual ordered message exchange; finite runs cannot prove coherence or RVWMO.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "comparison": true,
+    "observation": "USB serial: s0, s1, s2, s3",
+    "next": "Software interleaving: change ORDER 0/1 to compare a reader before or after the second store. Real RAM reads in one hart, not a concurrent coherence experiment."
   },
   {
     "id": "fence-i-local",
@@ -1364,9 +1430,13 @@
     "module": "chapter-11",
     "moduleTitle": "Chapter 11 — Operating systems",
     "unit": "11.5",
-    "mode": "target-limited",
-    "next": "The Pico board does not run the lesson’s xv6 scheduler. 11.4 and 12.6/12.7 compare actual SDK alarm callbacks instead; they are not OS process context switches.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "comparison": true,
+    "observation": "USB serial: s0, s1, s2, s3",
+    "next": "Pico branch performs explicit cooperative register save/restore in RAM, not a timer interrupt or xv6 process switch. Change the two pairs of small values; compare restored and other values. Browser retains actual xv6 lesson."
   },
   {
     "id": "sv39-page-walk",
@@ -1375,9 +1445,13 @@
     "module": "chapter-11",
     "moduleTitle": "Chapter 11 — Operating systems",
     "unit": "11.6",
-    "mode": "target-limited",
-    "next": "Hazard3 RV32 does not implement this RV64 Sv39 virtual-address translation mechanism. Keep the conceptual translation activity on its stated target.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "comparison": true,
+    "observation": "USB serial: s0, s1, s2, s3",
+    "next": "Software address-field calculation for the fixed 0x41234 page. Change low 12-bit offset (0–4095). Report indices and illustrated page offset/address, never dereference a model address."
   },
   {
     "id": "guard-page-fault",
@@ -1386,9 +1460,13 @@
     "module": "chapter-11",
     "moduleTitle": "Chapter 11 — Operating systems",
     "unit": "11.7",
-    "mode": "target-limited",
-    "next": "The xv6 guard page depends on virtual memory and the OS. It is not a bare-board guard page; 4.4 provides a bounded aligned-memory comparison without a fault.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "comparison": true,
+    "observation": "USB serial: a3, a4",
+    "next": "Ordinary allocated data only. Keep the five-element array and count unchanged; edit its final signed32 value. Page permissions remain conceptual; no fault or guard-page test."
   },
   {
     "id": "tlb-sfence",
@@ -1397,9 +1475,13 @@
     "module": "chapter-11",
     "moduleTitle": "Chapter 11 — Operating systems",
     "unit": "11.8",
-    "mode": "target-limited",
-    "next": "The board does not implement the lesson’s Sv39/TLB address translation and SFENCE.VMA profile. Keep the model/qualified target distinction.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "comparison": true,
+    "observation": "USB serial: s0, s1, s2",
+    "next": "Software translation cache: change INVALIDATE 0/1. Fill a cached page number, edit its backing mapping, then compare before and after optional invalidation. No hardware TLB or SFENCE.VMA."
   },
   {
     "id": "ascii-uppercase",
@@ -1737,9 +1819,13 @@
     "module": "chapter-14",
     "moduleTitle": "Chapter 14 — Mastery assessments",
     "unit": "14.5",
-    "mode": "target-limited",
-    "next": "Model counts and instruction steps are not actual physical execution timing. Board measurements require a qualified method and real hardware observation; no fabricated timing comparison.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "comparison": true,
+    "observation": "USB serial: t1, t2, t3, t4",
+    "next": "Current in-bounds loop runs on Pico; compare architectural sum and final registers. The worksheet pipeline/cache counts remain conceptual, not physical timing."
   },
   {
     "id": "port-statistics",

@@ -1,0 +1,246 @@
+{
+  "branch-prediction-model": {
+    "scope": "Software predictors: change the twelve T=1/N=0 outcomes. Count misses, not hardware branch prediction.",
+    "outputs": [
+      {
+        "register": "s2",
+        "label": "one-bit misses",
+        "format": "unsigned"
+      },
+      {
+        "register": "s3",
+        "label": "two-bit misses",
+        "format": "unsigned"
+      }
+    ]
+  },
+  "memory-hierarchy-locality": {
+    "scope": "Software line model: edit five byte offsets (0\u201363) and choose line shift 3, 4 or 5. Count distinct lines and reuse, not physical cache hits.",
+    "outputs": [
+      {
+        "register": "s1",
+        "label": "model misses",
+        "format": "unsigned"
+      },
+      {
+        "register": "s2",
+        "label": "model hits",
+        "format": "unsigned"
+      }
+    ]
+  },
+  "cache-mapping-lru": {
+    "scope": "Software cache: change seven byte offsets (0\u2013127); compare four direct slots with two sets of two LRU slots. Counts are software-model misses.",
+    "outputs": [
+      {
+        "register": "s2",
+        "label": "direct misses",
+        "format": "unsigned"
+      },
+      {
+        "register": "s3",
+        "label": "two-way misses",
+        "format": "unsigned"
+      }
+    ]
+  },
+  "cache-write-policies": {
+    "scope": "Software write policy: change POLICY 0=WB/WA, 1=WT/WA, 2=WT/NWA; edit four operations (high bit=write, lower seven bits=offset). Count fills and writes, not physical bus traffic.",
+    "outputs": [
+      {
+        "register": "s3",
+        "label": "model fills",
+        "format": "unsigned"
+      },
+      {
+        "register": "s4",
+        "label": "model writes",
+        "format": "unsigned"
+      }
+    ]
+  },
+  "coherence-consistency": {
+    "scope": "Software interleaving: change ORDER 0/1 to compare a reader before or after the second store. Real RAM reads in one hart, not a concurrent coherence experiment.",
+    "outputs": [
+      {
+        "register": "s0",
+        "label": "first X",
+        "format": "unsigned"
+      },
+      {
+        "register": "s1",
+        "label": "first Y",
+        "format": "unsigned"
+      },
+      {
+        "register": "s2",
+        "label": "later X",
+        "format": "unsigned"
+      },
+      {
+        "register": "s3",
+        "label": "later Y",
+        "format": "unsigned"
+      }
+    ]
+  },
+  "sv39-page-walk": {
+    "scope": "Software address-field calculation for the fixed 0x41234 page. Change low 12-bit offset (0\u20134095). Report indices and illustrated page offset/address, never dereference a model address.",
+    "outputs": [
+      {
+        "register": "s0",
+        "label": "VPN2",
+        "format": "unsigned"
+      },
+      {
+        "register": "s1",
+        "label": "VPN1",
+        "format": "unsigned"
+      },
+      {
+        "register": "s2",
+        "label": "VPN0",
+        "format": "unsigned"
+      },
+      {
+        "register": "s3",
+        "label": "model address",
+        "format": "hex"
+      }
+    ]
+  },
+  "tlb-sfence": {
+    "scope": "Software translation cache: change INVALIDATE 0/1. Fill a cached page number, edit its backing mapping, then compare before and after optional invalidation. No hardware TLB or SFENCE.VMA.",
+    "outputs": [
+      {
+        "register": "s0",
+        "label": "initial cached page",
+        "format": "hex"
+      },
+      {
+        "register": "s1",
+        "label": "next software result",
+        "format": "hex"
+      },
+      {
+        "register": "s2",
+        "label": "backing mapping",
+        "format": "hex"
+      }
+    ]
+  },
+  "vector-length": {
+    "scope": "Scalar chunk calculation: change AVL (0\u201311) and capacity (1\u20134). Compute a software chunk length and remaining elements; not architectural vl/vtype.",
+    "outputs": [
+      {
+        "register": "t3",
+        "label": "software chunk",
+        "format": "unsigned"
+      },
+      {
+        "register": "t4",
+        "label": "remaining",
+        "format": "unsigned"
+      }
+    ]
+  },
+  "vector-load-add-store": {
+    "scope": "Scalar equivalent for four 32-bit array lanes: edit the two four-element input lists. Actual individual loads, additions, and stores; no vector registers.",
+    "outputs": [],
+    "memory": [
+      {
+        "symbol": "out",
+        "label": "out",
+        "bytes": 16
+      },
+      {
+        "symbol": "guard",
+        "label": "guard",
+        "bytes": 4
+      }
+    ]
+  },
+  "vector-mask-strip-mining": {
+    "scope": "Scalar bounded chunk and mask: edit five values. Process two elements per chunk, replace only negative active values with zero, preserve other values and guard. No RVV mask/tail state.",
+    "outputs": [],
+    "memory": [
+      {
+        "symbol": "values",
+        "label": "values",
+        "bytes": 20
+      },
+      {
+        "symbol": "guard",
+        "label": "guard",
+        "bytes": 4
+      }
+    ]
+  },
+  "fp-load-store": {
+    "scope": "Integer bit transfer: edit the binary32 word and two binary64 words. Copy their raw bits into a separate buffer; no FPR or NaN-boxing.",
+    "outputs": [
+      {
+        "register": "t2",
+        "label": "single raw word",
+        "format": "hex"
+      },
+      {
+        "register": "t3",
+        "label": "double low",
+        "format": "hex"
+      },
+      {
+        "register": "t4",
+        "label": "double high",
+        "format": "hex"
+      }
+    ],
+    "memory": [
+      {
+        "symbol": "destination",
+        "label": "destination",
+        "bytes": 12
+      },
+      {
+        "symbol": "guard",
+        "label": "guard",
+        "bytes": 4
+      }
+    ]
+  },
+  "fp-arithmetic-rounding": {
+    "scope": "Software rounding of an exact positive fraction: change numerator 0\u2013100 and denominator 1\u201310. Divide, compare twice the remainder with denominator, round ties to even. No floating-point flags or CSR.",
+    "outputs": [
+      {
+        "register": "s0",
+        "label": "quotient",
+        "format": "unsigned"
+      },
+      {
+        "register": "s1",
+        "label": "remainder",
+        "format": "unsigned"
+      },
+      {
+        "register": "s2",
+        "label": "rounded integer",
+        "format": "unsigned"
+      }
+    ]
+  },
+  "hard-float-call": {
+    "scope": "Integer call ABI comparison: change two small integer arguments. The callee computes a*b+b using a0/a1, preserves s0 on the stack, and returns a0; no hard-float registers.",
+    "outputs": [
+      {
+        "register": "s0",
+        "label": "preserved integer",
+        "format": "signed"
+      },
+      {
+        "register": "s1",
+        "label": "integer result",
+        "format": "signed"
+      }
+    ]
+  }
+}

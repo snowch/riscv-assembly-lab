@@ -8,7 +8,11 @@ count: .dword 5
 _start:
     la t0,array
     la t1,count
+    .ifndef LAB_PICO2
     ld t1,0(t1)
+    .else
+    lw t1,0(t1)
+    .endif
     li t2,0
     li t4,0
     li t5,0
@@ -17,7 +21,11 @@ loop:
     bgeu t2,t1,inspect_result
     slli a3,t2,3
     add a3,t0,a3
+    .ifndef LAB_PICO2
     ld a4,0(a3)
+    .else
+    lw a4,0(a3)
+    .endif
     add t4,t4,a4
     bnez t2,compare
     mv t5,a4

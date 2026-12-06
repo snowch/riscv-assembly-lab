@@ -59,7 +59,7 @@ function setUndo(text){
 function renderCommands(){
  const scalar=activity==="scalar";
  const march=scalar?"rv64gc":lesson.externalMarch;
- const cpu=lesson.externalCpu;
+ const cpu=scalar?"rv64":lesson.externalCpu;
  $("external-build-command").textContent=
   "riscv64-linux-gnu-as -march="+march+" -mabi=lp64d -mno-relax -g -o lesson.o lesson.s\n"+
   "riscv64-linux-gnu-ld -m elf64lriscv --no-relax -e _start -o lesson.elf lesson.o\n"+
@@ -67,8 +67,8 @@ function renderCommands(){
   "riscv64-linux-gnu-objdump -d lesson.elf\n"+
   'work=$(mktemp -d)\nprintf "%s\\n" "$work/guest.sock"\n'+
   "qemu-riscv64 -cpu "+cpu+' -g "$work/guest.sock" lesson.elf'+
-  (lesson.unit!=="9.2"?"\n# Repeat with vlen=256 instead of vlen=128.":"");
- let commands=scalar?["info registers t0 s0 s2"]:lesson.externalInspect, before="";
+  (!scalar&&lesson.unit!=="9.2"?"\n# Repeat with vlen=256 instead of vlen=128.":"");
+ let commands=scalar&&lesson.unit==="9.6"?["info registers t0 s0 s2"]:lesson.externalInspect, before="";
  if(lesson.unit==="9.5"){
   const lines=editor.value.split("\n");
   const lineNumber=text=>lines.findIndex(s=>s.trim()===text)+1;
@@ -78,7 +78,12 @@ function renderCommands(){
    return words.every(s=>/^-?\d+$/.test(s.trim()))?words.length:0;
   };
   const halt=message=>{$("external-debug-command").textContent=message;};
-  if(activity==="preservation"){
+  if(scalar){
+   const count=countWords("values");
+   const n=Number(lines.find(s=>/^\s*li a1,\d+$/.test(s))?.split(",")[1]);
+   if(count!==5||n!==5||!lineNumber("inspect_result:")){halt("Restore the five-word scalar example and named observation checkpoint to use this guidance.");return;}
+   commands=["info registers a0 a1 t0","x/5dw &values","x/1xw &guard"];
+  }else if(activity==="preservation"){
    const steps=["vmv.v.i v8,7","vmsltu.vx v0,v9,t1","la a0,out"].map(lineNumber);
    if(countWords("out")!==8||steps.some(n=>n===0)||!lineNumber("inspect_result:")){
     halt("Restore the specified eight-word output and named observation steps before using this guidance.");return;

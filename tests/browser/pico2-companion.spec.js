@@ -309,3 +309,54 @@ test("binary64 midpoint integer decision preserves the conceptual model and one 
  await expect(page.locator("#t4-decimal")).toHaveText("2");await expect(page.locator("#t3-decimal")).toHaveText("1");
  await page.locator("#pico-companion-build").click();await expect(page.locator("#pico-companion-download")).toBeVisible({timeout:35000});
 });
+
+test("optional conceptual comparisons actually execute edited source and build the same source for Pico 2",async({page})=>{
+  test.setTimeout(240000);
+  const examples=[
+    ["branch-prediction-model","1,1,1,0,1,1,1,0,1,1,1,0","0,0,0,0,0,0,0,0,0,0,0,0",{s2:0,s3:0}],
+    ["memory-hierarchy-locality","li t2,4","li t2,3",{s1:4,s2:1}],
+    ["cache-mapping-lru","0,64,0,64,32,0,64","0,0,0,0,0,0,0",{s2:1,s3:1}],
+    ["cache-write-policies","li s0,0","li s0,2",{s3:2,s4:2}],
+    ["coherence-consistency","li t0,0","li t0,1",{s0:1,s1:1,s2:1,s3:1}],
+    ["sv39-page-walk","0x41234567","0x41234000",{s0:1,s1:9,s2:52,s3:11255808}],
+    ["tlb-sfence","li t0,0","li t0,1",{s0:2748,s1:3567,s2:3567}]
+  ];
+  for(const [route,oldValue,newValue,expected] of examples){
+    await page.goto("/lessons/"+route+"/");
+    await expect(page.locator(".cm-content")).toHaveCount(1);
+    const original=await page.locator("#source").inputValue(),edited=original.replace(oldValue,newValue);
+    expect(edited).not.toBe(original);
+    await fillSource(page,edited);
+    await page.locator("#run").click();
+    await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:60000});
+    await page.locator("#tab-registers").click();
+    for(const [register,value] of Object.entries(expected))await expect(page.locator("#"+register+"-decimal")).toHaveText(String(value));
+    await page.locator("#pico-companion-build").click();
+    await expect(page.locator("#pico-companion-download")).toBeVisible({timeout:35000});
+    await expect(page.locator("#source")).toHaveValue(edited);
+  }
+});
+
+test("native floating and vector drafts stay available; optional integer and scalar choices build",async({page})=>{
+  test.setTimeout(240000);
+  for(const [route,result] of [["fp-load-store","t2 0x3fc00000"],["fp-arithmetic-rounding","s2 4"],["hard-float-call","s1 20"]]){
+    await page.goto("/lessons/"+route+"/");
+    await expect(page.locator("#pico-companion-build")).toBeHidden();
+    await page.locator('[data-chapter-draft="integer"]').filter({visible:true}).first().click();
+    await expect(page.locator(".cm-content")).toHaveCount(1);
+    await page.locator("#run").click();
+    await expect(page.locator("#fp-result")).toContainText(result,{timeout:60000});
+    await page.locator("#pico-companion-build").click();
+    await expect(page.locator("#pico-companion-download")).toBeVisible({timeout:35000});
+  }
+  for(const route of ["vector-length","vector-load-add-store","vector-mask-strip-mining"]){
+    await page.goto("/lessons/"+route+"/");
+    await expect(page.locator("#pico-companion-build")).toBeHidden();
+    await page.locator("#external-draft").selectOption("scalar");
+    await expect(page.locator(".cm-content")).toHaveCount(1);
+    await expect(page.locator("#external-build-command")).toContainText("-march=rv64gc ");
+    await expect(page.locator("#external-debug-command")).toContainText("break inspect_result");
+    await page.locator("#pico-companion-build").click();
+    await expect(page.locator("#pico-companion-download")).toBeVisible({timeout:35000});
+  }
+});
