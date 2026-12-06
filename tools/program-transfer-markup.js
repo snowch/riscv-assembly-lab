@@ -16,7 +16,7 @@ export function programTransferMarkup(lesson, previous, navigation, adjacent) {
         <li><p>${observe}</p><p>Editing source clears its breakpoints. Select the line again before the next build. Use the current build’s disassembly in Tools → Program → Machine instructions to see the linked instructions and addresses.</p></li>
         <li><p>${edit}</p><p>For extra checks, try (0, 4, 8) and (13, 9, 0). Expect 12 and 22 at the result breakpoint. If storage is unavailable, use Project actions → Export project before leaving. The JSON file keeps source and setup, without a saved CPU state.</p></li>
       </ol>
-      <p>Optional: from the imported assembly project, choose Build for Pico 2 and Download UF2. The board report shows t2; compare with your browser result after loading the firmware. No board is required to complete this lesson.</p>
+      <p>Optional: from the imported assembly project, choose Compile for Pico 2 and Download UF2. The board report shows t2; compare with your browser result after loading the firmware. No board is required to complete this lesson.</p>
       <p>${reflection}</p>
       <fieldset class="transfer-checks"><legend>Confirm your own observations</legend>
         <p>Use this checklist yourself after running the program. It is a record of your work, without automatic grading.</p>
@@ -55,7 +55,7 @@ qemu-system-riscv64 -machine virt -cpu rv64,pmp=false -bios none -kernel kernel 
       <p>At the xv6 shell prompt enter <code>workbench</code>. The shell returns to <code>$</code> without program output. Use Ctrl+A then X in QEMU's terminal to stop the emulator. This verifies external build, disassembly and termination. The numerical register result was verified at the actual breakpoint in the browser; external debugger verification is not part of this optional check.</p>
     </details>
     <details class="transfer-optional"><summary>Optional — meet the physical hardware</summary>
-      <p>Pico 2 is a physical microcontroller with RV32 RISC-V cores when booted in RISC-V mode. The browser executable targets 64-bit RISC-V and xv6; a Pico 2 needs different firmware. In Playground, open your imported complete assembly program and choose Build for Pico 2, then Download UF2. The supplied support reports t2 over USB serial. Use signed 32-bit inputs and result for this exercise.</p>
+      <p>Pico 2 is a physical microcontroller with RV32 RISC-V cores when booted in RISC-V mode. The browser executable targets 64-bit RISC-V and xv6; a Pico 2 needs different firmware. In Playground, open your imported complete assembly program and choose Compile for Pico 2, then Download UF2. The supplied support reports t2 over USB serial. Use signed 32-bit inputs and result for this exercise.</p>
       <p>The original Pico (RP2040) is Arm-only. The separate <a href="../../pico2/">optional Pico 2 projects in Chapter 13</a> use pinned host builds to produce UF2 firmware. The course does not claim physical board testing. You do not need a board for this chapter.</p>
     </details>
     ${adjacent}

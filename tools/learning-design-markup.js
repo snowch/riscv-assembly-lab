@@ -4,9 +4,11 @@
 import { escape } from "../site/course/html.js";
 
 export function learningPreparation(review, renderInline) {
-  return review?.prepare
-    ? `<p class="learning-preparation">${renderInline(review.prepare)}</p>`
-    : "";
+  if (!review?.prepare) return "";
+  const explanation = renderInline(review.prepare);
+  return review.opening
+    ? `<p class="learning-preparation">${explanation}</p>`
+    : `<details class="learning-preparation"><summary>Instructions and terms used here</summary><p>${explanation}</p></details>`;
 }
 
 export function learningCheck(review, renderInline) {

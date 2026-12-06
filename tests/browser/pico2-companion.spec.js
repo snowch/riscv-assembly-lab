@@ -42,7 +42,7 @@ test("memory-report firmware builds from one editor and names the fixed ranges",
   test.setTimeout(120000);
   await page.goto("/lessons/bounded-strings/");
   await expect(page.locator(".source-code-editor .cm-content")).toHaveCount(1);
-  await expect(page.locator(".build-toolbar #pico-companion-build")).toHaveCount(0);
+  await expect(page.locator(".run-actions #pico-companion-build")).toBeVisible();
   await expect(page.locator("#pico-support-code")).toHaveText("");
   const starter=await page.locator("#source").inputValue();
   await page.locator(".pico-target-details > summary").click();
@@ -401,7 +401,7 @@ test("stepper Playground export carries current edits and the lesson register re
   const edited = starter.replace("t1, x0, 4", "t1, x0, 9");
   expect(edited).not.toEqual(starter);
   await fillSource(page, edited);
-  await page.getByRole("button", {name:"Open current code in Playground"}).click();
+  await page.getByRole("button", {name:/Open a copy in Playground/}).click();
   await expect(page).toHaveURL(/\/playground\/$/);
   await expect(page.locator("#source")).toHaveValue(edited);
   const download = page.locator("#pico-companion-download");

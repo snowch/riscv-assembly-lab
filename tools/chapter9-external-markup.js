@@ -81,7 +81,7 @@ export function externalLessonMarkup(lesson, observations, pico={}){
  const model=lesson.unit==="9.3"?`${vectorLengthModelMarkup()}<details class="explanation"><summary>Scoped ELEN64 configuration proof</summary><p>Configured ELEN64 supports a legal e64,m1 setting in the recorded external profiles (actual vtype 0xd8). This does not establish broad e64 operation support.</p></details>`:"";
  const adjacent=["9.3","9.5"].includes(lesson.unit);
  const drafts=Object.entries(lesson.externalDrafts).map(([key,d])=>`<option value="${e(key)}"${key===lesson.externalReferenceAttempt?' disabled':''}>${e(d.title)}</option>`).join("");
- return `<section class="reference-first-action external-target"><strong>${pico.buttons?"External Linux RV64 execution; Pico 2 firmware build.":"External Linux RV64 only."}</strong> Edit and download; use local QEMU. There is no browser Run for this extension.</section>
+ return `<section class="reference-first-action external-target"><strong>${pico.buttons?"External RV64 Linux (QEMU). Pico 2 firmware available.":"External Linux RV64 only."}</strong> There is no browser Run.</section>
  <section class="external-workbench" aria-labelledby="external-source-title">
  <div class="external-editor-header"><h2 id="external-source-title">${pico.buttons?"Complete shared assembly source":"Complete Linux source"}</h2><label${Object.keys(lesson.externalDrafts).length===1?" hidden":""}>Activity <select id="external-draft">${drafts}</select></label></div>
  ${lesson.externalReferenceAttempt?'<p id="external-reference-note">The deliberate reference becomes available after you edit your own attempt. An edit is not a correctness check.</p>':""}

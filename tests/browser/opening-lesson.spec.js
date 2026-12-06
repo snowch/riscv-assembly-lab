@@ -199,13 +199,13 @@ test("stopping while a tool downloads prevents late output and permits a fresh r
 
 test("opening resource rows and optional hardware purpose stay consistent", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "This test sets all review viewport widths.");
-  for (const [route, count] of [["hello-world", 3], ["meet-the-machine", 5], ["source-to-machine", 5]]) {
+  for (const [route, count] of [["hello-world", 3], ["meet-the-machine", 3], ["source-to-machine", 3]]) {
     await page.goto("/lessons/" + route + "/");
     const resources = page.locator(".lesson-resources");
     if (route === "hello-world")
       await expect(page.locator(".run-actions").getByRole("button", {name: "Compile for Pico 2"})).toBeEnabled();
     else
-      await expect(resources.getByRole("button", {name: "Open current code in Playground"})).toBeEnabled();
+      await expect(page.getByRole("button", {name: /Open a copy in Playground/})).toBeEnabled();
     const rows = resources.locator(":scope > details:visible");
     await expect(rows).toHaveCount(count);
     for (const width of [390, 820, 1440]) {

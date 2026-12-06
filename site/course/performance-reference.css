@@ -69,9 +69,9 @@
 }
 @media(max-width:480px){
  /* Complete source remains expanded and editable; only the normal scrolling
-    surface is capped at the accepted reference's twelve-plus visible lines. */
- main.performance-trace-lesson .reference-workbench[data-reference-active="true"] .workspace .editor:not(.expanded){
-   height:var(--editor-fixed-height,clamp(220px,var(--editor-content-height,240px),322px));
+    surface leaves room for instruction help and the main action. */
+ main:is(.performance-trace-lesson,.performance-pipeline) .reference-workbench[data-reference-active="true"] .workspace .editor:not(.expanded){
+   height:var(--editor-fixed-height,clamp(220px,var(--editor-content-height,240px),300px));
  }
 }
 @media(max-width:480px){

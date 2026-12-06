@@ -54,8 +54,7 @@ to the main example: extra browser drafts do not assign all the registers in
 those reports. In 5.4 keep the bounded broken-return warning without exposing
 the exact repair in the optional hardware caption. 1.6's visible trace copy
 no longer implies an inline hardware report. The Pico support and advanced
-target explanations remain inspectable, with installation help in the existing
-collapsed resource row. Chapter 7 timing, Chapter 8 native F/D, Chapter 9
+target explanations remain inspectable. Run lessons place Compile for Pico 2 alongside the run action. Step lessons with an explicit board activity offer it after the browser exercise. Trace-only step lessons offer one optional Playground copy link; installation help follows the actual firmware build controls. Chapter 7 timing, Chapter 8 native F/D, Chapter 9
 external RVV, Chapter 11 translation and OS, and Chapter 14 own-port assessments
 retain their disclosed limits and scoped comparisons.
 

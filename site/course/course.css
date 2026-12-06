@@ -1107,13 +1107,16 @@ input:not([type="checkbox"]) {
 
 .pico-target-details pre { max-width: 100%; min-width: 0; overflow: auto; }
 
-.lesson-resources #open-lesson-playground {
-  width: 100%;
-  text-align: left;
-  border-inline: 0;
-  border-bottom: 0;
-  border-radius: 0;
+.lesson-playground-transfer { margin-block: 1.5rem; }
+.lesson-playground-transfer button {
+  padding: .35rem 0;
+  border: 0;
   background: transparent;
+  color: var(--accent);
+  text-decoration: underline;
+  font: inherit;
+  text-align: left;
 }
-.lesson-resources #open-lesson-playground:hover { background: var(--soft); }
+#pico-inline-scope { margin-block: .5rem; }
+#pico-inline-scope .pico-scope { display: block; font-size: .85rem; }
 .run-actions .pico-shared-actions { margin: 0; }

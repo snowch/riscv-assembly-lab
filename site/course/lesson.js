@@ -71,7 +71,6 @@ document.getElementById("workbench").closest("main").append(host);
 const resources = document.querySelector(".lesson-resources");
 for (const [id, symbol] of [
   ["complete-program-guide", "code"],
-  ["playground-help", "guide"],
 ]) {
   const guide = host.querySelector("#" + id);
   guide.classList.add("resource-row");

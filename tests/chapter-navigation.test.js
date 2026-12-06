@@ -127,20 +127,27 @@ test("every visible lesson label has its canonical number exactly once",async()=
   const coverage=JSON.parse(await read("pico2/lesson-coverage.json"));
   for(const row of coverage){
     const page=await read("lessons/"+row.id+"/index.html");
-    assert.equal((page.match(/id="pico-build-help"/g) || []).length, 1, row.id);
+    assert.equal((page.match(/id="pico-build-help"/g) || []).length, row.mode === "browser-build" && row.buildLocation !== "playground" ? 1 : 0, row.id);
     if(["planned","target-limited"].includes(row.mode))assert.equal((page.match(/Pico 2 availability — no browser build/g)||[]).length,1,row.id);
     if(row.mode==="browser-build"){
       const buildPage=row.standalone?await read("playground/index.html"):page;
       if(row.hostProject){assert.ok(buildPage.includes("No browser Run."),row.id);assert.ok(buildPage.includes("Build the current main.c and any lab.S"),row.id);}
       else if(row.buildLocation==="playground") {
         assert.ok(buildPage.includes('id="open-lesson-playground"'),row.id);
+        assert.ok(buildPage.includes("Open a copy in Playground"),row.id);
         assert.ok(!buildPage.includes('id="pico-companion-build"'),row.id);
       } else if(row.id==="hello-world") assert.ok(buildPage.includes("Compile for Pico 2"));
-      else if(buildPage.includes('data-reference-shell="step"')) assert.ok(buildPage.includes("Optional board activity."),row.id);
-      else assert.ok(buildPage.includes("Build for Pico 2 makes separate RV32 firmware from the same source."),row.id);
+      else if(buildPage.includes('data-reference-shell="step"')) assert.ok(buildPage.includes("pico-board-activity"),row.id);
+      else {
+        assert.ok(buildPage.includes("Compile for Pico 2"),row.id);
+        if (!row.external && !row.standalone) {
+          assert.match(buildPage, /id="run"[^>]*>[^<]*<\/button><div id="pico-companion"/, row.id);
+        }
+      }
       if(row.external)assert.ok(buildPage.includes("Run and inspect externally using Linux tools."),row.id);
     }
   }
+  assert.ok((await read("playground/index.html")).includes('id="pico-build-help"'));
   assert.ok(!hello.includes("the last three instructions ask xv6 to end the program"));
   assert.ok((await read("pico2/trip-archive.html")).includes('id="pico-build"'));
   assert.ok((await read("pico2/trip-archive.html")).includes('href="./trip_computer.uf2" download'));

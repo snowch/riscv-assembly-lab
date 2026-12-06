@@ -195,3 +195,10 @@
 .reference-workbench #number-observation :is(h3,h4) {font-size:.94rem;margin:8px 0 4px;}
 .reference-workbench #number-observation #arithmetic-result {border:0;padding:0;}
 .reference-workbench #number-observation :is(.branch-operand,.branch-node,.branch-path,.branch-next) {padding:6px;}
+
+/* Leave space for first-use help without pushing the action below a short screen. */
+@media (max-width: 420px) {
+  main:has(.learning-preparation) .reference-workbench:has(.arithmetic-observation)[data-reference-active="true"] .workspace .editor:not(.expanded) {
+    max-height: 330px;
+  }
+}
