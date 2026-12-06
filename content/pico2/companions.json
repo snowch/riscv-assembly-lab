@@ -19,7 +19,8 @@
         "format": "signed",
         "label": "t2"
       }
-    ]
+    ],
+    "scope": "Compare t0, t1 and t2 at exit using small signed 32-bit values; step and inspect PC in the browser."
   },
   "source-to-machine": {
     "outputs": [
@@ -33,10 +34,12 @@
         "format": "signed",
         "label": "t2"
       }
-    ]
+    ],
+    "scope": "Pico reports final t0 and t2. Use the browser to inspect RV64 instruction expansions."
   },
   "program-structure": {
-    "outputs": []
+    "outputs": [],
+    "scope": "Pico uses its supplied write/exit support and repeats the message. Step and inspect the real xv6 calls in the browser."
   },
   "add-inside-processor": {
     "outputs": [
@@ -74,7 +77,8 @@
         "format": "signed",
         "label": "t2"
       }
-    ]
+    ],
+    "scope": "Pico reports t0, t1 and t2 at exit. Use browser stepping to inspect linked instructions; signed 32-bit inputs and result."
   },
   "write-your-own-program": {
     "outputs": [
@@ -83,7 +87,8 @@
         "format": "signed",
         "label": "t2"
       }
-    ]
+    ],
+    "scope": "Complete the starter, use signed 32-bit inputs and leave the result in t2. The board reports t2 at exit; browser case checks are separate."
   },
   "read-bits": {
     "outputs": [
@@ -97,7 +102,8 @@
         "format": "hex",
         "label": "t2"
       }
-    ]
+    ],
+    "scope": "The model uses eight bits; the Pico report uses 32-bit registers. The browser debugger uses 64-bit registers."
   },
   "one-pattern-two-readings": {
     "outputs": [
@@ -111,7 +117,8 @@
         "format": "unsigned",
         "label": "t2 unsigned"
       }
-    ]
+    ],
+    "scope": "Pico prints signed and unsigned readings of the same 32-bit t2 pattern; compare the browser\u2019s 64-bit readings separately."
   },
   "add-subtract": {
     "outputs": [
@@ -130,7 +137,8 @@
         "format": "signed",
         "label": "t4"
       }
-    ]
+    ],
+    "scope": "Pico uses 32-bit wraparound; try -1 + 1 or 0x7fffffff + 1. RV64 boundary literals are browser-only."
   },
   "change-selected-bits": {
     "outputs": [
@@ -149,7 +157,8 @@
         "format": "hex",
         "label": "t4"
       }
-    ]
+    ],
+    "scope": "Use 32-bit words on Pico; try 0x123400b4 instead of the 64-bit high-guard example. Inspect the named report."
   },
   "shift-and-sign": {
     "outputs": [
@@ -168,7 +177,8 @@
         "format": "hex",
         "label": "t4"
       }
-    ]
+    ],
+    "scope": "Pico register shifts use the low five count bits; try counts 32 and 33. Immediate counts 0\u201331 only; RV64 examples remain browser-only."
   },
   "compare-same-bits": {
     "outputs": [
@@ -182,7 +192,8 @@
         "format": "unsigned",
         "label": "t3"
       }
-    ]
+    ],
+    "scope": "Pico reports final SLT/SLTU results for 32-bit patterns. 0x80000000 has a different signed interpretation on RV64 and RV32."
   },
   "branch-next-pc": {
     "outputs": [
@@ -191,7 +202,8 @@
         "format": "signed",
         "label": "t2"
       }
-    ]
+    ],
+    "scope": "Pico reports the selected final register values at exit; inspect PC, instruction bytes and steps in the browser."
   },
   "jump-next-pc": {
     "outputs": [
@@ -200,7 +212,8 @@
         "format": "signed",
         "label": "t2"
       }
-    ]
+    ],
+    "scope": "Pico reports the selected final register values at exit; inspect PC, instruction bytes and steps in the browser."
   },
   "loop-sum": {
     "outputs": [
@@ -209,7 +222,8 @@
         "format": "signed",
         "label": "t2"
       }
-    ]
+    ],
+    "scope": "Pico reports the selected final register values at exit; inspect PC, instruction bytes and steps in the browser."
   },
   "decimal-digit-counter": {
     "outputs": [
@@ -218,7 +232,8 @@
         "format": "signed",
         "label": "t2"
       }
-    ]
+    ],
+    "scope": "Complete the program first; use unsigned inputs 0\u20134294967295 on Pico. Browser cases above this range are RV64-only."
   },
   "read-add-bits": {
     "outputs": [
@@ -227,7 +242,8 @@
         "format": "signed",
         "label": "t2"
       }
-    ]
+    ],
+    "scope": "Pico reports t2 at exit; use browser for the alternate-destination exercise and actual encoding inspection."
   },
   "read-pc-relative-offsets": {
     "outputs": [
@@ -241,7 +257,8 @@
         "format": "hex",
         "label": "t2 link address"
       }
-    ]
+    ],
+    "scope": "Pico reports final registers at its own linked addresses. Use the browser for the PC trace and linked words."
   },
   "read-upper-immediates": {
     "outputs": [
@@ -255,7 +272,8 @@
         "format": "hex",
         "label": "t1"
       }
-    ]
+    ],
+    "scope": "Pico reports selected RV32 values. Inspect RV64 sign extension and actual linked instructions in the browser."
   },
   "pseudo-instructions-and-linking": {
     "outputs": [
@@ -269,7 +287,8 @@
         "format": "hex",
         "label": "t2"
       }
-    ]
+    ],
+    "scope": "Pico reports t0 and t2 at exit. Inspect the actual browser object, relocations and linked instructions separately."
   },
   "fetch-to-next-pc": {
     "outputs": [
@@ -278,7 +297,8 @@
         "format": "signed",
         "label": "t4"
       }
-    ]
+    ],
+    "scope": "Pico reports the selected final register values at exit; inspect PC, instruction bytes and steps in the browser."
   },
   "independent-loop-decode": {
     "outputs": [
@@ -287,7 +307,8 @@
         "format": "signed",
         "label": "t2"
       }
-    ]
+    ],
+    "scope": "Pico reports the selected final register values at exit; inspect PC, instruction bytes and steps in the browser."
   },
   "bounded-strings": {
     "outputs": [
@@ -318,7 +339,8 @@
         "label": "guard",
         "bytes": 1
       }
-    ]
+    ],
+    "scope": "Pico reports the named ranges as hexadecimal bytes and selected final registers. Use the browser for step-by-step buffer inspection."
   },
   "leaf-call": {
     "outputs": [
@@ -327,6 +349,10 @@
         "format": "signed",
         "label": "t2"
       }
+    ],
+    "scope": "Calculation example only: Pico reports t2 at exit, not PC or stack history.",
+    "drafts": [
+      "explore"
     ]
   },
   "argument-return-convention": {
@@ -336,7 +362,8 @@
         "format": "signed",
         "label": "t2"
       }
-    ]
+    ],
+    "scope": "Pico reports t2 at exit; use the browser to inspect argument registers, saved-register sentinels, PC and stack."
   },
   "compressed-mixed-width": {
     "outputs": [
@@ -345,10 +372,12 @@
         "format": "signed",
         "label": "t0"
       }
-    ]
+    ],
+    "scope": "Pico reports final t0 only. Step the browser to observe instruction lengths and the PC."
   },
   "ascii-uppercase": {
-    "outputs": []
+    "outputs": [],
+    "scope": "Pico repeats printable converted text over USB. Use browser for exact bytes, returned count and nonprinting or invalid-length cases; keep input within 32 bytes."
   },
   "clock-latency-throughput": {
     "outputs": [
@@ -358,32 +387,32 @@
         "label": "t2"
       }
     ],
-    "scope": "Compare the arithmetic result, not clock latency or throughput."
+    "scope": "Use signed 32-bit inputs and results. Compare arithmetic, not clock latency or throughput."
   },
   "five-stage-pipeline": {
     "outputs": [
       {
         "register": "t0",
-        "format": "signed",
+        "format": "unsigned",
         "label": "t0"
       },
       {
         "register": "t1",
-        "format": "signed",
+        "format": "unsigned",
         "label": "t1"
       },
       {
         "register": "t2",
-        "format": "signed",
+        "format": "unsigned",
         "label": "t2"
       },
       {
         "register": "t3",
-        "format": "signed",
+        "format": "unsigned",
         "label": "t3"
       }
     ],
-    "scope": "Compare the final register values, not the teaching pipeline stages."
+    "scope": "Keep each ADDI input between 0 and 2047. Compare final unsigned register values, not the teaching pipeline stages."
   },
   "control-hazards-flush": {
     "outputs": [
@@ -398,7 +427,7 @@
         "label": "t1"
       }
     ],
-    "scope": "Compare the loop result, not pipeline flush counts."
+    "scope": "Keep loop count 1\u20138; compare final register values, not pipeline flush counts."
   },
   "superscalar-renaming-ooo": {
     "outputs": [
@@ -423,7 +452,7 @@
         "label": "a1"
       }
     ],
-    "scope": "Compare the computation results, not superscalar execution or instruction renaming."
+    "scope": "Use signed 32-bit inputs and results. Compare computation results, not superscalar execution or instruction renaming."
   },
   "carry-overflow": {
     "outputs": [
@@ -962,7 +991,7 @@
         "label": "t4"
       }
     ],
-    "scope": "Compare the final dependency results with signed 32-bit inputs and sums. Pico does not measure pipeline stalls or forwarding."
+    "scope": "Pico LW reads the low four bytes of the eight-byte data slot. Signed 32-bit inputs and sums only; compare final results, not forwarding or stalls."
   },
   "sequential-strided-arrays": {
     "outputs": [
@@ -987,7 +1016,7 @@
         "label": "t4"
       }
     ],
-    "scope": "Compare the sum using positive counts and strides of 8, 16 or 32 within the 16-element array. Signed 32-bit values and sums; no board timing or cache counts."
+    "scope": "Keep count 4 and stride 8, 16 or 32 within the 16-element array. Pico LW reads the low four bytes of each eight-byte slot; signed 32-bit values/sums only. No timing or cache counts."
   },
   "integrated-performance-comparison": {
     "outputs": [
@@ -1012,7 +1041,7 @@
         "label": "t4"
       }
     ],
-    "scope": "Compare the sum using positive counts and strides of 8, 16 or 32 within the 16-element array. Signed 32-bit values and sums; no board timing or cache counts.",
+    "scope": "Keep count 4 and stride 8, 16 or 32. Pico LW reads the low four bytes of each eight-byte slot; signed 32-bit values/sums only. Compare final (faulty or repaired) sum, not timing or cache counts.",
     "drafts": [
       "explore",
       "reference"
@@ -1110,7 +1139,7 @@
         "label": "s0"
       }
     ],
-    "scope": "Pico adapter write returns a byte count; inspect s0 and the three msg bytes. Keep msg at least three bytes. To see original text, connect USB serial before reset; only the captured report repeats. No OS privilege transition.",
+    "scope": "Pico write support returns a byte count; inspect s0 and all three msg bytes. Keep msg at least three bytes. Connect USB serial before reset to see original text; only the captured report repeats. No OS privilege transition.",
     "memory": [
       {
         "symbol": "msg",
@@ -1406,5 +1435,802 @@
     ],
     "scope": "Compare final t1, t2 and t3; Pico starts t4 at zero for the destination exercise. Positive in-bounds counts; signed 32-bit inputs/sums. Decode and trace RV64 in the browser, not on Pico.",
     "project": true
+  },
+  "take-program-outside": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      }
+    ],
+    "scope": "Complete assembly program in Playground: fixed t2 report for the sum exercise. Use signed 32-bit inputs and result. Other registers are not reported automatically.",
+    "standalone": true
+  },
+  "zbb-bit-operations": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "unsigned",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "unsigned",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "unsigned",
+        "label": "s2"
+      },
+      {
+        "register": "s3",
+        "format": "hex",
+        "label": "s3"
+      }
+    ],
+    "scope": "Native Zbb draft only. Edit the RV32 input branch; CLZ/CTZ of zero return 32, rotate uses the low five count bits. External Linux uses RV64 and exit 93; Pico uses exit 2.",
+    "external": true,
+    "drafts": [
+      "explore"
+    ]
+  },
+  "scalar-vector-add": {
+    "outputs": [
+      {
+        "register": "a3",
+        "format": "unsigned",
+        "label": "a3"
+      }
+    ],
+    "scope": "Pico runs only the scalar loop: keep 11 allocated words, count 0\u201311, compare a3 and the scalar bytes/guard. Vector execution, 17-word cases and repair evidence are external RV64 only.",
+    "external": true,
+    "drafts": [
+      "explore",
+      "reference"
+    ],
+    "memory": [
+      {
+        "symbol": "scalar_out",
+        "label": "scalar_out",
+        "bytes": 44
+      },
+      {
+        "symbol": "guard_scalar",
+        "label": "guard_scalar",
+        "bytes": 4
+      }
+    ]
+  },
+  "privilege-csr": {
+    "outputs": [
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "unsigned",
+        "label": "t3"
+      }
+    ],
+    "scope": "Compare t2 arithmetic and the read-only mhartid in t3 on Pico (expected core 0). This is a machine-mode board read, not browser privilege testing or a physical observation."
+  },
+  "word-results": {
+    "outputs": [
+      {
+        "register": "t3",
+        "format": "hex",
+        "label": "t3 hex"
+      },
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3 signed"
+      }
+    ],
+    "scope": "Compare the common ADD, not RV64 W instructions (skipped on Pico). Try 0x7fffffff+1: Pico wraps at 32 bits; browser ADD keeps 64 bits. Example only.",
+    "drafts": [
+      "explore"
+    ]
+  },
+  "single-cycle-datapath": {
+    "outputs": [
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "signed",
+        "label": "t4"
+      },
+      {
+        "register": "t5",
+        "format": "signed",
+        "label": "t5"
+      }
+    ],
+    "scope": "Compare actual final ADD/LW/branch values only. The teaching datapath and model clock periods are not Hazard3 observations. Signed 32-bit inputs/results; same eight-byte slots.",
+    "drafts": [
+      "explore",
+      "exercise"
+    ]
+  },
+  "multi-cycle-execution": {
+    "outputs": [
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "signed",
+        "label": "t4"
+      },
+      {
+        "register": "t5",
+        "format": "signed",
+        "label": "t5"
+      }
+    ],
+    "scope": "Compare actual final ADD/LW/branch values only. The teaching datapath and model clock periods are not Hazard3 observations. Signed 32-bit inputs/results; same eight-byte slots.",
+    "drafts": [
+      "explore",
+      "exercise"
+    ]
+  },
+  "memory-widths-and-endian": {
+    "outputs": [
+      {
+        "register": "t1",
+        "format": "signed",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "unsigned",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "signed",
+        "label": "t3"
+      },
+      {
+        "register": "t4",
+        "format": "unsigned",
+        "label": "t4"
+      }
+    ],
+    "scope": "Example only. Edit STORE_VALUE for both builds; Pico uses two SW instructions to copy all eight bytes. Compare narrow loads and final bytes, not LD/LWU/SD or single-step stores.",
+    "drafts": [
+      "explore"
+    ],
+    "memory": [
+      {
+        "symbol": "block",
+        "label": "block",
+        "bytes": 8
+      },
+      {
+        "symbol": "scratch",
+        "label": "scratch",
+        "bytes": 8
+      },
+      {
+        "symbol": "whole",
+        "label": "whole",
+        "bytes": 8
+      },
+      {
+        "symbol": "guard",
+        "label": "guard",
+        "bytes": 8
+      }
+    ]
+  },
+  "alignment-and-target-behavior": {
+    "outputs": [
+      {
+        "register": "t3",
+        "format": "unsigned",
+        "label": "t3"
+      },
+      {
+        "register": "t2",
+        "format": "hex",
+        "label": "t2"
+      },
+      {
+        "register": "t6",
+        "format": "unsigned",
+        "label": "t6"
+      }
+    ],
+    "scope": "Example only. Pico checks four-byte alignment and bounds before LW; t6=1 means load performed. Try offsets 0,4,8,20,1,24. Rejected cases do not execute a misaligned or out-of-range access; no board fault test.",
+    "drafts": [
+      "explore"
+    ]
+  },
+  "read-binary32": {
+    "outputs": [
+      {
+        "register": "t1",
+        "format": "unsigned",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "unsigned",
+        "label": "t2"
+      },
+      {
+        "register": "t3",
+        "format": "hex",
+        "label": "t3"
+      }
+    ],
+    "scope": "Integer bit-field extraction only. Edit the raw 8-digit hex literal, compare sign, exponent and fraction with the model. No floating-point instructions/registers on Pico."
+  },
+  "port-statistics": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "signed",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "signed",
+        "label": "s2"
+      }
+    ],
+    "scope": "Signed32 reference drafts only; same eight-byte slots and guards. Pico uses SDK stack and USB output, not virt UART or raw boot. Keep every input and mathematical sum within signed 32 bits. Browser RV64 extrema/wrap and fixed linker are separate.",
+    "project": true,
+    "drafts": [
+      "reference",
+      "ref-empty",
+      "ref-one",
+      "ref-negative",
+      "ref-positive",
+      "ref-zeros",
+      "ref-alternating",
+      "ref-64-ones"
+    ],
+    "memory": [
+      {
+        "symbol": "before",
+        "label": "before",
+        "bytes": 8
+      },
+      {
+        "symbol": "after",
+        "label": "after",
+        "bytes": 8
+      },
+      {
+        "symbol": "out_before",
+        "label": "out_before",
+        "bytes": 40
+      }
+    ]
+  },
+  "numerical-calibration": {
+    "outputs": [
+      {
+        "register": "t1",
+        "format": "signed",
+        "label": "t1"
+      },
+      {
+        "register": "t2",
+        "format": "signed",
+        "label": "t2"
+      },
+      {
+        "register": "a1",
+        "format": "signed",
+        "label": "a1"
+      },
+      {
+        "register": "a2",
+        "format": "signed",
+        "label": "a2"
+      }
+    ],
+    "scope": "Fixed-point draft only. Inputs represent raw / 16; raw values -1024..1024. Compare quantization after sum vs product first and integer remainders. No native floating-point or flags on Pico.",
+    "project": true,
+    "drafts": [
+      "fixed"
+    ]
+  },
+  "two-harts-shared-word": {
+    "outputs": [
+      {
+        "register": "t2",
+        "label": "t2",
+        "format": "signed"
+      }
+    ],
+    "scope": "SDK launches peer core; RV32 word counter. Keep MODE 0, COUNT 1: both cores read before writing; one update survives. done words: 1 success, 2 lesson timeout, 0 incomplete. Compare counter/lock only if both complete. SDK launch/reset may block; no physical timing or per-hart debugger.",
+    "project": true,
+    "multicore": true,
+    "memory": [
+      {
+        "symbol": "counter",
+        "label": "counter",
+        "bytes": 4
+      },
+      {
+        "symbol": "done",
+        "label": "done",
+        "bytes": 8
+      },
+      {
+        "symbol": "lock",
+        "label": "lock",
+        "bytes": 4
+      }
+    ]
+  },
+  "atomic-add": {
+    "outputs": [
+      {
+        "register": "t2",
+        "label": "t2",
+        "format": "signed"
+      }
+    ],
+    "scope": "SDK launches peer core; RV32 word counter. Keep MODE 1, COUNT 0\u20131000: both cores execute AMOADD.W. done words: 1 success, 2 lesson timeout, 0 incomplete. Compare counter/lock only if both complete. SDK launch/reset may block; no physical timing or per-hart debugger.",
+    "project": true,
+    "multicore": true,
+    "memory": [
+      {
+        "symbol": "counter",
+        "label": "counter",
+        "bytes": 4
+      },
+      {
+        "symbol": "done",
+        "label": "done",
+        "bytes": 8
+      },
+      {
+        "symbol": "lock",
+        "label": "lock",
+        "bytes": 4
+      }
+    ]
+  },
+  "lock-acquire-release": {
+    "outputs": [
+      {
+        "register": "t2",
+        "label": "t2",
+        "format": "signed"
+      }
+    ],
+    "scope": "SDK launches peer core; RV32 word counter. Keep MODE 2, COUNT 0\u20131000: both cores increment under the word lock. done words: 1 success, 2 lesson timeout, 0 incomplete. Compare counter/lock only if both complete. SDK launch/reset may block; no physical timing or per-hart debugger.",
+    "project": true,
+    "multicore": true,
+    "memory": [
+      {
+        "symbol": "counter",
+        "label": "counter",
+        "bytes": 4
+      },
+      {
+        "symbol": "done",
+        "label": "done",
+        "bytes": 8
+      },
+      {
+        "symbol": "lock",
+        "label": "lock",
+        "bytes": 4
+      }
+    ]
+  },
+  "shared-counter-repair": {
+    "outputs": [
+      {
+        "register": "t2",
+        "label": "t2",
+        "format": "signed"
+      }
+    ],
+    "scope": "SDK launches peer core; RV32 word counter. Faulty example and two reference drafts only; keep their MODE and use COUNT 0\u20131000 for repaired refs (COUNT 1 for lost update). done words: 1 success, 2 lesson timeout, 0 incomplete. Compare counter/lock only if both complete. SDK launch/reset may block; no physical timing or per-hart debugger.",
+    "project": true,
+    "multicore": true,
+    "memory": [
+      {
+        "symbol": "counter",
+        "label": "counter",
+        "bytes": 4
+      },
+      {
+        "symbol": "done",
+        "label": "done",
+        "bytes": 8
+      },
+      {
+        "symbol": "lock",
+        "label": "lock",
+        "bytes": 4
+      }
+    ],
+    "drafts": [
+      "explore",
+      "atomic-reference",
+      "lr-reference"
+    ]
+  },
+  "exceptions-interrupts": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "signed",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "signed",
+        "label": "s2"
+      }
+    ],
+    "scope": "Pico write adapter is not an OS trap. Board also schedules one real SDK hardware alarm callback: s0 write adapter return, s1 callbacks observed, s2 failure flag. No physical test or trap-vector observation."
+  },
+  "trap-save-restore": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "signed",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "hex",
+        "label": "s2"
+      },
+      {
+        "register": "s3",
+        "format": "hex",
+        "label": "s3"
+      }
+    ],
+    "scope": "Pico SDK handles interrupt entry/return. Actual callback clobbers its own temporaries; s0=1 and s1=0 means callback after sentinels armed; s2/s3 captured t0/t1. Other statuses incomplete/early. DELTA 1000\u20131000000 microseconds. Raw mtvec/mret experiment remains browser-only.",
+    "project": true
+  },
+  "uart-timer-counter": {
+    "outputs": [
+      {
+        "register": "s0",
+        "format": "signed",
+        "label": "s0"
+      },
+      {
+        "register": "s1",
+        "format": "signed",
+        "label": "s1"
+      },
+      {
+        "register": "s2",
+        "format": "signed",
+        "label": "s2"
+      },
+      {
+        "register": "s3",
+        "format": "signed",
+        "label": "s3"
+      }
+    ],
+    "scope": "Pico schedules SDK hardware alarm callbacks, prints from foreground, then reports actual callback count, foreground print attempts, requested count and failure flag. COUNT 0\u20139, DELTA 1000\u20131000000 us. No physical timing or raw trap claim.",
+    "project": true
+  },
+  "rvwmo-message-passing": {
+    "outputs": [
+      {
+        "register": "t2",
+        "label": "received",
+        "format": "signed"
+      }
+    ],
+    "scope": "Ordered message comparison only. Both completion words 1 means completed; 2 timeout, 0 incomplete. Compare received value with MESSAGE. Finite execution cannot prove RVWMO or weak outcomes. SDK launch/reset may block; no physical timing.",
+    "project": true,
+    "multicore": true,
+    "memory": [
+      {
+        "symbol": "payload",
+        "label": "payload",
+        "bytes": 4
+      },
+      {
+        "symbol": "flag",
+        "label": "flag",
+        "bytes": 4
+      },
+      {
+        "symbol": "received",
+        "label": "received",
+        "bytes": 4
+      },
+      {
+        "symbol": "done",
+        "label": "done",
+        "bytes": 8
+      }
+    ]
+  },
+  "c-assembly-interoperability": {
+    "project": true,
+    "cCompiler": true,
+    "outputs": [
+      {
+        "register": "s1",
+        "label": "s1",
+        "format": "signed"
+      }
+    ],
+    "drafts": [
+      "explore",
+      "repair-a",
+      "project-b",
+      "repair-b"
+    ],
+    "scope": "Same current C/assembly files, actual GCC RV32 ILP32. Compare the signed 32-bit result in s1 for examples with inputs, intermediate results and results in signed32 range. The browser call-boundary debugger is RV64 only."
+  },
+  "aggregate-layout-abi": {
+    "project": true,
+    "cCompiler": true,
+    "outputs": [
+      {
+        "register": "s1",
+        "label": "s1",
+        "format": "signed"
+      },
+      {
+        "register": "s2",
+        "label": "s2",
+        "format": "signed"
+      },
+      {
+        "register": "s3",
+        "label": "s3",
+        "format": "signed"
+      },
+      {
+        "register": "s4",
+        "label": "s4",
+        "format": "signed"
+      }
+    ],
+    "memory": [
+      {
+        "symbol": "record",
+        "label": "Record",
+        "bytes": 12
+      }
+    ],
+    "drafts": [
+      "explore",
+      "repair-a"
+    ],
+    "scope": "On Pico long is 32 bits: Record is 12 bytes, s2=120408. Pair is two 32-bit longs; Pair returns in a0/a1; the caller copies them to s3/s4. Change both visible total directives for comparison. SDK provides memset; browser uses the visible helper. Keep inputs, intermediate C calculations and results in signed32 range."
+  },
+  "mixed-project-repair": {
+    "project": true,
+    "cCompiler": true,
+    "outputs": [
+      {
+        "register": "s1",
+        "label": "s1",
+        "format": "signed"
+      }
+    ],
+    "drafts": [
+      "explore",
+      "linkError",
+      "wrongResult"
+    ],
+    "scope": "Build every current C and assembly file with real GCC RV32 ILP32; missing names fail at link. Compare s1 with inputs, intermediate C calculations and results in signed32 range. Restore the browser linker to use the pinned board script."
+  },
+  "rebuild-exported-source": {
+    "project": true,
+    "cCompiler": true,
+    "outputs": [
+      {
+        "register": "s1",
+        "label": "s1",
+        "format": "signed"
+      }
+    ],
+    "scope": "Current C and assembly compiled for RV32 ILP32; board ELF and UF2 are distinct from the browser RV64 TinyCC artifact. The independent export/rebuild exercise remains RV64. Restore the browser linker; the pinned Pico script is used."
+  },
+  "board-led": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "led",
+    "outputs": [],
+    "patterns": [
+      "physical-behaviour"
+    ],
+    "observation": "Onboard LED on/off.",
+    "scope": "Actual current project code builds for the pinned SDK profile; Onboard LED on/off. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "rv32-sum": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "usb",
+    "outputs": [],
+    "patterns": [
+      "program-output"
+    ],
+    "observation": "USB serial: the sum as an eight-digit hexadecimal word.",
+    "scope": "Actual current project code builds for the pinned SDK profile; USB serial: the sum as an eight-digit hexadecimal word. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "gpio-blink": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "usb",
+    "outputs": [],
+    "patterns": [
+      "physical-behaviour"
+    ],
+    "observation": "Onboard LED: on/off cadence.",
+    "scope": "Actual current project code builds for the pinned SDK profile; Onboard LED: on/off cadence. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "button-polling": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "usb",
+    "outputs": [],
+    "patterns": [
+      "physical-behaviour"
+    ],
+    "observation": "Button input and the resulting onboard LED state.",
+    "scope": "Actual current project code builds for the pinned SDK profile; Button input and the resulting onboard LED state. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "peripheral-call": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "usb",
+    "outputs": [],
+    "patterns": [
+      "physical-behaviour"
+    ],
+    "observation": "Onboard LED pulse duration.",
+    "scope": "Actual current project code builds for the pinned SDK profile; Onboard LED pulse duration. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "timer-blink": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "usb",
+    "outputs": [],
+    "patterns": [
+      "physical-behaviour"
+    ],
+    "observation": "Onboard LED toggles in response to timer events.",
+    "scope": "Actual current project code builds for the pinned SDK profile; Onboard LED toggles in response to timer events. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "button-irq": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "usb",
+    "outputs": [],
+    "patterns": [
+      "program-output",
+      "physical-behaviour"
+    ],
+    "observation": "Press the button; USB serial reports the interrupt edge count.",
+    "scope": "Actual current project code builds for the pinned SDK profile; Press the button; USB serial reports the interrupt edge count. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "combined-events": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "usb",
+    "outputs": [],
+    "patterns": [
+      "program-output",
+      "physical-behaviour"
+    ],
+    "observation": "USB serial event count and onboard LED state.",
+    "scope": "Actual current project code builds for the pinned SDK profile; USB serial event count and onboard LED state. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "multicore-counter": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "multicore",
+    "outputs": [],
+    "patterns": [
+      "program-output"
+    ],
+    "observation": "USB serial: the final shared counter.",
+    "scope": "Actual current project code builds for the pinned SDK profile; USB serial: the final shared counter. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "linker-scripts-placement": {
+    "project": true,
+    "drafts": [
+      "explore"
+    ],
+    "linkerComparison": true,
+    "outputs": [
+      {
+        "register": "t0",
+        "label": "value address",
+        "format": "hex"
+      },
+      {
+        "register": "t1",
+        "label": "buffer address",
+        "format": "hex"
+      },
+      {
+        "register": "s1",
+        "label": "s1",
+        "format": "signed"
+      }
+    ],
+    "memory": [
+      {
+        "symbol": "value",
+        "label": "value",
+        "bytes": 8
+      },
+      {
+        "symbol": "buffer",
+        "label": "buffer",
+        "bytes": 16
+      }
+    ],
+    "scope": "Starter only: change value in start.s within signed32 range. The same symbolic la resolves actual Pico RAM addresses, with paired word copies of the eight-byte slot. Inspect board ELF32 and the pinned SDK linker script; compare addresses and buffer bytes with USB report. Edited layout.ld and the data-base exercise remain browser-only. No physical observation."
+  },
+  "precision-binary64-rounding": {
+    "outputs": [
+      {
+        "register": "t2",
+        "label": "high word",
+        "format": "hex"
+      },
+      {
+        "register": "t3",
+        "label": "increment",
+        "format": "unsigned"
+      },
+      {
+        "register": "t4",
+        "label": "low word",
+        "format": "hex"
+      }
+    ],
+    "scope": "Optional integer-only positive binary64 midpoint decision. LOW 0/1 and software MODE 0\u20134; report actual two encoding words and increment. No F/D instruction, rounding CSR or exception flag execution. Keep conceptual model for all other cases."
   }
 }

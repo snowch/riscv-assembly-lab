@@ -8,7 +8,7 @@
     "guideParagraphs": [
       "Use the lesson’s example and optional exercise for guided work. To keep an independent experiment, open Tools → Projects and choose Save a copy. The project opens in the same editor with its own source and starting setup.",
       "A copy of an exercise uses the selected case’s inputs and data. Project edits keep the lesson draft unchanged. Choose Return to lesson to restore the example or exercise you left.",
-      "Open the playground from the course overview to work on independent projects. In a lesson, use Tools → Projects to keep working in the same editor."
+      "Open the playground from the course overview to work on independent browser projects. Complete assembly programs can also build for Pico 2 in Playground; its fixed report captures t2 at exit. In a lesson, use Tools → Projects to keep working in the same editor."
     ]
   },
   "projectTypes": [

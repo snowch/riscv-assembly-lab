@@ -36,15 +36,15 @@
   ],
   "foldSource": true,
   "before": [
-    "A C struct has field offsets, alignment and padding selected by the target ABI and compiler. Record groups a byte, an int and a long. Pair is a two-long struct: 16 bytes under LP64, with two XLEN-sized fields passed and returned in integer registers under the standard integer calling convention when registers are available. Confirm the actual compiler’s layout and call boundary; do not infer physical storage from source.",
-    "Even though record.c never calls memset explicitly, this compiler can emit a call to initialize an aggregate. Our freestanding project does not link a C standard library. The third file supplies that function: a0 is the destination, a1 supplies the byte, a2 is the count. It returns the original destination in a0. Open the file to see the complete implementation. Build all three files; inspect the linked memset symbol and actual pair_shift call and return."
+    "A C struct has field offsets, alignment and padding selected by the target ABI and compiler. Record groups a byte, an int and a long. Pair is a two-long struct: 16 bytes under browser LP64, with two XLEN-sized fields passed and returned in integer registers under the standard integer calling convention when registers are available. Confirm the actual compiler\u2019s layout and call boundary; do not infer physical storage from source.",
+    "Even though record.c never calls memset explicitly, this compiler can emit a call to initialize an aggregate. The browser freestanding project does not link a C standard library. In that target the third file supplies that function: a0 is the destination, a1 supplies the byte, a2 is the count. It returns the original destination in a0. Open the file to see the complete implementation. Build all three files; inspect the linked memset symbol and actual pair_shift call and return. The Pico SDK already provides memset; Pico compiles C with ILP32."
   ],
   "firstRun": "Build all three visible files. Inspect the actual undefined memset reference in record.o, resolved symbol in memset.o and linked instructions. Observe the real record_score call and linked record bytes, record_layout return and pair_shift entry/return.",
-  "firstObservation": "Expected starter s1=95, s2=160408 (size 16, reading offset 4, total offset 8), s3=4, s4=8. Compare these predictions with actual successful build and checkpoint.",
+  "firstObservation": "Expected browser starter s1=95, s2=160408 (size 16, reading offset 4, total offset 8), s3=4, s4=8. Compare these predictions with actual successful build and checkpoint.",
   "explanation": [
     "Record tag at offset 0, three padding bytes, signed reading at offset 4, total at offset 8. Actual memory samples and compiler layout checks are distinct from source declarations.",
     "The pointer argument addresses a Record. Pair is passed/returned by value in a0/a1 for this specific two-long ABI case. No claim about arbitrary aggregates or unsupported compiler behavior.",
-    "This pinned compiler can emit memset for this aggregate initialization; not every compiler or aggregate does so. The visible support file supplies precisely the function used here, not a general C library. Your task is layout and aggregate ABI, not implementing memset."
+    "Browser TinyCC can emit memset for this aggregate initialization; not every compiler or aggregate does so. For the browser, the visible support file supplies precisely the function used here, not a general C library. Your task is layout and aggregate ABI, not implementing memset."
   ],
   "experiment": {
     "task": "Repair both wrong expressions in record.c and test the declared fresh cases. Build the same three visible files in both drafts. Confirm actual memory layout unchanged and actual call/return registers.",

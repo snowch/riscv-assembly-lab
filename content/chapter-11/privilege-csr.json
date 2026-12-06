@@ -3,9 +3,9 @@
   "module": "chapter-11",
   "unit": "11.1",
   "title": "Privilege levels and CSRs",
-  "summary": "The actual user arithmetic is an ordinary instruction, not a CSR or privilege reading.",
+  "summary": "The browser user arithmetic is an ordinary instruction, not a CSR or privilege reading. Pico additionally reads its read-only machine hart ID into t3; this is not a privilege transition or fault test.",
   "before": [
-    "The actual user arithmetic is an ordinary instruction, not a CSR or privilege reading."
+    "The browser user arithmetic is an ordinary instruction, not a CSR or privilege reading. Pico additionally reads its read-only machine hart ID into t3; this is not a privilege transition or fault test."
   ],
   "referenceVersions": [
     {
@@ -30,7 +30,7 @@
   ],
   "result": "t2",
   "firstRun": "CSR = control and status register; U=user, S=supervisor, M=machine. Run ordinary arithmetic and observe t2, not privilege.",
-  "firstObservation": "The actual user arithmetic is an ordinary instruction, not a CSR or privilege reading.",
+  "firstObservation": "The browser user arithmetic is an ordinary instruction, not a CSR or privilege reading. Pico additionally reads its read-only machine hart ID into t3; this is not a privilege transition or fault test.",
   "chapterDrafts": {},
   "references": [
     "rv64",

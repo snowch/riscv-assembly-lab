@@ -85,16 +85,16 @@ async function assemble(source,name){
  assert.equal(a.callMain(["-march=rv32imac","-mabi=ilp32","-mno-relax",name,"-o","file.o"]),0,diagnostics.join("\n"));
  return a.FS.readFile("file.o").slice();
 }
-async function context(id){const html=await read("site/lessons/"+id+"/index.html");return JSON.parse(html.match(/id="lesson-data">([\s\S]*?)<\/script>/)[1]);}
+async function context(id){const html=await read("site/lessons/"+id+"/index.html");return JSON.parse(html.match(/id="(?:external-)?lesson-data">([\s\S]*?)<\/script>/)[1]);}
 async function execute(id,{draft="explore",edit=s=>s,editProject=p=>p}={}){
- const lesson=await context(id), contract=contracts[id];
+ const contract=contracts[id], lesson=contract.standalone?{starter:await read("site/lessons/take-program-outside/sum.s")}:await context(id);
  let sources;
  if(contract.project){
    const p=editProject(structuredClone(lesson.projectDrafts[draft]));
    const {filename,source,asmSources}=picoProjectSource(p,contract.outputs,contract.memory);
    sources=[{name:filename,source},...asmSources];
  }else{
-   const original=draft==="explore"?lesson.starter:lesson.chapterDrafts[draft].starter;
+   const original=contract.external?lesson.externalDrafts[draft].source:draft==="explore"?lesson.starter:lesson.chapterDrafts[draft].starter;
    sources=[{name:"source.s",source:sharedPicoSource(edit(original),contract.outputs,contract.memory)}];
  }
  sources.push({name:"shim.s",source:shim});
@@ -171,5 +171,26 @@ try{
  check(await execute("decode-trace"),{t1:0,t2:10,t3:5,t4:0});
  check(await execute("decode-trace",{draft:"destination"}),{t1:0,t2:0,t3:5,t4:5});
  check(await execute("decode-trace",{draft:"negative"}),{t1:0,t2:-12,t3:-5});
+ // New shared source comparison cases. No physical peripherals/timing observed.
+ check(await execute("take-program-outside"),{t2:21});
+ check(await execute("word-results"),{"t3 hex":"0x80000000","t3 signed":-2147483648});
+ check(await execute("word-results",{edit:s=>s.replace("0x000000007fffffff","0xffffffff")}),{"t3 hex":"0x00000000","t3 signed":0});
+ for(const id of ["single-cycle-datapath","multi-cycle-execution"]){
+   check(await execute(id),{t3:12,t4:12,t5:1});
+   check(await execute(id,{edit:s=>s.replace("addi t2,x0,5","addi t2,x0,4")}),{t3:11,t4:12,t5:0});
+ }
+ check(await execute("memory-widths-and-endian"),{t1:-128,t2:128,t3:-32767,t4:32769,block:"80 ff 01 80 7f 80 ff 80",scratch:"ef 77 ef cd ef cd ab 89",whole:"ef cd ab 89 67 45 23 01",guard:"cc 33 aa 55 de c0 ad 0b"});
+ for(const [offset,remainder,value,loaded] of [[0,0,"0x04030201",1],[4,0,"0x08070605",1],[8,0,"0x0c0b0a09",1],[20,0,"0x18171615",1],[1,1,"0xffffffff",0],[24,0,"0xffffffff",0],[-8,0,"0xffffffff",0]])
+  check(await execute("alignment-and-target-behavior",{edit:s=>s.replace("li t1, 8","li t1, "+offset)}),{t3:remainder,t2:value,t6:loaded});
+ check(await execute("read-binary32"),{t1:0,t2:127,t3:"0x00400000"});
+ check(await execute("read-binary32",{edit:s=>s.replace("0x3fc00000","0x80000001")}),{t1:1,t2:0,t3:"0x00000001"});
+ check(await execute("zbb-bit-operations"),{s0:2,s1:0,s2:0,s3:"0xc0000000"});
+ check(await execute("zbb-bit-operations",{edit:s=>s.replace("li t0,0x80000001","li t0,0")}),{s0:0,s1:32,s2:32,s3:"0x00000000"});
+ check(await execute("scalar-vector-add"),{a3:0,scalar_out:hex(Array.from({length:11},()=>[12,0,0,0]).flat()),guard_scalar:"df 9b 57 13"});
+ check(await execute("scalar-vector-add",{edit:s=>s.replaceAll("li a3,11","li a3,0")}),{a3:0,scalar_out:hex(Array(44).fill(0)),guard_scalar:"df 9b 57 13"});
+ check(await execute("numerical-calibration",{draft:"fixed"}),{t1:52,t2:52,a1:0,a2:0});
+ check(await execute("numerical-calibration",{draft:"fixed",editProject:p=>{p.files[0].source=p.files[0].source.replace("24,32,4","1,8,-1");return p;}}),{t1:0,t2:-1,a1:8,a2:-8});
+ check(await execute("port-statistics",{draft:"reference"}),{s0:-5,s1:7,s2:5,...guards});
+ check(await execute("port-statistics",{draft:"ref-empty"}),{s0:0,s1:0,s2:0,out_before:dwords([0x1122334455667788n,0,0,0,0x7766554433221100n])});
  console.log("Independent RV32 CPU report cases passed; no physical board or USB operation claimed.");
 }finally{await rm(temp,{recursive:true,force:true});}

@@ -80,5 +80,5 @@
     "task": "Compare exact neighbors at 1.0, predict halfway rounding and ties-even low bit. Use exact rational arithmetic, not host JavaScript Number for input.",
     "hint": "RMM ties away from zero; RNE ties to even."
   },
-  "integrationGate": "No Run button; exact rational/hex fields and accessible neighbor marker, local review."
+  "integrationGate": "No Run button in the conceptual model; exact rational/hex fields and accessible neighbor marker. Optional integer midpoint activity has its own actual CPU Run and Pico build."
 }

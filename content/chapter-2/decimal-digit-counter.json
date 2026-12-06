@@ -36,7 +36,7 @@
     "includeResult": true
   },
   "before": [
-    "Given a nonnegative integer in t0, write a program that counts its base-10 digits into t2. Zero has one digit. Preserve t0. Use integer division, not printing or strings. The input domain is 0 through 2⁶⁴−1."
+    "Given a nonnegative integer in t0, write a program that counts its base-10 digits into t2. Zero has one digit. Preserve t0. Use integer division, not printing or strings. The browser input domain is 0 through 2⁶⁴−1; Pico uses 0 through 2³²−1."
   ],
   "firstRun": "The starter contains valid entry and exit instructions. It leaves the calculation for you to write. Initialize every algorithm register you use, including your digit counter. An untouched t2 contains incoming register state and may be nonzero. At inspect_result, predict and observe t2.",
   "firstObservation": "Choose Run to result for your own program, compare the actual t2 with your prediction and confirm t0 is unchanged. Choose Continue to finish. Empty console output provides no evidence that your calculation is correct.",

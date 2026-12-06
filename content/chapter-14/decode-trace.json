@@ -5,10 +5,10 @@
   "summary": "Use actual linked instruction state, not a multiple-choice decoder.",
   "before": [
     "The source produces an actual instruction stream. Distinguish pseudo aliases from machine instructions, branch decision from conceptual datapath.",
-    "Identify the actual linked PC and LD, ADD and branch bytes; extract opcode, registers and immediate fields and reencode."
+    "In the browser, identify the actual linked PC and LD, ADD and branch bytes; extract opcode, registers and immediate fields and reencode."
   ],
   "experiment": {
-    "task": "Decode the three actual linked words yourself before opening the separate reference answer. Step the ordinary LD/ADD/advance/decrement/branch sequence, recording actual sum, remaining count, pointer and next PC/branch selection. For fresh cases edit values only in your own source, retaining the exact three-element count, and compare actual linked .text and new result. The separately authored bounded ADD destination variant is a distinct reference exercise; no arbitrary branch targets or instruction-byte edits.",
+    "task": "In the browser, decode the three actual linked words yourself before opening the separate reference answer. Step the ordinary LD/ADD/advance/decrement/branch sequence, recording actual sum, remaining count, pointer and next PC/branch selection. For fresh cases edit values only in your own source, retaining the exact three-element count, and compare actual linked .text and new result. The separately authored bounded ADD destination variant is a distinct reference exercise; no arbitrary branch targets or instruction-byte edits.",
     "hint": "Use the actual linked machine field words and signed offset, not assembler pseudo aliases or conceptual datapath. Starter words and expected trace are separate reveal-only reference answers."
   },
   "projects": {
@@ -108,7 +108,7 @@
     "fresh edit explanation"
   ],
   "integrationGate": "BLOCKED for publication until current full exact-head CI and independent integrated review/merge; ordinary linked-address worksheet and current actual Step trace integrated.",
-  "firstRun": "Read the complete program; predict the result. Build current source and use actual linked LD, ADD and branch words, then Step the ordinary loop and record current PC/registers.",
+  "firstRun": "In the browser, read the complete program; predict the result. Build current source and use actual linked LD, ADD and branch words, then Step the ordinary loop and record current PC/registers.",
   "worksheet": {
     "currentOnly": true,
     "referenceRevealOnly": true,

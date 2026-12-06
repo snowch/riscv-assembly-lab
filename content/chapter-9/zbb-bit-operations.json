@@ -42,12 +42,12 @@
     "scalar": {
       "title": "Scalar comparison",
       "sourceFile": "zbb-bit-operations-scalar.s",
-      "externalSource": "zbb-bit-operations-scalar-linux.s",
+      "externalSource": "zbb-bit-operations-scalar-shared.s",
       "task": "Run complete visible scalar baseline at qualified external target and compare s0/s2."
     }
   },
   "track": "advanced-external-candidate",
-  "externalSource": "zbb-bit-operations-linux.s",
+  "externalSource": "zbb-bit-operations-shared.s",
   "targetFlags": {
     "assembler": "-march=rv64gc -mabi=lp64d with visible .option arch,+zbb",
     "qemu": "-cpu rv64,zbb=true"

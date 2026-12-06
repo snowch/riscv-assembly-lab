@@ -8,8 +8,8 @@
     "A change in alignment may not change a symbol already aligned. Distinguish relative RAM ranges, actual file/memory sizes and conceptual load versus run addresses."
   ],
   "experiment": {
-    "task": "Change marker to 0 or −1. In lab.ld insert . = ALIGN(8/32/64/256); (one value) before inputs in .data or .bss, or the same value in both. Other edits are build-only. Stop at the held result.",
-    "hint": "Actual ELF declarations and named allocated entry/result words are separate. Alignment may not change an already-aligned symbol; section and segment sizes are actual linked artifacts. For the separate Link-only diagnostic, replace LENGTH with 16 in lab.ld, choose Link without running, inspect the actual diagnostic, then restore the script. No CPU execution for this check."
+    "task": "In the browser, change marker to 0 or −1. In lab.ld insert . = ALIGN(8/32/64/256); (one value) before inputs in .data or .bss, or the same value in both. Other edits are build-only. Stop at the held result.",
+    "hint": "Actual ELF declarations and named allocated entry/result words are separate. Alignment may not change an already-aligned symbol; section and segment sizes are actual linked artifacts. For the separate Link-only diagnostic, replace LENGTH with 16 in lab.ld, choose Link without running, inspect the actual diagnostic, then restore the script. No CPU execution for this check. Pico uses its fixed board script; compare its RAM addresses and ELF32 separately without editing the browser linker file."
   },
   "kind": "program",
   "language": "asm",
@@ -21,7 +21,7 @@
     "t3"
   ],
   "result": "t3",
-  "firstRun": "Run the supported marker and alignment edits only. Other edits are build-only. Result held; Stop ends it.",
+  "firstRun": "In the browser, run the supported marker and alignment edits only. Other edits are build-only. Result held; Stop ends it.",
   "firstObservation": "Compare actual current linked observations with the ordinary starter expectation.",
   "projects": {
     "starter": {

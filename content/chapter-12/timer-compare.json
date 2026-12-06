@@ -2,13 +2,13 @@
   "id": "timer-compare",
   "module": "chapter-12",
   "title": "Timer compare (polling, no interrupt yet)",
-  "summary": "Sample mtime, set mtimecmp, and poll until sampled ticks reach the target. Timer pending does not mean the CPU takes an interrupt; the individual/global enables are not set.",
+  "summary": "In the browser, sample mtime, set mtimecmp, and poll until sampled ticks reach the target. Timer pending does not mean the CPU takes an interrupt; the individual/global enables are not set. Pico polls elapsed microseconds with the SDK timer instead; it does not program mtimecmp or take a compare interrupt.",
   "before": [
-    "Sample mtime, set mtimecmp, and poll until sampled ticks reach the target. Timer pending does not mean the CPU takes an interrupt; the individual/global enables are not set.",
+    "In the browser, sample mtime, set mtimecmp, and poll until sampled ticks reach the target. Timer pending does not mean the CPU takes an interrupt; the individual/global enables are not set.",
     "Use actual platform timebase only after verified DTB; no exact wall time or guaranteed read count."
   ],
   "experiment": {
-    "task": "Choose one supported DELTA; compare current s0/s1/s2 and fixed compare readback, then Continue for actual disarm. Other edits are build-only.",
+    "task": "In the browser, choose one supported DELTA; compare current s0/s1/s2 and fixed compare readback, then Continue for actual disarm. Other edits are build-only.",
     "hint": "The authored sample and compare pending do not prove interrupt delivery. No physical time or guaranteed polling count is claimed."
   },
   "kind": "program",
@@ -20,7 +20,7 @@
     "s2"
   ],
   "result": "s2",
-  "firstRun": "Edit DELTA to 0, 100, 10000 or 100000; Run, then Continue. Other edits are build-only.",
+  "firstRun": "In the browser, edit DELTA to 0, 100, 10000 or 100000; Run, then Continue. Other edits are build-only.",
   "firstObservation": "Compare actual current linked observations with the ordinary starter expectation.",
   "projects": {
     "starter": {

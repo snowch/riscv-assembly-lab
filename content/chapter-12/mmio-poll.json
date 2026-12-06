@@ -2,14 +2,14 @@
   "id": "mmio-poll",
   "module": "chapter-12",
   "title": "MMIO and polling",
-  "summary": "Memory-mapped device registers have device semantics rather than ordinary RAM semantics. UART register offset 5 is the line status; mask 0x20 tests transmit holding register empty.",
+  "summary": "Memory-mapped device registers have device semantics rather than ordinary RAM semantics. In the browser’s QEMU-virt UART, offset 5 is line status; mask 0x20 tests transmit holding register empty. Pico polls UART0 offset 0x18; bit 5 clear means the transmit FIFO is not full.",
   "before": [
-    "Memory-mapped device registers have device semantics rather than ordinary RAM semantics. UART register offset 5 is the line status; mask 0x20 tests transmit holding register empty.",
+    "Memory-mapped device registers have device semantics rather than ordinary RAM semantics. In the browser’s QEMU-virt UART, offset 5 is line status; mask 0x20 tests transmit holding register empty. Pico polls UART0 offset 0x18; bit 5 clear means the transmit FIFO is not full.",
     "Observe actual instruction addresses, LSR sample, mask, branch and write byte. Never read THR to infer last transmitted byte."
   ],
   "experiment": {
-    "task": "Use first character A, B, 0, Z or space, followed by the unchanged newline. Run and inspect the actual loaded status, mask, branch and executed store events; Continue for final actual UART. Other edits are build-only.",
-    "hint": "Transmit holding register empty is not physical transmission complete. Actual instruction events record only the fixed ordinary sequence, no arbitrary device read or host bus acknowledgment."
+    "task": "In the browser, use first character A, B, 0, Z or space, followed by the unchanged newline. Run and inspect the actual loaded status, mask, branch and executed store events; Continue for final actual UART. Other edits are build-only.",
+    "hint": "Neither the browser’s empty status nor Pico’s not-full status proves physical transmission complete. Actual instruction events record only the fixed ordinary sequence, no arbitrary device read or host bus acknowledgment."
   },
   "kind": "program",
   "language": "asm",
@@ -20,7 +20,7 @@
     "t1"
   ],
   "result": "t1",
-  "firstRun": "Edit first character (65/66/48/90/32) only; Run, then Continue. Other edits are build-only.",
+  "firstRun": "In the browser, edit first character (65/66/48/90/32) only; Run, then Continue. Other edits are build-only.",
   "firstObservation": "Compare actual current linked observations with the ordinary starter expectation.",
   "projects": {
     "starter": {

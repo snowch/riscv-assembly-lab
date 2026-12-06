@@ -22,7 +22,7 @@
     "Each bit is 0 or 1. Add the weights of the 1 bits to read a number. Four bits make one hexadecimal digit: 0010 is 2 and 1010 is A."
   ],
   "firstRun": "Choose Run to result to see t0 and t2 before exit. Compare the 64-bit hex and decimal readings.",
-  "firstObservation": "The model uses 8 bits; these registers hold 64. Continue finishes the program; no console output is expected.",
+  "firstObservation": "The model uses 8 bits; browser registers hold 64 and Pico registers 32. Continue finishes the browser run; its Output is empty. Pico reports the selected final registers.",
   "explanation": [
     "The assembler reads the notation; the processor operates on the bits. At inspect_result, t0 is 42 (0x000000000000002a) and t2 is 58 (0x000000000000003a) in the starter. The second immediate 0x10 is decimal 16, not 10."
   ],

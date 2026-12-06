@@ -24,17 +24,17 @@
   ],
   "foldSource": true,
   "before": [
-    "t0 holds an address, not the stored value. LD copies eight bytes from memory into t1; SD copies t1 to a different memory address. Neither clears its source."
+    "t0 holds an address, not the stored value. In the RV64 browser build, LD copies eight bytes into a register; SD copies them to another address. The Pico branch uses two four-byte loads and two stores to copy the same eight bytes. Neither clears its source."
   ],
   "firstRun": "Choose Start debugging before LD. Step LD, then SD; compare actual t1 and the eight addressed bytes.",
-  "firstObservation": "t1=0x1122334455667788. At A+8 and A+16, bytes in increasing address order are 88 77 66 55 44 33 22 11; the first eight guard bytes and source remain unchanged.",
+  "firstObservation": "In the browser, t1=0x1122334455667788. At A+8 and A+16, bytes in increasing address order are 88 77 66 55 44 33 22 11; the first eight guard bytes and source remain unchanged.",
   "explanation": [
     "The processor adds the signed offset (in bytes) to the address in the base register. LD copies from the effective address to the destination register; SD copies from the source register to the effective address.",
     "The least-significant byte occupies the lowest address on this little-endian target.",
     "An address offset is signed and counts bytes, not doublewords. The source remains unchanged by both operations."
   ],
   "experiment": {
-    "task": "Change LD offset 8 to 0 and rebuild; predict 0x0102030405060708 and copied destination bytes.",
+    "task": "In the browser, change LD offset 8 to 0 and rebuild; predict 0x0102030405060708 and copied destination bytes.",
     "hint": "The offset identifies the start of an eight-byte access."
   },
   "chapterDrafts": {

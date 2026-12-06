@@ -16,6 +16,7 @@ export function programTransferMarkup(lesson, previous, navigation, adjacent) {
         <li><p>${observe}</p><p>Editing source clears its breakpoints. Select the line again before the next build. Use the current build’s disassembly in Tools → Program → Machine instructions to see the linked instructions and addresses.</p></li>
         <li><p>${edit}</p><p>For extra checks, try (0, 4, 8) and (13, 9, 0). Expect 12 and 22 at the result breakpoint. If storage is unavailable, use Project actions → Export project before leaving. The JSON file keeps source and setup, without a saved CPU state.</p></li>
       </ol>
+      <p>Optional: from the imported assembly project, choose Build for Pico 2 and Download UF2. The board report shows t2; compare with your browser result after loading the firmware. No board is required to complete this lesson.</p>
       <p>${reflection}</p>
       <fieldset class="transfer-checks"><legend>Confirm your own observations</legend>
         <p>Use this checklist yourself after running the program. It is a record of your work, without automatic grading.</p>
@@ -26,7 +27,7 @@ export function programTransferMarkup(lesson, previous, navigation, adjacent) {
     </section>
     <section aria-labelledby="targets-heading">
       <h2 id="targets-heading">What changes between targets?</h2>
-      <p>An instruction set architecture (ISA) defines the machine instructions available to software. An assembler target selects which instruction families the assembler accepts. The browser and host builds target RV64GC; this exercise uses base integer instructions, so it does not establish execution support for every extension.</p>
+      <p>An instruction set architecture (ISA) defines the machine instructions available to software. An assembler target selects which instruction families the assembler accepts. This browser build and xv6-compatible host build target RV64GC; this exercise uses base integer instructions, so it does not establish execution support for every extension.</p>
       <p>An application binary interface (ABI) specifies conventions such as register use. Executable and Linkable Format (ELF) is a file format for compiled or assembled programs. UF2 is a file format for transferring firmware to a board. A Pico 2 cannot load the 64-bit xv6 ELF as firmware.</p>
       <div id="transfer-targets" class="transfer-targets">
         <section><h3>Browser</h3><dl><dt>Assembler target</dt><dd>RV64GC</dd><dt>Toolchain ABI</dt><dd>LP64D</dd><dt>Guest interface</dt><dd>xv6 system calls</dd><dt>Executable</dt><dd>64-bit RISC-V ELF</dd><dt>Loader and machine</dt><dd>xv6 inside the browser’s functional emulator</dd></dl></section>
@@ -54,7 +55,7 @@ qemu-system-riscv64 -machine virt -cpu rv64,pmp=false -bios none -kernel kernel 
       <p>At the xv6 shell prompt enter <code>workbench</code>. The shell returns to <code>$</code> without program output. Use Ctrl+A then X in QEMU's terminal to stop the emulator. This verifies external build, disassembly and termination. The numerical register result was verified at the actual breakpoint in the browser; external debugger verification is not part of this optional check.</p>
     </details>
     <details class="transfer-optional"><summary>Optional — meet the physical hardware</summary>
-      <p>Pico 2 is a physical microcontroller with RV32 RISC-V cores when booted in RISC-V mode. Your current program targets 64-bit RISC-V and xv6. A Pico 2 needs a board-specific firmware image, startup and peripheral code. In the optional hardware track you will build one.</p>
+      <p>Pico 2 is a physical microcontroller with RV32 RISC-V cores when booted in RISC-V mode. The browser executable targets 64-bit RISC-V and xv6; a Pico 2 needs different firmware. In Playground, open your imported complete assembly program and choose Build for Pico 2, then Download UF2. The supplied support reports t2 over USB serial. Use signed 32-bit inputs and result for this exercise.</p>
       <p>The original Pico (RP2040) is Arm-only. The separate <a href="../../pico2/">optional Pico 2 projects in Chapter 13</a> use pinned host builds to produce UF2 firmware. The course does not claim physical board testing. You do not need a board for this chapter.</p>
     </details>
     ${adjacent}

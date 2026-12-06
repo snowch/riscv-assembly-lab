@@ -4,44 +4,45 @@
     "authored": "deba27abacd4a1241464e964079ba174c69964f8",
     "runtimeSHA256": "0ba28484098f7392088466d0e5f698d660ec29f330fc92875f8522e49d4982cc",
     "handoff": "https://github.com/snowch/riscv-assembly-lab/pull/115#issuecomment-7405174476",
-    "scope": "Exact ordinary authored qualified pairs only; changes require new independent qualification."
+    "scope": "Exact authored pairs; eight signed32 cases requalified with explicit board branches, identical RV64 .text and .data to prior pinned artifacts. Current exact source and ELF pins; full browser acceptance required.",
+    "evidence": "docs/course-audit/pico2-remaining-shared-targets.md"
   },
   "pairs": [
     {
       "id": "starter",
-      "sourceSHA256": "98b230ed894fa69e8b455c0f470ef97a5eebef645a7bb51f3bd405f4596e7849",
+      "sourceSHA256": "d96153b2132b04a8cdebcd95543ecc50cfb22343ad3fc0998170e686ab8b358c",
       "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
-      "elfSHA256": "de3294523486be675e081c18356b092257d4fe0753be07b7e6da68a5a2fc7063"
+      "elfSHA256": "2545f0dea10b4d75addb3a8a819d8cd5406358f013ba1e7f9161a49acfbc4769"
     },
     {
       "id": "empty",
-      "sourceSHA256": "31a35db896f8222e3f019659e57eec94a5422571cccdc8fd04f92b4e7f9b3bc4",
+      "sourceSHA256": "a538cb252f8019d225c0581763f8f538670c823bd8afdce95f19500f9ad0011c",
       "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
-      "elfSHA256": "5ef0c44f955a3caf39ed40fc991bc72454b9b2ac4122b6f0b9c0d5e58a0393b2"
+      "elfSHA256": "779bb58803116bd5ee269446206b2b09b8043becd71bc2d933de7a54d7862431"
     },
     {
       "id": "one",
-      "sourceSHA256": "b94c19fb6152fddf850c105510a98083513b9d14256199a303cc589ed22d5946",
+      "sourceSHA256": "d17b125253872b9a5aa1eab0898fb1173d08385202dfd0296d2fd711a4d6bb8b",
       "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
-      "elfSHA256": "29933e1674662dc7e0353497e969dfbadf500a0393ddd47f36da4103e6b2c874"
+      "elfSHA256": "f04e6784a9ca6a182e4876b63121b0a38e2eced08844d672bba0bd32c8ddea22"
     },
     {
       "id": "negative",
-      "sourceSHA256": "59f077b8a5f7f6467321405fc9c6f1499032cdce8426411ccfcfcf8c979c617b",
+      "sourceSHA256": "c162208b25a22baad0bd9dc68abeb45997c982f688e4e7c051c14367a19a93f6",
       "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
-      "elfSHA256": "ed48b5c57b886a5e5876cd0f55cb791b3800d3484a6fc2d77a2b7900c40b89d0"
+      "elfSHA256": "b899356ce244fd63e768c48ea25aa649e982e37655c061ab47dfd7094bd3fb20"
     },
     {
       "id": "positive",
-      "sourceSHA256": "8999188879370935393bfbbdde9c299d6e9338a428c0b92a42d27c6d97082de9",
+      "sourceSHA256": "47bac7ce2b6b13aede1c6f709447fdede29ffb268459e46d2e8aa804eb138ba7",
       "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
-      "elfSHA256": "346ff8cc2c6132402536fa88ee705fe4e7b2e8c3411010b75fa8a01529ac27c0"
+      "elfSHA256": "7e825aa357f2d81a6bfbe64b67891b4d62d32277502d5239181b7fd0b4710a1e"
     },
     {
       "id": "zeros",
-      "sourceSHA256": "a14f86d852ce574ce59b2d23f5adcb138ab050ed109bc938e5d11f26d9501501",
+      "sourceSHA256": "8b26aa5e502963da1cf9cbfa1f88ba7812a3765e7ef055a0ba476471299f341d",
       "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
-      "elfSHA256": "fa3d8cfd194e9b2db663877f017f25eea3f94078f01f7a9b9cfc3c75ab4bf941"
+      "elfSHA256": "06678dcf606e7db3f2425db6d019a285fb5bee0df3acc89560f894cb7fbe3078"
     },
     {
       "id": "extrema",
@@ -63,15 +64,92 @@
     },
     {
       "id": "alternating",
-      "sourceSHA256": "fd7831e83a7d992248e43003d3f5e316ecbefb319d3aa2d9351c83cdf7d7f57a",
+      "sourceSHA256": "a9d252ab56b48d9720b196cfdfdd8668aaddb93e415b224f11b3b14cf0f3664f",
       "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
-      "elfSHA256": "5935559952d54844eef1d6279b2c91e7aad19cbe5ff7bccaba34cb0095eb2d09"
+      "elfSHA256": "4832f0c4c8a99a6fe16ba0202edce5a16701a75981c8180888911c68b1d3faae"
     },
     {
       "id": "64-ones",
-      "sourceSHA256": "286785a9a5884c4a117e8fba1ea3db85ecb17a084c5e302d3a578a07a2273b17",
+      "sourceSHA256": "4ddbe49f406593c21f03c1d013ba35402373e9b5d1834a4b0151aa0e12ee13ac",
       "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
-      "elfSHA256": "f98b194b08fa2650d39120e559bc095f59dbf9df0a6125911ff79f1aa5c709b8"
+      "elfSHA256": "768599ab6b4c52692c78205e8e63846bdcf604072fb11170ceb6350f61a8d38d"
     }
-  ]
+  ],
+  "previousQualification": {
+    "qualification": {
+      "main": "7e31b131030a5adac83f538cc2d2274d05323452",
+      "authored": "deba27abacd4a1241464e964079ba174c69964f8",
+      "runtimeSHA256": "0ba28484098f7392088466d0e5f698d660ec29f330fc92875f8522e49d4982cc",
+      "handoff": "https://github.com/snowch/riscv-assembly-lab/pull/115#issuecomment-7405174476",
+      "scope": "Exact ordinary authored qualified pairs only; changes require new independent qualification."
+    },
+    "pairs": [
+      {
+        "id": "starter",
+        "sourceSHA256": "98b230ed894fa69e8b455c0f470ef97a5eebef645a7bb51f3bd405f4596e7849",
+        "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+        "elfSHA256": "de3294523486be675e081c18356b092257d4fe0753be07b7e6da68a5a2fc7063"
+      },
+      {
+        "id": "empty",
+        "sourceSHA256": "31a35db896f8222e3f019659e57eec94a5422571cccdc8fd04f92b4e7f9b3bc4",
+        "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+        "elfSHA256": "5ef0c44f955a3caf39ed40fc991bc72454b9b2ac4122b6f0b9c0d5e58a0393b2"
+      },
+      {
+        "id": "one",
+        "sourceSHA256": "b94c19fb6152fddf850c105510a98083513b9d14256199a303cc589ed22d5946",
+        "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+        "elfSHA256": "29933e1674662dc7e0353497e969dfbadf500a0393ddd47f36da4103e6b2c874"
+      },
+      {
+        "id": "negative",
+        "sourceSHA256": "59f077b8a5f7f6467321405fc9c6f1499032cdce8426411ccfcfcf8c979c617b",
+        "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+        "elfSHA256": "ed48b5c57b886a5e5876cd0f55cb791b3800d3484a6fc2d77a2b7900c40b89d0"
+      },
+      {
+        "id": "positive",
+        "sourceSHA256": "8999188879370935393bfbbdde9c299d6e9338a428c0b92a42d27c6d97082de9",
+        "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+        "elfSHA256": "346ff8cc2c6132402536fa88ee705fe4e7b2e8c3411010b75fa8a01529ac27c0"
+      },
+      {
+        "id": "zeros",
+        "sourceSHA256": "a14f86d852ce574ce59b2d23f5adcb138ab050ed109bc938e5d11f26d9501501",
+        "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+        "elfSHA256": "fa3d8cfd194e9b2db663877f017f25eea3f94078f01f7a9b9cfc3c75ab4bf941"
+      },
+      {
+        "id": "extrema",
+        "sourceSHA256": "2e1803cbc618c898d2b4a940d1e6e969ac21fc63792481a57a8ec3fb632274a7",
+        "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+        "elfSHA256": "fbb6f260c176efc5e171fdecd65e92cf4d3226aa521ee950591f3260621309cc"
+      },
+      {
+        "id": "max-wrap",
+        "sourceSHA256": "45f907c15ff4aeab998dec2e0bb561a0d65e2c851ecc23b06e23d7e5bf8d38eb",
+        "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+        "elfSHA256": "07fb6455e68f33d8be79dbbade375118fb98ba0384f88b711255f4fd6a27055a"
+      },
+      {
+        "id": "min-wrap",
+        "sourceSHA256": "3bfc5d47922894e191ef6d97d39abc381697d3663e2615e7f8e9d57c326f82ea",
+        "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+        "elfSHA256": "d3c948ddf47d313d72c2b3e80451acb9b96bcbd090ae41bcf36bbb1abc0e49de"
+      },
+      {
+        "id": "alternating",
+        "sourceSHA256": "fd7831e83a7d992248e43003d3f5e316ecbefb319d3aa2d9351c83cdf7d7f57a",
+        "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+        "elfSHA256": "5935559952d54844eef1d6279b2c91e7aad19cbe5ff7bccaba34cb0095eb2d09"
+      },
+      {
+        "id": "64-ones",
+        "sourceSHA256": "286785a9a5884c4a117e8fba1ea3db85ecb17a084c5e302d3a578a07a2273b17",
+        "linkerSHA256": "d077259f906f552e1ca8c9308c809969231467cda2811c96eea9ec0f54b2d107",
+        "elfSHA256": "f98b194b08fa2650d39120e559bc095f59dbf9df0a6125911ff79f1aa5c709b8"
+      }
+    ]
+  }
 }

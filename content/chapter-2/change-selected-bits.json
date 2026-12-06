@@ -37,7 +37,7 @@
     "label": "Before ANDI"
   },
   "before": [
-    "Treat the low eight bits of t0 as a status field in an ordinary 64-bit register, not an actual device status register. Bit 0 is the least significant bit."
+    "Treat the low eight bits of t0 as a status field in an ordinary register (64 bits in the browser, 32 on Pico), not an actual device status register. Bit 0 is the least significant bit."
   ],
   "firstRun": "Leave Before ANDI selected. Choose Start debugging. Predict whether bit 5 is set, step ANDI and inspect t1.",
   "stepTeaching": "AND keeps selected bits. ANDI returns 0x20 when bit 5 is set here, a mask rather than boolean 1. OR sets bits; XOR toggles them. The displayed bit rows are the low eight bits of actual source, mask and observed result.",

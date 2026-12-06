@@ -117,7 +117,7 @@ test("12.4–12.7 actual assembled variants, bounded timer/count inputs (not IRQ
  id="timer-compare";s=await source(id);ld=await source(id,"lab.ld");
  for(const d of [0,100,10000,100000])await artifact(edit(s,".equ DELTA,10000",".equ DELTA,"+d),ld);
  id="trap-save-restore";s=await source(id);ld=await source(id,"lab.ld");
- const faulty=await source(id,"lesson-omit-restore.s");assert.equal(faulty,s.replace("    ld t2,16(sp)\n",""));assert.match(faulty,/ld t0,0\(sp\)/);assert.match(faulty,/li t2,-1/);assert.doesNotMatch(faulty,/ld t2,16\(sp\)/);
+ const faulty=await source(id,"lesson-omit-restore.s");assert.equal(faulty,s.split(".else\n")[0].replace(".ifndef LAB_PICO2\n","").replace("    ld t2,16(sp)\n",""));assert.match(faulty,/ld t0,0\(sp\)/);assert.match(faulty,/li t2,-1/);assert.doesNotMatch(faulty,/ld t2,16\(sp\)/);
  for(const [a,b] of [[7,9],[-1,0],["0x55","0xaa"]]){
   const sentinel=edit(edit(s,"li t0,0x1234","li t0,"+a),"li t1,0x5678","li t1,"+b);
   for(const d of [1000,10000,100000])await artifact(edit(sentinel,".equ DELTA,10000",".equ DELTA,"+d),ld);

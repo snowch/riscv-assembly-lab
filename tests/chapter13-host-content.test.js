@@ -74,7 +74,7 @@ test("approved task-first copy, selected-example serial label and optional guide
   assert.ok(unit.firstTask);
   const brief=html.match(/<p class="host-brief"[^>]*>([\s\S]*?)<\/p>/);
   assert.ok(brief);assert.ok(html.indexOf(brief[0])<html.indexOf('id="workbench"'));
-  assert.match(brief[1],/Host build only; no browser Run/);
+  assert.match(brief[1],/No browser Run/);
   assert.ok(brief[1].includes(unit.firstTask));
   assert.match(html,/riscv32-pico-elf-readelf/);
   assert.ok(html.includes("build-fresh/"+unit.project.host.artifacts[0]));

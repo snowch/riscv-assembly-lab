@@ -55,7 +55,7 @@ const boxed=v=>"0xffffffff"+v, h=v=>"0x"+v;
 const little=v=>v.match(/../g).reverse().join(" ");
 const replaceOnce=(s,a,z)=>{assert.ok(s.includes(a));return s.replace(a,z);};
 async function conceptual(p,id){
- await go(p,id);assert.equal(await p.locator("#run").count(),0);assert.equal(await p.locator("#source").count(),0);
+ await go(p,id);assert.equal(await p.locator("#run").count(),id==="read-binary32"?1:0);assert.equal(await p.locator("#source").count(),id==="read-binary32"?1:0);
  if(id==="read-binary32"){
   const root=p.locator('[data-float-bits="32"]'),hex=root.locator("[data-float-hex]");
   await hex.fill("bf000000");assert.match(await root.locator("[data-float-exact]").textContent(),/−2\^-1/);

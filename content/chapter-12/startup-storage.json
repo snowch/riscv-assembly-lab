@@ -8,8 +8,8 @@
     "Distinguish the .rodata load image from true ELF-loaded .data."
   ],
   "experiment": {
-    "task": "Change only init_image to 0, −1, 0x0102030405060708 or 0x8000000000000000. Compare actual loaded entry and result words, then Continue to park.",
-    "hint": "The browser loader already loads/zeros ELF segments. The distinct image and destination show the visible startup-copy contract, not a ROM or loader failure. Conceptually, if an explicit zeroing step were omitted, a previous nonzero storage value could remain; no omission variant runs in this reference."
+    "task": "In the browser, change only init_image to 0, −1, 0x0102030405060708 or 0x8000000000000000. Compare actual loaded entry and result words, then Continue to park.",
+    "hint": "The browser loader already loads/zeros ELF segments. The distinct image and destination show the visible startup-copy contract, not a ROM or loader failure. Conceptually, if an explicit zeroing step were omitted, a previous nonzero storage value could remain; no omission variant runs in this reference. Pico SDK startup has already run. The board report shows the explicit copy and zeroing in the editor, not a browser park checkpoint."
   },
   "kind": "program",
   "language": "asm",
@@ -21,7 +21,7 @@
     "sp"
   ],
   "result": "s0",
-  "firstRun": "Run to compare the actual entry and result words. Run supports the specified image values; other edits are build-only.",
+  "firstRun": "In the browser, run to compare the actual entry and result words. Run supports the specified image values; other edits are build-only.",
   "firstObservation": "Compare actual current linked observations with the ordinary starter expectation.",
   "projects": {
     "starter": {

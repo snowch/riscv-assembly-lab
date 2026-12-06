@@ -43,14 +43,17 @@ test("accepted positive historical projections match retained exact raw records"
 });
 
 test("canonical positive configurations expose only complete ordinary starter and authored classification",()=>{
- const files={"privilege-csr":"privilege-csr-repair.s","exceptions-interrupts":"ecall-write.s","guard-page-fault":"ordinary-array-load.s"};
+ const files={"privilege-csr":"privilege-csr-repair.s","exceptions-interrupts":"exceptions-interrupts-shared.s","guard-page-fault":"ordinary-array-load.s"};
  for(const [id,file] of Object.entries(files)){
   const lesson=JSON.parse(readFileSync(new URL("../content/chapter-11/"+id+".json",import.meta.url)));
   assert.equal(lesson.sourceFile,file);
   assert.equal(lesson.foldSource,false);assert.deepEqual(lesson.chapterDrafts,{});
   assert.match(lesson.firstRun,/Run/);assert.ok(lesson.before.length&&lesson.classification.rows.length);
   const source=readFileSync(new URL("../content/chapter-11/"+file,import.meta.url),"utf8");
-  assert.match(source,/^inspect_result:$/m);assert.doesNotMatch(source,/fault_here:|\bcsrr\b|\bcsrw\b/);
+  assert.match(source,/^inspect_result:$/m);
+  const boardRead=".ifdef LAB_PICO2\n    .option arch,+zicsr\n    csrr t3,mhartid\n.endif\n";
+  if(id==="privilege-csr")assert.ok(source.includes(boardRead));
+  assert.doesNotMatch(source.replace(boardRead,""),/fault_here:|\bcsrr\b|\bcsrw\b/);
   assert.doesNotMatch(JSON.stringify(lesson),/privilege-csr-satp\.s|exception-guard-page-fault\.s|guard-page-fault-repair\.s|privilege-csr-machine\.s/);
  }
 });

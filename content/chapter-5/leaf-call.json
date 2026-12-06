@@ -36,7 +36,7 @@
   "firstObservation": "For the starter, ra = C+4 = after_call, a0 = 12 after ADD, t2 = 12 after the copy. sp is unchanged at its actual initial value.",
   "explanation": [
     "A leaf function calls no other function. It can return using ra directly when it does not overwrite ra. No stack frame is necessary for this leaf.",
-    "Use the actual machine PC, linked symbol and emitted instruction, not a simulated call arrow. No console output is expected."
+    "Use the actual machine PC, linked symbol and emitted instruction, not a simulated call arrow. In the browser’s calculation example, Output is empty. The Pico report shows t2; use the browser debugger for the call trace."
   ],
   "experiment": {
     "task": "Change the two visible inputs for each row; predict a0 and t2. Rebuild, step and compare actual return address, stack pointer and values.",

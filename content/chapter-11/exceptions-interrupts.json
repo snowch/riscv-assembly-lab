@@ -3,9 +3,9 @@
   "module": "chapter-11",
   "unit": "11.4",
   "title": "Exceptions and interrupts",
-  "summary": "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations.",
+  "summary": "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations. Pico adds one bounded actual SDK timer callback; its write adapter is not an OS trap.",
   "before": [
-    "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations."
+    "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations. Pico adds one bounded actual SDK timer callback; its write adapter is not an OS trap."
   ],
   "referenceVersions": [
     {
@@ -24,7 +24,7 @@
   "kind": "program",
   "language": "asm",
   "foldSource": false,
-  "sourceFile": "ecall-write.s",
+  "sourceFile": "exceptions-interrupts-shared.s",
   "observe": [
     "a0",
     "a1",
@@ -34,7 +34,7 @@
   ],
   "result": "s0",
   "firstRun": "Normal ECALL is a synchronous exception even when it returns. Run the ordinary write. Compare the recorded timer example below.",
-  "firstObservation": "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations.",
+  "firstObservation": "A synchronous event arises from an instruction; timer arrival is asynchronous. Current user result and recorded historical transition are different observations. Pico adds one bounded actual SDK timer callback; its write adapter is not an OS trap.",
   "chapterDrafts": {},
   "references": [
     "rv64",

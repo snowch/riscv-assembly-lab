@@ -7,7 +7,11 @@ record:
     .byte 7
     .zero 3
     .word -12
+    .ifndef LAB_PICO2
     .dword 100
+    .else
+    .word 100
+    .endif
 .text
 .globl _start
 _start:

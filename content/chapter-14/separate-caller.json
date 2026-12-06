@@ -4,13 +4,13 @@
   "title": "Separate C caller and assembly library",
   "summary": "Implement and link the signed array statistics routine through an independent C caller.",
   "before": [
-    "The practice project contains complete visible start.s and caller.c, plus genuinely blank stats.s. Implement the library yourself: stats(a0=input pointer,a1=count,a2=output pointer), using the signed RV64 LP64 integer ABI. Export the stats symbol from stats.s; no _start or ecall in the library.",
+    "For the browser C practice, the practice project contains complete visible start.s and caller.c, plus genuinely blank stats.s. Implement the library yourself: stats(a0=input pointer,a1=count,a2=output pointer), using the signed RV64 LP64 integer ABI. Export the stats symbol from stats.s; no _start or ecall in the library. Pico supports only the selected assembly-only ABI practice drafts, not C.",
     "The count n is 0..64. For n>0 the input is valid, contiguous and eight-byte aligned. The distinct aligned output receives signed minimum at +0, maximum at +8, and sum modulo 2^64 at +16. For n=0 pass null and zero; the API convention is 0/0/0 with no input read. Preserve sp and s0–s11 in stats.",
     "The complete visible C caller uses typedef long i64 and a compile-time sizeof(long)==8 assertion. Use the pinned freestanding LP64 integer toolchain, no libc or hidden helper. The externally visible observed struct has a left guard, three result dwords, then a right guard. The independent assembly ABI caller seeds s0–s11 and stores the initial sp in a visible slot.",
     "Expected C values are explicit signed constants for the selected case; never compute a signed-overflow C expression. Use (-9223372036854775807L-1L) for the minimum and 9223372036854775807L for the maximum. The initial exact starter input is a static array; fresh nonempty C cases use explicitly guarded input.values."
   ],
   "experiment": {
-    "task": "Fill only your own blank stats.s in the three-file scaffold, Link the current three objects, then Run to the actual named inspect_result. Compare literal a0, actual observed result words and guard bytes with expected separately. Open each explicitly separate fresh practice scaffold and transfer your own library, not a revealed answer; inspect the current caller and its explicit input and expected C constants. Use the distinct independent ABI practice caller to record actual registers and stack. For the separate approved Link-only symbol-resolution check, the unresolved export diagnostic is build/link only; no CPU result. Repair the export in your own source, then run a normal supported case. A separately revealed complete answer never overwrites your own draft.",
+    "task": "In the browser, fill only your own blank stats.s in the three-file scaffold, Link the current three objects, then Run to the actual named inspect_result. Compare literal a0, actual observed result words and guard bytes with expected separately. Open each explicitly separate fresh practice scaffold and transfer your own library, not a revealed answer; inspect the current caller and its explicit input and expected C constants. Use the distinct independent ABI practice caller to record actual registers and stack. For the separate approved Link-only symbol-resolution check, the unresolved export diagnostic is build/link only; no CPU result. Repair the export in your own source, then run a normal supported case. A separately revealed complete answer never overwrites your own draft.",
     "hint": "C a0=0 means this visible caller returned zero after its explicit tests; not proof of all inputs, ABI preservation or every input read. Compare actual bytes and current linked identity. Blank library cannot link until stats is supplied. The separate assembly ABI caller has no C test return convention: at its actual inspect_result a0 is a literal register, not a C pass flag."
   },
   "projects": {
@@ -692,8 +692,8 @@
     "sp"
   ],
   "result": "a0",
-  "firstRun": "Open your three-file practice project. Read start.s and caller.c; write your own blank stats.s library. Link, then Run to result; compare actual a0, output bytes and guards.",
-  "firstObservation": "For the C caller at actual inspect_result, literal a0 is the returned check status (0 if its exact checks pass, 1 if not); verify actual observed bytes independently. For ABI practice, inspect actual s0–s11/SP/ra and output/guards at the actual caller return before exit. Do not infer success from a0, expected values or unchanged guards alone.",
+  "firstRun": "In the browser, open your three-file practice project. Read start.s and caller.c; write your own blank stats.s library. Link, then Run to result; compare actual a0, output bytes and guards.",
+  "firstObservation": "In the browser, for the C caller at actual inspect_result, literal a0 is the returned check status (0 if its exact checks pass, 1 if not); verify actual observed bytes independently. For ABI practice, inspect actual s0–s11/SP/ra and output/guards at the actual caller return before exit. Do not infer success from a0, expected values or unchanged guards alone.",
   "caseColumns": [
     "Input",
     "Signed min",

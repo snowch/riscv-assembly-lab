@@ -37,39 +37,43 @@
       <p>If you see a saved draft instead of the starter, choose Restore starter; Undo restore brings it back.</p>
       <ol>
         <li><p>In the editor, change only <code>Hello, RISC-V!</code> to <code>Hello, assembly!</code> on the <code>.ascii</code> line. Keep the quotation marks and <code>\n</code>. Predict the output, then Build &amp; Run and compare.</p></li>
-        <li><p>Change the message to <code>Assembly works!</code> and run it. Check that <strong>Output</strong> contains the new message and that the program finishes.</p></li>
+        <li><p>Change the message to <code>Assembly works!</code> and run it. Check that <strong>Output</strong> contains the new message and that the browser run finishes.</p></li>
+        <li><p>Optional: choose <strong>Build for Pico 2</strong> with that same message. Download the UF2 and follow the <a href="../../pico2/#flash">board setup</a> to see it repeat over USB serial. You do not need a board to finish this lesson.</p></li>
       </ol>
     </section>
     <section class="opening-reading" aria-labelledby="what-ran">
       <h2 id="what-ran">Understand the program in three parts</h2>
       <ol>
         <li><strong>Data:</strong> <code>.ascii "Hello, RISC-V!\n"</code> stores the bytes of the message. This is the only line you need to edit today. The <code>\n</code> starts a new line in the output.</li>
-        <li><strong>Display:</strong> the instructions after <code>_start</code> prepare a request to xv6 to write those bytes. The first <code>ecall</code> makes the request.</li>
-        <li><strong>Finish:</strong> the last three instructions ask xv6 to end the program.</li>
+        <li><strong>Display:</strong> the instructions after <code>_start</code> prepare a request to write those bytes. The first <code>ecall</code> makes the request.</li>
+        <li><strong>Finish:</strong> the last three instructions request the end of this run.</li>
       </ol>
+      <p><strong>Same source, two targets.</strong> In the browser, xv6 (an operating system) handles these requests. Pico 2 does not run xv6. Its build expands <code>ecall</code> into instructions that call the supplied board support code. That code writes to USB serial and repeats the program after it finishes. The comments in the editor name the xv6-style requests; you can inspect the board support under Pico 2 target details.</p>
       <p>For now, recognise these three jobs; don't memorise the registers, system call numbers or assembler directives. The next lessons teach the instructions and program structure in smaller steps.</p>
       <h3>From your edit to the output</h3>
       <dl>
         <dt>Source</dt><dd>The assembly text you can edit.</dd>
-        <dt>Executable</dt><dd>The machine instructions and data produced by assembling and linking the source.</dd>
+        <dt>Build</dt><dd>The assembler turns the source into machine instructions; the linker joins the code and data for the chosen target.</dd>
+        <dt>Executable</dt><dd>The code and data ready to run. The browser runs an executable file; Pico 2 uses firmware (a program packaged as a UF2 file for the board).</dd>
         <dt>Processor</dt><dd>Executes the machine instructions.</dd>
-        <dt>Emulator</dt><dd>Software that reproduces the behavior of the RISC-V machine in your browser.</dd>
-        <dt>xv6</dt><dd>The operating system running inside that emulated machine. The program asks it to write bytes to standard output and to exit.</dd>
+        <dt>Browser</dt><dd>An emulator is software that reproduces a RISC-V machine. It runs the xv6 operating system and shows the program’s text in Output.</dd>
+        <dt>Pico 2</dt><dd>A physical RISC-V processor runs the firmware. Its support code sends the message over the USB cable to a serial terminal.</dd>
       </dl>
       <p>The assembler calculates <code>message_length</code> from the message data, so it updates when the message changes. Keep the rest of the program unchanged.</p>
     </section>
     <figure class="execution-path">
-      <figcaption>A conceptual path from source to output. The arrows show the order of the steps.</figcaption>
+      <figcaption>Follow either labelled path from the same source to its output. The two builds make different files.</figcaption>
       <ol role="list">
         <li><span>Source text</span><svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
         <li><span>Assembler and linker</span><svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
-        <li><span>Executable</span><svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
+        <li><span>Target file</span><span class="execution-os">Browser: executable</span><span class="execution-os">Pico 2: UF2 firmware</span><svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
         <li class="execution-machine">
-          <span>Emulated RISC-V machine</span>
-          <span class="execution-os">xv6 <span>User program</span></span>
-          <span class="execution-write">xv6 write <svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></span>
+          <span>Processor</span>
+          <span class="execution-os">Browser: emulated RISC-V, xv6</span>
+          <span class="execution-os">Pico 2: physical RISC-V, board support</span>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg>
         </li>
-        <li><span>Output</span></li>
+        <li><span>Output</span><span class="execution-os">Browser: Output panel</span><span class="execution-os">Pico 2: USB serial</span></li>
       </ol>
     </figure>
     <section class="opening-reading" aria-labelledby="takeaway-heading">
@@ -78,7 +82,7 @@
       <ul>
         <li>Run the starter and identify its output.</li>
         <li>Choose a new message of your own. Predict the output, edit the <code>.ascii</code> line and run again. Explain why you did not need to change the other lines.</li>
-        <li>Explain in your own words that assembly is readable source, the build creates machine instructions and data, and the program asks an operating system to display the message.</li>
+        <li>Explain in your own words that assembly is readable source, the build creates machine instructions and data, and the same source can request output on either target.</li>
       </ul>
       <p>That is enough for today. You are not expected to write this program from memory. The next lesson follows individual instructions inside the processor.</p>
     </section>

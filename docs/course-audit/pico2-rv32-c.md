@@ -1,0 +1,18 @@
+# Real RV32 C translation units for Pico 2
+
+Continues #144 after #147. Adds the four planned mixed C/assembly lessons, for candidate **91/118**, eighteen target-limited and nine host-only projects remaining. The supplied core drafts keep one project editor; no source substitution, C interpretation, silent widening or hidden alternate beginner program.
+
+- 5.6: C→assembly and assembly→C starter and repair drafts; fixed signed s1 result for in-range inputs and intermediates. Advanced clamp/affine drafts remain browser-only.
+- 5.7: actual ILP32 Record (12 bytes, offsets 4/8; score 95 and layout 120408), actual two-word Pair in a0/a1 then s3/s4, exact 12-byte report. Visible .dword/.word branches; browser helper memset is not assembled for Pico because the real SDK supplies it. Older saved drafts are preserved and incompatible duplicate symbols produce actionable diagnostics. Advanced weighted/narrow drafts remain browser-only.
+- 6.7: core C/assembly project and wrong-result/undefined-symbol drafts; compile and actual link diagnostics. Extra counted-loop and saturation drafts retain their RV64 scope.
+- 6.8: compiled board ELF32/UF2 is a separate target result from the actual browser export/rebuild exercise, which stays RV64. The same current files are submitted; the original browser script must be unmodified to choose the pinned board layout.
+
+## Toolchain provenance
+
+The initially evaluated public RV32 GCC WASM candidate compiled real code but had insufficient corresponding-source/build provenance; **none of its binary assets are distributed**. An independent GCC 15.2.0 C-only frontend was built from the official GCC/GMP/MPFR/MPC archives and Emscripten 4.0.21 (`b2436aafa7351ee1b581f15841f1b45ed716a279`), using native generated build tools and WebAssembly math libraries. See the full corresponding-source archives, exact build script, zlib port source and notices in `site/sources` and `site/vendor/pico-gcc`. Actual rebuilt artifacts: JS SHA256 `027ef25948ac64159ba4dea35fd08f65d6657915c3387a73b35b8d7ef8a86cc4`, WASM SHA256 `764c671242bc35ff7fae4bf31bbbd112d0fd0ef2f4f40ad9fad80794405c7cc9`. Build receipt pinned; second byte-identical compiler rebuild not claimed. The compiler is fetched only for C-containing projects; each current translation unit gets a fresh compiler instance and produces independent actual GNU assembler input. No browser-side SDK headers for these freestanding projects.
+
+## Verification
+
+Full 91-scope companion build tests and authored Chapter V assertions passed with the actual independently built GCC asset. Actual desktop and phone tests edited the non-entry C file, downloaded distinct ELF32, invalidated stale download and obtained a real linking diagnostic when changing the symbol. Independent review with this exact newly built binary checked five source groups and UF2 family/ELF32, then executed emitted assembly and source using an independent RV32 QEMU CPU-only ABI harness; all cases returned success, including varied inputs, aggregate 120408 layout and Pair a0/a1, preserved callee-saved registers and SP. Earlier candidate review also demonstrated independent multiple C translation units, malformed C diagnostics, and real machine instructions for edited C. The current asset is independent of that earlier candidate. No actual physical board observations.
+
+Chapter XIII additionally requires the pinned SDK include/configuration bundle, real standard-library headers, raw main startup, appropriate SDK variants and wrap flags, and current project build-option guards. These are separate from the four freestanding lessons; do not mark them complete on this PR.

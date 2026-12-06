@@ -59,6 +59,12 @@
       "title": "Blank independent attempt",
       "sourceFile": "numerical-calibration-blank.s",
       "task": "Optional blank draft after complete-source exercise."
+    },
+    "fixed": {
+      "title": "Optional integer fixed-point comparison",
+      "sourceFile": "numerical-calibration-fixed.s",
+      "task": "Use scale 16: each input word means raw / 16 (24, 32, 4 represent 1.5, 2, 0.25). Predict t1, the raw result quantized after the sum, and t2, product quantized first. Run to result or build for Pico 2. Try raw 1, 8, -1; explain any difference. This is integer truncation toward zero, not IEEE FMA or rounding flags.",
+      "hint": "Keep all three raw inputs between -1024 and 1024. Divide the raw results by 16 to interpret them."
     }
   },
   "integrationGate": "BLOCKED for learner activation until #84 scoped operations, genuine browser direct FPR/CSR/memory state, ABI/context as applicable, #98 integrated runtime and independent 8.3/8.4 novel FPR/rounding reference. Qualify actual FMADD.D and all listed FP edge cases.",

@@ -37,7 +37,7 @@ async function exactProject(project,folder,workflow){
     "tar -czf ../"+folder+"-current.tar.gz "+names.join(" ")
    ],
    artifacts:[...artifacts],
-   artifactState:"Only the host can build these current sources; no browser build or physical result.",
+   artifactState:"These native-host commands build the current source ZIP; no physical result is implied.",
    physicalEvidence:workflow.physicalEvidence
   },
   recordedArtifacts:workflow.recordedArtifacts[folder],

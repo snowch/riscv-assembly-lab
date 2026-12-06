@@ -2,13 +2,13 @@
   "id": "trap-save-restore",
   "module": "chapter-12",
   "title": "Trap setup and save/restore",
-  "summary": "Configure mtvec, timer compare and individual/global machine interrupt enables explicitly. The timer handler disarms its source and saves/restores scratch registers.",
+  "summary": "In the browser, configure mtvec, timer compare and individual/global machine interrupt enables explicitly. The timer handler disarms its source and saves/restores scratch registers.",
   "before": [
-    "Configure mtvec, timer compare and individual/global machine interrupt enables explicitly. The timer handler disarms its source and saves/restores scratch registers.",
+    "In the browser, configure mtvec, timer compare and individual/global machine interrupt enables explicitly. The timer handler disarms its source and saves/restores scratch registers.",
     "s0–s2 are deliberate shared handler outputs, not a general ABI-preserving handler. The high bit of mcause identifies an interrupt; actual mepc depends on interrupted position."
   ],
   "experiment": {
-    "task": "Locate the two li instructions immediately before enabling mstatus, not the earlier t0/t1 MMIO instructions. Choose starter 0x1234/0x5678, 7/9 or −1/0 and DELTA 1000/10000/100000. Predict equal incoming/resumed sentinel values. Compare actual t0, t1, t2, SP, the saved frame and interrupted/resumed PC; inspect compare readback and Continue to park. Other edits are build-only.",
+    "task": "Locate the two li instructions immediately before enabling mstatus, not the earlier t0/t1 MMIO instructions. Choose starter 0x1234/0x5678, 7/9 or −1/0 and DELTA 1000/10000/100000. Predict equal incoming/resumed sentinel values. Compare actual t0, t1, t2, SP, the saved frame and interrupted/resumed PC; inspect compare readback and Continue to park. Other edits are build-only. For Pico, edit the corresponding two sentinel li lines in the SDK branch too; DELTA is shared. Compare s2/s3 only if s0=1 and s1=0.",
     "hint": "Only ordinary positive preservation is executed. Other current source/linker changes remain buildable and exportable within the shared scope. The conceptual frame is not a snapshot or a failure experiment."
   },
   "kind": "program",

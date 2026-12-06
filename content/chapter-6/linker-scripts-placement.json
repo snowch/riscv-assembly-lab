@@ -26,10 +26,10 @@
   ],
   "foldSource": true,
   "before": [
-    "A linker script selects virtual addresses, entry and output sections. Segment flags describe intended load permissions. Actual enforcement depends on the loader and environment. Align sections and segments so the target can load them. The stack is provided by xv6 in this user program; this is not bare-metal startup."
+    "In the browser, the visible layout.ld selects virtual addresses, entry and output sections. Segment flags describe intended load permissions. Actual enforcement depends on the loader and environment. Align sections and segments so the target can load them. The stack is provided by xv6 in this user program; this is not bare-metal startup. Pico uses its fixed SDK linker script; compare actual addresses in the starter only."
   ],
-  "firstRun": "Build with the visible layout.ld and inspect actual code/data PT_LOAD rows, addresses and entry. Debug before store and observe actual buffer bytes, t0 and t1; then step and compare.",
-  "firstObservation": "Expected _start=0x10000, value=0x12000, buffer=0x12008, entry=_start. s1=19 and buffer [19,0] after store. These addresses are actual fixture/link script outcomes, not generic assumed layout.",
+  "firstRun": "In the browser, build with the visible layout.ld and inspect actual code/data PT_LOAD rows, addresses and entry. Debug before store and observe actual buffer bytes, t0 and t1; then step and compare.",
+  "firstObservation": "Expected browser _start=0x10000, value=0x12000, buffer=0x12008, entry=_start. s1=19 and buffer [19,0] after store. These addresses are actual fixture/link script outcomes, not generic assumed layout.",
   "explanation": [
     "RX/RW are intended segment flags, not by themselves proof of actual protection enforcement. Inspect actual filesz/memsz and alignment.",
     "An overlapping invalid script must not be run. Report actual linker diagnostic."

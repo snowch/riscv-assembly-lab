@@ -53,7 +53,7 @@
     "SB/SH/SW/SD store only the low 8/16/32/64 bits of the source. The source register and bytes outside the addressed width stay unchanged. A store has no signed/unsigned variant."
   ],
   "experiment": {
-    "task": "Edit the first .dword and visible a2 constant to a fresh row. Predict each signed/unsigned reading and store snapshot. Rebuild and compare actual bytes.",
+    "task": "Edit the first .dword and STORE_VALUE to a fresh row. Predict each signed/unsigned reading and store snapshot. Rebuild and compare actual bytes.",
     "hint": "Positive-width readings agree; negative-width readings differ."
   },
   "chapterDrafts": {

@@ -31,7 +31,7 @@ test("12.7 current ordinary counter and final UART; stale and Stop clear actual 
  try{
   await page.goto(release.base+"/lessons/uart-timer-counter/");
   await expect(id(page,"source")).toHaveValue(starter);
-  await expect(id(page,"typed-counter-concept")).toContainText("Conceptual roles (not the current trace)");
+  await expect(id(page,"typed-counter-concept")).toContainText("Conceptual browser roles (not the current trace)");
   await run(page,1,1000);await finish(page,1);
   await run(page,0,100000);await finish(page,0);
   await run(page,5,10000);

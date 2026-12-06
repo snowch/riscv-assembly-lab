@@ -1,12 +1,12 @@
 {
   "title": "Optional Pico 2 board setup",
-  "intro": "Supported lessons build Pico 2 firmware from the same code editor used for browser execution. Chapter XIII projects instead build on your computer with the pinned Pico SDK. This guide explains connections, BOOTSEL and USB serial. No physical testing by the course is claimed.",
+  "intro": "Supported lessons build Pico 2 firmware from the same code editor. Chapter XIII projects build in the browser or on your computer with the pinned Pico SDK; run them on the board. This guide explains connections, BOOTSEL and USB serial. No physical testing by the course is claimed.",
   "sections": [
     {
       "id": "setup",
       "title": "What you need and how to connect",
       "paragraphs": [
-        "Physical board testing is optional; Chapter XIII host builds and arithmetic checking do not require a board. If you choose physical testing, use the non-wireless Raspberry Pi Pico 2 (RP2350) and a USB data cable. No breadboard, GPIO wiring or separate power supply is needed for the basic USB connection. The original RP2040 and Pico 2 W are not qualified for these projects."
+        "Physical board testing is optional; Chapter XIII firmware builds and arithmetic checking do not require a board. If you choose physical testing, use the non-wireless Raspberry Pi Pico 2 (RP2350) and a USB data cable. No breadboard, GPIO wiring or separate power supply is needed for the basic USB connection. The original RP2040 and Pico 2 W are not qualified for these projects."
       ],
       "illustrations": [
         {
@@ -81,19 +81,20 @@
     },
     {
       "id": "build",
-      "title": "Build your current project on a computer",
+      "title": "Build your current firmware",
       "paragraphs": [
-        "Start with the complete editable files in your selected Chapter XIII activity. Download current source ZIP and follow that activity’s pinned host build instructions. The browser does not build or run these firmware projects. Use the actual resulting artifact, not an earlier recorded hash or prebuilt file.",
-        "13.1 produces pico2_led.elf and pico2_led.uf2. The other Chapter XIII projects produce lab.elf and lab.uf2. The ELF is for host inspection; the UF2 is the board firmware file. Building either file is not physical verification."
+        "For a supported ordinary lesson, edit the same source, choose Build for Pico 2, then Download UF2. This builds firmware but does not run it. The browser Run and Step controls are separate.",
+        "Open your Chapter XIII activity and choose Build Pico 2 to download UF2 from the current editor. Alternatively export the source ZIP and use the pinned host instructions. The browser does not run the board peripherals.",
+        "Browser builds download lesson-name-pico2.elf and lesson-name-pico2.uf2. Native 13.1 produces pico2_led.elf and pico2_led.uf2; the other native Chapter XIII projects produce lab.elf and lab.uf2. The ELF is for host inspection; the UF2 is the board firmware file. Building either file is not physical verification."
       ],
       "links": [
         {
           "href": "../lessons/board-led/#host-build-instructions",
-          "label": "13.1 current LED project and host build instructions"
+          "label": "13.1 current LED project and build instructions"
         },
         {
           "href": "../lessons/rv32-sum/#host-build-instructions",
-          "label": "13.2 current RV32 sum project and host build instructions"
+          "label": "13.2 current RV32 sum project and build instructions"
         },
         {
           "href": "../#chapter-13",
@@ -105,7 +106,7 @@
       "id": "flash",
       "title": "Optional physical load using BOOTSEL",
       "paragraphs": [
-        "Physical board not tested in this course. Use the UF2 from your current successful browser companion build or Chapter XIII host build. BOOTSEL starts USB mass-storage programming mode. The drawings illustrate the expected sequence, not a captured hardware test."
+        "Physical board not tested in this course. Use the UF2 from your current successful browser or host build. BOOTSEL starts USB mass-storage programming mode. The drawings illustrate the expected sequence, not a captured hardware test."
       ],
       "illustrations": [
         {
@@ -230,7 +231,7 @@
       "title": "Optional USB connection from a phone",
       "paragraphs": [
         "An Android phone or tablet with USB host (OTG) support may supply power and transfer data to the Pico 2. A USB-C-to-C cable cannot connect directly to the board's Micro-B socket.",
-        "Download the UF2 from a browser companion, or build a Chapter XIII project on a qualified computer first. A phone connection is optional and is not a physical compatibility claim."
+        "Build the current firmware in the browser or on a qualified computer, then download its UF2. A phone connection is optional and is not a physical compatibility claim."
       ],
       "illustrations": [
         {

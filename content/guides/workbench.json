@@ -1,6 +1,6 @@
 {
   "title": "Using the workbench",
-  "intro": "One editor for lesson examples, exercises and your own projects. Start with the lesson controls; open Tools when you need more inspection or project options.",
+  "intro": "One editor for lesson examples, exercises and your own projects. Start with the lesson controls; open Tools when you need more inspection or project options. Run, Step and inspection observe the browser target. Where available, Build for Pico 2 creates firmware from your current source; Download UF2 and load it on the board to see the USB serial result.",
   "sections": [
     {
       "id": "run-an-example",

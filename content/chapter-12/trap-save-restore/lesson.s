@@ -1,5 +1,6 @@
 .option norvc
 .equ DELTA,10000
+.ifndef LAB_PICO2
 .text
 .globl _start
 _start:
@@ -47,3 +48,83 @@ handler:
 park:
     wfi
     j park
+.else
+# Pico uses SDK interrupt entry/return, not a new raw trap vector.
+.bss
+.balign 4
+irq_count: .zero 4
+armed: .zero 4
+.text
+.globl _start
+_start:
+    li s0,0
+    li s1,1
+    li s2,0
+    li s3,0
+    li a0,0
+    call hardware_alarm_claim_unused
+    bltz a0,inspect_result
+    mv s4,a0
+    la a1,handler
+    call hardware_alarm_set_callback
+    li s5,DELTA
+    li t0,1000
+    bltu s5,t0,cleanup
+    li t0,1000000
+    bgtu s5,t0,cleanup
+    # RV32 ABI: time_us_64 returns low/high in a0/a1.
+    call time_us_64
+    mv a2,a1
+    add a1,a0,s5
+    sltu t0,a1,a0
+    add a2,a2,t0
+    mv a0,s4
+    call hardware_alarm_set_target
+    bnez a0,cleanup
+    li t0,0x1234
+    li t1,0x5678
+    la s6,armed
+    li s7,1
+    sw s7,0(s6)
+    la s6,irq_count
+    li s7,100000000
+wait_irq:
+    lw s0,0(s6)
+    bnez s0,seen
+    addi s7,s7,-1
+    bnez s7,wait_irq
+    j capture
+seen:
+    li s7,1
+    bne s0,s7,capture
+    li s1,0
+capture:
+    mv s2,t0
+    mv s3,t1
+cleanup:
+    mv a0,s4
+    call hardware_alarm_cancel
+    mv a0,s4
+    li a1,0
+    call hardware_alarm_set_callback
+    mv a0,s4
+    call hardware_alarm_unclaim
+inspect_result:
+    li a0,0
+    li a7,2
+    ecall
+# Callback clobbers its own temporaries. SDK restores interrupted state.
+handler:
+    la t0,armed
+    lw t1,0(t0)
+    beqz t1,too_early
+    la t0,irq_count
+    li t1,1
+    sw t1,0(t0)
+    ret
+too_early:
+    la t0,irq_count
+    li t1,2
+    sw t1,0(t0)
+    ret
+.endif

@@ -33,7 +33,7 @@ async function exampleSerial(p,key,value){
 }
 async function firstTask(p,copy){
  await expect(p.locator(".host-brief span[data-host-activity]:not([hidden])")).toHaveText(copy);
- await expect(p.locator(".host-brief")).toContainText("Host build only; no browser Run.");
+ await expect(p.locator(".host-brief")).toContainText("No browser Run.");
 }
 test("canonical optional XIII journey: all nine genuine host source archives and no Run",async({page:p})=>{
  await p.goto("/");

@@ -26,6 +26,9 @@ def linker_script(path, search):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("build", type=Path, help="A completed Pico 2 RISC-V CMake build")
+    variant = parser.add_mutually_exclusive_group()
+    variant.add_argument("--multicore", action="store_true", help="Prepare the SDK multicore variant")
+    variant.add_argument("--no-usb", action="store_true", help="Prepare the LED-only SDK variant")
     args = parser.parse_args()
     build = args.build.resolve()
     output = Path(__file__).resolve().parents[1] / "site/pico2"
@@ -47,14 +50,18 @@ def main():
     ld = subprocess.check_output([driver, "-print-prog-name=ld"], text=True).strip()
     subprocess.run(
         [ld, "-melf32lriscv", "-r", "--strip-debug", *[f"-L{folder}" for folder in search],
-         *wrappers, *objects, *libraries, "-o", output / "runtime.o"],
+         *wrappers, *objects, *libraries, "-o", output / ("runtime-multicore.o" if args.multicore else "runtime-no-usb.o" if args.no_usb else "runtime.o")],
         cwd=build,
         check=True,
     )
     memory = next(arg.split("=", 1)[1] for arg in link if arg.startswith("--script="))
     layout = link[link.index("-T") + 1]
     script = "\n".join(linker_script(build / name, search) for name in (memory, layout))
-    (output / "runtime.ld").write_text(script)
+    if args.multicore or args.no_usb:
+        if (output / "runtime.ld").read_text() != script:
+            raise ValueError("Variant linker script must match the qualified existing board script")
+    else:
+        (output / "runtime.ld").write_text(script)
 
 
 if __name__ == "__main__":

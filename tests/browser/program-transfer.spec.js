@@ -274,7 +274,7 @@ test("optional Pico 2 scope is truthful, accessible and fits every review width"
   await expect(hardware).toContainText("The course does not claim physical board testing. You do not need a board for this chapter.");
   await expect(hardware.getByRole("link", {name:"optional Pico 2 projects in Chapter 13"})).toHaveAttribute("href","../../pico2/");
   await expect(hardware.locator("a[download],a[href$='.uf2']")).toHaveCount(0);
-  await capture(page,"hardware-scope","details.transfer-optional:last-of-type");
+  await capture(page,"hardware-scope",'details.transfer-optional:has(> summary:text-is("Optional — meet the physical hardware"))');
   await disclosure.press("Enter");
   await expect(hardware).toHaveJSProperty("open",false);
 });
@@ -556,4 +556,17 @@ test("complete Playground stepping preserves outer scroll and scope across proje
   await expect(page.locator("#source")).toHaveValue(source);
   await expect(page.locator(".build-toolbar")).toHaveCount(1);
   await expect(page.locator(".run-actions .primary")).toHaveCount(1);
+});
+
+test("imported complete sum can build the same edited source for Pico 2",async({page})=>{
+  await page.goto("/playground/");
+  const build=page.locator("#pico-companion-build"),uf2=page.locator("#pico-companion-download");
+  await expect(build).toBeHidden(); // default fragment is not a complete program
+  await importFile(page,"sum.s",Buffer.from(reference));
+  await page.getByRole("button",{name:"Open imported project"}).click();
+  await expect(build).toBeEnabled();
+  await fillSource(page,edited);
+  await build.click();await expect(uf2).toBeVisible({timeout:35000});
+  await fillSource(page,edited.replace("addi t0, x0, 4","addi t0, x0, 5"));
+  await expect(uf2).toBeHidden();
 });

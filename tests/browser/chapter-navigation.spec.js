@@ -355,7 +355,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     const chapterEight=["read-binary32","precision-binary64-rounding","fp-load-store","fp-arithmetic-rounding","hard-float-call","numerical-calibration"];
     for(const [i,id] of chapterEight.entries()){
       await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
-      if(i<2){await expect(page.locator(".floating-model").first()).toBeVisible();await expect(page.locator("#run")).toHaveCount(0);await expect(page.locator("#source")).toHaveCount(0);}
+      if(i<2){await expect(page.locator(".floating-model").first()).toBeVisible();await expect(page.locator("#source")).not.toHaveValue("");await expect(page.locator("#run")).toBeEnabled();}
       else await expect(page.locator("#source")).not.toHaveValue("");
       console.log("OFFLINE_JOURNEY",id);
     }
@@ -388,7 +388,8 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
       await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
       await expect(page.getByRole("navigation",{name:"Breadcrumb"})).toContainText("Chapter 10 — Harts and atomics");
       expect(await page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
-      if([4,5].includes(i)){await expect(page.locator("#ordering-model")).toBeVisible();await expect(page.locator("#run,#debug,#step")).toHaveCount(0);}
+      if(i===5){await expect(page.locator("#ordering-model")).toBeVisible();await expect(page.locator("#run,#debug,#step")).toHaveCount(0);}
+      else if(i===4){await expect(page.locator("#ordering-model")).toBeVisible();await expect(page.locator("#run")).toBeEnabled();}
       else{await expect(page.locator("#source")).toHaveValue(/\.option norvc/);await expect(page.locator("#run")).toBeEnabled();}
       console.log("OFFLINE_JOURNEY",id);
     }

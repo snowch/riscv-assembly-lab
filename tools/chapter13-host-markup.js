@@ -1,5 +1,6 @@
 // Copyright © 2026 Christopher Snow
 import {escape as e} from "../site/course/html.js";
+import {hostPicoMarkup} from "./pico2-companion-markup.js";
 import {workbenchMarkup} from "../site/course/workbench-markup.js";
 import toolCopy from "../site/course/tool-context-copy.js";
 const code=s=>"<pre><code>"+e(s)+"</code></pre>";
@@ -15,7 +16,7 @@ export function hostProjectLesson(unit){
  }
  return {id:unit.id,unit:unit.unit,title:unit.unit+" — "+unit.title,
   module:"chapter-13",kind:"program",language:"c",starter:unit.project.files[0].source,
-  projectReference:true,hostProjectReference:true,foldSource:false,
+  projectReference:true,hostProjectReference:true,hostPicoBuild:true,foldSource:false,
   projectDrafts:drafts,hostActivityLabels:labels};
 }
 function table(columns,rows){
@@ -31,7 +32,7 @@ function instructions(p,key,records){
  return '<section data-host-activity="'+e(key)+'"'+(key==="explore"?"":" hidden")+'><h3>'+e(p.id)+'</h3>'+
   '<p>'+e(p.host.prerequisites)+'</p><p>Download current source ZIP, unpack it in a new project directory and acquire the pinned tools only if not already available. Use paths without spaces.</p>'+
   code(p.host.setupCommands.join("\n"))+'<p>Build those current files in a fresh build directory:</p>'+code(p.host.buildCommand)+
-  '<p>Expected artifact names (not current browser artifacts): '+e(p.host.artifacts.join(", "))+'. A failure is not a valid artifact. Inspect the ELF produced by your current host build:</p>'+
+  '<p>Expected native host artifact names (separate from browser artifacts): '+e(p.host.artifacts.join(", "))+'. A failure is not a valid artifact. Inspect the ELF produced by your current host build:</p>'+
   code('"$TOOLS/toolchain/bin/riscv32-pico-elf-readelf" -h -A "build-fresh/'+p.host.artifacts[0]+'"')+
   '<p>Check the ELF header says ELF32 and RISC-V; the architecture attributes describe the linked RISC-V image. The UF2 is a separate actual output of a successful host build, not a physical board observation.</p>'+
   '<p>After further local edits, hash and export the current source:</p>'+code(p.host.currentExportCommands.join("\n"))+
@@ -46,7 +47,7 @@ function checkerMarkup(c,type,record){
   '<p><a href="'+e(record.link)+'">Historical actual CPU-only record</a> — not a result for current edits.</p>'+
   c.files.map(f=>'<details class="host-checker-file" open><summary>'+e(f.name)+'</summary><pre><code>'+e(f.source)+'</code></pre></details>').join("")+'</section>';
 }
-export function chapter13HostMarkup(unit,chapter,navigation,adjacent,picoObservation){
+export function chapter13HostMarkup(unit,chapter,navigation,adjacent,picoObservation,picoEntry){
  const lesson=hostProjectLesson(unit),d=unit.decimalFollowUp,records=chapter.records;
  const selector=d?'<label class="host-activity-control">Project <select id="host-project-activity">'+Object.entries(lesson.hostActivityLabels).map(([key,label])=>'<option value="'+e(key)+'">'+e(label)+'</option>').join("")+'</select></label>':"";
  const decimal=d?'<details class="host-section"><summary>13.2 optional decimal follow-up</summary>'+paragraphs(d.before)+
@@ -60,13 +61,13 @@ export function chapter13HostMarkup(unit,chapter,navigation,adjacent,picoObserva
   '<div class="intro"><h1>'+e(lesson.title)+'</h1></div>'+
   '<p class="host-brief" aria-live="polite"><span data-host-activity="explore">'+e(unit.firstTask)+'</span>'+
   (d?d.variants.map(v=>'<span data-host-activity="'+e(activityKey(v))+'" hidden>'+e(d.firstTask)+'</span>').join(""):"")+
-  ' <span>Host build only; no browser Run.</span></p>'+
-  selector+workbenchMarkup(lesson,{identity:toolCopy.identity,feedback:toolCopy.lessonFeedback})+
+  ' <span>Build Pico 2 here, or export for a host build. No browser Run.</span></p>'+
+  selector+workbenchMarkup(lesson,{identity:toolCopy.identity,feedback:toolCopy.lessonFeedback})+hostPicoMarkup(unit.id,picoEntry)+
   '<details id="host-build-instructions" class="host-section"><summary>Host build instructions</summary><p>'+e(chapter.scope)+'</p><p>Pinned '+e(chapter.pins.board)+' · SDK '+e(chapter.pins.sdk)+' ('+e(chapter.pins.sdkCommit)+') · GCC '+e(chapter.pins.gcc)+' · picotool '+e(chapter.pins.picotool)+' · CMake '+e(chapter.pins.cmake)+'.</p><p>Import expects the ZIP exported from this selected activity; the ZIP profile comment identifies it. Unpacking does not require that comment for a host build.</p>'+
   instructions(unit.project,"explore",records)+(d?d.variants.map(v=>instructions(v,activityKey(v),records)).join(""):"")+
   '<p><a href="./license-notices.zip" download>Download license notices</a> · '+e(chapter.licensing)+'</p></details>'+
-  (picoObservation?'<p><strong>On Pico 2:</strong> '+e(picoObservation)+'</p>':"")+
-  '<p class="host-physical"><strong>Not tested on a physical board.</strong> No board is required for the host build or separate arithmetic checker. A successful host build is not physical GPIO, USB, IRQ, timing or multicore evidence.</p>'+
+  (picoObservation?'<p><strong>Expected on Pico 2:</strong> '+e(picoObservation)+'</p>':"")+
+  '<p class="host-physical"><strong>Not tested on a physical board.</strong> No board is required for the host build or separate arithmetic checker. A successful firmware build is not physical GPIO, USB, IRQ, timing or multicore evidence.</p>'+
   (unit.id==="board-led"?'<p><a href="../../pico2/#setup">Optional board setup: Pico 2, USB and BOOTSEL illustrations</a>.</p>':["button-polling","button-irq","combined-events"].includes(unit.id)?'<p><a href="../../pico2/#button">Optional button wiring and board setup</a>: disconnect USB before GP15-to-GND wiring.</p>':'')+
   '<section><h2>Activity</h2>'+paragraphs(unit.before)+'<p>'+e(unit.task)+'</p><p>'+e(unit.hint)+'</p>'+table(unit.caseColumns,unit.cases)+'</section>'+
   decimal+(d?checkerMarkup(unit.checker,"sum",records.sumCpu)+checkerMarkup(d.checker,"decimal",records.decimalCpu):'<p>'+e(unit.checkerStatus)+' <a href="'+e(records.independentCpu.link)+'">Recorded independent CPU-only evidence</a> (not a current checker action).</p>')+

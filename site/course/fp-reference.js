@@ -237,6 +237,20 @@ export function mountFpReference(root,lesson){
     const checkpoints=lesson.projectDrafts?.[activity]?.contextCheckpoints??[],id=view.build?.fpIdentity;
     const reset=!context||!id||view.stale||["Stopped","Error"].includes(view.badge)||contextRun!==id.runId;
     if(reset){contextRows=[];spaces=new Map();contextRun=context&&id&&!view.stale&&!["Stopped","Error"].includes(view.badge)?id.runId:null;renderHistory(false,true);}
+    if(mode==="calibration" && activity==="fixed"){
+      put("fp-heading","Actual integer fixed-point observations");
+      $("fp-details").hidden=true; $("fp-result").hidden=true;
+      put("fp-result",""); put("fp-flags","");
+      for(const id of ["fp-registers","fp-memory","fp-integers"])$(id)?.replaceChildren();
+      const names=["t1","t2","a1","a2"], values=names.map(name=>gpr(view,name));
+      const ready=view.paused&&!view.stale&&!view.busy&&values.every(v=>v!==null);
+      const text=ready?names.map((name,i)=>name+" "+BigInt.asIntN(64,BigInt(values[i]))).join(" · "):"";
+      put("fp-status",ready?"Actual current integer registers. No FPR or floating-point flags are measured by this activity.":"Run to result for current integer readings.");
+      if(ready){put("fp-result",text);$("fp-result").hidden=false;}
+      renderLiveStepSummary(ready?{current:"Integer register pause",destination:text}:undefined);
+      return;
+    }
+    put("fp-heading","Actual floating-point observations");
     const fp=currentFp(view);
     $("fp-details").hidden=!fp;$("fp-result").hidden=!fp;
     if(!fp){

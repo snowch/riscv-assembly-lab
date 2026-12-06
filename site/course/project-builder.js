@@ -1,6 +1,7 @@
 // Copyright © 2026 Christopher Snow
 // Explicit multi-object freestanding project build. Every linked object comes
 // from one named, visible source file in the submitted immutable snapshot.
+import { messagePassingScope } from "./message-passing-scope.js";
 import { typedPortScope,linkedPortScope } from "./port-typed-scope.js";
 import { typedStorageScope, linkedStorageScope } from "./baremetal-storage-scope.js";
 import { typedBootSource } from "./boot-typed-scope.js";
@@ -86,8 +87,12 @@ export function validateProjectRequest(input, lesson, mode) {
     const single=lesson.id==="reservation-retry"&&lesson.singleReservationReference&&snapshot.entry==="lesson-single-hart.s"&&lesson.projectDrafts?.single?.entry===snapshot.entry;
     if(single&&snapshot.buildOptions.hartCount!==1)throw new Error("This separate complete reservation project requires one hart.");
     if (snapshot.buildOptions.hartCount === 2) {
-      if (!lesson.hartPairReference || !["two-harts-shared-word","reservation-retry","atomic-add","lock-acquire-release","shared-counter-repair"].includes(lesson.id))
+      if (!lesson.hartPairReference || !["two-harts-shared-word","reservation-retry","atomic-add","lock-acquire-release","shared-counter-repair","rvwmo-message-passing"].includes(lesson.id))
         throw new Error("Two-hart execution is not qualified for this activity; assemble or link only.");
+      if(lesson.id==="rvwmo-message-passing"){
+        if(!messagePassingScope(snapshot))throw new Error("Run the complete ordered comparison with MESSAGE 42, -7 or 99. Other edits may be assembled or linked only.");
+        return snapshot;
+      }
       // The separate authored 10.2 diagnostic has no MODE/COUNT loop.
       // It is a distinct complete project available only by explicit local
       // activity opt-in, never a fallback from the normal retry source.
