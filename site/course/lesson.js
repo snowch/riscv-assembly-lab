@@ -1,3 +1,6 @@
+import { mountPerformanceReference } from "./performance-reference.js";
+import { mountPositiveWalk } from "./sv39-positive-reference.js";
+import { mountTlbReference } from "./tlb-reference.js";
 import { mountOrderingModel } from "./ordering-reference.js";
 import {typedBaremetalObservation,mountTypedBaremetal} from "./typed-baremetal-observation.js";
 import {mountPositiveXi} from "./chapter11-positive-observation.js";
@@ -45,7 +48,13 @@ renderCompletion();
 setupCourseNavigation();
 const lesson = JSON.parse(document.getElementById("lesson-data").textContent);
 if(lesson.fpConceptual)mountFloatingReference(document);
-if(lesson.id==="rvwmo-message-passing")mountOrderingModel(document.getElementById("ordering-model"));
+if(lesson.id==="rvwmo-message-passing"||lesson.id==="coherence-consistency")mountOrderingModel(document.getElementById("ordering-model"));
+if(lesson.softwareComparison&&lesson.module==="chapter-7")mountPerformanceReference();
+if(lesson.id==="sv39-page-walk")mountPositiveWalk(document.getElementById("sv39-model"),lesson.model);
+if(lesson.id==="tlb-sfence"){
+ const {createTlbTimeline}=await import("../lessons/tlb-sfence/tlb-model.js");
+ mountTlbReference(document.getElementById("tlb-model"),createTlbTimeline,lesson.model);
+}
 mountCounterWrap(document.getElementById("counter-wrap"), lesson.id);
 mountNumberScratch(document.getElementById("number-scratch"), lesson.numberReadings, document.getElementById("number-scratch-practice"));
 lesson.kind ??= lesson.language === "c" ? "c" : "asm";

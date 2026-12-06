@@ -192,5 +192,30 @@ try{
  check(await execute("numerical-calibration",{draft:"fixed",editProject:p=>{p.files[0].source=p.files[0].source.replace("24,32,4","1,8,-1");return p;}}),{t1:0,t2:-1,a1:8,a2:-8});
  check(await execute("port-statistics",{draft:"reference"}),{s0:-5,s1:7,s2:5,...guards});
  check(await execute("port-statistics",{draft:"ref-empty"}),{s0:0,s1:0,s2:0,out_before:dwords([0x1122334455667788n,0,0,0,0x7766554433221100n])});
+ // Final scoped comparisons: each uses the selected current source and real RV32 instructions.
+ check(await execute("branch-prediction-model"),{"one-bit misses":6,"two-bit misses":5});
+ check(await execute("branch-prediction-model",{edit:s=>s.replace("1,1,1,0,1,1,1,0,1,1,1,0","0,0,0,0,0,0,0,0,0,0,0,0")}),{"one-bit misses":0,"two-bit misses":0});
+ check(await execute("memory-hierarchy-locality"),{"model misses":2,"model hits":3});
+ check(await execute("memory-hierarchy-locality",{edit:s=>s.replace("li t2,4","li t2,3")}),{"model misses":4,"model hits":1});
+ check(await execute("cache-mapping-lru"),{"direct misses":7,"two-way misses":5});
+ for(const [policy,fills,writes] of [[0,3,1],[1,3,2],[2,2,2]])
+   check(await execute("cache-write-policies",{edit:s=>s.replace("li s0,0","li s0,"+policy)}),{"model fills":fills,"model writes":writes});
+ for(const [order,y] of [[0,0],[1,1]])
+   check(await execute("coherence-consistency",{edit:s=>s.replace("li t0,0","li t0,"+order)}),{"first X":1,"first Y":y,"later X":1,"later Y":1});
+ check(await execute("sv39-page-walk"),{VPN2:1,VPN1:9,VPN0:52,"model address":"0x00abc567"});
+ check(await execute("sv39-page-walk",{edit:s=>s.replace("0x41234567","0x41234000")}),{"model address":"0x00abc000"});
+ for(const [invalidate,result] of [[0,"0x00000abc"],[1,"0x00000def"]])
+   check(await execute("tlb-sfence",{edit:s=>s.replace("li t0,0","li t0,"+invalidate)}),{"initial cached page":"0x00000abc","next software result":result,"backing mapping":"0x00000def"});
+ check(await execute("vector-length",{draft:"scalar"}),{"software chunk":4,remaining:7});
+ check(await execute("vector-length",{draft:"scalar",edit:s=>s.replace("li t0,11","li t0,3")}),{"software chunk":3,remaining:0});
+ check(await execute("vector-load-add-store",{draft:"scalar"}),{out:"06 00 00 00 08 00 00 00 0a 00 00 00 0c 00 00 00",guard:"78 56 34 12"});
+ check(await execute("vector-mask-strip-mining",{draft:"scalar"}),{values:"00 00 00 00 07 00 00 00 00 00 00 00 00 00 00 00 09 00 00 00",guard:"78 56 34 12"});
+ check(await execute("fp-load-store",{draft:"integer"}),{"single raw word":"0x3fc00000","double low":"0x00000000","double high":"0xc0040000",destination:"00 00 c0 3f 00 00 00 00 00 00 04 c0",guard:"78 56 34 12"});
+ for(const [numerator,quotient,remainder,rounded] of [[7,3,1,4],[5,2,1,2],[8,4,0,4]])
+   check(await execute("fp-arithmetic-rounding",{draft:"integer",edit:s=>s.replace("li t0,7","li t0,"+numerator)}),{quotient,remainder,"rounded integer":rounded});
+ check(await execute("hard-float-call",{draft:"integer"}),{"preserved integer":77,"integer result":20});
+ check(await execute("timer-context-switch"),{"restored first":17,"restored second":29,"other first":99,"other second":101});
+ check(await execute("guard-page-fault"),{"last element value":5});
+ check(await execute("performance-explanation"),{t1:0,t2:10,t3:5,t4:0});
  console.log("Independent RV32 CPU report cases passed; no physical board or USB operation claimed.");
 }finally{await rm(temp,{recursive:true,force:true});}

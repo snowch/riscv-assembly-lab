@@ -380,6 +380,9 @@ for(const id of viIds){
 }
 // VII uses the independently approved pipeline/cache references. The actual
 // executable activities share the existing complete-source workbench.
+const comparisonDir=new URL("../content/pico2/comparisons/",import.meta.url);
+const comparisonManifest=JSON.parse(await readFile(new URL("manifest.json",comparisonDir),"utf8"));
+const comparisonSource=id=>readFile(new URL(id+".s",comparisonDir),"utf8");
 const chapterSeven=[];
 const performanceSource=new URL("../content/chapter-7/",import.meta.url);
 for(const [id,start] of [
@@ -592,6 +595,16 @@ for(const [index,[id,mode]] of fpModes.entries()){
     lesson.explanation=[...lesson.before,...(lesson.explanation??[])];
    }
   }
+  if(comparisonManifest[id]&&mode){
+   const starter=await comparisonSource(id),info=comparisonManifest[id];
+   lesson.chapterDrafts.integer={title:"Optional integer comparison (Pico 2)",starter,task:info.scope,startAtBranch:false};
+   lesson.integerComparisonRegisters=info.outputs.map(o=>o.register);
+   lesson.integerComparisonReadings=info.outputs;
+   if(lesson.projectReference){
+    const original=lesson.projectDrafts.explore;
+    lesson.projectDrafts.integer={...original,entry:"lesson.s",files:[{name:"lesson.s",source:starter},original.files.find(f=>f.name.endsWith(".ld"))],boundaries:[],debugLabels:[],results:lesson.integerComparisonRegisters};
+   }
+  }
   chapterEight.push(lesson);
   await mkdir(dir,{recursive:true});
 }
@@ -644,6 +657,7 @@ for(const [index,id] of externalIXIds.entries()){
   lesson.experiment.hint="Use the named advance breakpoint. The separate preservation activity demonstrates actual architectural group contents through a real store after restoring full vl; no direct vector register API is claimed.";
  }
  if(id==="scalar-vector-add")lesson.externalReferenceAttempt="reference";
+ if(comparisonManifest[id])lesson.externalDrafts.scalar={title:"Optional scalar comparison (Pico 2)",source:await comparisonSource(id),task:comparisonManifest[id].scope};
  chapterNine.push(lesson);
  await mkdir(dir,{recursive:true});
 }
@@ -1087,7 +1101,19 @@ const helloCommonPage = helloTemplate
 await writeFile(new URL("lessons/hello-world/index.html", root),
   helloCommonPage.replace("<!-- course-navigation -->", courseNavigation.navigation(openingLesson.id))
     .replace("<!-- lesson-navigation -->", adjacent(openingLesson.id)));
+async function softwareComparison(lesson){
+ const info=comparisonManifest[lesson.id];
+ if(!info)return null;
+ const starter=await comparisonSource(lesson.id);
+ const regs=info.outputs.map(o=>o.register);
+ return {...lesson,kind:"program",language:"asm",starter,observe:regs,result:regs.at(-1),referenceShell:"result",referenceComposition:true,chapterResultLabel:"inspect_result",numberReadings:"arithmetic",ui:{stack:false,signed:true,hex:true},data:[],references:["integer","rv64"],softwareComparison:true};
+}
+function softwareComparisonMarkup(lesson){
+ if(!lesson)return "";
+ return `<section class="next-step"><div><h2>Optional: execute the software model</h2><p>${escape(comparisonManifest[lesson.id].scope)} Run to result and read ${escape(comparisonManifest[lesson.id].outputs.map(o=>o.register+" ("+o.label+")").join(", "))}. Build for Pico 2 to see the same selected readings over USB serial. These are software results, not hardware measurements.</p></div></section>${workbenchMarkup(lesson,{identity:toolCopy.identity,feedback:toolCopy.lessonFeedback})}${programResourcesMarkup(lesson)}<details id="lesson-references" class="explanation resource-row"><summary>Program references</summary><ul>${sourceReferences(lesson)}</ul></details></section>`;
+}
 for(const lesson of chapterSeven){
+ const optional=lesson.kind!=="program"?await softwareComparison(lesson):null;
  const program=lesson.kind==="program", pipeline=lesson.model.type==="pipeline";
  const actual=program?workbenchMarkup(lesson,{
   identity:toolCopy.identity,feedback:toolCopy.lessonFeedback,
@@ -1121,18 +1147,19 @@ for(const lesson of chapterSeven){
   ${lesson.experiment.selfCheck?`<section id="performance-self-check" aria-labelledby="performance-self-check-heading"><h3 id="performance-self-check-heading">Check your work</h3><ol>${lesson.experiment.selfCheck.map(criterion=>`<li>${escape(criterion)}</li>`).join("")}</ol></section>`:""}${lesson.model.caseColumns&&lesson.model.cases?`<div class="performance-case-region" role="region" aria-label="Conceptual and actual comparison cases" tabindex="0">${caseTable(lesson.model.caseColumns,lesson.model.cases.map(row=>row.map(v=>Array.isArray(v)?v.join(", "):String(v))),"Conceptual / actual comparison as labelled")}</div>`:""}
   ${lesson.actualExecution?.caseColumns?`<div class="performance-case-region" role="region" aria-label="Expected actual register readings" tabindex="0">${caseTable(lesson.actualExecution.caseColumns,lesson.actualExecution.cases,"Expected actual register readings")}</div>`:""}
   ${Object.keys(lesson.chapterDrafts??{}).length?numberPracticeMarkup(lesson):""}
-  ${program?'<a href="#workbench">Return to the actual program</a>':""}</div></section>${sourceResources}
+  ${program?'<a href="#workbench">Return to the actual program</a>':""}</div></section>${sourceResources}${softwareComparisonMarkup(optional)}
   <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${adjacent(lesson.id)}</main></div>`;
  const dir=new URL(`lessons/${lesson.id}/`,root);
  await mkdir(dir,{recursive:true});
  await writeFile(new URL("index.html",dir),document(courseNavigation.label(lesson.id),body,{
-  composition:true,script:program?"../../course/pipeline-reference-page.js":"../../course/cache-reference-page.js",
-  styles:["../../course/performance-reference.css",...(program?["../../course/number-readings.css","../../course/reference-workbench.css"]:[])],
-  data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`
+  composition:true,script:program?"../../course/pipeline-reference-page.js":optional?"../../course/lesson.js":"../../course/cache-reference-page.js",
+  styles:["../../course/performance-reference.css",...(program||optional?["../../course/number-readings.css","../../course/reference-workbench.css"]:[])],
+  data:`<script type="application/json" id="lesson-data">${JSON.stringify(optional??lesson).replaceAll("<","\\u003c")}</script>`
  }));
  if(program)await writeFile(new URL("lesson.s",dir),lesson.starter);
 }
 for(const lesson of localOrdering){
+ const optional=await softwareComparison(lesson);
  const context=lesson.id==="rvwmo-message-passing"
   ?"Conceptual model, not a CPU run. H0 writes data then flag. H1 reads data only if flag=1."
   :"Conceptual model, not a CPU run. Coherence orders each address, not all addresses.";
@@ -1148,13 +1175,13 @@ for(const lesson of localOrdering){
   <div class="intro"><h1>${escape(courseNavigation.label(lesson.id))}</h1></div>
   <p class="ordering-limit">${escape(context)}</p>
   ${orderingMarkup(lesson)}
-  ${activity}
+  ${activity}${softwareComparisonMarkup(optional)}
   <details class="explanation"><summary>Change it and compare</summary><p>${inline(lesson.experiment.task)}</p><p>${inline(lesson.experiment.hint)}</p><ul>${lesson.referenceVersions.map(ref=>`<li><a href="${escape(ref.url)}">${escape(ref.title)}</a></li>`).join("")}</ul></details>
   <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>
   ${adjacent(lesson.id)}</main></div>`;
  await writeFile(new URL("lessons/"+lesson.id+"/index.html",root),document(courseNavigation.label(lesson.id),body,{
-  composition:true,script:message?"../../course/lesson.js":"../../course/ordering-reference-page.js",styles:["../../course/performance-reference.css","../../course/ordering-reference.css",...(message?["../../course/reference-workbench.css","../../course/number-readings.css"]:[])],
-  data:`<script type="application/json" id="lesson-data">${JSON.stringify(message??lesson).replaceAll("<","\\u003c")}</script>`
+  composition:true,script:message||optional?"../../course/lesson.js":"../../course/ordering-reference-page.js",styles:["../../course/performance-reference.css","../../course/ordering-reference.css",...(message||optional?["../../course/reference-workbench.css","../../course/number-readings.css"]:[])],
+  data:`<script type="application/json" id="lesson-data">${JSON.stringify(message??optional??lesson).replaceAll("<","\\u003c")}</script>`
  }));
 }
 for(const lesson of chapterEight.filter(l=>!l.fpReference)){
@@ -1206,29 +1233,33 @@ for(const lesson of chapterNine.filter(lesson=>lesson.externalOnly)){
  await writeFile(new URL("lesson.s",dir),lesson.externalDrafts.explore.source);
 }
 for(const lesson of localTlb){
+ const optional=await softwareComparison(lesson);
  const body=`<div class="course-layout"><main id="main" class="machine-lesson tlb-lesson">${courseNavigation.navigation(lesson.id)}
  <div class="intro"><h1>${escape(courseNavigation.label(lesson.id))}</h1></div>
  <p class="tlb-context">A TLB caches page translations. Two entries for 4 KiB pages, least-recently-used (LRU). Model counters, not hardware measurements.</p>
  ${tlbMarkup(lesson)}
  <details class="explanation"><summary>What the model means</summary><p>TLB means translation lookaside buffer. This fully associative model can hold any two of its fixed translations. A hit becomes newest; a full miss replaces the oldest.</p>${paragraphs(lesson.before)}<p>${inline(lesson.experiment.task)}</p><p>${inline(lesson.experiment.hint)}</p><ul>${lesson.referenceVersions.map(ref=>`<li><a href="${escape(ref.url)}">${escape(ref.title)}</a></li>`).join("")}</ul></details>
+ ${softwareComparisonMarkup(optional)}
  <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>
  ${adjacent(lesson.id)}</main></div>`;
  await writeFile(new URL("index.html",tlbDir),document(courseNavigation.label(lesson.id),body,{
-  composition:true,script:"./model-page.js",styles:["../../course/tlb-reference.css"],
-  data:`<script type="application/json" id="lesson-data">${JSON.stringify({id:lesson.id,model:lesson.model}).replaceAll("<","\\u003c")}</script>`
+  composition:true,script:"../../course/lesson.js",styles:["../../course/tlb-reference.css","../../course/reference-workbench.css","../../course/number-readings.css"],
+  data:`<script type="application/json" id="lesson-data">${JSON.stringify(optional??lesson).replaceAll("<","\\u003c")}</script>`
  }));
 }
 for(const lesson of localSv39){
+ const optional=await softwareComparison(lesson);
  const body=`<div class="course-layout"><main id="main" class="machine-lesson tlb-lesson">${courseNavigation.navigation(lesson.id)}
  <div class="intro"><h1>${escape(courseNavigation.label(lesson.id))}</h1></div>
  <p class="tlb-context">Conceptual page table, not actual guest. Three 9-bit indices and a 12-bit byte offset.</p>
  ${positiveWalkMarkup(lesson.model)}
  <details class="explanation"><summary>What the model means</summary>${paragraphs(lesson.before)}<p>The model uses a fixed 4 KiB leaf; Sv39 also supports larger pages, not modelled here. The authored table entries contain V, and the leaf has these illustrative flags: ${escape(lesson.model.leafFlags.join(", "))}. This is not a memory-access or permission test.</p><ul>${lesson.referenceVersions.map(ref=>`<li><a href="${escape(ref.url)}">${escape(ref.title)}</a></li>`).join("")}</ul></details>
+ ${softwareComparisonMarkup(optional)}
  <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>
  ${adjacent(lesson.id)}</main></div>`;
  await writeFile(new URL("index.html",walkDir),document(courseNavigation.label(lesson.id),body,{
-  composition:true,script:"../../course/sv39-positive-page.js",styles:["../../course/tlb-reference.css","../../course/sv39-positive-reference.css"],
-  data:`<script type="application/json" id="lesson-data">${JSON.stringify({id:lesson.id,model:lesson.model}).replaceAll("<","\\u003c")}</script>`
+  composition:true,script:"../../course/lesson.js",styles:["../../course/tlb-reference.css","../../course/sv39-positive-reference.css"],
+  data:`<script type="application/json" id="lesson-data">${JSON.stringify(optional??lesson).replaceAll("<","\\u003c")}</script>`
  }));
 }
 if(hostChapter){

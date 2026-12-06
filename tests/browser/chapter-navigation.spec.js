@@ -348,7 +348,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
       await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
       await expect(page.locator(".performance-model").first()).toBeVisible();
       if(["branch-prediction-model","memory-hierarchy-locality","cache-mapping-lru","cache-write-policies"].includes(id)){
-        await expect(page.locator("#run")).toHaveCount(0);await expect(page.locator("#source")).toHaveCount(0);
+        await expect(page.locator("#run")).toBeEnabled();await expect(page.locator("#source")).not.toHaveValue("");
       }else await expect(page.locator("#source")).not.toHaveValue("");
       console.log("OFFLINE_JOURNEY",id);
     }
@@ -388,7 +388,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
       await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
       await expect(page.getByRole("navigation",{name:"Breadcrumb"})).toContainText("Chapter 10 — Harts and atomics");
       expect(await page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
-      if(i===5){await expect(page.locator("#ordering-model")).toBeVisible();await expect(page.locator("#run,#debug,#step")).toHaveCount(0);}
+      if(i===5){await expect(page.locator("#ordering-model")).toBeVisible();await expect(page.locator("#run")).toBeEnabled();}
       else if(i===4){await expect(page.locator("#ordering-model")).toBeVisible();await expect(page.locator("#run")).toBeEnabled();}
       else{await expect(page.locator("#source")).toHaveValue(/\.option norvc/);await expect(page.locator("#run")).toBeEnabled();}
       console.log("OFFLINE_JOURNEY",id);
@@ -399,7 +399,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
       await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
       await expect(page.getByRole("navigation",{name:"Breadcrumb"})).toContainText("Chapter 11 — Operating systems");
       expect(await page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
-      if([5,7].includes(i)){await expect(page.locator("#run,#debug,#step")).toHaveCount(0);}
+      if([5,7].includes(i)){await expect(page.locator("#run")).toBeEnabled();await expect(page.locator("#source")).not.toHaveValue("");}
       else{await expect(page.locator("#source")).toHaveValue(/\.option norvc/);await expect(page.locator("#run")).toBeEnabled();}
       console.log("OFFLINE_JOURNEY",id);
     }

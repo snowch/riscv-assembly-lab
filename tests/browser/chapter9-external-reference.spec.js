@@ -96,7 +96,7 @@ test("coherent external routes retain explicit commands and complete independent
    await expect(page.locator(".external-record")).toContainText("8000 0000 0000 0001");
   }
   if(name==="vector-mask-strip-mining"){
-   await expect(id(page,"external-draft").locator("option")).toHaveCount(3);
+   expect(await id(page,"external-draft").locator("option").evaluateAll(options=>options.map(o=>o.value))).toEqual(["explore","exercise","preservation","scalar"]);
    expect(original).toContain("advance:");
    await expect(id(page,"external-debug-command")).toContainText("break advance");
    await id(page,"external-draft").selectOption("exercise");

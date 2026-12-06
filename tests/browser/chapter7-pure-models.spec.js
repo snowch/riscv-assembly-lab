@@ -20,12 +20,15 @@ async function open(page,info,route){
   await page.goto("/lessons/"+route+"/");
   if(process.env.CHAPTER7_PURE_THEME) await setTheme(page,process.env.CHAPTER7_PURE_THEME);
   await expect(page.getByRole("heading",{name:"Conceptual model — not measured CPU timing",exact:true})).toBeVisible();
-  await expect(page.locator("#workbench, #source, #run, #debug, #state-badge, #performance-trace")).toHaveCount(0);
+  await expect(page.locator("#source")).toHaveCount(1);
+  await expect(page.locator("#run")).toBeEnabled();
+  await expect(page.locator("#state-badge")).toHaveText("Ready");
+  await expect(page.locator("#performance-trace")).toHaveCount(0);
   expect(await page.locator("#lesson-data").evaluate(el=>JSON.parse(el.textContent).id)).toBe(route);
-  expect(await page.locator("#lesson-data").evaluate(el=>JSON.parse(el.textContent).kind)).toBe("conceptual-model");
+  expect(await page.locator("#lesson-data").evaluate(el=>JSON.parse(el.textContent).softwareComparison)).toBe(true);
   await expect(previous(page)).toBeDisabled();
   await expect(next(page)).toBeEnabled();
-  await expect(field(page,"runner-summary")).toHaveText("Stopped");
+  await expect(field(page,"state-badge")).toHaveText("Ready");
 }
 async function press(button){
   await expect(button).toBeEnabled();
@@ -73,7 +76,7 @@ async function completion(page){
   await page.reload();
   await expect(field(page,"lesson-complete")).toBeChecked();
   await expect(previous(page)).toBeDisabled();
-  await expect(field(page,"runner-summary")).toHaveText("Stopped");
+  await expect(field(page,"state-badge")).toHaveText("Ready");
   await field(page,"lesson-complete").uncheck();
 }
 test.afterEach(async({page})=>{
