@@ -39,7 +39,7 @@ export function programTransferMarkup(lesson, previous, navigation, adjacent) {
     <details class="transfer-optional"><summary>Optional — build and inspect the xv6 executable outside the browser</summary>
       <p>The reference bundle contains the same complete source, the lab linker script, and toolchain provenance. It uses xv6’s system calls (exit=2), so a Linux user-mode emulator cannot execute this ELF with the correct ABI.</p>
       <p><a href="./xv6-reference.zip" download>Download the reference source bundle (.zip)</a></p>
-      <p>These native commands assemble and link the source, then display the generated machine instructions and ELF headers.</p>
+      <p>These optional host commands use the GNU RISC-V tools. as (assembler) translates sum.s into sum.o; ld (linker) uses user.ld (-T) to create sum.elf. -march selects the instruction set, -mabi the register conventions, and -o names the output file. objdump -d disassembles the executable; readelf -h -l shows its header and load segments.</p>
       <pre><code>riscv64-linux-gnu-as -march=rv64gc -mabi=lp64d -mno-relax sum.s -o sum.o
 riscv64-linux-gnu-ld --no-relax --require-defined=_start -T user.ld sum.o -o sum.elf
 riscv64-linux-gnu-objdump -d sum.elf

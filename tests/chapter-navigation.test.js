@@ -182,3 +182,35 @@ test("retired mapped routes are not active pages, aliases or links; technical co
  assert.doesNotMatch(guard,/data-chapter-draft="guard"|Inaccessible guest guard experiment/);
  assert.match(guard,/In Chapter XI, lesson 11.7/);
 });
+
+test("each canonical lesson has reviewed preparation, earlier prerequisites and a reasoning check", async () => {
+  const catalogue = JSON.parse(await read("course/catalog.json"));
+  const review = JSON.parse(await read("../content/learning-design.json"));
+  const positions = new Map(catalogue.map((lesson, index) => [lesson.id, index]));
+  assert.deepEqual(Object.keys(review), catalogue.map(lesson => lesson.id));
+  const board = JSON.parse(await read("pico2/lesson-coverage.json"));
+  for (const lesson of catalogue) {
+    const entry = review[lesson.id];
+    const html = await read(`lessons/${lesson.id}/index.html`);
+    const inline = value => escape(value).replace(/`([^`]+)`/g, "<code>$1</code>");
+    assert.ok(entry.check.trim(), lesson.id);
+    assert.ok(entry.prerequisites.every(id => positions.has(id) && positions.get(id) < positions.get(lesson.id)), lesson.id);
+    if (lesson.id === "hello-world") {
+      assert.ok(html.includes(inline(entry.check)), lesson.id);
+    } else {
+      const check = html.indexOf('class="learning-check"');
+      assert.ok(check > 0 && check < html.indexOf('id="lesson-complete"'), lesson.id);
+      assert.ok(html.includes(inline(entry.check)), lesson.id);
+      if (entry.prepare) {
+        const prep = html.indexOf('class="learning-preparation"');
+        const firstAction = html.indexOf('class="reference-first-action"');
+        assert.ok(prep > 0 && prep < check, lesson.id);
+        if (firstAction !== -1) assert.ok(prep < firstAction, lesson.id);
+        assert.ok(html.includes(inline(entry.prepare)), lesson.id);
+      }
+    }
+    const target = board.find(row => row.id === lesson.id);
+    assert.ok(target?.observation, lesson.id);
+    if (target.buildLocation === "playground") assert.ok(html.includes('id="open-lesson-playground"'), lesson.id);
+  }
+});

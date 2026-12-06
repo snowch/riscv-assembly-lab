@@ -99,3 +99,14 @@ body.reference-composition .unified-workbench { margin-top: 0; }
 
 .lesson-resources .opening-extra { max-width: none; }
 .opening-extra .explanation-body { min-width: 0; }
+
+/* One independent question at the point where progress can be recorded. */
+.learning-preparation { max-width: 78ch; margin-block: 8px; }
+.learning-check {
+  max-width: 78ch;
+  margin-block: 1.2rem;
+}
+.learning-check p { margin: 0; }
+.learning-check .learning-refresher { margin-top: .4rem; font-size: .85rem; color: var(--muted); }
+.project-active .learning-preparation { max-width: 78ch; margin-block: 8px; }
+.learning-check { display: none; }

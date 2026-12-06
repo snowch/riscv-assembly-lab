@@ -1,3 +1,4 @@
+import { applyLearningDesign } from "./learning-design-markup.js";
 import {loadFinalTransfers,recordTransferMarkup,finalGuideMarkup,finalGuideContents} from "./final-transfer-markup.js";
 import {portContractMarkup,portPracticeMarkup} from "../site/course/port-statistics-observation.js";
 import {writePortScopeData} from "./chapter14-port-scope-data.js";
@@ -771,6 +772,21 @@ for(const [key,unit] of xivUnits){
 const hostChapter=await loadChapter13HostContent();
 for(const unit of hostChapter.units)await mkdir(new URL("lessons/"+unit.id+"/",root),{recursive:true});
 const courseNavigation = createCourseNavigation(openingSequence, chapterTwo, chapterThree, chapterFour, chapterFive, chapterSix, chapterSeven, chapterTwelve, chapterEight, chapterNine, [...localChapterTen,...localOrdering], [...localAscii,...localSv39,...localTlb],hostChapter.units.map(l=>({...l,title:l.unit+" — "+l.title})),chapterFourteen);
+const learningDesign = JSON.parse(await readFile(new URL("../content/learning-design.json", import.meta.url), "utf8"));
+const lessonPositions = new Map(courseNavigation.catalogue.map((lesson, index) => [lesson.id, index]));
+const lessonReviewByTitle = new Map(courseNavigation.catalogue.map(lesson => {
+  const review = learningDesign[lesson.id];
+  if (!review || typeof review.prepare !== "string" || !review.check?.trim() || !Array.isArray(review.prerequisites))
+    throw new Error("Missing learning-design review for " + lesson.id);
+  for (const prerequisite of review.prerequisites) {
+    if (!lessonPositions.has(prerequisite) || lessonPositions.get(prerequisite) >= lessonPositions.get(lesson.id))
+      throw new Error("Prerequisite must be an earlier lesson: " + lesson.id + " / " + prerequisite);
+  }
+  const prerequisiteLinks = review.prerequisites.map(id => courseNavigation.catalogue[lessonPositions.get(id)]);
+  return [courseNavigation.label(lesson.id), { ...review, prerequisiteLinks }];
+}));
+if (Object.keys(learningDesign).length !== courseNavigation.catalogue.length)
+  throw new Error("Unexpected learning-design review entries");
 const picoCompanions = await loadPicoCompanions(courseNavigation.catalogue);
 const picoCoverage = await loadPicoCoverage(courseNavigation.catalogue, picoCompanions);
 // A lesson may have no workbench (model, external tool, or transfer), so
@@ -848,6 +864,7 @@ function document(
     composition = false, asciiComposition=false,
   } = {},
 ) {
+  body = applyLearningDesign(body, lessonReviewByTitle.get(title), inline);
   return `<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#087e72"><meta name="description" content="Learn RISC-V by writing and running real assembly and C in your browser."><title>${escape(title)} · RISC-V Assembly Lab</title><link rel="icon" href="${prefix}icon.svg" type="image/svg+xml"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}course/course.css"><link rel="stylesheet" href="${prefix}course/debugger.css"><link rel="stylesheet" href="${prefix}course/workbench.css">${styles.filter(path=>!path.endsWith("/reference-workbench.css")).map((path) => `<link rel="stylesheet" href="${escape(path)}">`).join("")}<link rel="stylesheet" href="${prefix}playground/playground.css"><link rel="stylesheet" href="${prefix}course/unified-workspace.css">${styles.filter(path=>path.endsWith("/reference-workbench.css")).map(path=>`<link rel="stylesheet" href="${escape(path)}">`).join("")}<link rel="stylesheet" href="${prefix}course/calculator.css"><link rel="stylesheet" href="${prefix}course/instruction-reference.css"><link rel="stylesheet" href="${prefix}course-style.css"><link rel="stylesheet" href="${prefix}course/navigation.css"><link rel="stylesheet" href="${prefix}app-status.css"><link rel="stylesheet" href="${prefix}runtime-recovery.css">${composition?`<link rel="stylesheet" href="${prefix}course/reference-composition.css">`:""}<script type="module" src="${prefix}runner-controls.mjs"></script><script type="module" src="${prefix}course/instruction-reference.js"></script><script type="module" src="${prefix}course/calculator.js"></script><script type="module" src="${script}"></script></head><body class="course-page${composition?" reference-composition":""}${asciiComposition?" ascii-reference":""}">${header(prefix)}${body}${footer(prefix)}${data}</body></html>\n`
     .split("\n")
     .map((line) => line.trimEnd())
@@ -944,7 +961,7 @@ for (const lesson of [...openingSequence.slice(1, -1), ...chapterTwo, ...chapter
   const notation = lesson.id === "read-bits";
   const signedReference = lesson.id === "one-pattern-two-readings";
   const numberModel = notation || signedReference;
-  const compactIntro = lesson.typedPortReference?portContractMarkup(lesson):lesson.statsReference?statsContractMarkup(lesson):lesson.assessmentWorksheet?worksheetContractMarkup(lesson):composition && !xiProgram(lesson) && !lesson.projectDrafts?.explore?.buildOptions ? `<section class="reference-introduction${numberModel?' reference-introduction-model':''}" aria-label="Before you run"><div class="reference-introduction-copy">${notation?paragraphs(lesson.before)+'<p class="reference-worked-notation"><code>0010 1010 = 0x2A = 42</code></p>':signedReference?'<p>Same bits, two readings: the leftmost weight is +128 unsigned or −128 signed. To negate +5, flip the eight bits and add one.</p>':addReference?'<p>ADD reads t0 and t1, adds their values and writes the result to t2. The destination comes first.</p>':machine||instructionLesson?paragraphs(lesson.before):lesson.encodingMode?paragraphs([lesson.summary]):lesson.arithmeticMode?paragraphs(lesson.before):paragraphs([lesson.summary])}</div>${numberModel?scratchMarkup(lesson):""}</section>` : "";
+  const compactIntro = lesson.typedPortReference?portContractMarkup(lesson):lesson.statsReference?statsContractMarkup(lesson):lesson.assessmentWorksheet?worksheetContractMarkup(lesson):composition && !xiProgram(lesson) && !lesson.projectDrafts?.explore?.buildOptions ? `<section class="reference-introduction${numberModel?' reference-introduction-model':''}" aria-label="Before you run"><div class="reference-introduction-copy">${notation?paragraphs(lesson.before)+'<p class="reference-worked-notation"><code>0010 1010 = 0x2A = 42</code></p>':signedReference?'<p>Same bits, two readings: the leftmost weight is +128 unsigned or −128 signed. To negate +5, NOT flips the bits; ADDI adds one.</p>':addReference?'<p>ADD reads t0 and t1, adds their values and writes the result to t2. The destination comes first.</p>':machine||instructionLesson?paragraphs(lesson.before):lesson.encodingMode?paragraphs([lesson.summary]):lesson.arithmeticMode?paragraphs(lesson.before):paragraphs([lesson.summary])}</div>${numberModel?scratchMarkup(lesson):""}</section>` : "";
   const compactTask = lesson.statsReference?lesson.firstRun:xiProgram(lesson)?lesson.firstRun:lesson.fpReference?lesson.firstRun:lesson.baremetalReference||lesson.projectDrafts?.explore?.buildOptions?lesson.firstRun:lesson.encodingMode?`Choose Start debugging (${lesson.chapterStartBreakpoint.label}). Read the linked word; select a field under Detailed actual observations. Predict, then Step instruction and compare the actual result.`:lesson.arithmeticMode==="digit-counter"?"Write the calculation between entry and exit. Initialize every algorithm register; untouched t2 is incoming state, not the answer. Choose Run to result and compare actual t0 and t2.":lesson.arithmeticMode?lesson.firstRun:notation?lesson.firstRun:signedReference?"Choose Start stepping, then Step instruction three times. Compare the signed and full hex readings.":addReference?"Choose Start debugging (Before ADD). Predict t2, then Step instruction once and compare the actual sum.":machine||instructionLesson?lesson.firstRun:focus?"Choose Start stepping, then Step instruction. Compare t0 and t2 with the source expanded or folded.":programStructure?"Choose Start debugging to pause before write. Step instruction to observe the actual output and a0. Continue to the exit call.":"Write a complete assembly program: set t0=7, t1=5, t3=9; add them into t2. Label the next instruction inspect_result, then exit. Predict the sum and choose Run to result.";
   lesson.ui = {
     stack: true,
@@ -1113,6 +1130,7 @@ const helloWorkbench = workbenchMarkup(helloContext, { identity:toolCopy.identit
 const helloCommonPage = helloTemplate
   .replaceAll(escape(openingLesson.title), escape(courseNavigation.label(openingLesson.id)))
   .replace('<!-- hello-workbench -->', helloWorkbench)
+  .replace('<!-- learning-check -->', inline(learningDesign['hello-world'].check))
   .replace('<!-- opening-pico -->', helloPico.resources)
   .replace('<!-- hello-resources -->', programResourcesMarkup(helloContext))
   .replace('<!-- hello-help-summary -->', resourceSummary("Browser build, limits and debugging tools","guide"))

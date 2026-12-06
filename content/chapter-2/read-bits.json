@@ -19,7 +19,7 @@
   "numberReadings": "notation",
   "foldSource": true,
   "before": [
-    "Each bit is 0 or 1. Add the weights of the 1 bits to read a number. Four bits make one hexadecimal digit: 0010 is 2 and 1010 is A."
+    "Add the weights of the 1 bits. Four bits give one hex digit (0–9, A–F). A literal starts with 0x for hexadecimal or 0b for binary."
   ],
   "firstRun": "Choose Run to result to see t0 and t2 before exit. Compare the 64-bit hex and decimal readings.",
   "firstObservation": "The model uses 8 bits; browser registers hold 64 and Pico registers 32. Continue finishes the browser run; its Output is empty. Pico reports the selected final registers.",
