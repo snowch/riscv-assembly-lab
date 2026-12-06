@@ -121,12 +121,9 @@ test("every visible lesson label has its canonical number exactly once",async()=
   assert.ok(hello.includes("Pico 2 does not run xv6"));
   assert.ok(hello.includes("supplied board support code"));
   assert.ok(hello.includes("writes to USB serial and repeats the program"));
-  assert.ok(hello.includes("Follow either labelled path from the same source to its output."));
-  assert.ok(hello.includes("Browser: executable"));
-  assert.ok(hello.includes("Pico 2: UF2 firmware"));
-  assert.ok(hello.includes("Browser: emulated RISC-V, xv6"));
-  assert.ok(hello.includes("Pico 2: physical RISC-V, board support"));
-  assert.ok(hello.includes("Pico 2: USB serial"));
+  assert.ok(hello.includes("Both builds turn the same editable assembly into machine instructions"));
+  for(const label of ["Emulated RISC-V","Executable for xv6","Output panel","Physical RISC-V","UF2 firmware","USB serial"])
+    assert.ok(hello.includes(label),label);
   const coverage=JSON.parse(await read("pico2/lesson-coverage.json"));
   for(const row of coverage){
     const page=await read("lessons/"+row.id+"/index.html");
@@ -134,6 +131,7 @@ test("every visible lesson label has its canonical number exactly once",async()=
     if(row.mode==="browser-build"){
       const buildPage=row.standalone?await read("playground/index.html"):page;
       if(row.hostProject){assert.ok(buildPage.includes("No browser Run."),row.id);assert.ok(buildPage.includes("Build the current main.c and any lab.S"),row.id);}
+      else if(["hello-world","meet-the-machine","source-to-machine"].includes(row.id))assert.ok(buildPage.includes("Build the same editor code for the board.")&&buildPage.includes("No board is needed to finish this lesson."),row.id);
       else assert.ok(buildPage.includes("Build for Pico 2 makes separate RV32 firmware from the same source."),row.id);
       if(row.external)assert.ok(buildPage.includes("Run and inspect externally using Linux tools."),row.id);
     }

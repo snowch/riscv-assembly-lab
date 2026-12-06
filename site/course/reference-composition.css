@@ -96,3 +96,10 @@ body.reference-composition .unified-workbench { margin-top: 0; }
 @media(max-width:400px) {
   body.reference-composition main .intro h1 { font-size: 23px; }
 }
+
+/* Opening practice remains first. Optional board builds and related details
+   follow the browser learning path, using the original single editor. */
+.opening-pico { max-width: 78ch; margin-block: 1.4rem; }
+.opening-pico h2 { margin-block: 0 .35rem; }
+.opening-pico > p { margin-block: .35rem .65rem; }
+.opening-extra { max-width: 78ch; }

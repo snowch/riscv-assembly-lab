@@ -83,7 +83,7 @@ test("the course starts with a complete xv6 program and checks actual finished o
   await expect(page.locator('[data-completion="hello-world"]')).toBeVisible();
 });
 
-test("opening diagram keeps arrows between labelled stages at review widths", async ({ page }, info) => {
+test("opening target comparison keeps both paths readable at review widths", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop", "This test sets all review viewport widths.");
   await page.goto("/lessons/hello-world/");
   await expect(page.locator("#run")).toBeEnabled();
@@ -99,31 +99,17 @@ test("opening diagram keeps arrows between labelled stages at review widths", as
     for (const theme of ["light", "dark"]) {
       await setTheme(page, theme);
       const geometry = await page.locator(".execution-path").evaluate((figure) => {
-        const items = [...figure.querySelectorAll("li")];
-        const compact = matchMedia("(max-width: 60rem)").matches;
+        const table=figure.querySelector("table");
+        const box=table.getBoundingClientRect();
         return {
           fitsPage: document.documentElement.scrollWidth <= innerWidth,
-          fitsArrows: items.slice(0, -1).every((item, index) => {
-            const arrow = item.querySelector("svg").getBoundingClientRect();
-            const before = item.getBoundingClientRect();
-            const after = items[index + 1].getBoundingClientRect();
-            return compact
-              ? arrow.top >= before.bottom - 1 && arrow.bottom <= after.top + 1
-              : arrow.left >= before.right - 1 && arrow.right <= after.left + 1;
+          fitsCells: [...table.querySelectorAll("td,th")].every(cell=>{
+            const r=cell.getBoundingClientRect();return r.left>=box.left-1&&r.right<=box.right+1&&cell.scrollWidth<=cell.clientWidth+1;
           }),
-          fitsLabels: items.every((item) => {
-            const box = item.getBoundingClientRect();
-            return [...item.querySelectorAll("span:not(.execution-write)")].every((label) => {
-              const content = document.createRange();
-              content.selectNodeContents(label);
-              const bounds = content.getBoundingClientRect();
-              return bounds.left >= box.left && bounds.right <= box.right &&
-                bounds.top >= box.top && bounds.bottom <= box.bottom;
-            });
-          }),
+          rows: table.tBodies[0].rows.length,
         };
       });
-      expect(geometry).toEqual({ fitsPage: true, fitsArrows: true, fitsLabels: true });
+      expect(geometry).toEqual({fitsPage:true,fitsCells:true,rows:2});
       await page.screenshot({
         path: `.artifacts/opening-${width}-${theme}.png`,
         fullPage: true,

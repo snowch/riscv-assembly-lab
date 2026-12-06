@@ -360,3 +360,31 @@ test("native floating and vector drafts stay available; optional integer and sca
     await expect(page.locator("#pico-companion-download")).toBeVisible({timeout:35000});
   }
 });
+
+test("opening Pico appendix shows exact lesson support and preserves the current draft",async({page})=>{
+  test.setTimeout(120000);
+  const {picoTargetSupport}=await import("../../site/pico2/shared-source.js");
+  const contracts=JSON.parse(await readFile(new URL("../../content/pico2/companions.json",import.meta.url),"utf8"));
+  for(const id of ["hello-world","meet-the-machine","source-to-machine"]){
+    await page.goto("/lessons/"+id+"/");
+    await expect(page.locator("#pico-companion-build")).toBeEnabled();
+    const edited=await page.locator("#source").inputValue()+"\n# Appendix review draft\n";
+    await fillSource(page,edited);
+    await expect(page.locator("#source")).toHaveValue(edited);
+    await expect(page.locator("#pico-support-code")).toHaveCount(0);
+    await page.locator(".opening-pico").getByRole("link",{name:"Technical appendix: How code runs on Pico 2"}).click();
+    await expect(page).toHaveURL(new RegExp("/pico2/how-code-runs.html#"+id+"$"));
+    const section=page.locator("#"+id), disclosure=section.locator("details");
+    await expect(disclosure).not.toHaveAttribute("open","");
+    await disclosure.locator("summary").click();
+    const {prefix,suffix}=picoTargetSupport(contracts[id].outputs,contracts[id].memory);
+    await expect(section.locator("pre code")).toHaveJSProperty("textContent",prefix+"\n# The current editor source is inserted here, unchanged.\n"+suffix+"\n");
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    await disclosure.locator("summary").click();
+    await section.getByRole("link",{name:"Return to lesson"}).click();
+    await expect(page.locator("#source")).toHaveValue(edited);
+    await page.locator("#pico-companion-build").click();
+    await expect(page.locator("#pico-companion-download")).toBeVisible({timeout:35000});
+    await expect(page.locator("#pico-companion-status")).toContainText("UF2 ready. After loading it on Pico 2");
+  }
+});

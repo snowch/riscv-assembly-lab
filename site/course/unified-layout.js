@@ -125,7 +125,7 @@ export function createUnifiedDock(root, { program, inspector, copy }) {
       const next = document.createElement("p");
       next.id = "hello-next-edit";
       next.hidden = true;
-      next.textContent = "Change the message on the .ascii line to Hello, assembly! (keep the quotes and \\n), then run again.";
+      next.textContent = "Change the message on the .ascii line to Hello, assembly! (keep the quotes and \\n). Predict the output, then run again.";
       const serial = $("serial-log");
       result.append(heading, output, check, next, diagnostics, serial);
       workspace.append(result);

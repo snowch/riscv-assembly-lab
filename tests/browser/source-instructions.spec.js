@@ -38,7 +38,7 @@ test("source-to-machine follows real mapped instructions, exports and rebuilds",
   test.setTimeout(120000);
   await page.goto("/lessons/meet-the-machine/");
   await expect(page.locator("#machine-memory").locator("..")).toContainText("two names for the same instruction here");
-  await expect(page.getByText("If you have edited the program before", { exact: false })).toBeVisible();
+  await expect(page.locator("#restore")).toBeVisible();
   await page.getByRole("link", { name: /From assembly source to machine instructions/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("1.3 — From assembly source to machine instructions");
   await expect(page.locator("#source")).toHaveValue(starter);
@@ -81,6 +81,8 @@ test("source-to-machine follows real mapped instructions, exports and rebuilds",
   expect(await readFile(await (await sourceDownload).path(),"utf8")).toBe(starter);
 
   if (info.project.name === "desktop") {
+    await expect(page.locator(".opening-extra")).not.toHaveAttribute("open","");
+    await page.locator(".opening-extra > summary").click();
     for (const width of [360,768,1024,1440]) {
       await page.setViewportSize({width,height:1000});
       for (const theme of ["light","dark"]) {
