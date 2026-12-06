@@ -20,7 +20,7 @@ export async function buildProgram(
       new TextEncoder().encode(assets.script).length > MAX_SOURCE_BYTES))
     throw new Error("Supply a complete lab.ld of at most 64 KiB.");
   const assemblerArgs = [
-    pico2 ? "-march=rv32imac" : explicitBareMetal ? "-march=rv64ima_zicsr_zifencei" : "-march=rv64gc",
+    pico2 ? (assets.hostProfile?"-march=rv32imac_zicsr_zifencei":"-march=rv32imac") : explicitBareMetal ? "-march=rv64ima_zicsr_zifencei" : "-march=rv64gc",
     pico2 ? "-mabi=ilp32" : explicitBareMetal ? "-mabi=lp64" : "-mabi=lp64d",
     pico2 && assets.assemblerRelax ? "-mrelax" : "-mno-relax", ...(assets.debug ? ["-g"] : []), filename, "-o", "hello.o",
   ];
@@ -74,7 +74,7 @@ export async function buildProgram(
   for (const [name, bytes] of objects) linker.FS.writeFile(name, bytes);
   const linkerArgs = [
     ...(pico2
-      ? ["-melf32lriscv", "--gc-sections", "-z", "max-page-size=4096", "--no-warn-rwx-segments", "--require-defined=main", ...(assets.linkerRelax === false ? ["--no-relax"] : [])]
+      ? ["-melf32lriscv", "--gc-sections", "-z", "max-page-size=4096", "--no-warn-rwx-segments", "--require-defined=main", ...(assets.wrapSymbols??[]).map(s=>{if(!/^[A-Za-z_][A-Za-z0-9_]*$/.test(s))throw new Error("Invalid pinned SDK wrapper symbol");return "--wrap="+s;}), ...(assets.linkerRelax === false ? ["--no-relax"] : [])]
       : ["--no-relax", "--require-defined=_start"]),
     "-T", linkerFilename, "hello.o", ...objects.map(([name]) => name), "-o", "hello.elf",
   ];

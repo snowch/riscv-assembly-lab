@@ -823,9 +823,16 @@
     "module": "chapter-6",
     "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
     "unit": "6.6",
-    "mode": "target-limited",
-    "next": "The learner edits an xv6 linker script. The Pico SDK linker script must preserve flash boot metadata, startup and RAM ranges; needs a separate explicit board placement workflow.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report",
+      "memory-report"
+    ],
+    "drafts": [
+      "explore"
+    ],
+    "observation": "USB serial: t0, t1, s1; hex bytes at value (8 bytes), buffer (16 bytes)",
+    "next": "Starter only: change value in start.s within signed32 range. The same symbolic la resolves actual Pico RAM addresses, with paired word copies of the eight-byte slot. Inspect board ELF32 and the pinned SDK linker script; compare addresses and buffer bytes with USB report. Edited layout.ld and the data-base exercise remain browser-only. No physical observation."
   },
   {
     "id": "mixed-project-repair",
@@ -924,7 +931,7 @@
     "moduleTitle": "Chapter 7 — Processor performance",
     "unit": "7.5",
     "mode": "target-limited",
-    "next": "Conceptual predictor states cannot be read as the board’s hardware predictor state.",
+    "next": "Conceptual predictor state is not an observed Hazard3 hardware predictor. Use 3.8 for a real functional branch comparison; no actual prediction or cycle claim.",
     "patterns": []
   },
   {
@@ -935,7 +942,7 @@
     "moduleTitle": "Chapter 7 — Processor performance",
     "unit": "7.6",
     "mode": "target-limited",
-    "next": "Use a separately qualified flash/SRAM locality experiment; do not reproduce conceptual cache counts as hardware data.",
+    "next": "Model hierarchy/locality counts are not board measurements. RP2350 flash/XIP and SRAM differ; a future physical locality measurement must be independently qualified.",
     "patterns": []
   },
   {
@@ -946,7 +953,7 @@
     "moduleTitle": "Chapter 7 — Processor performance",
     "unit": "7.7",
     "mode": "target-limited",
-    "next": "The model cache mapping and LRU policy are not assumed to match RP2350 hardware.",
+    "next": "This conceptual cache mapping and LRU policy is not an observed RP2350 cache implementation. No direct same-mechanism Pico run.",
     "patterns": []
   },
   {
@@ -957,7 +964,7 @@
     "moduleTitle": "Chapter 7 — Processor performance",
     "unit": "7.8",
     "mode": "target-limited",
-    "next": "The selected model policies are conceptual; use qualified physical cache evidence only.",
+    "next": "Conceptual write policy model is not a measured RP2350 cache policy. Keep the model separate from physical cache evidence.",
     "patterns": []
   },
   {
@@ -1027,9 +1034,12 @@
     "module": "chapter-8",
     "moduleTitle": "Chapter 8 — Floating-point arithmetic",
     "unit": "8.2",
-    "mode": "target-limited",
-    "next": "This is a browser representation model, not an F/D execution program. No equivalent firmware is available.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "observation": "USB serial: t2, t3, t4",
+    "next": "Optional integer-only positive binary64 midpoint decision. LOW 0/1 and software MODE 0–4; report actual two encoding words and increment. No F/D instruction, rounding CSR or exception flag execution. Keep conceptual model for all other cases."
   },
   {
     "id": "fp-load-store",
@@ -1039,7 +1049,7 @@
     "moduleTitle": "Chapter 8 — Floating-point arithmetic",
     "unit": "8.3",
     "mode": "target-limited",
-    "next": "Pico 2 Hazard3 lacks native F/D register instructions. A software representation comparison is not yet available.",
+    "next": "Hazard3 does not implement native F/D registers/instructions. 8.1/8.2 use actual integer representation exercises; they do not replace native floating-register load/store.",
     "patterns": []
   },
   {
@@ -1050,7 +1060,7 @@
     "moduleTitle": "Chapter 8 — Floating-point arithmetic",
     "unit": "8.4",
     "mode": "target-limited",
-    "next": "The browser F/D activity uses floating-point instructions and status registers absent from Pico 2 Hazard3.",
+    "next": "Hazard3 does not implement native F/D rounding instructions or flags. The integer midpoint and fixed-point comparisons in 8.2/8.6 are not native F/D arithmetic.",
     "patterns": []
   },
   {
@@ -1061,7 +1071,7 @@
     "moduleTitle": "Chapter 8 — Floating-point arithmetic",
     "unit": "8.5",
     "mode": "target-limited",
-    "next": "The board has no native hard-float F/D register ABI; a soft-float comparison requires its own explicit contract.",
+    "next": "Hazard3 uses soft-float ABI, not RV64 LP64D hard-float argument/return registers. Keep the actual native hard-float calling convention lesson on its qualified target.",
     "patterns": []
   },
   {
@@ -1121,7 +1131,7 @@
     "moduleTitle": "Chapter 9 — ISA extensions",
     "unit": "9.3",
     "mode": "target-limited",
-    "next": "Pico 2 has no RVV vector registers; a scalar chunking comparison can be a separate exercise.",
+    "next": "Hazard3 has no RVV vector length/register state. The 9.6 scalar activity is a different comparison, not vector execution.",
     "patterns": []
   },
   {
@@ -1132,7 +1142,7 @@
     "moduleTitle": "Chapter 9 — ISA extensions",
     "unit": "9.4",
     "mode": "target-limited",
-    "next": "Pico 2 cannot execute RVV; provide scalar equivalent addressing as comparison only.",
+    "next": "Hazard3 cannot execute RVV vector load/add/store. 9.6 offers actual scalar-addressing comparison; no fabricated vector state.",
     "patterns": []
   },
   {
@@ -1143,7 +1153,7 @@
     "moduleTitle": "Chapter 9 — ISA extensions",
     "unit": "9.5",
     "mode": "target-limited",
-    "next": "Pico 2 cannot execute RVV masks or active lengths; a scalar bounded-loop analogy is not a vector implementation.",
+    "next": "Hazard3 has no RVV masks or active lengths. Scalar loops are not a vector mask/strip-mining implementation; see the 9.6 scalar activity.",
     "patterns": []
   },
   {
@@ -1252,7 +1262,7 @@
     "moduleTitle": "Chapter 10 — Harts and atomics",
     "unit": "10.6",
     "mode": "target-limited",
-    "next": "A model coherence result is not a measured board policy; plan a qualified shared-memory comparison.",
+    "next": "The model describes possible per-address and cross-address observations, not a measured board policy. 10.5 executes an actual ordered message exchange; finite runs cannot prove coherence or RVWMO.",
     "patterns": []
   },
   {
@@ -1355,7 +1365,7 @@
     "moduleTitle": "Chapter 11 — Operating systems",
     "unit": "11.5",
     "mode": "target-limited",
-    "next": "The board does not run the lesson’s xv6 scheduler; use a separately scoped timer IRQ comparison.",
+    "next": "The Pico board does not run the lesson’s xv6 scheduler. 11.4 and 12.6/12.7 compare actual SDK alarm callbacks instead; they are not OS process context switches.",
     "patterns": []
   },
   {
@@ -1366,7 +1376,7 @@
     "moduleTitle": "Chapter 11 — Operating systems",
     "unit": "11.6",
     "mode": "target-limited",
-    "next": "RV32 Hazard3 does not implement the lesson’s RV64 Sv39 virtual-memory mechanism.",
+    "next": "Hazard3 RV32 does not implement this RV64 Sv39 virtual-address translation mechanism. Keep the conceptual translation activity on its stated target.",
     "patterns": []
   },
   {
@@ -1377,7 +1387,7 @@
     "moduleTitle": "Chapter 11 — Operating systems",
     "unit": "11.7",
     "mode": "target-limited",
-    "next": "The xv6 guard-page mechanism does not transfer to a bare board; teach bounded memory or board-specific protection separately.",
+    "next": "The xv6 guard page depends on virtual memory and the OS. It is not a bare-board guard page; 4.4 provides a bounded aligned-memory comparison without a fault.",
     "patterns": []
   },
   {
@@ -1388,7 +1398,7 @@
     "moduleTitle": "Chapter 11 — Operating systems",
     "unit": "11.8",
     "mode": "target-limited",
-    "next": "The board does not implement the lesson’s Sv39/TLB translation profile.",
+    "next": "The board does not implement the lesson’s Sv39/TLB address translation and SFENCE.VMA profile. Keep the model/qualified target distinction.",
     "patterns": []
   },
   {
@@ -1510,137 +1520,146 @@
     "title": "13.1 — Identify board and build LED",
     "summary": "RV64 xv6 ELF is not RV32 board firmware; SDK supplies startup and GPIO access.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.1",
     "optional": true,
-    "mode": "host-build",
-    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "mode": "browser-build",
     "patterns": [
       "physical-behaviour"
     ],
-    "observation": "Onboard LED on/off."
+    "hostProject": true,
+    "observation": "Onboard LED on/off.",
+    "next": "Actual current project code builds for the pinned SDK profile; Onboard LED on/off. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
   },
   {
     "id": "rv32-sum",
     "title": "13.2 — RV32 sum",
     "summary": "RV32 XLEN is 32 bits; the 4-byte elements are loaded and added with wrap at 2^32. Compare RV64 integer operations in Chapter II.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.2",
     "optional": true,
-    "mode": "host-build",
-    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "mode": "browser-build",
     "patterns": [
       "program-output"
     ],
-    "observation": "USB serial: the sum as an eight-digit hexadecimal word."
+    "hostProject": true,
+    "observation": "USB serial: the sum as an eight-digit hexadecimal word.",
+    "next": "Actual current project code builds for the pinned SDK profile; USB serial: the sum as an eight-digit hexadecimal word. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
   },
   {
     "id": "gpio-blink",
     "title": "13.3 — GPIO mask and blink",
     "summary": "The assembly computes the GPIO25 mask by shifting 1 left 25 bits. The C adapter passes it and the value to the SDK.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.3",
     "optional": true,
-    "mode": "host-build",
-    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "mode": "browser-build",
     "patterns": [
       "physical-behaviour"
     ],
-    "observation": "Onboard LED: on/off cadence."
+    "hostProject": true,
+    "observation": "Onboard LED: on/off cadence.",
+    "next": "Actual current project code builds for the pinned SDK profile; Onboard LED: on/off cadence. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
   },
   {
     "id": "button-polling",
     "title": "13.4 — Button polling and debounce",
     "summary": "A switch to GND and internal pull-up make pressed active-low GP15. Two samples 20ms apart are a simple filter, not proof of continuously stable input.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.4",
     "optional": true,
-    "mode": "host-build",
-    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "mode": "browser-build",
     "patterns": [
       "physical-behaviour"
     ],
-    "observation": "Button input and the resulting onboard LED state."
+    "hostProject": true,
+    "observation": "Button input and the resulting onboard LED state.",
+    "next": "Actual current project code builds for the pinned SDK profile; Button input and the resulting onboard LED state. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
   },
   {
     "id": "peripheral-call",
     "title": "13.5 — Function and peripheral routine",
     "summary": "The same complete pulse routine saves ra and s0 on an aligned stack and calls explicit board adapters.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.5",
     "optional": true,
-    "mode": "host-build",
-    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "mode": "browser-build",
     "patterns": [
       "physical-behaviour"
     ],
-    "observation": "Onboard LED pulse duration."
+    "hostProject": true,
+    "observation": "Onboard LED pulse duration.",
+    "next": "Actual current project code builds for the pinned SDK profile; Onboard LED pulse duration. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
   },
   {
     "id": "timer-blink",
     "title": "13.6 — Timer blink",
     "summary": "SDK repeating timer callbacks run in IRQ context; verify exact pinned implementation and scheduling semantics.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.6",
     "optional": true,
-    "mode": "host-build",
-    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "mode": "browser-build",
     "patterns": [
       "physical-behaviour"
     ],
-    "observation": "Onboard LED toggles in response to timer events."
+    "hostProject": true,
+    "observation": "Onboard LED toggles in response to timer events.",
+    "next": "Actual current project code builds for the pinned SDK profile; Onboard LED toggles in response to timer events. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
   },
   {
     "id": "button-irq",
     "title": "13.7 — Button IRQ",
     "summary": "A raw falling-edge count may include mechanical bounce. SDK dispatches the callback; single core foreground snapshots with interrupts disabled then restores prior state.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.7",
     "optional": true,
-    "mode": "host-build",
-    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "mode": "browser-build",
     "patterns": [
       "program-output",
       "physical-behaviour"
     ],
-    "observation": "Press the button; USB serial reports the interrupt edge count."
+    "hostProject": true,
+    "observation": "Press the button; USB serial reports the interrupt edge count.",
+    "next": "Actual current project code builds for the pinned SDK profile; Press the button; USB serial reports the interrupt edge count. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
   },
   {
     "id": "combined-events",
     "title": "13.8 — Independent combined project",
     "summary": "Each accepted falling edge toggles blinking; disabled LED turns off by the next tick. The time-gated edge policy is not perfect debounce.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.8",
     "optional": true,
-    "mode": "host-build",
-    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "mode": "browser-build",
     "patterns": [
       "program-output",
       "physical-behaviour"
     ],
-    "observation": "USB serial event count and onboard LED state."
+    "hostProject": true,
+    "observation": "USB serial event count and onboard LED state.",
+    "next": "Actual current project code builds for the pinned SDK profile; USB serial event count and onboard LED state. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
   },
   {
     "id": "multicore-counter",
     "title": "13.9 — Optional multicore counter",
     "summary": "A mutex protects the update on both cores; a semaphore signals completion before observing final counter.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.9",
     "optional": true,
-    "mode": "host-build",
-    "next": "Existing pinned SDK activity builds UF2 on a computer; integrate browser build only after its required peripherals and project files qualify.",
+    "mode": "browser-build",
     "patterns": [
       "program-output"
     ],
-    "observation": "USB serial: the final shared counter."
+    "hostProject": true,
+    "observation": "USB serial: the final shared counter.",
+    "next": "Actual current project code builds for the pinned SDK profile; USB serial: the final shared counter. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
   },
   {
     "id": "array-statistics",
@@ -1719,7 +1738,7 @@
     "moduleTitle": "Chapter 14 — Mastery assessments",
     "unit": "14.5",
     "mode": "target-limited",
-    "next": "Separate board timing measurements from conceptual model counts; only after a qualified measurement method.",
+    "next": "Model counts and instruction steps are not actual physical execution timing. Board measurements require a qualified method and real hardware observation; no fabricated timing comparison.",
     "patterns": []
   },
   {

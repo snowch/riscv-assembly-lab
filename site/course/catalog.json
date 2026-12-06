@@ -828,7 +828,7 @@
     "title": "13.1 — Identify board and build LED",
     "summary": "RV64 xv6 ELF is not RV32 board firmware; SDK supplies startup and GPIO access.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.1",
     "optional": true
   },
@@ -837,7 +837,7 @@
     "title": "13.2 — RV32 sum",
     "summary": "RV32 XLEN is 32 bits; the 4-byte elements are loaded and added with wrap at 2^32. Compare RV64 integer operations in Chapter II.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.2",
     "optional": true
   },
@@ -846,7 +846,7 @@
     "title": "13.3 — GPIO mask and blink",
     "summary": "The assembly computes the GPIO25 mask by shifting 1 left 25 bits. The C adapter passes it and the value to the SDK.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.3",
     "optional": true
   },
@@ -855,7 +855,7 @@
     "title": "13.4 — Button polling and debounce",
     "summary": "A switch to GND and internal pull-up make pressed active-low GP15. Two samples 20ms apart are a simple filter, not proof of continuously stable input.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.4",
     "optional": true
   },
@@ -864,7 +864,7 @@
     "title": "13.5 — Function and peripheral routine",
     "summary": "The same complete pulse routine saves ra and s0 on an aligned stack and calls explicit board adapters.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.5",
     "optional": true
   },
@@ -873,7 +873,7 @@
     "title": "13.6 — Timer blink",
     "summary": "SDK repeating timer callbacks run in IRQ context; verify exact pinned implementation and scheduling semantics.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.6",
     "optional": true
   },
@@ -882,7 +882,7 @@
     "title": "13.7 — Button IRQ",
     "summary": "A raw falling-edge count may include mechanical bounce. SDK dispatches the callback; single core foreground snapshots with interrupts disabled then restores prior state.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.7",
     "optional": true
   },
@@ -891,7 +891,7 @@
     "title": "13.8 — Independent combined project",
     "summary": "Each accepted falling edge toggles blinking; disabled LED turns off by the next tick. The time-gated edge policy is not perfect debounce.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.8",
     "optional": true
   },
@@ -900,7 +900,7 @@
     "title": "13.9 — Optional multicore counter",
     "summary": "A mutex protects the update on both cores; a semaphore signals completion before observing final counter.",
     "module": "chapter-13",
-    "moduleTitle": "Chapter 13 — Optional Pico 2 (host projects)",
+    "moduleTitle": "Chapter 13 — Optional Pico 2 (board projects)",
     "unit": "13.9",
     "optional": true
   },

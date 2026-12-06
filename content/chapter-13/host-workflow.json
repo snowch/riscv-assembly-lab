@@ -1,5 +1,5 @@
 {
-  "scope": "Optional pinned non-W Pico 2 RP2350 RISC-V host build. Host build and qualified CPU-only numerical checks do not require a board. No browser RP2350 build/Run, SDK USB execution, physical observation, or new target qualification.",
+  "scope": "Optional pinned non-W Pico 2 RP2350 RISC-V projects. Browser firmware build, native host build and qualified CPU-only numerical checks do not require a board. No browser RP2350 Run or physical GPIO, USB, IRQ, timer or multicore observation.",
   "physicalEvidence": "NOT PERFORMED",
   "units": [
     "board-led",

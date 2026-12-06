@@ -2065,5 +2065,172 @@
       }
     ],
     "scope": "Current C and assembly compiled for RV32 ILP32; board ELF and UF2 are distinct from the browser RV64 TinyCC artifact. The independent export/rebuild exercise remains RV64. Restore the browser linker; the pinned Pico script is used."
+  },
+  "board-led": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "led",
+    "outputs": [],
+    "patterns": [
+      "physical-behaviour"
+    ],
+    "observation": "Onboard LED on/off.",
+    "scope": "Actual current project code builds for the pinned SDK profile; Onboard LED on/off. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "rv32-sum": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "usb",
+    "outputs": [],
+    "patterns": [
+      "program-output"
+    ],
+    "observation": "USB serial: the sum as an eight-digit hexadecimal word.",
+    "scope": "Actual current project code builds for the pinned SDK profile; USB serial: the sum as an eight-digit hexadecimal word. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "gpio-blink": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "usb",
+    "outputs": [],
+    "patterns": [
+      "physical-behaviour"
+    ],
+    "observation": "Onboard LED: on/off cadence.",
+    "scope": "Actual current project code builds for the pinned SDK profile; Onboard LED: on/off cadence. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "button-polling": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "usb",
+    "outputs": [],
+    "patterns": [
+      "physical-behaviour"
+    ],
+    "observation": "Button input and the resulting onboard LED state.",
+    "scope": "Actual current project code builds for the pinned SDK profile; Button input and the resulting onboard LED state. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "peripheral-call": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "usb",
+    "outputs": [],
+    "patterns": [
+      "physical-behaviour"
+    ],
+    "observation": "Onboard LED pulse duration.",
+    "scope": "Actual current project code builds for the pinned SDK profile; Onboard LED pulse duration. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "timer-blink": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "usb",
+    "outputs": [],
+    "patterns": [
+      "physical-behaviour"
+    ],
+    "observation": "Onboard LED toggles in response to timer events.",
+    "scope": "Actual current project code builds for the pinned SDK profile; Onboard LED toggles in response to timer events. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "button-irq": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "usb",
+    "outputs": [],
+    "patterns": [
+      "program-output",
+      "physical-behaviour"
+    ],
+    "observation": "Press the button; USB serial reports the interrupt edge count.",
+    "scope": "Actual current project code builds for the pinned SDK profile; Press the button; USB serial reports the interrupt edge count. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "combined-events": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "usb",
+    "outputs": [],
+    "patterns": [
+      "program-output",
+      "physical-behaviour"
+    ],
+    "observation": "USB serial event count and onboard LED state.",
+    "scope": "Actual current project code builds for the pinned SDK profile; USB serial event count and onboard LED state. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "multicore-counter": {
+    "host": true,
+    "project": true,
+    "cCompiler": true,
+    "sdkProfile": "multicore",
+    "outputs": [],
+    "patterns": [
+      "program-output"
+    ],
+    "observation": "USB serial: the final shared counter.",
+    "scope": "Actual current project code builds for the pinned SDK profile; USB serial: the final shared counter. This is the expected board result, not a physical test. No browser RP2350 peripheral execution."
+  },
+  "linker-scripts-placement": {
+    "project": true,
+    "drafts": [
+      "explore"
+    ],
+    "linkerComparison": true,
+    "outputs": [
+      {
+        "register": "t0",
+        "label": "value address",
+        "format": "hex"
+      },
+      {
+        "register": "t1",
+        "label": "buffer address",
+        "format": "hex"
+      },
+      {
+        "register": "s1",
+        "label": "s1",
+        "format": "signed"
+      }
+    ],
+    "memory": [
+      {
+        "symbol": "value",
+        "label": "value",
+        "bytes": 8
+      },
+      {
+        "symbol": "buffer",
+        "label": "buffer",
+        "bytes": 16
+      }
+    ],
+    "scope": "Starter only: change value in start.s within signed32 range. The same symbolic la resolves actual Pico RAM addresses, with paired word copies of the eight-byte slot. Inspect board ELF32 and the pinned SDK linker script; compare addresses and buffer bytes with USB report. Edited layout.ld and the data-base exercise remain browser-only. No physical observation."
+  },
+  "precision-binary64-rounding": {
+    "outputs": [
+      {
+        "register": "t2",
+        "label": "high word",
+        "format": "hex"
+      },
+      {
+        "register": "t3",
+        "label": "increment",
+        "format": "unsigned"
+      },
+      {
+        "register": "t4",
+        "label": "low word",
+        "format": "hex"
+      }
+    ],
+    "scope": "Optional integer-only positive binary64 midpoint decision. LOW 0/1 and software MODE 0\u20134; report actual two encoding words and increment. No F/D instruction, rounding CSR or exception flag execution. Keep conceptual model for all other cases."
   }
 }

@@ -603,7 +603,7 @@ export function createWorkbench(
     });
   }
   function completeSource() {
-    if(hostOnly()){sizeEditor();$("host-source-status").textContent="Current editable source · download these files and build on your computer. Recorded evidence is historical.";return;}
+    if(hostOnly()){sizeEditor();$("host-source-status").textContent=lesson.hostPicoBuild?"Current editable source · Build Pico 2 or download the source ZIP. Recorded evidence is historical.":"Current editable source · download these files and build on your computer. Recorded evidence is historical.";window.dispatchEvent(new Event("riscv-workbench-source-changed"));return;}
     const program = makeProgram(source.value, lesson, fixture());
     const bareMetal = lesson.target === "bare-metal";
     $("download-elf").hidden = !bareMetal && !explicitOptions() && !lesson.statsReference && !lesson.elfStackReference && !lesson.ecallWriteReference && !lesson.processReference && !["source-to-machine", focusLessonId].includes(lesson.id);

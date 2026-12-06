@@ -355,7 +355,7 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
     const chapterEight=["read-binary32","precision-binary64-rounding","fp-load-store","fp-arithmetic-rounding","hard-float-call","numerical-calibration"];
     for(const [i,id] of chapterEight.entries()){
       await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
-      if(i<2){await expect(page.locator(".floating-model").first()).toBeVisible();await expect(page.locator("#run")).toHaveCount(0);await expect(page.locator("#source")).toHaveCount(0);}
+      if(i<2){await expect(page.locator(".floating-model").first()).toBeVisible();await expect(page.locator("#source")).not.toHaveValue("");await expect(page.locator("#run")).toBeEnabled();}
       else await expect(page.locator("#source")).not.toHaveValue("");
       console.log("OFFLINE_JOURNEY",id);
     }

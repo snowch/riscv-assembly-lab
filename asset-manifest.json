@@ -44,7 +44,7 @@
     "site/vendor/editor/codemirror.js": "ccf6ab42adca4fd0e4b9d005d6c330d90b090c8ad191db819856328207cc2345",
     "site/vendor/editor/LICENSES.txt": "1c55f8637aca40a705ae0cdffc78844ca5cfeefd567a198058af2dc60f4beaf4",
     "site/pico2/trip_computer.uf2": "89ee0e79a3352795acdcea18d559658474490c1be04aca022840cb24b908554a",
-    "site/pico2/CMakeLists.txt": "a92ce54408ef163063cd8316b5b02c81befaebe607cdd94cc1389e92a25d653c",
+    "site/pico2/CMakeLists.txt": "9ea905c66e7ce25a8b5938e77dda3aa1f68d5604c7c75db39523815250a442ee",
     "site/pico2/trip.S": "0da2d19ef1a976aba39a10a504d28787b06072b0a3b6d04546fb5e63a329b93e",
     "site/pico2/THIRD-PARTY-NOTICES.txt": "0f51751733255960c5b3555e7ff37a860d89550f5e547fa583fdff0ffd63f5c7",
     "site/pico2/runtime.o": "b11907f27816c1f646237d938d34618ed4ab9293895ffe1ac7c0721d74dabcc6",
@@ -88,7 +88,9 @@
     "site/sources/mpc-1.3.1.tar.gz": "ab642492f5cf882b74aa0cb730cd410a81edcdbec895183ce930e706c1c759b8",
     "site/sources/zlib-1.3.1.tar.gz": "17e88863f3600672ab49182f217281b6fc4d3c762bde361935e436a95214d05c",
     "site/sources/build-pico-gcc.sh": "efcdf456a073b71cafeb54a64de97f0114ef39369bb18ed2d58967768bd387fd",
-    "site/vendor/pico-gcc/LICENSE-emscripten": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
+    "site/vendor/pico-gcc/LICENSE-emscripten": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+    "site/pico2/runtime-no-usb.o": "75966517f083a8a2d1585ea636f686d97637c6aa58c861f0fdb6a008a7cc275d",
+    "site/pico2/sdk-headers.json.gz": "003d0e30d9a2408dac2e7c954b44519633cc6f911846299ba16774b46f193910"
   },
   "compiler": {
     "upstream": "lupyuen/tcc-riscv32-wasm",

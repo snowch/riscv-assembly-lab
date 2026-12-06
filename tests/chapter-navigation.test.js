@@ -133,7 +133,8 @@ test("every visible lesson label has its canonical number exactly once",async()=
     if(["planned","target-limited"].includes(row.mode))assert.equal((page.match(/Pico 2 availability — no browser build/g)||[]).length,1,row.id);
     if(row.mode==="browser-build"){
       const buildPage=row.standalone?await read("playground/index.html"):page;
-      assert.ok(buildPage.includes("Build for Pico 2 makes separate RV32 firmware from the same source."),row.id);
+      if(row.hostProject){assert.ok(buildPage.includes("No browser Run."),row.id);assert.ok(buildPage.includes("Build the current main.c and any lab.S"),row.id);}
+      else assert.ok(buildPage.includes("Build for Pico 2 makes separate RV32 firmware from the same source."),row.id);
       if(row.external)assert.ok(buildPage.includes("Run and inspect externally using Linux tools."),row.id);
     }
   }

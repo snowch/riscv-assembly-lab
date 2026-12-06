@@ -265,3 +265,47 @@ test("mixed C project compiles the current non-entry C source with real RV32 GCC
  await build.click();await expect(page.locator("#pico-companion-diagnostics")).toContainText(/undefined reference/i,{timeout:100000});
  await expect(uf2).toBeHidden();
 });
+
+test("SDK project builds current C and assembly, rejects changed host configuration",async({page})=>{
+ test.setTimeout(180000);
+ await page.goto("/lessons/rv32-sum/");
+ const picker=page.locator("#project-file-picker"), build=page.locator("#pico-companion-build"), uf2=page.locator("#pico-companion-download"), elf=page.locator("#pico-companion-elf");
+ await expect(page.locator("#run")).toHaveCount(0);
+ await expect(page.locator(".source-code-editor .cm-content")).toHaveCount(1);
+ await build.click();await expect(elf).toBeVisible({timeout:100000});
+ const first=page.waitForEvent("download");await elf.click();const before=await readFile(await (await first).path());
+ const source=await page.locator("#source").inputValue();await fillSource(page,source.replace("{-3,7,2}","{5,-2,9}"));
+ await expect(uf2).toBeHidden();await build.click();await expect(elf).toBeVisible({timeout:100000});
+ const second=page.waitForEvent("download");await elf.click();const after=await readFile(await (await second).path());
+ expect(after[4]).toBe(1);expect(after.equals(before)).toBe(false);
+ await picker.selectOption("lab.S");
+ const asm=await page.locator("#source").inputValue();
+ await fillSource(page,"#define EXTRA 3\n"+asm.replace("add t0,t0,t1","add t0,t0,t1\n    addi t0,t0,EXTRA"));
+ await expect(uf2).toBeHidden();await build.click();await expect(elf).toBeVisible({timeout:100000});
+ const third=page.waitForEvent("download");await elf.click();const assembled=await readFile(await (await third).path());
+ expect(assembled.equals(after)).toBe(false);
+ await picker.selectOption("CMakeLists.txt");await fillSource(page,(await page.locator("#source").inputValue())+"\n# edited build configuration\n");
+ await expect(uf2).toBeHidden();await build.click();await expect(page.locator("#pico-companion-diagnostics")).toContainText("Restore those files");
+ await expect(uf2).toBeHidden();
+});
+
+test("linker placement starter compares the actual board addresses and rejects edited browser layout",async({page})=>{
+ test.setTimeout(90000);await page.goto("/lessons/linker-scripts-placement/");
+ const picker=page.locator("#project-file-picker"), build=page.locator("#pico-companion-build"), uf2=page.locator("#pico-companion-download");
+ const starter=await page.locator("#source").inputValue();await fillSource(page,starter.replace(".dword 19",".dword -1"));
+ await build.click();await expect(uf2).toBeVisible({timeout:35000});
+ await expect(page.locator("#pico-companion-elf")).toBeVisible();
+ await picker.selectOption("layout.ld");await fillSource(page,(await page.locator("#source").inputValue()).replace("0x12000","0x16000"));
+ await expect(uf2).toBeHidden();await build.click();await expect(page.locator("#pico-companion-diagnostics")).toContainText("Restore the browser script");
+ await page.locator('[data-chapter-draft="exercise"]').first().click();await expect(build).toBeHidden();
+});
+
+test("binary64 midpoint integer decision preserves the conceptual model and one editor",async({page})=>{
+ test.setTimeout(90000);await page.goto("/lessons/precision-binary64-rounding/");
+ await expect(page.locator('[data-float-bits="64"]')).toBeVisible();
+ await expect(page.locator(".source-code-editor .cm-content")).toHaveCount(1);
+ const starter=await page.locator("#source").inputValue();await fillSource(page,starter.replace("LOW,0","LOW,1"));
+ await page.locator("#run").click();await expect(page.locator("#state-badge")).toHaveText("Paused",{timeout:60000});
+ await expect(page.locator("#t4-decimal")).toHaveText("2");await expect(page.locator("#t3-decimal")).toHaveText("1");
+ await page.locator("#pico-companion-build").click();await expect(page.locator("#pico-companion-download")).toBeVisible({timeout:35000});
+});

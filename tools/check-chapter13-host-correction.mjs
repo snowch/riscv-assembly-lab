@@ -24,7 +24,7 @@ async function route(p,id="rv32-sum"){
 async function task(p,expected){
  const brief=p.locator(".host-brief"),visible=brief.locator("span[data-host-activity]:not([hidden])");
  assert.equal(await visible.count(),1);assert.equal(await visible.textContent(),expected);
- assert.ok(await brief.textContent().then(t=>t.includes("Host build only; no browser Run.")));
+ assert.ok(await brief.textContent().then(t=>t.includes("No browser Run.")));
 }
 async function geometry(p,tag){
  const g=await p.evaluate(()=>{const r=s=>{const b=document.querySelector(s).getBoundingClientRect();return {top:b.top,bottom:b.bottom,left:b.left,right:b.right};};
