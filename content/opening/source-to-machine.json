@@ -5,26 +5,37 @@
   "summary": "Inspect the machine instructions produced by your assembly program.",
   "kind": "program",
   "language": "asm",
-  "observe": ["t0", "t1", "t2"],
-  "result": "t2",
-  "references": ["integer", "rv64", "assembler", "xv6"],
-  "before": [
-    "The processor does not execute the text you type. The assembler translates it into encoded machine instructions and produces an object file. The linker lays out the code and data and resolves references to produce an executable. In the browser, xv6 loads that executable into a process. The Pico 2 build instead makes RV32 board firmware. The processor executes the instructions at their loaded addresses.",
-    "The `li` pseudo-instruction is a convenience provided by the assembler. It can produce more than one instruction."
+  "observe": [
+    "t0",
+    "t1",
+    "t2"
   ],
-  "firstRun": "Choose Start stepping. The course assembles and links the entire program, then pauses before the first machine instruction. Look at the source line `li t0, 4097` and its corresponding machine instructions. Count the machine instructions for this line. Step one machine instruction at a time and observe t0 and the PC. The `mv` line copies the value to t1. Step until the `addi` line has executed. Inspect t2.",
+  "result": "t2",
+  "references": [
+    "integer",
+    "rv64",
+    "assembler",
+    "xv6"
+  ],
+  "before": [
+    "The assembler translates assembly text into machine instructions. `li t0, 4097` loads 4097 into t0: a pseudo-instruction that may expand into several machine instructions."
+  ],
+  "firstRun": "Choose Start stepping. Count the rows in Machine instructions for li (ignore the hex bytes). Predict whether one Step instruction moves the source highlight. Step and read t0, then repeat. Continue through mv (copy) and addi (+1).",
   "explanation": [
-    "For the browser’s RV64 build, with the starting code, the assembler emits two machine instructions for `li t0, 4097`: `lui` loads 4096 into t0 and `addiw` adds 1. The PC points to the next instruction, not the next line of source. After the first machine instruction, the same `li` source line is still highlighted. After the second, the PC points to the next source instruction. The Pico 2 assembler may expand li differently; use the browser for the instruction trace.",
-    "The disassembly uses GNU objdump with aliases disabled. `mv t1, t0` is encoded here as `addi t1,t0,0`; adding zero copies the value. After the next `addi`, t2 holds 4098.",
-    "The `.option norvc` line disables compressed encodings for this example. Other RISC-V programs can contain instructions of different lengths."
+    "In the browser’s starter build, `li t0, 4097` expands to two instructions: `lui` sets t0 to 4096, then `addiw` adds 1. The first step leaves the same source line highlighted; the second moves to mv. The PC identifies the next machine instruction, not the next line of source.",
+    "Next, step through mv (copy t0 to t1) and addi (add 1 to t1 and store in t2). With the starter, t2 holds 4098. The hexadecimal bytes encode the instructions; Chapter 3 teaches encodings."
   ],
   "experiment": {
-    "task": "Change only 4097 to 31. Start stepping again. How many machine instructions now correspond to li? Does a single source line always produce one instruction?",
-    "hint": "Compare the number of mapped machine instructions and the observed t0 values."
+    "task": "Change only 4097 to 31. Predict whether one Step instruction will leave the li line highlighted. Start stepping again, count the machine instructions for li, then step through mv and addi. Compare the actual t2 value with your prediction.",
+    "hint": "The assembler can load some small constants with one instruction. With 31, the final t2 is 32."
   },
   "independentTask": [
-    "Change the constant to 2048 and predict the final t2 value.",
-    "Start stepping again. Inspect the actual expansion count and step until the addi line has executed. Check t2=2049.",
-    "Explain why the expansion count changed."
-  ]
+    "Try 2048 instead. Predict both the final t2 value and whether one step is enough to load the constant.",
+    "Start stepping. Count the actual li rows and check the final t2 after the addi line. Explain why the number of source lines is not the number of steps."
+  ],
+  "openingDetail": [
+    "The assembler produces an object file containing encoded instructions and data. The linker joins code and data, resolves references and produces an executable. In the browser, xv6 loads that file at its entry address; Pico 2 uses a different RV32 firmware build.",
+    "GNU objdump lists machine instructions with aliases disabled: for example, mv t1,t0 is displayed as addi t1,t0,0. The .option norvc directive disables compressed instructions in this example. Pico 2 may expand li differently; the instruction rows here are from the browser's RV64 build."
+  ],
+  "openingTakeaway": "the assembler chooses the expansion; the processor executes one machine instruction per step."
 }

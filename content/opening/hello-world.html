@@ -27,68 +27,46 @@
     <!-- course-navigation -->
     <div class="intro">
       <h1>Run your first RISC-V program</h1>
-      <p><strong>Your goal:</strong> run a complete program, change its message and see the new output. Focus on <code>.ascii</code>; you do not need to understand the other lines yet.</p>
+      <p><strong>Your goal:</strong> Run a complete assembly program (editable program text). Change only the message inside the quotes on the <code>.ascii</code> line. <code>\n</code> starts a new line.</p>
       <p class="reference-first-action">Choose <strong>Build &amp; Run</strong>. With the starter, <strong>Output</strong> shows <code>Hello, RISC-V!</code>.</p>
     </div>
     <noscript><p class="notice">JavaScript and WebAssembly are required to build and run. You can still <a href="../../hello.s">read the starter assembly</a> and <a href="https://github.com/snowch/riscv-assembly-lab">view the source</a>.</p></noscript>
 <!-- hello-workbench -->
     <section class="opening-actions" aria-labelledby="try-heading">
       <h2 id="try-heading">Try it</h2>
-      <p>If you see a saved draft instead of the starter, choose Restore starter; Undo restore brings it back.</p>
       <ol>
-        <li><p>In the editor, change only <code>Hello, RISC-V!</code> to <code>Hello, assembly!</code> on the <code>.ascii</code> line. Keep the quotation marks and <code>\n</code>. Predict the output, then Build &amp; Run and compare.</p></li>
-        <li><p>Change the message to <code>Assembly works!</code> and run it. Check that <strong>Output</strong> contains the new message and that the browser run finishes.</p></li>
-        <li><p>Optional: choose <strong>Build for Pico 2</strong> with that same message. Download the UF2 and follow the <a href="../../pico2/#flash">board setup</a> to see it repeat over USB serial. You do not need a board to finish this lesson.</p></li>
+        <li>Change the message to <code>Hello, assembly!</code>. Predict the output, keep the quotes and <code>\n</code>, then Build &amp; Run.</li>
+        <li>For the practical check, change it to <code>Assembly works!</code> and run again. Compare Output with your prediction.</li>
       </ol>
+      <p><a href="#workbench">Return to the editor</a>. If you need the original code, Restore starter is below the output; Undo restore recovers your edit.</p>
     </section>
     <section class="opening-reading" aria-labelledby="what-ran">
       <h2 id="what-ran">Understand the program in three parts</h2>
       <ol>
-        <li><strong>Data:</strong> <code>.ascii "Hello, RISC-V!\n"</code> stores the bytes of the message. This is the only line you need to edit today. The <code>\n</code> starts a new line in the output.</li>
-        <li><strong>Display:</strong> the instructions after <code>_start</code> prepare a request to write those bytes. The first <code>ecall</code> makes the request.</li>
-        <li><strong>Finish:</strong> the last three instructions request the end of this run.</li>
+        <li><strong>Data:</strong> <code>.ascii</code> stores the message; <code>message_length</code> is calculated from its length.</li>
+        <li><strong>Display:</strong> the instructions after <code>_start</code> prepare a request to print the message.</li>
+        <li><strong>Finish:</strong> the last three instructions request the end of the run.</li>
       </ol>
-      <p><strong>Same source, two targets.</strong> In the browser, xv6 (an operating system) handles these requests. Pico 2 does not run xv6. Its build expands <code>ecall</code> into instructions that call the supplied board support code. That code writes to USB serial and repeats the program after it finishes. The comments in the editor name the xv6-style requests; you can inspect the board support under Pico 2 target details.</p>
-      <p>For now, recognise these three jobs; don't memorise the registers, system call numbers or assembler directives. The next lessons teach the instructions and program structure in smaller steps.</p>
-      <h3>From your edit to the output</h3>
-      <dl>
-        <dt>Source</dt><dd>The assembly text you can edit.</dd>
-        <dt>Build</dt><dd>The assembler turns the source into machine instructions; the linker joins the code and data for the chosen target.</dd>
-        <dt>Executable</dt><dd>The code and data ready to run. The browser runs an executable file; Pico 2 uses firmware (a program packaged as a UF2 file for the board).</dd>
-        <dt>Processor</dt><dd>Executes the machine instructions.</dd>
-        <dt>Browser</dt><dd>An emulator is software that reproduces a RISC-V machine. It runs the xv6 operating system and shows the program’s text in Output.</dd>
-        <dt>Pico 2</dt><dd>A physical RISC-V processor runs the firmware. Its support code sends the message over the USB cable to a serial terminal.</dd>
-      </dl>
-      <p>The assembler calculates <code>message_length</code> from the message data, so it updates when the message changes. Keep the rest of the program unchanged.</p>
+      <p>Recognise these jobs; the next lessons teach the instructions and registers. You do not need to write this program from memory.</p>
     </section>
-    <figure class="execution-path">
-      <figcaption>Follow either labelled path from the same source to its output. The two builds make different files.</figcaption>
-      <ol role="list">
-        <li><span>Source text</span><svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
-        <li><span>Assembler and linker</span><svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
-        <li><span>Target file</span><span class="execution-os">Browser: executable</span><span class="execution-os">Pico 2: UF2 firmware</span><svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
-        <li class="execution-machine">
-          <span>Processor</span>
-          <span class="execution-os">Browser: emulated RISC-V, xv6</span>
-          <span class="execution-os">Pico 2: physical RISC-V, board support</span>
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg>
-        </li>
-        <li><span>Output</span><span class="execution-os">Browser: Output panel</span><span class="execution-os">Pico 2: USB serial</span></li>
-      </ol>
-    </figure>
     <section class="opening-reading" aria-labelledby="takeaway-heading">
       <h2 id="takeaway-heading">Before moving on</h2>
-      <p>You are ready for the next lesson if you can:</p>
-      <ul>
-        <li>Run the starter and identify its output.</li>
-        <li>Choose a new message of your own. Predict the output, edit the <code>.ascii</code> line and run again. Explain why you did not need to change the other lines.</li>
-        <li>Explain in your own words that assembly is readable source, the build creates machine instructions and data, and the same source can request output on either target.</li>
-      </ul>
-      <p>That is enough for today. You are not expected to write this program from memory. The next lesson follows individual instructions inside the processor.</p>
+      <p>Explain why changing the message changes the output without changing the other instructions. A build translates editable assembly into machine instructions and data. Editing alone does not run the new program.</p>
     </section>
-
+    <section class="opening-reading" aria-label="Two build targets">
+      <h2>Same source, two targets.</h2>
+      <p>Pico 2 does not run xv6 (the browser’s operating system). Its build adapts the requests to the supplied board support code, which writes to USB serial and repeats the program.</p>
+      <figure class="execution-path">
+        <figcaption>Both builds turn the same editable assembly into machine instructions, but produce different files.</figcaption>
+        <table><thead><tr><th scope="col">Target</th><th scope="col">Build produces</th><th scope="col">Output</th></tr></thead>
+          <tbody><tr><th scope="row">Browser<br><small>Emulated RISC-V</small></th><td>Executable for xv6</td><td>Output panel</td></tr>
+          <tr><th scope="row">Pico 2<br><small>Physical RISC-V</small></th><td>UF2 firmware</td><td>USB serial</td></tr></tbody>
+        </table>
+      </figure>
+    </section>
+    <!-- opening-pico -->
     <!-- lesson-navigation -->
-    <details class="explanation"><summary>How the browser builds and runs it</summary><div class="explanation-body"><p><a href="../../using-the-workbench/" target="_blank" rel="noopener" aria-label="Using the workbench (opens in a new tab)">Using the workbench ↗</a> (new tab)</p><p>GNU <code>as</code> assembles your source and GNU <code>ld</code> links a real ELF64 executable. It is installed as <code>workbench</code> in a fresh xv6 filesystem. The WebAssembly RISC-V CPU starts a fresh xv6 machine and runs that executable. A run can resume from a clean boot checkpoint; the serial log shows output from that run, not the skipped boot messages.</p><p>This page runs one assembly file with an entry named <code>_start</code>. It offers Build &amp; Run and Stop. To step through the starter, open <a href="../../playground/">Playground</a>. Under Tools → Projects → Examples, choose Hello World and select Open example. To step through your edits, choose Download .s above. In Playground, use Tools → Projects → Import file and choose Complete assembly program. Source is limited to 64 KiB, executables to 256 KiB and execution to 30 seconds. Console input is unavailable.</p><p>No compilation server or account is needed. Your draft saves in this browser when storage is available. Each run starts a disposable machine; guest filesystem changes are discarded.</p></div></details>
+    <details class="explanation"><summary>Browser build, limits and debugging tools</summary><div class="explanation-body"><p><a href="../../using-the-workbench/" target="_blank" rel="noopener" aria-label="Using the workbench (opens in a new tab)">Using the workbench ↗</a> (new tab)</p><p>Lesson <a href="../source-to-machine/">1.3</a> explains the assembler, linker and executable. Your browser uses a fresh emulated xv6 machine; the serial log includes the current run, not skipped boot messages.</p><p>This page runs one assembly file with an entry named <code>_start</code>. It offers Build &amp; Run and Stop. To step through the starter, open <a href="../../playground/">Playground</a>. Under Tools → Projects → Examples, choose Hello World and select Open example. To step through your edits, choose Download .s above. In Playground, use Tools → Projects → Import file and choose Complete assembly program. Source is limited to 64 KiB, executables to 256 KiB and execution to 30 seconds. Console input is unavailable.</p><p>No compilation server or account is needed. Your draft saves in this browser when storage is available. Each run starts a disposable machine; guest filesystem changes are discarded.</p></div></details>
     <details class="explanation"><summary>References, source and licences</summary><div class="explanation-body"><ul><li><a href="https://github.com/riscv-non-isa/riscv-asm-manual">RISC-V Assembly Programmer’s Manual</a></li><li><a href="https://github.com/mit-pdos/xv6-riscv/blob/d7c0a1b7a703f7366942092f9cf421b6cd111a36/kernel/syscall.h">xv6 system call numbers</a> and <a href="https://pdos.csail.mit.edu/6.1810/2025/xv6/book-riscv-rev5.pdf">xv6 book</a></li><li><a href="../../NOTICE.md">Runtime and toolchain provenance, licences and corresponding source</a></li></ul><p>Builds use Lucas Teske’s <a href="https://github.com/racerxdl/riscv-online-asm">WebAssembly port of GNU binutils</a>. Guest execution reuses the pinned CPU and xv6 images from <a href="https://snowch.github.io/xv6-lab/">xv6 Lab</a>.</p></div></details>
   </main>
   <footer><p>Copyright © 2026 Christopher Snow</p><div><a href="https://snowch.github.io/assembly-lab/">Arm Assembly Lab</a><a href="https://snowch.github.io/xv6-lab/">Explore xv6</a><a href="https://github.com/snowch/riscv-assembly-lab/issues">Report a problem</a></div></footer>

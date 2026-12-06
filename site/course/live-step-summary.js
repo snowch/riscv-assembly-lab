@@ -144,7 +144,7 @@ export function createOpeningStepObserver(lessonId) {
     }:null);
     renderLiveStepSummary({
       current: "Next instruction at PC " + address(pc) + " · " + (instruction?.text ?? "See linked instructions"),
-      inputs: mapped && lessonId !== "meet-the-machine" ? "Next source line " + sourceLine + ": " + mapped + (instruction.bytes && lessonId!=="program-structure" ? " · linked bytes " + instruction.bytes : "") : "",
+      inputs: mapped && lessonId !== "meet-the-machine" ? "Next source line " + sourceLine + ": " + mapped + (instruction.bytes && !["program-structure","source-to-machine"].includes(lessonId) ? " · linked bytes " + instruction.bytes : "") : "",
       last: last ? "Executed: " + (previousInstruction?.text ?? address(last.before.pc)) : "",
       destination,
       interpretation: input,

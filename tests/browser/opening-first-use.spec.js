@@ -41,9 +41,14 @@ test("First-use definitions and actual opening steps "+route+(viewport?" "+viewp
   const task=page.locator(".reference-first-action");
   if(route==="meet-the-machine"){
     await expect(intro).toContainText("Registers hold values inside the processor.");
-    await expect(intro).toContainText("The program counter (PC) is the address of the next instruction.");
+    await expect(intro).toContainText("The program counter (PC) is the address of the next instruction");
     await expect(intro).toContainText("old t2 is not an input to ADD");
-  } else await expect(intro).toContainText("a pseudo-instruction such as li, into several machine instructions");
+    await expect(intro).toContainText("the destination comes first");
+    await expect(intro).toContainText("x0 always reads zero");
+  } else {
+    await expect(intro).toContainText("pseudo-instruction that may expand into several machine instructions");
+    await expect(task).toContainText("Count the rows in Machine instructions");
+  }
   await expect(task).toContainText("Choose Start stepping");
   const initial=await page.evaluate(()=>{
     const r=s=>document.querySelector(s).getBoundingClientRect();
@@ -70,7 +75,10 @@ test("First-use definitions and actual opening steps "+route+(viewport?" "+viewp
   await expect(observed(page,"t0","previous")).toHaveText(BigInt.asIntN(64,BigInt(prior0)).toString());
   await expect(observed(page,"t0","current")).toHaveText(first);
   await expect(executed(page)).toContainText("Executed:");
-  if(route==="source-to-machine")await expect(page.locator('[data-live-step="inputs"]')).toContainText("linked bytes");
+  if(route==="source-to-machine"){
+    await expect(page.locator('[data-live-step="inputs"]')).toContainText("Next source line");
+    await expect(page.locator('.instruction-source-group[data-source-line="5"] .instruction-bytes')).toHaveCount(2);
+  }
   await visibleFeedback(page);await capture("first-step");
   const secondReg=route==="meet-the-machine"?"t1":"t0";
   const priorSecond=await reg(secondReg).textContent();

@@ -10,6 +10,7 @@ if (group) {
   const id = group.dataset.companion;
   const mode = group.dataset.mode || "lesson";
   const host=mode==="host";
+  const opening=group.dataset.opening==="true";
   const current = () => mode==="external" ? window.riscvExternalEditor?.snapshot() : window.riscvWorkbench?.snapshot();
   const outputs = JSON.parse(group.dataset.outputs);
   const drafts = JSON.parse(group.dataset.drafts || "null");
@@ -80,7 +81,7 @@ if (group) {
     status.textContent = "Pico 2 build failed.";
     diagnostics.textContent = message;
     if (/\.s:\d+:/.test(message)) diagnostics.textContent += host?"\nAssembler line numbers refer to the preprocessed .S (or compiler-generated assembly).":"\nAssembler line numbers refer to generated source, including the supplied support prefix.";
-    if (/unrecognized opcode|illegal operands/i.test(message) && group.dataset.scope) diagnostics.textContent += "\nOlder saved drafts may lack current target branches. Keep your edits and compare with the current starter.";
+    if (/unrecognized opcode|illegal operands/i.test(message) && group.dataset.scope && !opening) diagnostics.textContent += "\nOlder saved drafts may lack current target branches. Keep your edits and compare with the current starter.";
     if(id==="aggregate-layout-abi"&&/multiple definition.*memset|memset.*multiple definition/i.test(message))diagnostics.textContent+="\nKeep your edits; compare start.s and memset.s with the current starter. The Pico SDK already provides memset.";
     diagnostics.hidden = false;
     feedback.hidden = false;
@@ -161,7 +162,8 @@ if (group) {
           ? registers.slice(0,-1).join(", ") + " and " + registers.at(-1)
           : registers[0];
         const memoryLabels = memory.map(m=>m.label).join(", ");
-        status.textContent = host?"Firmware ready. Flash the current build on Pico 2; compare the expected board behaviour below. Physical execution is not verified.":memory.length
+        status.textContent = opening?
+          (registers.length? `UF2 ready. After loading it on Pico 2, expect the final values of ${list}.` : "UF2 ready. After loading it on Pico 2, expect your message in the USB serial terminal."):host?"Firmware ready. Flash the current build on Pico 2; compare the expected board behaviour below. Physical execution is not verified.":memory.length
           ? `Firmware ready. After flashing, expected USB serial report: ${registers.length ? list + " and " : ""}the bytes at ${memoryLabels} at exit.`
           : registers.length
           ? `Firmware ready. After flashing, expected USB serial report: the final value${registers.length===1?"":"s"} of ${list}.`

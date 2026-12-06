@@ -30,7 +30,7 @@ jobs:
         run: npm run build:editor && git diff --exit-code -- site/vendor/editor/ asset-manifest.json
       - run: npm run check:assets
       - name: Verify generated course pages
-        run: npm run build:course && git diff --exit-code -- site/index.html site/lessons/ site/using-the-workbench/ site/playground/index.html site/course/catalog.json site/course/tool-context-copy.js site/course/project-tools-config.js site/course/reference-data.js site/pico2/index.html site/pico2/diagrams/
+        run: npm run build:course && git diff --exit-code -- site/index.html site/lessons/ site/using-the-workbench/ site/playground/index.html site/course/catalog.json site/course/tool-context-copy.js site/course/project-tools-config.js site/course/reference-data.js site/pico2/index.html site/pico2/how-code-runs.html site/pico2/diagrams/
       - name: Build exact immutable release
         run: npm run build
       - name: Verify generated source remains identical

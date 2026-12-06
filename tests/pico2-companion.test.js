@@ -8,6 +8,7 @@ import { readFile } from "node:fs/promises";
 import { buildProgram } from "../site/build.js";
 import { pico2Uf2 } from "../site/pico2/uf2.js";
 import { sharedPicoSource, picoTargetSupport } from "../site/pico2/shared-source.js";
+import { escape } from "../site/course/html.js";
 import { picoProjectSource } from "../site/pico2/project-source.js";
 import { tool, picoCCompiler } from "../tools/node-toolchain.js";
 
@@ -162,8 +163,8 @@ test("Meet the machine reports the three actual source registers in serial outpu
   const id="meet-the-machine", {outputs}=companions[id];
   assert.deepEqual(outputs.map(o=>o.register),["t0","t1","t2"]);
   const html=(await read("lessons/"+id+"/index.html")).toString();
-  assert.ok(html.includes("Pico 2 report: t0, t1, t2"));
-  assert.ok(html.includes("View supplied Pico 2 support code"));
+  assert.ok(html.includes("the final values of t0, t1 and t2"));
+  assert.ok(html.includes("pico2/how-code-runs.html#meet-the-machine"));
   assert.ok(html.includes("Other registers are not reported automatically."));
   const source=dataFrom((await read("lessons/"+id+"/index.html")).toString()).starter;
   const {elf,diagnostics}=await build(id,source,outputs);
@@ -215,4 +216,26 @@ test("mutable-memory reports execute the editor once and repeat only the capture
   assert.match(main,/call pico_lesson[\s\S]*\.Lpico_repeat:/);
   assert.equal((main.match(/call pico_lesson/g)||[]).length,1);
   assert.doesNotMatch(main.slice(main.indexOf(".Lpico_repeat:")),/call pico_lesson/);
+});
+
+test("opening lessons explain only their current board observation and link to exact inspectable support",async()=>{
+  const appendix=(await read("pico2/how-code-runs.html")).toString();
+  for(const [id,observation] of [
+    ["hello-world","shows your message repeatedly"],
+    ["meet-the-machine","the final values of t0, t1 and t2"],
+    ["source-to-machine","the final values of t0 and t2"]
+  ]){
+    const html=(await read("lessons/"+id+"/index.html")).toString();
+    assert.ok(html.includes(observation),id);
+    assert.ok(html.includes("Building alone does not run the board."),id);
+    assert.ok(html.includes("pico2/how-code-runs.html#"+id),id);
+    assert.ok(!html.includes('id="pico-support-code"'),id);
+    assert.ok(!html.includes('id="pico-support-details"'),id);
+    const {prefix,suffix}=picoTargetSupport(companions[id].outputs,companions[id].memory);
+    const section=appendix.match(new RegExp('<section id="'+id+'">([\\s\\S]*?)</section>'))?.[1];
+    assert.ok(section,id);
+    assert.ok(section.includes(escape(prefix+"\n# The current editor source is inserted here, unchanged.\n"+suffix+"\n")),id);
+    assert.ok(!html.includes("LAB_PICO2 is set for Pico builds."),id);
+    assert.ok(!html.includes("Other xv6 system calls and RV64-only instructions are unsupported"),id);
+  }
 });

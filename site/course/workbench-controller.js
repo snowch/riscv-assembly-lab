@@ -750,7 +750,7 @@ export function createWorkbench(
       }
       showHelloCompletion(true);
     } else showHelloCompletion();
-    $("hello-next-edit").hidden = output === "Assembly works!\n" || output === "Hello, assembly!\n";
+    $("hello-next-edit").hidden = output !== "Hello, RISC-V!\n";
     const finishedFingerprint = builtFingerprint;
     requestAnimationFrame(() => {
       if (isHelloOutput() && builtFingerprint === finishedFingerprint &&
