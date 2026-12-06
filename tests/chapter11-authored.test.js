@@ -14,7 +14,16 @@ for(const id of ids)test(id+" authored source, explicit gate and actual assemble
   assert.equal(embedded.starter,await file(c.sourceFile));assert.equal(await readFile(new URL("lesson.s",route),"utf8"),embedded.starter);
   assert.deepEqual(Object.keys(embedded.chapterDrafts),Object.keys(c.chapterDrafts));
   for(const [name,draft] of Object.entries(c.chapterDrafts))assert.equal(embedded.chapterDrafts[name].starter,await file(draft.sourceFile));
- }else{assert.doesNotMatch(html,/id="(?:workbench|source|run|debug)"/);}
+ }else{
+  assert.equal(embedded.softwareComparison,true);
+  assert.equal(embedded.kind,"program");
+  for(const [key,value] of Object.entries(embedded.model))assert.deepEqual(value,c.model[key],key);
+  assert.match(html,/Optional: execute the software model/);
+  assert.equal((html.match(/id="source"/g)||[]).length,1);
+  assert.equal(embedded.starter,await readFile(new URL("../content/pico2/comparisons/"+id+".s",import.meta.url),"utf8"));
+  assert.match(embedded.starter,/^inspect_result:$/m);
+  const actual=await build(embedded.starter,{kind:"program",language:"asm"});assert.equal(actual.program,embedded.starter);
+ }
  if(id==="timer-context-switch"){assert.equal(c.recordedReference,"timer");assert.equal(c.processReference,true);assert.equal(c.timerActivity,undefined);}
 });
 
