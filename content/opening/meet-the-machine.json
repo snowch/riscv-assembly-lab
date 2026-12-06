@@ -18,12 +18,12 @@
     "xv6"
   ],
   "before": [
-    "Registers hold values inside the processor. x0 always reads zero. In `addi t0, x0, 3`, the destination comes first: store 0 + 3 in t0.",
+    "Registers hold values inside the processor. x0 always reads zero. ADDI (add immediate) adds a number to a register. In `addi t0, x0, 3`, the destination comes first: store 0 + 3 in t0.",
     "`add t2, t0, t1` stores t0 + t1 in t2; old t2 is not an input to ADD. The program counter (PC) is the address of the next instruction. The highlight shows its source line."
   ],
   "explanation": [
     "The first two instructions initialise the inputs. The third writes 7 to t2 without changing t0 or t1. Registers can start with nonzero values; the program sets its inputs rather than assuming they start at zero.",
-    "Choose Continue to finish. The sum stays in a register: this program does not print it in the browser. Pico 2 reports only the named final registers over USB serial, not a step-by-step trace."
+    "Choose Continue to finish. The sum stays in a register: this program does not print it in the browser."
   ],
   "experiment": {
     "task": "In the second addi, change 4 to 9. Predict the new value of t2 before stepping again. Compare the actual sum and check that t0 and t1 still hold their inputs after add.",

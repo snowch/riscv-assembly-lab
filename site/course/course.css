@@ -1106,3 +1106,14 @@ input:not([type="checkbox"]) {
 .pico-shared-feedback pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 .pico-target-details pre { max-width: 100%; min-width: 0; overflow: auto; }
+
+.lesson-resources #open-lesson-playground {
+  width: 100%;
+  text-align: left;
+  border-inline: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.lesson-resources #open-lesson-playground:hover { background: var(--soft); }
+.run-actions .pico-shared-actions { margin: 0; }

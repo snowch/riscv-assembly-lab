@@ -141,6 +141,8 @@ export function normaliseProject(value, { freshId = false } = {}) {
       title: value.origin.title,
       activity: value.origin.activity,
     };
+    if (typeof value.origin.draft === "string" && /^[a-z0-9-]{1,80}$/.test(value.origin.draft))
+      project.origin.draft = value.origin.draft;
     if (typeof value.origin.caseName === "string")
       project.origin.caseName = value.origin.caseName.slice(0, 120);
   }

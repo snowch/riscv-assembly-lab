@@ -64,7 +64,13 @@ test("each enabled Pico target compiles the actual single editor source unchange
       }
       continue;
     }
-    assert.ok(html.includes('data-companion="' + id + '"'), id);
+    if (companions[id].buildLocation === "playground") {
+      assert.ok(html.includes('id="open-lesson-playground"'), id);
+      assert.ok(!html.includes('id="pico-companion-build"'), id);
+      const playground = (await read("playground/index.html")).toString();
+      const profiles = JSON.parse(playground.match(/id="playground-firmware">([\s\S]*?)<\/script>/)[1]);
+      assert.deepEqual(profiles[id], companions[id]);
+    } else assert.ok(html.includes('data-companion="' + id + '"'), id);
     assert.equal((html.match(/<textarea id="source"/g)||[]).length,1,id);
     assert.ok(!html.includes('pico-companion-source'),id);
     const context=dataFrom(html);
@@ -163,9 +169,8 @@ test("Meet the machine reports the three actual source registers in serial outpu
   const id="meet-the-machine", {outputs}=companions[id];
   assert.deepEqual(outputs.map(o=>o.register),["t0","t1","t2"]);
   const html=(await read("lessons/"+id+"/index.html")).toString();
-  assert.ok(html.includes("the final values of t0, t1 and t2"));
-  assert.ok(html.includes("pico2/how-code-runs.html#meet-the-machine"));
-  assert.ok(html.includes("Other registers are not reported automatically."));
+  assert.ok(html.includes('id="open-lesson-playground"'));
+  assert.ok(!html.includes('id="pico-companion-build"'));
   const source=dataFrom((await read("lessons/"+id+"/index.html")).toString()).starter;
   const {elf,diagnostics}=await build(id,source,outputs);
   assert.doesNotMatch(diagnostics,/end of file not at end of a line/i);
@@ -220,15 +225,15 @@ test("mutable-memory reports execute the editor once and repeat only the capture
 
 test("opening lessons explain only their current board observation and link to exact inspectable support",async()=>{
   const appendix=(await read("pico2/how-code-runs.html")).toString();
-  for(const [id,observation] of [
-    ["hello-world","shows your message repeatedly"],
-    ["meet-the-machine","the final values of t0, t1 and t2"],
-    ["source-to-machine","the final values of t0 and t2"]
-  ]){
+  for(const id of ["hello-world","meet-the-machine","source-to-machine"]){
     const html=(await read("lessons/"+id+"/index.html")).toString();
-    assert.ok(html.includes(observation),id);
-    assert.ok(html.includes("Building alone does not run the board."),id);
-    assert.ok(html.includes("pico2/how-code-runs.html#"+id),id);
+    if (id === "hello-world") {
+      assert.ok(html.includes("Download for Pico 2"));
+      assert.ok(html.includes("pico2/how-code-runs.html#"+id));
+    } else {
+      assert.ok(html.includes('id="open-lesson-playground"'));
+      assert.ok(!html.includes('id="pico-companion-build"'));
+    }
     assert.ok(!html.includes('id="pico-support-code"'),id);
     assert.ok(!html.includes('id="pico-support-details"'),id);
     const {prefix,suffix}=picoTargetSupport(companions[id].outputs,companions[id].memory);

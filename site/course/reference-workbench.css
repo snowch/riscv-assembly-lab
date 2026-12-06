@@ -134,7 +134,9 @@
 .reference-output-observation #hello-next-edit {margin:6px 12px;font-size:.88rem;}
 .reference-output-observation #serial-log {margin:0 12px;}
 .reference-output-observation #diagnostics>summary,.reference-output-observation #serial-log>summary {padding:8px 0;min-height:40px;}
-.hello-page:has(.reference-workbench[data-reference-shell="output"]) .lesson-resources {display:none;}
+/* The output-only lesson retains the common workbench nodes, but its
+   authored help and references are visible resource rows before navigation. */
+.hello-page:has(.reference-workbench[data-reference-shell="output"]) .lesson-resources :is(#complete-program,#complete-program-guide,#playground-help,details:has(#elf-layout)) {display:none;}
 @media(max-width:950px){
   .reference-workbench[data-reference-shell="output"] .workspace {grid-template-columns:minmax(0,1fr);}
   .reference-workbench[data-reference-shell="output"] .workspace>.reference-output-observation {grid-column:1;grid-row:2;}

@@ -42,14 +42,14 @@ import { retiredLessonIds, loadLessons, REFERENCES } from "./course-data.js";
 import { writeReference } from "./reference-data.js";
 import {
   workbenchMarkup as baseWorkbenchMarkup,
-  programResourcesMarkup,
+  programResourcesMarkup as baseResourcesMarkup,
 } from "../site/course/workbench-markup.js";
 import { REGISTERS, registerIndex } from "../site/course/model.js";
 import { independentProgramHelp, independentProgramPractice, independentSourceControls } from "./independent-program-markup.js";
 import { programTransferMarkup } from "./program-transfer-markup.js";
 import { sourceZip } from "../site/course/zip.js";
 import { chapterOneId, createCourseNavigation } from "./course-navigation.js";
-import { loadPicoCompanions, loadPicoCoverage, picoCompanionMarkup, picoCoverageMarkup, picoExecutionAppendixMarkup } from "./pico2-companion-markup.js";
+import { loadPicoCompanions, loadPicoCoverage, picoCompanionMarkup, picoBuildHelp, picoCoverageMarkup, picoExecutionAppendixMarkup } from "./pico2-companion-markup.js";
 const root = new URL("../site/", import.meta.url),
   historicalLessons = await loadLessons();
 if(historicalLessons.length!==60||historicalLessons.some(lesson=>!retiredLessonIds.has(lesson.id))||retiredLessonIds.size!==60)
@@ -780,15 +780,26 @@ const adjacent = id => {
   const availability=row && ["planned","target-limited"].includes(row.mode)
     ? `<details class="explanation"><summary>Pico 2 availability — no browser build</summary><p>This lesson uses its stated target. A Pico 2 browser firmware build is not available.</p><p>Current limitation and plan: ${escape(row.next)}</p><p><a href="../../pico2/lesson-firmware.html">Pico 2 lesson coverage</a></p></details>`
     : "";
-  return availability+courseNavigation.adjacent(id);
+  const resource = row && (row.external || row.hostProject || row.standalone)
+    ? `<section class="lesson-resources" aria-label="Lesson resources">${picoBuildHelp(row)}</section>` : "";
+  return resource + availability + courseNavigation.adjacent(id);
 };
-const workbenchMarkup = (lesson, options = {}) => baseWorkbenchMarkup(lesson,{
-  ...options,picoControls:options.picoControls??picoCompanionMarkup(lesson.id,picoCompanions[lesson.id])
-});
-const openingPicoMarkup = lesson => {
-  const pico=picoCompanionMarkup(lesson.id,picoCompanions[lesson.id],"../../",{opening:true});
-  return `<section class="opening-pico" aria-labelledby="opening-pico-heading"><h2 id="opening-pico-heading">Optional: run on Pico 2</h2><p>Build the same editor code for the board. Download the UF2 (the board-ready program) and follow the <a href="../../pico2/#flash">board setup</a> to run it. Building alone does not run the board. No board is needed to finish this lesson.</p>${pico.buttons}${pico.feedback}${pico.resources}</section>`;
-};
+const playgroundFirmware = Object.fromEntries(
+  Object.entries(picoCompanions).filter(([, entry]) => entry.buildLocation === "playground")
+);
+function programResourcesMarkup(lesson, options) {
+  const row = picoCoverage.find(item => item.id === lesson.id);
+  const resources = baseResourcesMarkup(lesson, options) + (row ? picoBuildHelp(row) : "");
+  if (!playgroundFirmware[lesson.id]) return resources;
+  return resources + `<button id="open-lesson-playground" class="resource-link" type="button" disabled>${icon("code")}<span class="resource-label">Open current code in Playground</span><span class="resource-chevron" aria-hidden="true">${icon("chevron_right")}</span></button><p id="lesson-transfer-error" role="alert" hidden></p>`;
+}
+function workbenchMarkup(lesson, options = {}) {
+  const entry = picoCompanions[lesson.id];
+  if (playgroundFirmware[lesson.id]) return baseWorkbenchMarkup(lesson, options);
+  return baseWorkbenchMarkup(lesson, {
+    ...options, picoControls: options.picoControls ?? picoCompanionMarkup(lesson.id, entry)
+  });
+}
 const finalTransfers=await loadFinalTransfers(root);
 await writeFile(
   new URL("course/tool-context-copy.js", root),
@@ -1040,7 +1051,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
  ${lesson.id==="port-statistics"?'<p class="optional-guide">External own port: <a href="../../using-the-workbench/#own-port-debugger">Verify your own exported ELF at inspect_result</a>. Optional separate external transfer: <a href="../../using-the-workbench/#optional-baremetal-readings">Filter readings and print a decimal total</a>.</p>':""}
  ${lesson.id==="c-assembly-interoperability"?'<p class="optional-guide">Continue defined unsigned C range checks in <a href="../mixed-project-repair/#chapter-saturationPolicy">6.7 saturation policy</a>.</p>':""}
  ${lesson.id==="loop-sum"?'<p class="optional-guide">Compare the ordinary zero-count path in <a href="../debug-statistics/">14.3</a>.</p>':""}
- ${machine||instructionLesson?openingPicoMarkup(lesson):""}${machine||instructionLesson?`<details class="explanation opening-extra"><summary>${machine?"Register names, widths and machine parts":"Browser build: files and instruction encodings"}</summary>${paragraphs(lesson.openingDetail)}`:""}${instructionLesson ? ` <figure class="instruction-build-path">
+ ${machine||instructionLesson?programResourcesMarkup(lesson):""}${machine||instructionLesson?`<details class="explanation resource-row opening-extra">${resourceSummary(machine?"Register names, widths and machine parts":"Browser build: files and instruction encodings",machine?"book":"code")}<div class="explanation-body">${paragraphs(lesson.openingDetail)}`:""}${instructionLesson ? ` <figure class="instruction-build-path">
   <figcaption>Browser build: from assembly source to a loaded program</figcaption>
   <ol>
     <li><strong>Source text</strong><p>The assembly text you edit.</p><svg class="instruction-path-arrow" aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
@@ -1048,7 +1059,7 @@ ${programStructure ? `  <figure id="program-boundary" class="program-boundary" a
     <li><strong>Linked executable</strong><p>The linker’s Executable and Linkable Format (ELF) output.</p><code id="instruction-elf">—</code><svg class="instruction-path-arrow" aria-hidden="true" focusable="false" viewBox="0 0 28 16"><path d="M2 8h23m-7-6 7 6-7 6"/></svg></li>
     <li><strong>Loaded process</strong><p>The xv6 loader loads the executable and starts it at its entry address.</p><code id="instruction-entry">—</code></li>
   </ol>
- </figure>\n` : ""}${machine||instructionLesson?"</details>":""}${programResourcesMarkup(lesson)}
+ </figure>\n` : ""}${machine||instructionLesson?"</div></details>":programResourcesMarkup(lesson)}
  <details id="lesson-references" class="explanation resource-row">${resourceSummary("References", "book", escape([...new Set([...lesson.references, "assembler"])].map((key) => REFERENCES[key][0]).join(" · ")))}<ul>${sourceReferences(lesson)}<li><a href="../../NOTICE.md">Runtime, source and licensing record</a></li></ul></details><a class="resource-link" href="../../using-the-workbench/">${icon("guide")}<span class="resource-label">Using the workbench</span><span class="resource-chevron" aria-hidden="true">${icon("chevron_right")}</span></a></section>
  <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>${adjacent(lesson.id)}
  </main></div>`;
@@ -1095,14 +1106,17 @@ const helloContext = { ...openingLesson, kind: "program", language: "asm",
   starter: await readFile(new URL("hello.s", root), "utf8"), sourceName: "hello.s",
   observe: [], result: "a0", data: [], ui: { stack: false, signed: false, hex: false },
   referenceShell: "output", referenceComposition: true };
-const helloWorkbench = workbenchMarkup(helloContext, { identity:toolCopy.identity, feedback:toolCopy.lessonFeedback, picoControls:{} }).replace(/^[ \t]+$/gm, "");
+const helloPico = picoCompanionMarkup("hello-world", picoCompanions["hello-world"], "../../", {opening:true});
+const helloWorkbench = workbenchMarkup(helloContext, { identity:toolCopy.identity, feedback:toolCopy.lessonFeedback, picoControls:{inline:helloPico.buttons, inlineFeedback:helloPico.feedback} }).replace(/^[ \t]+$/gm, "");
 // The authored opening page supplies teaching copy; the one common controller
 // supplies its actual editable, output-only code workbench.
 const helloCommonPage = helloTemplate
   .replaceAll(escape(openingLesson.title), escape(courseNavigation.label(openingLesson.id)))
   .replace('<!-- hello-workbench -->', helloWorkbench)
-  .replace('<!-- opening-pico -->', openingPicoMarkup(helloContext))
-  .replace('    <!-- lesson-navigation -->', `    ${programResourcesMarkup(helloContext)}<div id="lesson-references"></div></section>\n    <!-- lesson-navigation -->`)
+  .replace('<!-- opening-pico -->', helloPico.resources)
+  .replace('<!-- hello-resources -->', programResourcesMarkup(helloContext))
+  .replace('<!-- hello-help-summary -->', resourceSummary("Browser build, limits and debugging tools","guide"))
+  .replace('<!-- hello-reference-summary -->', resourceSummary("References, source and licences","book"))
   .replace('</body>', `<script type="application/json" id="lesson-data">${JSON.stringify(helloContext).replaceAll("<", "\\u003c")}</script></body>`);
 await writeFile(new URL("lessons/hello-world/index.html", root),
   helloCommonPage.replace("<!-- course-navigation -->", courseNavigation.navigation(openingLesson.id))
@@ -1420,7 +1434,7 @@ const typeOptions = copy.projectTypes
 const registerOptions = REGISTERS.map(
   (name) => `<option value="${name}">${name}</option>`,
 ).join("");
-const playgroundBody = `<main id="main" class="playground-shell"><div class="playground-intro"><div><h1>${escape(copy.title)}</h1><span id="project-kind" class="tag">Assembly fragment</span><p>${escape(copy.intro)}</p></div><a href="#playground-help">${escape(labels.help)}</a></div>
+const playgroundBody = `<script type="application/json" id="playground-firmware">${JSON.stringify(playgroundFirmware).replaceAll("<", "\\u003c")}</script><main id="main" class="playground-shell"><div class="playground-intro"><div><h1>${escape(copy.title)}</h1><span id="project-kind" class="tag">Assembly fragment</span><p>${escape(copy.intro)}</p></div><a href="#playground-help">${escape(labels.help)}</a></div>
 <section class="project-tools" aria-label="Project tools"><label>${escape(labels.projects)}<select id="project-picker" disabled></select></label><button id="new-project" disabled>${escape(labels.newProject)}</button><details class="project-examples"><summary>${escape(labels.examples)}</summary><div><label class="project-example-label">${escape(labels.example)}<select id="project-example">${examples.map((project) => `<option value="${project.id}">${escape(project.name)}</option>`).join("")}</select></label><button id="open-example" disabled>${escape(labels.openExample)}</button></div></details><details class="project-actions"><summary>${escape(labels.projectActions)}</summary><div><label>${escape(labels.projectName)}<input id="project-name" maxlength="80" value="${escape(defaultProject.name)}" autocomplete="off"></label><button id="copy-project">${escape(labels.saveCopy)}</button><button id="import-file">${escape(labels.import)}</button><button id="export-project">${escape(labels.export)}</button><button id="delete-project">${escape(labels.delete)}</button></div></details><input type="file" id="project-file" accept=".json,.s,.asm,.c" hidden></section>
 <div class="project-origin-row"><button id="undo-delete" class="text-button" hidden>${escape(labels.undoDelete)}</button></div><p id="project-message" role="status"></p>
 <details class="project-setup" id="project-setup"><summary>${escape(labels.setup)} <span id="setup-summary"></span></summary><div><p>${escape(copy.setup.intro)}</p><p id="lesson-setup-note" hidden>${escape(copy.setup.lessonHelp)}</p><form id="setup-form"><fieldset id="fragment-setup"><div class="setup-fields"><label>${escape(labels.registers)}<textarea id="project-inputs" rows="3" aria-describedby="project-input-help" placeholder="${escape(copy.setup.registerPlaceholder)}" spellcheck="false"></textarea></label><label>${escape(labels.data)}<textarea id="project-bytes" rows="3" aria-describedby="project-data-help" placeholder="${escape(copy.setup.dataPlaceholder)}" spellcheck="false"></textarea></label></div><p id="project-input-help">${escape(copy.setup.registerHelp)} ${escape(copy.setup.reservedHelp)}</p><p id="project-data-help">${escape(copy.setup.dataHelp)}</p></fieldset><p id="full-program-help" hidden>${escape(copy.setup.fullProgramHelp)}</p><div class="setup-choices"><label>${escape(labels.memoryView)}<select id="project-memory"><option value="data">${escape(labels.dataView)}</option><option value="stack">${escape(labels.stackView)}</option></select></label><label>${escape(labels.highlight)}<select id="project-result">${registerOptions}</select></label><button type="submit">${escape(labels.applySetup)}</button></div><p id="setup-memory-help">${escape(copy.setup.memoryHelp)} ${escape(copy.setup.highlightHelp)}</p><p id="setup-error" class="project-error" role="status"></p></form></div></details>

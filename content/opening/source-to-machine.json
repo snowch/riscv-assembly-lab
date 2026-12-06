@@ -18,11 +18,11 @@
     "xv6"
   ],
   "before": [
-    "The assembler translates assembly text into machine instructions. `li t0, 4097` loads 4097 into t0: a pseudo-instruction that may expand into several machine instructions."
+    "The assembler translates assembly text into machine instructions. `li t0, 4097` (load immediate) puts 4097 in t0: a pseudo-instruction that may expand into several machine instructions."
   ],
-  "firstRun": "Choose Start stepping. Count the rows in Machine instructions for li (ignore the hex bytes). Predict whether one Step instruction moves the source highlight. Step and read t0, then repeat. Continue through mv (copy) and addi (+1).",
+  "firstRun": "Choose Start stepping. Count the rows in Machine instructions for li (ignore the hex bytes). Predict whether one Step instruction moves the source highlight. Step and read t0, then repeat. Continue through mv (move: copy) and addi (+1).",
   "explanation": [
-    "In the browser’s starter build, `li t0, 4097` expands to two instructions: `lui` sets t0 to 4096, then `addiw` adds 1. The first step leaves the same source line highlighted; the second moves to mv. The PC identifies the next machine instruction, not the next line of source.",
+    "In the browser’s starter build, `li t0, 4097` expands to two instructions: `lui` (load upper immediate) sets t0 to 4096, then `addiw` (add immediate word) adds 1. The first step leaves the same source line highlighted; the second moves to mv. The PC identifies the next machine instruction, not the next line of source.",
     "Next, step through mv (copy t0 to t1) and addi (add 1 to t1 and store in t2). With the starter, t2 holds 4098. The hexadecimal bytes encode the instructions; Chapter 3 teaches encodings."
   ],
   "experiment": {

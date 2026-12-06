@@ -76,3 +76,36 @@ linked. Verified on a 390 px viewport that each link opens the right section,
 the complete displayed adapter matches the actual generated prefix and suffix,
 the return link restores the exact edited draft, and current firmware builds
 still succeed. The opening lessons contain no raw adapter disclosure.
+
+### Follow-up: resource rows and purpose of hardware activities
+
+The opening pages had diverged from the shared bottom-of-lesson layout:
+1.1 placed plain help and references after navigation, while 1.2 and 1.3
+placed a plain disclosure outside the resource-row group. Restore shared
+icons, labels, chevrons and spacing, with resources before lesson
+navigation.
+
+In 1.1 the secondary Download for Pico 2 action compiles the current edit
+and downloads its UF2. The Run action still displays the browser output.
+In 1.2 and 1.3 the learner needs the intermediate register or instruction
+observations. The resource row opens a copy of the current edit in
+Playground for independent work, including firmware builds.
+
+Across 37 primary stepping activities, 23 use that Playground path.
+The 14 with a separate observable board task retain their on-page build:
+1.4, 2.2–2.8, 2.12–2.13, 4.1–4.3 and 5.4. Each task and each
+Playground placement is recorded with the lesson's Pico companion.
+Playground uses the source lesson's register and memory reporting and
+supported drafts for transferred programs.
+
+Every lesson has one collapsed Build and install on Pico 2 resource row.
+It describes the action on that page, how to copy the UF2 to the RP2350
+volume, and where to find the illustrated setup and USB serial guidance.
+
+Verification: course generation and navigation/firmware Node tests pass
+(including compilation of every enabled Pico target). The targeted browser
+suite passes on desktop and phone, including the resource-row regression
+at 390, 820 and 1440 px in both themes, real instruction stepping,
+and the appendix and guide paths. First-use stepping also passes at
+360 and 768 px in both themes. The full native course check requires
+qemu-riscv64, which is not installed in this environment.

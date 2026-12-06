@@ -14,11 +14,11 @@ test("one editor supplies the same current code to real browser execution and Pi
   await page.locator("#run").click();
   await expect(page.locator("#state-badge")).toHaveText("Finished",{timeout:60000});
   await expect(page.locator("#console")).toHaveJSProperty("textContent","One editor, two targets!\n");
-  await page.locator("#pico-companion-build").click();
+  const saved=page.waitForEvent("download");
+  await page.locator(".run-actions #pico-companion-build").click();
   const link=page.locator("#pico-companion-download");
   await expect(link).toBeVisible({timeout:35000});
-  const saved=page.waitForEvent("download");
-  await link.click();
+
   const downloaded=await saved;
   expect(downloaded.suggestedFilename()).toBe("hello-world-pico2.uf2");
   const bytes=await readFile(await downloaded.path());
@@ -365,14 +365,15 @@ test("opening Pico appendix shows exact lesson support and preserves the current
   test.setTimeout(120000);
   const {picoTargetSupport}=await import("../../site/pico2/shared-source.js");
   const contracts=JSON.parse(await readFile(new URL("../../content/pico2/companions.json",import.meta.url),"utf8"));
-  for(const id of ["hello-world","meet-the-machine","source-to-machine"]){
+  for(const id of ["hello-world"]){
     await page.goto("/lessons/"+id+"/");
     await expect(page.locator("#pico-companion-build")).toBeEnabled();
     const edited=await page.locator("#source").inputValue()+"\n# Appendix review draft\n";
     await fillSource(page,edited);
     await expect(page.locator("#source")).toHaveValue(edited);
     await expect(page.locator("#pico-support-code")).toHaveCount(0);
-    await page.locator(".opening-pico").getByRole("link",{name:"Technical appendix: How code runs on Pico 2"}).click();
+    await page.locator("#pico-build-help > summary").click();
+    await page.locator("#pico-build-help").getByRole("link",{name:"Technical appendix: How code runs on Pico 2"}).click();
     await expect(page).toHaveURL(new RegExp("/pico2/how-code-runs.html#"+id+"$"));
     const section=page.locator("#"+id), disclosure=section.locator("details");
     await expect(disclosure).not.toHaveAttribute("open","");
@@ -387,4 +388,23 @@ test("opening Pico appendix shows exact lesson support and preserves the current
     await expect(page.locator("#pico-companion-download")).toBeVisible({timeout:35000});
     await expect(page.locator("#pico-companion-status")).toContainText("UF2 ready. After loading it on Pico 2");
   }
+});
+
+test("stepper Playground export carries current edits and the lesson register report", async ({page}) => {
+  await page.goto("/lessons/meet-the-machine/");
+  await expect(page.locator("#pico-companion-build")).toHaveCount(0);
+  const starter = await page.locator("#source").inputValue();
+  const edited = starter.replace("t1, x0, 4", "t1, x0, 9");
+  expect(edited).not.toEqual(starter);
+  await fillSource(page, edited);
+  await page.getByRole("button", {name:"Open current code in Playground"}).click();
+  await expect(page).toHaveURL(/\/playground\/$/);
+  await expect(page.locator("#source")).toHaveValue(edited);
+  const download = page.locator("#pico-companion-download");
+  await page.locator("#pico-companion-build").click();
+  await expect(download).toBeVisible({timeout:35000});
+  await expect(download).toHaveAttribute("download", "meet-the-machine-pico2.uf2");
+  await expect(page.locator("#pico-companion-status")).toContainText("t0, t1 and t2");
+  await fillSource(page, "invalid_instruction");
+  await expect(download).toBeHidden();
 });
