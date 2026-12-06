@@ -19,7 +19,7 @@ test("the course starts with a complete xv6 program and checks actual finished o
   );
   await expect(page.locator(".intro p strong").first()).toHaveText("Your goal:");
   await expect(page.getByRole("heading", { name: "Before moving on" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Build for Pico 2" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Compile for Pico 2" })).toBeVisible();
   await expect(page.locator("#source")).toHaveValue(starter);
   await expect(page.locator("#run")).toBeEnabled();
   const editor = page.getByRole("textbox", { name: "Assembly source: hello.s" });
@@ -195,4 +195,42 @@ test("stopping while a tool downloads prevents late output and permits a fresh r
   await expect(page.locator("#console")).toHaveJSProperty("textContent", "Assembly works!\n");
   await expect(page.locator("#opening-check-status")).toContainText("Practical check complete");
   expect(executions).toHaveLength(1);
+});
+
+test("opening resource rows and optional hardware purpose stay consistent", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "This test sets all review viewport widths.");
+  for (const [route, count] of [["hello-world", 3], ["meet-the-machine", 5], ["source-to-machine", 5]]) {
+    await page.goto("/lessons/" + route + "/");
+    const resources = page.locator(".lesson-resources");
+    if (route === "hello-world")
+      await expect(page.locator(".run-actions").getByRole("button", {name: "Compile for Pico 2"})).toBeEnabled();
+    else
+      await expect(resources.getByRole("button", {name: "Open current code in Playground"})).toBeEnabled();
+    const rows = resources.locator(":scope > details:visible");
+    await expect(rows).toHaveCount(count);
+    for (const width of [390, 820, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      for (const theme of ["light", "dark"]) {
+        await setTheme(page, theme);
+        expect(await rows.evaluateAll(elements => elements.every(row => {
+          const summary = row.querySelector(":scope > summary");
+          return row.classList.contains("resource-row") &&
+            getComputedStyle(summary).display === "flex" &&
+            summary.querySelector("svg.ui-icon") &&
+            summary.querySelector(".resource-label") &&
+            summary.querySelector(".resource-chevron");
+        }))).toBe(true);
+        expect(await resources.evaluate(el => {
+          const nav = document.querySelector(".lesson-navigation");
+          return Boolean(el.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING) &&
+            document.documentElement.scrollWidth <= innerWidth;
+        })).toBe(true);
+        const detail = route === "hello-world" ? resources.locator("#hello-browser-help") : resources.locator(".opening-extra");
+        await detail.locator("summary").click();
+        await expect(detail.locator(".explanation-body")).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        await detail.locator("summary").click();
+      }
+    }
+  }
 });

@@ -31,6 +31,7 @@ import { createWorkbench } from "./workbench-controller.js";
 import { setupTheme, renderCompletion } from "./home.js";
 import { setupCourseNavigation } from "./navigation.js";
 import { createPlaygroundLayout } from "../playground/layout.js";
+import { fromLesson, transferFragment } from "../playground/projects.js";
 import { mountProjects } from "../playground/app.js";
 import projectConfig from "./project-tools-config.js";
 import { resourceSummary } from "./html.js";
@@ -157,3 +158,24 @@ else host.hidden=true;
 if (lesson.module === "debugging") layout.select("debugger");
 else if (requiredMemory && !lesson.hartPairReference&&!lesson.staticFenceReference&&!lesson.typedBootReference&&!typedBaremetalObservation(lesson)&&!xiObserver) layout.select("memory");
 if(lesson.hartPairReference||lesson.staticFenceReference||lesson.typedBootReference||typedBaremetalObservation(lesson)||xiObserver)layout.setToolsOpen(false);
+
+const transferButton = document.getElementById("open-lesson-playground");
+if (transferButton) {
+  function refreshTransfer() {
+    transferButton.disabled = !controller.snapshot().curriculum;
+  }
+  window.addEventListener("riscv-workbench-source-changed", refreshTransfer);
+  refreshTransfer();
+  transferButton.addEventListener("click", () => {
+    const { lesson, source, fixture, activity, draft } = controller.snapshot();
+    try {
+      const project = fromLesson(lesson, source, fixture, activity);
+      project.origin.draft = draft;
+      location.assign("../../playground/" + transferFragment(project));
+    } catch (error) {
+      const message = document.getElementById("lesson-transfer-error");
+      message.textContent = error.message;
+      message.hidden = false;
+    }
+  });
+}

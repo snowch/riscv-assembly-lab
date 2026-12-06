@@ -12,11 +12,14 @@ if (group) {
   const host=mode==="host";
   const opening=group.dataset.opening==="true";
   const current = () => mode==="external" ? window.riscvExternalEditor?.snapshot() : window.riscvWorkbench?.snapshot();
-  const outputs = JSON.parse(group.dataset.outputs);
+  const defaultOutputs = JSON.parse(group.dataset.outputs);
+  const profiles = JSON.parse(document.getElementById("playground-firmware")?.textContent || "{}");
+  let outputs = defaultOutputs;
   const drafts = JSON.parse(group.dataset.drafts || "null");
   const isProject = group.dataset.project === "true";
   const allowC=group.dataset.cCompiler==="true";
-  const memory = JSON.parse(group.dataset.memory);
+  const defaultMemory = JSON.parse(group.dataset.memory);
+  let memory = defaultMemory;
   const build = document.getElementById("pico-companion-build");
   const download = document.getElementById("pico-companion-download");
   const elfDownload = document.getElementById("pico-companion-elf");
@@ -37,6 +40,15 @@ if (group) {
     }
   });
   let worker, timer, url, elfUrl, captured;
+  function profileFor(value) {
+    const origin = value?.lesson.origin;
+    return mode === "standalone" && origin && Object.hasOwn(profiles, origin.id)
+      ? profiles[origin.id] : null;
+  }
+  function supportedDraft(value) {
+    const profile = profileFor(value);
+    return !profile?.drafts || profile.drafts.includes(value.lesson.origin.draft ?? "explore");
+  }
   function snapshot() {
     const value = current();
     if (!value || (!host&&value.lesson.language !== "asm") || value.lesson.kind !== "program") return null;
@@ -47,7 +59,7 @@ if (group) {
       return {key:JSON.stringify(value.project),project:value.project,scriptUnchanged:configUnchanged};
     }
     if(mode==="standalone" ? value.curriculum : (!value.curriculum || value.lesson.id !== id)) return null;
-    if (drafts && !drafts.includes(value.draft)) return null;
+    if ((drafts && !drafts.includes(value.draft)) || !supportedDraft(value)) return null;
     if (isProject) {
       if (!value.project) return null;
       const authored = value.lesson.projectDrafts?.[value.draft];
@@ -87,12 +99,35 @@ if (group) {
     feedback.hidden = false;
     build.disabled = snapshot() === null;
   }
+  let lastProfile;
+  function updatePlaygroundReport(view) {
+    const profile = profileFor(view);
+    if (profile === lastProfile) return;
+    lastProfile = profile;
+    outputs = profile?.outputs ?? defaultOutputs;
+    memory = profile?.memory ?? defaultMemory;
+    const fields = [...new Set(outputs.map(o => o.register)), ...memory.map(m => m.symbol)];
+    const scope = profile?.scope || group.dataset.scope;
+    group.querySelector(".pico-scope:last-child").textContent = scope;
+    targetDetails.querySelector("summary").textContent = "Pico 2 report: " + fields.join(", ");
+    targetDetails.querySelector("p").textContent = "At exit, USB serial reports only these named values: " + fields.join(", ") + ".";
+    const supportParts = picoTargetSupport(outputs, memory);
+    supportCode.textContent = support.open
+      ? supportParts.prefix + "\n# The current editor source is inserted here, unchanged.\n" + supportParts.suffix + "\n" : "";
+    download.download = (profile ? view.lesson.origin.id : id) + "-pico2.uf2";
+  }
   function refresh() {
     const source = snapshot();
     group.hidden = source === null;
-    targetDetails.hidden = source === null;
+    if (targetDetails) targetDetails.hidden = source === null;
     const view=current();
-    unavailable.hidden=mode==="standalone" ? !(view && !view.curriculum && view.lesson.kind!=="program") : !(view?.curriculum && view.lesson.id===id && drafts && !drafts.includes(view.draft));
+    if (mode === "standalone") {
+      updatePlaygroundReport(view);
+      unavailable.textContent = supportedDraft(view)
+        ? "Pico 2 build requires a complete assembly program. Open or import one."
+        : "This lesson draft uses browser-only instructions. Open a supported lesson draft in Playground to build firmware.";
+    }
+    unavailable.hidden=mode==="standalone" ? !(view && !view.curriculum && (view.lesson.kind!=="program" || !supportedDraft(view))) : !(view?.curriculum && view.lesson.id===id && drafts && !drafts.includes(view.draft));
     if (source === null || (captured !== undefined && captured !== source.key)) {
       stop();
       clearDownload();

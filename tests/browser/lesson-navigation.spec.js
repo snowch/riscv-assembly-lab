@@ -69,7 +69,8 @@ test("breadcrumbs provide a compact accessible course menu and reveal the linked
       await expect(page.locator("#add-before-t2")).toHaveText("—");
       await expect(page.locator("#add-after-t2")).toHaveText("—");
       const resources = page.getByRole("region", { name: "Lesson resources" });
-      await expect(resources.locator("summary")).toHaveCount(5);
+      await expect(resources.locator("summary")).toHaveCount(6);
+      await expect(resources.locator("#pico-build-help > summary")).toHaveText("Build and install on Pico 2");
       const reference = resources.locator("#lesson-references");
       await expect(reference.locator("summary > .ui-icon")).toBeVisible();
       await expect(reference.locator(".resource-description")).toContainText(
@@ -78,7 +79,7 @@ test("breadcrumbs provide a compact accessible course menu and reveal the linked
       // Complete-source reference intentionally has no second visible listing.
       await expect(resources.locator("#complete-program")).toBeHidden();
       await expect(resources.locator("#complete-program-guide")).toBeHidden();
-      await expect(resources.locator("summary:visible")).toHaveCount(3);
+      await expect(resources.locator("summary:visible")).toHaveCount(4);
       for (const summary of await resources.locator("summary:visible").all()) {
         await expect(summary.locator(".resource-chevron svg")).toBeVisible();
         expect(
