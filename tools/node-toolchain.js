@@ -8,6 +8,11 @@ export async function tool(name) {
   vm.runInNewContext(await readFile(new URL(`../site/vendor/binutils/riscv64-linux-gnu-${name}.js`, import.meta.url), 'utf8'), context);
   return context.module.exports;
 }
+export async function picoCCompiler() {
+  const context={require,module:{exports:{}},exports:{},process:{...process,exitCode:0},console,__dirname:'/tmp',TextEncoder,TextDecoder,WebAssembly,performance,setTimeout,clearTimeout};
+  vm.runInNewContext(await readFile(new URL('../site/vendor/pico-gcc/cc1.js',import.meta.url),'utf8'),context);
+  return context.module.exports;
+}
 export async function assets() {
   const base = new URL('../site/', import.meta.url);
   return {

@@ -1,4 +1,5 @@
 // Copyright © 2026 Christopher Snow
+import {compilePicoC} from "../site/pico2/c-compiler.js";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -6,7 +7,7 @@ import { buildProgram } from "../site/build.js";
 import { pico2Uf2 } from "../site/pico2/uf2.js";
 import { sharedPicoSource, picoTargetSupport } from "../site/pico2/shared-source.js";
 import { picoProjectSource } from "../site/pico2/project-source.js";
-import { tool } from "../tools/node-toolchain.js";
+import { tool, picoCCompiler } from "../tools/node-toolchain.js";
 
 const root = new URL("../site/", import.meta.url), read = path => readFile(new URL(path, root));
 const companions = JSON.parse(await readFile(new URL("../content/pico2/companions.json", import.meta.url)));
@@ -20,8 +21,11 @@ const firmwareAssets = {
 const factories = { as: await tool("as"), ld: await tool("ld") };
 const build = (id, source, outputs, memory) => buildProgram(sharedPicoSource(source, outputs, memory), firmwareAssets, factories, id + "-pico2.s");
 const multicoreRuntime=new Uint8Array(await read("pico2/runtime-multicore.o"));
-const buildProject = (project, outputs, memory, multicore=false) => {
-  const {filename,source,...options}=picoProjectSource(project,outputs,memory);
+const buildProject = async (project, outputs, memory, multicore=false, allowC=false) => {
+  const {filename,source,cSources,...options}=picoProjectSource(project,outputs,memory,allowC);
+  if(cSources?.length){const factory=await picoCCompiler(),wasm=await WebAssembly.compile(await read("vendor/pico-gcc/cc1.wasm"));
+    for(const file of cSources){const compiled=await compilePicoC(file,wasm,factory);options.asmSources.push({name:compiled.name,source:compiled.source});}
+  }
   return buildProgram(source,{...firmwareAssets,...options,...(multicore?{objects:{"runtime.o":multicoreRuntime}}:{})},factories,filename);
 };
 function verify(elf) {
@@ -37,7 +41,7 @@ function dataFrom(html) {
   return JSON.parse(html.match(/id="lesson-data">([\s\S]*?)<\/script>/)[1]);
 }
 test("each enabled Pico target compiles the actual single editor source unchanged", async () => {
-  for (const [id, {outputs,memory,project,drafts,standalone,external,multicore}] of Object.entries(companions)) {
+  for (const [id, {outputs,memory,project,drafts,standalone,external,multicore,cCompiler}] of Object.entries(companions)) {
     assert.ok(catalogue.some(x=>x.id===id),id);
     const html = (await read(standalone?"playground/index.html":"lessons/" + id + "/index.html")).toString();
     if(standalone){
@@ -71,6 +75,7 @@ test("each enabled Pico target compiles the actual single editor source unchange
         if(id==="pc-relative-relocations"&&draft==="exercise"){
           await assert.rejects(buildProject(files,outputs,memory),/dangerous relocation|linking failed/i);continue;
         }
+        if(id==="mixed-project-repair"&&draft==="linkError"){await assert.rejects(buildProject(files,outputs,memory,false,true),/undefined reference|linking failed/i);continue;}
         let submitted=files;
         if (id==="array-statistics" && draft==="explore"){
           await assert.rejects(async()=>buildProject(files,outputs,memory),/Enter code/);
@@ -86,7 +91,7 @@ test("each enabled Pico target compiles the actual single editor source unchange
           const folder="separate-caller-"+draft.replace(/-practice$/,"");
           submitted.files.find(f=>f.name==="stats.s").source=await readFile(new URL("../content/chapter-14/"+folder+"/stats.s",import.meta.url),"utf8");
         }
-        const {elf,diagnostics}=await buildProject(submitted,outputs,memory,multicore);
+        const {elf,diagnostics}=await buildProject(submitted,outputs,memory,multicore,cCompiler);
         assert.equal(verify(elf).length%512,0,id+":"+draft);
         assert.doesNotMatch(diagnostics,/end of file not at end of a line/i,id+":"+draft);
       }

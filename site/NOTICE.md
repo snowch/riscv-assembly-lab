@@ -30,6 +30,12 @@ The lesson sequence, trip-computer situations, exercises and predict/run/inspect
 
 RISC-V instructions are checked against the official ISA manual and calling convention linked from each lesson. RISC-V has no Arm NZCV flags; arithmetic checks and branches are rewritten accordingly. RV64 W arithmetic sign-extends its 32-bit result. The concluding environment is xv6/ELF, not Arm Raspberry Pi startup. Optional floating-point material interprets binary32 bits using integer loads and a labelled numeric interpretation; it does not execute floating-point instructions in the guest.
 
+## Pico 2 RV32 C frontend
+
+The Pico mixed C/assembly activities compile the actual submitted C files independently with [GNU GCC 15.2.0](vendor/pico-gcc/cc1.js) / [WebAssembly](vendor/pico-gcc/cc1.wasm), targeting RV32 ILP32. This frontend was built locally from pinned official source, not copied from a third-party binary. The browser RV64 compiler remains TinyCC. These freestanding activities use the board startup/output adapter and pinned SDK link, not a complete browser C standard library.
+
+GCC is GPL-3.0-or-later ([licence](vendor/pico-gcc/COPYING3)). Complete corresponding source for GCC and linked math libraries: [GCC 15.2.0](sources/gcc-15.2.0.tar.xz), [GMP 6.3.0](sources/gmp-6.3.0.tar.xz), [MPFR 4.2.1](sources/mpfr-4.2.1.tar.xz), [MPC 1.3.1](sources/mpc-1.3.1.tar.gz), [zlib 1.3.1](sources/zlib-1.3.1.tar.gz). [Build script](sources/build-pico-gcc.sh) pins Emscripten 4.0.21, source hashes and flags; [third-party notices](vendor/pico-gcc/THIRD-PARTY-NOTICES.txt) retain licence and exact build-tool revisions. These archives are optional downloads, not required to run the lab.
+
 ## Runtime correction and reproducible source
 
 The CPU wrapper and WebAssembly binary are now **rebuilt from the same pinned riscv-rust revision**, with a targeted permission correction. The prior binary ignored PTE U bits, so user loads could incorrectly read xv6’s guard page. The patch enforces User/Supervisor page permissions, SUM/MXR, MPRV’s current MPP positions and translation-cache invalidation, including SFENCE.VMA. It does not claim complete privileged-ISA conformance. The 16 MiB guest/debugger bounds workaround remains.

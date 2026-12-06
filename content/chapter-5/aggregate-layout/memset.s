@@ -1,4 +1,6 @@
 .option norvc
+# The board runtime already supplies the SDK/newlib memset.
+.ifndef LAB_PICO2
 .text
 .globl memset
 memset:
@@ -11,3 +13,5 @@ memset_loop:
     bnez a2,memset_loop
 memset_done:
     ret
+
+.endif

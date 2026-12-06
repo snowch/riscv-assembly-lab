@@ -75,7 +75,20 @@
     "site/sources/riscv-rust-clint-pending-source.tar.gz": "2b94116b7654d189f18a00fd0067f73691cb5a3929a05607220a039a67724572",
     "site/sources/riscv-rust-clint-pending.patch": "3a72e1e935b899ad7b81ffb2043ec11376a7aee2edfc8a48a6aebdc31a29c762",
     "site/sources/riscv-rust-stage6-hartpair.patch": "c850be507d65aea314362eac452455d27ce10bf8b9102e8701bac52a37ddde15",
-    "site/sources/riscv-rust-stage6-hartpair-source.tar.gz": "11240cc407aa76a40c040e28a1764942c7a5f5b34c31314e444b8bfad35800bc"
+    "site/sources/riscv-rust-stage6-hartpair-source.tar.gz": "11240cc407aa76a40c040e28a1764942c7a5f5b34c31314e444b8bfad35800bc",
+    "site/vendor/pico-gcc/cc1.js": "027ef25948ac64159ba4dea35fd08f65d6657915c3387a73b35b8d7ef8a86cc4",
+    "site/vendor/pico-gcc/COPYING3": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "site/vendor/pico-gcc/COPYING.RUNTIME": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+    "site/vendor/pico-gcc/COPYING3.LIB": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c",
+    "site/vendor/pico-gcc/THIRD-PARTY-NOTICES.txt": "0351ed70442def521591c81225908ad3163d4895d59cafd4dc0a9a6a8cbd1d02",
+    "site/vendor/pico-gcc/cc1.wasm": "764c671242bc35ff7fae4bf31bbbd112d0fd0ef2f4f40ad9fad80794405c7cc9",
+    "site/sources/gcc-15.2.0.tar.xz": "438fd996826b0c82485a29da03a72d71d6e3541a83ec702df4271f6fe025d24e",
+    "site/sources/gmp-6.3.0.tar.xz": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+    "site/sources/mpfr-4.2.1.tar.xz": "277807353a6726978996945af13e52829e3abd7a9a5b7fb2793894e18f1fcbb2",
+    "site/sources/mpc-1.3.1.tar.gz": "ab642492f5cf882b74aa0cb730cd410a81edcdbec895183ce930e706c1c759b8",
+    "site/sources/zlib-1.3.1.tar.gz": "17e88863f3600672ab49182f217281b6fc4d3c762bde361935e436a95214d05c",
+    "site/sources/build-pico-gcc.sh": "efcdf456a073b71cafeb54a64de97f0114ef39369bb18ed2d58967768bd387fd",
+    "site/vendor/pico-gcc/LICENSE-emscripten": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86"
   },
   "compiler": {
     "upstream": "lupyuen/tcc-riscv32-wasm",
@@ -110,5 +123,12 @@
     "toolchain": "raspberrypi/pico-sdk-tools@v2.3.1-0",
     "board": "pico2",
     "platform": "rp2350-riscv"
+  },
+  "picoGcc": {
+    "version": "15.2.0",
+    "target": "riscv32-unknown-elf/ilp32",
+    "emsdk": "4.0.21",
+    "source": "site/sources/gcc-15.2.0.tar.xz",
+    "build": "site/sources/build-pico-gcc.sh"
   }
 }

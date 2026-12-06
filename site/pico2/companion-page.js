@@ -12,6 +12,7 @@ if (group) {
   const outputs = JSON.parse(group.dataset.outputs);
   const drafts = JSON.parse(group.dataset.drafts || "null");
   const isProject = group.dataset.project === "true";
+  const allowC=group.dataset.cCompiler==="true";
   const memory = JSON.parse(group.dataset.memory);
   const build = document.getElementById("pico-companion-build");
   const download = document.getElementById("pico-companion-download");
@@ -72,6 +73,7 @@ if (group) {
     diagnostics.textContent = message;
     if (/\.s:\d+:/.test(message)) diagnostics.textContent += "\nAssembler line numbers refer to generated source, including the supplied support prefix.";
     if (/unrecognized opcode|illegal operands/i.test(message) && group.dataset.scope) diagnostics.textContent += "\nOlder saved drafts may lack current target branches. Keep your edits and compare with the current starter.";
+    if(id==="aggregate-layout-abi"&&/multiple definition.*memset|memset.*multiple definition/i.test(message))diagnostics.textContent+="\nKeep your edits; compare start.s and memset.s with the current starter. The Pico SDK already provides memset.";
     diagnostics.hidden = false;
     feedback.hidden = false;
     build.disabled = snapshot() === null;
@@ -130,7 +132,7 @@ if (group) {
     try {
       const active = new Worker(new URL("./build-worker.js", import.meta.url));
       worker = active;
-      timer = setTimeout(() => fail("The firmware build timed out."), 30000);
+      timer = setTimeout(() => fail("The firmware build timed out."), allowC?90000:30000);
       active.onmessage = ({data}) => {
         if (worker !== active || snapshot()?.key !== captured) { refresh(); return; }
         if (data.error) return fail(data.error);
@@ -161,7 +163,7 @@ if (group) {
       active.onerror = event => {
         if (worker === active) fail(event.message || "Could not start the firmware builder.");
       };
-      active.postMessage(source.project ? {...picoProjectSource(source.project,outputs,memory),multicore:group.dataset.multicore==="true"} : {source:sharedPicoSource(source.source, outputs, memory),filename:id+"-pico2.s"});
+      active.postMessage(source.project ? {...picoProjectSource(source.project,outputs,memory,allowC),multicore:group.dataset.multicore==="true"} : {source:sharedPicoSource(source.source, outputs, memory),filename:id+"-pico2.s"});
     } catch(error) { fail(error.message); }
   });
   window.addEventListener("pagehide", () => { stop(); clearDownload(); });

@@ -696,11 +696,18 @@
     "module": "chapter-5",
     "moduleTitle": "Chapter 5 — Calls, stack and ABI",
     "unit": "5.6",
-    "mode": "planned",
-    "next": "Needs a multi-object RV32 C/assembly build pipeline and ABI checks. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
+    "mode": "browser-build",
     "patterns": [
       "register-report"
-    ]
+    ],
+    "drafts": [
+      "explore",
+      "repair-a",
+      "project-b",
+      "repair-b"
+    ],
+    "observation": "USB serial: s1",
+    "next": "Same current C/assembly files, actual GCC RV32 ILP32. Compare the signed 32-bit result in s1 for examples with inputs, intermediate results and results in signed32 range. The browser call-boundary debugger is RV64 only."
   },
   {
     "id": "aggregate-layout-abi",
@@ -709,11 +716,17 @@
     "module": "chapter-5",
     "moduleTitle": "Chapter 5 — Calls, stack and ABI",
     "unit": "5.7",
-    "mode": "planned",
-    "next": "Needs the actual RV32 compiler and aggregate ABI, not reused RV64 byte offsets. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "drafts": [
+      "explore",
+      "repair-a"
+    ],
+    "observation": "USB serial: s1, s2, s3, s4; hex bytes at record (12 bytes)",
+    "next": "On Pico long is 32 bits: Record is 12 bytes, s2=120408. Pair is two 32-bit longs; Pair returns in a0/a1; the caller copies them to s3/s4. Change both visible total directives for comparison. SDK provides memset; browser uses the visible helper. Keep inputs, intermediate C calculations and results in signed32 range."
   },
   {
     "id": "stats-library",
@@ -821,11 +834,17 @@
     "module": "chapter-6",
     "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
     "unit": "6.7",
-    "mode": "planned",
-    "next": "Needs a multi-object RV32 C/assembly build pipeline and independent repair cases. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
+    "mode": "browser-build",
     "patterns": [
-      "program-output"
-    ]
+      "register-report"
+    ],
+    "drafts": [
+      "explore",
+      "linkError",
+      "wrongResult"
+    ],
+    "observation": "USB serial: s1",
+    "next": "Build every current C and assembly file with real GCC RV32 ILP32; missing names fail at link. Compare s1 with inputs, intermediate C calculations and results in signed32 range. Restore the browser linker to use the pinned board script."
   },
   {
     "id": "rebuild-exported-source",
@@ -834,9 +853,12 @@
     "module": "chapter-6",
     "moduleTitle": "Chapter 6 — Assembly, linking and executable files",
     "unit": "6.8",
-    "mode": "planned",
-    "next": "Export the exact board project, linker settings and build artifacts, then reimport. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
-    "patterns": []
+    "mode": "browser-build",
+    "patterns": [
+      "register-report"
+    ],
+    "observation": "USB serial: s1",
+    "next": "Current C and assembly compiled for RV32 ILP32; board ELF and UF2 are distinct from the browser RV64 TinyCC artifact. The independent export/rebuild exercise remains RV64. Restore the browser linker; the pinned Pico script is used."
   },
   {
     "id": "clock-latency-throughput",

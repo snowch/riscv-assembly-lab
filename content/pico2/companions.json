@@ -1980,5 +1980,90 @@
         "bytes": 8
       }
     ]
+  },
+  "c-assembly-interoperability": {
+    "project": true,
+    "cCompiler": true,
+    "outputs": [
+      {
+        "register": "s1",
+        "label": "s1",
+        "format": "signed"
+      }
+    ],
+    "drafts": [
+      "explore",
+      "repair-a",
+      "project-b",
+      "repair-b"
+    ],
+    "scope": "Same current C/assembly files, actual GCC RV32 ILP32. Compare the signed 32-bit result in s1 for examples with inputs, intermediate results and results in signed32 range. The browser call-boundary debugger is RV64 only."
+  },
+  "aggregate-layout-abi": {
+    "project": true,
+    "cCompiler": true,
+    "outputs": [
+      {
+        "register": "s1",
+        "label": "s1",
+        "format": "signed"
+      },
+      {
+        "register": "s2",
+        "label": "s2",
+        "format": "signed"
+      },
+      {
+        "register": "s3",
+        "label": "s3",
+        "format": "signed"
+      },
+      {
+        "register": "s4",
+        "label": "s4",
+        "format": "signed"
+      }
+    ],
+    "memory": [
+      {
+        "symbol": "record",
+        "label": "Record",
+        "bytes": 12
+      }
+    ],
+    "drafts": [
+      "explore",
+      "repair-a"
+    ],
+    "scope": "On Pico long is 32 bits: Record is 12 bytes, s2=120408. Pair is two 32-bit longs; Pair returns in a0/a1; the caller copies them to s3/s4. Change both visible total directives for comparison. SDK provides memset; browser uses the visible helper. Keep inputs, intermediate C calculations and results in signed32 range."
+  },
+  "mixed-project-repair": {
+    "project": true,
+    "cCompiler": true,
+    "outputs": [
+      {
+        "register": "s1",
+        "label": "s1",
+        "format": "signed"
+      }
+    ],
+    "drafts": [
+      "explore",
+      "linkError",
+      "wrongResult"
+    ],
+    "scope": "Build every current C and assembly file with real GCC RV32 ILP32; missing names fail at link. Compare s1 with inputs, intermediate C calculations and results in signed32 range. Restore the browser linker to use the pinned board script."
+  },
+  "rebuild-exported-source": {
+    "project": true,
+    "cCompiler": true,
+    "outputs": [
+      {
+        "register": "s1",
+        "label": "s1",
+        "format": "signed"
+      }
+    ],
+    "scope": "Current C and assembly compiled for RV32 ILP32; board ELF and UF2 are distinct from the browser RV64 TinyCC artifact. The independent export/rebuild exercise remains RV64. Restore the browser linker; the pinned Pico script is used."
   }
 }

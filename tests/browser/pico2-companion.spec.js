@@ -246,3 +246,22 @@ test("ordered message passing retains the conceptual model and uses a real two-h
  await fillSource(page,source.replace("MESSAGE,42","MESSAGE,99"));
  await expect(dl).toBeHidden();
 });
+
+test("mixed C project compiles the current non-entry C source with real RV32 GCC",async({page})=>{
+ test.setTimeout(180000);
+ await page.goto("/lessons/c-assembly-interoperability/");
+ const picker=page.locator("#project-file-picker"), build=page.locator("#pico-companion-build"), uf2=page.locator("#pico-companion-download"), elf=page.locator("#pico-companion-elf");
+ await expect(page.locator(".source-code-editor .cm-content")).toHaveCount(1);
+ await build.click();await expect(elf).toBeVisible({timeout:100000});
+ const save1=page.waitForEvent("download");await elf.click();const before=await readFile(await (await save1).path());
+ await picker.selectOption("calculate.c");
+ const c=await page.locator("#source").inputValue();
+ await fillSource(page,c.replace("* 2","* 3"));
+ await expect(uf2).toBeHidden();
+ await build.click();await expect(elf).toBeVisible({timeout:100000});
+ const save2=page.waitForEvent("download");await elf.click();const after=await readFile(await (await save2).path());
+ expect(after[4]).toBe(1);expect(after.equals(before)).toBe(false);
+ await fillSource(page,c.replaceAll("asm_add","undefined_asm_add"));await expect(uf2).toBeHidden();
+ await build.click();await expect(page.locator("#pico-companion-diagnostics")).toContainText(/undefined reference/i,{timeout:100000});
+ await expect(uf2).toBeHidden();
+});

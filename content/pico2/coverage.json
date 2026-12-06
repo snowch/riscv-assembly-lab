@@ -1,33 +1,7 @@
 {
-  "c-assembly-interoperability": {
-    "mode": "planned",
-    "next": "Needs a multi-object RV32 C/assembly build pipeline and ABI checks. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
-    "patterns": [
-      "register-report"
-    ]
-  },
-  "aggregate-layout-abi": {
-    "mode": "planned",
-    "next": "Needs the actual RV32 compiler and aggregate ABI, not reused RV64 byte offsets. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
   "linker-scripts-placement": {
     "mode": "target-limited",
     "next": "The learner edits an xv6 linker script. The Pico SDK linker script must preserve flash boot metadata, startup and RAM ranges; needs a separate explicit board placement workflow.",
-    "patterns": []
-  },
-  "mixed-project-repair": {
-    "mode": "planned",
-    "next": "Needs a multi-object RV32 C/assembly build pipeline and independent repair cases. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
-    "patterns": [
-      "program-output"
-    ]
-  },
-  "rebuild-exported-source": {
-    "mode": "planned",
-    "next": "Export the exact board project, linker settings and build artifacts, then reimport. Browser TinyCC produces ELF64; a real RV32 C compiler and matching ABI are still required.",
     "patterns": []
   },
   "branch-prediction-model": {
