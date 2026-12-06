@@ -85,13 +85,6 @@
     "next": "Pico 2 cannot execute RVV masks or active lengths; a scalar bounded-loop analogy is not a vector implementation.",
     "patterns": []
   },
-  "rvwmo-message-passing": {
-    "mode": "planned",
-    "next": "Design a bounded two-hart observation; finite board runs cannot prove the memory model.",
-    "patterns": [
-      "memory-report"
-    ]
-  },
   "coherence-consistency": {
     "mode": "target-limited",
     "next": "A model coherence result is not a measured board policy; plan a qualified shared-memory comparison.",

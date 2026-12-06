@@ -421,7 +421,7 @@ function pairSnapshot(when,trace=null) {
     return {hart,pc:text(r[0]),hartId:text(r[1]),registers:pairRegisters(r),
       ...(["reservation-retry","shared-counter-repair"].includes(lesson.id)?{reservation:{active:r[4]===1n,address:r[4]===1n?text(r[5]):null}}:{})};
   });
-  const actual=harts[selectedHart],counter=pairWord("counter"),diagnostic=pairDiagnostic(),done=diagnostic?null:pairWord("done");
+  const actual=harts[selectedHart],counter=pairWord(lesson.id==="rvwmo-message-passing"?"received":"counter"),diagnostic=pairDiagnostic(),done=diagnostic?null:pairWord("done");
   const lock=lesson.id==="lock-acquire-release"?pairWord("lock",4):null;
   const memory={address:counter?.address??text(built.data),bytes:counter?[...counter.bytes,...Array(56).fill(null)]:Array(64).fill(null)};
   send("snapshot",{state:{registers:actual.registers,memory,initial:{sp:null,pc:text(built.entry)},
@@ -433,7 +433,7 @@ function pairSnapshot(when,trace=null) {
 function pairAdvance(hart) {
   const before=pair.snapshot(hart),peer=pair.snapshot(1-hart),pc=before[0],instruction=pairInstruction(pc);
   if(!instruction)throw Error("No linked instruction at selected hart PC.");
-  const op=instruction.trim(),counter=pairWord("counter"),lock=lesson.id==="lock-acquire-release"?pairWord("lock",4):null;
+  const op=instruction.trim(),counter=pairWord(lesson.id==="rvwmo-message-passing"?"received":"counter"),lock=lesson.id==="lock-acquire-release"?pairWord("lock",4):null;
   const reservation=["reservation-retry","shared-counter-repair"].includes(lesson.id);
   // Recognize actual linked instructions and actual effective address, not
   // learner source spelling. Only the previously qualified named words.
@@ -466,7 +466,7 @@ function pairAdvance(hart) {
   if(peer.length!==peerAfter.length||peer.some((v,i)=>v!==peerAfter[i]&&!(i===4&&peerReservationCleared)))
     throw Error("Peer architectural state did not remain stopped during the selected ISA step.");
   if(kind&&pairEvents.length<256){
-    const observed=lockKind?pairWord("lock",4):pairWord("counter"),memory=lockKind?lock:counter;
+    const observed=lockKind?pairWord("lock",4):pairWord(lesson.id==="rvwmo-message-passing"?"received":"counter"),memory=lockKind?lock:counter;
     pairEvents.push({hart,kind,pc:text(pc),afterPC:text(after[0]),oldMemory:memory.value,
       newMemory:observed?.value??null,returned:["store","sc","release"].includes(kind)||rd==="zero"?null:text(raw(after,rd)),
       ...(lesson.id==="lock-acquire-release"&&!lockKind?{lockAtAccess:lock?.value??null}:{}),

@@ -208,8 +208,8 @@ export function mountProjectReference(root,lesson){
    const lrsc=e=>e?.kind==="lr"?"H"+e.hart+" LR read "+v(e.returned)+(e.reservationActive?" · reserved":" · no reservation"):
       e?.kind==="sc"?"H"+e.hart+" SC status "+v(e.status)+" · RAM "+v(e.oldMemory)+"→"+v(e.newMemory):null;
    const step=last?.kind==="amoadd"?"Actual H"+last.hart+" AMO returned "+v(last.returned)+"; RAM "+v(last.newMemory):
-      last?"Actual H"+last.hart+" "+last.kind+"; RAM "+v(last.newMemory):"No observed counter access yet.";
-   const counter="Shared counter "+v(p.counter?.value),lockReading=lockLesson?" · Lock "+v(p.lock?.value):"";
+      last?"Actual H"+last.hart+" "+last.kind+"; RAM "+v(last.newMemory):(lesson.id==="rvwmo-message-passing"?"No observed received-value access yet.":"No observed counter access yet.");
+   const counter=(lesson.id==="rvwmo-message-passing"?"Received value ":"Shared counter ")+v(p.counter?.value),lockReading=lockLesson?" · Lock "+v(p.lock?.value):"";
    set("project-observation-status",atResult?"Both harts paused at actual hart 0 inspect_result; Continue to park.":diagnostic?"Both harts paused; Step advances the selected hart and holds peer instructions/registers. The shared numerical store may clear the other reservation.":reservation?"Both harts paused; Step advances the selected hart and holds peer instructions/registers. A successful shared SC may clear the peer reservation.":"Both harts paused; Step advances the selected hart and holds the peer paused, not physical concurrent timing.");
    set("pair-registers",p.harts.map(x=>"Hart "+x.hart+" · ID "+v(x.hartId)+" · PC "+x.pc+" · t2 "+x.registers.t2+
      (reservation?" · t3 "+x.registers.t3+" · t4 "+x.registers.t4+(diagnostic?" · t5 "+x.registers.t5:"")+" · reservation "+(x.reservation?.active?x.reservation.address:"none"):"")).join(" / "));

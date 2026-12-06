@@ -1946,5 +1946,39 @@
     ],
     "scope": "Pico schedules SDK hardware alarm callbacks, prints from foreground, then reports actual callback count, foreground print attempts, requested count and failure flag. COUNT 0\u20139, DELTA 1000\u20131000000 us. No physical timing or raw trap claim.",
     "project": true
+  },
+  "rvwmo-message-passing": {
+    "outputs": [
+      {
+        "register": "t2",
+        "label": "received",
+        "format": "signed"
+      }
+    ],
+    "scope": "Ordered message comparison only. Both completion words 1 means completed; 2 timeout, 0 incomplete. Compare received value with MESSAGE. Finite execution cannot prove RVWMO or weak outcomes. SDK launch/reset may block; no physical timing.",
+    "project": true,
+    "multicore": true,
+    "memory": [
+      {
+        "symbol": "payload",
+        "label": "payload",
+        "bytes": 4
+      },
+      {
+        "symbol": "flag",
+        "label": "flag",
+        "bytes": 4
+      },
+      {
+        "symbol": "received",
+        "label": "received",
+        "bytes": 4
+      },
+      {
+        "symbol": "done",
+        "label": "done",
+        "bytes": 8
+      }
+    ]
   }
 }

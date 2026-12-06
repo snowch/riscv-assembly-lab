@@ -1136,16 +1136,25 @@ for(const lesson of localOrdering){
  const context=lesson.id==="rvwmo-message-passing"
   ?"Conceptual model, not a CPU run. H0 writes data then flag. H1 reads data only if flag=1."
   :"Conceptual model, not a CPU run. Coherence orders each address, not all addresses.";
+ const message=lesson.id==="rvwmo-message-passing"?await (async()=>{
+  const dir=new URL("../content/chapter-10/rvwmo-message-passing/",import.meta.url);
+  const files=await Promise.all(["lesson.s","lab.ld"].map(async name=>({name,source:await readFile(new URL(name,dir),"utf8")})));
+  const starter=files[0].source;
+  await writeFile(new URL("lessons/rvwmo-message-passing/lesson.s",root),starter);
+  return {...lesson,kind:"program",language:"asm",starter,target:"bare-metal",memory:"data",foldSource:false,referenceShell:"result",projectReference:true,hartPairReference:true,numberReadings:"arithmetic",chapterResultLabel:"inspect_result",observe:["s0","t2"],result:"t2",chapterDrafts:{},references:["rv64","qemu-virt"],projectDrafts:{explore:{entry:"lesson.s",files,boundaries:[],debugLabels:["_start"],results:["t2"],dataLabels:["payload","flag","received","done"],artifactFocus:"elf",buildOptions:{target:"bare-metal",hartCount:2,march:"rv64ima_zicsr_zifencei",mabi:"lp64",assemblerRelax:false,linkerRelax:false,linkerScript:"lab.ld"}}}};
+ })():null;
+ const activity=message?`<section class="next-step"><div><h2>Optional: run the ordered case</h2><p>Hart 0 writes the payload, fences, then sets the flag. Hart 1 waits for the flag, fences, then reads the payload. Change MESSAGE to 42, -7 or 99. Predict received value, then run here or build for Pico 2. Compare only when both completion words are 1. The browser reports the received value and completion words, not a trace of all flag/payload accesses. This finite run does not prove the memory model or demonstrate a weak outcome.</p></div></section>${workbenchMarkup(message,{identity:toolCopy.identity,feedback:toolCopy.lessonFeedback,overview:projectReferenceMarkup(message),sourceControls:chapterSourceControls(message),liveSummary:liveStepSummaryMarkup("encoding").replace('<a href="#number-observation">','<label id="pair-select-label" hidden>Inspect hart <select id="pair-hart-select" disabled><option value="0">Hart 0</option><option value="1">Hart 1</option></select></label><a href="#number-observation">')})}${programResourcesMarkup(message)}<details id="lesson-references" class="explanation resource-row"><summary>Program references</summary><ul>${sourceReferences(message)}</ul></details></section>`:"";
  const body=`<div class="course-layout"><main id="main" class="machine-lesson performance-cache ordering-lesson">${courseNavigation.navigation(lesson.id)}
   <div class="intro"><h1>${escape(courseNavigation.label(lesson.id))}</h1></div>
   <p class="ordering-limit">${escape(context)}</p>
   ${orderingMarkup(lesson)}
+  ${activity}
   <details class="explanation"><summary>Change it and compare</summary><p>${inline(lesson.experiment.task)}</p><p>${inline(lesson.experiment.hint)}</p><ul>${lesson.referenceVersions.map(ref=>`<li><a href="${escape(ref.url)}">${escape(ref.title)}</a></li>`).join("")}</ul></details>
   <div class="lesson-completion"><label><input type="checkbox" id="lesson-complete"> Mark lesson complete</label><p>Saved in this browser when storage is available.</p></div>
   ${adjacent(lesson.id)}</main></div>`;
  await writeFile(new URL("lessons/"+lesson.id+"/index.html",root),document(courseNavigation.label(lesson.id),body,{
-  composition:true,script:"../../course/ordering-reference-page.js",styles:["../../course/performance-reference.css","../../course/ordering-reference.css"],
-  data:`<script type="application/json" id="lesson-data">${JSON.stringify(lesson).replaceAll("<","\\u003c")}</script>`
+  composition:true,script:message?"../../course/lesson.js":"../../course/ordering-reference-page.js",styles:["../../course/performance-reference.css","../../course/ordering-reference.css",...(message?["../../course/reference-workbench.css","../../course/number-readings.css"]:[])],
+  data:`<script type="application/json" id="lesson-data">${JSON.stringify(message??lesson).replaceAll("<","\\u003c")}</script>`
  }));
 }
 for(const lesson of chapterEight.filter(l=>!l.fpReference)){

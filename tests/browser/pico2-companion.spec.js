@@ -229,3 +229,20 @@ test("timer callback firmware uses the current visible SDK alarm source",async({
   await build.click();
   await expect(page.locator("#pico-companion-diagnostics")).toContainText(/undefined reference/i,{timeout:35000});
 });
+
+test("ordered message passing retains the conceptual model and uses a real two-hart shared source",async({page})=>{
+ test.setTimeout(120000);
+ await page.goto("/lessons/rvwmo-message-passing/");
+ await expect(page.locator("#ordering-model")).toBeVisible();
+ await expect(page.locator(".source-code-editor .cm-content")).toHaveCount(1);
+ const source=await page.locator("#source").inputValue();
+ await fillSource(page,source.replace("MESSAGE,42","MESSAGE,-7"));
+ await page.locator("#run").click();
+ await expect(page.locator("#pair-memory")).toContainText("Received value -7",{timeout:60000});
+ await expect(page.locator("#pair-memory")).toContainText("H0 1 · H1 1");
+ await page.locator("#pico-companion-build").click();
+ const dl=page.locator("#pico-companion-download");
+ await expect(dl).toBeVisible({timeout:35000});
+ await fillSource(page,source.replace("MESSAGE,42","MESSAGE,99"));
+ await expect(dl).toBeHidden();
+});

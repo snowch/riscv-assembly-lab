@@ -1214,11 +1214,13 @@
     "module": "chapter-10",
     "moduleTitle": "Chapter 10 — Harts and atomics",
     "unit": "10.5",
-    "mode": "planned",
-    "next": "Design a bounded two-hart observation; finite board runs cannot prove the memory model.",
+    "mode": "browser-build",
     "patterns": [
+      "register-report",
       "memory-report"
-    ]
+    ],
+    "observation": "USB serial: t2; hex bytes at payload (4 bytes), flag (4 bytes), received (4 bytes), done (8 bytes)",
+    "next": "Ordered message comparison only. Both completion words 1 means completed; 2 timeout, 0 incomplete. Compare received value with MESSAGE. Finite execution cannot prove RVWMO or weak outcomes. SDK launch/reset may block; no physical timing."
   },
   {
     "id": "coherence-consistency",

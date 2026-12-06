@@ -388,7 +388,8 @@ test("the saved release keeps the canonical chapter, navigation, and catalogue a
       await next(page).click();await expect(page).toHaveURL(new RegExp("/lessons/"+id+"/$"));
       await expect(page.getByRole("navigation",{name:"Breadcrumb"})).toContainText("Chapter 10 — Harts and atomics");
       expect(await page.evaluate(()=>Boolean(navigator.serviceWorker.controller))).toBe(true);
-      if([4,5].includes(i)){await expect(page.locator("#ordering-model")).toBeVisible();await expect(page.locator("#run,#debug,#step")).toHaveCount(0);}
+      if(i===5){await expect(page.locator("#ordering-model")).toBeVisible();await expect(page.locator("#run,#debug,#step")).toHaveCount(0);}
+      else if(i===4){await expect(page.locator("#ordering-model")).toBeVisible();await expect(page.locator("#run")).toBeEnabled();}
       else{await expect(page.locator("#source")).toHaveValue(/\.option norvc/);await expect(page.locator("#run")).toBeEnabled();}
       console.log("OFFLINE_JOURNEY",id);
     }

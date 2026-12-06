@@ -1,12 +1,13 @@
 # Board events and harts — incremental Pico 2 coverage
 
-Continues #144 and the twelve additions in #146. Seven further scoped activities bring candidate coverage to **86/118**, with five planned, eighteen target-limited, and nine existing host-only routes. This is build qualification, not physical board execution.
+Continues #144 and the twelve additions in #146. Eight further scoped activities bring candidate coverage to **87/118**, with four planned, eighteen target-limited, and nine existing host-only routes. This is build qualification, not physical board execution.
 
 | Unit | Board activity and boundary |
 |---|---|
 | 10.1 | Actual SDK launch of core 1; RV32 shared word, bounded rendezvous, one final coordinator report. |
 | 10.3 | Both cores execute actual AMOADD.W against the same word; report completion and counter. |
 | 10.4 | Real LR.W/SC.W acquisition and release by two cores, bounded retries. |
+| 10.5 | Optional ordered producer/consumer comparison: actual fences and payload read, fixed received-value/completion report. The conceptual model of allowed observations remains separate; the serialized browser run and finite physical runs cannot establish RVWMO. |
 | 10.8 | Faulty and two reference drafts only; current own-repair remains out of scope. Report counter, lock and both completion words rather than claim a per-hart trace. |
 | 11.4 | Ordinary write via board adapter plus one actual SDK hardware alarm callback; not an OS exception on Pico. |
 | 12.6 | SDK interrupt entry/return, callback uses temporaries, foreground captures sentinel registers. Raw mtvec/mret and frame inspection stay on the browser virt target. |
@@ -36,3 +37,5 @@ python3 tools/prepare-pico2-runtime.py "$B" --multicore
 ```
 
 The independently rebuilt runtime was byte-identical (`sha256 6c4a1933344f8d86b4401d2780c41e372db4b295f1f5546e240c0edcbebee981`); all six multicore drafts linked actual SDK launch/reset and distinct core stacks. Independent native check of SDK alarm ABI confirmed the RV32 64-bit time return in a0/a1 and target argument in a1/a2 after alarm number in a0. Native RV64 linked instructions/data remain identical to the previous core drafts; typed browser exact-source scopes remain exact, not weakened. All candidate companions compile actual ELF32 and UF2 in the pinned browser build worker. Independent physical checks remain outstanding.
+
+For 10.5 the independently reviewed three MESSAGE variants (42, -7, 99) each assembled and linked to a valid actual board UF2. Desktop and phone exercised the real two-hart browser result −7 and completion words 1/1, then built current edited source for Pico, and invalidated the old download on edit. The exact browser scope permits only the three ordinary ordered cases, with unchanged linker/options; the original weak-order model still supports all conceptual fence toggles. The browser reports received data only, not an actual trace of every flag and payload access.

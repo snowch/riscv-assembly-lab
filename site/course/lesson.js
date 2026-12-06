@@ -1,3 +1,4 @@
+import { mountOrderingModel } from "./ordering-reference.js";
 import {typedBaremetalObservation,mountTypedBaremetal} from "./typed-baremetal-observation.js";
 import {mountPositiveXi} from "./chapter11-positive-observation.js";
 import { mountProcess } from "./process-observation.js";
@@ -44,6 +45,7 @@ renderCompletion();
 setupCourseNavigation();
 const lesson = JSON.parse(document.getElementById("lesson-data").textContent);
 if(lesson.fpConceptual)mountFloatingReference(document);
+if(lesson.id==="rvwmo-message-passing")mountOrderingModel(document.getElementById("ordering-model"));
 mountCounterWrap(document.getElementById("counter-wrap"), lesson.id);
 mountNumberScratch(document.getElementById("number-scratch"), lesson.numberReadings, document.getElementById("number-scratch-practice"));
 lesson.kind ??= lesson.language === "c" ? "c" : "asm";
