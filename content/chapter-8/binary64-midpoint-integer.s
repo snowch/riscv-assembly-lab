@@ -1,4 +1,4 @@
-# Exact positive tie: lower binary64 encoding 3ff00000:LOW + 2^-53.
+# Exact positive tie: value represented by 3ff00000:LOW, plus 2^-53.
 # Choose LOW 0 or 1. Software MODE: 0 RNE, 1 RTZ, 2 RDN, 3 RUP, 4 RMM.
 .equ LOW,0
 .equ MODE,0
