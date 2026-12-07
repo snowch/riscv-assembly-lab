@@ -100,15 +100,9 @@ body.reference-composition .unified-workbench { margin-top: 0; }
 .lesson-resources .opening-extra { max-width: none; }
 .opening-extra .explanation-body { min-width: 0; }
 
-/* One independent question at the point where progress can be recorded. */
+/* Lesson-specific preparation. */
 .learning-preparation { max-width: 78ch; margin-block: 8px; }
-.learning-check {
-  max-width: 78ch;
-  margin-block: 1.2rem;
-}
-.learning-check p { margin: 0; }
-.learning-check .learning-refresher { margin-top: .4rem; font-size: .85rem; color: var(--muted); }
-.project-active :is(.learning-preparation, .learning-check) { display: none; }
+.project-active .learning-preparation { display: none; }
 details.learning-preparation { margin-block: 0; border: 0; background: transparent; }
 details.learning-preparation > summary { color: var(--accent); cursor: pointer; font-size: .85rem; padding: 0; line-height: 1.4; min-height: 24px; }
 details.learning-preparation > p { margin-block: .4rem; }

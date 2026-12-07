@@ -782,8 +782,7 @@ const lessonReviewByTitle = new Map(courseNavigation.catalogue.map(lesson => {
     if (!lessonPositions.has(prerequisite) || lessonPositions.get(prerequisite) >= lessonPositions.get(lesson.id))
       throw new Error("Prerequisite must be an earlier lesson: " + lesson.id + " / " + prerequisite);
   }
-  const prerequisiteLinks = review.prerequisites.map(id => courseNavigation.catalogue[lessonPositions.get(id)]);
-  return [courseNavigation.label(lesson.id), { ...review, prerequisiteLinks, opening: lesson.unit.startsWith("1.") }];
+  return [courseNavigation.label(lesson.id), { ...review, opening: lesson.unit.startsWith("1.") }];
 }));
 if (Object.keys(learningDesign).length !== courseNavigation.catalogue.length)
   throw new Error("Unexpected learning-design review entries");
@@ -1138,7 +1137,6 @@ const helloWorkbench = workbenchMarkup(helloContext, { identity:toolCopy.identit
 const helloCommonPage = helloTemplate
   .replaceAll(escape(openingLesson.title), escape(courseNavigation.label(openingLesson.id)))
   .replace('<!-- hello-workbench -->', helloWorkbench)
-  .replace('<!-- learning-check -->', inline(learningDesign['hello-world'].check))
   .replace('<!-- opening-pico -->', helloPico.resources)
   .replace('<!-- hello-resources -->', programResourcesMarkup(helloContext))
   .replace('<!-- hello-help-summary -->', resourceSummary("Browser build, limits and debugging tools","guide"))
