@@ -112,7 +112,7 @@ test("every visible lesson label has its canonical number exactly once",async()=
     if(index<catalogue.length-1)assert.ok(footer.includes(`</span>${label(catalogue[index+1])}</a>`),item.id+" next");
   }
   const hello=await read("lessons/hello-world/index.html");
-  for(const text of ["Your goal:","Understand the program in three parts","Before moving on","Compile for Pico 2"])
+  for(const text of ["Your goal:","Understand the program in three parts","Compile for Pico 2"])
     assert.ok(hello.includes(text),text);
   assert.ok(hello.includes('data-companion="hello-world"'));
   // The first lesson must explain the same-source targets, not imply that
@@ -190,7 +190,7 @@ test("retired mapped routes are not active pages, aliases or links; technical co
  assert.match(guard,/In Chapter XI, lesson 11.7/);
 });
 
-test("each canonical lesson has reviewed preparation, earlier prerequisites and a reasoning check", async () => {
+test("each canonical lesson has reviewed preparation and no duplicate Before moving on section", async () => {
   const catalogue = JSON.parse(await read("course/catalog.json"));
   const review = JSON.parse(await read("../content/learning-design.json"));
   const positions = new Map(catalogue.map((lesson, index) => [lesson.id, index]));
@@ -202,19 +202,14 @@ test("each canonical lesson has reviewed preparation, earlier prerequisites and 
     const inline = value => escape(value).replace(/`([^`]+)`/g, "<code>$1</code>");
     assert.ok(entry.check.trim(), lesson.id);
     assert.ok(entry.prerequisites.every(id => positions.has(id) && positions.get(id) < positions.get(lesson.id)), lesson.id);
-    if (lesson.id === "hello-world") {
-      assert.ok(html.includes(inline(entry.check)), lesson.id);
-    } else {
-      const check = html.indexOf('class="learning-check"');
-      assert.ok(check > 0 && check < html.indexOf('id="lesson-complete"'), lesson.id);
-      assert.ok(html.includes(inline(entry.check)), lesson.id);
-      if (entry.prepare) {
-        const prep = html.indexOf('class="learning-preparation"');
-        const firstAction = html.indexOf('class="reference-first-action"');
-        assert.ok(prep > 0 && prep < check, lesson.id);
-        if (firstAction !== -1) assert.ok(prep < firstAction, lesson.id);
-        assert.ok(html.includes(inline(entry.prepare)), lesson.id);
-      }
+    assert.ok(!html.includes("Before moving on"), lesson.id);
+    assert.ok(!html.includes('class="learning-check"'), lesson.id);
+    if (lesson.id !== "hello-world" && entry.prepare) {
+      const prep = html.indexOf('class="learning-preparation"');
+      const firstAction = html.indexOf('class="reference-first-action"');
+      assert.ok(prep > 0, lesson.id);
+      if (firstAction !== -1) assert.ok(prep < firstAction, lesson.id);
+      assert.ok(html.includes(inline(entry.prepare)), lesson.id);
     }
     const target = board.find(row => row.id === lesson.id);
     assert.ok(target?.observation, lesson.id);
