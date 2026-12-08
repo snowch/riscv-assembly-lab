@@ -44,7 +44,10 @@ test("First-use definitions and actual opening steps "+route+(viewport?" "+viewp
     await expect(intro).toContainText("The program counter (PC) is the address of the next instruction");
     await expect(intro).toContainText("old t2 is not an input to ADD");
     await expect(intro).toContainText("the destination comes first");
-    await expect(intro).toContainText("x0 always reads zero");
+    await expect(intro).toContainText("x0 always reads zero and ignores writes");
+    await expect(intro).toContainText("set, copy and clear registers");
+    await expect(intro).toContainText("ADDI (add immediate) adds a number written directly in the instruction to a register value");
+    await expect(intro).toContainText("ADD adds the values in two registers");
   } else {
     await expect(intro).toContainText("pseudo-instruction that may expand into several machine instructions");
     await expect(task).toContainText("Count the rows in Machine instructions");
