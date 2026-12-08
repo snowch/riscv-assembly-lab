@@ -24,9 +24,8 @@ async function start(page) {
 }
 
 async function step(page) {
-  // The keyboard control intentionally retains its label and focus while an
-  // actual step is in flight. Wait for the new real PC and completed pause,
-  // not for the unchanged button label (which can admit a duplicate press).
+  // The keyboard control retains focus while an actual step is in flight.
+  // Wait for the new real PC and completed pause, not just the button label.
   const before=await field(page,"pc").textContent();
   await page.locator("#step").press("Enter");
   await expect(field(page,"pc")).not.toHaveText(before,{timeout:45000});

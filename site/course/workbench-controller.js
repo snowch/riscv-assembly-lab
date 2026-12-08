@@ -691,15 +691,21 @@ export function createWorkbench(
     $("debug").disabled = isHelloOutput() || busy || batch || executionUnavailable;
     debuggerPanel.setBusy({ busy, paused, batch });
     lineNumbers();
-    // Preserve keyboard focus for initial reference stepping as well as a
-    // single step. The click guard rejects another command until a real pause.
+    // Keep keyboard focus while preparing the runner or executing one step,
+    // but expose and visibly indicate the unavailable action until a real pause.
     const retainedStep = (isChapterDraft() || referenceStep) && stepInFlight && busy && !paused && !batch;
     const heldStatic=Boolean(paused&&(lesson.staticFenceReference&&state?.staticFence?.atResult||lesson.typedStorageReference&&state?.storageObservation?.held));
     const parked=state?.pairObservation&&builtInfo?.symbols?.some(s=>s.name==="park"&&BigInt(s.address)===BigInt(state.pairObservation.harts[state.pairObservation.selectedHart].pc));
     $("step").disabled = heldStatic||Boolean(parked)||executionUnavailable || isHelloOutput() || (!retainedStep && ((busy && !paused) || batch));
-    if(retainedStep)$("step").setAttribute("aria-disabled","true");
-    else $("step").removeAttribute("aria-disabled");
-    $("step").textContent = paused || stepInFlight === "step" ? "Step instruction" : "Start stepping";
+    if (retainedStep) {
+      $("step").setAttribute("aria-disabled", "true");
+      $("step").setAttribute("aria-busy", "true");
+    } else {
+      $("step").removeAttribute("aria-disabled");
+      $("step").removeAttribute("aria-busy");
+    }
+    $("step").textContent = retainedStep ? (stepInFlight === "start" ? "Preparing…" : "Stepping…")
+      : paused ? "Step instruction" : "Start stepping";
     $("continue").hidden = curriculum && (!paused||heldStatic);
     $("continue").disabled = heldStatic||isHelloOutput() || !paused || batch;
     if (lesson.loopLabel) {
@@ -1535,7 +1541,8 @@ export function createWorkbench(
     startRun(true, !lesson.elfStackReference);
   });
   $("step").addEventListener("click", () => {
-    if(batch || (busy&&!paused))return;
+    // ARIA-disabled buttons remain focusable; ignore their activation too.
+    if ($("step").disabled || $("step").getAttribute("aria-disabled") === "true" || batch || (busy && !paused)) return;
     if (paused) {
       stepInFlight=(isChapterDraft() || (curriculum && $("workbench").dataset.referenceShell === "step")) ? "step" : false;
       busy = true;

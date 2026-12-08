@@ -127,7 +127,6 @@
   #chapter-live-step a{display:inline-flex;align-items:center;min-height:44px;font-size:.85rem;}
 }
 
-#workbench #step[aria-disabled="true"]{opacity:.55;cursor:default;}
 /* The current state sits beside the editor. Jump history spans the workbench. */
 .workbench.unified-workbench .workspace > #jump-history {
   grid-column: 1 / -1;
