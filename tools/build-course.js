@@ -1004,7 +1004,7 @@ ${composition?`${openingReference?'<section aria-label="Try it">':""}<p class="r
     <p>Actual values at the browser pause. The memory list shows the instructions and addresses.</p>
     <div class="machine-state-grid">
       <div class="machine-state-box"><h3>Processor</h3><dl><dt>PC</dt><dd><code data-machine="pc">—</code></dd><dt>x0</dt><dd><code data-machine="zero">—</code></dd><dt>t0</dt><dd><code data-machine="t0">—</code></dd><dt>t1</dt><dd><code data-machine="t1">—</code></dd><dt>t2</dt><dd><code data-machine="t2">—</code></dd></dl></div>
-      <div class="machine-state-box"><h3>Memory</h3><ol id="machine-memory" aria-label="Instruction addresses"></ol><p>The disassembly shows machine instruction names without shorthand aliases. The register name <code>zero</code> means <code>x0</code>.</p></div>
+      <div class="machine-state-box"><h3>Memory</h3><ol id="machine-memory" aria-label="Instruction addresses"></ol><p>The disassembly shows machine instruction names without shorthand aliases. The register name <code>zero</code> means <code>x0</code>. Shorthand source names that the assembler replaces, such as <code>li</code>, are introduced in <a href="../source-to-machine/">lesson 1.3</a>.</p></div>
     </div>
     <p id="machine-observation" role="status">Start stepping to observe the initial state.</p>
     ${openingStepDetailMarkup()}
