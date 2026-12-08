@@ -18,8 +18,9 @@
     "xv6"
   ],
   "before": [
-    "Registers hold values inside the processor. x0 always reads zero. ADDI (add immediate) adds a number to a register. In `addi t0, x0, 3`, the destination comes first: store 0 + 3 in t0.",
-    "`add t2, t0, t1` stores t0 + t1 in t2; old t2 is not an input to ADD. The program counter (PC) is the address of the next instruction. The highlight shows its source line."
+    "Registers hold values inside the processor. `x0` always reads zero and ignores writes. RISC-V provides this constant zero so ordinary instructions can set, copy and clear registers without separate instructions.",
+    "ADDI (add immediate) adds a number written directly in the instruction to a register value. ADD adds the values in two registers. In both, the destination comes first: `addi t0, x0, 3` stores 0 + 3 in t0; `add t2, t0, t1` stores t0 + t1 in t2; old t2 is not an input to ADD.",
+    "The program counter (PC) is the address of the next instruction. The highlight shows its source line."
   ],
   "explanation": [
     "The first two instructions initialise the inputs. The third writes 7 to t2 without changing t0 or t1. Registers can start with nonzero values; the program sets its inputs rather than assuming they start at zero.",
