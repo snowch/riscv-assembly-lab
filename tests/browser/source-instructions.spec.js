@@ -37,7 +37,9 @@ async function step(page) {
 test("source-to-machine follows real mapped instructions, exports and rebuilds", async ({ page }, info) => {
   test.setTimeout(120000);
   await page.goto("/lessons/meet-the-machine/");
-  await expect(page.locator("#machine-memory").locator("..")).toContainText("two names for the same instruction here");
+  const memoryPanel = page.locator("#machine-memory").locator("..");
+  await expect(memoryPanel).toContainText("machine instruction names without shorthand aliases");
+  await expect(memoryPanel).toContainText("The register name zero means x0.");
   await expect(page.locator("#restore")).toBeVisible();
   await page.getByRole("link", { name: /From assembly source to machine instructions/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("1.3 — From assembly source to machine instructions");
