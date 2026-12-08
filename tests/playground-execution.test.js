@@ -79,6 +79,22 @@ test("a saved bare-metal project boots edited source directly and prints its tot
   );
 });
 
+test("Meet the machine disassembles real ADDI instructions without changing the executable or other lessons", async () => {
+  const starter = await readFile(new URL("../content/opening/meet-the-machine.s", import.meta.url), "utf8");
+  const context = { kind: "program", language: "asm" };
+  const built = await build(starter, { ...context, id: "meet-the-machine" });
+  const previousDisplay = await build(starter, { ...context, id: "program-structure" });
+  assert.deepEqual(built.elf, previousDisplay.elf);
+  assert.deepEqual(built.disassembly.map(row => row.text.replace(/\s+/g, " ")), [
+    "addi t0,zero,3", "addi t1,zero,4", "add t2,t0,t1",
+    "addi a0,zero,0", "addi a7,zero,2", "ecall",
+  ]);
+  assert.match(previousDisplay.disassembly[0].text, /^li\s+t0,3$/);
+  assert.deepEqual(built.disassembly.map(row => [row.address, row.sourceLine, row.bytes]),
+    previousDisplay.disassembly.map(row => [row.address, row.sourceLine, row.bytes]));
+  assert.equal(built.disassembly[0].bytes, "93 02 30 00");
+});
+
 test("the machine-state lesson observes genuine xv6 PCs and register transitions", async () => {
   const starter = await readFile(
     new URL("../content/opening/meet-the-machine.s", import.meta.url),
