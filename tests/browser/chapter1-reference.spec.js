@@ -99,6 +99,33 @@ for(const [route,action,steps,register,starterValue] of routes) for(const viewpo
       const e=document.querySelector("#source-editor").getBoundingClientRect();
       return a.top>=0&&a.bottom<=innerHeight&&r.top>=0&&r.bottom<=innerHeight&&next.top>=0&&next.bottom<=innerHeight&&Math.min(e.bottom,innerHeight)-Math.max(e.top,0)>=60;
     })).toBe(true);
+    // One view while stepping: the machine listing sits with the source and
+    // its live reading. Wide screens keep the current machine row in the same
+    // viewport as the action; stacked viewports keep the listing directly
+    // after the source panel, before the compact observation.
+    if(route!=="program-structure"&&steps>0){
+      if(!viewport||viewport.width>950){
+        const beside=await page.evaluate(()=>{
+          const panel=document.querySelector(".workspace > .editor-panel").getBoundingClientRect();
+          const listing=document.querySelector(".workspace > :is(#instruction-state,#machine-state)").getBoundingClientRect();
+          return Math.abs(listing.top-panel.top)<=1&&listing.left>=panel.right-1;
+        });
+        expect(beside).toBe(true);
+        await expect.poll(async()=>page.evaluate(()=>{
+          const row=document.querySelector("#instruction-listing .instruction-row[aria-current='step']")??document.querySelector("#machine-memory [aria-current='step']");
+          if(!row)return false;
+          const r=row.getBoundingClientRect();
+          return r.top>=0&&r.bottom<=innerHeight;
+        })).toBe(true);
+      }else{
+        const stacked=await page.evaluate(()=>{
+          const listing=document.querySelector(".workspace > :is(#instruction-state,#machine-state)").getBoundingClientRect();
+          const compact=document.querySelector(".workspace > .phone-observation").getBoundingClientRect();
+          return listing.top<compact.top;
+        });
+        expect(stacked).toBe(true);
+      }
+    }
     await page.screenshot({path:".artifacts/ch1-"+route+"-"+suffix+"-result.png"});
     if(!viewport){
       await setTheme(page,"dark");

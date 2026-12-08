@@ -147,6 +147,19 @@
 .reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step:not([hidden]) {
   display:block;padding:.65rem .8rem;background:var(--surface);min-width:0;
 }
+
+/* One view while stepping: the machine listing joins the editor column, so
+   the li expansion, the mv alias and the addi identity are checked against the
+   live reading without scrolling between panels. Only the shells that carry a
+   machine listing change; program-structure keeps its own layout. */
+.reference-workbench:has(.workspace > :is(#instruction-state,#machine-state)) .workspace > :is(#instruction-state,#machine-state) { grid-column:3; grid-row:1; }
+.reference-workbench:has(.workspace > :is(#instruction-state,#machine-state)) .workspace > .phone-observation { grid-column:3; grid-row:2; border-top:1px solid var(--border); }
+@media(max-width:950px){
+  /* Stacked viewports put the listing directly after the source panel and its
+     live reading, before the compact observation. */
+  .reference-workbench:has(.workspace > :is(#instruction-state,#machine-state)) .workspace > :is(#instruction-state,#machine-state) { grid-column:1; grid-row:2; }
+  .reference-workbench:has(.workspace > :is(#instruction-state,#machine-state)) .workspace > .phone-observation { grid-column:1; grid-row:3; }
+}
 .reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step h3 {font-size:1rem;margin:0 0 .35rem;}
 .reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step p {font-size:.85rem;margin:.18rem 0;overflow-wrap:anywhere;white-space:pre-line;}
 .reference-workbench:has(:is(#machine-state,#instruction-state,#program-state)) #chapter-live-step :is([data-live-step="current"],[data-live-step="last"],[data-live-step="destination"]) {font-weight:650;}
