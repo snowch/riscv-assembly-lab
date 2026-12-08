@@ -44,7 +44,7 @@ test("First-use definitions and actual opening steps "+route+(viewport?" "+viewp
     await expect(intro).toContainText("The program counter (PC) is the address of the next instruction");
     await expect(intro).toContainText("old t2 is not an input to ADD");
     await expect(intro).toContainText("the destination comes first");
-    await expect(intro).toContainText("x0 always reads zero and ignores writes");
+    await expect(intro).toContainText("x0 always reads zero and ignores writes; the disassembler calls it zero");
     await expect(intro).toContainText("set, copy and clear registers");
     await expect(intro).toContainText("ADDI (add immediate) adds a number written directly in the instruction to a register value");
     await expect(intro).toContainText("ADD adds the values in two registers");
@@ -69,6 +69,11 @@ test("First-use definitions and actual opening steps "+route+(viewport?" "+viewp
   await page.locator("#step").click();
   await expect(badge(page)).toHaveText("Paused",{timeout:45000});
   await expect(current(page)).toContainText("Next instruction at PC ");
+  if(route==="meet-the-machine"){
+    await expect(current(page)).toContainText(/addi\s+t0,zero,3/);
+    await expect(page.locator("#machine-memory [aria-current='step']")).toContainText(/addi\s+t0,zero,3/);
+    await expect(page.locator("#machine-observation")).toContainText(/addi\s+t0,zero,3/);
+  }
   await expect(detail(page)).toBeHidden();
   const reg=name=>route==="meet-the-machine"?page.locator(`[data-machine="${name}"]`):page.locator(`[data-instruction-register="${name}"]`);
   const prior0=await reg("t0").textContent();
@@ -78,6 +83,10 @@ test("First-use definitions and actual opening steps "+route+(viewport?" "+viewp
   await expect(observed(page,"t0","previous")).toHaveText(BigInt.asIntN(64,BigInt(prior0)).toString());
   await expect(observed(page,"t0","current")).toHaveText(first);
   await expect(executed(page)).toContainText("Executed:");
+  if(route==="meet-the-machine"){
+    await expect(executed(page)).toContainText(/addi\s+t0,zero,3/);
+    await expect(current(page)).toContainText(/addi\s+t1,zero,9/);
+  }
   if(route==="source-to-machine"){
     await expect(page.locator('[data-live-step="inputs"]')).toContainText("Next source line");
     await expect(page.locator('.instruction-source-group[data-source-line="5"] .instruction-bytes')).toHaveCount(2);
@@ -98,7 +107,7 @@ test("First-use definitions and actual opening steps "+route+(viewport?" "+viewp
     await expect(observed(page,"t2","previous")).toHaveText(BigInt.asIntN(64,BigInt(before)).toString());
     await expect(observed(page,"t2","current")).toHaveText("12");
     await expect(executed(page)).toContainText("add");
-    await expect(current(page)).toContainText("li a0,0");
+    await expect(current(page)).toContainText(/addi\s+a0,zero,0/);
     await visibleFeedback(page);await capture("result");
   }
   // Detailed previous contents, explicitly opened only after the real action

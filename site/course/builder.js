@@ -162,14 +162,15 @@ export async function disassemble(
   m.FS.writeFile("program.s", source);
   m.FS.writeFile("lesson.c", fragment);
   const instructionLesson = Boolean(lesson.numberReadings || lesson.inspectObject) || ["source-to-machine", "add-inside-processor", "focus-on-instructions", independentProgramId].includes(lesson.id);
-  // Opening observation also needs the real linked bytes to distinguish
-  // an equal-value register write from a no-write instruction. Retain the
-  // existing alias display on these two beginner routes.
-  const rawInstructions = instructionLesson || ["meet-the-machine", "program-structure"].includes(lesson.id);
+  // Meet the machine teaches ADDI before pseudo-instructions, so show the
+  // actual instruction mnemonic. Program structure teaches source with LI;
+  // keep its existing alias display but retain the linked bytes for stepping.
+  const noAliases = instructionLesson || lesson.id === "meet-the-machine";
+  const rawInstructions = noAliases || lesson.id === "program-structure";
   const status = m.callMain([
     "-d",
     ...(rawInstructions ? ["--show-raw-insn"] : ["--no-show-raw-insn"]),
-    ...(instructionLesson ? ["-M", "no-aliases"] : []),
+    ...(noAliases ? ["-M", "no-aliases"] : []),
     "--line-numbers",
     "program.elf",
   ]);
