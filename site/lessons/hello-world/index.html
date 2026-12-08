@@ -53,12 +53,12 @@ _start:
     li a0, 1                  # 1 = standard output
     la a1, message            # address of the bytes to write
     li a2, message_length     # number of bytes
-    li a7, 16                 # write service number
+    li a7, 16                 # write() service number
     ecall                     # request output
 
     # exit(0)
     li a0, 0                  # exit status
-    li a7, 2                  # exit service number
+    li a7, 2                  # exit() service number
     ecall                     # signal program completion
 </textarea></div>
  <div class="editor-footer"><span id="save-state">Draft saves in this browser</span><div><button id="restore" class="text-button">Restore starter</button><button id="download" class="text-button">Download .s</button><button id="download-elf" class="text-button" hidden disabled>Download ELF</button></div></div>
@@ -135,5 +135,5 @@ _start:
     <nav class="lesson-navigation" aria-label="Lesson navigation"><a href="../../"><span>Course overview</span>Choose a lesson</a><a href="../meet-the-machine/"><span>Next lesson →</span>1.2 — Meet the machine</a></nav>
   </main>
   <footer><p>Copyright © 2026 Christopher Snow</p><div><a href="https://snowch.github.io/assembly-lab/">Arm Assembly Lab</a><a href="https://snowch.github.io/xv6-lab/">Explore xv6</a><a href="https://github.com/snowch/riscv-assembly-lab/issues">Report a problem</a></div></footer>
-<script type="application/json" id="lesson-data">{"id":"hello-world","module":"chapter-1","title":"Run your first RISC-V program","summary":"Build a complete program, see its output and change its message.","kind":"program","language":"asm","starter":"# Change the message, then choose Build & Run.\n.section .rodata\nmessage:\n    .ascii \"Hello, RISC-V!\\n\"\n.equ message_length, . - message\n\n.text\n.global _start\n_start:\n    # write(1, message, message_length)\n    li a0, 1                  # 1 = standard output\n    la a1, message            # address of the bytes to write\n    li a2, message_length     # number of bytes\n    li a7, 16                 # write service number\n    ecall                     # request output\n\n    # exit(0)\n    li a0, 0                  # exit status\n    li a7, 2                  # exit service number\n    ecall                     # signal program completion\n","sourceName":"hello.s","observe":[],"result":"a0","data":[],"ui":{"stack":false,"signed":false,"hex":false},"referenceShell":"output","referenceComposition":true}</script></body>
+<script type="application/json" id="lesson-data">{"id":"hello-world","module":"chapter-1","title":"Run your first RISC-V program","summary":"Build a complete program, see its output and change its message.","kind":"program","language":"asm","starter":"# Change the message, then choose Build & Run.\n.section .rodata\nmessage:\n    .ascii \"Hello, RISC-V!\\n\"\n.equ message_length, . - message\n\n.text\n.global _start\n_start:\n    # write(1, message, message_length)\n    li a0, 1                  # 1 = standard output\n    la a1, message            # address of the bytes to write\n    li a2, message_length     # number of bytes\n    li a7, 16                 # write() service number\n    ecall                     # request output\n\n    # exit(0)\n    li a0, 0                  # exit status\n    li a7, 2                  # exit() service number\n    ecall                     # signal program completion\n","sourceName":"hello.s","observe":[],"result":"a0","data":[],"ui":{"stack":false,"signed":false,"hex":false},"referenceShell":"output","referenceComposition":true}</script></body>
 </html>
