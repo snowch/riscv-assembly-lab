@@ -131,6 +131,15 @@
   font-size: 0.8rem;
   padding: 0.45rem 0.65rem;
 }
+/* Retain keyboard focus while making a pending step visibly unavailable.
+   The controller rejects activation until the next real pause. */
+#workbench #step[aria-disabled="true"] {
+  background: var(--soft);
+  border-color: var(--border);
+  color: var(--muted);
+  cursor: wait;
+  filter: none;
+}
 .workbench .run-actions #continue:disabled,
 .workbench .run-actions #stop:disabled,
 .hello-page .run-actions #stop:disabled {
