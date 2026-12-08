@@ -52,7 +52,7 @@ export function picoBuildHelp(row, {prefix = "../../", inPlayground = false} = {
   } else if (row.drafts && !row.drafts.includes("explore")) {
     action = "Choose a board-supported activity in this lesson, then Compile for Pico 2 and Download UF2.";
   }
-  const appendix = ["hello-world", "meet-the-machine", "source-to-machine"].includes(row.id)
+  const appendix = ["meet-the-machine", "source-to-machine"].includes(row.id)
     ? `<p class="pico-appendix-link"><a href="${prefix}pico2/how-code-runs.html#${escape(row.id)}">Technical appendix: How code runs on Pico 2</a></p>` : "";
   return `<details id="pico-build-help" class="explanation resource-row">${resourceSummary("Build and install on Pico 2","guide")}<div class="explanation-body"><p>Lessons offer a board download when the Pico 2 can show a result the exercise asks you to check.</p><p>${action}</p><p>Hold BOOTSEL while connecting your Pico 2 by USB. When the RP2350 drive appears, release BOOTSEL and copy the UF2 file onto the drive. The board restarts and runs your program.</p><p><a href="${prefix}pico2/#flash">Illustrated board setup</a> · <a href="${prefix}pico2/#serial">Read USB serial output</a></p>${appendix}</div></details>`;
 }

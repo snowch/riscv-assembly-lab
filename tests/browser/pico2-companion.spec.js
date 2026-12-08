@@ -376,8 +376,10 @@ test("opening Pico appendix shows exact lesson support and preserves the current
     await fillSource(page,edited);
     await expect(page.locator("#source")).toHaveValue(edited);
     await expect(page.locator("#pico-support-code")).toHaveCount(0);
-    await page.locator("#pico-build-help > summary").click();
-    await page.locator("#pico-build-help").getByRole("link",{name:"Technical appendix: How code runs on Pico 2"}).click();
+    const appendixLink=page.getByRole("link",{name:"Technical appendix: How code runs on Pico 2"});
+    await expect(appendixLink).toHaveCount(1);
+    await expect(appendixLink).toBeVisible();
+    await appendixLink.click();
     await expect(page).toHaveURL(new RegExp("/pico2/how-code-runs.html#"+id+"$"));
     const section=page.locator("#"+id), disclosure=section.locator("details");
     await expect(disclosure).not.toHaveAttribute("open","");

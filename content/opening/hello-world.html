@@ -32,6 +32,18 @@
     </div>
     <noscript><p class="notice">JavaScript and WebAssembly are required to build and run. You can still <a href="../../hello.s">read the starter assembly</a> and <a href="https://github.com/snowch/riscv-assembly-lab">view the source</a>.</p></noscript>
 <!-- hello-workbench -->
+    <section class="opening-reading" aria-label="Two build targets">
+      <h2>Same source, two targets.</h2>
+      <p>In the browser, the xv6 operating system provides the write (16) and exit (2) services. These numbers are conventions used by xv6, not part of the RISC-V instruction set. Pico 2 does not run xv6: its build adapts the same requests to the supplied board support code, which writes to USB serial and repeats the program after it finishes.</p>
+      <figure class="execution-path">
+        <figcaption>Both builds turn the same editable assembly into machine instructions, but produce different files.</figcaption>
+        <table><thead><tr><th scope="col">Target</th><th scope="col">Build produces</th><th scope="col">Output</th></tr></thead>
+          <tbody><tr><th scope="row">Browser<br><small>Emulated RISC-V</small></th><td>Executable for xv6</td><td>Output panel</td></tr>
+          <tr><th scope="row">Pico 2<br><small>Physical RISC-V</small></th><td>UF2 firmware</td><td>USB serial</td></tr></tbody>
+        </table>
+      </figure>
+      <p class="pico-appendix-link"><a href="../../pico2/how-code-runs.html#hello-world">Technical appendix: How code runs on Pico 2</a></p>
+    </section>
     <section class="opening-actions" aria-labelledby="try-heading">
       <h2 id="try-heading">Try it</h2>
       <ol>
@@ -48,17 +60,6 @@
         <li><strong>Finish:</strong> the last three instructions request the end of the run.</li>
       </ol>
       <p>Recognise these jobs; the next lessons teach the instructions and registers. You do not need to write this program from memory.</p>
-    </section>
-    <section class="opening-reading" aria-label="Two build targets">
-      <h2>Same source, two targets.</h2>
-      <p>Pico 2 does not run xv6 (the browser’s operating system). Its build adapts the requests to the supplied board support code, which writes to USB serial and repeats the program.</p>
-      <figure class="execution-path">
-        <figcaption>Both builds turn the same editable assembly into machine instructions, but produce different files.</figcaption>
-        <table><thead><tr><th scope="col">Target</th><th scope="col">Build produces</th><th scope="col">Output</th></tr></thead>
-          <tbody><tr><th scope="row">Browser<br><small>Emulated RISC-V</small></th><td>Executable for xv6</td><td>Output panel</td></tr>
-          <tr><th scope="row">Pico 2<br><small>Physical RISC-V</small></th><td>UF2 firmware</td><td>USB serial</td></tr></tbody>
-        </table>
-      </figure>
     </section>
     <!-- opening-pico -->
     <!-- hello-resources -->

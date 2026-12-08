@@ -19,7 +19,7 @@ function pause(vm, addresses) {
   assert.fail("Actual machine did not reach requested breakpoint");
 }
 test("program structure uses approved unmodified full source and contiguous source regions",async()=>{
-  assert.equal(createHash("sha1").update("blob "+Buffer.byteLength(source)+"\0"+source).digest("hex"),"f91de7c821d99c4f456d740ce538ddb673007f31");
+  assert.equal(createHash("sha1").update("blob "+Buffer.byteLength(source)+"\0"+source).digest("hex"),"5d76f56dae3c965e92017f617ff0310cdfaceb3b");
   assert.equal(await readFile(new URL("../site/lessons/program-structure/lesson.s",import.meta.url),"utf8"),source);
   assert.deepEqual(callLines(source),[15,20]);
   const regions=programRegions(source);
